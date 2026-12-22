@@ -8,6 +8,9 @@ const FUORI_GUIDE := -0.024  ## Dorso della pastiglia interna quando le ali sono
 const APERTURA := 75.0       ## Gradi di rotazione della pinza aperta.
 const PUNTA_PERNO := -0.003  ## Punta del perno di guida, avvitato nel supporto.
 const LEGATA := Vector3(-0.032, 0, -0.074)  ## Spostamento che libera il disco senza tendere il tubo.
+## Ruota: i bulloni iniziano il cono a questa distanza dalla faccia del cerchio (mm); poi escono con la ruota.
+const CONO_BULLONE := 2.92
+const RUOTA_FUORI := 0.3
 const DISCO_FUORI := 0.12
 const CENTRO_CUSCINETTO := -0.0315  ## Dalla faccia del mozzo.
 const PUNTA_VITE := -0.0025
@@ -46,6 +49,13 @@ var raccordo := Parte.carica("raccordo_tubo_freno_ant")
 var flessibile: TuboFlessibile
 var gruppo: Node3D    ## Supporto, pinza e perno di guida: con le viti tolte escono insieme.
 var viti: Array[Node3D] = []
+var cerchio := Parte.carica("cerchio_ant")
+var pneumatico := Parte.carica("pneumatico_ant")
+var bullone := Parte.carica("bullone_ruota")
+var ruota: Node3D  ## Cerchio, pneumatico e bulloni.
+var bulloni: Array[Node3D] = []
+var _bulloni_sede: Array[Vector3] = []
+var _ruota_sede: Vector3
 var viti_disco: Array[Node3D] = []
 var _viti_disco_sede: Array[Vector3] = []
 var _uscita_esterna: Array
@@ -82,7 +92,7 @@ var coppiglia_tolta := 0.0:
 	set(v):
 		coppiglia_tolta = v
 		if molletta:
-			molletta.position = _molletta_sede + _lungo([Vector3.ZERO, Vector3(0, 0, -0.03), Vector3(0.06, 0, -0.03)], v)
+			molletta.position = _molletta_sede + _lungo([Vector3.ZERO, Vector3(0.0282, 0, 0.0103), Vector3(0.06, 0, -0.02)], v)
 
 ## 1 = perno inferiore sfilato verso l'interno della vettura.
 var perno_tolto := 0.0:
@@ -107,6 +117,24 @@ var supporto_tolto := 0.0:
 		if gruppo:
 			gruppo.position = LEGATA * v
 			_segui()
+
+## 1 = i quattro bulloni svitati, uno dopo l'altro in croce.
+var bulloni_tolti := 0.0:
+	set(v):
+		bulloni_tolti = v
+		for i in bulloni.size():
+			var turno := [0, 2, 1, 3].find(i)
+			var t := clampf(v * 2.5 - turno * 0.5, 0.0, 1.0)
+			bulloni[i].position = _bulloni_sede[i] + Vector3(0, 0.06 * t, 0)
+			bulloni[i].rotation.y = TAU * minf(0.06 * t, 0.012) / PASSO_VITE
+
+## 1 = ruota sfilata e messa da parte (non si vede piu': coprirebbe il freno).
+var ruota_tolta := 0.0:
+	set(v):
+		ruota_tolta = v
+		if ruota:
+			ruota.position = _ruota_sede + Vector3(0, RUOTA_FUORI * v, 0)
+			ruota.visible = v < 1.0
 
 ## 1 = le due viti del disco svitate.
 var viti_disco_tolte := 0.0:
@@ -197,6 +225,7 @@ func monta(var_disco: String, var_pastiglia: String, var_pinza := "nuova") -> vo
 	spina = perno_inferiore.modello("bloccato" if usato else "nuovo")
 	_spina_sede = Vector3(supporto.quota("raggio_perno_inferiore_x") / 1000.0, PUNTA_INFERIORE, -supporto.quota("raggio_perno_inferiore_y") / 1000.0)
 	molletta = coppiglia.modello("nuova")
+	molletta.rotation.y = deg_to_rad(-110.0)  # lo spazio tra pinza e cerchio e' poco: la coppiglia sta di traverso
 	_molletta_sede = _spina_sede - Vector3(0, perno_inferiore.quota("distanza_foro_coppiglia") / 1000.0, 0)
 	flessibile = TuboFlessibile.new()
 	flessibile.name = "Tubo"
@@ -219,7 +248,24 @@ func monta(var_disco: String, var_pastiglia: String, var_pinza := "nuova") -> vo
 		var angolo := deg_to_rad(disco.quota("angolo_fori_fissaggio") + 180.0 * i)
 		var r := disco.quota("interasse_fori") / 2000.0
 		_viti_disco_sede.append(Vector3(r * cos(angolo), disco.quota("altezza_totale") / 1000.0, -r * sin(angolo)))
-	for n in [corpo, interna, esterna, gruppo, spina, molletta, flessibile, dado, perno_ruota, sfere] + viti + viti_disco:
+	_ruota_sede = Vector3(0, disco.quota("altezza_totale") / 1000.0, 0)
+	ruota = Node3D.new()
+	ruota.name = "Ruota"
+	var ferro := cerchio.modello("arrugginito" if usato else "nuovo")
+	ferro.name = "Cerchio"
+	var gomma := pneumatico.modello("consumato" if usato else "nuovo")
+	gomma.name = "Pneumatico"
+	ruota.add_child(ferro)
+	ruota.add_child(gomma)
+	bulloni.clear()
+	_bulloni_sede.clear()
+	for i in 4:
+		var b := bullone.modello("arrugginito" if usato else "nuovo")
+		var g := cerchio.quota("interasse_fori") / 2000.0
+		bulloni.append(b)
+		_bulloni_sede.append(Vector3(g * cos(TAU * i / 4.0), CONO_BULLONE / 1000.0, -g * sin(TAU * i / 4.0)))
+		ruota.add_child(b)
+	for n in [ruota, corpo, interna, esterna, gruppo, spina, molletta, flessibile, dado, perno_ruota, sfere] + viti + viti_disco:
 		add_child(n)
-	for p in ["apertura", "scostamento", "coppiglia_tolta", "perno_tolto", "viti_tolte", "supporto_tolto", "viti_disco_tolte", "disco_tolto"]:
+	for p in ["bulloni_tolti", "ruota_tolta", "apertura", "scostamento", "coppiglia_tolta", "perno_tolto", "viti_tolte", "supporto_tolto", "viti_disco_tolte", "disco_tolto"]:
 		set(p, get(p))

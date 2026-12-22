@@ -29,6 +29,9 @@ func _esegui() -> void:
 	_prova_modelli(Parte.carica("perno_inferiore_pinza_ant"), Vector3(7, 42, 7), 1)
 	_prova_modelli(Parte.carica("coppiglia_pinza_ant"), Vector3.ZERO, 1)
 	_prova_modelli(Parte.carica("tubo_freno_ant"), Vector3(29, 465, 29), 2)
+	_prova_modelli(Parte.carica("cerchio_ant"), Vector3.ZERO, 3)
+	_prova_modelli(Parte.carica("pneumatico_ant"), Vector3(0, 158.6, 0), 2)
+	_prova_modelli(Parte.carica("bullone_ruota"), Vector3(0, 48.5, 0), 1)
 	_prova_modelli(Parte.carica("mozzo_ant"), Vector3(116, 62.5, 116), 2)
 	_prova_modelli(Parte.carica("cuscinetto_ruota_ant"), Vector3(66, 33, 66), 4)
 	_prova_modelli(Parte.carica("vite_spina_disco_ant"), Vector3(0, 37, 0), 1)
@@ -77,7 +80,8 @@ func _esegui() -> void:
 			["pistoncino_freno_ant", 1, "bucata", "sostituire"], ["perno_guida_pinza_ant", 1, "non scorre", "Sostituire"],
 			["supporto_pinza_ant", 1, "incepparsi", "spazzola"], ["perno_inferiore_pinza_ant", 1, "blocca", "perno nuovo"],
 			["vite_supporto_ant", 0, "55 Nm", "manuale"], ["coppiglia_pinza_ant", 0, "riutilizzabile", "sostituirla"],
-			["tubo_freno_ant", 1, "Crepe", "entrambi"], ["tubo_freno_ant", 2, "spugnoso", "Non guidare"], ["mozzo_ant", 1, "vibra", "oscillazione"], ["cuscinetto_ruota_ant", 1, "Ronza", "sostituisce"], ["cuscinetto_ruota_ant", 2, "Due corone", "Pressare"],
+			["tubo_freno_ant", 1, "Crepe", "entrambi"], ["tubo_freno_ant", 2, "spugnoso", "Non guidare"], ["cerchio_ant", 1, "perde aria", "Smontare"], ["cerchio_ant", 2, "buca", "sostituisce"], ["pneumatico_ant", 1, "1,6", "sostituire"], ["pneumatico_ant", 2, "sgonfia", "bordi"],
+			["pneumatico_ant", 3, "gonfia", "centro"], ["bullone_ruota", 0, "Non ingrassare", "libretto"], ["mozzo_ant", 1, "vibra", "oscillazione"], ["cuscinetto_ruota_ant", 1, "Ronza", "sostituisce"], ["cuscinetto_ruota_ant", 2, "Due corone", "Pressare"],
 			["vite_spina_disco_ant", 0, "guida", "allineati"], ["vite_disco_ant", 0, "bulloni", "Poca coppia"], ["raccordo_tubo_freno_ant", 1, "chiave per raccordi", "Sbloccante"]]:
 		_premi_vista(visore, caso[0])
 		visore.get_node("%Varianti").get_child(caso[1]).pressed.emit()
@@ -85,7 +89,7 @@ func _esegui() -> void:
 		verifica(caso[2] in visore.esito.text and caso[3] in visore.esito.text, "pulsanti: %s, stato %d" % [caso[0], caso[1]])
 	_premi_vista(visore, "montati")
 	# Ordine reale: ogni pezzo si toglie solo dopo quelli che lo bloccano, e si rimonta al contrario.
-	var ordine := ["coppiglia_tolta", "perno_tolto", "apertura", "scostamento", "viti_tolte", "supporto_tolto", "viti_disco_tolte", "disco_tolto"]
+	var ordine := ["bulloni_tolti", "ruota_tolta", "coppiglia_tolta", "perno_tolto", "apertura", "scostamento", "viti_tolte", "supporto_tolto", "viti_disco_tolte", "disco_tolto"]
 	for giro in [[ordine, 1.0], [ordine.duplicate(), 0.0]]:
 		if giro[1] == 0.0:
 			giro[0].reverse()
@@ -93,7 +97,13 @@ func _esegui() -> void:
 			visore.get_node("%Azione").pressed.emit()
 			await create_timer(1.1).timeout
 			verifica(is_equal_approx(visore.contenuto.get(proprieta), giro[1]), "sequenza: %s = %s" % [proprieta, giro[1]])
-	verifica("2,4 mm" in visore.esito.text, "smontaggio: a fine giro mostra la sporgenza del pistoncino")
+	verifica("Ruota montata" in visore.esito.text and visore.contenuto.ruota.visible, "sequenza: a fine giro la ruota e' di nuovo montata")
+	verifica(is_equal_approx(visore.distanza, 0.76 * 1.75), "la camera torna alla distanza iniziale")
+	visore.get_node("%Azione").pressed.emit()
+	await create_timer(1.1).timeout
+	visore.get_node("%Azione").pressed.emit()
+	await create_timer(1.1).timeout
+	verifica("2,4 mm" in visore.esito.text and not visore.contenuto.ruota.visible, "tolta la ruota mostra la sporgenza del pistoncino")
 
 	print("Godot: %d prove, %d errori" % [prove, errori])
 	quit(1 if errori else 0)
@@ -123,6 +133,9 @@ func _prova_tubo(stato: Array) -> void:
 	verifica(peggio.tensione < 0.95, chi + "mai teso, massimo %.2f" % peggio.tensione)
 	verifica(peggio.raggio >= f.tubo.quota("raggio_minimo_curva"), chi + "curva piu' stretta %.0f mm" % peggio.raggio)
 	verifica(peggio.attacco < 0.01, chi + "resta avvitato alla pinza")
+	f.apertura = 0.0
+	f.supporto_tolto = 0.0
+	verifica(not _tocca(t, f.ruota.get_node("Cerchio")) and not _tocca(t, f.ruota.get_node("Pneumatico")), chi + "non tocca la ruota montata")
 	verifica(urti.is_empty(), chi + "non tocca pinza, supporto, perno e disco %s" % urti)
 	f.queue_free()
 	await process_frame

@@ -18,9 +18,10 @@ Aggiornato: 22 dicembre 2026
 | Supporto pinza, viti, perno inferiore e coppiglia | Fatto (sinistra), 23 quote da verificare |
 | Tubo flessibile e raccordo | Fatto, 10 quote da verificare |
 | Mozzo, cuscinetto (ABS) e viti disco | Fatto, 17 quote da verificare |
-| Bulloni ruota | **Prossimo** |
-| Cerchio e pneumatico | Da fare |
-| Smontaggio completo del gruppo | Da fare |
+| Bulloni ruota | Fatto, 1 quota da verificare |
+| Cerchio e pneumatico | Fatto, 13 quote da verificare |
+| Smontaggio completo del gruppo | Fatto (sinistra): 20 passi tra smontaggio e rimontaggio |
+| Lato destro speculare | **Prossimo** |
 
 ## Gruppi successivi
 
@@ -29,7 +30,7 @@ Motore, trasmissione, sospensioni e sterzo, impianti, carrozzeria e interni, dia
 ## Questioni aperte
 
 - Verificare sul pezzo reale: flangia, campana, piste e fori di fissaggio del disco.
-- Coppia dei bulloni ruota: 98 Nm (cataloghi e guida attuale) o 120 Nm (vecchio PDF Autodoc). Da confermare sul manuale.
+- Coppia dei bulloni ruota: 98 Nm (cataloghi e guida attuale), 86 Nm per i cerchi in acciaio (articolo Autodoc) o 120 Nm (vecchio PDF). Il libretto Fiat non la riporta nelle parti lette. Da confermare sul manuale.
 - Viti del supporto: corrette da M12 (stima) a M10x1,25, da confermare. Coppia 55, 57, 60, 70 o 75 Nm secondo la fonte.
 - Forma del supporto ricavata dai pezzi vicini e da foto: servono misure o foto del pezzo vero.
 - Impianto scelto: Bendix (pastiglie WVA 21436). Alcuni cataloghi elencano per la 169 anche pastiglie Bosch diverse (123 x 51,7 mm): sull'auto vera controllare la pinza.
@@ -39,10 +40,11 @@ Motore, trasmissione, sospensioni e sterzo, impianti, carrozzeria e interni, dia
 - Manca la pinza destra: e' speculare, si genera quando il gruppo sinistro e' completo.
 - Non modellati: condotti interni dell'olio, cuffia del pistoncino che si allunga, cappuccio dello spurgo.
 
-## Appunti per i bulloni ruota
+## Fonte ufficiale
 
-- Filetto M12x1,25 (Ridex dice 1,5: da confermare). Chiave 17, coppia 98 o 120 Nm. Fori del mozzo gia' filettati: mettere in fase le creste (vedi `comune.maschio`, gole a z = -13,3 + 1,875 + k*1,25 dalla faccia del mozzo).
-- Il cerchio si centra sul bordo da 58 mm e si infila sulla spina della vite 7734791.
+Libretto Fiat 603.81.222 (luglio 2007): https://aftersales.fiat.com/eLumData/IT/00/169_PANDA/00_169_PANDA_603.81.222_IT_01_07.07_L_LG/00_169_PANDA_603.81.222_IT_01_07.07_L_LG.pdf
+Usato per cerchi, gomme, pressioni, usura e cambio ruota (pp. 126-131, 170-171, 184-186). Contiene anche fluidi, motore, sospensioni e freni: consultarlo per ogni nuovo gruppo.
+Il freno posteriore e' a tamburo.
 
 ## Appunti per il montante
 

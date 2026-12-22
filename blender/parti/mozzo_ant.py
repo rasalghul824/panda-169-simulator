@@ -30,7 +30,7 @@ def crea(variante="nuovo"):
     ri = q["diametro_scanalato_min"] / 2 - 1
     profilo = [(ri, fondo), (rt - 1.5, fondo), (rt, fondo + 1.5), (rt, -s - 5.4), (rt - 0.4, -s - 5.2), (rt - 0.4, -s - 5), (rs - 0.5, -s - 5), (rs, -s - 4.5),
                (rs, -s - 2.5), (rg - 0.5, -s - 2.5), (rg, -s - 2), (rg, -s), (rf - 0.8, -s), (rf, -s + 0.8), (rf, -0.8), (rf - 0.8, 0),
-               (rd + 0.8, 0), (rd, -0.5), (rd, 7), (rr, 7.6), (rr, h - 1.5), (rr - 1.5, h), (rc + 1, h), (rc, h - 1), (rc, -4), (rc - 3, -7), (ri, -7)]
+               (rd + 0.8, 0), (rd, -0.5), (rd, 6.2), (rr, 6.9), (rr, h - 1.5), (rr - 1.5, h), (rc + 1, h), (rc, h - 1), (rc, -4), (rc - 3, -7), (ri, -7)]
     ogg = tornito(ID, profilo, 128)
     vecchio = variante == "arrugginito"
     if vecchio:

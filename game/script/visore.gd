@@ -18,11 +18,16 @@ const PEZZI := {
 	"cuscinetto_ruota_ant": ["Cuscinetto", 0.15, Vector2(0.6, 0.6)],
 	"vite_spina_disco_ant": ["Vite spina", 0.1, Vector2(0.6, 0.35)],
 	"vite_disco_ant": ["Vite disco", 0.07, Vector2(0.6, 0.35)],
+	"cerchio_ant": ["Cerchio", 0.62, Vector2(0.4, 0.8)],
+	"pneumatico_ant": ["Gomma", 0.95, Vector2(0.55, 0.55)],
+	"bullone_ruota": ["Bullone", 0.13, Vector2(0.6, 0.35)],
 	"montati": ["Montati", 0.76, Vector2(2.75, 0.45)],
 }
 ## Sequenza di smontaggio: testo del pulsante, proprieta' animata, valore finale, spiegazione.
 const PASSI := [
-	["Togli la coppiglia", "coppiglia_tolta", 1.0, "Pinza montata. Sporgenza pistoncino: %s mm. Per la coppiglia serve una pinza a becchi tondi."],
+	["Svita i bulloni", "bulloni_tolti", 1.0, "Ruota montata. Allenta di un giro con la ruota ancora a terra, poi alza l'auto sui cavalletti. Chiave 17, in croce."],
+	["Togli la ruota", "ruota_tolta", 1.0, "Tieni la ruota mentre togli l'ultimo bullone: la spina la guida, ma non la regge."],
+	["Togli la coppiglia", "coppiglia_tolta", 1.0, "Ruota via. Sporgenza pistoncino: %s mm. Per la coppiglia serve una pinza a becchi tondi."],
 	["Sfila il perno", "perno_tolto", 1.0, "Coppiglia tolta: conservala. Ora il perno esce verso l'interno, con cacciaspine e martello."],
 	["Apri la pinza", "apertura", 1.0, "Niente la blocca più: ruota verso l'alto sul perno di guida."],
 	["Estrai le pastiglie", "scostamento", 1.0, "Da ora non premere il pedale: il pistoncino può uscire."],
@@ -38,6 +43,8 @@ const PASSI := [
 	["Chiudi la pinza", "apertura", 0.0, "Pastiglie in sede, con la guarnizione verso il disco."],
 	["Infila il perno", "perno_tolto", 0.0, "La linguetta della pinza va tra le due orecchie del supporto."],
 	["Rimetti la coppiglia", "coppiglia_tolta", 0.0, "Senza coppiglia il perno può sfilarsi: è un pezzo di sicurezza."],
+	["Monta la ruota", "ruota_tolta", 0.0, "Freno completo. Infila il cerchio sulla spina: i fori si allineano da soli."],
+	["Avvita i bulloni", "bulloni_tolti", 0.0, "Primo bullone vicino alla valvola, filetti senza grasso. A terra, in croce: 98 Nm, da confermare."],
 ]
 
 var vista := ""
@@ -73,8 +80,8 @@ func apri(nome: String) -> void:
 		b.button_pressed = b.get_meta("vista") == nome
 	if nome == "montati":
 		parte = null
-		%Titolo.text = "Freno anteriore"
-		%Info.text = "Lato sinistro.\n\nIl pistoncino spinge la pastiglia interna, le dita della pinza tirano quella esterna.\n\nIl tubo segue la pinza. Montante e staffe del tubo arriveranno con le sospensioni."
+		%Titolo.text = "Ruota e freno"
+		%Info.text = "Lato sinistro, con ruota.\n\nIl pistoncino spinge la pastiglia interna, le dita della pinza tirano quella esterna.\n\nIl tubo segue la pinza. Montante e staffe del tubo arriveranno con le sospensioni."
 		_pulsanti({"nuovi": "Nuovi", "usurati": "Usurati"})
 		mostra("nuovi")
 		return
@@ -104,6 +111,8 @@ func mostra(nome: String) -> void:
 		contenuto.queue_free()
 	esito.modulate = Color.WHITE
 	if vista == "montati":
+		distanza = PEZZI[vista][1] * 1.75  # parte con la ruota montata
+		_aggiorna_camera()
 		var freno := FrenoAnteriore.new()
 		if nome == "nuovi":
 			freno.monta("nuovo", "nuova")
@@ -132,6 +141,8 @@ func _azione() -> void:
 	if vista == "montati":
 		var p: Array = PASSI[passo]
 		create_tween().set_trans(Tween.TRANS_CUBIC).tween_property(contenuto, p[1], p[2], 0.9)
+		if p[1] == "ruota_tolta":
+			create_tween().set_trans(Tween.TRANS_CUBIC).tween_method(_allontana, distanza, distanza / 1.75 if p[2] == 1.0 else distanza * 1.75, 0.9)
 		if p[1] == "supporto_tolto":  # arretra per tenere tutto nell'inquadratura
 			create_tween().set_trans(Tween.TRANS_CUBIC).tween_method(_allontana, distanza, distanza * (1.25 if p[2] == 1.0 else 1 / 1.25), 0.9)
 		passo = (passo + 1) % PASSI.size()
@@ -175,8 +186,8 @@ func _centra() -> void:
 	var tutto := AABB()
 	var primo := true
 	for m: MeshInstance3D in contenuto.find_children("*", "MeshInstance3D", true, false) + ([contenuto] if contenuto is MeshInstance3D else []):
-		if m.get_parent() is Skeleton3D:
-			continue  # il tubo esce dall'inquadratura: non deve spostarla
+		if m.get_parent() is Skeleton3D or "ruota" in contenuto and contenuto.ruota.is_ancestor_of(m):
+			continue  # tubo e ruota non devono spostare il centro: conta il freno
 		var a := contenuto.global_transform.affine_inverse() * m.global_transform * m.get_aabb()
 		tutto = a if primo else tutto.merge(a)
 		primo = false
@@ -204,7 +215,7 @@ func _allontana(d: float) -> void:
 
 func _aggiorna_camera() -> void:
 	rotazione.y = clampf(rotazione.y, -1.5, 1.5)
-	distanza = clampf(distanza, 0.1, 1.2)
+	distanza = clampf(distanza, 0.07, 2.5)
 	perno.rotation = Vector3(-rotazione.y, rotazione.x, 0)
 	camera.position = Vector3(0, 0, distanza)
 	camera.h_offset = -distanza * 0.193  # lascia libero il pannello a sinistra
@@ -221,6 +232,10 @@ func _foto_da_riga_di_comando() -> void:
 			apri(a.trim_prefix("--vista="))
 		elif a.begins_with("--variante="):
 			mostra(a.trim_prefix("--variante="))
+		elif a.begins_with("--angolo="):  # giro,inclinazione in radianti
+			var g := a.trim_prefix("--angolo=").split_floats(",")
+			rotazione = Vector2(g[0], g[1])
+			_aggiorna_camera()
 		elif a == "--azione":
 			_azione()
 			if vista == "montati":

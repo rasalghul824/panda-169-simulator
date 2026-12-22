@@ -4,7 +4,8 @@ Simulatore didattico di meccanica: **una sola auto, la Fiat Panda (169) 1.2 8v**
 
 I pezzi nascono da script Blender in misure reali. Il gioco è in Godot 4.6.
 
-![Freno anteriore montato](docs/img/freno_ant_montato.png)
+![Ruota montata](docs/img/ruota_ant_montata.png)
+![Freno anteriore](docs/img/freno_ant_montato.png)
 
 ## Provare il gioco
 

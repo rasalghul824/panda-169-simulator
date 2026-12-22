@@ -1,0 +1,42 @@
+{
+  "id": "pneumatico_ant",
+  "nome": "Pneumatico 155/80 R13 79T",
+  "gruppo": "freni_anteriori",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 4,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "gomma con tele in acciaio e tessuto", "densita_kg_m3": 1180},
+  "massa_catalogo_kg": [6.2, 7.3],
+  "massa_catalogo_nota": "6,7 kg per questa misura; varia da marca a marca.",
+  "quote": {
+    "larghezza_nominale": {"valore": 155.0, "unita": "mm", "stato": "catalogo", "fonte": "libretto"},
+    "rapporto_h_s": {"valore": 80, "unita": "%", "stato": "catalogo", "fonte": "libretto"},
+    "diametro_calettamento": {"valore": 329.4, "unita": "mm", "stato": "catalogo", "fonte": "libretto"},
+    "diametro_esterno": {"valore": 578.0, "unita": "mm", "stato": "catalogo", "fonte": "libretto", "nota": "Calcolato dalla sigla: 330 + 2 x 155 x 0,80."},
+    "larghezza_gonfio": {"valore": 158.6, "unita": "mm", "stato": "stimato", "nota": "Una gomma da 155 su canale da 5 pollici supera di poco il nominale."},
+    "battistrada_minimo": {"valore": 1.6, "unita": "mm", "stato": "catalogo", "fonte": "libretto"},
+    "battistrada_nuovo": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Tipico di una gomma estiva nuova. Varia col modello."},
+    "scolpiture": {"valore": 4, "unita": "", "stato": "stimato", "nota": "Disegno inventato, non copia un prodotto reale."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/pneumatico_ant_nuovo.glb"},
+    "consumato": {"etichetta": "Finito", "modello": "res://modelli/pneumatico_ant_consumato.glb"},
+    "bordi": {"etichetta": "Bordi", "modello": "res://modelli/pneumatico_ant_bordi.glb"},
+    "centro": {"etichetta": "Centro", "modello": "res://modelli/pneumatico_ant_centro.glb"}
+  },
+  "ispezione": {
+    "invito": "Misura il battistrada al centro e ai bordi, poi confronta.",
+    "azione": "Misura con il profondimetro",
+    "nuovo": {"esito": 0, "testo": "8,0 mm ovunque. A freddo: 2,0 bar davanti e 1,8 dietro"},
+    "consumato": {"esito": 2, "testo": "1,5 mm: sotto il limite di 1,6. I tasselli indicatori sono a filo: sostituire"},
+    "bordi": {"esito": 1, "testo": "Centro 6,0 mm, bordi 1,8: ha girato sgonfia. Correggi la pressione e cambiala presto"},
+    "centro": {"esito": 1, "testo": "Bordi 6,0 mm, centro 1,8: ha girato troppo gonfia. Correggi la pressione e cambiala presto"}
+  },
+  "mostra": [["Larghezza", "larghezza_nominale"], ["Diametro", "diametro_esterno"], ["Battistrada nuovo", "battistrada_nuovo"], ["Minimo di legge", "battistrada_minimo"]],
+  "serraggi": {},
+  "montaggio": {"origine": "come cerchio_ant", "nota": "Pressioni dal libretto: 2,0 bar davanti e 1,8 dietro a medio carico, a gomma fredda."},
+  "fonti": {
+    "libretto": "https://aftersales.fiat.com/eLumData/IT/00/169_PANDA/00_169_PANDA_603.81.222_IT_01_07.07_L_LG/00_169_PANDA_603.81.222_IT_01_07.07_L_LG.pdf",
+    "peso_gomma": "https://www.wheel-size.com/size/fiat/panda/169-2003-2011/"
+  }
+}

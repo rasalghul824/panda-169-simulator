@@ -182,6 +182,22 @@ def maschio(raggio, passo, z0, z1, segmenti=48):
     return tornito("maschio", p + [(raggio, z), (raggio, z1), (0, z1)], segmenti)
 
 
+def lamiera(punti, spessore):
+    """Contorno chiuso (r, z) di una lamiera: linea data + la stessa spostata a sinistra del verso di percorrenza."""
+    n, sopra = len(punti), []
+    for i, (x, y) in enumerate(punti):
+        ns = []
+        for a, b in ((i - 1, i), (i, i + 1)):
+            if 0 <= a and b < n:
+                dx, dy = punti[b][0] - punti[a][0], punti[b][1] - punti[a][1]
+                m = math.hypot(dx, dy)
+                ns.append((-dy / m, dx / m))
+        nx, ny = sum(v[0] for v in ns), sum(v[1] for v in ns)
+        k = spessore * len(ns) / (nx * nx + ny * ny)
+        sopra.append((x + nx * k, y + ny * k))
+    return list(punti) + sopra[::-1]
+
+
 def rettangolo(x0, x1, y0, y1):
     return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
 
