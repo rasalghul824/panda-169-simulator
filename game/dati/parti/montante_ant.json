@@ -1,0 +1,55 @@
+{
+  "id": "montante_ant",
+  "nome": "Montante anteriore",
+  "gruppo": "sospensione_anteriore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "lato": "destro (il sinistro e' speculare)",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "ghisa sferoidale", "densita_kg_m3": 7100},
+  "quote": {
+    "diametro_sede_cuscinetto": {"valore": 66.0, "unita": "mm", "stato": "catalogo", "fonte": "skf", "nota": "Diametro esterno del cuscinetto: la sede vera e' piu' stretta di qualche centesimo, per il montaggio forzato."},
+    "diametro_gola_anello": {"valore": 69.0, "unita": "mm", "stato": "stimato", "nota": "Le tabelle DIN 472 danno 68 mm per fori da 65: per 66 si aggiunge 1 mm. Da misurare."},
+    "larghezza_gola_anello": {"valore": 2.65, "unita": "mm", "stato": "stimato", "nota": "DIN 472 per anelli da 2,5 mm. Da misurare."},
+    "diametro_battuta": {"valore": 59.0, "unita": "mm", "stato": "stimato", "nota": "Spalla lato ruota: tocca solo l'anello esterno del cuscinetto."},
+    "diametro_mozzetto": {"valore": 85.0, "unita": "mm", "stato": "stimato", "nota": "Esterno attorno al cuscinetto. Deve stare sotto i 90 mm lasciati liberi dal supporto pinza."},
+    "interasse_pinza": {"valore": 100.0, "unita": "mm", "stato": "da_foto", "fonte": "guida_cuscinetto", "nota": "Uguale a interasse_viti del supporto pinza."},
+    "distanza_pinza": {"valore": 43.0, "unita": "mm", "stato": "da_foto", "fonte": "guida_cuscinetto", "nota": "Dall'asse ruota alla retta dei due fori, +-4 mm. Uguale a raggio_viti_y del supporto."},
+    "diametro_foro_pinza": {"valore": 10.5, "unita": "mm", "stato": "stimato", "nota": "Foro liscio per la vite M10."},
+    "spessore_orecchie": {"valore": 12.5, "unita": "mm", "stato": "stimato", "nota": "Ricavato dalla vite del supporto: 24 mm, di cui 11,5 nel supporto."},
+    "interasse_bulloni": {"valore": 60.0, "unita": "mm", "stato": "da_foto", "fonte": "guida_ammortizzatore", "nota": "Quattro foto danno 55, 61, 62 e 66 mm prendendo a scala il tubo da 45 mm, il disco o il tubo freno."},
+    "altezza_bullone_superiore": {"valore": 165.0, "unita": "mm", "stato": "da_foto", "fonte": "guida_ammortizzatore", "nota": "Sopra l'asse ruota. In foto 167-170 mm, +-8: abbassato quanto basta per restare lontano dalla gomma."},
+    "rientro_bullone_superiore": {"valore": 84.0, "unita": "mm", "stato": "stimato", "nota": "Dalla faccia interna del disco verso il centro auto. Lascia 4 mm tra la staffa e la gomma."},
+    "inclinazione": {"valore": 8.0, "unita": "gradi", "stato": "stimato", "nota": "Inclinazione dell'ammortizzatore verso il centro auto. L'inclinazione in avanti o indietro (incidenza) non e' modellata."},
+    "spessore_linguetta": {"valore": 30.0, "unita": "mm", "stato": "da_foto", "fonte": "guida_cuscinetto", "nota": "Circa 32 mm nella foto della morsa (passo 41), prendendo a scala il cuscinetto."},
+    "diametro_foro_bulloni": {"valore": 10.2, "unita": "mm", "stato": "stimato", "nota": "Per bulloni M10."},
+    "braccio_sterzo": {"valore": 125.0, "unita": "mm", "stato": "da_foto", "fonte": "guida_cuscinetto", "nota": "Dall'asse ruota al foro della testina, all'indietro, con circa 15 mm di incertezza (passo 38)."},
+    "diametro_foro_testina": {"valore": 12.0, "unita": "mm", "stato": "stimato", "nota": "Diametro minore del foro conico. Dado chiave 17, quindi filetto probabile M10."},
+    "distanza_testa_sferica": {"valore": 82.0, "unita": "mm", "stato": "da_foto", "fonte": "guida_cuscinetto", "nota": "Dall'asse ruota al centro del morsetto, in basso: 78 e 83 mm in due foto."},
+    "diametro_testa_sferica": {"valore": 16.0, "unita": "mm", "stato": "stimato", "nota": "Perno della testa sferica nel morsetto. Da misurare."},
+    "diametro_foro_sensore": {"valore": 7.0, "unita": "mm", "stato": "da_foto", "fonte": "guida_cuscinetto", "nota": "Finestra da cui il sensore ABS legge l'anello magnetico del cuscinetto: 6-7 mm in foto."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/montante_ant_nuovo.glb"},
+    "arrugginito": {"etichetta": "Arrugginito", "modello": "res://modelli/montante_ant_arrugginito.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda la sede del cuscinetto, la gola dell'anello elastico e i fori.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Sede liscia, gola pulita, nessuna crepa: il cuscinetto entra dritto alla pressa"},
+    "arrugginito": {"esito": 1, "testo": "Ruggine nella sede e nella gola: spazzola prima di pressare. Se il cuscinetto vecchio girava nella sede, il montante si sostituisce"}
+  },
+  "mostra": [["Sede cuscinetto", "diametro_sede_cuscinetto"], ["Interasse bulloni", "interasse_bulloni"], ["Interasse pinza", "interasse_pinza"], ["Braccio sterzo", "braccio_sterzo"]],
+  "serraggi": {
+    "montante_ammortizzatore": {"valore": 75, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_cuscinetto", "nota": "Due bulloni, chiavi 15 e 17. Stesso valore nelle due guide Autodoc."},
+    "testa_sferica": {"valore": 32, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_cuscinetto", "nota": "Bullone del morsetto, chiavi 13 e 16."},
+    "testina_sterzo": {"valore": 40, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_cuscinetto", "nota": "Dado chiave 17."},
+    "sensore_abs": {"valore": 7, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_cuscinetto", "nota": "Esagono incassato 5. Un'altra guida riporta 4 Nm."}
+  },
+  "montaggio": {"origine": "asse ruota, faccia interna del disco nuovo", "lato_ruota": "+Y", "alto_godot": "-X", "avanti_godot": "-Z", "smontare_prima": ["disco_freno_ant", "bullone_montante_ant"], "nota": "Per toglierlo davvero servono anche dado della semiasse, testina e testa sferica, ancora da modellare."},
+  "fonti": {
+    "guida_cuscinetto": "https://club.autodoc.co.uk/manuals/how-to-change-front-wheel-bearing-on-fiat-panda-169-replacement-guide-10248",
+    "guida_ammortizzatore": "https://club.auto-doc.it/manuals/come-cambiare-ammortizzatore-a-molla-della-parte-anteriore-su-fiat-panda-169-guida-alla-sostituzione-10124",
+    "skf": "https://www.autodoc.de/autoteile/radnabe-10678/fiat/panda/panda-169/17628-1-2"
+  }
+}

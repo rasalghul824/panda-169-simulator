@@ -39,7 +39,7 @@
   "serraggi": {
     "tubo_su_pinza": {"valore": 15, "unita": "Nm", "stato": "da_confermare", "nota": "Valore tipico dei raccordi M10x1, non trovato per questa auto: usare il manuale d'officina."}
   },
-  "montaggio": {"origine": "punta del raccordo maschio", "asse_godot": "+Y", "nota": "Nella guida il gommino si sgancia da una staffa sull'ammortizzatore. Staffa e attacco alla scocca non sono ancora modellati: le posizioni nel gioco sono provvisorie."},
+  "montaggio": {"origine": "punta del raccordo maschio", "asse_godot": "+Y", "nota": "Il gommino sta nella linguetta dell'ammortizzatore (scheda ammortizzatore_ant). L'attacco alla scocca non e' ancora modellato: la sua posizione nel gioco e' provvisoria."},
   "fonti": {
     "ridex": "https://www.auto-doc.at/ridex/13631602",
     "abs": "https://www.auto-doc.at/abs/7795650",

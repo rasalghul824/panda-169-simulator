@@ -3,6 +3,7 @@ extends SceneTree
 
 var errori := 0
 var prove := 0
+var _triangoli := {}  ## Mesh gia' convertite in mm.
 
 
 func verifica(ok: bool, nome: String) -> void:
@@ -38,6 +39,15 @@ func _esegui() -> void:
 	_prova_modelli(Parte.carica("vite_disco_ant"), Vector3(0, 19, 0), 1)
 	_prova_modelli(Parte.carica("raccordo_tubo_freno_ant"), Vector3(0, 60, 0), 2)
 
+	_prova_modelli(Parte.carica("montante_ant"), Vector3.ZERO, 2)
+	_prova_modelli(Parte.carica("anello_cuscinetto_ant"), Vector3(0, 2.5, 68.8), 1)
+	_prova_modelli(Parte.carica("bullone_montante_ant"), Vector3(0, 62, 0), 1)
+	_prova_modelli(Parte.carica("dado_montante_ant"), Vector3(0, 10, 0), 1)
+	for v in [["nuovo", 542.0], ["trasudante", 542.0], ["scarico", 383.0]]:
+		var n := Parte.carica("ammortizzatore_ant").modello(v[0])
+		verifica(absf(_mesh(n).get_aabb().size.y * 1000.0 - v[1]) < 0.05 and _mesh(n).mesh.get_surface_count() == 3, "ammortizzatore %s: lungo %.0f mm" % v)
+		n.free()
+
 	var E := Diagnosi.Esito
 	var d := func(mm): return Diagnosi.usura(mm, 11.0, 9.2)
 	verifica(d.call(11.0) == E.OK and d.call(9.5) == E.ATTENZIONE, "disco: 11,0 utilizzabile, 9,5 vicino al limite")
@@ -64,6 +74,7 @@ func _esegui() -> void:
 		verifica(inf.distance_to(Vector3(60.5, 26.9, -122)) < 0.01 and absf(f.molletta.position.y * 1000.0 - 25.3) < 0.01, "  perno inferiore e coppiglia in sede")
 		var h: float = f.get_node("Mozzo").position.y
 		verifica(absf(h - 0.033) < 0.00001 and absf(f.viti_disco[0].position.y - 0.04) < 0.00001, "  mozzo contro il disco, viti in sede")
+		_prova_sospensione(f)
 		f.viti_tolte = 1.0
 		verifica(absf(f.viti[0].rotation.y + TAU * 9.2) < 0.01, "  la vite si svita in senso antiorario, 9,2 giri")
 		f.queue_free()
@@ -82,6 +93,8 @@ func _esegui() -> void:
 			["vite_supporto_ant", 0, "55 Nm", "manuale"], ["coppiglia_pinza_ant", 0, "riutilizzabile", "sostituirla"],
 			["tubo_freno_ant", 1, "Crepe", "entrambi"], ["tubo_freno_ant", 2, "spugnoso", "Non guidare"], ["cerchio_ant", 1, "perde aria", "Smontare"], ["cerchio_ant", 2, "buca", "sostituisce"], ["pneumatico_ant", 1, "1,6", "sostituire"], ["pneumatico_ant", 2, "sgonfia", "bordi"],
 			["pneumatico_ant", 3, "gonfia", "centro"], ["bullone_ruota", 0, "Non ingrassare", "libretto"], ["mozzo_ant", 1, "vibra", "oscillazione"], ["cuscinetto_ruota_ant", 1, "Ronza", "sostituisce"], ["cuscinetto_ruota_ant", 2, "Due corone", "Pressare"],
+			["montante_ant", 1, "gola", "si sostituisce"], ["anello_cuscinetto_ant", 0, "sensore ABS", "uscire"], ["ammortizzatore_ant", 0, "gas", "Asciutto"],
+			["ammortizzatore_ant", 1, "tenuta", "entrambi"], ["ammortizzatore_ant", 2, "rimbalza", "entrambi"], ["bullone_montante_ant", 0, "75 Nm", "manuale"], ["dado_montante_ant", 0, "autobloccante", "a mano"],
 			["vite_spina_disco_ant", 0, "guida", "allineati"], ["vite_disco_ant", 0, "bulloni", "Poca coppia"], ["raccordo_tubo_freno_ant", 1, "chiave per raccordi", "Sbloccante"]]:
 		_premi_vista(visore, caso[0])
 		visore.get_node("%Varianti").get_child(caso[1]).pressed.emit()
@@ -89,7 +102,8 @@ func _esegui() -> void:
 		verifica(caso[2] in visore.esito.text and caso[3] in visore.esito.text, "pulsanti: %s, stato %d" % [caso[0], caso[1]])
 	_premi_vista(visore, "montati")
 	# Ordine reale: ogni pezzo si toglie solo dopo quelli che lo bloccano, e si rimonta al contrario.
-	var ordine := ["bulloni_tolti", "ruota_tolta", "coppiglia_tolta", "perno_tolto", "apertura", "scostamento", "viti_tolte", "supporto_tolto", "viti_disco_tolte", "disco_tolto"]
+	var ordine := ["bulloni_tolti", "ruota_tolta", "coppiglia_tolta", "perno_tolto", "apertura", "scostamento", "viti_tolte", "tubo_sganciato", "supporto_tolto", "viti_disco_tolte", "disco_tolto",
+			"bulloni_montante_tolti", "ammortizzatore_tolto"]
 	for giro in [[ordine, 1.0], [ordine.duplicate(), 0.0]]:
 		if giro[1] == 0.0:
 			giro[0].reverse()
@@ -118,14 +132,17 @@ func _prova_tubo(stato: Array) -> void:
 	var pinza := f.cerniera.get_node("Pinza") as Node3D
 	var peggio := {"lunghezza": 0.0, "tensione": 0.0, "raggio": INF, "attacco": 0.0}
 	var urti := {}
-	for i in 41:
-		f.apertura = minf(i / 20.0, 1.0)
-		f.supporto_tolto = maxf(i / 20.0 - 1.0, 0.0)
+	for i in 81:  # stesso ordine del gioco: apri la pinza, sgancia il tubo, sposta il supporto, togli l'ammortizzatore
+		f.apertura = clampf(i / 20.0, 0.0, 1.0)
+		f.tubo_sganciato = clampf(i / 20.0 - 1.0, 0.0, 1.0)
+		f.supporto_tolto = clampf(i / 20.0 - 2.0, 0.0, 1.0)
+		f.disco_tolto = 1.0 if i > 60 else 0.0
+		f.ammortizzatore_tolto = clampf(i / 20.0 - 3.0, 0.0, 1.0)
 		peggio.lunghezza = maxf(peggio.lunghezza, absf(t.lunghezza() - 465.0))
 		peggio.tensione = maxf(peggio.tensione, t.tensione)
 		peggio.raggio = minf(peggio.raggio, t.raggio_minimo())
 		peggio.attacco = maxf(peggio.attacco, (pinza.global_transform * (FrenoAnteriore.ATTACCO / 1000.0)).distance_to(t.punti[0] / 1000.0) * 1000.0)
-		for n: Node3D in [pinza, f.gruppo.get_node("Supporto"), f.gruppo.get_node("Perno"), f.corpo]:
+		for n: Node3D in [pinza, f.gruppo.get_node("Supporto"), f.gruppo.get_node("Perno"), f.corpo, f.get_node("Montante"), f.gamba]:
 			if _tocca(t, n):
 				urti[n.name] = urti.get(n.name, []) + [i]
 	var chi := "tubo %s: " % stato[0]
@@ -133,30 +150,58 @@ func _prova_tubo(stato: Array) -> void:
 	verifica(peggio.tensione < 0.95, chi + "mai teso, massimo %.2f" % peggio.tensione)
 	verifica(peggio.raggio >= f.tubo.quota("raggio_minimo_curva"), chi + "curva piu' stretta %.0f mm" % peggio.raggio)
 	verifica(peggio.attacco < 0.01, chi + "resta avvitato alla pinza")
-	f.apertura = 0.0
-	f.supporto_tolto = 0.0
+	for p in ["apertura", "tubo_sganciato", "supporto_tolto", "disco_tolto", "ammortizzatore_tolto"]:
+		f.set(p, 0.0)
+	verifica(_tocca(t, f.gamba, 0.0, 2.5, true), chi + "la prova dei contatti funziona: il gommino sta davvero nella staffa")
 	verifica(not _tocca(t, f.ruota.get_node("Cerchio")) and not _tocca(t, f.ruota.get_node("Pneumatico")), chi + "non tocca la ruota montata")
-	verifica(urti.is_empty(), chi + "non tocca pinza, supporto, perno e disco %s" % urti)
+	verifica(urti.is_empty(), chi + "non tocca pinza, supporto, perno, disco, montante e ammortizzatore %s" % urti)
 	f.queue_free()
 	await process_frame
 
 
-## Vero se la superficie del tubo, dal raccordo in poi, attraversa la mesh.
-func _tocca(t: TuboFlessibile, n: Node3D) -> bool:
+## Vero se la superficie del tubo, dal raccordo in poi, attraversa la mesh. Tutto in mm: in metri i segmenti sono
+## troppo corti e TriangleMesh non vede nessun contatto. Il gommino si salta, perche' tocca la staffa di proposito.
+func _tocca(t: TuboFlessibile, n: Node3D, aria := 0.0, mezzo_gommino := 8.0, solo_gommino := false) -> bool:
 	var m := _mesh(n)
-	var tri := m.mesh.generate_triangle_mesh()
+	if not _triangoli.has(m.mesh):
+		var facce := m.mesh.get_faces()
+		for i in facce.size():
+			facce[i] *= 1000.0
+		_triangoli[m.mesh] = TriangleMesh.new()
+		_triangoli[m.mesh].create_from_faces(facce)
+	var tri: TriangleMesh = _triangoli[m.mesh]
 	var inv := m.global_transform.affine_inverse()
+	inv.origin *= 1000.0
+	var g := t._g
 	for i in range(3, t.punti.size() - 1):
+		var s := (i + 0.5) * TuboFlessibile.PASSO
+		if (absf(s - g) < mezzo_gommino) != solo_gommino:
+			continue
 		var a := t.punti[i]
 		var b := t.punti[i + 1]
 		var y := (b - a).normalized()
 		var x := y.cross(Vector3.UP if absf(y.y) < 0.9 else Vector3.RIGHT).normalized()
-		var r := 9.0 if i * TuboFlessibile.PASSO < 40 or i * TuboFlessibile.PASSO > 336 else 6.0
+		var r := aria + (12.0 if solo_gommino else 9.0 if s < 40 or s > 336 else 6.0)
 		for k in 12:
 			var fuori := x.rotated(y, TAU * k / 12.0) * r
-			if not tri.intersect_segment(inv * ((a + fuori) / 1000.0), inv * ((b + fuori) / 1000.0)).is_empty():
+			if not tri.intersect_segment(inv * (a + fuori), inv * (b + fuori)).is_empty():
 				return true
 	return false
+
+
+## Montante, cuscinetto e ammortizzatore al loro posto, e bulloni che escono nel verso giusto.
+func _prova_sospensione(f: FrenoAnteriore) -> void:
+	var q := f.montante
+	var alto := Vector3(-q.quota("altezza_bullone_superiore"), -q.quota("rientro_bullone_superiore"), 0)
+	var b0: Vector3 = f.bulloni_montante[0].position * 1000.0
+	var b1: Vector3 = f.bulloni_montante[1].position * 1000.0
+	verifica(Vector2(b0.x, b0.y).distance_to(Vector2(alto.x, alto.y)) < 0.01 and absf(b0.distance_to(b1) - q.quota("interasse_bulloni")) < 0.01, "  bulloni nei fori del montante")
+	var a: Node3D = f.get_node("Anello")
+	verifica(absf(a.position.y * 1000.0 + 16.3) < 0.01, "  anello elastico contro il cuscinetto, dal lato interno")
+	verifica(f.gamba.basis.y.x < -0.95 and f.gamba.basis.y.y < 0.0, "  ammortizzatore verso l'alto e inclinato verso il centro auto")
+	f.bulloni_montante_tolti = 1.0
+	verifica(f.bulloni_montante[0].position.z < b0.z / 1000.0 - 0.07 and f.dadi_montante[0].position.z > 0.06, "  bulloni in avanti, dadi all'indietro")
+	f.bulloni_montante_tolti = 0.0
 
 
 func _mesh(n: Node3D) -> MeshInstance3D:

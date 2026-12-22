@@ -21,7 +21,12 @@ const PEZZI := {
 	"cerchio_ant": ["Cerchio", 0.62, Vector2(0.4, 0.8)],
 	"pneumatico_ant": ["Gomma", 0.95, Vector2(0.55, 0.55)],
 	"bullone_ruota": ["Bullone", 0.13, Vector2(0.6, 0.35)],
-	"montati": ["Montati", 0.76, Vector2(2.75, 0.45)],
+	"montante_ant": ["Montante", 0.48, Vector2(2.6, 0.6)],
+	"anello_cuscinetto_ant": ["Anello", 0.15, Vector2(0.6, 0.8)],
+	"ammortizzatore_ant": ["Ammortizz.", 0.85, Vector2(0.7, 0.3)],
+	"bullone_montante_ant": ["Bull. mont.", 0.13, Vector2(0.6, 0.35)],
+	"dado_montante_ant": ["Dado mont.", 0.06, Vector2(0.6, 0.6)],
+	"montati": ["Montati", 0.76, Vector2(0.55, 0.2)],
 }
 ## Sequenza di smontaggio: testo del pulsante, proprieta' animata, valore finale, spiegazione.
 const PASSI := [
@@ -32,12 +37,18 @@ const PASSI := [
 	["Apri la pinza", "apertura", 1.0, "Niente la blocca più: ruota verso l'alto sul perno di guida."],
 	["Estrai le pastiglie", "scostamento", 1.0, "Da ora non premere il pedale: il pistoncino può uscire."],
 	["Svita il supporto", "viti_tolte", 1.0, "Per le sole pastiglie basta così. Per il disco si toglie anche il supporto: due viti, chiave 18."],
+	["Sgancia il tubo", "tubo_sganciato", 1.0, "Sfila il gommino dalla staffa dell'ammortizzatore: se resta lì, spostando la pinza il tubo tira."],
 	["Togli il supporto", "supporto_tolto", 1.0, "Il tubo resta collegato: lega la pinza con un filo, non deve pendere dal tubo."],
 	["Svita il disco", "viti_disco_tolte", 1.0, "Pinza legata, tubo senza tensione. Ora le due viti del disco: chiave 12, e una ha la spina che guida il cerchio."],
 	["Sfila il disco", "disco_tolto", 1.0, "Se è incollato dalla ruggine, colpi di mazzuolo di gomma sulla campana."],
+	["Svita il montante", "bulloni_montante_tolti", 1.0, "Spazzola e sbloccante, poi due bulloni: 15 sulla testa, 17 sul dado. Il disco poteva anche restare."],
+	["Togli l'ammortizz.", "ammortizzatore_tolto", 1.0, "Mai il dado centrale in alto: la molla è compressa! Si svita quello che fissa il supporto alla scocca. Lega il montante."],
+	["Rimonta l'ammortizz.", "ammortizzatore_tolto", 0.0, "La linguetta del montante va tra le due ali della staffa. Si cambiano sempre in coppia, destro e sinistro."],
+	["Avvita il montante", "bulloni_montante_tolti", 0.0, "Infila i bulloni a mano, poi dinamometrica: 75 Nm, da confermare. Alla fine controlla la convergenza."],
 	["Rimonta il disco", "disco_tolto", 0.0, "Mozzo scoperto. Spazzola la faccia: con la ruggine il disco appoggia storto e il pedale vibra."],
 	["Avvita il disco", "viti_disco_tolte", 0.0, "Poca coppia: le fonti danno da 8 a 12 Nm, da confermare sul manuale."],
 	["Rimonta il supporto", "supporto_tolto", 0.0, "Disco sgrassato con pulitore freni. Pulisci anche le guide del supporto."],
+	["Aggancia il tubo", "tubo_sganciato", 0.0, "Gommino ben dentro la staffa e tubo senza torsioni: non deve toccare la gomma."],
 	["Avvita il supporto", "viti_tolte", 0.0, "Imbocca le viti a mano, poi dinamometrica: 55 Nm, da confermare sul manuale."],
 	["Rimetti le pastiglie", "scostamento", 0.0, "Se monti pastiglie nuove, prima fai rientrare il pistoncino."],
 	["Chiudi la pinza", "apertura", 0.0, "Pastiglie in sede, con la guarnizione verso il disco."],
@@ -80,8 +91,8 @@ func apri(nome: String) -> void:
 		b.button_pressed = b.get_meta("vista") == nome
 	if nome == "montati":
 		parte = null
-		%Titolo.text = "Ruota e freno"
-		%Info.text = "Lato sinistro, con ruota.\n\nIl pistoncino spinge la pastiglia interna, le dita della pinza tirano quella esterna.\n\nIl tubo segue la pinza. Montante e staffe del tubo arriveranno con le sospensioni."
+		%Titolo.text = "Ruota, freno e montante"
+		%Info.text = "Lato destro: la pinza sta davanti all'asse.\n\nIl montante porta cuscinetto, mozzo e pinza. Due bulloni lo fissano all'ammortizzatore, che lo tiene dritto.\n\nMancano molla, supporto superiore e semiasse."
 		_pulsanti({"nuovi": "Nuovi", "usurati": "Usurati"})
 		mostra("nuovi")
 		return
@@ -118,6 +129,7 @@ func mostra(nome: String) -> void:
 			freno.monta("nuovo", "nuova")
 		else:
 			freno.monta("usurato", "usurata", "usata")
+		freno.basis = Basis(Vector3.DOWN, Vector3.BACK, Vector3.LEFT)  # in piedi come sull'auto: alto = +Y, ruota verso chi guarda
 		contenuto = freno
 		passo = 0
 	else:
@@ -143,6 +155,8 @@ func _azione() -> void:
 		create_tween().set_trans(Tween.TRANS_CUBIC).tween_property(contenuto, p[1], p[2], 0.9)
 		if p[1] == "ruota_tolta":
 			create_tween().set_trans(Tween.TRANS_CUBIC).tween_method(_allontana, distanza, distanza / 1.75 if p[2] == 1.0 else distanza * 1.75, 0.9)
+		if p[1] == "ammortizzatore_tolto":
+			create_tween().set_trans(Tween.TRANS_CUBIC).tween_method(_allontana, distanza, distanza * (1.5 if p[2] == 1.0 else 1 / 1.5), 0.9)
 		if p[1] == "supporto_tolto":  # arretra per tenere tutto nell'inquadratura
 			create_tween().set_trans(Tween.TRANS_CUBIC).tween_method(_allontana, distanza, distanza * (1.25 if p[2] == 1.0 else 1 / 1.25), 0.9)
 		passo = (passo + 1) % PASSI.size()
@@ -186,12 +200,12 @@ func _centra() -> void:
 	var tutto := AABB()
 	var primo := true
 	for m: MeshInstance3D in contenuto.find_children("*", "MeshInstance3D", true, false) + ([contenuto] if contenuto is MeshInstance3D else []):
-		if m.get_parent() is Skeleton3D or "ruota" in contenuto and contenuto.ruota.is_ancestor_of(m):
-			continue  # tubo e ruota non devono spostare il centro: conta il freno
+		if m.get_parent() is Skeleton3D or "ruota" in contenuto and (contenuto.ruota.is_ancestor_of(m) or contenuto.gamba.is_ancestor_of(m) or contenuto.gamba == m):
+			continue  # tubo, ruota e ammortizzatore non devono spostare il centro: conta il freno
 		var a := contenuto.global_transform.affine_inverse() * m.global_transform * m.get_aabb()
 		tutto = a if primo else tutto.merge(a)
 		primo = false
-	contenuto.position = -tutto.get_center()
+	contenuto.position = -(contenuto.basis * tutto.get_center())
 
 
 func _unhandled_input(evento: InputEvent) -> void:

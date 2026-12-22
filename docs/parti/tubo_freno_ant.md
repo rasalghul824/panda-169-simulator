@@ -16,12 +16,12 @@ se la pinza si allontana troppo la `tensione` arriva a 1, cioe' il tubo tira.
 
 - Lunghezza, chiavi, diametri e filetti misurati sul GLB. Massa 0,153 kg contro 0,13-0,15 di catalogo.
 - Filetto maschio in presa nella pinza, raccordo in presa nella femmina, senza compenetrazioni.
-- In tutta la sequenza: lunghezza entro 1 mm, mai teso (massimo 0,93), curva piu' stretta 44 mm, nessun contatto con pinza, supporto, perno e disco.
+- In tutta la sequenza: lunghezza entro 1 mm, mai teso (massimo 0,93), curva piu' stretta 37 mm, nessun contatto con freno, montante, ammortizzatore e ruota. Prima del montante la prova dei contatti era sempre positiva per un errore: vedi `montante_ant.md`.
 
 ## Da verificare
 
 - Lunghezza: 465 mm per alcuni marchi, 440-442 per altri, con lo stesso codice OEM. Forse cambia il modo di misurare.
-- **Posizione del gommino e dell'attacco alla scocca: provvisorie**, scelte per piegare bene il tubo. Si rifanno con montante e staffe.
+- Gommino ora sulla linguetta dell'ammortizzatore. **Attacco alla scocca ancora provvisorio**: si rifa' con la staffa.
 - Coppia sulla pinza: 15 Nm e' solo un valore tipico dei raccordi M10x1, non un dato di questa auto.
 
 ## Lezioni apprese

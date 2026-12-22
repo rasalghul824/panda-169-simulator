@@ -1,0 +1,29 @@
+{
+  "id": "anello_cuscinetto_ant",
+  "nome": "Anello elastico cuscinetto",
+  "gruppo": "sospensione_anteriore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": ["compreso nel kit SKF VKBA 3577"]},
+  "materiale": {"nome": "acciaio per molle", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_esterno": {"valore": 68.8, "unita": "mm", "stato": "stimato", "nota": "Dentro la gola da 69 mm. Libero e' piu' largo: circa 70 mm."},
+    "diametro_interno": {"valore": 60.8, "unita": "mm", "stato": "da_foto", "fonte": "guida_cuscinetto", "nota": "Fascia di circa 4 mm: copre solo l'anello esterno del cuscinetto (passo 42)."},
+    "spessore": {"valore": 2.5, "unita": "mm", "stato": "stimato", "nota": "DIN 472 per fori da 66 mm. Da misurare."},
+    "apertura": {"valore": 14.0, "unita": "mm", "stato": "da_foto", "fonte": "guida_cuscinetto", "nota": "Luce tra le punte, vicino al foro del sensore. In foto non si vedono i fori per la pinza: si toglie con due cacciaviti."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/anello_cuscinetto_ant_nuovo.glb"}
+  },
+  "ispezione": {
+    "invito": "Controlla che sia piano e che scatti in tutta la gola.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Impedisce al cuscinetto di uscire verso il centro auto. Montane uno nuovo col cuscinetto e lascia l'apertura verso il sensore ABS"}
+  },
+  "mostra": [["Esterno", "diametro_esterno"], ["Spessore", "spessore"], ["Apertura", "apertura"]],
+  "serraggi": {},
+  "montaggio": {"origine": "centro dello spessore", "apertura": "verso il foro del sensore, in alto e indietro", "smontare_prima": ["montante_ant", "mozzo_ant"]},
+  "fonti": {
+    "guida_cuscinetto": "https://club.autodoc.co.uk/manuals/how-to-change-front-wheel-bearing-on-fiat-panda-169-replacement-guide-10248"
+  }
+}

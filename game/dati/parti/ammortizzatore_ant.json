@@ -1,0 +1,61 @@
+{
+  "id": "ammortizzatore_ant",
+  "nome": "Ammortizzatore anteriore",
+  "gruppo": "sospensione_anteriore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "lato": "destro (il sinistro e' speculare)",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": ["Monroe 16381", "Ridex 854S2102", "TRW JGM5967SR"]},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "massa_catalogo_kg": [3.6, 3.6],
+  "massa_catalogo_nota": "Monroe 16381, compreso olio e parti interne. Il modello e' pieno: nei test la massa si ricostruisce dagli spessori dei tubi.",
+  "quote": {
+    "lunghezza_estesa": {"valore": 542.0, "unita": "mm", "stato": "catalogo", "fonte": "ridex", "nota": "541 mm Monroe, 542 Ridex e Stark, 544 TRW."},
+    "lunghezza_compressa": {"valore": 383.0, "unita": "mm", "stato": "catalogo", "fonte": "ridex", "nota": "384 mm Monroe, 383 Ridex e Stark. TRW riporta 365."},
+    "diametro_corpo": {"valore": 45.0, "unita": "mm", "stato": "catalogo", "fonte": "ridex"},
+    "diametro_stelo": {"valore": 20.0, "unita": "mm", "stato": "catalogo", "fonte": "ridex"},
+    "diametro_filetto": {"valore": 12.0, "unita": "mm", "stato": "catalogo", "fonte": "ridex", "nota": "M12x1,25"},
+    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "catalogo", "fonte": "ridex"},
+    "lunghezza_filetto": {"valore": 45.0, "unita": "mm", "stato": "da_foto", "fonte": "guida", "nota": "Codolo piu' stretto in cima allo stelo, con esagono incassato (passo 31)."},
+    "lunghezza_corpo": {"valore": 330.0, "unita": "mm", "stato": "da_foto", "fonte": "guida", "nota": "Dal fondo della staffa al cappello: a stelo esteso ne escono circa 210 mm (passo 31)."},
+    "diametro_cappello": {"valore": 52.0, "unita": "mm", "stato": "da_foto", "fonte": "guida"},
+    "altezza_cappello": {"valore": 20.0, "unita": "mm", "stato": "da_foto", "fonte": "guida"},
+    "interasse_bulloni": {"valore": 60.0, "unita": "mm", "stato": "da_foto", "fonte": "guida", "nota": "Uguale al montante."},
+    "distanza_bulloni": {"valore": 40.0, "unita": "mm", "stato": "stimato", "nota": "Dall'asse dell'ammortizzatore ai bulloni. In foto circa 46 mm, ridotta per restare lontano dalla gomma."},
+    "diametro_foro_bulloni": {"valore": 10.2, "unita": "mm", "stato": "stimato", "nota": "Per bulloni M10."},
+    "luce_staffa": {"valore": 30.4, "unita": "mm", "stato": "stimato", "nota": "Linguetta del montante piu' 0,4 mm."},
+    "spessore_staffa": {"valore": 3.0, "unita": "mm", "stato": "stimato", "nota": "Lamiera stampata."},
+    "altezza_staffa": {"valore": 98.0, "unita": "mm", "stato": "da_foto", "fonte": "guida", "nota": "99 mm in foto (passo 44)."},
+    "diametro_piattello": {"valore": 148.0, "unita": "mm", "stato": "da_foto", "fonte": "guida", "nota": "Circa 144 mm; la molla da catalogo ha diametro 150."},
+    "eccentricita_piattello": {"valore": 28.0, "unita": "mm", "stato": "da_foto", "fonte": "guida", "nota": "Il centro della molla non e' sull'asse dello stelo: 28-30 mm in due foto. Riduce l'attrito dello stelo."},
+    "distanza_piattello": {"valore": 95.0, "unita": "mm", "stato": "da_foto", "fonte": "guida", "nota": "Dal cappello al piattello."},
+    "distanza_attacco_barra": {"valore": 150.0, "unita": "mm", "stato": "da_foto", "fonte": "guida", "nota": "Dal cappello al foro del tirante della barra stabilizzatrice (passo 13)."},
+    "gommino_x": {"valore": 39.3, "unita": "mm", "stato": "stimato", "nota": "Centro del gommino del tubo freno, dall'asse verso la ruota. Le quote del gommino nascono dal percorso del tubo: cercate perche' non tiri, non si pieghi troppo e non tocchi nulla. In foto la linguetta sta piu' indietro."},
+    "gommino_y": {"valore": 29.9, "unita": "mm", "stato": "stimato", "nota": "Dal bullone superiore verso l'alto. Vedi gommino_x."},
+    "gommino_avanti": {"valore": 11.6, "unita": "mm", "stato": "stimato", "nota": "Dall'asse verso la parte anteriore dell'auto. Vedi gommino_x."},
+    "gommino_angolo": {"valore": 14.0, "unita": "gradi", "stato": "stimato", "nota": "Il tubo esce all'indietro e piega verso la ruota di questo angolo."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/ammortizzatore_ant_nuovo.glb"},
+    "trasudante": {"etichetta": "Perde olio", "modello": "res://modelli/ammortizzatore_ant_trasudante.glb"},
+    "scarico": {"etichetta": "Scarico", "modello": "res://modelli/ammortizzatore_ant_scarico.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda se lo stelo e il tubo sono bagnati d'olio, poi premi lo stelo e lascialo tornare.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Asciutto. Lo stelo rientra con sforzo costante e torna fuori da solo, spinto dal gas"},
+    "trasudante": {"esito": 2, "testo": "Olio sul tubo: la tenuta dello stelo ha ceduto. Un velo è normale, colature no. Sostituire entrambi quelli dell'asse"},
+    "scarico": {"esito": 2, "testo": "Lo stelo resta dentro: gas finito. L'auto rimbalza e frena in più spazio. Sostituire entrambi quelli dell'asse"}
+  },
+  "mostra": [["Esteso", "lunghezza_estesa"], ["Compresso", "lunghezza_compressa"], ["Stelo", "diametro_stelo"], ["Corpo", "diametro_corpo"]],
+  "serraggi": {
+    "montante_ammortizzatore": {"valore": 75, "unita": "Nm", "stato": "da_confermare", "fonte": "guida", "nota": "Due bulloni, chiavi 15 e 17."},
+    "dado_stelo": {"valore": 45, "unita": "Nm", "stato": "da_confermare", "fonte": "guida", "nota": "Dado chiave 27, stelo tenuto con esagono incassato. Solo con la molla nel compressore. La guida indica l'esagono 7 per svitare e 6 per serrare: provarlo prima."},
+    "tirante_barra": {"valore": 23, "unita": "Nm", "stato": "da_confermare", "fonte": "guida", "nota": "Chiavi 16 ed esagono incassato 6."}
+  },
+  "montaggio": {"origine": "asse dello stelo, all'altezza del bullone superiore", "alto_godot": "+Y", "lato_ruota_godot": "+X", "indietro_godot": "+Z", "smontare_prima": ["ruota_ant", "bullone_montante_ant"], "nota": "Molla, cuffia, tampone e supporto superiore sono il prossimo componente."},
+  "fonti": {
+    "ridex": "https://www.auto-doc.it/pezzi-di-ricambio/ammortizzatore-10221/fiat/panda/panda-169/17628-1-2-169-axb11-169-axb1a",
+    "guida": "https://club.auto-doc.it/manuals/come-cambiare-ammortizzatore-a-molla-della-parte-anteriore-su-fiat-panda-169-guida-alla-sostituzione-10124"
+  }
+}

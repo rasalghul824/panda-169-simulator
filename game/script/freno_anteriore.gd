@@ -1,6 +1,7 @@
 class_name FrenoAnteriore
 extends Node3D
-## Freno anteriore sinistro. Origine: asse ruota, faccia interna del disco nuovo. +Y = lato ruota.
+## Ruota anteriore: freno, montante e ammortizzatore. Origine: asse ruota, faccia interna del disco nuovo.
+## +Y = lato ruota, -X = alto, -Z = avanti. Con la pinza davanti all'asse e' il lato DESTRO dell'auto (vedi docs/STATO.md).
 ## La pinza e' flottante: le dita seguono la pastiglia esterna, il pistoncino quella interna.
 
 const CORSA := 0.05          ## Scostamento della pastiglia esterna.
@@ -8,6 +9,7 @@ const FUORI_GUIDE := -0.024  ## Dorso della pastiglia interna quando le ali sono
 const APERTURA := 75.0       ## Gradi di rotazione della pinza aperta.
 const PUNTA_PERNO := -0.003  ## Punta del perno di guida, avvitato nel supporto.
 const LEGATA := Vector3(-0.032, 0, -0.074)  ## Spostamento che libera il disco senza tendere il tubo.
+const STACCO := 0.0009  ## Prima il supporto si stacca dalle orecchie del montante: ha 1,5 mm di gioco dal disco.
 ## Ruota: i bulloni iniziano il cono a questa distanza dalla faccia del cerchio (mm); poi escono con la ruota.
 const CONO_BULLONE := 2.92
 const RUOTA_FUORI := 0.3
@@ -19,10 +21,13 @@ const PASSO_VITE := 0.00125
 ## Attacco del tubo nella pinza (sistema della pinza, mm) e fissaggi del tubo (sistema disco, mm).
 const ATTACCO := Vector3(-25.17, -62.75, -6.0)
 const VERSO_ATTACCO := Vector3(-0.8662, -0.4997, 0.0)
-const GOMMINO := Vector3(-225, -132, -88)        ## Provvisorio: la staffa e' sul montante, ancora da fare.
-const VERSO_GOMMINO := Vector3(-0.916, 0, -0.401)
-const SCOCCA := Vector3(-390, -260, -160)         ## Provvisorio: staffa della scocca, ancora da fare.
-const VERSO_SCOCCA := Vector3(-0.266, -0.959, -0.1)
+const SCOCCA := Vector3(-266, -198, 83)           ## Provvisorio: staffa della scocca, ancora da fare.
+const VERSO_SCOCCA := Vector3(-0.91, -0.39, -0.13)
+const LIBERO := Vector3(-203, -98, -26)  ## Gommino sganciato: davanti all'ammortizzatore, senza toccarlo (mm).
+const VERSO_LIBERO := Vector3(-0.26, 0.48, 0.84)
+const SEGUE := 0.5  ## Quanto il gommino libero segue la pinza che si sposta.
+const ANGOLO_SENSORE := 60.0       ## Dall'indietro verso l'alto: li' si apre l'anello elastico.
+const AMMORTIZZATORE_FUORI := [Vector3.ZERO, Vector3(-0.06, 0, 0), Vector3(-0.06, 0.13, 0)]  ## Lungo i suoi assi: esce dal montante, poi sale.
 const AVVITATO := 9.1  ## mm di raccordo dentro la femmina.
 const FILETTO_IN_PRESA := 0.0115
 
@@ -40,6 +45,19 @@ var cuscinetto := Parte.carica("cuscinetto_ruota_ant")
 var vite_spina := Parte.carica("vite_spina_disco_ant")
 var vite_corta := Parte.carica("vite_disco_ant")
 
+var montante := Parte.carica("montante_ant")
+var anello := Parte.carica("anello_cuscinetto_ant")
+var ammortizzatore := Parte.carica("ammortizzatore_ant")
+var bullone_montante := Parte.carica("bullone_montante_ant")
+var dado_montante := Parte.carica("dado_montante_ant")
+
+var gamba: Node3D  ## Ammortizzatore: asse Y = stelo, origine all'altezza del bullone superiore.
+var _gamba_sede: Transform3D
+var bulloni_montante: Array[Node3D] = []
+var dadi_montante: Array[Node3D] = []
+var _fissaggi_sede: Array[Transform3D] = []  ## Bulloni, poi dadi.
+var gommino := Vector3.ZERO  ## Centro del gommino nella staffa dell'ammortizzatore, mm.
+var _verso_gommino := Vector3.BACK
 var interna: Node3D
 var esterna: Node3D
 var corpo: Node3D
@@ -115,7 +133,7 @@ var supporto_tolto := 0.0:
 	set(v):
 		supporto_tolto = v
 		if gruppo:
-			gruppo.position = LEGATA * v
+			gruppo.position = LEGATA * v + Vector3(0, STACCO * minf(v * 20.0, 1.0), 0)
 			_segui()
 
 ## 1 = i quattro bulloni svitati, uno dopo l'altro in croce.
@@ -154,6 +172,33 @@ var disco_tolto := 0.0:
 			corpo.position.y = DISCO_FUORI * v
 
 
+## 1 = gommino del tubo fuori dalla staffa dell'ammortizzatore.
+var tubo_sganciato := 0.0:
+	set(v):
+		tubo_sganciato = v
+		_segui()
+
+## 1 = i due bulloni del montante tolti: prima il dado, poi il bullone si sfila in avanti.
+var bulloni_montante_tolti := 0.0:
+	set(v):
+		bulloni_montante_tolti = v
+		var dado := clampf(v * 2.0, 0.0, 1.0)
+		var vite_fuori := clampf(v * 2.0 - 1.0, 0.0, 1.0)
+		for i in bulloni_montante.size():
+			var s := _fissaggi_sede[i]
+			bulloni_montante[i].transform = Transform3D(s.basis, s.origin + s.basis.y * 0.075 * vite_fuori)
+			var d := _fissaggi_sede[i + bulloni_montante.size()]
+			var giri := TAU * minf(0.05 * dado, 0.0186) / PASSO_VITE
+			dadi_montante[i].transform = Transform3D(d.basis * Basis(Vector3.UP, -giri), d.origin - d.basis.y * 0.05 * dado)
+
+## 1 = ammortizzatore sfilato dal montante e messo da parte.
+var ammortizzatore_tolto := 0.0:
+	set(v):
+		ammortizzatore_tolto = v
+		if gamba:
+			gamba.transform = _gamba_sede.translated_local(_lungo(AMMORTIZZATORE_FUORI, v))
+
+
 ## Punto a frazione v (0-1) di una spezzata, un tratto alla volta.
 func _lungo(tappe: Array, v: float) -> Vector3:
 	var t := clampf(v, 0.0, 1.0) * (tappe.size() - 1)
@@ -167,7 +212,8 @@ func _segui() -> void:
 		return
 	var t := gruppo.transform * cerniera.transform * (cerniera.get_node("Pinza") as Node3D).transform
 	flessibile.piega(t * (ATTACCO / 1000.0) * 1000.0, (t.basis * VERSO_ATTACCO).normalized(),
-			GOMMINO, VERSO_GOMMINO.normalized(), SCOCCA, VERSO_SCOCCA.normalized())
+			gommino.lerp(LIBERO + LEGATA * 1000.0 * SEGUE * supporto_tolto, tubo_sganciato),
+			_verso_gommino.lerp(VERSO_LIBERO.normalized(), tubo_sganciato).normalized(), SCOCCA, VERSO_SCOCCA.normalized())
 
 
 func monta(var_disco: String, var_pastiglia: String, var_pinza := "nuova") -> void:
@@ -227,6 +273,7 @@ func monta(var_disco: String, var_pastiglia: String, var_pinza := "nuova") -> vo
 	molletta = coppiglia.modello("nuova")
 	molletta.rotation.y = deg_to_rad(-110.0)  # lo spazio tra pinza e cerchio e' poco: la coppiglia sta di traverso
 	_molletta_sede = _spina_sede - Vector3(0, perno_inferiore.quota("distanza_foro_coppiglia") / 1000.0, 0)
+	_monta_sospensione(usato)
 	flessibile = TuboFlessibile.new()
 	flessibile.name = "Tubo"
 	flessibile.prepara(tubo, "screpolato" if usato else "nuovo")
@@ -265,7 +312,46 @@ func monta(var_disco: String, var_pastiglia: String, var_pinza := "nuova") -> vo
 		bulloni.append(b)
 		_bulloni_sede.append(Vector3(g * cos(TAU * i / 4.0), CONO_BULLONE / 1000.0, -g * sin(TAU * i / 4.0)))
 		ruota.add_child(b)
-	for n in [ruota, corpo, interna, esterna, gruppo, spina, molletta, flessibile, dado, perno_ruota, sfere] + viti + viti_disco:
+	for n in [ruota, corpo, interna, esterna, gruppo, spina, molletta, flessibile, dado, perno_ruota, sfere, gamba] + viti + viti_disco + bulloni_montante + dadi_montante:
 		add_child(n)
-	for p in ["bulloni_tolti", "ruota_tolta", "apertura", "scostamento", "coppiglia_tolta", "perno_tolto", "viti_tolte", "supporto_tolto", "viti_disco_tolte", "disco_tolto"]:
+	for p in ["bulloni_tolti", "ruota_tolta", "apertura", "scostamento", "coppiglia_tolta", "perno_tolto", "viti_tolte", "supporto_tolto", "viti_disco_tolte", "disco_tolto",
+			"tubo_sganciato", "bulloni_montante_tolti", "ammortizzatore_tolto"]:
 		set(p, get(p))
+
+
+## Posizione dell'ammortizzatore dalle quote del montante: i bulloni devono cadere negli stessi fori.
+func _posa_gamba() -> Transform3D:
+	var a := deg_to_rad(montante.quota("inclinazione"))
+	var su := Vector3(-cos(a), -sin(a), 0)
+	var fuori := Vector3(-sin(a), cos(a), 0)
+	var bullone_alto := Vector3(-montante.quota("altezza_bullone_superiore"), -montante.quota("rientro_bullone_superiore"), 0)
+	return Transform3D(Basis(fuori, su, Vector3.BACK), (bullone_alto - fuori * ammortizzatore.quota("distanza_bulloni")) / 1000.0)
+
+
+func _monta_sospensione(usato: bool) -> void:
+	var fuso := montante.modello("arrugginito" if usato else "nuovo")
+	fuso.name = "Montante"
+	add_child(fuso)
+	var ferma := anello.modello("nuovo")
+	ferma.name = "Anello"
+	var faccia := (disco.quota("altezza_totale") - disco.quota("spessore_flangia")) / 1000.0
+	ferma.position.y = faccia + CENTRO_CUSCINETTO - (cuscinetto.quota("larghezza") + anello.quota("spessore")) / 2000.0 - 0.00005
+	ferma.rotation.y = -deg_to_rad(90.0 + ANGOLO_SENSORE)
+	add_child(ferma)
+	_gamba_sede = _posa_gamba()
+	gamba = ammortizzatore.modello("trasudante" if usato else "nuovo")
+	gamba.name = "Ammortizzatore"
+	gommino = _gamba_sede * (Vector3(ammortizzatore.quota("gommino_x"), ammortizzatore.quota("gommino_y"), -ammortizzatore.quota("gommino_avanti")) / 1000.0) * 1000.0
+	var piega := deg_to_rad(ammortizzatore.quota("gommino_angolo"))
+	_verso_gommino = _gamba_sede.basis * Vector3(sin(piega), 0, cos(piega))
+	bulloni_montante.clear()
+	dadi_montante.clear()
+	_fissaggi_sede.clear()
+	var mezza := (ammortizzatore.quota("luce_staffa") / 2.0 + ammortizzatore.quota("spessore_staffa") + 0.02) / 1000.0
+	var giro := Basis(Vector3.RIGHT, -PI / 2.0)  # testa davanti, dado dietro
+	for z in [-mezza, mezza]:
+		for y in [0.0, -ammortizzatore.quota("interasse_bulloni") / 1000.0]:
+			_fissaggi_sede.append(_gamba_sede * Transform3D(giro, Vector3(ammortizzatore.quota("distanza_bulloni") / 1000.0, y, z)))
+	for i in 2:
+		bulloni_montante.append(bullone_montante.modello("arrugginito" if usato else "nuovo"))
+		dadi_montante.append(dado_montante.modello("nuovo"))
