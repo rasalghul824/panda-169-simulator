@@ -52,12 +52,13 @@ def test_ingombri(var):
 
 def test_spessore_pista(var):
     nome, m = var
-    for r in (80, 98, 115):
+    for r in (82, 98, 115):
         assert spessore_a(m, r) == pytest.approx(D["varianti"][nome]["spessore"], abs=0.02)
 
 
 def test_bordo_non_consumato(var):
-    assert spessore_a(var[1], 119.2) == pytest.approx(Q["spessore_nuovo"], abs=0.02)
+    for r in (75, 119.2):  # la pastiglia non arriva qui
+        assert spessore_a(var[1], r) == pytest.approx(Q["spessore_nuovo"], abs=0.02)
 
 
 def test_centraggio_e_fori(var):

@@ -22,13 +22,20 @@
     "diametro_fori_fissaggio": {"valore": 8.5,  "unita": "mm", "stato": "da_foto", "fonte": "ridex", "nota": "Proporzione misurata su foto."},
     "diametro_esterno_campana": {"valore": 135.0, "unita": "mm", "stato": "da_foto", "fonte": "ridex", "nota": "Proporzione misurata su foto."},
     "diametro_interno_pista": {"valore": 144.0, "unita": "mm", "stato": "da_foto", "fonte": "ridex"},
-    "diametro_esterno_pista": {"valore": 237.0, "unita": "mm", "stato": "stimato", "nota": "Dipende dalle pastiglie: rivedere quando le modelliamo."},
+    "diametro_esterno_pista": {"valore": 237.0, "unita": "mm", "stato": "stimato", "nota": "Coerente con l'arco delle pastiglie (raggio circa 120 mm). Da confermare con la pinza."},
+    "diametro_interno_usura": {"valore": 156.0, "unita": "mm", "stato": "stimato", "nota": "Bordo interno della zona strisciata, ricavato dalla sagoma delle pastiglie."},
     "spessore_flangia":       {"valore": 7.0,   "unita": "mm", "stato": "stimato", "nota": "Coerente con il peso di catalogo. Da misurare col calibro."}
   },
   "varianti": {
-    "nuovo":   {"spessore": 11.0, "modello": "res://modelli/disco_freno_ant_nuovo.glb"},
-    "usurato": {"spessore": 9.0,  "modello": "res://modelli/disco_freno_ant_usurato.glb"}
+    "nuovo":   {"etichetta": "Nuovo", "spessore": 11.0, "modello": "res://modelli/disco_freno_ant_nuovo.glb"},
+    "usurato": {"etichetta": "Usurato", "spessore": 9.0,  "modello": "res://modelli/disco_freno_ant_usurato.glb"}
   },
+  "controllo": {
+    "strumento": "micrometro", "cosa": "Pista", "quota_nuovo": "spessore_nuovo", "quota_minimo": "spessore_minimo",
+    "invito": "Misura lo spessore della pista, non il bordo.",
+    "testi": ["Disco utilizzabile", "Vicino al limite: pianificare la sostituzione", "Sotto il minimo: sostituire entrambi i dischi dell'asse"]
+  },
+  "mostra": [["Diametro", "diametro_esterno"], ["Altezza", "altezza_totale"], ["Interasse fori", "interasse_fori"], ["Spessore nuovo", "spessore_nuovo"], ["Spessore minimo", "spessore_minimo"]],
   "serraggi": {
     "bulloni_ruota": {"valore": 98, "unita": "Nm", "stato": "da_confermare", "nota": "Valore riportato nelle schede dei dischi. Verificare sul manuale d'officina."}
   },

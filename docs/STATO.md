@@ -12,9 +12,9 @@ Aggiornato: 22 dicembre 2026
 
 | Componente | Stato |
 |---|---|
-| Disco freno | Fatto, 6 quote da verificare |
-| Pastiglie | **Prossimo** |
-| Pinza e pistoncino | Da fare |
+| Disco freno | Fatto, 7 quote da verificare |
+| Pastiglie | Fatto, 9 quote da verificare |
+| Pinza e pistoncino | **Prossimo** |
 | Supporto pinza e viti | Da fare |
 | Tubo flessibile e raccordo | Da fare |
 | Mozzo e viti di fissaggio disco | Da fare |
@@ -30,5 +30,18 @@ Motore, trasmissione, sospensioni e sterzo, impianti, carrozzeria e interni, dia
 
 - Verificare sul pezzo reale: flangia, campana, piste e fori di fissaggio del disco.
 - Coppia dei bulloni ruota: 98 Nm da catalogo, da confermare sul manuale.
-- La pista frenante (144-237 mm) va rivista con le misure delle pastiglie.
+- Impianto scelto: Bendix (pastiglie WVA 21436). Alcuni cataloghi elencano per la 169 anche pastiglie Bosch diverse (123 x 51,7 mm): sull'auto vera controllare la pinza.
+- Guarnizione minima 2 mm: dato di un rivenditore, da confermare sul manuale.
+- Raggio di montaggio delle pastiglie (101,5 mm) stimato: rivederlo con la pinza.
+
+## Appunti per la pinza
+
+- Brembo elenca per la 1.2 una pinza Bendix a un pistoncino da 48 mm:
+  https://www.bremboparts.com/europe/en/catalogue/fiat-panda-169-1-2-169-axb11-169-axb1a/000017628-1
+- Fori delle pastiglie: 5 mm a 101,2 mm di interasse. Capire dalle foto che cosa ci passa.
+- Il gioco ha gia' `FrenoAnteriore` (disco e pastiglie a contatto): la pinza va aggiunta li'.
+
+## Repo GitHub
+
+Non ancora creata: l'utente deve aprirla da github.com/new (`panda-169-simulator`, privata, vuota). Poi collegarla e fare push.
 - Alcuni cataloghi elencano per la 169 anche un disco ventilato 240x20: dipende dalla versione, controllare dal telaio.

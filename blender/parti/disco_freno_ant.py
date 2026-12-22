@@ -19,10 +19,11 @@ def profilo(q, spessore):
     re, t, h = q["diametro_esterno"] / 2, q["spessore_nuovo"], q["altezza_totale"]
     rc, ri, ro = q["diametro_centraggio"] / 2, q["diametro_interno_campana"] / 2, q["diametro_esterno_campana"] / 2
     pi, pe = q["diametro_interno_pista"] / 2, q["diametro_esterno_pista"] / 2
+    pu = q["diametro_interno_usura"] / 2
     zf = h - q["spessore_flangia"]
     u = (t - spessore) / 2
-    sopra = [(pi, t)] if u == 0 else [(pi - 0.3, t), (pi, t - u), (pe, t - u), (pe + 0.3, t)]
-    sotto = [(pi, 0)] if u == 0 else [(pe + 0.3, 0), (pe, u), (pi, u), (pi - 0.3, 0)]
+    sopra = [(pi, t)] if u == 0 else [(pi, t), (pu - 0.3, t), (pu, t - u), (pe, t - u), (pe + 0.3, t)]
+    sotto = [(pi, 0)] if u == 0 else [(pe + 0.3, 0), (pe, u), (pu, u), (pu - 0.3, 0), (pi, 0)]
     return [
         (rc, zf + 0.5), (rc, h - 1.0), (rc + 1.0, h),            # centraggio, smusso d'invito
         *arco(ro - 2, h - 2, 2, 90, 0),                           # spigolo esterno campana

@@ -24,7 +24,13 @@ Simulatore didattico di una sola auto: Fiat Panda (169) 1.2 8v. L'utente impara 
 - Coppie di serraggio: `da_confermare` finché non verificate sul manuale d'officina.
 - Nomi in italiano. Niente loghi o marchi sui modelli; non salvare foto dei cataloghi nella repo.
 - Importare `bpy` prima di `bmesh`.
+- Assegnare i materiali con `comune.vesti` dopo le booleane, che lasciano slot vuoti.
+- `tests/misure.py` separa i solidi per materiale. Ogni nuovo pezzo ha anche test di accoppiamento coi vicini.
+- Se un test di accoppiamento fallisce, correggere la quota stimata, non la tolleranza.
+- La scheda contiene anche `controllo` (misura e diagnosi) e `mostra` (quote nel pannello).
 
 ## Screenshot del gioco senza schermo
 
-`xvfb-run -a godot --path game --rendering-driver opengl3 --audio-driver Dummy -- --foto=/tmp/a.png --variante=usurato --misura`
+`xvfb-run -a godot --path game --rendering-driver opengl3 --audio-driver Dummy -- --foto=/tmp/a.png --vista=pastiglia_freno_ant --variante=usurata --azione`
+
+Viste: `disco_freno_ant`, `pastiglia_freno_ant`, `montati` (varianti `nuovi`, `usurati`).

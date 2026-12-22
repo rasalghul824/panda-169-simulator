@@ -75,9 +75,97 @@ def fresa(diametro, z0, z1, smusso, segmenti=48):
                              (r + smusso + e, z1 + e), (0, z1 + e)], segmenti)
 
 
-def sottrai(ogg, utensile):
+def curva(punti, passi=6):
+    """Contorno chiuso da [(x, y, spigolo?)]: Catmull-Rom tra i punti, interrotta sugli spigoli."""
+    p = [(q[0], q[1], len(q) > 2 and bool(q[2])) for q in punti]
+    n, out = len(p), []
+    for i in range(n):
+        a, b = p[i], p[(i + 1) % n]
+        prima = a if a[2] else p[i - 1]
+        dopo = b if b[2] else p[(i + 2) % n]
+        dritto = a[2] and b[2]
+        for k in range(1 if dritto else passi):
+            t = k / passi
+            out.append(tuple(0.5 * (2 * a[c] + (b[c] - prima[c]) * t
+                                    + (2 * prima[c] - 5 * a[c] + 4 * b[c] - dopo[c]) * t * t
+                                    + (3 * a[c] - prima[c] - 3 * b[c] + dopo[c]) * t ** 3) for c in (0, 1)))
+    return out
+
+
+def specchia(meta):
+    """Contorno intero dalla meta' destra (x >= 0), ordinata dall'alto in basso."""
+    return [list(q) for q in meta] + [[-q[0], *q[1:]] for q in reversed(meta) if q[0] > 0]
+
+
+def rientra(contorno, d):
+    """Sposta il contorno verso l'interno di d mm lungo le normali."""
+    n = len(contorno)
+    area = sum(contorno[i - 1][0] * contorno[i][1] - contorno[i][0] * contorno[i - 1][1] for i in range(n))
+    verso = 1 if area > 0 else -1
+    out = []
+    for i, (x, y) in enumerate(contorno):
+        def normale(a, b):
+            lx, ly = b[0] - a[0], b[1] - a[1]
+            m = math.hypot(lx, ly)
+            return -ly / m * verso, lx / m * verso
+        n1, n2 = normale(contorno[i - 1], (x, y)), normale((x, y), contorno[(i + 1) % n])
+        k = d / max(0.3, 1 + n1[0] * n2[0] + n1[1] * n2[1])
+        out.append((x + (n1[0] + n2[0]) * k, y + (n1[1] + n2[1]) * k))
+    return out
+
+
+def estruso(nome, contorno, z0, z1, smusso=0.0, uv_mm=20):
+    """Lastra dal contorno [(x, y)] in mm, con spigoli smussati. UV: un'unita' ogni uv_mm."""
+    livelli = [(contorno, z0), (contorno, z1)]
+    if smusso:
+        dentro = rientra(contorno, smusso)
+        livelli = [(dentro, z0), (contorno, z0 + smusso), (contorno, z1 - smusso), (dentro, z1)]
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.new("UVMap")
+    giri = [[bm.verts.new((x * MM, y * MM, z * MM)) for x, y in c] for c, z in livelli]
+    n = len(contorno)
+    bm.faces.new(giri[0])
+    bm.faces.new(giri[-1])
+    for a, b in zip(giri, giri[1:]):
+        for i in range(n):
+            bm.faces.new((a[i], a[(i + 1) % n], b[(i + 1) % n], b[i]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    k = 1 / (uv_mm * MM)
+    for f in bm.faces:
+        piano = abs(f.normal.z) > 0.5
+        for loop in f.loops:
+            x, y, z = loop.vert.co
+            loop[uv].uv = (x * k, y * k) if piano else ((x + y) * k, z * k)
+    mesh = bpy.data.meshes.new(nome)
+    bm.to_mesh(mesh)
+    bm.free()
+    ogg = bpy.data.objects.new(nome, mesh)
+    bpy.context.scene.collection.objects.link(ogg)
+    return ogg
+
+
+def rettangolo(x0, x1, y0, y1):
+    return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+
+
+def unisci(oggetti, nome):
+    """Un solo oggetto; ogni solido resta chiuso e conserva il suo materiale."""
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in oggetti:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = oggetti[0]
+    bpy.ops.object.join()
+    oggetti[0].name = nome
+    return oggetti[0]
+
+
+def fondi(ogg, altro):
+    sottrai(ogg, altro, "UNION")
+
+
+def sottrai(ogg, utensile, operazione="DIFFERENCE"):
     mod = ogg.modifiers.new("foro", "BOOLEAN")
-    mod.operation, mod.solver, mod.object = "DIFFERENCE", "EXACT", utensile
+    mod.operation, mod.solver, mod.object = operazione, "EXACT", utensile
     bpy.context.view_layer.objects.active = ogg
     bpy.ops.object.modifier_apply(modifier=mod.name)
     bpy.data.objects.remove(utensile, do_unlink=True)
@@ -106,13 +194,31 @@ def normale_tornitura(nome, forza, seme):
     return img
 
 
-def materiale(nome, colore, metallo, ruvidita, normale=None):
+def grana(nome, base, variazione, seme, lato=256):
+    """Texture ripetibile di granelli chiari e scuri, per materiali d'attrito e simili."""
+    rng = np.random.default_rng(seme)
+    g = rng.normal(0, 1, (lato, lato))
+    g = (g + np.roll(g, 1, 0) + np.roll(g, 1, 1) + np.roll(g, (1, 1), (0, 1))) / 2
+    v = 1 + variazione * g + (rng.random((lato, lato)) > 0.985) * 1.6
+    px = np.ones((lato, lato, 4), np.float32)
+    px[..., :3] = np.clip(np.array(base) * v[..., None], 0, 1)
+    img = bpy.data.images.new(nome, lato, lato)
+    img.pixels.foreach_set(px.ravel())
+    img.pack()
+    return img
+
+
+def materiale(nome, colore, metallo, ruvidita, normale=None, immagine=None):
     m = bpy.data.materials.new(nome)
     m.use_nodes = True
     p = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
     p.inputs["Base Color"].default_value = (*colore, 1)
     p.inputs["Metallic"].default_value = metallo
     p.inputs["Roughness"].default_value = ruvidita
+    if immagine:
+        tex = m.node_tree.nodes.new("ShaderNodeTexImage")
+        tex.image = immagine
+        m.node_tree.links.new(tex.outputs["Color"], p.inputs["Base Color"])
     if normale:
         tex = m.node_tree.nodes.new("ShaderNodeTexImage")
         tex.image = normale
@@ -120,6 +226,13 @@ def materiale(nome, colore, metallo, ruvidita, normale=None):
         m.node_tree.links.new(tex.outputs["Color"], nm.inputs["Color"])
         m.node_tree.links.new(nm.outputs["Normal"], p.inputs["Normal"])
     return m
+
+
+def vesti(ogg, mat):
+    """Un solo materiale su tutto il pezzo. Le booleane lasciano slot vuoti: si azzerano prima."""
+    ogg.data.materials.clear()
+    ogg.data.materials.append(mat)
+    ogg.data.polygons.foreach_set("material_index", [0] * len(ogg.data.polygons))
 
 
 def rifinisci(ogg, angolo=30):

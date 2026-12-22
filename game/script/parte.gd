@@ -24,6 +24,14 @@ func modello(variante: String) -> Node3D:
 	return (load(dati.varianti[variante].modello) as PackedScene).instantiate()
 
 
+## Esito del controllo d'usura: {esito, misura, testo}.
+func controlla(variante: String) -> Dictionary:
+	var c: Dictionary = dati.controllo
+	var mm: float = dati.varianti[variante].spessore
+	var esito := Diagnosi.usura(mm, quota(c.quota_nuovo), quota(c.quota_minimo))
+	return {"esito": esito, "misura": mm, "testo": c.testi[esito]}
+
+
 ## Quote non ancora verificate su catalogo o pezzo reale.
 func da_verificare() -> Array:
 	return dati.quote.keys().filter(func(q): return not dati.quote[q].stato in ["catalogo", "misurato"])

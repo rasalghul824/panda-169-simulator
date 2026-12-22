@@ -12,7 +12,7 @@ Pieno, 240 x 11 mm, OEM 46403960. Quote, stati e fonti: `game/dati/parti/disco_f
 
 ## Da verificare sul pezzo reale
 
-Spessore flangia, diametro esterno campana, diametri della pista, diametro e angolo dei fori di fissaggio.
+Spessore flangia, diametro esterno campana, diametri della pista e della zona usurata, diametro e angolo dei fori di fissaggio.
 
 ## Lezione appresa
 

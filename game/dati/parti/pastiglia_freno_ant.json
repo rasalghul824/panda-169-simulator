@@ -1,0 +1,50 @@
+{
+  "id": "pastiglia_freno_ant",
+  "nome": "Pastiglia freno anteriore",
+  "gruppo": "freni_anteriori",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 4,
+  "impianto": "Bendix, senza sensore di usura",
+  "codici": {"oem": ["71737179", "77362185"], "equivalenti": ["Brembo P 23 096", "Ferodo FDB1630", "Ridex 402B0306"], "wva": "21436"},
+  "materiale": {"nome": "acciaio e materiale d'attrito", "densita_kg_m3": {"piastra": 7850, "guarnizione": 2600, "lamierino": 7850}, "nota": "La densita' della guarnizione e' una stima: varia secondo la mescola."},
+  "massa_catalogo_kg": [0.90, 1.10],
+  "massa_catalogo_nota": "Per la serie di 4 pastiglie. Valeo 0,90; Textar 0,95; Ferodo e Jurid 1,10.",
+  "quote": {
+    "larghezza":              {"valore": 114.9, "unita": "mm", "stato": "catalogo", "fonte": "ridex"},
+    "altezza":                {"valore": 55.6,  "unita": "mm", "stato": "catalogo", "fonte": "ridex", "nota": "Brembo riporta 115 x 55 mm."},
+    "spessore_totale":        {"valore": 17.0,  "unita": "mm", "stato": "catalogo", "fonte": "ridex"},
+    "spessore_piastra":       {"valore": 5.0,   "unita": "mm", "stato": "da_foto", "fonte": "ridex", "nota": "Dal disegno: piastra e lamierino insieme circa 5,4 mm."},
+    "spessore_lamierino":     {"valore": 0.5,   "unita": "mm", "stato": "stimato", "nota": "Lamierino antifischio con tre linguette, visibile in foto."},
+    "spessore_guarnizione":   {"valore": 11.5,  "unita": "mm", "stato": "da_foto", "fonte": "ridex", "nota": "Totale meno piastra e lamierino."},
+    "guarnizione_minima":     {"valore": 2.0,   "unita": "mm", "stato": "da_confermare", "nota": "Limite indicato da un rivenditore per la Panda 2013. Verificare sul manuale d'officina."},
+    "interasse_fori":         {"valore": 101.2, "unita": "mm", "stato": "da_foto", "fonte": "ridex"},
+    "diametro_fori":          {"valore": 5.0,   "unita": "mm", "stato": "da_foto", "fonte": "ridex"},
+    "larghezza_scanalatura":  {"valore": 2.5,   "unita": "mm", "stato": "stimato", "nota": "Scanalatura centrale visibile in foto."},
+    "fondo_scanalatura":      {"valore": 2.0,   "unita": "mm", "stato": "stimato", "nota": "Materiale che resta sotto la scanalatura."},
+    "raggio_montaggio":       {"valore": 101.5, "unita": "mm", "stato": "stimato", "nota": "Distanza dei fori dall'asse ruota. Porta il bordo della guarnizione a 1,5 mm dal bordo del disco. Rivedere con la pinza."}
+  },
+  "contorni": {
+    "nota": "Meta' destra letta dal disegno Ridex, in mm dal centro tra i due fori. Terzo valore 1 = spigolo. Lo script adatta l'ingombro alle quote.",
+    "piastra": [[8.9, 29.6, 1], [13.0, 25.0, 1], [15.9, 17.7, 1], [24.0, 16.4], [33.9, 14.3], [42.0, 11.8], [48.5, 9.5], [53.2, 7.0], [56.2, 3.8], [57.45, 0.0], [56.9, -3.8], [55.0, -7.0], [51.8, -8.7], [43.8, -8.7, 1], [38.7, -14.3], [31.5, -19.7], [21.7, -24.0], [13.2, -25.75], [6.0, -25.1], [0.0, -24.3]],
+    "guarnizione": [[0.0, 16.8], [15.9, 15.75], [33.9, 11.9], [45.3, 7.7, 1], [45.3, -5.1, 1], [43.0, -7.9], [38.0, -13.5], [31.0, -18.6], [21.4, -22.7], [13.0, -24.1], [6.0, -23.4], [0.0, -22.6]]
+  },
+  "varianti": {
+    "nuova":     {"etichetta": "Nuova",     "spessore": 11.5, "modello": "res://modelli/pastiglia_freno_ant_nuova.glb"},
+    "al_limite": {"etichetta": "Al limite", "spessore": 3.5,  "modello": "res://modelli/pastiglia_freno_ant_al_limite.glb"},
+    "usurata":   {"etichetta": "Usurata",   "spessore": 1.5,  "modello": "res://modelli/pastiglia_freno_ant_usurata.glb"}
+  },
+  "controllo": {
+    "strumento": "calibro", "cosa": "Guarnizione", "quota_nuovo": "spessore_guarnizione", "quota_minimo": "guarnizione_minima",
+    "invito": "Misura solo la guarnizione, senza la piastra d'acciaio.",
+    "testi": ["Pastiglia utilizzabile", "Quasi finita: pianificare la sostituzione", "Sotto il minimo: sostituire tutte e 4 le pastiglie dell'asse"]
+  },
+  "mostra": [["Larghezza", "larghezza"], ["Altezza", "altezza"], ["Spessore totale", "spessore_totale"], ["Guarnizione nuova", "spessore_guarnizione"], ["Guarnizione minima", "guarnizione_minima"]],
+  "serraggi": {},
+  "montaggio": {"faccia_frenante_godot": "+Y", "verso_esterno_disco_godot": "-Z", "smontare_prima": ["ruota_ant", "pinza_freno_ant"]},
+  "fonti": {
+    "ridex": "https://www.auto-doc.at/ridex/8040314",
+    "brembo": "https://www.bremboparts.com/europe/en/catalogue/fiat-panda-169-1-2-169-axb11-169-axb1a/000017628-1",
+    "masse": "https://www.auto-doc.it/pezzi-di-ricambio/materiale-dattrito-pastiglia-del-freno-10130/fiat/panda/panda-169/17628-1-2-169-axb11-169-axb1a",
+    "minimo": "https://www.auto-doc.it/pezzi-di-ricambio/materiale-dattrito-pastiglia-del-freno-10130/fiat/panda/year-2013"
+  }
+}

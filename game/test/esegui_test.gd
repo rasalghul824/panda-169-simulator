@@ -17,33 +17,70 @@ func _initialize() -> void:
 
 
 func _esegui() -> void:
-	var p := Parte.carica("disco_freno_ant")
-	verifica(p != null, "la scheda si carica")
-	var h := p.quota("altezza_totale") / 1000.0
-	var d := p.quota("diametro_esterno") / 1000.0
-	for v in p.dati.varianti:
-		var m := p.modello(v)
-		var mesh: MeshInstance3D = m if m is MeshInstance3D else m.find_children("*", "MeshInstance3D", true, false)[0]
-		verifica(mesh.get_aabb().size.is_equal_approx(Vector3(d, h, d)), "%s: scala reale in metri" % v)
-		verifica(mesh.mesh.get_surface_count() == 2, "%s: corpo e pista hanno materiali distinti" % v)
-		m.free()
+	var disco := Parte.carica("disco_freno_ant")
+	var past := Parte.carica("pastiglia_freno_ant")
+	_prova_modelli(disco, Vector3(240, 40, 240), 2)
+	_prova_modelli(past, Vector3(114.9, 0, 0), 3)
 
-	var E := DiagnosiFreni.Esito
-	var prova := func(mm): return DiagnosiFreni.spessore_disco(mm, 11.0, 9.2).esito
-	verifica(prova.call(11.0) == E.OK, "11,0 mm: utilizzabile")
-	verifica(prova.call(9.5) == E.ATTENZIONE, "9,5 mm: vicino al limite")
-	verifica(prova.call(9.2) == E.ATTENZIONE, "9,2 mm: esattamente al minimo")
-	verifica(prova.call(9.19) == E.SOSTITUIRE, "9,19 mm: da sostituire")
+	var E := Diagnosi.Esito
+	var d := func(mm): return Diagnosi.usura(mm, 11.0, 9.2)
+	verifica(d.call(11.0) == E.OK and d.call(9.5) == E.ATTENZIONE, "disco: 11,0 utilizzabile, 9,5 vicino al limite")
+	verifica(d.call(9.2) == E.ATTENZIONE and d.call(9.19) == E.SOSTITUIRE, "disco: 9,2 ancora ammesso, 9,19 da sostituire")
+	var esiti: Array = past.dati.varianti.keys().map(func(v): return past.controlla(v).esito)
+	verifica(esiti == [E.OK, E.ATTENZIONE, E.SOSTITUIRE], "pastiglia: un esito diverso per ogni stato")
+
+	for stato in [["nuovo", "nuova"], ["usurato", "usurata"], ["nuovo", "usurata"], ["usurato", "nuova"]]:
+		var f := FrenoAnteriore.new()
+		root.add_child(f)
+		f.monta(stato[0], stato[1])
+		var s: float = disco.dati.varianti[stato[0]].spessore / 1000.0
+		var gola: float = _faccia(f.esterna, true) - _faccia(f.interna, false)
+		verifica(absf(gola - s) < 0.00002, "disco %s, pastiglie %s: contatto senza gioco ne' compenetrazione" % stato)
+		f.scostamento = 1.0
+		verifica(absf(_faccia(f.esterna, true) - _faccia(f.interna, false) - s - 0.1) < 0.00002, "  si scostano di 5 cm per lato")
+		f.queue_free()
 
 	var visore: Node = load("res://scene/visore.tscn").instantiate()
 	root.add_child(visore)
 	await process_frame
-	visore.get_node("%Usurato").pressed.emit()
-	visore.get_node("%Misura").pressed.emit()
-	verifica("9,00 mm" in visore.esito.text and "sostituire" in visore.esito.text, "i pulsanti misurano il disco usurato")
-	visore.get_node("%Nuovo").pressed.emit()
-	visore.get_node("%Misura").pressed.emit()
-	verifica("11,00 mm" in visore.esito.text and "utilizzabile" in visore.esito.text, "i pulsanti misurano il disco nuovo")
+	for caso in [["VistaDisco", 0, "11,00 mm", "utilizzabile"], ["VistaDisco", 1, "9,00 mm", "entrambi i dischi"],
+			["VistaPastiglia", 0, "11,50 mm", "utilizzabile"], ["VistaPastiglia", 1, "3,50 mm", "pianificare"],
+			["VistaPastiglia", 2, "1,50 mm", "tutte e 4"]]:
+		visore.get_node("%" + caso[0]).pressed.emit()
+		visore.get_node("%Varianti").get_child(caso[1]).pressed.emit()
+		visore.get_node("%Azione").pressed.emit()
+		verifica(caso[2] in visore.esito.text and caso[3] in visore.esito.text, "pulsanti: %s, stato %d" % [caso[0], caso[1]])
+	visore.get_node("%VistaMontati").pressed.emit()
+	visore.get_node("%Azione").pressed.emit()
+	await create_timer(0.9).timeout
+	verifica(is_equal_approx(visore.contenuto.scostamento, 1.0), "pulsanti: le pastiglie si scostano")
+	visore.get_node("%Azione").pressed.emit()
+	await create_timer(0.9).timeout
+	verifica(is_zero_approx(visore.contenuto.scostamento), "pulsanti: le pastiglie tornano a contatto")
 
 	print("Godot: %d prove, %d errori" % [prove, errori])
 	quit(1 if errori else 0)
+
+
+func _mesh(n: Node3D) -> MeshInstance3D:
+	return n if n is MeshInstance3D else n.find_children("*", "MeshInstance3D", true, false)[0]
+
+
+## Quota Y piu' vicina al disco: il minimo per la pastiglia esterna, il massimo per l'interna.
+func _faccia(pastiglia: Node3D, minimo: bool) -> float:
+	var m := _mesh(pastiglia)
+	var a := m.global_transform * m.get_aabb()
+	return a.position.y if minimo else a.end.y
+
+
+## Controlla la scala reale (0 = asse non controllato) e il numero di materiali.
+func _prova_modelli(p: Parte, mm: Vector3, materiali: int) -> void:
+	for v in p.dati.varianti:
+		var n := p.modello(v)
+		var m := _mesh(n)
+		var s := m.get_aabb().size * 1000.0
+		var ok := true
+		for i in 3:
+			ok = ok and (mm[i] == 0 or absf(s[i] - mm[i]) < 0.05)
+		verifica(ok and m.mesh.get_surface_count() == materiali, "%s %s: scala reale e %d materiali" % [p.dati.id, v, materiali])
+		n.free()
