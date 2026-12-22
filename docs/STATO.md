@@ -17,8 +17,8 @@ Aggiornato: 22 dicembre 2026
 | Pinza, pistoncino e perno di guida | Fatto (sinistra), 23 quote da verificare |
 | Supporto pinza, viti, perno inferiore e coppiglia | Fatto (sinistra), 23 quote da verificare |
 | Tubo flessibile e raccordo | Fatto, 10 quote da verificare |
-| Mozzo e viti di fissaggio disco | **Prossimo** |
-| Bulloni ruota | Da fare |
+| Mozzo, cuscinetto (ABS) e viti disco | Fatto, 17 quote da verificare |
+| Bulloni ruota | **Prossimo** |
 | Cerchio e pneumatico | Da fare |
 | Smontaggio completo del gruppo | Da fare |
 
@@ -39,13 +39,17 @@ Motore, trasmissione, sospensioni e sterzo, impianti, carrozzeria e interni, dia
 - Manca la pinza destra: e' speculare, si genera quando il gruppo sinistro e' completo.
 - Non modellati: condotti interni dell'olio, cuffia del pistoncino che si allunga, cappuccio dello spurgo.
 
-## Appunti per mozzo e viti disco
+## Appunti per i bulloni ruota
 
-- Viti di fissaggio del disco: chiave 12; M8 a 12 Nm secondo un manuale citato in un forum, 8 o 9 Nm nelle guide Autodoc.
-- Cuscinetto con mozzo SKF VKBA 3540: flangia 117 mm, 4 fori. Metzger WM 2081: 117 mm, interno 30, larghezza 61. Senza ABS esiste un cuscinetto diverso (66 x 35 x 33): scegliere la versione.
-- Guida: https://club.autodoc.co.uk/manuals/how-to-change-front-wheel-bearing-on-fiat-panda-169-replacement-guide-10248
+- Filetto M12x1,25 (Ridex dice 1,5: da confermare). Chiave 17, coppia 98 o 120 Nm. Fori del mozzo gia' filettati: mettere in fase le creste (vedi `comune.maschio`, gole a z = -13,3 + 1,875 + k*1,25 dalla faccia del mozzo).
+- Il cerchio si centra sul bordo da 58 mm e si infila sulla spina della vite 7734791.
 
 ## Appunti per il montante
+
+- **SKF VKBA 3540 e' il gruppo mozzo POSTERIORE**, non usarlo davanti. Anteriore con ABS: SKF VKBA 3577 (66x35x33), senza ABS VKBA 1401.
+- Serve l'anello elastico che ferma il cuscinetto. Orecchie del supporto a 100 mm di interasse, 43 mm dall'asse (misurate in foto, +-4 mm).
+- Dado semiasse: chiave 32, 185 Nm, ribadito. Sensore ABS: esagono incassato 5, 4 o 7 Nm. Montante-ammortizzatore 75 Nm. Testa sferica 32 Nm. Tutte dalle guide Autodoc, da confermare.
+- Il perno di guida nel supporto ha ancora un filetto solo estetico (foro largo).
 
 - Staffa del tubo sull'ammortizzatore e staffa sulla scocca: aggiornare `GOMMINO` e `SCOCCA` in `freno_anteriore.gd`.
 

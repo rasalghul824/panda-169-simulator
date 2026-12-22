@@ -54,13 +54,19 @@ def test_solidi_chiusi_e_in_un_pezzo(d):
         assert len(m.split()) == 1
 
 
+def test_orecchie_lontane_da_mozzo_e_cuscinetto(supporto):
+    """Il montante deve poter passare tra le orecchie e il cuscinetto."""
+    r = np.hypot(supporto.vertices[:, 0], supporto.vertices[:, 2]).min()
+    assert r > 33 + 12, f"minimo {r:.1f} mm dall'asse"
+
+
 def test_quote_supporto(supporto):
     # Fori delle viti: interasse e diametro misurati a meta' spessore.
     centri = []
     for x in (-50, 50):
         o = [x, -7.8, -QS["raggio_viti_y"]]
         a, b = colpi(supporto, o, [1, 0, 0])[0], colpi(supporto, o, [-1, 0, 0])[0]
-        assert QS["diametro_filetto_viti"] <= a + b <= QS["diametro_filetto_viti"] + 1.6
+        assert QS["diametro_filetto_viti"] - 1.4 <= a + b <= QS["diametro_filetto_viti"] + 0.1
         centri.append(x + (a - b) / 2)
     assert centri[1] - centri[0] == pytest.approx(QS["interasse_viti"], abs=0.05)
     # Luce tra le orecchie, lungo una retta parallela al perno.
@@ -88,6 +94,11 @@ def test_montato_senza_compenetrazioni(supporto, minuteria, sd, sp):
                            ("perno", pin, [disco, pinza, cop, *past]), ("coppiglia", cop, [pinza, *past]), ("viti", viti[1], [disco, pinza])]:
         for i, b in enumerate(altri):
             assert compenetrazione(a, b) < 0.5, f"{nome} contro il pezzo {i}"
+
+
+def test_viti_del_supporto_in_presa(supporto, minuteria):
+    for v in minuteria[2]:
+        assert compenetrazione(supporto, sposta(v, x=0.3)) > 0.5
 
 
 @pytest.mark.parametrize("sd,sp", STATI)
@@ -120,7 +131,7 @@ def test_pastiglie_escono_dal_supporto(supporto, sd, sp):
     ostacoli = [supporto, pinza_montata(sd, sp, 75), tutto(DISCO, sd)]
     for t in np.linspace(0, 3, 25):
         for i, p in enumerate(pastiglie(sd, sp)):
-            p = sposta(p, *uscita(t, montaggio(sd, sp)[0])) if i % 2 == 0 else sposta(p, y=50 * t / 3)
+            p = sposta(p, *uscita(t, montaggio(sd, sp)[0])) if i % 2 == 0 else sposta(p, y=50 * min(t / 1.5, 1), z=-90 * max(t / 1.5 - 1, 0))
             for o in ostacoli:
                 assert compenetrazione(o, p) < 0.5, f"tappa {t:.2f}, pezzo {i}"
 

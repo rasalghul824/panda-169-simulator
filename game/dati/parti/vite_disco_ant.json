@@ -1,0 +1,34 @@
+{
+  "id": "vite_disco_ant",
+  "nome": "Vite disco corta",
+  "gruppo": "freni_anteriori",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio fosfatato", "densita_kg_m3": 7850},
+  "quote": {
+    "lunghezza": {"valore": 14.0, "unita": "mm", "stato": "stimato", "nota": "Come il filetto della vite con spina."},
+    "diametro_filetto": {"valore": 8.0, "unita": "mm", "stato": "catalogo", "fonte": "mopar"},
+    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "catalogo", "fonte": "mopar"},
+    "chiave": {"valore": 12.0, "unita": "mm", "stato": "da_foto", "fonte": "guida_dischi", "nota": "La guida usa una bussola da 12 su entrambe le viti."},
+    "altezza_testa": {"valore": 5.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare: deve restare sotto il cerchio."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/vite_disco_ant_nuova.glb"}
+  },
+  "ispezione": {
+    "invito": "Controlla testa e filetto.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Tiene solo fermo il disco: la forza la reggono i bulloni ruota. Poca coppia, o si spezza"}
+  },
+  "mostra": [["Lunghezza", "lunghezza"], ["Filetto", "diametro_filetto"], ["Chiave", "chiave"]],
+  "serraggi": {
+    "vite_disco": {"valore": 12, "unita": "Nm", "stato": "da_confermare", "fonte": "manuale_forum", "nota": "12 Nm per M8 in un manuale citato in un forum; 9 Nm nella guida Autodoc attuale, 8 nel vecchio PDF."}
+  },
+  "montaggio": {"origine": "appoggio della testa sul disco", "nota": "In foto e' certa una vite con spina; che la seconda sia corta e' un'ipotesi, perche' Mopar indica due viti con spina per asse.", "smontare_prima": ["ruota_ant"]},
+  "fonti": {
+    "mopar": "https://www.auto-doc.it/pezzi-di-ricambio/bullone-disco-freno-15098/fiat/panda/panda-169",
+    "guida_dischi": "https://club.autodoc.co.uk/manuals/how-to-change-front-brake-discs-on-fiat-panda-169-replacement-guide-10108",
+    "manuale_forum": "https://www.fiatforum.com/panda/418441-brake-caliper-bracket-bolts-tightening.html"
+  }
+}

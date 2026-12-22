@@ -65,8 +65,9 @@ def sagome(q):
     dx = Polygon([(46, 118), (56, 118), (72, 114), (82, 104), (82, 92), (66, 74), (44, 74), (40, 100)])
     s["torri"] = [sx, dx]
     xv, yv = q["interasse_viti"] / 2, q["raggio_viti_y"]
-    s["attacco"] = unary_union([Polygon([(-66, 92), (-62, 66), (-52, 57), (-36, 59), (-22, 63), (22, 63), (36, 59), (52, 57), (62, 66), (66, 92)]),
-                                Point(-xv, yv).buffer(13), Point(xv, yv).buffer(13)])
+    # Due orecchie coi fori filettati scendono dalla traversa verso l'asse ruota.
+    orecchie = [unary_union([Point(x, yv).buffer(13, 64), Point(x * 1.04, 76).buffer(12)]).convex_hull for x in (-xv, xv)]
+    s["attacco"] = unary_union([Polygon([(-66, 92), (-63, 70), (-36, 60), (-22, 63), (22, 63), (36, 60), (63, 70), (66, 92)]), *orecchie])
     xp, yp = q["raggio_perno_inferiore_x"], q["raggio_perno_inferiore_y"]
     s["orecchia"] = unary_union([Point(xp, yp).buffer(5.4), LineString([(xp, yp), (xp + 4, yp - 14)]).buffer(5.4), box(56, 100, 74, 113)]).buffer(1).buffer(-1)
     return s
@@ -110,7 +111,7 @@ def lavora(corpo, q, s, lucido):
     zi = -gd - q["spessore_attacco"]
     for x in (-q["interasse_viti"] / 2, q["interasse_viti"] / 2):
         taglia(cilindro((x, q["raggio_viti_y"], zi - 30), (x, q["raggio_viti_y"], zi), 12.6, 64))
-        taglia(posa(maschio(q["diametro_filetto_viti"] / 2 + 0.05, 1.25, -24.4, 5.5), (x, q["raggio_viti_y"], 0)))
+        taglia(posa(maschio(q["diametro_filetto_viti"] / 2 - 0.62, 1.25, -23.5, 5.5), (x, q["raggio_viti_y"], 0)))
     xp, yp = q["raggio_perno_inferiore_x"], q["raggio_perno_inferiore_y"]
     taglia(cilindro((xp, yp, -40), (xp, yp, 60), q["diametro_foro_perno_inferiore"] / 2, 32, 0.1))
 

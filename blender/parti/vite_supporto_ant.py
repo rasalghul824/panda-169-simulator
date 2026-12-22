@@ -12,7 +12,7 @@ ID = "vite_supporto_ant"
 def crea(variante="nuova"):
     q = {k: v["valore"] for k, v in carica(ID)["quote"].items()}
     r, p, n, rf = q["diametro_filetto"] / 2, q["passo_filetto"], q["lunghezza"], q["diametro_flangia"] / 2
-    profilo = [(0, 0), (r - 1.2, 0)]
+    profilo = [(0, 0), (r - 1.2, 0), (r - 0.61 * p, -1)]
     for i in range(int((n - 3) / p)):
         profilo += [(r, -1 - (i + 0.5) * p), (r - 0.61 * p, -1 - (i + 1) * p)]
     ogg = tornito(ID, profilo + [(r, -n + 1.2), (r, -n), (rf - 0.4, -n), (rf, -n - 0.4), (rf, -n - 1.6), (0.72 * rf, -n - 2.6), (0, -n - 2.6)], 48)

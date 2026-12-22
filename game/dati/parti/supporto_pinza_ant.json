@@ -8,8 +8,8 @@
   "codici": {"oem": ["77364677", "77362585"], "equivalenti": ["Budweg 382446-1"]},
   "materiale": {"nome": "ghisa sferoidale", "densita_kg_m3": 7100},
   "quote": {
-    "interasse_viti": {"valore": 100.0, "unita": "mm", "stato": "da_confermare", "nota": "Una scheda della pinza riporta 100 mm tra i fori di fissaggio, senza dire quali.", "fonte": "ridex_pinza"},
-    "raggio_viti_y": {"valore": 70.0, "unita": "mm", "stato": "stimato", "nota": "Distanza radiale dei fori dall'asse ruota, misurata lungo il piano di simmetria. Rivedere con il montante."},
+    "interasse_viti": {"valore": 100.0, "unita": "mm", "stato": "da_foto", "fonte": "guida_foto", "nota": "Una scheda della pinza riporta 100 mm. In foto gli attacchi del montante risultano a 97 +- 4 mm, prendendo a scala il mozzo."},
+    "raggio_viti_y": {"valore": 43.0, "unita": "mm", "stato": "da_foto", "fonte": "guida_foto", "nota": "Distanza dall'asse ruota alla retta dei due fori, misurata sul montante in foto (passo 19), con 3-4 mm di incertezza. Prima era stimata 70."},
     "diametro_filetto_viti": {"valore": 10.0, "unita": "mm", "stato": "da_confermare", "fonte": "manuale_forum", "nota": "M10x1,25 per i benzina, M12x1,25 per il Multijet, secondo un manuale citato in un forum. Prima era stimato M12."},
     "spessore_attacco": {"valore": 12.5, "unita": "mm", "stato": "stimato", "nota": "Piastra interna, davanti alla faccia del disco."},
     "gioco_disco": {"valore": 1.5, "unita": "mm", "stato": "stimato", "nota": "Aria tra supporto e disco nuovo, per lato."},

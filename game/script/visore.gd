@@ -14,6 +14,10 @@ const PEZZI := {
 	"coppiglia_pinza_ant": ["Coppiglia", 0.1, Vector2(0.3, 1.1)],
 	"tubo_freno_ant": ["Tubo", 0.68, Vector2(1.1, 0.25)],
 	"raccordo_tubo_freno_ant": ["Raccordo", 0.15, Vector2(0.6, 0.35)],
+	"mozzo_ant": ["Mozzo", 0.23, Vector2(0.6, 0.6)],
+	"cuscinetto_ruota_ant": ["Cuscinetto", 0.15, Vector2(0.6, 0.6)],
+	"vite_spina_disco_ant": ["Vite spina", 0.1, Vector2(0.6, 0.35)],
+	"vite_disco_ant": ["Vite disco", 0.07, Vector2(0.6, 0.35)],
 	"montati": ["Montati", 0.76, Vector2(2.75, 0.45)],
 }
 ## Sequenza di smontaggio: testo del pulsante, proprieta' animata, valore finale, spiegazione.
@@ -24,7 +28,11 @@ const PASSI := [
 	["Estrai le pastiglie", "scostamento", 1.0, "Da ora non premere il pedale: il pistoncino può uscire."],
 	["Svita il supporto", "viti_tolte", 1.0, "Per le sole pastiglie basta così. Per il disco si toglie anche il supporto: due viti, chiave 18."],
 	["Togli il supporto", "supporto_tolto", 1.0, "Il tubo resta collegato: lega la pinza con un filo, non deve pendere dal tubo."],
-	["Rimonta il supporto", "supporto_tolto", 0.0, "Pinza legata, tubo senza tensione. Pulisci le guide del supporto prima di rimontare."],
+	["Svita il disco", "viti_disco_tolte", 1.0, "Pinza legata, tubo senza tensione. Ora le due viti del disco: chiave 12, e una ha la spina che guida il cerchio."],
+	["Sfila il disco", "disco_tolto", 1.0, "Se è incollato dalla ruggine, colpi di mazzuolo di gomma sulla campana."],
+	["Rimonta il disco", "disco_tolto", 0.0, "Mozzo scoperto. Spazzola la faccia: con la ruggine il disco appoggia storto e il pedale vibra."],
+	["Avvita il disco", "viti_disco_tolte", 0.0, "Poca coppia: le fonti danno da 8 a 12 Nm, da confermare sul manuale."],
+	["Rimonta il supporto", "supporto_tolto", 0.0, "Disco sgrassato con pulitore freni. Pulisci anche le guide del supporto."],
 	["Avvita il supporto", "viti_tolte", 0.0, "Imbocca le viti a mano, poi dinamometrica: 55 Nm, da confermare sul manuale."],
 	["Rimetti le pastiglie", "scostamento", 0.0, "Se monti pastiglie nuove, prima fai rientrare il pistoncino."],
 	["Chiudi la pinza", "apertura", 0.0, "Pastiglie in sede, con la guarnizione verso il disco."],
@@ -66,7 +74,7 @@ func apri(nome: String) -> void:
 	if nome == "montati":
 		parte = null
 		%Titolo.text = "Freno anteriore"
-		%Info.text = "Lato sinistro.\n\nPremendo il pedale il pistoncino spinge la pastiglia interna. La pinza scorre sul perno e le dita tirano quella esterna.\n\nIl tubo segue la pinza. Montante e staffe del tubo arriveranno con le sospensioni."
+		%Info.text = "Lato sinistro.\n\nIl pistoncino spinge la pastiglia interna, le dita della pinza tirano quella esterna.\n\nIl tubo segue la pinza. Montante e staffe del tubo arriveranno con le sospensioni."
 		_pulsanti({"nuovi": "Nuovi", "usurati": "Usurati"})
 		mostra("nuovi")
 		return
@@ -151,9 +159,9 @@ func _pulsante(testo: String) -> Button:
 	var b := Button.new()
 	b.text = testo
 	b.toggle_mode = true
-	b.custom_minimum_size.y = 35
+	b.custom_minimum_size.y = 32
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	b.add_theme_font_size_override("font_size", 17)
+	b.add_theme_font_size_override("font_size", 14)
 	return b
 
 

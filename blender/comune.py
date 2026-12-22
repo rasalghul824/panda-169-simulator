@@ -170,7 +170,11 @@ def filo(nome, punti, raggio, segmenti=16):
 
 
 def maschio(raggio, passo, z0, z1, segmenti=48):
-    """Utensile per un foro filettato passante: gole chiuse, a occhio uguali a un'elica."""
+    """Utensile per un foro filettato passante: gole chiuse, a occhio uguali a un'elica.
+
+    raggio = nocciolo; le gole arrivano a raggio + 0,54 passi. Le gole cadono a z0 + 1,5 passi + k passi: vanno
+    messe in fase con le creste della vite, altrimenti i due filetti si compenetrano.
+    """
     p, z = [(0, z0), (raggio, z0)], z0 + passo
     while z < z1 - passo:
         p += [(raggio, z), (raggio + 0.54 * passo, z + passo / 2)]

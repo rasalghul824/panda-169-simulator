@@ -1,0 +1,39 @@
+{
+  "id": "vite_spina_disco_ant",
+  "nome": "Vite disco con spina",
+  "gruppo": "freni_anteriori",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": ["7734791"], "equivalenti": ["Quick Brake 11674K", "Metzger 11674K"]},
+  "materiale": {"nome": "acciaio fosfatato", "densita_kg_m3": 7850},
+  "quote": {
+    "lunghezza": {"valore": 37.0, "unita": "mm", "stato": "catalogo", "fonte": "vite"},
+    "diametro_filetto": {"valore": 8.0, "unita": "mm", "stato": "catalogo", "fonte": "mopar"},
+    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "catalogo", "fonte": "mopar"},
+    "chiave": {"valore": 12.0, "unita": "mm", "stato": "catalogo", "fonte": "mopar"},
+    "diametro_spina": {"valore": 8.5, "unita": "mm", "stato": "catalogo", "fonte": "vite"},
+    "lunghezza_filetto": {"valore": 14.0, "unita": "mm", "stato": "da_foto", "fonte": "vite_foto"},
+    "altezza_esagono": {"valore": 5.0, "unita": "mm", "stato": "da_foto", "fonte": "vite_foto"},
+    "lunghezza_punta": {"valore": 7.0, "unita": "mm", "stato": "da_foto", "fonte": "vite_foto"}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/vite_spina_disco_ant_nuova.glb"}
+  },
+  "ispezione": {
+    "invito": "A che cosa serve la punta?",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Fissa il disco e fa da guida: infili il cerchio sulla spina e i fori dei bulloni sono già allineati"}
+  },
+  "mostra": [["Lunghezza", "lunghezza"], ["Filetto", "diametro_filetto"], ["Chiave", "chiave"], ["Spina", "diametro_spina"]],
+  "serraggi": {
+    "vite_disco": {"valore": 12, "unita": "Nm", "stato": "da_confermare", "fonte": "manuale_forum", "nota": "12 Nm per M8 in un manuale citato in un forum; 9 Nm nella guida Autodoc attuale, 8 nel vecchio PDF."}
+  },
+  "montaggio": {"origine": "appoggio dell'esagono sul disco", "smontare_prima": ["ruota_ant"]},
+  "fonti": {
+    "vite": "https://galicianparts.com/shop/producto/7734791-tornillo-m8-centrador-disco-freno-fiat-punto-gt-barchetta-lancia-alfa-original/",
+    "mopar": "https://www.auto-doc.it/pezzi-di-ricambio/bullone-disco-freno-15098/fiat/panda/panda-169",
+    "vite_foto": "https://spareto.com/oe/7734791",
+    "manuale_forum": "https://www.fiatforum.com/panda/418441-brake-caliper-bracket-bolts-tightening.html",
+    "guida_dischi": "https://club.autodoc.co.uk/manuals/how-to-change-front-brake-discs-on-fiat-panda-169-replacement-guide-10108"
+  }
+}

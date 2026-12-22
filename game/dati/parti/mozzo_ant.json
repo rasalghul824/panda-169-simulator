@@ -1,0 +1,51 @@
+{
+  "id": "mozzo_ant",
+  "nome": "Mozzo ruota anteriore",
+  "gruppo": "freni_anteriori",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": ["51782549", "7608131", "7672265"], "equivalenti": ["Febi 12572", "Ridex 653W0100", "Mapco 26022"]},
+  "materiale": {"nome": "acciaio forgiato", "densita_kg_m3": 7850},
+  "massa_catalogo_kg": [1.0, 1.21],
+  "quote": {
+    "diametro_flangia": {"valore": 116.0, "unita": "mm", "stato": "catalogo", "fonte": "ridex"},
+    "altezza_totale": {"valore": 62.5, "unita": "mm", "stato": "catalogo", "fonte": "ridex"},
+    "diametro_sede_cuscinetto": {"valore": 35.0, "unita": "mm", "stato": "catalogo", "fonte": "febi"},
+    "denti": {"valore": 22, "unita": "", "stato": "catalogo", "fonte": "ridex", "nota": "25 denti sulle versioni 4x4, Multijet e 100 HP."},
+    "interasse_fori": {"valore": 98.0, "unita": "mm", "stato": "catalogo", "fonte": "febi"},
+    "diametro_centraggio_disco": {"valore": 59.0, "unita": "mm", "stato": "catalogo", "fonte": "autoricambi4x4"},
+    "diametro_centraggio_ruota": {"valore": 58.0, "unita": "mm", "stato": "catalogo", "fonte": "autoricambi4x4"},
+    "diametro_filetto_ruota": {"valore": 12.0, "unita": "mm", "stato": "catalogo", "fonte": "ridex"},
+    "passo_filetto_ruota": {"valore": 1.25, "unita": "mm", "stato": "da_confermare", "nota": "Ridex riporta M12x1,5, altri ricambi Fiat M12x1,25: controllare col contafiletti prima di avvitare."},
+    "diametro_filetto_disco": {"valore": 8.0, "unita": "mm", "stato": "catalogo", "fonte": "mopar", "nota": "M8x1,25"},
+    "spessore_flangia": {"valore": 10.0, "unita": "mm", "stato": "da_foto", "fonte": "febi"},
+    "altezza_centraggio": {"valore": 13.0, "unita": "mm", "stato": "da_foto", "fonte": "febi", "nota": "Dalla faccia della flangia al bordo, lato ruota."},
+    "diametro_spallamento": {"valore": 51.5, "unita": "mm", "stato": "da_foto", "fonte": "febi"},
+    "diametro_gradino": {"valore": 63.0, "unita": "mm", "stato": "da_foto", "fonte": "febi"},
+    "diametro_cavita_dado": {"valore": 50.0, "unita": "mm", "stato": "da_foto", "fonte": "febi"},
+    "diametro_scanalato_max": {"valore": 25.8, "unita": "mm", "stato": "da_foto", "fonte": "febi"},
+    "diametro_scanalato_min": {"valore": 23.0, "unita": "mm", "stato": "da_foto", "fonte": "febi"}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/mozzo_ant_nuovo.glb"},
+    "arrugginito": {"etichetta": "Arrugginito", "modello": "res://modelli/mozzo_ant_arrugginito.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda la faccia su cui appoggia il disco e lo scanalato.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Faccia pulita e piana: il disco appoggia bene"},
+    "arrugginito": {"esito": 1, "testo": "Ruggine: il disco appoggia storto e il pedale vibra. Spazzola d'acciaio, poi misura l'oscillazione"}
+  },
+  "mostra": [["Flangia", "diametro_flangia"], ["Altezza", "altezza_totale"], ["Sede cuscinetto", "diametro_sede_cuscinetto"], ["Interasse fori", "interasse_fori"]],
+  "serraggi": {
+    "dado_semiasse": {"valore": 185, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_cuscinetto", "nota": "Chiave 32, dado ribadito: da sostituire a ogni smontaggio. Si modella con la semiasse."}
+  },
+  "montaggio": {"origine": "asse ruota, faccia su cui appoggia il disco", "lato_ruota": "+Y", "smontare_prima": ["disco_freno_ant", "dado_semiasse"]},
+  "fonti": {
+    "ridex": "https://www.autodoc.co.uk/febi-bilstein/1873597",
+    "febi": "https://spareto.com/products/febi-bilstein-wheel-hub/12572",
+    "autoricambi4x4": "https://www.autoricambi4x4.it/ricambi-panda-4x4/mozzo-ruota-anteriore-fiat-panda-169_-1-1-1-2-panda-van/",
+    "mopar": "https://www.auto-doc.it/pezzi-di-ricambio/bullone-disco-freno-15098/fiat/panda/panda-169",
+    "guida_cuscinetto": "https://club.autodoc.co.uk/manuals/how-to-change-front-wheel-bearing-on-fiat-panda-169-replacement-guide-10248"
+  }
+}

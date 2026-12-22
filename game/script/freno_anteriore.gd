@@ -8,6 +8,8 @@ const FUORI_GUIDE := -0.024  ## Dorso della pastiglia interna quando le ali sono
 const APERTURA := 75.0       ## Gradi di rotazione della pinza aperta.
 const PUNTA_PERNO := -0.003  ## Punta del perno di guida, avvitato nel supporto.
 const LEGATA := Vector3(-0.032, 0, -0.074)  ## Spostamento che libera il disco senza tendere il tubo.
+const DISCO_FUORI := 0.12
+const CENTRO_CUSCINETTO := -0.0315  ## Dalla faccia del mozzo.
 const PUNTA_VITE := -0.0025
 const PUNTA_INFERIORE := 0.0269
 const PASSO_VITE := 0.00125
@@ -30,6 +32,10 @@ var supporto := Parte.carica("supporto_pinza_ant")
 var vite := Parte.carica("vite_supporto_ant")
 var perno_inferiore := Parte.carica("perno_inferiore_pinza_ant")
 var coppiglia := Parte.carica("coppiglia_pinza_ant")
+var mozzo := Parte.carica("mozzo_ant")
+var cuscinetto := Parte.carica("cuscinetto_ruota_ant")
+var vite_spina := Parte.carica("vite_spina_disco_ant")
+var vite_corta := Parte.carica("vite_disco_ant")
 
 var interna: Node3D
 var esterna: Node3D
@@ -40,6 +46,9 @@ var raccordo := Parte.carica("raccordo_tubo_freno_ant")
 var flessibile: TuboFlessibile
 var gruppo: Node3D    ## Supporto, pinza e perno di guida: con le viti tolte escono insieme.
 var viti: Array[Node3D] = []
+var viti_disco: Array[Node3D] = []
+var _viti_disco_sede: Array[Vector3] = []
+var _uscita_esterna: Array
 var spina: Node3D
 var molletta: Node3D
 var _spina_sede: Vector3
@@ -47,6 +56,7 @@ var _molletta_sede: Vector3
 var _viti_sede: Array[Vector3] = []
 var sporgenza := 0.0  ## Quanto esce il pistoncino dal cilindro, in mm.
 var _interna_sede: Vector3
+var _esterna_sede: Vector3
 var _uscita: Array  ## Percorso della pastiglia interna, provato in tests/.
 var _y_interna: float
 var _y_esterna: float
@@ -65,7 +75,7 @@ var scostamento := 0.0:
 		scostamento = v
 		if interna:
 			interna.position = _interna_sede + _lungo(_uscita, v)
-			esterna.position.y = _y_esterna + CORSA * v
+			esterna.position = _esterna_sede + _lungo(_uscita_esterna, v)
 
 ## 1 = coppiglia tolta e messa da parte.
 var coppiglia_tolta := 0.0:
@@ -97,6 +107,23 @@ var supporto_tolto := 0.0:
 		if gruppo:
 			gruppo.position = LEGATA * v
 			_segui()
+
+## 1 = le due viti del disco svitate.
+var viti_disco_tolte := 0.0:
+	set(v):
+		viti_disco_tolte = v
+		for i in viti_disco.size():
+			var corsa := 0.05 * v
+			var lato := signf(_viti_disco_sede[i].x)
+			viti_disco[i].position = _viti_disco_sede[i] + _lungo([Vector3.ZERO, Vector3(0, 0.05, 0), Vector3(lato * 0.11, 0.05, 0)], v)
+			viti_disco[i].rotation.y = TAU * minf(corsa * 2.0, 0.014) / PASSO_VITE  # testa verso +Y: svitare gira al contrario
+
+## 1 = disco sfilato dal mozzo.
+var disco_tolto := 0.0:
+	set(v):
+		disco_tolto = v
+		if corpo:
+			corpo.position.y = DISCO_FUORI * v
 
 
 ## Punto a frazione v (0-1) di una spezzata, un tratto alla volta.
@@ -133,7 +160,9 @@ func monta(var_disco: String, var_pastiglia: String, var_pinza := "nuova") -> vo
 	var indietro := FUORI_GUIDE - _y_interna  # poi scavalca la sede del perno di guida ed esce
 	_uscita = [Vector3.ZERO, Vector3(0, indietro, 0), Vector3(0.004, indietro, -0.006), Vector3(0.004, -CORSA, -0.006)]
 	interna.position = _interna_sede
-	esterna.position = Vector3(0, _y_esterna, raggio)
+	_esterna_sede = Vector3(0, _y_esterna, raggio)
+	_uscita_esterna = [Vector3.ZERO, Vector3(0, CORSA, 0), Vector3(0, CORSA, -0.09)]  # poi si leva dalla strada del disco
+	esterna.position = _esterna_sede
 	esterna.rotation = Vector3(0, 0, PI)  # stessa pastiglia, girata verso il disco
 
 	var asse := Vector3(-pinza.quota("distanza_guida"), 0, -pinza.quota("raggio_asse_pistoncino")) / 1000.0
@@ -177,7 +206,20 @@ func monta(var_disco: String, var_pastiglia: String, var_pinza := "nuova") -> vo
 	var y := VERSO_SCOCCA.normalized()
 	var x := y.cross(Vector3.BACK).normalized()
 	dado.transform = Transform3D(Basis(x, y, x.cross(y)), (SCOCCA - y * AVVITATO) / 1000.0) * dado.transform
-	for n in [corpo, interna, esterna, gruppo, spina, molletta, flessibile, dado] + viti:
+	var faccia := (disco.quota("altezza_totale") - disco.quota("spessore_flangia")) / 1000.0
+	var perno_ruota := mozzo.modello("arrugginito" if usato else "nuovo")
+	perno_ruota.name = "Mozzo"
+	perno_ruota.position.y = faccia
+	var sfere := cuscinetto.modello("usurato" if usato else "nuovo")
+	sfere.name = "Cuscinetto"
+	sfere.position.y = faccia + CENTRO_CUSCINETTO
+	viti_disco.assign([vite_spina.modello("nuova"), vite_corta.modello("nuova")])
+	_viti_disco_sede.clear()
+	for i in 2:
+		var angolo := deg_to_rad(disco.quota("angolo_fori_fissaggio") + 180.0 * i)
+		var r := disco.quota("interasse_fori") / 2000.0
+		_viti_disco_sede.append(Vector3(r * cos(angolo), disco.quota("altezza_totale") / 1000.0, -r * sin(angolo)))
+	for n in [corpo, interna, esterna, gruppo, spina, molletta, flessibile, dado, perno_ruota, sfere] + viti + viti_disco:
 		add_child(n)
-	for p in ["apertura", "scostamento", "coppiglia_tolta", "perno_tolto", "viti_tolte", "supporto_tolto"]:
+	for p in ["apertura", "scostamento", "coppiglia_tolta", "perno_tolto", "viti_tolte", "supporto_tolto", "viti_disco_tolte", "disco_tolto"]:
 		set(p, get(p))

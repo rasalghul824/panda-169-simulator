@@ -1,0 +1,37 @@
+{
+  "id": "cuscinetto_ruota_ant",
+  "nome": "Cuscinetto ruota anteriore",
+  "gruppo": "freni_anteriori",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": ["SKF VKBA 3577", "Febi 100507", "Ridex 654W0178"]},
+  "materiale": {"nome": "acciaio per cuscinetti", "densita_kg_m3": 7810},
+  "massa_catalogo_kg": [0.42, 0.68],
+  "massa_catalogo_nota": "0,68 kg e' il peso del kit, che puo' comprendere dado e anello elastico. Il minimo e' solo una stima del cuscinetto nudo: nessuna fonte lo riporta.",
+  "quote": {
+    "diametro_esterno": {"valore": 66.0, "unita": "mm", "stato": "catalogo", "fonte": "skf"},
+    "diametro_interno": {"valore": 35.0, "unita": "mm", "stato": "catalogo", "fonte": "skf"},
+    "larghezza": {"valore": 33.0, "unita": "mm", "stato": "catalogo", "fonte": "skf"},
+    "diametro_sfere": {"valore": 9.5, "unita": "mm", "stato": "stimato", "nota": "Ricavato dallo spazio tra gli anelli e dal peso."},
+    "sfere_per_corona": {"valore": 14, "unita": "", "stato": "stimato", "nota": "Ricavato dalla circonferenza disponibile. La gabbia non e' modellata."},
+    "raggio_medio_sfere": {"valore": 25.3, "unita": "mm", "stato": "stimato", "nota": "A meta' tra foro e diametro esterno."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/cuscinetto_ruota_ant_nuovo.glb"},
+    "usurato": {"etichetta": "Usurato", "modello": "res://modelli/cuscinetto_ruota_ant_usurato.glb"},
+    "spaccato": {"etichetta": "Spaccato", "modello": "res://modelli/cuscinetto_ruota_ant_spaccato.glb"}
+  },
+  "ispezione": {
+    "invito": "Fallo girare a mano e ascolta. Poi prova il gioco.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Gira liscio, senza gioco. L'anello scuro è magnetico: va verso il sensore ABS, lontano da calamite"},
+    "usurato": {"esito": 2, "testo": "Ronza e ha gioco: grasso perso, ruggine dalle tenute. Si sostituisce: togliendolo dal montante si rovina sempre"},
+    "spaccato": {"esito": 0, "testo": "Due corone di sfere: reggono peso e curve. Pressare solo sull'anello che va in sede, mai attraverso le sfere"}
+  },
+  "mostra": [["Esterno", "diametro_esterno"], ["Interno", "diametro_interno"], ["Larghezza", "larghezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "centro del cuscinetto", "anello_magnetico_godot": "-Y", "nota": "Versione con ABS. Senza ABS: SKF VKBA 1401, stesse misure. Attenzione: SKF VKBA 3540 e' il gruppo dell'asse posteriore."},
+  "fonti": {
+    "skf": "https://www.autodoc.de/autoteile/radnabe-10678/fiat/panda/panda-169/17628-1-2"
+  }
+}
