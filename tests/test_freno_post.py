@@ -101,12 +101,12 @@ def test_montato(intorno, n):
 
 def test_filetti_e_appoggi(nuovi, intorno):
     t, r = nuovi, intorno
-    for a, b, d in (("dado zinco", "fuso vernice_scocca", (0.4, 0, 0)), ("vite cil 0 zinco", "cilindretto ghisa", (0.4, 0, 0)), ("vite cil 1 zinco", "cilindretto ghisa", (0.4, 0, 0))):
+    for a, b, d in (("dado zinco", "fuso acciaio", (0.4, 0, 0)), ("vite cil 0 zinco", "cilindretto ghisa", (0.4, 0, 0)), ("vite cil 1 zinco", "cilindretto ghisa", (0.4, 0, 0))):
         assert compenetrazione(sp(t[a], *d), t[b]) > 0.5, (a, "in presa")
     for a, b in (("raccordo zinco", "cilindretto ghisa"), ("bullone 0", "mozzo acciaio"), ("vite vite_disco_ant", "mozzo acciaio"), ("vite vite_spina_disco_ant", "mozzo acciaio")):
         assert compenetrazione(sp(r[a], 0.4), t[b]) > 0.5, (a, "in presa")
     assert compenetrazione(sp(t["dado zinco"], 0, -0.3), t["mozzo anello"]) > 5, "il dado stringe l'anello interno"
-    assert compenetrazione(sp(t["mozzo anello"], 0, -0.3), t["fuso vernice_scocca"]) > 5, "l'anello poggia sulla spalla"
+    assert compenetrazione(sp(t["mozzo anello"], 0, -0.3), t["fuso acciaio"]) > 5, "l'anello poggia sulla spalla"
     assert compenetrazione(sp(t["tamburo"], 0, -0.3), t["mozzo acciaio"]) > 5, "il tamburo poggia sul mozzo"
     assert compenetrazione(sp(t["tamburo"], 0.4), t["mozzo acciaio"]) > 0.5, "ed e' centrato"
     assert compenetrazione(sp(t["coperchietto zinco"], 0.3), t["mozzo acciaio"]) > 1

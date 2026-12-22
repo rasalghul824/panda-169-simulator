@@ -1,0 +1,29 @@
+{
+  "id": "bullone_boccola_post",
+  "nome": "Bullone della boccola",
+  "gruppo": "sospensione_posteriore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio zincato", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_filetto": {"valore": 12.0, "unita": "mm", "stato": "stimato", "nota": "Dalla chiave."},
+    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "lunghezza": {"valore": 75.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "chiave": {"valore": 19.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "altezza_testa": {"valore": 10.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_flangia": {"valore": 26.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/bullone_boccola_post_nuova.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda il gambo: segni di gioco?",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Si stringe solo con l'auto a terra, altrimenti la boccola resta storta e si strappa. Coppia sul manuale"}
+  },
+  "mostra": [["Filetto", "diametro_filetto"], ["Lunghezza", "lunghezza"], ["Chiave", "chiave"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sotto la testa", "asse": "gambo verso -Y"},
+  "fonti": {}
+}

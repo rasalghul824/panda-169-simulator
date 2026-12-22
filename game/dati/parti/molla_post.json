@@ -1,0 +1,41 @@
+{
+  "id": "molla_post",
+  "nome": "Molla posteriore",
+  "gruppo": "sospensione_posteriore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": ["TRW JCS1130", "Eibach R10400"]},
+  "materiale": {"nome": "acciaio per molle", "densita_kg_m3": 7850},
+  "massa_catalogo_kg": [1.77, 1.8],
+  "quote": {
+    "lunghezza_libera": {"valore": 305.0, "unita": "mm", "stato": "catalogo", "fonte": "topautoricambi", "nota": "Tra 299 e 308 mm secondo il marchio. 318 mm con filo da 13: versione 4x4."},
+    "diametro_filo": {"valore": 12.0, "unita": "mm", "stato": "catalogo", "fonte": "topautoricambi"},
+    "diametro_esterno": {"valore": 120.0, "unita": "mm", "stato": "catalogo", "fonte": "topautoricambi"},
+    "spire": {"valore": 5.8, "unita": "mm", "stato": "catalogo", "fonte": "autodoc"},
+    "diametro_esterno_alto": {"valore": 120.0, "unita": "mm", "stato": "catalogo", "fonte": "topautoricambi", "nota": "Cilindrica: il catalogo da' un solo diametro."},
+    "spire_appoggio": {"valore": 0.5, "unita": "", "stato": "stimato", "nota": "Giri appoggiati, per estremita'."},
+    "inclinazione_asse": {"valore": 0.001, "unita": "mm", "stato": "stimato", "nota": "Molla dritta."},
+    "lunghezza_montata": {"valore": 296.0, "unita": "mm", "stato": "stimato", "nota": "Auto sollevata, ammortizzatore tutto esteso: quasi scarica. Un meccanico racconta che esce senza compressore."},
+    "lunghezza_a_terra": {"valore": 267.0, "unita": "mm", "stato": "stimato", "nota": "Calcolata da rigidita' e peso: circa 130 kg per ruota, senza carico."},
+    "lunghezza_banco": {"valore": 230.0, "unita": "mm", "stato": "stimato", "nota": "Forma compressa del modello."},
+    "modulo_taglio": {"valore": 79300, "unita": "N/mm2", "stato": "stimato", "nota": "Valore tipico dell'acciaio per molle."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/molla_post_nuova.glb"},
+    "spezzata": {"etichetta": "Spezzata", "modello": "res://modelli/molla_post_spezzata.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda le due estremità: è lì che si rompe.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Vernice intera, spire uguali. Con l'assale abbassato è quasi scarica"},
+    "spezzata": {"esito": 2, "testo": "Manca un pezzo della spira bassa: auto più bassa da un lato e rumore sulle buche. Si cambiano entrambe"}
+  },
+  "mostra": [["Libera", "lunghezza_libera"], ["A terra", "lunghezza_a_terra"], ["Filo", "diametro_filo"], ["Esterno", "diametro_esterno"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse della molla, piano d'appoggio inferiore", "forma": "0 = libera, 1 = lunghezza_banco"},
+  "fonti": {
+    "topautoricambi": "https://www.topautoricambi.it/pezzi-di-ricambio/sospensione/10213/fiat-panda-169",
+    "autodoc": "https://www.auto-doc.it/pezzi-di-ricambio/sospensione-10213/fiat/panda/panda-169/504-1-2-169axf2a-169axf1a",
+    "trw": "https://www.auto-doc.it/trw/8233405"
+  }
+}

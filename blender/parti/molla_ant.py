@@ -64,8 +64,8 @@ def filo_elicoidale(q, lunghezza, da=0.0):
     return anelli
 
 
-def crea(variante="nuova"):
-    q = {k: v["valore"] for k, v in carica(ID)["quote"].items()}
+def crea(variante="nuova", id_=ID):
+    q = {k: v["valore"] for k, v in carica(id_)["quote"].items()}
     da = ROTTO if variante == "spezzata" else 0.0
     libera, stretta = (filo_elicoidale(q, q[k], da) for k in ("lunghezza_libera", "lunghezza_banco"))
     bm = bmesh.new()
@@ -76,10 +76,10 @@ def crea(variante="nuova"):
         for k in range(LATI):
             bm.faces.new((a[k], a[(k + 1) % LATI], b[(k + 1) % LATI], b[k]))
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    mesh = bpy.data.meshes.new(ID)
+    mesh = bpy.data.meshes.new(id_)
     bm.to_mesh(mesh)
     bm.free()
-    ogg = bpy.data.objects.new(ID, mesh)
+    ogg = bpy.data.objects.new(id_, mesh)
     bpy.context.scene.collection.objects.link(ogg)
     uv_cubica(ogg, 40)
     if variante == "nuova":
@@ -95,13 +95,13 @@ def crea(variante="nuova"):
     return ogg
 
 
-def genera():
-    for variante in carica(ID)["varianti"]:
+def genera(id_=ID):
+    for variante in carica(id_)["varianti"]:
         scena_vuota()
-        ogg = crea(variante)
+        ogg = crea(variante, id_)
         bpy.ops.object.select_all(action="DESELECT")
         ogg.select_set(True)
-        percorso = MODELLI / f"{ID}_{variante}.glb"
+        percorso = MODELLI / f"{id_}_{variante}.glb"
         # Come comune.esporta, ma export_apply cancellerebbe la forma chiave.
         bpy.ops.export_scene.gltf(filepath=str(percorso), use_selection=True, export_apply=False, export_morph=True, export_morph_normal=True)
         print("creato", percorso)

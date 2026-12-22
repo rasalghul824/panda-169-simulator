@@ -1,0 +1,29 @@
+{
+  "id": "vite_staffa_assale_post",
+  "nome": "Vite della staffa",
+  "gruppo": "sospensione_posteriore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 6,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio zincato", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_filetto": {"valore": 10.0, "unita": "mm", "stato": "stimato", "nota": "Dalla chiave."},
+    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "lunghezza": {"valore": 28.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "chiave": {"valore": 15.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "altezza_testa": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_flangia": {"valore": 21.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/vite_staffa_assale_post_nuova.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda il filetto.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Tre per lato, tengono l'assale alla scocca. Coppia non trovata: usare il manuale d'officina"}
+  },
+  "mostra": [["Filetto", "diametro_filetto"], ["Lunghezza", "lunghezza"], ["Chiave", "chiave"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sotto la testa", "asse": "gambo verso -Y"},
+  "fonti": {}
+}

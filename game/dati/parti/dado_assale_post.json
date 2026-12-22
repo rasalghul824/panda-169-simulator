@@ -1,0 +1,27 @@
+{
+  "id": "dado_assale_post",
+  "nome": "Dado M12 dell'assale",
+  "gruppo": "sospensione_posteriore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 4,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio zincato", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_filetto": {"valore": 12.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "altezza": {"valore": 10.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "chiave": {"valore": 19.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/dado_assale_post_nuovo.glb"}
+  },
+  "ispezione": {
+    "invito": "Avvitalo a mano sul bullone.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Autobloccante: dopo lo smontaggio mettilo nuovo. Va sul bullone basso e su quello della boccola"}
+  },
+  "mostra": [["Filetto", "diametro_filetto"], ["Chiave", "chiave"]],
+  "serraggi": {},
+  "montaggio": {"origine": "faccia d'appoggio", "asse": "dado verso -Y"},
+  "fonti": {}
+}

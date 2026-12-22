@@ -1,0 +1,34 @@
+{
+  "id": "boccola_assale_post",
+  "nome": "Boccola dell'assale",
+  "gruppo": "sospensione_posteriore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": ["46761280"], "equivalenti": ["SKF VKDS 472003", "Febi 39285"]},
+  "materiale": {"nome": "gomma e acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "lunghezza": {"valore": 52.0, "unita": "mm", "stato": "catalogo", "fonte": "skf"},
+    "diametro_esterno": {"valore": 53.5, "unita": "mm", "stato": "catalogo", "fonte": "skf"},
+    "diametro_interno": {"valore": 12.2, "unita": "mm", "stato": "catalogo", "fonte": "skf"},
+    "diametro_collare": {"valore": 59.0, "unita": "mm", "stato": "catalogo", "fonte": "skf", "nota": "Il catalogo la chiama altezza: attribuita al collare."},
+    "lunghezza_anello": {"valore": 42.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_canotto": {"valore": 22.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/boccola_assale_post_nuova.glb"},
+    "strappata": {"etichetta": "Strappata", "modello": "res://modelli/boccola_assale_post_strappata.glb"}
+  },
+  "ispezione": {
+    "invito": "Fai leva tra assale e staffa e guarda la gomma.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Gomma intera e centrata. Si sostituisce con pressa ed estrattore, sempre le due insieme"},
+    "strappata": {"esito": 2, "testo": "Gomma staccata: colpi sulle buche e il posteriore sterza da solo. Cambiarle in coppia, poi stringere con l'auto a terra"}
+  },
+  "mostra": [["Esterno", "diametro_esterno"], ["Lunghezza", "lunghezza"], ["Foro", "diametro_interno"]],
+  "serraggi": {},
+  "montaggio": {"origine": "centro della boccola", "asse": "+Y"},
+  "fonti": {
+    "skf": "https://vehicleaftermarket.skf.com/it/it/products/VKDS472003",
+    "birth": "https://damoreautomoto.it/it/sospensioni-e-ruote/119043-BOCCOLA-ELASTICA-ASSALE-PONTE-FIAT-IDEA-350-PANDA-169-PUNTO-188-LANCIA-MUSA-350-YPSILON-843-POSTERIORE-2432.html"
+  }
+}

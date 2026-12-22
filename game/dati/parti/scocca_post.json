@@ -1,0 +1,29 @@
+{
+  "id": "scocca_post",
+  "nome": "Longherone (tratto di scocca)",
+  "gruppo": "sospensione_posteriore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "lato": "destro (il sinistro e' speculare)",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "lamiera d'acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "alto_appoggio_molla": {"valore": 227.3, "unita": "mm", "stato": "stimato", "nota": "Sopra l'asse ruota, auto sollevata: molla montata piu' gomma."},
+    "lunghezza_perno_tampone": {"valore": 92.0, "unita": "mm", "stato": "da_foto", "fonte": "guida_ammortizzatori", "nota": "Il tampone sta molto in basso dentro la molla."},
+    "inclinazione_ammortizzatore": {"valore": 21.0, "unita": "gradi", "stato": "da_foto", "fonte": "guida_ammortizzatori", "nota": "La cima pende in avanti."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/scocca_post_nuovo.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda ruggine e crepe attorno alla molla e ai fissaggi.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Sagoma ipotizzata: tratto di scocca che regge molla, ammortizzatore e staffa. Se è bucato serve il carrozziere"}
+  },
+  "mostra": [["Appoggio molla", "alto_appoggio_molla"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota, faccia del mozzo su cui appoggia il tamburo; auto sollevata", "lato_ruota": "+Y", "alto_godot": "-X", "avanti_godot": "-Z"},
+  "fonti": {
+    "guida_ammortizzatori": "https://club.auto-doc.it/manuals/come-cambiare-ammortizzatori-della-parte-posteriore-su-fiat-panda-169-guida-alla-sostituzione-10129"
+  }
+}

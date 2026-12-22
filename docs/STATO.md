@@ -49,9 +49,21 @@ L'avantreno e' completo.
 | Puntone, leva e cavo del freno a mano (estremita') | Fatto, 10 quote da verificare |
 | Molle, fermi, piatto | Fatto, 17 quote da verificare |
 | Mozzo, dado da 32, coperchietto, fuso | Fatto, 19 quote da verificare |
-| Smontaggio completo | Fatto: 28 passi, destra e sinistra (vista "Dietro") |
+| Smontaggio completo | Fatto: 28 passi, destra e sinistra (vista "Freno dietro") |
 
-Scheda unica: `docs/parti/tamburo_post.md`. **Prossimo: sospensione posteriore** (assale, molla, ammortizzatore), oppure scatola dello sterzo.
+Scheda unica: `docs/parti/tamburo_post.md`.
+
+## Gruppo 4: sospensione posteriore
+
+| Componente | Stato |
+|---|---|
+| Assale (meta'), boccola, staffa, scocca | Fatto, 24 quote da verificare |
+| Molla, anello di gomma, tampone | Fatto, 7 quote da verificare |
+| Ammortizzatore | Fatto, 8 quote da verificare |
+| Viti, bulloni e dado | Fatto, 26 quote da verificare |
+| Smontaggio completo | Fatto: 24 passi, destra e sinistra (vista "Assale dietro") |
+
+Scheda unica: `docs/parti/assale_post.md`. Le quattro ruote sono complete. **Prossimo: scatola dello sterzo**, oppure impianto freni (pompa, tubi, cavo del freno a mano, spurgo).
 
 ## Lato
 
@@ -62,12 +74,14 @@ Codice pinza: Febi, Brembo e quasi tutti i rivenditori danno 77364842 a destra; 
 
 ## Gruppi successivi
 
-Sospensione posteriore, scatola sterzo, motore, cambio, impianti, carrozzeria e interni, diagnosi completa.
+Scatola sterzo, impianto freni, motore, cambio, impianti, carrozzeria e interni, diagnosi completa.
 
 ## Questioni aperte
 
+- **Assale posteriore**: sagoma da foto, in proporzione al tamburo. Coppie di boccola e staffa non trovate: manuale d'officina.
+- Corsa posteriore a terra (molla 267 mm) calcolata da rigidita' e peso: misurarla.
 - **Freno posteriore**: scelto l'impianto Bosch; il Lockheed ha pezzi diversi. Guardare quale monta l'auto.
-- Non modellati dietro: interno del cuscinetto, assale vero, cavo del freno a mano oltre il piatto, sensore ABS posteriore, spurgo come procedura.
+- Non modellati dietro: interno del cuscinetto, cavo del freno a mano oltre il piatto, sensore ABS posteriore, spurgo come procedura.
 - Dado del mozzo posteriore: filetto M22x1,5 stimato, 280 Nm da confermare sul manuale.
 - Registro "bloccato" e ganasce usurate: nel gioco la leva del freno a mano si muove come da nuova, la corsa piu' lunga non e' simulata.
 - **Parapolvere del disco**: nelle foto della guida Autodoc del braccio (passo 7) il lato interno del disco e' scoperto, la guida del cuscinetto non lo nomina e nei cataloghi non c'e' un ricambio per la 169. Guardare sull'auto vera: se c'e', va modellato.

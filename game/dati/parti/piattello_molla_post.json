@@ -1,0 +1,29 @@
+{
+  "id": "piattello_molla_post",
+  "nome": "Appoggio in gomma della molla",
+  "gruppo": "sospensione_posteriore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "gomma", "densita_kg_m3": 1200},
+  "massa_catalogo_kg": [0.04, 0.04],
+  "quote": {
+    "diametro_esterno": {"valore": 135.0, "unita": "mm", "stato": "catalogo", "fonte": "topautoricambi"},
+    "diametro_interno": {"valore": 74.0, "unita": "mm", "stato": "catalogo", "fonte": "topautoricambi", "nota": "Il catalogo scrive 'spessore 74': attribuito al foro."},
+    "spessore": {"valore": 3.3, "unita": "mm", "stato": "stimato", "nota": "Ricavato dal peso di catalogo, 40 g."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/piattello_molla_post_nuovo.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda se la gomma è tagliata.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Intero: evita che la molla batta sulla scocca. Se manca, senti un colpo secco sulle buche"}
+  },
+  "mostra": [["Esterno", "diametro_esterno"], ["Foro", "diametro_interno"]],
+  "serraggi": {},
+  "montaggio": {"origine": "faccia contro la scocca", "asse": "+Y verso l'alto"},
+  "fonti": {
+    "topautoricambi": "https://www.topautoricambi.it/pezzi-di-ricambio/piattello-reggimolla/15143/fiat-panda-169"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "ammortizzatore_post",
+  "nome": "Ammortizzatore posteriore",
+  "gruppo": "sospensione_posteriore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": ["51857284", "51856394"], "equivalenti": ["Monroe G1121", "KYB 343415"]},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "massa_catalogo_kg": [1.2, 1.2],
+  "massa_catalogo_nota": "Il modello non ha l'interno: la massa non si confronta.",
+  "quote": {
+    "lunghezza_estesa": {"valore": 381.0, "unita": "mm", "stato": "catalogo", "fonte": "autodoc", "nota": "Tra i centri dei due occhi. 384 secondo un altro marchio."},
+    "lunghezza_compressa": {"valore": 251.0, "unita": "mm", "stato": "catalogo", "fonte": "autodoc", "nota": "Tra 250 e 253."},
+    "diametro_corpo": {"valore": 38.0, "unita": "mm", "stato": "catalogo", "fonte": "espertoautoricambi"},
+    "diametro_stelo": {"valore": 11.0, "unita": "mm", "stato": "catalogo", "fonte": "monroe"},
+    "diametro_parapolvere": {"valore": 45.0, "unita": "mm", "stato": "da_foto", "fonte": "monroe", "nota": "In proporzione al corpo."},
+    "lunghezza_parapolvere": {"valore": 146.0, "unita": "mm", "stato": "da_foto", "fonte": "monroe", "nota": "In proporzione alla lunghezza."},
+    "diametro_occhio": {"valore": 36.0, "unita": "mm", "stato": "da_foto", "fonte": "guida_ammortizzatori", "nota": "In proporzione al corpo."},
+    "larghezza_occhio": {"valore": 34.0, "unita": "mm", "stato": "da_foto", "fonte": "guida_ammortizzatori", "nota": "In proporzione al corpo."},
+    "lunghezza_canotto_basso": {"valore": 45.0, "unita": "mm", "stato": "stimato", "nota": "Come la luce dell'assale."},
+    "lunghezza_canotto_alto": {"valore": 47.0, "unita": "mm", "stato": "stimato", "nota": "Tiene il parapolvere staccato dalla scocca."},
+    "diametro_foro_basso": {"valore": 12.2, "unita": "mm", "stato": "stimato", "nota": "Dalla chiave 19: vite M12."},
+    "diametro_foro_alto": {"valore": 10.2, "unita": "mm", "stato": "stimato", "nota": "Dalla chiave 15: vite M10."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/ammortizzatore_post_nuovo.glb"},
+    "trasudante": {"etichetta": "Trasudante", "modello": "res://modelli/ammortizzatore_post_trasudante.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda il corpo: deve essere asciutto. Poi premi sull'angolo dell'auto e lascia.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Asciutto. L'auto risale e si ferma subito. Prima di montarlo muovilo a mano 3-5 volte"},
+    "trasudante": {"esito": 2, "testo": "Olio sul corpo: la tenuta è finita e la ruota saltella. Si cambiano entrambi quelli dell'asse"}
+  },
+  "mostra": [["Esteso", "lunghezza_estesa"], ["Compresso", "lunghezza_compressa"], ["Corpo", "diametro_corpo"], ["Stelo", "diametro_stelo"]],
+  "serraggi": {
+    "vite_superiore": {"valore": 70, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_ammortizzatori", "nota": "Chiave 15, con l'assale sollevato dal cric."},
+    "bullone_inferiore": {"valore": 70, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_ammortizzatori", "nota": "Chiave 19, con l'assale sollevato dal cric."}
+  },
+  "montaggio": {"origine": "centro dell'occhio inferiore", "asse": "+Y verso l'occhio superiore; i fori sono lungo Z"},
+  "fonti": {
+    "autodoc": "https://www.auto-doc.it/pezzi-di-ricambio/ammortizzatore-10221/fiat/panda/panda-169/504-1-2-169axf2a-169axf1a",
+    "espertoautoricambi": "https://www.espertoautoricambi.it/fiat-ricambi/panda-169/33070/10221/ammortizzatore",
+    "monroe": "https://www.auto-doc.it/monroe/7436612",
+    "guida_ammortizzatori": "https://club.auto-doc.it/manuals/come-cambiare-ammortizzatori-della-parte-posteriore-su-fiat-panda-169-guida-alla-sostituzione-10129"
+  }
+}

@@ -1,7 +1,6 @@
 class_name FrenoPosteriore
-extends Node3D
+extends Montaggio
 ## Ruota posteriore con freno a tamburo. Origine: asse ruota, faccia del mozzo su cui appoggia il tamburo.
-## +Y = lato ruota, -X = alto, -Z = avanti: lato DESTRO. Il sinistro lo specchia chi lo mostra, come FrenoAnteriore.
 ## Quasi tutti i modelli nascono gia' in sede. Le altre posizioni sono le stesse di tests/posteriore.py: cambiarle insieme.
 
 const MEZZO := -28.0           ## Piano di mezzo delle ganasce, mm.
@@ -15,10 +14,7 @@ const PUNTONE := 11.0          ## Braccio corto della leva, dal perno al puntone
 const VIA := 0.09              ## m: quanto si allontana quello che si sfila.
 const PANNELLO := [Vector3.ZERO, Vector3(0, 0.085, 0), Vector3(0.2, 0.085, 0)]  ## Le ganasce si posano sotto al piatto.
 
-var mano := 1.0  ## -1 a sinistra: svitare resta antiorario anche nel gruppo specchiato.
-var pezzi := {}
 var ruota: Node3D
-var _sede := {}
 var _gioco := 0.4  ## mm tra guarnizione e tamburo, a freno rilasciato.
 
 ## 1 = leva dell'abitacolo giu': le ganasce lasciano il tamburo.
@@ -131,7 +127,7 @@ func monta(usato: bool, sinistra := false) -> void:
 	ruota.name = "Ruota"
 	var tamburo := Parte.carica("tamburo_post")
 	var faccia := tamburo.quota("spessore_flangia")
-	for p in [["Tamburo", "tamburo_post"], ["Coperchietto", "coperchietto_post"], ["Dado", "dado_mozzo_post", Vector3(0, SEDE_DADO, 0)], ["Mozzo", "mozzo_post"], ["Fuso", "fuso_post"], ["Piatto", "piatto_post"],
+	for p in [["Tamburo", "tamburo_post"], ["Coperchietto", "coperchietto_post"], ["Dado", "dado_mozzo_post", Vector3(0, SEDE_DADO, 0)], ["Mozzo", "mozzo_post"], ["Fuso", "fuso_post"], ["Assale", "assale_post"], ["Piatto", "piatto_post"],
 			["Cilindretto", "cilindretto_post"], ["Registro", "registro_post"], ["Leva", "leva_freno_mano_post"], ["Cavo", "cavo_freno_mano_post"], ["Molla alta", "molla_superiore_post"], ["Molla bassa", "molla_inferiore_post"],
 			["Ganascia davanti", "ganascia_post"], ["Ganascia dietro", "ganascia_post", Vector3(0, 2.0 * MEZZO, 0), giu]]:
 		_aggiungi(p[0], p[1], usato, Transform3D(p[3] if p.size() > 3 else Basis(), p[2] if p.size() > 2 else Vector3.ZERO))
@@ -155,39 +151,6 @@ func monta(usato: bool, sinistra := false) -> void:
 	for i in 4:
 		_aggiungi("Bullone %d" % i, "bullone_ruota", usato, Transform3D(Basis(), Vector3(g * cos(TAU * i / 4.0), FrenoAnteriore.CONO_BULLONE, -g * sin(TAU * i / 4.0))), ruota)
 	_ganasce()
-
-
-## Il primo stato e' il pezzo nuovo, il secondo (quando c'e') quello vecchio.
-func _aggiungi(nome: String, id: String, usato: bool, dove: Transform3D, padre: Node3D = self) -> void:
-	var p := Parte.carica(id)
-	var stati: Array = p.dati.varianti.keys()
-	_metti(nome, p.modello(stati[1 if usato and stati.size() > 1 else 0]), dove, padre)
-
-
-## dove = posizione in mm.
-func _metti(nome: String, n: Node3D, dove: Transform3D, padre: Node3D = self) -> void:
-	n.name = nome
-	n.transform = Transform3D(dove.basis, dove.origin / 1000.0)
-	padre.add_child(n)
-	pezzi[nome] = n
-	_sede[n] = n.transform
-
-
-func _sposta(nome: String, via: Vector3) -> void:
-	if pezzi.has(nome):
-		pezzi[nome].position = _sede[pezzi[nome]].origin + via
-
-
-func _nascondi(nome: String, v: float) -> void:
-	if pezzi.has(nome):
-		pezzi[nome].visible = v < 1.0
-
-
-## Esce verso la propria testa (mm) e gira col passo del filetto finche' e' in presa.
-func _svita(nome: String, corsa: float, presa: float, passo: float) -> void:
-	if pezzi.has(nome):
-		var s: Transform3D = _sede[pezzi[nome]]
-		pezzi[nome].transform = s * Transform3D(Basis(Vector3.UP, mano * TAU * minf(corsa, presa) / passo), Vector3(0, corsa / 1000.0, 0))
 
 
 ## Ganasce, leva, puntone, molla alta e cavo si muovono insieme: tirando il freno a mano la leva spinge il puntone e le allarga.

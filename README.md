@@ -8,6 +8,7 @@ I pezzi nascono da script Blender in misure reali. Il gioco è in Godot 4.6.
 ![Freno, gamba e semiasse](docs/img/sospensione_ant_montata.png)
 ![Montante tolto: semiasse, braccio e sterzo](docs/img/avantreno_montante_tolto.png)
 ![Freno posteriore a tamburo aperto](docs/img/post_ganasce.png)
+![Sospensione posteriore](docs/img/assale_montato.png)
 
 ## Provare il gioco
 

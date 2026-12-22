@@ -1,6 +1,6 @@
 # Freno posteriore a tamburo
 
-Quindici pezzi, schede `game/dati/parti/*_post.json`. Nel gioco: gruppo **Post.** e vista **Insieme > Dietro** (28 passi, destra e sinistra).
+Quindici pezzi, schede `game/dati/parti/*_post.json`. Nel gioco: gruppo **Post.** e vista **Insieme > Freno dietro** (28 passi, destra e sinistra).
 
 ![Freno aperto](../img/post_ganasce.png)
 ![Ganasce sul banco](../img/post_smontato.png)
@@ -21,7 +21,7 @@ Quindici pezzi, schede `game/dati/parti/*_post.json`. Nel gioco: gruppo **Post.*
 | Mozzo posteriore con cuscinetto | diametro flangia 117, altezza totale 60.8, diametro interno 30, diametro sede coperchietto 52, interasse fori 98 | 8 su 13 |
 | Dado del mozzo posteriore | chiave 32 | 5 su 6 |
 | Coperchietto del mozzo | diametro 52 | 2 su 3 |
-| Fuso (tratto di assale) | diametro fuso 30 | 4 su 5 |
+| Fuso posteriore | diametro fuso 30 | 4 su 5 |
 
 ## Come funziona
 
@@ -36,7 +36,7 @@ Quindici pezzi, schede `game/dati/parti/*_post.json`. Nel gioco: gruppo **Post.*
 - La ganascia dietro e' la stessa di quella davanti, girata di mezzo giro.
 - Ruota, bulloni, viti del tamburo e raccordo del tubo sono i modelli dell'anteriore (ipotesi: stesse viti).
 - Il tamburo ha una quota massima, non minima: `quota_massima` nel `controllo` della scheda.
-- Il braccio dell'assale e' ipotizzato: passa sotto l'asse perche' il perno del fermo anteriore esca da dietro.
+- Il fuso e' avvitato all'assale vero: vedi `assale_post.md`.
 
 ## Cosa provano i test
 

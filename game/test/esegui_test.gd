@@ -61,7 +61,13 @@ func _esegui() -> void:
 			["molla_superiore_post", Vector3.ZERO, 1], ["molla_inferiore_post", Vector3.ZERO, 1], ["fermo_ganascia_post", Vector3.ZERO, 3], ["cavo_freno_mano_post", Vector3.ZERO, 4], ["piatto_post", Vector3(0, 0, 210), 2],
 			["mozzo_post", Vector3(117, 60.8, 117), 4], ["dado_mozzo_post", Vector3.ZERO, 1], ["coperchietto_post", Vector3.ZERO, 1], ["fuso_post", Vector3.ZERO, 1]]:
 		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
+	for m in [["assale_post", Vector3.ZERO, 1], ["boccola_assale_post", Vector3(0, 52, 0), 3], ["staffa_assale_post", Vector3.ZERO, 1], ["molla_post", Vector3(0, 305, 0), 1], ["piattello_molla_post", Vector3(135, 3.3, 135), 1],
+			["tampone_post", Vector3(62, 106, 62), 1], ["ammortizzatore_post", Vector3(0, 417, 0), 7], ["vite_ammortizzatore_post", Vector3.ZERO, 1], ["bullone_ammortizzatore_post", Vector3.ZERO, 1], ["bullone_boccola_post", Vector3.ZERO, 1],
+			["dado_assale_post", Vector3(0, 10, 0), 1], ["vite_staffa_assale_post", Vector3.ZERO, 1], ["scocca_post", Vector3.ZERO, 1]]:
+		if m[0] != "molla_post":  # la mesh con forma chiave ha un ingombro che comprende anche la forma compressa
+			_prova_modelli(Parte.carica(m[0]), m[1], m[2])
 	_prova_posteriore()
+	_prova_sospensione_posteriore()
 	_prova_a_terra()
 	_prova_lato_sinistro()
 
@@ -126,6 +132,9 @@ func _esegui() -> void:
 			["cilindretto_post", 1, "cuffia", "spurgo"], ["registro_post", 1, "grippato", "pedale"], ["leva_freno_mano_post", 0, "puntone", "ganasce"], ["cavo_freno_mano_post", 0, "strisciano", "scotta"], ["molla_superiore_post", 0, "pistoncini", "snervata"],
 			["molla_inferiore_post", 0, "occhiali", "appoggio"], ["fermo_ganascia_post", 0, "quarto", "piatto"], ["piatto_post", 1, "impuntano", "grasso"], ["mozzo_post", 1, "Ronzio", "intero"], ["dado_mozzo_post", 0, "280 Nm", "manuale"],
 			["coperchietto_post", 0, "acqua", "nuovo"], ["vite_cilindretto_post", 0, "chiave 10", "manuale"], ["fuso_post", 0, "calore", "assale"],
+			["assale_post", 1, "crepa", "non si salda"], ["molla_post", 1, "spira bassa", "entrambe"], ["ammortizzatore_post", 1, "saltella", "entrambi"], ["boccola_assale_post", 1, "coppia", "a terra"], ["staffa_assale_post", 0, "segna", "ruote"],
+			["tampone_post", 1, "metallo", "coppia"], ["piattello_molla_post", 0, "scocca", "colpo"], ["vite_ammortizzatore_post", 0, "70 Nm", "manuale"], ["bullone_ammortizzatore_post", 0, "70 Nm", "ruggine"], ["bullone_boccola_post", 0, "auto a terra", "manuale"],
+			["dado_assale_post", 0, "Autobloccante", "nuovo"], ["vite_staffa_assale_post", 0, "Tre per lato", "manuale"], ["scocca_post", 0, "ipotizzata", "carrozziere"],
 			["vite_spina_disco_ant", 0, "guida", "allineati"], ["vite_disco_ant", 0, "bulloni", "Poca coppia"], ["raccordo_tubo_freno_ant", 1, "chiave per raccordi", "Sbloccante"]]:
 		_premi_vista(visore, caso[0])
 		visore.get_node("%Varianti").get_child(caso[1]).pressed.emit()
@@ -188,6 +197,21 @@ func _esegui() -> void:
 			await create_timer(1.1).timeout
 			verifica(is_equal_approx(visore.contenuto.get(proprieta), giro[1]), "dietro: %s = %s" % [proprieta, giro[1]])
 	verifica(is_equal_approx(visore.distanza, 0.62 * visore.LONTANO) and absf(visore.perno.position.y) < 0.001, "dietro: la camera torna dov'era")
+	_premi_vista(visore, "sospensione_post")
+	verifica("N, come 1" in visore.esito.text, "assale: a terra mostra la spinta della molla")
+	var assale := ["a_terra", "bulloni_tolti", "ruota_tolta", "vite_alta_tolta", "bullone_basso_tolto", "ammortizzatore_tolto", "assale_abbassato", "molla_tolta", "tampone_tolto", "staffa_svitata", "assale_calato", "staffa_tolta"]
+	verifica(visore.PASSI_ASSALE.size() == assale.size() * 2, "assale: ogni passo ha il suo contrario")
+	for giro in [[assale, 1.0], [assale.duplicate(), 0.0]]:
+		if giro[1] == 0.0:
+			giro[0].reverse()
+		for proprieta in giro[0]:
+			if proprieta == "vite_alta_tolta" and giro[1] == 1.0:
+				verifica("cric sotto l'assale" in visore.esito.text, "assale: prima di svitare avverte di sostenerlo")
+			visore.get_node("%Azione").pressed.emit()
+			await create_timer(1.1).timeout
+			var atteso: float = 1.0 - giro[1] if proprieta == "a_terra" else giro[1]
+			verifica(is_equal_approx(visore.contenuto.get(proprieta), atteso), "assale: %s = %s" % [proprieta, atteso])
+	verifica(is_equal_approx(visore.distanza, 0.95 * visore.LONTANO_ASSALE), "assale: la camera torna dov'era")
 	await _prova_pannello(visore)
 	var visti := {}
 	for g in visore.GRUPPI:
@@ -434,6 +458,61 @@ func _in_mm(m: MeshInstance3D) -> TriangleMesh:
 	return _triangoli[chiave]
 
 
+## L'assale gira sulle boccole: molla e ammortizzatore lo seguono con lunghezze vere, sui due lati.
+func _prova_sospensione_posteriore() -> void:
+	var segni := []
+	var passi := ["bulloni_tolti", "ruota_tolta", "vite_alta_tolta", "bullone_basso_tolto", "ammortizzatore_tolto", "assale_abbassato", "molla_tolta", "tampone_tolto", "staffa_svitata", "assale_calato", "staffa_tolta"]
+	for sinistra in [false, true]:
+		for usato in [false, true]:
+			var f := SospensionePosteriore.new()
+			f.monta(usato, sinistra)
+			f.basis = Basis(Vector3.DOWN, Vector3.BACK, Vector3.RIGHT if sinistra else Vector3.LEFT)
+			root.add_child(f)
+			var chi := "assale %s, %s: " % ["sinistro" if sinistra else "destro", "usurato" if usato else "nuovo"]
+			verifica(absf(f.lunghezza_molla() - 296.0) < 0.05 and absf(f.lunghezza_ammortizzatore() - 381.0) < 0.01, chi + "sollevato, molla 296 e ammortizzatore 381 mm")
+			f.a_terra = 1.0
+			verifica(absf(f.lunghezza_molla() - 267.0) < 0.05 and absf(f.lunghezza_ammortizzatore() - 351.6) < 0.1, chi + "a terra, molla 267 e ammortizzatore 352 mm, come in tests/sospensione_post.py")
+			verifica(f.spinta() > 1200.0 and f.spinta() < 1400.0, chi + "la molla spinge %.0f N" % f.spinta())
+			if not usato:
+				verifica(absf(_alta_mesh(f._filo) - 267.0) < 0.4, chi + "anche il modello e' lungo %.1f mm" % _alta_mesh(f._filo))
+			var g: Transform3D = f.global_transform.affine_inverse() * f.freno.pezzi.Pneumatico.global_transform
+			var tocca: float = (g * Vector3(0, -0.028, 0)).x + 0.289
+			verifica(absf(tocca - (f._terra.position.x - 0.01)) < 0.001, chi + "la gomma poggia a terra")
+			verifica(f.pezzi.Molla.global_basis.determinant() > 0.0, chi + "molla non specchiata, e' lo stesso ricambio")
+			f.a_terra = 0.0
+			var prima := {}
+			for n in f.pezzi:
+				prima[n] = f.pezzi[n].transform
+			var verso := []
+			for p in [["vite_alta_tolta", "Vite alta"], ["bullone_basso_tolto", "Dado basso"], ["staffa_svitata", "Vite staffa 0"], ["staffa_tolta", "Dado boccola"]]:
+				var n: Node3D = f.pezzi[p[1]]
+				var inizio := n.global_basis.orthonormalized()
+				f.set(p[0], 0.002)
+				var giro := (n.global_basis.orthonormalized() * inizio.inverse()).get_rotation_quaternion()
+				f.set(p[0], 0.0)
+				verso.append(signf(Vector3(giro.x, giro.y, giro.z).dot(n.global_basis.y)) * (-1.0 if "Dado" in p[1] else 1.0))
+			segni.append(verso)
+			for p in passi:
+				f.set(p, 1.0)
+			var restano: Array = f.pezzi.keys().filter(func(n): return f.pezzi[n].is_visible_in_tree())
+			restano.sort()
+			verifica(restano == ["Boccola anello", "Boccola canotto", "Boccola gomma", "Scocca", "Staffa"], chi + "smontato, restano scocca, boccola e staffa %s" % [restano])
+			for p in passi:
+				f.set(p, 0.0)
+			verifica(f.pezzi.keys().all(func(n): return f.pezzi[n].visible and f.pezzi[n].transform.is_equal_approx(prima[n])), chi + "rimontato, ogni pezzo e' in sede")
+			f.free()
+	verifica(segni.all(func(v): return v == [1.0, 1.0, 1.0, 1.0]), "assale: ogni vite e ogni dado si svita in senso antiorario %s" % [segni])
+
+
+func _alta_mesh(m: MeshInstance3D) -> float:
+	var su := -INF
+	var giu := INF
+	for p in _in_mm(m).get_faces():
+		su = maxf(su, p.y)
+		giu = minf(giu, p.y)
+	return su - giu
+
+
 ## Freno a tamburo: tutto in sede, freno a mano che allarga le ganasce, viti che girano dal verso giusto sui due lati.
 func _prova_posteriore() -> void:
 	var segni := []
@@ -461,7 +540,7 @@ func _prova_posteriore() -> void:
 			f.set(p, 1.0)
 		var restano: Array = f.pezzi.keys().filter(func(n): return f.pezzi[n].is_visible_in_tree())
 		restano.sort()
-		verifica(restano == ["Cavo", "Fuso", "Ganascia davanti", "Ganascia dietro", "Leva", "Molla alta", "Piatto", "Raccordo", "Registro"], chi + "smontato, restano piatto e ganasce a parte %s" % [restano])
+		verifica(restano == ["Assale", "Cavo", "Fuso", "Ganascia davanti", "Ganascia dietro", "Leva", "Molla alta", "Piatto", "Raccordo", "Registro"], chi + "smontato, restano piatto e ganasce a parte %s" % [restano])
 		for p in ["bulloni_tolti", "ruota_tolta", "viti_tamburo_tolte", "tamburo_tolto", "coperchietto_tolto", "dado_tolto", "mozzo_tolto", "molla_bassa_tolta", "fermi_tolti", "cavo_staccato", "ganasce_tolte", "ganasce_separate", "cilindretto_tolto"]:
 			f.set(p, 0.0)
 		verifica(f.pezzi.keys().all(func(n): return f.pezzi[n].visible and f.pezzi[n].transform.is_equal_approx(f._sede[f.pezzi[n]])), chi + "rimontato, ogni pezzo e' in sede")

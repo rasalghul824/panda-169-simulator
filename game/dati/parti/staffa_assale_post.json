@@ -1,0 +1,33 @@
+{
+  "id": "staffa_assale_post",
+  "nome": "Staffa dell'assale",
+  "gruppo": "sospensione_posteriore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "lato": "destro (il sinistro e' speculare)",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "spessore": {"valore": 4.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "luce": {"valore": 52.0, "unita": "mm", "stato": "catalogo", "fonte": "skf", "nota": "Come la lunghezza della boccola."},
+    "numero_viti": {"valore": 3, "unita": "", "stato": "da_foto", "fonte": "foto_assale"},
+    "interasse_viti": {"valore": 104.0, "unita": "mm", "stato": "da_foto", "fonte": "foto_assale", "nota": "In proporzione al tamburo da 214 mm."},
+    "altezza": {"valore": 45.0, "unita": "mm", "stato": "stimato", "nota": "Dal centro della boccola alla faccia contro la scocca."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/staffa_assale_post_nuova.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda le saldature e i tre fori.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Dritta e senza crepe. Prima di toglierla segna la sua posizione sulla scocca: decide la direzione delle ruote"}
+  },
+  "mostra": [["Viti", "interasse_viti"], ["Luce", "luce"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota, faccia del mozzo su cui appoggia il tamburo; auto sollevata", "lato_ruota": "+Y", "alto_godot": "-X", "avanti_godot": "-Z"},
+  "fonti": {
+    "foto_assale": "https://www.e-momo.it/assale-posteriore/43576-ponte-posteriore-fiat-panda-mk-169-2004-2012-43576.html",
+    "skf": "https://vehicleaftermarket.skf.com/it/it/products/VKDS472003",
+    "birth": "https://damoreautomoto.it/it/sospensioni-e-ruote/119043-BOCCOLA-ELASTICA-ASSALE-PONTE-FIAT-IDEA-350-PANDA-169-PUNTO-188-LANCIA-MUSA-350-YPSILON-843-POSTERIORE-2432.html"
+  }
+}

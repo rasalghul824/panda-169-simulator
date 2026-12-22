@@ -1,0 +1,52 @@
+{
+  "id": "assale_post",
+  "nome": "Assale posteriore (metà destra)",
+  "gruppo": "sospensione_posteriore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "lato": "destro (il sinistro e' speculare)",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "massa_catalogo_kg": [17.4, 17.82],
+  "massa_catalogo_nota": "Assale intero: il modello e' mezzo.",
+  "quote": {
+    "carreggiata": {"valore": 1357.0, "unita": "mm", "stato": "catalogo", "fonte": "autodata", "nota": "Da centro gomma a centro gomma."},
+    "avanti_boccola": {"valore": 395.0, "unita": "mm", "stato": "da_foto", "fonte": "foto_assale", "nota": "Dall'asse ruota alla boccola, in avanti."},
+    "dentro_boccola": {"valore": 100.0, "unita": "mm", "stato": "da_foto", "fonte": "foto_assale", "nota": "Dalla faccia del mozzo alla boccola, verso il centro auto."},
+    "alto_boccola": {"valore": 60.0, "unita": "mm", "stato": "stimato", "nota": "Boccola piu' alta dell'asse ruota ad auto sollevata."},
+    "avanti_traversa": {"valore": 192.0, "unita": "mm", "stato": "da_foto", "fonte": "foto_assale", "nota": "In proporzione al tamburo da 214 mm."},
+    "larghezza_traversa": {"valore": 92.0, "unita": "mm", "stato": "da_foto", "fonte": "foto_assale", "nota": "In proporzione al tamburo da 214 mm."},
+    "dentro_piatto": {"valore": 268.0, "unita": "mm", "stato": "da_foto", "fonte": "foto_assale", "nota": "Centro del piatto della molla."},
+    "raggio_piatto": {"valore": 72.0, "unita": "mm", "stato": "da_foto", "fonte": "foto_assale", "nota": "In proporzione al tamburo da 214 mm."},
+    "basso_piatto": {"valore": 72.0, "unita": "mm", "stato": "da_foto", "fonte": "guida_ammortizzatori", "nota": "Piano d'appoggio della molla sotto l'asse ruota."},
+    "indietro_ammortizzatore": {"valore": 92.0, "unita": "mm", "stato": "da_foto", "fonte": "guida_ammortizzatori", "nota": "Foro del bullone basso, dietro l'asse ruota."},
+    "basso_ammortizzatore": {"valore": 75.0, "unita": "mm", "stato": "da_foto", "fonte": "guida_ammortizzatori"},
+    "luce_ammortizzatore": {"valore": 45.0, "unita": "mm", "stato": "stimato", "nota": "Tra il longherone e la linguetta del piatto."},
+    "larghezza_braccio": {"valore": 60.0, "unita": "mm", "stato": "da_foto", "fonte": "foto_assale", "nota": "In proporzione al tamburo da 214 mm."},
+    "altezza_braccio": {"valore": 40.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "spessore_lamiera": {"valore": 3.5, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_occhio": {"valore": 53.5, "unita": "mm", "stato": "catalogo", "fonte": "skf", "nota": "Come l'esterno della boccola."},
+    "inclinazione_boccola": {"valore": 25.0, "unita": "gradi", "stato": "da_foto", "fonte": "foto_assale", "nota": "L'asse della boccola e' girato in pianta, visto dall'alto."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/assale_post_nuovo.glb"},
+    "arrugginito": {"etichetta": "Arrugginito", "modello": "res://modelli/assale_post_arrugginito.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda le saldature, i piatti delle molle e le boccole.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Dritto e senza crepe. La traversa si torce apposta: lega le due ruote come una barra stabilizzatrice"},
+    "arrugginito": {"esito": 1, "testo": "Ruggine sotto le molle: spazzola e batti col martello. Se la lamiera cede o c'è una crepa, l'assale si cambia, non si salda"}
+  },
+  "mostra": [["Carreggiata", "carreggiata"], ["Alla boccola", "avanti_boccola"], ["Foro boccola", "diametro_occhio"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota, faccia del mozzo su cui appoggia il tamburo; auto sollevata", "lato_ruota": "+Y", "alto_godot": "-X", "avanti_godot": "-Z"},
+  "fonti": {
+    "foto_assale": "https://www.e-momo.it/assale-posteriore/43576-ponte-posteriore-fiat-panda-mk-169-2004-2012-43576.html",
+    "guida_ammortizzatori": "https://club.auto-doc.it/manuals/come-cambiare-ammortizzatori-della-parte-posteriore-su-fiat-panda-169-guida-alla-sostituzione-10129",
+    "skf": "https://vehicleaftermarket.skf.com/it/it/products/VKDS472003",
+    "birth": "https://damoreautomoto.it/it/sospensioni-e-ruote/119043-BOCCOLA-ELASTICA-ASSALE-PONTE-FIAT-IDEA-350-PANDA-169-PUNTO-188-LANCIA-MUSA-350-YPSILON-843-POSTERIORE-2432.html",
+    "autodata": "https://www.auto-data.net/en/compare?carId1=6903",
+    "espertoautoricambi": "https://www.espertoautoricambi.it/ricambi-online/culla-motore/fiat-panda/panda-169"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "bullone_ammortizzatore_post",
+  "nome": "Bullone inferiore dell'ammortizzatore",
+  "gruppo": "sospensione_posteriore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio zincato", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_filetto": {"valore": 12.0, "unita": "mm", "stato": "stimato", "nota": "Dalla chiave."},
+    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "lunghezza": {"valore": 125.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "chiave": {"valore": 19.0, "unita": "mm", "stato": "catalogo", "fonte": "guida_ammortizzatori"},
+    "altezza_testa": {"valore": 10.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_flangia": {"valore": 26.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/bullone_ammortizzatore_post_nuova.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda gambo e filetto.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Attraversa il longherone: spesso è bloccato dalla ruggine. 70 Nm, da confermare sul manuale"}
+  },
+  "mostra": [["Filetto", "diametro_filetto"], ["Lunghezza", "lunghezza"], ["Chiave", "chiave"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sotto la testa", "asse": "gambo verso -Y"},
+  "fonti": {
+    "guida_ammortizzatori": "https://club.auto-doc.it/manuals/come-cambiare-ammortizzatori-della-parte-posteriore-su-fiat-panda-169-guida-alla-sostituzione-10129"
+  }
+}

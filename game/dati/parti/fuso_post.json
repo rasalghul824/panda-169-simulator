@@ -1,6 +1,6 @@
 {
   "id": "fuso_post",
-  "nome": "Fuso (tratto di assale)",
+  "nome": "Fuso posteriore",
   "gruppo": "freni_posteriori",
   "veicolo": "Fiat Panda (169) 1.2 8v",
   "quantita_per_auto": 2,
@@ -19,7 +19,7 @@
   "ispezione": {
     "invito": "Guarda la superficie su cui entra il cuscinetto.",
     "azione": "Ispeziona",
-    "nuovo": {"esito": 0, "testo": "Liscio, senza segni blu di calore. È fisso all'assale: gira solo il mozzo. L'assale vero non è modellato"}
+    "nuovo": {"esito": 0, "testo": "Liscio, senza segni blu di calore. È fisso all'assale: gira solo il mozzo"}
   },
   "mostra": [["Fuso", "diametro_fuso"], ["Filetto", "diametro_filetto"]],
   "serraggi": {},

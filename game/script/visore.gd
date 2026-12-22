@@ -67,7 +67,21 @@ const PEZZI := {
 	"coperchietto_post": ["Coperch.", 0.13, Vector2(0.6, 0.5)],
 	"vite_cilindretto_post": ["Vite cil.", 0.07, Vector2(0.6, 0.35)],
 	"fuso_post": ["Fuso", 0.4, Vector2(0.7, 0.5)],
-	"posteriore": ["Dietro", 0.62, Vector2(0.55, 0.2)],
+	"assale_post": ["Assale", 1.0, Vector2(-0.9, 0.6)],
+	"molla_post": ["Molla", 0.6, Vector2(0.7, 0.25)],
+	"ammortizzatore_post": ["Ammortizz.", 0.7, Vector2(0.7, 0.3)],
+	"boccola_assale_post": ["Boccola", 0.15, Vector2(0.6, 0.6)],
+	"staffa_assale_post": ["Staffa", 0.32, Vector2(0.6, -0.4)],
+	"tampone_post": ["Tampone", 0.22, Vector2(0.6, 0.15)],
+	"piattello_molla_post": ["Gomma", 0.27, Vector2(0.6, 0.6)],
+	"vite_ammortizzatore_post": ["Vite alta", 0.13, Vector2(0.6, 0.35)],
+	"bullone_ammortizzatore_post": ["Bull. basso", 0.2, Vector2(0.6, 0.35)],
+	"bullone_boccola_post": ["Bull. bocc.", 0.14, Vector2(0.6, 0.35)],
+	"dado_assale_post": ["Dado", 0.06, Vector2(0.6, 0.6)],
+	"vite_staffa_assale_post": ["Vite staffa", 0.08, Vector2(0.6, 0.35)],
+	"scocca_post": ["Scocca", 0.8, Vector2(-0.9, 0.4)],
+	"sospensione_post": ["Assale dietro", 0.95, Vector2(1.0, 0.02)],
+	"posteriore": ["Freno dietro", 0.62, Vector2(0.55, 0.2)],
 	"banco": ["Al banco", 1.15, Vector2(0.35, 0.12)],
 	"montati": ["Davanti", 0.76, Vector2(0.55, 0.2)],
 }
@@ -81,9 +95,11 @@ const GRUPPI := {
 	"Braccio": ["braccio_ant", "bullone_sfera_ant", "dado_sfera_ant", "bullone_braccio_ant", "bullone_braccio_ant_post", "culla_ant", "bielletta_ant", "dado_bielletta_ant", "barra_stabilizzatrice_ant"],
 	"Sterzo": ["testina_sterzo_ant", "dado_testina_ant", "tirante_sterzo_ant"],
 	"Semiasse": ["semiasse_ant", "dado_semiasse_ant", "sensore_abs_ant", "vite_sensore_ant"],
-	"Post.": ["tamburo_post", "ganascia_post", "cilindretto_post", "registro_post", "leva_freno_mano_post", "cavo_freno_mano_post", "molla_superiore_post", "molla_inferiore_post",
+	"Tamburo": ["tamburo_post", "ganascia_post", "cilindretto_post", "registro_post", "leva_freno_mano_post", "cavo_freno_mano_post", "molla_superiore_post", "molla_inferiore_post",
 		"fermo_ganascia_post", "piatto_post", "mozzo_post", "dado_mozzo_post", "coperchietto_post", "vite_cilindretto_post", "fuso_post"],
-	"Insieme": ["montati", "posteriore", "banco"],
+	"Assale": ["assale_post", "molla_post", "ammortizzatore_post", "boccola_assale_post", "staffa_assale_post", "tampone_post", "piattello_molla_post", "vite_ammortizzatore_post", "bullone_ammortizzatore_post",
+		"bullone_boccola_post", "dado_assale_post", "vite_staffa_assale_post", "scocca_post"],
+	"Insieme": ["montati", "posteriore", "sospensione_post", "banco"],
 }
 ## Sequenza di smontaggio: testo del pulsante, proprieta' animata, valore finale, spiegazione.
 const PASSI := [
@@ -181,10 +197,39 @@ const PASSI_POSTERIORE := [
 	["Tira il freno a mano", "freno_a_mano_rilasciato", 0.0, "Prima premi il pedale più volte, piano: centra le ganasce. Poi conta gli scatti e prova da fermo, a 5 km/h, prima della strada."],
 ]
 
+## Sospensione posteriore.
+const PASSI_ASSALE := [
+	["Alza l'auto", "a_terra", 0.0, "Bulloni ruota allentati, cunei davanti, marcia inserita. A terra la molla spinge %s N, come %s kg: alzando, l'assale scende e lei si scarica."],
+	["Svita i bulloni", "bulloni_tolti", 1.0, "Auto sui cavalletti, appoggiati alla scocca e non all'assale. Chiave 17, in croce."],
+	["Togli la ruota", "ruota_tolta", 1.0, "Togli tutte e due le ruote: l'assale è un pezzo solo."],
+	["Svita in alto", "vite_alta_tolta", 1.0, "PRIMA metti un cric sotto l'assale: l'ammortizzatore è ciò che lo trattiene. Poi spazzola, sbloccante e chiave 15."],
+	["Togli il bullone basso", "bullone_basso_tolto", 1.0, "Chiave 19. Attraversa il longherone e spesso è arrugginito: sbloccante e pazienza."],
+	["Togli l'ammortizzatore", "ammortizzatore_tolto", 1.0, "Esce all'indietro. Fai lo stesso dall'altra parte: si cambiano in coppia."],
+	["Abbassa l'assale", "assale_abbassato", 1.0, "Cala il cric piano, tenendo d'occhio tubi freno e cavi del freno a mano: non devono tirare. Se tirano, vanno staccati."],
+	["Togli la molla", "molla_tolta", 1.0, "Libera: %s mm. Segna com'era girata, inclinala e sfilala. Se è ancora in tensione fermati e abbassa di più."],
+	["Togli il tampone", "tampone_tolto", 1.0, "Il tampone si sfila dal perno, l'anello di gomma sta sopra la molla. Per molle e ammortizzatori basta così."],
+	["Svita la staffa", "staffa_svitata", 1.0, "Per togliere l'assale stacca prima tubi freno e cavi. Segna la staffa sulla scocca, poi tre viti per lato."],
+	["Cala l'assale", "assale_calato", 1.0, "Pesa circa 18 kg senza i freni: in due, o su un cric largo."],
+	["Togli la staffa", "staffa_tolta", 1.0, "Sul banco: dado, bullone, staffa. Ora si vede la boccola: si cambia con l'estrattore, non col martello."],
+	["Rimonta la staffa", "staffa_tolta", 0.0, "Bullone solo accostato: si stringe alla fine, con l'auto a terra."],
+	["Rialza l'assale", "assale_calato", 0.0, "Alza piano e guida le due staffe insieme sotto la scocca."],
+	["Avvita la staffa", "staffa_svitata", 0.0, "Rimetti la staffa sul segno: decide la direzione delle ruote. Coppia sul manuale d'officina."],
+	["Rimetti il tampone", "tampone_tolto", 0.0, "Spingilo a fondo sul perno. Anello di gomma pulito, contro la scocca."],
+	["Rimetti la molla", "molla_tolta", 0.0, "Prima gratta la ruggine dal piatto. La molla va girata come prima, bene in sede sotto e sopra."],
+	["Alza l'assale", "assale_abbassato", 0.0, "Piano, guardando la molla: deve restare dritta. Mani lontane dalle spire."],
+	["Metti l'ammortizzatore", "ammortizzatore_tolto", 0.0, "Prima muovilo a mano 3-5 volte per togliere l'aria. Il corpo va in basso."],
+	["Infila il bullone basso", "bullone_basso_tolto", 0.0, "Solo accostato, con dado nuovo: 70 Nm quando l'assale è all'altezza di marcia. Da confermare."],
+	["Avvita in alto", "vite_alta_tolta", 0.0, "Imboccala a mano. Poi alza l'assale di 10-15 cm col cric e stringi i due fissaggi: 70 Nm, da confermare."],
+	["Monta la ruota", "ruota_tolta", 0.0, "Il cerchio va sulla spina."],
+	["Avvita i bulloni", "bulloni_tolti", 0.0, "Accostali in croce."],
+	["Abbassa l'auto", "a_terra", 1.0, "A terra: bulloni ruota 98 Nm, poi i bulloni delle boccole. Tutte da confermare. Dopo aver tolto l'assale: spurgo dei freni e controllo dell'assetto."],
+]
+
 ## Viste con piu' pezzi: hanno i passi e si vedono da tutti e due i lati.
-const COMPLESSIVI := ["montati", "posteriore", "banco"]
+const COMPLESSIVI := ["montati", "posteriore", "sospensione_post", "banco"]
 ## Con la ruota montata, o con il duomo in vista, la camera arretra.
 const LONTANO := 1.95
+const LONTANO_ASSALE := 1.2
 const ALZATA := 0.17  ## m: quanto sale lo sguardo per vedere il duomo.
 
 var vista := ""
@@ -248,7 +293,7 @@ func _mostra_gruppo(g: String) -> void:
 
 ## I passi da fare nelle viste con piu' pezzi; vuoto per i pezzi singoli.
 func _passi() -> Array:
-	return {"montati": PASSI, "posteriore": PASSI_POSTERIORE, "banco": PASSI_BANCO}.get(vista, [])
+	return {"montati": PASSI, "posteriore": PASSI_POSTERIORE, "sospensione_post": PASSI_ASSALE, "banco": PASSI_BANCO}.get(vista, [])
 
 
 func apri(nome: String) -> void:
@@ -271,10 +316,17 @@ func apri(nome: String) -> void:
 		_pulsanti({"nuovi": "Nuovi", "usurati": "Usurati"})
 		mostra("nuovi")
 		return
+	if nome == "sospensione_post":
+		parte = null
+		%Titolo.text = "Sospensione posteriore"
+		%Info.text = "Un solo assale lega le due ruote e gira sulle boccole davanti.\n\nLa molla regge il peso, l'ammortizzatore frena i rimbalzi: qui sono separati.\n\nArancione: tratto di scocca."
+		_pulsanti({"nuovi": "Nuovi", "usurati": "Usurati"})
+		mostra("nuovi")
+		return
 	if nome == "posteriore":
 		parte = null
 		%Titolo.text = "Ruota posteriore"
-		%Info.text = "Freno a tamburo: il cilindretto allarga due ganasce contro il tamburo che gira.\n\nIl freno a mano usa le stesse ganasce: cavo, leva, puntone.\n\nArancione: tratto di assale."
+		%Info.text = "Freno a tamburo: il cilindretto allarga due ganasce contro il tamburo che gira.\n\nIl freno a mano usa le stesse ganasce: cavo, leva, puntone.\n\nDietro si vede l'assale."
 		_pulsanti({"nuovi": "Nuovi", "usurati": "Usurati"})
 		mostra("nuovi")
 		return
@@ -335,6 +387,15 @@ func mostra(nome: String) -> void:
 		dietro.basis = Basis(Vector3.DOWN, Vector3.BACK, Vector3.RIGHT if sinistra else Vector3.LEFT)
 		contenuto = dietro
 		passo = 0
+	elif vista == "sospensione_post":
+		distanza = PEZZI[vista][1] * LONTANO_ASSALE
+		_aggiorna_camera()
+		var assale := SospensionePosteriore.new()
+		assale.monta(nome == "usurati", sinistra)
+		assale.a_terra = 1.0
+		assale.basis = Basis(Vector3.DOWN, Vector3.BACK, Vector3.RIGHT if sinistra else Vector3.LEFT)
+		contenuto = assale
+		passo = 0
 	elif vista == "banco":
 		var gamba := GambaMolleggiata.new()
 		gamba.monta(nome == "usurati", sinistra)
@@ -371,7 +432,7 @@ func _mostra_passo() -> void:
 	var testo: String = p[3]
 	match testo.count("%s"):
 		1:
-			testo = testo % italiano("%.1f" if vista == "montati" else "%.0f", contenuto.sporgenza if vista == "montati" else contenuto.molla.quota("lunghezza_libera"))
+			testo = testo % italiano("%.1f" if vista == "montati" else "%.0f", contenuto.sporgenza if vista == "montati" else Parte.carica("molla_post").quota("lunghezza_libera") if vista == "sospensione_post" else contenuto.molla.quota("lunghezza_libera"))
 		2:
 			var n: float = contenuto.spinta()
 			testo = testo % [italiano("%.0f", snappedf(n, 50.0)), italiano("%.0f", snappedf(n / 9.81, 5.0))]
@@ -383,7 +444,7 @@ func _azione() -> void:
 		var p: Array = _passi()[passo]
 		create_tween().set_trans(Tween.TRANS_CUBIC).tween_property(contenuto, p[1], p[2], 0.9)
 		if p[1] == "ruota_tolta":
-			create_tween().set_trans(Tween.TRANS_CUBIC).tween_method(_allontana, distanza, distanza / LONTANO if p[2] == 1.0 else distanza * LONTANO, 0.9)
+			create_tween().set_trans(Tween.TRANS_CUBIC).tween_method(_allontana, distanza, distanza / _lontano() if p[2] == 1.0 else distanza * _lontano(), 0.9)
 		if p[1] == "dado_duomo_tolto":
 			var va: bool = p[2] == 1.0
 			create_tween().set_trans(Tween.TRANS_CUBIC).tween_method(_allontana, distanza, distanza * (1.35 if va else 1 / 1.35), 0.9)
@@ -408,6 +469,10 @@ func _azione() -> void:
 	if r.has("misura"):
 		esito.text = "%s: %s mm\n%s" % [parte.dati.controllo.cosa, italiano("%.2f", r.misura), r.testo]
 	esito.modulate = COLORI[r.esito]
+
+
+func _lontano() -> float:
+	return LONTANO_ASSALE if vista == "sospensione_post" else LONTANO
 
 
 func _pulsanti(etichette: Dictionary) -> void:
@@ -438,10 +503,13 @@ func italiano(formato: String, valore: float) -> String:
 
 ## Mette il centro dell'ingombro nel punto osservato.
 func _centra() -> void:
+	if contenuto is SospensionePosteriore:
+		contenuto.position = -(contenuto.basis * contenuto.centro)
+		return
 	var tutto := AABB()
 	var primo := true
 	for m: MeshInstance3D in contenuto.find_children("*", "MeshInstance3D", true, false) + ([contenuto] if contenuto is MeshInstance3D else []):
-		if m.get_parent() is Skeleton3D or contenuto is FrenoPosteriore and [contenuto.ruota, contenuto.pezzi.Fuso].any(func(n): return n == m or n.is_ancestor_of(m)) or contenuto is FrenoAnteriore and [contenuto.ruota, contenuto.gamba, contenuto.attacco, contenuto.avantreno, contenuto.terra].any(func(n): return n.is_ancestor_of(m)):
+		if m.get_parent() is Skeleton3D or contenuto is FrenoPosteriore and [contenuto.ruota, contenuto.pezzi.Fuso, contenuto.pezzi.Assale].any(func(n): return n == m or n.is_ancestor_of(m)) or contenuto is FrenoAnteriore and [contenuto.ruota, contenuto.gamba, contenuto.attacco, contenuto.avantreno, contenuto.terra].any(func(n): return n.is_ancestor_of(m)):
 			continue  # tubo, ruota, ammortizzatore e assale non devono spostare il centro: conta il freno
 		var a := contenuto.global_transform.affine_inverse() * m.global_transform * m.get_aabb()
 		tutto = a if primo else tutto.merge(a)

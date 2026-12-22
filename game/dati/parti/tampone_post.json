@@ -1,0 +1,33 @@
+{
+  "id": "tampone_post",
+  "nome": "Tampone di fine corsa posteriore",
+  "gruppo": "sospensione_posteriore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": ["Febi 36976", "Ridex 1182R0016"]},
+  "materiale": {"nome": "poliuretano espanso", "densita_kg_m3": 500},
+  "massa_catalogo_kg": [0.12, 0.12],
+  "quote": {
+    "lunghezza": {"valore": 106.0, "unita": "mm", "stato": "catalogo", "fonte": "autodoc", "nota": "Altri marchi 107-108."},
+    "diametro_alto": {"valore": 62.0, "unita": "mm", "stato": "catalogo", "fonte": "autodoc"},
+    "diametro_basso": {"valore": 55.0, "unita": "mm", "stato": "catalogo", "fonte": "autodoc"},
+    "diametro_foro": {"valore": 13.0, "unita": "mm", "stato": "catalogo", "fonte": "autoparti"}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/tampone_post_nuovo.glb"},
+    "sbriciolato": {"etichetta": "Sbriciolato", "modello": "res://modelli/tampone_post_sbriciolato.glb"}
+  },
+  "ispezione": {
+    "invito": "Schiaccialo con le dita.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Elastico e intero: ferma l'assale a fine corsa, a pieno carico"},
+    "sbriciolato": {"esito": 2, "testo": "Si sbriciola: a fine corsa batte metallo su metallo. Cambiali in coppia, costano poco"}
+  },
+  "mostra": [["Lunghezza", "lunghezza"], ["Diametro alto", "diametro_alto"], ["Foro", "diametro_foro"]],
+  "serraggi": {},
+  "montaggio": {"origine": "faccia alta, contro la scocca", "asse": "+Y verso l'alto"},
+  "fonti": {
+    "autodoc": "https://www.auto-doc.it/pezzi-di-ricambio/kit-parapolvere-ammortizzatore-e-tampone-ammortizzatore-10472/fiat/panda/panda-169/17627-1-1-169-axa1a",
+    "autoparti": "https://www.autoparti.it/kit-parapolvere-ammortizzatore/fiat/panda-169"
+  }
+}
