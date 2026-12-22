@@ -7,15 +7,27 @@ const PEZZI := {
 	"pastiglia_freno_ant": ["Pastiglia", 0.23, Vector2(0.45, 0.85)],
 	"pinza_freno_ant": ["Pinza", 0.32, Vector2(0.5, 0.7)],
 	"pistoncino_freno_ant": ["Pistoncino", 0.15, Vector2(0.6, 0.5)],
-	"perno_guida_pinza_ant": ["Perno", 0.19, Vector2(0.6, 0.35)],
+	"perno_guida_pinza_ant": ["Perno guida", 0.19, Vector2(0.6, 0.35)],
+	"supporto_pinza_ant": ["Supporto", 0.33, Vector2(0.45, 0.8)],
+	"vite_supporto_ant": ["Vite", 0.1, Vector2(0.6, -0.4)],
+	"perno_inferiore_pinza_ant": ["Perno inf.", 0.12, Vector2(0.6, 0.35)],
+	"coppiglia_pinza_ant": ["Coppiglia", 0.1, Vector2(0.3, 1.1)],
 	"montati": ["Montati", 0.62, Vector2(2.75, 0.45)],
 }
 ## Sequenza di smontaggio: testo del pulsante, proprieta' animata, valore finale, spiegazione.
 const PASSI := [
-	["Apri la pinza", "apertura", 1.0, "Pinza chiusa sulle pastiglie. Sporgenza pistoncino: %s mm."],
-	["Estrai le pastiglie", "scostamento", 1.0, "Pinza ruotata sul perno. Ora non premere il pedale: il pistoncino può uscire."],
-	["Rimetti le pastiglie", "scostamento", 0.0, "Pastiglie libere. Se monti quelle nuove, prima fai rientrare il pistoncino."],
+	["Togli la coppiglia", "coppiglia_tolta", 1.0, "Pinza montata. Sporgenza pistoncino: %s mm. Per la coppiglia serve una pinza a becchi tondi."],
+	["Sfila il perno", "perno_tolto", 1.0, "Coppiglia tolta: conservala. Ora il perno esce verso l'interno, con cacciaspine e martello."],
+	["Apri la pinza", "apertura", 1.0, "Niente la blocca più: ruota verso l'alto sul perno di guida."],
+	["Estrai le pastiglie", "scostamento", 1.0, "Da ora non premere il pedale: il pistoncino può uscire."],
+	["Svita il supporto", "viti_tolte", 1.0, "Per le sole pastiglie basta così. Per il disco si toglie anche il supporto: due viti, chiave 18."],
+	["Togli il supporto", "supporto_tolto", 1.0, "Pinza e supporto escono insieme. Legali con un filo: non devono pendere dal tubo."],
+	["Rimonta il supporto", "supporto_tolto", 0.0, "Disco libero. Pulisci le guide del supporto prima di rimontare."],
+	["Avvita il supporto", "viti_tolte", 0.0, "Imbocca le viti a mano, poi dinamometrica: 55 Nm, da confermare sul manuale."],
+	["Rimetti le pastiglie", "scostamento", 0.0, "Se monti pastiglie nuove, prima fai rientrare il pistoncino."],
 	["Chiudi la pinza", "apertura", 0.0, "Pastiglie in sede, con la guarnizione verso il disco."],
+	["Infila il perno", "perno_tolto", 0.0, "La linguetta della pinza va tra le due orecchie del supporto."],
+	["Rimetti la coppiglia", "coppiglia_tolta", 0.0, "Senza coppiglia il perno può sfilarsi: è un pezzo di sicurezza."],
 ]
 
 var vista := ""
@@ -52,7 +64,7 @@ func apri(nome: String) -> void:
 	if nome == "montati":
 		parte = null
 		%Titolo.text = "Freno anteriore"
-		%Info.text = "Lato sinistro.\n\nPremendo il pedale il pistoncino spinge la pastiglia interna. La pinza scorre sul perno e le dita tirano quella esterna.\n\nMancano ancora supporto, perno inferiore e coppiglia."
+		%Info.text = "Lato sinistro.\n\nPremendo il pedale il pistoncino spinge la pastiglia interna. La pinza scorre sul perno e le dita tirano quella esterna.\n\nTra le viti e il supporto manca il montante: arriverà con le sospensioni."
 		_pulsanti({"nuovi": "Nuovi", "usurati": "Usurati"})
 		mostra("nuovi")
 		return
@@ -109,7 +121,9 @@ func _mostra_passo() -> void:
 func _azione() -> void:
 	if vista == "montati":
 		var p: Array = PASSI[passo]
-		create_tween().set_trans(Tween.TRANS_CUBIC).tween_property(contenuto, p[1], p[2], 0.6)
+		create_tween().set_trans(Tween.TRANS_CUBIC).tween_property(contenuto, p[1], p[2], 0.9)
+		if p[1] == "supporto_tolto":  # arretra per tenere tutto nell'inquadratura
+			create_tween().set_trans(Tween.TRANS_CUBIC).tween_method(_allontana, distanza, distanza * (1.7 if p[2] == 1.0 else 1 / 1.7), 0.9)
 		passo = (passo + 1) % PASSI.size()
 		_mostra_passo()
 		return
@@ -171,6 +185,11 @@ func _unhandled_input(evento: InputEvent) -> void:
 	_aggiorna_camera()
 
 
+func _allontana(d: float) -> void:
+	distanza = d
+	_aggiorna_camera()
+
+
 func _aggiorna_camera() -> void:
 	rotazione.y = clampf(rotazione.y, -1.5, 1.5)
 	distanza = clampf(distanza, 0.1, 1.2)
@@ -193,7 +212,7 @@ func _foto_da_riga_di_comando() -> void:
 		elif a == "--azione":
 			_azione()
 			if vista == "montati":
-				await get_tree().create_timer(0.8).timeout
+				await get_tree().create_timer(1.1).timeout
 	if file:
 		await get_tree().create_timer(1.0).timeout
 		await RenderingServer.frame_post_draw

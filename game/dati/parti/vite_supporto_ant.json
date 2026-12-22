@@ -1,0 +1,37 @@
+{
+  "id": "vite_supporto_ant",
+  "nome": "Vite supporto pinza",
+  "gruppo": "freni_anteriori",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 4,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio zincato", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_filetto": {"valore": 12.0, "unita": "mm", "stato": "stimato", "nota": "Dedotto dalla chiave da 18."},
+    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "stimato", "nota": "Da misurare con il contafiletti."},
+    "lunghezza": {"valore": 24.0, "unita": "mm", "stato": "stimato", "nota": "Attacco da 12,5 mm piu' montante stimato 12 mm."},
+    "chiave": {"valore": 18.0, "unita": "mm", "stato": "catalogo", "fonte": "guida_foto", "nota": "Nei forum si citano anche 17 e 19 mm: provare la bussola prima di forzare."},
+    "altezza_testa": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Tipica di una vite M12."},
+    "diametro_flangia": {"valore": 24.0, "unita": "mm", "stato": "stimato", "nota": "Tipico di una vite flangiata M12."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/vite_supporto_ant_nuova.glb"}
+  },
+  "ispezione": {
+    "invito": "Controlla filetto e testa.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Filetto integro. Serrare con la dinamometrica: 55 Nm, da confermare sul manuale"}
+  },
+  "mostra": [["Filetto", "diametro_filetto"], ["Lunghezza", "lunghezza"], ["Chiave", "chiave"]],
+  "serraggi": {
+    "vite_supporto": {"valore": 55, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_foto", "nota": "Le fonti non concordano: 55 Nm (guida Autodoc attuale), 70 Nm (vecchio PDF Autodoc), 60 Nm (forum Fiat). Verificare sul manuale d'officina."}
+  },
+  "montaggio": {"testa_godot": "-Y", "smontare_prima": ["pastiglia_freno_ant"]},
+  "fonti": {
+    "budweg": "https://www.auto-doc.it/budweg-caliper/21904574",
+    "ebay_sx": "https://www.ebay.co.uk/itm/137271734295",
+    "guida_foto": "https://club.autodoc.co.uk/manuals/how-to-change-front-brake-discs-on-fiat-panda-169-replacement-guide-10108",
+    "guida_pdf": "https://club.autodoc.co.uk/pdf-manuals/ii-169/hatchback/front-brake-discs/EN-How-to-change-front-brake-discs-on-Fiat-Panda-169-replacement-guide.pdf",
+    "forum": "https://www.fiatforum.com/threads/finding-the-right-bolts-for-the-front-brake-caliper-mounting.494988/"
+  }
+}

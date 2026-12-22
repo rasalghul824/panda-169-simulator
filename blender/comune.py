@@ -145,6 +145,39 @@ def estruso(nome, contorno, z0, z1, smusso=0.0, uv_mm=20):
     return ogg
 
 
+def filo(nome, punti, raggio, segmenti=16):
+    """Tondino lungo una linea piana [(x, y)] in mm, chiuso alle estremita'."""
+    bm = bmesh.new()
+    n, giri = len(punti), []
+    for i, (x, y) in enumerate(punti):
+        a, b = punti[max(i - 1, 0)], punti[min(i + 1, n - 1)]
+        m = math.hypot(b[0] - a[0], b[1] - a[1])
+        nx, ny = -(b[1] - a[1]) / m, (b[0] - a[0]) / m
+        giri.append([bm.verts.new(((x + nx * raggio * math.cos(t)) * MM, (y + ny * raggio * math.cos(t)) * MM, raggio * math.sin(t) * MM))
+                     for t in (2 * math.pi * k / segmenti for k in range(segmenti))])
+    bm.faces.new(giri[0])
+    bm.faces.new(giri[-1])
+    for a, b in zip(giri, giri[1:]):
+        for k in range(segmenti):
+            bm.faces.new((a[k], a[(k + 1) % segmenti], b[(k + 1) % segmenti], b[k]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    mesh = bpy.data.meshes.new(nome)
+    bm.to_mesh(mesh)
+    bm.free()
+    ogg = bpy.data.objects.new(nome, mesh)
+    bpy.context.scene.collection.objects.link(ogg)
+    return ogg
+
+
+def maschio(raggio, passo, z0, z1, segmenti=48):
+    """Utensile per un foro filettato passante: gole chiuse, a occhio uguali a un'elica."""
+    p, z = [(0, z0), (raggio, z0)], z0 + passo
+    while z < z1 - passo:
+        p += [(raggio, z), (raggio + 0.54 * passo, z + passo / 2)]
+        z += passo
+    return tornito("maschio", p + [(raggio, z), (raggio, z1), (0, z1)], segmenti)
+
+
 def rettangolo(x0, x1, y0, y1):
     return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
 

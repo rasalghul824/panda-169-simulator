@@ -1,0 +1,45 @@
+{
+  "id": "supporto_pinza_ant",
+  "nome": "Supporto pinza anteriore",
+  "gruppo": "freni_anteriori",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "lato": "sinistro (il destro e' speculare)",
+  "quantita_per_auto": 2,
+  "codici": {"oem": ["77364677", "77362585"], "equivalenti": ["Budweg 382446-1"]},
+  "materiale": {"nome": "ghisa sferoidale", "densita_kg_m3": 7100},
+  "quote": {
+    "interasse_viti": {"valore": 100.0, "unita": "mm", "stato": "da_confermare", "nota": "Una scheda della pinza riporta 100 mm tra i fori di fissaggio, senza dire quali.", "fonte": "ridex_pinza"},
+    "raggio_viti_y": {"valore": 70.0, "unita": "mm", "stato": "stimato", "nota": "Distanza radiale dei fori dall'asse ruota, misurata lungo il piano di simmetria. Rivedere con il montante."},
+    "diametro_filetto_viti": {"valore": 12.0, "unita": "mm", "stato": "stimato", "nota": "Dedotto dalla chiave da 18."},
+    "spessore_attacco": {"valore": 12.5, "unita": "mm", "stato": "stimato", "nota": "Piastra interna, davanti alla faccia del disco."},
+    "gioco_disco": {"valore": 1.5, "unita": "mm", "stato": "stimato", "nota": "Aria tra supporto e disco nuovo, per lato."},
+    "gioco_pastiglia": {"valore": 0.5, "unita": "mm", "stato": "stimato", "nota": "Aria attorno alle ali delle pastiglie: devono scorrere libere."},
+    "raggio_perno_inferiore_x": {"valore": 60.5, "unita": "mm", "stato": "stimato", "nota": "Ricavato dalla forcella della pinza, a sua volta misurata in proporzione da foto."},
+    "raggio_perno_inferiore_y": {"valore": 122.0, "unita": "mm", "stato": "stimato", "nota": "Ricavato dalla forcella della pinza."},
+    "diametro_foro_perno_inferiore": {"valore": 4.0, "unita": "mm", "stato": "stimato", "nota": "Come la cava della forcella."},
+    "luce_orecchie": {"valore": 24.0, "unita": "mm", "stato": "stimato", "nota": "Spazio tra le due orecchie: la linguetta, larga 11 mm, scorre con l'usura."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/supporto_pinza_ant_nuovo.glb"},
+    "arrugginito": {"etichetta": "Arrugginito", "modello": "res://modelli/supporto_pinza_ant_arrugginito.glb"}
+  },
+  "ispezione": {
+    "invito": "Controlla le guide in cui scorrono le ali delle pastiglie.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Guide pulite: le pastiglie scorrono libere"},
+    "arrugginito": {"esito": 1, "testo": "Ruggine nelle guide: le pastiglie possono incepparsi. Pulire con spazzola d'acciaio prima di rimontare"}
+  },
+  "mostra": [["Interasse viti", "interasse_viti"], ["Filetto viti", "diametro_filetto_viti"], ["Luce tra le orecchie", "luce_orecchie"]],
+  "serraggi": {
+    "viti_supporto": {"valore": 55, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_foto", "nota": "Le fonti non concordano: 55 Nm (guida Autodoc attuale), 70 Nm (vecchio PDF Autodoc), 60 Nm (forum Fiat). Verificare sul manuale d'officina."}
+  },
+  "montaggio": {"origine": "asse ruota, faccia interna del disco nuovo", "lato_ruota": "+Y", "smontare_prima": ["ruota_ant", "pastiglia_freno_ant", "vite_supporto_ant"]},
+  "fonti": {
+    "budweg": "https://www.auto-doc.it/budweg-caliper/21904574",
+    "ebay_sx": "https://www.ebay.co.uk/itm/137271734295",
+    "guida_foto": "https://club.autodoc.co.uk/manuals/how-to-change-front-brake-discs-on-fiat-panda-169-replacement-guide-10108",
+    "guida_pdf": "https://club.autodoc.co.uk/pdf-manuals/ii-169/hatchback/front-brake-discs/EN-How-to-change-front-brake-discs-on-Fiat-Panda-169-replacement-guide.pdf",
+    "forum": "https://www.fiatforum.com/threads/finding-the-right-bolts-for-the-front-brake-caliper-mounting.494988/",
+    "ridex_pinza": "https://www.auto-doc.at/ridex/8226128"
+  }
+}

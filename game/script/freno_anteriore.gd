@@ -3,21 +3,39 @@ extends Node3D
 ## Freno anteriore sinistro. Origine: asse ruota, faccia interna del disco nuovo. +Y = lato ruota.
 ## La pinza e' flottante: le dita seguono la pastiglia esterna, il pistoncino quella interna.
 
-const CORSA := 0.05          ## Scostamento delle pastiglie per lato.
+const CORSA := 0.05          ## Scostamento della pastiglia esterna.
+const FUORI_GUIDE := -0.024  ## Dorso della pastiglia interna quando le ali sono fuori dalle guide.
 const APERTURA := 75.0       ## Gradi di rotazione della pinza aperta.
-const PUNTA_PERNO := -0.003  ## La punta del perno resta appena dentro il disco: la fissera' il supporto.
+const PUNTA_PERNO := -0.003  ## Punta del perno di guida, avvitato nel supporto.
+const PUNTA_VITE := -0.0025
+const PUNTA_INFERIORE := 0.0269
+const PASSO_VITE := 0.00125
+const FILETTO_IN_PRESA := 0.0115
 
 var disco := Parte.carica("disco_freno_ant")
 var pastiglia := Parte.carica("pastiglia_freno_ant")
 var pinza := Parte.carica("pinza_freno_ant")
 var pistoncino := Parte.carica("pistoncino_freno_ant")
 var perno := Parte.carica("perno_guida_pinza_ant")
+var supporto := Parte.carica("supporto_pinza_ant")
+var vite := Parte.carica("vite_supporto_ant")
+var perno_inferiore := Parte.carica("perno_inferiore_pinza_ant")
+var coppiglia := Parte.carica("coppiglia_pinza_ant")
 
 var interna: Node3D
 var esterna: Node3D
 var corpo: Node3D
 var cerniera: Node3D  ## Ruota attorno al perno di guida e porta pinza e pistoncino.
+var gruppo: Node3D    ## Supporto, pinza e perno di guida: con le viti tolte escono insieme.
+var viti: Array[Node3D] = []
+var spina: Node3D
+var molletta: Node3D
+var _spina_sede: Vector3
+var _molletta_sede: Vector3
+var _viti_sede: Array[Vector3] = []
 var sporgenza := 0.0  ## Quanto esce il pistoncino dal cilindro, in mm.
+var _interna_sede: Vector3
+var _uscita: Array  ## Percorso della pastiglia interna, provato in tests/.
 var _y_interna: float
 var _y_esterna: float
 
@@ -33,8 +51,45 @@ var scostamento := 0.0:
 	set(v):
 		scostamento = v
 		if interna:
-			interna.position.y = _y_interna - CORSA * v
+			interna.position = _interna_sede + _lungo(_uscita, v)
 			esterna.position.y = _y_esterna + CORSA * v
+
+## 1 = coppiglia tolta e messa da parte.
+var coppiglia_tolta := 0.0:
+	set(v):
+		coppiglia_tolta = v
+		if molletta:
+			molletta.position = _molletta_sede + _lungo([Vector3.ZERO, Vector3(0, 0, -0.03), Vector3(0.06, 0, -0.03)], v)
+
+## 1 = perno inferiore sfilato verso l'interno della vettura.
+var perno_tolto := 0.0:
+	set(v):
+		perno_tolto = v
+		if spina:
+			spina.position = _spina_sede + _lungo([Vector3.ZERO, Vector3(0, -0.055, 0), Vector3(0.06, -0.055, 0)], v)
+
+## 1 = viti del supporto svitate. Girano col passo vero del filetto finche' sono in presa.
+var viti_tolte := 0.0:
+	set(v):
+		viti_tolte = v
+		for i in viti.size():
+			var corsa := 0.05 * v
+			viti[i].position = _viti_sede[i] + Vector3(0, -corsa, 0)
+			viti[i].rotation.y = -TAU * minf(corsa, FILETTO_IN_PRESA) / PASSO_VITE
+
+## 1 = supporto e pinza sfilati insieme dal disco.
+var supporto_tolto := 0.0:
+	set(v):
+		supporto_tolto = v
+		if gruppo:
+			gruppo.position.z = -0.16 * v
+
+
+## Punto a frazione v (0-1) di una spezzata, un tratto alla volta.
+func _lungo(tappe: Array, v: float) -> Vector3:
+	var t := clampf(v, 0.0, 1.0) * (tappe.size() - 1)
+	var i := mini(int(t), tappe.size() - 2)
+	return tappe[i].lerp(tappe[i + 1], t - i)
 
 
 func monta(var_disco: String, var_pastiglia: String, var_pinza := "nuova") -> void:
@@ -51,7 +106,10 @@ func monta(var_disco: String, var_pastiglia: String, var_pinza := "nuova") -> vo
 	_y_interna = (consumo - pacco) / 1000.0
 	_y_esterna = (nuovo - consumo + pacco) / 1000.0
 	var raggio := -pastiglia.quota("raggio_montaggio") / 1000.0
-	interna.position = Vector3(0, _y_interna, raggio)
+	_interna_sede = Vector3(0, _y_interna, raggio)
+	var indietro := FUORI_GUIDE - _y_interna  # poi scavalca la sede del perno di guida ed esce
+	_uscita = [Vector3.ZERO, Vector3(0, indietro, 0), Vector3(0.004, indietro, -0.006), Vector3(0.004, -CORSA, -0.006)]
+	interna.position = _interna_sede
 	esterna.position = Vector3(0, _y_esterna, raggio)
 	esterna.rotation = Vector3(0, 0, PI)  # stessa pastiglia, girata verso il disco
 
@@ -71,7 +129,24 @@ func monta(var_disco: String, var_pastiglia: String, var_pinza := "nuova") -> vo
 	var guida := perno.modello("nuovo")
 	guida.name = "Perno"
 	guida.position = asse + Vector3(0, PUNTA_PERNO, 0)
-	for n in [corpo, interna, esterna, cerniera, guida]:
+	var usato := var_pinza != "nuova"
+	var staffa := supporto.modello("arrugginito" if usato else "nuovo")
+	staffa.name = "Supporto"
+	gruppo = Node3D.new()
+	for n in [staffa, cerniera, guida]:
+		gruppo.add_child(n)
+
+	viti.clear()
+	_viti_sede.clear()
+	for lato in [-0.5, 0.5]:
+		var v := vite.modello("nuova")
+		viti.append(v)
+		_viti_sede.append(Vector3(lato * supporto.quota("interasse_viti") / 1000.0, PUNTA_VITE, -supporto.quota("raggio_viti_y") / 1000.0))
+	spina = perno_inferiore.modello("bloccato" if usato else "nuovo")
+	_spina_sede = Vector3(supporto.quota("raggio_perno_inferiore_x") / 1000.0, PUNTA_INFERIORE, -supporto.quota("raggio_perno_inferiore_y") / 1000.0)
+	molletta = coppiglia.modello("nuova")
+	_molletta_sede = _spina_sede - Vector3(0, perno_inferiore.quota("distanza_foro_coppiglia") / 1000.0, 0)
+	for n in [corpo, interna, esterna, gruppo, spina, molletta] + viti:
 		add_child(n)
-	apertura = apertura
-	scostamento = scostamento
+	for p in ["apertura", "scostamento", "coppiglia_tolta", "perno_tolto", "viti_tolte", "supporto_tolto"]:
+		set(p, get(p))

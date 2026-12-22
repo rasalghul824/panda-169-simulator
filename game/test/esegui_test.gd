@@ -24,6 +24,10 @@ func _esegui() -> void:
 	_prova_modelli(Parte.carica("pinza_freno_ant"), Vector3.ZERO, 4)
 	_prova_modelli(Parte.carica("pistoncino_freno_ant"), Vector3(47.9, 50, 47.9), 1)
 	_prova_modelli(Parte.carica("perno_guida_pinza_ant"), Vector3(17, 90, 17), 1)
+	_prova_modelli(Parte.carica("supporto_pinza_ant"), Vector3.ZERO, 2)
+	_prova_modelli(Parte.carica("vite_supporto_ant"), Vector3(0, 32, 0), 1)
+	_prova_modelli(Parte.carica("perno_inferiore_pinza_ant"), Vector3(7, 42, 7), 1)
+	_prova_modelli(Parte.carica("coppiglia_pinza_ant"), Vector3.ZERO, 1)
 
 	var E := Diagnosi.Esito
 	var d := func(mm): return Diagnosi.usura(mm, 11.0, 9.2)
@@ -47,6 +51,10 @@ func _esegui() -> void:
 		verifica(absf(f.sporgenza - attesa) < 0.01, "  sporgenza del pistoncino %.1f mm" % f.sporgenza)
 		f.scostamento = 1.0
 		verifica(absf(_faccia(f.esterna, true) - _faccia(f.interna, false) - s - 0.1) < 0.00002, "  si scostano di 5 cm per lato")
+		var inf: Vector3 = f.spina.position * 1000.0
+		verifica(inf.distance_to(Vector3(60.5, 26.9, -122)) < 0.01 and absf(f.molletta.position.y * 1000.0 - 25.3) < 0.01, "  perno inferiore e coppiglia in sede")
+		f.viti_tolte = 1.0
+		verifica(absf(f.viti[0].rotation.y + TAU * 9.2) < 0.01, "  la vite si svita in senso antiorario, 9,2 giri")
 		f.queue_free()
 
 	var visore: Node = load("res://scene/visore.tscn").instantiate()
@@ -55,16 +63,23 @@ func _esegui() -> void:
 	for caso in [["disco_freno_ant", 0, "11,00 mm", "utilizzabile"], ["disco_freno_ant", 1, "9,00 mm", "entrambi i dischi"],
 			["pastiglia_freno_ant", 0, "11,50 mm", "utilizzabile"], ["pastiglia_freno_ant", 1, "3,50 mm", "pianificare"],
 			["pastiglia_freno_ant", 2, "1,50 mm", "tutte e 4"], ["pinza_freno_ant", 1, "superficie", "normale"],
-			["pistoncino_freno_ant", 1, "bucata", "sostituire"], ["perno_guida_pinza_ant", 1, "non scorre", "Sostituire"]]:
+			["pistoncino_freno_ant", 1, "bucata", "sostituire"], ["perno_guida_pinza_ant", 1, "non scorre", "Sostituire"],
+			["supporto_pinza_ant", 1, "incepparsi", "spazzola"], ["perno_inferiore_pinza_ant", 1, "blocca", "perno nuovo"],
+			["vite_supporto_ant", 0, "55 Nm", "manuale"], ["coppiglia_pinza_ant", 0, "riutilizzabile", "sostituirla"]]:
 		_premi_vista(visore, caso[0])
 		visore.get_node("%Varianti").get_child(caso[1]).pressed.emit()
 		visore.get_node("%Azione").pressed.emit()
 		verifica(caso[2] in visore.esito.text and caso[3] in visore.esito.text, "pulsanti: %s, stato %d" % [caso[0], caso[1]])
 	_premi_vista(visore, "montati")
-	for atteso in [["apertura", 1.0], ["scostamento", 1.0], ["scostamento", 0.0], ["apertura", 0.0]]:
-		visore.get_node("%Azione").pressed.emit()
-		await create_timer(0.8).timeout
-		verifica(is_equal_approx(visore.contenuto.get(atteso[0]), atteso[1]), "smontaggio: %s = %s" % atteso)
+	# Ordine reale: ogni pezzo si toglie solo dopo quelli che lo bloccano, e si rimonta al contrario.
+	var ordine := ["coppiglia_tolta", "perno_tolto", "apertura", "scostamento", "viti_tolte", "supporto_tolto"]
+	for giro in [[ordine, 1.0], [ordine.duplicate(), 0.0]]:
+		if giro[1] == 0.0:
+			giro[0].reverse()
+		for proprieta in giro[0]:
+			visore.get_node("%Azione").pressed.emit()
+			await create_timer(1.1).timeout
+			verifica(is_equal_approx(visore.contenuto.get(proprieta), giro[1]), "sequenza: %s = %s" % [proprieta, giro[1]])
 	verifica("2,4 mm" in visore.esito.text, "smontaggio: a fine giro mostra la sporgenza del pistoncino")
 
 	print("Godot: %d prove, %d errori" % [prove, errori])

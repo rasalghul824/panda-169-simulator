@@ -37,7 +37,7 @@
   },
   "mostra": [["Diametro", "diametro_esterno"], ["Altezza", "altezza_totale"], ["Interasse fori", "interasse_fori"], ["Spessore nuovo", "spessore_nuovo"], ["Spessore minimo", "spessore_minimo"]],
   "serraggi": {
-    "bulloni_ruota": {"valore": 98, "unita": "Nm", "stato": "da_confermare", "nota": "Valore riportato nelle schede dei dischi. Verificare sul manuale d'officina."}
+    "bulloni_ruota": {"valore": 98, "unita": "Nm", "stato": "da_confermare", "nota": "98 Nm nelle schede dei dischi e nella guida Autodoc attuale, 120 Nm in un suo vecchio PDF. Verificare sul manuale d'officina."}
   },
   "montaggio": {"asse_rotazione_godot": "Y", "lato_ruota": "+Y", "smontare_prima": ["ruota_ant", "pinza_freno_ant", "supporto_pinza_ant", "viti_fissaggio_disco_ant"]},
   "fonti": {
