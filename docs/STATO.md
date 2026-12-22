@@ -40,6 +40,8 @@ Motore, trasmissione, sospensioni e sterzo, impianti, carrozzeria e interni, dia
 - Manca la pinza destra: e' speculare, si genera quando il gruppo sinistro e' completo.
 - Non modellati: condotti interni dell'olio, cuffia del pistoncino che si allunga, cappuccio dello spurgo.
 
+- Alcuni cataloghi elencano per la 169 anche un disco ventilato 240x20: dipende dalla versione, controllare dal telaio.
+
 ## Fonte ufficiale
 
 Libretto Fiat 603.81.222 (luglio 2007): https://aftersales.fiat.com/eLumData/IT/00/169_PANDA/00_169_PANDA_603.81.222_IT_01_07.07_L_LG/00_169_PANDA_603.81.222_IT_01_07.07_L_LG.pdf
@@ -57,5 +59,4 @@ Il freno posteriore e' a tamburo.
 
 ## Repo GitHub
 
-Non ancora creata: l'utente deve aprirla da github.com/new (`panda-169-simulator`, privata, vuota). Poi collegarla e fare push.
-- Alcuni cataloghi elencano per la 169 anche un disco ventilato 240x20: dipende dalla versione, controllare dal telaio.
+https://github.com/rasalghul824/panda-169-simulator, ramo `main`. Dopo ogni pezzo finito: test, commit e push.
