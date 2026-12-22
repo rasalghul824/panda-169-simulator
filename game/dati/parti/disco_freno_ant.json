@@ -1,0 +1,42 @@
+{
+  "id": "disco_freno_ant",
+  "nome": "Disco freno anteriore",
+  "gruppo": "freni_anteriori",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": ["46403960", "51859078"], "equivalenti": ["Brembo 08.5085.11", "Ferodo DDF140", "Ridex 82B0384"]},
+  "materiale": {"nome": "ghisa grigia", "densita_kg_m3": 7200},
+  "massa_catalogo_kg": [3.56, 3.60],
+  "quote": {
+    "diametro_esterno":       {"valore": 240.0, "unita": "mm", "stato": "catalogo", "fonte": "ridex"},
+    "spessore_nuovo":         {"valore": 11.0,  "unita": "mm", "stato": "catalogo", "fonte": "ridex"},
+    "spessore_minimo":        {"valore": 9.2,   "unita": "mm", "stato": "catalogo", "fonte": "ridex", "nota": "Un rivenditore riporta 9,5 mm per il Brembo Xtra. Sul pezzo reale vale il MIN TH stampigliato."},
+    "altezza_totale":         {"valore": 40.0,  "unita": "mm", "stato": "catalogo", "fonte": "ridex"},
+    "diametro_centraggio":    {"valore": 59.0,  "unita": "mm", "stato": "catalogo", "fonte": "ridex"},
+    "diametro_interno_campana": {"valore": 123.0, "unita": "mm", "stato": "catalogo", "fonte": "ridex"},
+    "interasse_fori":         {"valore": 98.0,  "unita": "mm", "stato": "catalogo", "fonte": "ridex"},
+    "numero_fori_bulloni":    {"valore": 4,     "unita": "",   "stato": "catalogo", "fonte": "ridex"},
+    "diametro_fori_bulloni":  {"valore": 13.5,  "unita": "mm", "stato": "catalogo", "fonte": "ridex", "nota": "Bosch riporta 13 mm."},
+    "numero_fori_fissaggio":  {"valore": 2,     "unita": "",   "stato": "catalogo", "fonte": "ridex"},
+    "angolo_fori_fissaggio":  {"valore": 45.0,  "unita": "gradi", "stato": "da_foto", "fonte": "ridex"},
+    "diametro_fori_fissaggio": {"valore": 8.5,  "unita": "mm", "stato": "da_foto", "fonte": "ridex", "nota": "Proporzione misurata su foto."},
+    "diametro_esterno_campana": {"valore": 135.0, "unita": "mm", "stato": "da_foto", "fonte": "ridex", "nota": "Proporzione misurata su foto."},
+    "diametro_interno_pista": {"valore": 144.0, "unita": "mm", "stato": "da_foto", "fonte": "ridex"},
+    "diametro_esterno_pista": {"valore": 237.0, "unita": "mm", "stato": "stimato", "nota": "Dipende dalle pastiglie: rivedere quando le modelliamo."},
+    "spessore_flangia":       {"valore": 7.0,   "unita": "mm", "stato": "stimato", "nota": "Coerente con il peso di catalogo. Da misurare col calibro."}
+  },
+  "varianti": {
+    "nuovo":   {"spessore": 11.0, "modello": "res://modelli/disco_freno_ant_nuovo.glb"},
+    "usurato": {"spessore": 9.0,  "modello": "res://modelli/disco_freno_ant_usurato.glb"}
+  },
+  "serraggi": {
+    "bulloni_ruota": {"valore": 98, "unita": "Nm", "stato": "da_confermare", "nota": "Valore riportato nelle schede dei dischi. Verificare sul manuale d'officina."}
+  },
+  "montaggio": {"asse_rotazione_godot": "Y", "lato_ruota": "+Y", "smontare_prima": ["ruota_ant", "pinza_freno_ant", "supporto_pinza_ant", "viti_fissaggio_disco_ant"]},
+  "fonti": {
+    "ridex": "https://www.auto-doc.at/ridex/7998920",
+    "bosch_massa": "https://www.auto-doc.at/bosch/1165418",
+    "ferodo_massa": "https://www.auto-doc.it/pezzi-di-ricambio/disco-freno-10132/fiat/panda/panda-169/504-1-2-169axf2a-169axf1a",
+    "brembo_xtra": "https://www.wrsauto.it/it/dischi/53279-disco-freno-anteriore-brembo-xtra-fiat-panda-169-12-51kw-0310--.html"
+  }
+}

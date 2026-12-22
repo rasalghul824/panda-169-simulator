@@ -1,0 +1,97 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://script/visore.gd" id="1"]
+
+[sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
+sky_top_color = Color(0.2, 0.22, 0.26, 1)
+sky_horizon_color = Color(0.8, 0.8, 0.8, 1)
+ground_bottom_color = Color(0.08, 0.08, 0.09, 1)
+ground_horizon_color = Color(0.4, 0.4, 0.42, 1)
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_mat")
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.13, 0.145, 0.165, 1)
+sky = SubResource("sky")
+ambient_light_source = 3
+ambient_light_energy = 0.55
+reflected_light_source = 2
+tonemap_mode = 2
+
+[node name="Visore" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Ambiente" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Luce" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.8, 0.6, 0)
+light_energy = 0.8
+shadow_enabled = true
+
+[node name="Supporto" type="Node3D" parent="."]
+
+[node name="Perno" type="Node3D" parent="."]
+
+[node name="Camera" type="Camera3D" parent="Perno"]
+position = Vector3(0, 0, 0.44)
+fov = 45.0
+near = 0.005
+far = 10.0
+h_offset = -0.085
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Pannello" type="PanelContainer" parent="UI"]
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 404.0
+offset_bottom = 696.0
+mouse_filter = 0
+
+[node name="Margine" type="MarginContainer" parent="UI/Pannello"]
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 18
+
+[node name="Colonna" type="VBoxContainer" parent="UI/Pannello/Margine"]
+theme_override_constants/separation = 14
+
+[node name="Titolo" type="Label" parent="UI/Pannello/Margine/Colonna"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 28
+
+[node name="Info" type="Label" parent="UI/Pannello/Margine/Colonna"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 18
+
+[node name="Varianti" type="HBoxContainer" parent="UI/Pannello/Margine/Colonna"]
+
+[node name="Nuovo" type="Button" parent="UI/Pannello/Margine/Colonna/Varianti"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "Nuovo"
+
+[node name="Usurato" type="Button" parent="UI/Pannello/Margine/Colonna/Varianti"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "Usurato"
+
+[node name="Misura" type="Button" parent="UI/Pannello/Margine/Colonna"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+theme_override_font_sizes/font_size = 18
+text = "Misura con il micrometro"
+
+[node name="Esito" type="Label" parent="UI/Pannello/Margine/Colonna"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 90)
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 3

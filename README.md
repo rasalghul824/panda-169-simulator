@@ -1,0 +1,33 @@
+# Panda 169 Simulator
+
+Simulatore didattico di meccanica: **una sola auto, la Fiat Panda (169) 1.2 8v**, da smontare, rimontare e diagnosticare pezzo per pezzo.
+
+I pezzi nascono da script Blender in misure reali. Il gioco è in Godot 4.6.
+
+![Disco freno anteriore](docs/img/disco_freno_ant_render.png)
+
+## Provare il gioco
+
+1. Scarica Godot 4.6 da https://godotengine.org
+2. Importa `game/project.godot` e premi F5.
+
+## Rigenerare i pezzi e lanciare i test
+
+```bash
+pip install -r requirements.txt
+GODOT=/percorso/godot strumenti/test.sh
+```
+
+`bpy` 5.3.1 richiede Python 3.13.
+
+## Struttura
+
+| Cartella | Contenuto |
+|---|---|
+| `game/dati/parti/` | Schede dei pezzi: quote, fonti, serraggi, varianti |
+| `blender/` | Script che generano i modelli dalle schede |
+| `game/` | Progetto Godot |
+| `tests/` | Controlli dimensionali sui modelli esportati |
+| `docs/STATO.md` | A che punto siamo e prossimo passo |
+
+I dati tecnici non sostituiscono il manuale d'officina.
