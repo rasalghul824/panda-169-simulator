@@ -20,7 +20,7 @@ Aggiornato: 22 dicembre 2026
 | Mozzo, cuscinetto (ABS) e viti disco | Fatto, 17 quote da verificare |
 | Bulloni ruota | Fatto, 1 quota da verificare |
 | Cerchio e pneumatico | Fatto, 13 quote da verificare |
-| Smontaggio completo del gruppo | Fatto: 26 passi tra smontaggio e rimontaggio, compresi tubo, montante e ammortizzatore |
+| Smontaggio completo del gruppo | Fatto: 28 passi tra smontaggio e rimontaggio, piu' 12 al banco per la molla |
 | Altro lato, speculare | Da fare dopo aver deciso il lato (vedi sotto) |
 
 ## Gruppo 2: sospensione anteriore
@@ -29,8 +29,9 @@ Aggiornato: 22 dicembre 2026
 |---|---|
 | Montante e anello elastico | Fatto (destro), 23 quote da verificare |
 | Ammortizzatore, bulloni e dadi | Fatto (destro), 27 quote da verificare |
-| Molla, supporto superiore, cuscinetto, cuffia e tampone | **Prossimo** |
-| Testa sferica e braccio, testina dello sterzo, semiasse, sensore ABS, parapolvere | Da fare: servono per togliere davvero il montante |
+| Molla, piattello, cuscinetto e supporto superiore, tampone, cuffia, dadi, scodellino, duomo | Fatto, 34 quote da verificare |
+| Semiasse con dado da 32 | **Prossimo** |
+| Testa sferica e braccio, testina dello sterzo, sensore ABS, barra stabilizzatrice, parapolvere | Da fare: servono per togliere davvero il montante |
 
 ## Lato: da decidere
 
@@ -64,13 +65,13 @@ Libretto Fiat 603.81.222 (luglio 2007): https://aftersales.fiat.com/eLumData/IT/
 Usato per cerchi, gomme, pressioni, usura e cambio ruota (pp. 126-131, 170-171, 184-186). Contiene anche fluidi, motore, sospensioni e freni: consultarlo per ogni nuovo gruppo.
 Il freno posteriore e' a tamburo.
 
-## Appunti per molla e supporto superiore
+## Come e' fatta la gamba nel gioco
 
-- Molla anteriore: filo 11,75 mm, diametro esterno 150, lunghezza libera 355 mm (Ridex 188C0774, autotelaio standard). Altri marchi: 338-412 mm, filo 12-13,3. Dipende dall'allestimento.
-- Piattello inferiore gia' pronto sull'ammortizzatore: diametro 148 mm, centro 28 mm fuori asse verso la ruota, 95 mm sotto il cappello, con il fermo per la punta della molla.
-- Stelo: codolo M12x1,25 lungo 45 mm, esagono incassato 7. Dado dello stelo chiave 27, 45 Nm. Fissaggio alla scocca 45 Nm. Da confermare.
-- Con la molla, lo stelo dovra' muoversi: oggi l'ammortizzatore e' montato tutto esteso.
-- Guida con foto: https://club.auto-doc.it/manuals/come-cambiare-ammortizzatore-a-molla-della-parte-anteriore-su-fiat-panda-169-guida-alla-sostituzione-10124 (passi 22-38).
+- `GambaMolleggiata` (game/script) contiene ammortizzatore, molla e testa: la usano sia `montati` sia `banco`.
+- I pezzi alti hanno l'origine sullo spallamento dello stelo, dove comincia il filetto.
+- La molla ha una forma chiave `compressa`: 0 = libera (357 mm), 1 = al banco (225). Montata a ruota sollevata: 264,5 mm.
+- **Lo stelo e' sempre tutto esteso**: vale per l'auto sui cavalletti. Per l'auto a terra (stelo dentro di circa 60 mm) serve ancora farlo scorrere, con cuffia e tubo freno che seguono.
+- I pulsanti sono divisi in `GRUPPI` (game/script/visore.gd): ogni nuovo pezzo va aggiunto sia a `PEZZI` sia a un gruppo.
 
 ## Appunti per la semiasse e lo sterzo
 

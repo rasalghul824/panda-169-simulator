@@ -1,0 +1,29 @@
+{
+  "id": "scodellino_duomo_ant",
+  "nome": "Scodellino superiore",
+  "gruppo": "sospensione_anteriore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio rivestito in gomma", "densita_kg_m3": 4000},
+  "quote": {
+    "diametro": {"valore": 72.0, "unita": "mm", "stato": "da_foto", "fonte": "guida", "nota": "71 mm in due foto, a scala con la bussola e il dado (passi 21 e 60)."},
+    "spessore": {"valore": 3.0, "unita": "mm", "stato": "stimato", "nota": "Lamiera e gomma."},
+    "diametro_foro": {"valore": 12.6, "unita": "mm", "stato": "stimato", "nota": "Passa lo stelo M12."},
+    "profondita": {"valore": 16.6, "unita": "mm", "stato": "stimato", "nota": "Il fondo poggia sul dado da 27, il bordo sopra il duomo."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/scodellino_duomo_ant_nuovo.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda la gomma del bordo.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Bordo intero: trattiene la gamba quando la ruota scende e tiene fuori l'acqua"}
+  },
+  "mostra": [["Diametro", "diametro"], ["Foro", "diametro_foro"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse dello stelo, sul suo spallamento (dove inizia il filetto)"},
+  "fonti": {
+    "guida": "https://club.auto-doc.it/manuals/come-cambiare-ammortizzatore-a-molla-della-parte-anteriore-su-fiat-panda-169-guida-alla-sostituzione-10124"
+  }
+}

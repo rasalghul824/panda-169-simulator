@@ -27,7 +27,9 @@ const LIBERO := Vector3(-203, -98, -26)  ## Gommino sganciato: davanti all'ammor
 const VERSO_LIBERO := Vector3(-0.26, 0.48, 0.84)
 const SEGUE := 0.5  ## Quanto il gommino libero segue la pinza che si sposta.
 const ANGOLO_SENSORE := 60.0       ## Dall'indietro verso l'alto: li' si apre l'anello elastico.
-const AMMORTIZZATORE_FUORI := [Vector3.ZERO, Vector3(-0.06, 0, 0), Vector3(-0.06, 0.13, 0)]  ## Lungo i suoi assi: esce dal montante, poi sale.
+## La gamba esce dal basso: il fondo rientra ruotando attorno alla cima, poi tutto scende e il perno lascia il duomo.
+const RIENTRO := 8.0        ## Gradi.
+const DISCESA := [0.0025, 0.06]  ## m: durante il rientro, alla fine.
 const AVVITATO := 9.1  ## mm di raccordo dentro la femmina.
 const FILETTO_IN_PRESA := 0.0115
 
@@ -51,7 +53,9 @@ var ammortizzatore := Parte.carica("ammortizzatore_ant")
 var bullone_montante := Parte.carica("bullone_montante_ant")
 var dado_montante := Parte.carica("dado_montante_ant")
 
-var gamba: Node3D  ## Ammortizzatore: asse Y = stelo, origine all'altezza del bullone superiore.
+var gamba: GambaMolleggiata  ## Ammortizzatore e molla: asse Y = stelo, origine all'altezza del bullone superiore.
+var attacco: Node3D  ## Duomo della scocca, scodellino e dado da 19. Origine: spallamento dello stelo.
+var _dado_duomo_sede: Vector3
 var _gamba_sede: Transform3D
 var bulloni_montante: Array[Node3D] = []
 var dadi_montante: Array[Node3D] = []
@@ -191,12 +195,27 @@ var bulloni_montante_tolti := 0.0:
 			var giri := TAU * minf(0.05 * dado, 0.0186) / PASSO_VITE
 			dadi_montante[i].transform = Transform3D(d.basis * Basis(Vector3.UP, -giri), d.origin - d.basis.y * 0.05 * dado)
 
-## 1 = ammortizzatore sfilato dal montante e messo da parte.
+## 1 = dado da 19 e scodellino tolti da sopra il duomo. Il dado da 27, sotto, non si tocca: trattiene la molla.
+var dado_duomo_tolto := 0.0:
+	set(v):
+		dado_duomo_tolto = v
+		if attacco:
+			var dado := attacco.get_node("Dado") as Node3D
+			dado.position = _dado_duomo_sede + Vector3(0, 0.07 * v, 0)
+			dado.rotation.y = TAU * minf(0.07 * v, 0.0107) / PASSO_VITE
+			(attacco.get_node("Scodellino") as Node3D).position.y = 0.045 * clampf(v * 2.0 - 1.0, 0.0, 1.0)
+
+## 1 = gamba sfilata da sotto e portata al banco (non si vede piu').
 var ammortizzatore_tolto := 0.0:
 	set(v):
 		ammortizzatore_tolto = v
 		if gamba:
-			gamba.transform = _gamba_sede.translated_local(_lungo(AMMORTIZZATORE_FUORI, v))
+			var cima := Vector3(0, gamba.spallamento, 0)
+			var t := clampf(v * 2.0, 0.0, 1.0)
+			var giu := lerpf(DISCESA[0] * t, DISCESA[1], clampf(v * 2.0 - 1.0, 0.0, 1.0))
+			var giro := Basis(Vector3.BACK, -deg_to_rad(RIENTRO) * t)
+			gamba.transform = _gamba_sede * Transform3D(giro, cima - giro * cima - Vector3(0, giu, 0))
+			gamba.visible = v < 1.0
 
 
 ## Punto a frazione v (0-1) di una spezzata, un tratto alla volta.
@@ -312,10 +331,10 @@ func monta(var_disco: String, var_pastiglia: String, var_pinza := "nuova") -> vo
 		bulloni.append(b)
 		_bulloni_sede.append(Vector3(g * cos(TAU * i / 4.0), CONO_BULLONE / 1000.0, -g * sin(TAU * i / 4.0)))
 		ruota.add_child(b)
-	for n in [ruota, corpo, interna, esterna, gruppo, spina, molletta, flessibile, dado, perno_ruota, sfere, gamba] + viti + viti_disco + bulloni_montante + dadi_montante:
+	for n in [ruota, corpo, interna, esterna, gruppo, spina, molletta, flessibile, dado, perno_ruota, sfere, gamba, attacco] + viti + viti_disco + bulloni_montante + dadi_montante:
 		add_child(n)
 	for p in ["bulloni_tolti", "ruota_tolta", "apertura", "scostamento", "coppiglia_tolta", "perno_tolto", "viti_tolte", "supporto_tolto", "viti_disco_tolte", "disco_tolto",
-			"tubo_sganciato", "bulloni_montante_tolti", "ammortizzatore_tolto"]:
+			"tubo_sganciato", "bulloni_montante_tolti", "dado_duomo_tolto", "ammortizzatore_tolto"]:
 		set(p, get(p))
 
 
@@ -339,8 +358,18 @@ func _monta_sospensione(usato: bool) -> void:
 	ferma.rotation.y = -deg_to_rad(90.0 + ANGOLO_SENSORE)
 	add_child(ferma)
 	_gamba_sede = _posa_gamba()
-	gamba = ammortizzatore.modello("trasudante" if usato else "nuovo")
-	gamba.name = "Ammortizzatore"
+	gamba = GambaMolleggiata.new()
+	gamba.name = "Gamba"
+	gamba.monta(usato)
+	attacco = Node3D.new()
+	attacco.name = "Attacco"
+	attacco.transform = _gamba_sede.translated_local(Vector3(0, gamba.spallamento, 0))
+	_dado_duomo_sede = Vector3(0, 0.03436, 0)
+	for p in [["Duomo", "duomo_ant"], ["Scodellino", "scodellino_duomo_ant"], ["Dado", "dado_duomo_ant"]]:
+		var n := Parte.carica(p[1]).modello("nuovo")
+		n.name = p[0]
+		attacco.add_child(n)
+	attacco.get_node("Dado").position = _dado_duomo_sede
 	gommino = _gamba_sede * (Vector3(ammortizzatore.quota("gommino_x"), ammortizzatore.quota("gommino_y"), -ammortizzatore.quota("gommino_avanti")) / 1000.0) * 1000.0
 	var piega := deg_to_rad(ammortizzatore.quota("gommino_angolo"))
 	_verso_gommino = _gamba_sede.basis * Vector3(sin(piega), 0, cos(piega))

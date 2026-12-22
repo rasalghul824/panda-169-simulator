@@ -195,16 +195,6 @@ def test_ammortizzatore_sul_montante(montante, corpo, fissaggi):
             assert compenetrazione(a, m) < 0.5
 
 
-def test_ammortizzatore_si_sfila(montante, corpo, fissaggi):
-    """Percorso di FrenoAnteriore.AMMORTIZZATORE_FUORI, con i bulloni gia' tolti."""
-    fuori = [sposta(b, z=-75) for b in fissaggi[0]] + [sposta(d, z=50) for d in fissaggi[1]]
-    pinza = sposta(pinza_montata("nuovo", "nuova", 75), x=-32, z=-74)
-    for x, y in [(-60 * t, 0) for t in np.linspace(0, 1, 13)] + [(-60, 130 * t) for t in np.linspace(0.1, 1, 10)]:
-        g = gamba(corpo, x=x, y=y)
-        for i, m in enumerate([montante, pinza, *fuori]):
-            assert compenetrazione(g, m) < 0.5, (x, y, i)
-
-
 def test_i_bulloni_escono(montante, corpo, fissaggi):
     pinza = [sposta(m, x=-32, z=-74) for m in (pinza_montata("nuovo", "nuova", 75), tutto(SUPP, "nuovo"))]
     for d in np.linspace(5, 75, 15):

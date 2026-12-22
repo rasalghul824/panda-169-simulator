@@ -1,0 +1,29 @@
+{
+  "id": "duomo_ant",
+  "nome": "Duomo della scocca (tratto)",
+  "gruppo": "sospensione_anteriore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "lamiera d'acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_foro": {"valore": 58.0, "unita": "mm", "stato": "stimato", "nota": "Deve stare sotto i 72 mm dello scodellino e lasciar passare la chiave."},
+    "spessore": {"valore": 1.5, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_rialzo": {"valore": 104.0, "unita": "mm", "stato": "stimato", "nota": "Rialzo che copre il supporto."},
+    "diametro_tratto": {"valore": 180.0, "unita": "mm", "stato": "stimato", "nota": "Solo una porzione: la scocca vera continua."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Sano", "modello": "res://modelli/duomo_ant_nuovo.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda la lamiera attorno al foro, da sopra e da sotto.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Lamiera sana. Qui la sospensione scarica il peso: ruggine o crepe vanno viste da un carrozziere"}
+  },
+  "mostra": [["Foro", "diametro_foro"], ["Spessore", "spessore"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse dello stelo, sul suo spallamento (dove inizia il filetto)", "nota": "Fa parte della scocca: non si smonta."},
+  "fonti": {
+    "guida": "https://club.auto-doc.it/manuals/come-cambiare-ammortizzatore-a-molla-della-parte-anteriore-su-fiat-panda-169-guida-alla-sostituzione-10124"
+  }
+}

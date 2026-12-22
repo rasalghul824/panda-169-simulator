@@ -1,0 +1,35 @@
+{
+  "id": "supporto_ammortizzatore_ant",
+  "nome": "Supporto superiore",
+  "gruppo": "sospensione_anteriore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": ["SKF VKDA 35220", "SNR KB658.20", "KYB SM1810"]},
+  "materiale": {"nome": "gomma e acciaio", "densita_kg_m3": 1200},
+  "massa_catalogo_kg": [0.422, 0.422],
+  "quote": {
+    "diametro": {"valore": 96.0, "unita": "mm", "stato": "catalogo", "fonte": "autoparti"},
+    "altezza": {"valore": 43.0, "unita": "mm", "stato": "catalogo", "fonte": "autoparti", "nota": "45-45,5 mm per i kit con cuscinetto e piattello."},
+    "diametro_foro": {"valore": 23.0, "unita": "mm", "stato": "catalogo", "fonte": "autoparti", "nota": "Ci passa il collo del cuscinetto."},
+    "diametro_bussola": {"valore": 52.0, "unita": "mm", "stato": "stimato", "nota": "Parte in acciaio annegata nella gomma."},
+    "spessore_bussola": {"valore": 8.28, "unita": "mm", "stato": "stimato", "nota": "Stretta tra cuscinetto e dado."},
+    "diametro_cavita": {"valore": 60.0, "unita": "mm", "stato": "da_foto", "fonte": "guida", "nota": "Dove entra la chiave da 27 (passo 39)."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/supporto_ammortizzatore_ant_nuovo.glb"},
+    "ceduto": {"etichetta": "Ceduto", "modello": "res://modelli/supporto_ammortizzatore_ant_ceduto.glb"}
+  },
+  "ispezione": {
+    "invito": "Cerca crepe e distacchi tra gomma e metallo.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Gomma intera e attaccata alla bussola: isola la scocca dai colpi della strada"},
+    "ceduto": {"esito": 2, "testo": "Gomma crepata: colpi sordi sulle buche. Si cambia col cuscinetto, su entrambi i lati"}
+  },
+  "mostra": [["Diametro", "diametro"], ["Altezza", "altezza"], ["Foro", "diametro_foro"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse dello stelo, sul suo spallamento (dove inizia il filetto)", "nota": "Preme sotto il duomo della scocca. La massa del modello e' piu' bassa: mancano gli inserti interni, che non si vedono."},
+  "fonti": {
+    "autoparti": "https://www.autoparti.it/supporto-ammortizzatore/fiat/panda-169",
+    "guida": "https://club.auto-doc.it/manuals/come-cambiare-ammortizzatore-a-molla-della-parte-anteriore-su-fiat-panda-169-guida-alla-sostituzione-10124"
+  }
+}

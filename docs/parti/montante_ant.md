@@ -6,7 +6,7 @@ Schede: `montante_ant`, `anello_cuscinetto_ant`, `ammortizzatore_ant`, `bullone_
 ![Montante](../img/montante_ant_render.png)
 ![Ammortizzatore](../img/ammortizzatore_ant_render.png)
 ![Montati](../img/sospensione_ant_montata.png)
-![Ammortizzatore tolto](../img/sospensione_ant_smontata.png)
+![Dado in alto svitato](../img/gamba_ant_dado_alto.png)
 
 ## Come funziona
 
@@ -22,8 +22,8 @@ Dalle foto delle due guide Autodoc su una 169 vera, prendendo a scala cuscinetto
 
 - Sede, gola, battuta, fori, lunghezze e diametri misurati sul GLB. Filetti in presa senza compenetrazioni.
 - Il cuscinetto e' fermato nei due versi. L'apertura dell'anello lascia libera la finestra del sensore ABS.
-- Nessun contatto con mozzo, disco, supporto, pinza chiusa e aperta. La ruota gira con 3,7 mm d'aria minima.
-- Provati i percorsi: bulloni in avanti, ammortizzatore verso l'interno e poi in alto, pinza e supporto che si spostano.
+- Nessun contatto con mozzo, disco, supporto, pinza chiusa e aperta. La ruota gira con 3,6 mm d'aria minima.
+- Provati i percorsi: bulloni in avanti, gamba che esce dal basso (vedi `molla_ant.md`), pinza e supporto che si spostano.
 - Montante 2,43 kg, nessun dato di catalogo. Ammortizzatore 3,0 kg ricostruiti con spessori ipotizzati, contro 3,6 di catalogo.
 
 ## Da verificare sul pezzo reale

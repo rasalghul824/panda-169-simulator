@@ -48,20 +48,21 @@ def saldato(q):
     fondi(ogg, estruso("staffa", contorno(ali), fondo, fondo + q["altezza_staffa"], 0.4))
     for z in (0, -q["interasse_bulloni"]):
         sottrai(ogg, cilindro((db, -40, z), (db, 40, z), q["diametro_foro_bulloni"] / 2, 48, 0.1))
-    # Piattello della molla: fuori asse, bordo rialzato e gradino dove si ferma la punta della molla.
+    # Piattello della molla: fuori asse, piano d'appoggio a zp-2,5 e rilievo che centra la spira bassa (interno 126 mm).
     zp, rp, e = cima - q["distanza_piattello"], q["diametro_piattello"] / 2, q["eccentricita_piattello"]
-    piatto = tornito("piattello", [(0, zp - 5), (30, zp - 5), (38, zp - 2.5), (rp - 9, zp - 2.5), (rp - 2.5, zp + 1), (rp - 2.5, zp + 7), (rp, zp + 7),
-                                   (rp, zp - 0.2), (rp - 8, zp - 5), (39, zp - 5), (31, zp - 7.5), (0, zp - 7.5)], 128)
+    piatto = tornito("piattello", [(0, zp + 4.5), (56, zp + 4.5), (60, zp - 2.5), (rp - 1.5, zp - 2.5), (rp, zp - 3.5), (rp, zp - 7),
+                                   (rp - 2.5, zp - 7), (rp - 2.5, zp - 5), (57.5, zp - 5), (54, zp + 2), (0, zp + 2)], 128)
     fondi(ogg, posa(piatto, (e, 0, 0)))
     fondi(ogg, tornito("collare", [(r - 1, zp - 22), (r + 1.5, zp - 22), (r + 2.5, zp - 20), (r + 2.5, zp - 6), (r - 1, zp - 6)], 96))
-    fondi(ogg, posa(estruso("fermo", [(-5, -5), (5, -5), (5, 5), (-5, 5)], zp - 4, zp + 7, 1), (e, rp - 11, 0)))
+    # Fermo contro cui si appoggia la punta della molla (che parte a 93 gradi, vedi molla_ant).
+    fondi(ogg, posa(estruso("fermo", [(-2.5, 62), (2.5, 62), (2.5, 72), (-2.5, 72)], zp - 3.5, zp + 7, 0.6), (e, 0, 0)))
     # Linguetta del tirante della barra stabilizzatrice, davanti al tubo.
     zb = cima - q["distanza_attacco_barra"]
     fondi(ogg, verticale(unary_union([Point(-36, zb).buffer(13, 24), box(-36, zb - 16, 3, zb + 16)]).convex_hull, r - 3.5, r))
     sottrai(ogg, cilindro((-36, 0, zb), (-36, 60, zb), 5.2, 40, 0.1))
-    # Linguetta del tubo freno: una U aperta verso l'alto, saldata al tubo e in cima alla staffa. Sta di traverso al tubo freno.
+    # Linguetta del tubo freno: una U aperta verso l'alto, saldata al tubo. Sta di traverso al tubo freno.
     gz, a = q["gommino_y"], math.radians(q["gommino_angolo"])
-    basso = fondo + q["altezza_staffa"] - 1.6
+    basso = fondo + q["altezza_staffa"] + 2  # non deve urtare la linguetta del montante quando la gamba esce
     lama = unary_union([box(-26, basso, 12.7, gz + 5), Point(0, gz).buffer(14.5, 32)])
     lama = lama.intersection(box(-26, basso, 12.7, gz + 7)).difference(unary_union([Point(0, gz).buffer(GOLA_GOMMINO + 0.3, 32), box(-GOLA_GOMMINO + 0.4, gz, GOLA_GOMMINO - 0.4, gz + 30)]))
     piano = Matrix(((math.cos(a), 0, math.sin(a)), (math.sin(a), 0, -math.cos(a)), (0, 1, 0))).to_quaternion()
@@ -79,7 +80,7 @@ def crea(variante="nuovo"):
     rc, hc = q["diametro_cappello"] / 2, q["altezza_cappello"]
     cappello = tornito("cappello", [(rs + 0.1, cima - 1), (rs + 2.5, cima), (rc - 2, cima), (rc, cima - 2), (rc, cima - hc), (r + 0.02, cima - hc), (r + 0.02, cima - 5.9), (rs + 0.1, cima - 5.9)], 96)
     rf, p, lf = q["diametro_filetto"] / 2, q["passo_filetto"], q["lunghezza_filetto"]
-    profilo = [(0, cima - 5.8), (rs, cima - 5.8), (rs, punta - lf - 1), (rs - 1, punta - lf), (rf - 0.62 * p, punta - lf + 0.2)]
+    profilo = [(0, cima - 5.8), (rs, cima - 5.8), (rs, punta - lf - 1), (rs - 1, punta - lf), (rf - 0.62 * p, punta - lf - 0.01)]
     z = punta - lf + 1.2
     while z < punta - 1.2:
         profilo += [(rf - 0.05, z), (rf - 0.62 * p, z + p / 2)]

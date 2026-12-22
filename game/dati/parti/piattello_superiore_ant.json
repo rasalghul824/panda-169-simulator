@@ -1,0 +1,33 @@
+{
+  "id": "piattello_superiore_ant",
+  "nome": "Piattello superiore",
+  "gruppo": "sospensione_anteriore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": ["compreso in SKF VKDA 35220"]},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro": {"valore": 132.2, "unita": "mm", "stato": "catalogo", "fonte": "tuttoautoricambi", "nota": "Ingombro del kit SKF VKDA 35220, attribuito al piattello: in foto e' il pezzo piu' largo."},
+    "spessore": {"valore": 2.5, "unita": "mm", "stato": "stimato", "nota": "Lamiera stampata."},
+    "diametro_foro": {"valore": 36.0, "unita": "mm", "stato": "da_foto", "fonte": "guida", "nota": "Passo 27."},
+    "diametro_centraggio": {"valore": 88.0, "unita": "mm", "stato": "stimato", "nota": "Rilievo che centra la spira alta, interno 90 mm."},
+    "altezza_centraggio": {"valore": 4.0, "unita": "mm", "stato": "stimato", "nota": "Sotto il piano d'appoggio della molla."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/piattello_superiore_ant_nuovo.glb"},
+    "arrugginito": {"etichetta": "Arrugginito", "modello": "res://modelli/piattello_superiore_ant_arrugginito.glb"}
+  },
+  "ispezione": {
+    "invito": "Controlla che sia piano e non consumato dalla molla.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Piano e diritto. Al centro tiene il cuscinetto, sotto centra la molla"},
+    "arrugginito": {"esito": 1, "testo": "Ruggine superficiale: spazzola e vernice. Se è deformato o bucato si sostituisce"}
+  },
+  "mostra": [["Diametro", "diametro"], ["Foro", "diametro_foro"], ["Spessore", "spessore"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse dello stelo, sul suo spallamento (dove inizia il filetto)"},
+  "fonti": {
+    "tuttoautoricambi": "https://www.tuttoautoricambi.it/pezzi-di-ricambio/fiat/supporto-ammortizzatore/panda-169.html",
+    "guida": "https://club.auto-doc.it/manuals/come-cambiare-ammortizzatore-a-molla-della-parte-anteriore-su-fiat-panda-169-guida-alla-sostituzione-10124"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "cuffia_ammortizzatore_ant",
+  "nome": "Cuffia parapolvere",
+  "gruppo": "sospensione_anteriore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": ["Sachs 900 135", "Kraft 4083008"]},
+  "materiale": {"nome": "gomma", "densita_kg_m3": 1200},
+  "quote": {
+    "lunghezza": {"valore": 164.5, "unita": "mm", "stato": "catalogo", "fonte": "kraft", "nota": "Vedi tampone_ant."},
+    "diametro_interno_alto": {"valore": 35.5, "unita": "mm", "stato": "catalogo", "fonte": "kraft"},
+    "diametro_interno_basso": {"valore": 61.0, "unita": "mm", "stato": "catalogo", "fonte": "kraft"},
+    "diametro_esterno": {"valore": 64.0, "unita": "mm", "stato": "catalogo", "fonte": "ebay", "nota": "Scheda di un kit Speed."},
+    "spessore": {"valore": 1.5, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "pieghe": {"valore": 12, "unita": "", "stato": "da_foto", "fonte": "guida", "nota": "Passo 28."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/cuffia_ammortizzatore_ant_nuova.glb"},
+    "strappata": {"etichetta": "Strappata", "modello": "res://modelli/cuffia_ammortizzatore_ant_strappata.glb"}
+  },
+  "ispezione": {
+    "invito": "Allarga le pieghe e cerca tagli.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Intera: tiene polvere e acqua lontane dallo stelo cromato"},
+    "strappata": {"esito": 2, "testo": "Strappata: lo sporco riga lo stelo, che poi rovina la tenuta e perde olio. Costa poco: cambiala subito"}
+  },
+  "mostra": [["Lunghezza", "lunghezza"], ["Interno alto", "diametro_interno_alto"], ["Interno basso", "diametro_interno_basso"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse dello stelo, sul suo spallamento (dove inizia il filetto)"},
+  "fonti": {
+    "kraft": "https://www.autoparti.it/fiat/panda-169/1498/10472/kit-parapolvere-ammortizzatore-e-tampone-ammortizzatore",
+    "guida": "https://club.auto-doc.it/manuals/come-cambiare-ammortizzatore-a-molla-della-parte-anteriore-su-fiat-panda-169-guida-alla-sostituzione-10124",
+    "ebay": "https://www.ebay.it/itm/157226266526"
+  }
+}

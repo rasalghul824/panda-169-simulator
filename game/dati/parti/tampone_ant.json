@@ -1,0 +1,37 @@
+{
+  "id": "tampone_ant",
+  "nome": "Tampone di fine corsa",
+  "gruppo": "sospensione_anteriore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": ["Sachs 900 135", "Kraft 4083008"]},
+  "materiale": {"nome": "poliuretano espanso, coppa in plastica", "densita_kg_m3": 500},
+  "massa_catalogo_kg": [0.133, 0.133],
+  "massa_catalogo_nota": "Kit completo: tampone e cuffia.",
+  "quote": {
+    "lunghezza": {"valore": 101.0, "unita": "mm", "stato": "catalogo", "fonte": "kraft", "nota": "La scheda del kit riporta 101 e 164,5 mm: il piu' lungo e' attribuito alla cuffia."},
+    "diametro_interno": {"valore": 20.1, "unita": "mm", "stato": "stimato", "nota": "Catalogo 19,5 mm: stringe sullo stelo da 20. Nel modello e' appena piu' largo per non compenetrarlo."},
+    "diametro_esterno": {"valore": 44.0, "unita": "mm", "stato": "da_foto", "fonte": "guida", "nota": "45 mm prendendo a scala la cuffia (passo 35)."},
+    "diametro_gola_cuffia": {"valore": 35.3, "unita": "mm", "stato": "catalogo", "fonte": "kraft", "nota": "Interno alto della cuffia 35,5 mm."},
+    "distanza_gola_cuffia": {"valore": 46.3, "unita": "mm", "stato": "da_foto", "fonte": "guida", "nota": "Dalla cima del tampone al bordo della cuffia (passo 28)."},
+    "altezza_coppa": {"valore": 43.0, "unita": "mm", "stato": "da_foto", "fonte": "guida", "nota": "Coppa bianca che lo tiene sotto il cuscinetto."},
+    "diametro_coppa": {"valore": 56.0, "unita": "mm", "stato": "da_foto", "fonte": "guida"}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/tampone_ant_nuovo.glb"},
+    "sbriciolato": {"etichetta": "Sbriciolato", "modello": "res://modelli/tampone_ant_sbriciolato.glb"}
+  },
+  "ispezione": {
+    "invito": "Schiaccialo con le dita: deve tornare in forma.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Elastico e intero: a fine corsa ammortizza il colpo prima che lo stelo batta"},
+    "sbriciolato": {"esito": 2, "testo": "Pezzi mancanti: a fine corsa batte metallo contro metallo e rovina l'ammortizzatore. Nuovo, con la cuffia"}
+  },
+  "mostra": [["Lunghezza", "lunghezza"], ["Esterno", "diametro_esterno"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse dello stelo, sul suo spallamento (dove inizia il filetto)"},
+  "fonti": {
+    "kraft": "https://www.autoparti.it/fiat/panda-169/1498/10472/kit-parapolvere-ammortizzatore-e-tampone-ammortizzatore",
+    "guida": "https://club.auto-doc.it/manuals/come-cambiare-ammortizzatore-a-molla-della-parte-anteriore-su-fiat-panda-169-guida-alla-sostituzione-10124"
+  }
+}

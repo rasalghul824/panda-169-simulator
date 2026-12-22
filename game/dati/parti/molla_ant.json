@@ -1,0 +1,40 @@
+{
+  "id": "molla_ant",
+  "nome": "Molla anteriore",
+  "gruppo": "sospensione_anteriore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": ["Monroe SP2414"]},
+  "materiale": {"nome": "acciaio per molle", "densita_kg_m3": 7850},
+  "massa_catalogo_kg": [2.3, 2.3],
+  "quote": {
+    "lunghezza_libera": {"valore": 357.0, "unita": "mm", "stato": "catalogo", "fonte": "autodoc", "nota": "Monroe SP2414. Altri marchi 300-412 mm: dipende da motore, allestimento e servosterzo, si ordina col telaio."},
+    "diametro_filo": {"valore": 12.0, "unita": "mm", "stato": "catalogo", "fonte": "autodoc", "nota": "Ridex 11,75 mm."},
+    "diametro_esterno": {"valore": 150.0, "unita": "mm", "stato": "catalogo", "fonte": "autodoc"},
+    "spire": {"valore": 5.8, "unita": "", "stato": "catalogo", "fonte": "autodoc"},
+    "diametro_esterno_alto": {"valore": 114.0, "unita": "mm", "stato": "catalogo", "fonte": "topautoricambi", "nota": "La scheda riporta 114, 149, 150 e 126 senza dire quale sia: 114 torna con la spira alta piu' stretta vista in foto e con il diametro interno di 90 mm della Monroe."},
+    "spire_appoggio": {"valore": 0.5, "unita": "", "stato": "stimato", "nota": "Giri che poggiano sui piattelli, per estremita'. Con piu' di mezzo giro la spira dopo toccherebbe la prima."},
+    "inclinazione_asse": {"valore": 28.0, "unita": "mm", "stato": "da_foto", "fonte": "guida", "nota": "Spostamento tra il centro in basso e quello in alto: il piattello inferiore e' fuori asse, quello superiore no."},
+    "lunghezza_montata": {"valore": 264.5, "unita": "mm", "stato": "stimato", "nota": "Con la ruota sollevata, stelo tutto fuori. Risulta dalle quote di ammortizzatore e supporto."},
+    "lunghezza_banco": {"valore": 225.0, "unita": "mm", "stato": "stimato", "nota": "Stretta nel compressore quanto basta per scaricare il dado."},
+    "modulo_taglio": {"valore": 79300, "unita": "N/mm2", "stato": "stimato", "nota": "Valore tipico dell'acciaio per molle."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/molla_ant_nuova.glb"},
+    "spezzata": {"etichetta": "Spezzata", "modello": "res://modelli/molla_ant_spezzata.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda le due estremità: è lì che si rompe.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Vernice intera, spire uguali. Anche da montata resta compressa di oltre 9 cm: si tocca solo col compressore"},
+    "spezzata": {"esito": 2, "testo": "Manca un pezzo della spira bassa: rumore sulle buche e auto più bassa da un lato. Si cambiano entrambe quelle dell'asse"}
+  },
+  "mostra": [["Libera", "lunghezza_libera"], ["Montata", "lunghezza_montata"], ["Filo", "diametro_filo"], ["Esterno", "diametro_esterno"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse dello stelo, piano d'appoggio inferiore", "forma": "il modello ha una forma 'compressa' (lunghezza_banco): 0 = libera, 1 = al banco", "nota": "L'estremita' bassa va contro il fermo del piattello."},
+  "fonti": {
+    "autodoc": "https://www.auto-doc.it/pezzi-di-ricambio/sospensione-10213/fiat/panda/panda-169/17628-1-2-169-axb11-169-axb1a",
+    "topautoricambi": "https://www.topautoricambi.it/pezzi-di-ricambio/sospensione/10213/fiat-panda-169",
+    "guida": "https://club.auto-doc.it/manuals/come-cambiare-ammortizzatore-a-molla-della-parte-anteriore-su-fiat-panda-169-guida-alla-sostituzione-10124"
+  }
+}
