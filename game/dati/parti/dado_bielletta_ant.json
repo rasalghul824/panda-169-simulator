@@ -1,0 +1,34 @@
+{
+  "id": "dado_bielletta_ant",
+  "nome": "Dado della bielletta",
+  "gruppo": "sospensione_anteriore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 4,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio zincato", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_filetto": {"valore": 10.0, "unita": "mm", "stato": "catalogo", "fonte": "moog", "nota": "M10x1,25"},
+    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "catalogo", "fonte": "moog"},
+    "chiave": {"valore": 16.0, "unita": "mm", "stato": "catalogo", "fonte": "guida_bielletta", "nota": "La guida usa la 16 per svitare e la 17 per i dadi nuovi."},
+    "altezza": {"valore": 9.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/dado_bielletta_ant_nuovo.glb"}
+  },
+  "ispezione": {
+    "invito": "Provalo a mano sul filetto.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Chiave 16, e con l'esagono da 6 tieni fermo il perno. 23 Nm, da confermare sul manuale"}
+  },
+  "mostra": [["Filetto", "diametro_filetto"], ["Chiave", "chiave"]],
+  "serraggi": {
+    "tirante_barra": {"valore": 23, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_bielletta", "nota": "Perno fermo con l'esagono incassato da 6."}
+  },
+  "montaggio": {"origine": "faccia d'appoggio", "asse_godot": "dado verso -Y"},
+  "fonti": {
+    "febi": "https://www.auto-doc.it/febi-bilstein/12829161",
+    "ridex": "https://www.autoparti.it/ridex-plus/18357286",
+    "moog": "https://www.auto-doc.it/moog/7026267",
+    "guida_bielletta": "https://club.auto-doc.it/manuals/come-cambiare-biellette-barra-stabilizzatrice-della-parte-anteriore-su-fiat-panda-169-guida-alla-sostituzione-10106"
+  }
+}

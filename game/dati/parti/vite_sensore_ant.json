@@ -1,0 +1,31 @@
+{
+  "id": "vite_sensore_ant",
+  "nome": "Vite del sensore ABS",
+  "gruppo": "sospensione_anteriore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio zincato", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_filetto": {"valore": 6.0, "unita": "mm", "stato": "stimato", "nota": "Dall'esagono da 5 e dalla coppia bassa."},
+    "passo_filetto": {"valore": 1.0, "unita": "mm", "stato": "stimato", "nota": "M6 a passo normale."},
+    "lunghezza": {"valore": 18.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "chiave_esagonale": {"valore": 5.0, "unita": "mm", "stato": "catalogo", "fonte": "guida_cuscinetto"}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/vite_sensore_ant_nuova.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda l'esagono incassato.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Poca coppia: 4 o 7 Nm secondo la guida, da confermare sul manuale. Un velo di grasso, o la prossima volta si spezza"}
+  },
+  "mostra": [["Filetto", "diametro_filetto"], ["Esagono", "chiave_esagonale"]],
+  "serraggi": {
+    "sensore_abs": {"valore": 7, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_cuscinetto"}
+  },
+  "montaggio": {"origine": "sotto la testa", "asse_godot": "gambo verso -Y"},
+  "fonti": {
+    "guida_cuscinetto": "https://club.autodoc.co.uk/manuals/how-to-change-front-wheel-bearing-on-fiat-panda-169-replacement-guide-10248"
+  }
+}

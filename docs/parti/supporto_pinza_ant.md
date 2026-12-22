@@ -1,6 +1,6 @@
 # Supporto pinza, viti, perno inferiore e coppiglia
 
-Supporto Bendix sinistro per disco 240x11. OEM 77364677, 77362585; Budweg 382446-1 (destro 382447-1).
+Supporto Bendix destro per disco 240x11. OEM 77362586, 77364675; Budweg 382447-1 (sinistro: 77362585, 77364677; Budweg 382446-1).
 Schede: `supporto_pinza_ant`, `vite_supporto_ant`, `perno_inferiore_pinza_ant`, `coppiglia_pinza_ant`.
 
 ![Render](../img/supporto_pinza_ant_render.png)

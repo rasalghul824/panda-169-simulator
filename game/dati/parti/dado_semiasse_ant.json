@@ -1,0 +1,36 @@
+{
+  "id": "dado_semiasse_ant",
+  "nome": "Dado della semiasse",
+  "gruppo": "sospensione_anteriore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio zincato", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_filetto": {"valore": 22.0, "unita": "mm", "stato": "catalogo", "fonte": "lpr", "nota": "M22x1,5"},
+    "passo_filetto": {"valore": 1.5, "unita": "mm", "stato": "catalogo", "fonte": "lpr"},
+    "chiave": {"valore": 32.0, "unita": "mm", "stato": "catalogo", "fonte": "guida_cuscinetto"},
+    "altezza": {"valore": 18.0, "unita": "mm", "stato": "stimato", "nota": "Compreso il collare da ribadire. Da misurare."},
+    "altezza_collare": {"valore": 3.5, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_collare": {"valore": 27.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/dado_semiasse_ant_nuovo.glb"},
+    "ribadito": {"etichetta": "Usato", "modello": "res://modelli/dado_semiasse_ant_ribadito.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda il collare: è ribadito nella cava dell'albero?",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Nuovo: 185 Nm con le ruote a terra, da confermare sul manuale. Poi si ribadisce il collare nella cava"},
+    "ribadito": {"esito": 2, "testo": "Già ribadito: raddrizza il collare prima di svitare, o rovini il filetto. Non si riusa: montarne uno nuovo"}
+  },
+  "mostra": [["Filetto", "diametro_filetto"], ["Chiave", "chiave"]],
+  "serraggi": {
+    "dado_semiasse": {"valore": 185, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_cuscinetto", "nota": "A ruote a terra. Va sostituito a ogni smontaggio."}
+  },
+  "montaggio": {"origine": "faccia d'appoggio sul mozzo", "asse_godot": "+Y verso l'esterno"},
+  "fonti": {
+    "lpr": "https://www.autodoc.co.uk/lpr/453365",
+    "guida_cuscinetto": "https://club.autodoc.co.uk/manuals/how-to-change-front-wheel-bearing-on-fiat-panda-169-replacement-guide-10248"
+  }
+}

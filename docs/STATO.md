@@ -14,38 +14,51 @@ Aggiornato: 22 dicembre 2026
 |---|---|
 | Disco freno | Fatto, 7 quote da verificare |
 | Pastiglie | Fatto, 9 quote da verificare |
-| Pinza, pistoncino e perno di guida | Fatto (sinistra), 23 quote da verificare |
-| Supporto pinza, viti, perno inferiore e coppiglia | Fatto (sinistra), 23 quote da verificare |
+| Pinza, pistoncino e perno di guida | Fatto (destra e sinistra), 23 quote da verificare |
+| Supporto pinza, viti, perno inferiore e coppiglia | Fatto (destra e sinistra), 23 quote da verificare |
 | Tubo flessibile e raccordo | Fatto, 10 quote da verificare |
 | Mozzo, cuscinetto (ABS) e viti disco | Fatto, 17 quote da verificare |
 | Bulloni ruota | Fatto, 1 quota da verificare |
 | Cerchio e pneumatico | Fatto, 13 quote da verificare |
-| Smontaggio completo del gruppo | Fatto: 28 passi tra smontaggio e rimontaggio, piu' 12 al banco per la molla |
-| Altro lato, speculare | Da fare dopo aver deciso il lato (vedi sotto) |
+| Smontaggio completo del gruppo | Fatto: 44 passi tra smontaggio e rimontaggio, da auto a terra ad auto a terra, piu' 12 al banco per la molla |
+| Lato sinistro | Fatto: pulsante "Lato sinistro" nel gioco |
 
 ## Gruppo 2: sospensione anteriore
 
 | Componente | Stato |
 |---|---|
-| Montante e anello elastico | Fatto (destro), 23 quote da verificare |
-| Ammortizzatore, bulloni e dadi | Fatto (destro), 27 quote da verificare |
+| Montante e anello elastico | Fatto, 22 quote da verificare |
+| Ammortizzatore, bulloni e dadi | Fatto, 30 quote da verificare |
 | Molla, piattello, cuscinetto e supporto superiore, tampone, cuffia, dadi, scodellino, duomo | Fatto, 34 quote da verificare |
-| Semiasse con dado da 32 | **Prossimo** |
-| Testa sferica e braccio, testina dello sterzo, sensore ABS, barra stabilizzatrice, parapolvere | Da fare: servono per togliere davvero il montante |
+| Semiasse (destra 827 mm, sinistra 596) e dado da 32 | Fatto, 6 quote da verificare |
+| Braccio con testa sferica, bulloni, tratto di culla | Fatto, 27 quote da verificare |
+| Testina, dado e tirante dello sterzo | Fatto, 10 quote da verificare |
+| Bielletta, dado e barra stabilizzatrice (meta') | Fatto, 5 quote da verificare |
+| Sensore ABS e vite | Fatto, 9 quote da verificare |
+| Auto a terra | Fatto: stelo, molla, cuffia, tubo freno e cavo seguono |
+| Parapolvere del disco | **Non fatto di proposito**: vedi Questioni aperte |
 
-## Lato: da decidere
+L'avantreno e' completo. **Prossimo: freno posteriore a tamburo**, oppure scatola dello sterzo.
 
-**Il gruppo modellato e' geometricamente quello DESTRO, ma le schede dei pezzi del freno dicono "sinistro".**
-Nelle foto Autodoc (ruota destra: il paraurti e' a destra della ruota) la pinza sta davanti all'asse, il perno di guida in alto, la testina dietro. Anche Budweg scrive "davanti all'asse".
-Nel modello, con la guida in alto e la ruota verso chi guarda, la pinza sta a destra: e' la ruota destra. Montante e ammortizzatore sono stati fatti cosi' per combaciare.
-Restano da correggere `lato` e codici OEM di pinza, supporto, pistoncino e perno di guida: quelli scritti ora (77364841, Budweg 382446-1) sono del ricambio sinistro. In alternativa si specchia tutto.
+## Lato
+
+Il gruppo modellato e' il DESTRO: pinza davanti all'asse, guida in alto, testina dietro. Le schede ora lo dicono, con i codici OEM giusti.
+Il sinistro e' lo stesso gruppo specchiato dal gioco. Fanno eccezione, con `modello_sx` nella scheda: la semiasse (piu' corta) e l'ammortizzatore (il fermo della molla cambia posto, perche' la molla e' lo stesso ricambio sui due lati).
+I codici del sinistro stanno in `codici_sinistro`. Le viti usano `mano`: svitare resta antiorario anche a sinistra.
+Codice pinza: Febi, Brembo e quasi tutti i rivenditori danno 77364842 a destra; un negozio online li inverte.
 
 ## Gruppi successivi
 
-Motore, trasmissione, resto di sospensioni e sterzo, impianti, carrozzeria e interni, diagnosi completa.
+Freno posteriore e sospensione posteriore, scatola sterzo, motore, cambio, impianti, carrozzeria e interni, diagnosi completa.
 
 ## Questioni aperte
 
+- **Parapolvere del disco**: nelle foto della guida Autodoc del braccio (passo 7) il lato interno del disco e' scoperto, la guida del cuscinetto non lo nomina e nei cataloghi non c'e' un ricambio per la 169. Guardare sull'auto vera: se c'e', va modellato.
+- **Braccio**: i 316 mm di catalogo sono attribuiti alla distanza sfera-boccole. Verso della boccola posteriore, sagoma e altezza degli attacchi sono ipotesi: da qui dipende l'inclinazione della scocca (0,8 gradi tra ruota sollevata e a terra).
+- **Culla, passacavo ABS e staffa del tubo freno**: posizioni provvisorie, non misurate.
+- Corsa a terra 39 mm: calcolata da molla e peso (la vecchia stima di 60 non toglieva ruota e freno). Misurarla sull'auto: distanza tra mozzo e parafango, sollevata e a terra.
+- Barra stabilizzatrice: 19, 20, 21 o 22 mm secondo la versione; alcuni allestimenti non la hanno.
+- Interno dei giunti omocinetici e cuffia della scatola sterzo non modellati.
 - Verificare sul pezzo reale: flangia, campana, piste e fori di fissaggio del disco.
 - Coppia dei bulloni ruota: 98 Nm (cataloghi e guida attuale), 86 Nm per i cerchi in acciaio (articolo Autodoc) o 120 Nm (vecchio PDF). Il libretto Fiat non la riporta nelle parti lette. Da confermare sul manuale.
 - Viti del supporto: corrette da M12 (stima) a M10x1,25, da confermare. Coppia 55, 57, 60, 70 o 75 Nm secondo la fonte.
@@ -54,7 +67,6 @@ Motore, trasmissione, resto di sospensioni e sterzo, impianti, carrozzeria e int
 - Guarnizione minima 2 mm: dato di un rivenditore, da confermare sul manuale.
 - Raggi di montaggio di pastiglie (101,5 mm) e pistoncino (98 mm) stimati: rivederli con il supporto.
 - Peso della pinza: 2,25 kg calcolati, 1,5-2,14 kg secondo i rivenditori. Pesarne una vera.
-- Manca il lato opposto: e' speculare, si genera quando il gruppo e' completo.
 - Non modellati: condotti interni dell'olio, cuffia del pistoncino che si allunga, cappuccio dello spurgo.
 
 - Alcuni cataloghi elencano per la 169 anche un disco ventilato 240x20: dipende dalla versione, controllare dal telaio.
@@ -70,16 +82,22 @@ Il freno posteriore e' a tamburo.
 - `GambaMolleggiata` (game/script) contiene ammortizzatore, molla e testa: la usano sia `montati` sia `banco`.
 - I pezzi alti hanno l'origine sullo spallamento dello stelo, dove comincia il filetto.
 - La molla ha una forma chiave `compressa`: 0 = libera (357 mm), 1 = al banco (225). Montata a ruota sollevata: 264,5 mm.
-- **Lo stelo e' sempre tutto esteso**: vale per l'auto sui cavalletti. Per l'auto a terra (stelo dentro di circa 60 mm) serve ancora farlo scorrere, con cuffia e tubo freno che seguono.
+- `corsa` (mm) fa rientrare lo stelo: scendono testa, tampone e molla, la cuffia si schiaccia sul piattello. 0 = ruota sollevata, 39 = a terra.
 - I pulsanti sono divisi in `GRUPPI` (game/script/visore.gd): ogni nuovo pezzo va aggiunto sia a `PEZZI` sia a un gruppo.
 
-## Appunti per la semiasse e lo sterzo
+## Come e' fatto l'avantreno nel gioco
 
-- **SKF VKBA 3540 e' il gruppo mozzo POSTERIORE**, non usarlo davanti. Anteriore con ABS: SKF VKBA 3577 (66x35x33), senza ABS VKBA 1401.
-- Dado semiasse: chiave 32, 185 Nm, ribadito. Sensore ABS: esagono incassato 5, 4 o 7 Nm. Testa sferica 32 Nm, testina 40 Nm. Tutte dalle guide Autodoc, da confermare.
-- Fori gia' pronti sul montante: testina (conico, 125 mm dietro l'asse), testa sferica (morsetto, 82 mm sotto l'asse), sensore ABS.
+- `Avantreno` (game/script) monta semiasse, braccio, sterzo, barra e sensore. La ruota resta ferma e si muove la scocca (`scocca`), con lunghezze vere per braccio, tirante e bielletta.
+- Gli stessi conti, in Python, sono in `tests/avantreno.py`: cambiarli insieme.
+- `Parte.separa` divide un modello per materiale: serve per i pezzi snodati (perno della sfera, giunti, stelo).
+- `blender/minuteria.py` fa bulloni e dadi con i filetti in fase: usarlo per ogni nuova vite.
+- `foto.sh` accetta anche `--passi=N` e `--sinistra`.
+
+## Appunti
+
+- **SKF VKBA 3540 e' il gruppo mozzo POSTERIORE**: serve per il prossimo gruppo. Davanti: VKBA 3577 con ABS, 1401 senza.
 - Il perno di guida nel supporto ha ancora un filetto solo estetico (foro largo).
-- Staffa del tubo sulla scocca: posizione provvisoria, `SCOCCA` in `freno_anteriore.gd`.
+- Smontaggio del braccio dalla culla: pezzi pronti (bulloni e dadi saldati), passi non ancora nel gioco.
 
 ## Repo GitHub
 

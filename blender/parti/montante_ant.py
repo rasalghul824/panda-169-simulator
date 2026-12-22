@@ -8,13 +8,15 @@ import sys
 from pathlib import Path
 
 import bpy  # noqa: F401  rende disponibile mathutils
-from mathutils import Matrix
+from mathutils import Matrix, Vector
 from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
 from comune import (carica, chiudi, cilindro, come_fusione, esporta, estruso, fondi, materiale, normale_grana,  # noqa: E402
                     posa, rifinisci, ruggine, scena_vuota, sottrai, tornito, uv_cubica, vesti)
+from minuteria import FASE, femmina  # noqa: E402
+from minuteria import quote as quote_di  # noqa: E402
 
 ID = "montante_ant"
 CENTRO_CUSCINETTO = 1.5  # come nel gioco: faccia del mozzo a 33 mm, cuscinetto 31,5 mm piu' indietro
@@ -91,6 +93,9 @@ def getto(q):
     # Rilievo del sensore ABS.
     ux, uy = sensore()
     pezzi.append(cilindro((ux * 34, uy * 34, -17), (ux * 57, uy * 57, -17), 8.5, 32, 1))
+    vx, vy = -uy * q["distanza_vite_sensore"], ux * q["distanza_vite_sensore"]
+    pezzi.append(cilindro((ux * 32 + vx, uy * 32 + vy, -20.5), (ux * 57.5 + vx, uy * 57.5 + vy, -20.5), 7.5, 32, 1))
+    pezzi.append(cilindro((ux * 40, uy * 40, -20.5), (ux * 40 + vx, uy * 40 + vy, -20.5), 7, 32, 1))
     corpo = pezzi[0]
     for p in pezzi[1:]:
         fondi(corpo, p)
@@ -124,10 +129,10 @@ def lavora(corpo, q, lucido):
     taglia(parete(zona, -60, -mezzo))
     for x, z in bulloni(q):
         taglia(cilindro((x, -30, z), (x, 30, z), q["diametro_foro_bulloni"] / 2, 48, 0.1))
-    # Foro conico della testina: piu' largo in alto, il dado sta sotto.
-    L, rt = q["braccio_sterzo"], q["diametro_foro_testina"] / 2
+    # Foro conico della testina: piu' largo in alto, il dado sta sotto. A 10,6 mm sotto l'asse c'e' la faccia del dado.
+    L, rt, k = q["braccio_sterzo"], q["diametro_foro_testina"] / 2, 1 / (2 * q["conicita_testina"])
     ys, xt = -L * math.cos(math.radians(7)), -L * math.sin(math.radians(7))
-    cono = tornito("cono", [(0, -30), (rt - 0.95, -30), (rt + 2.05, 30), (0, 30)], 48)
+    cono = tornito("cono", [(0, -30), (rt - 19.4 * k, -30), (rt + 40.6 * k, 30), (0, 30)], 48)
     taglia(posa(cono, (xt, ys, -46), Matrix(((0, 0, -1), (0, 1, 0), (1, 0, 0))).to_quaternion()))
     for lato in (-1, 1):
         taglia(cilindro((xt + lato * 10.6, ys, -46), (xt + lato * 40, ys, -46), 11.5, 48, 0.1))
@@ -139,7 +144,14 @@ def lavora(corpo, q, lucido):
     for lato in (-1, 1):
         taglia(cilindro((xb, lato * 14.2, zb - 14), (xb, lato * 45, zb - 14), 9.5, 48, 0.1))
     ux, uy = sensore()
+    vx, vy = -uy * q["distanza_vite_sensore"], ux * q["distanza_vite_sensore"]
     taglia(cilindro((ux * 20, uy * 20, -20.5), (ux * 80, uy * 80, -20.5), q["diametro_foro_sensore"] / 2, 40, 0.1))
+    # Faccia piana sotto la flangia del sensore e foro M6 cieco, con le gole sulle creste della vite.
+    verso = Vector((ux, uy, 0)).to_track_quat("Z", "Y")
+    taglia(cilindro((ux * 57 + vx / 2, uy * 57 + vy / 2, -20.5), (ux * 90 + vx / 2, uy * 90 + vy / 2, -20.5), 19, 64, 0.1))
+    v = quote_di("vite_sensore_ant")
+    foro = femmina(v["diametro_filetto"] / 2, v["passo_filetto"], 43, 61, 63 - v["lunghezza"] + FASE)
+    taglia(posa(foro, (vx, vy, -20.5), verso))
 
 
 def crea(variante="nuovo"):

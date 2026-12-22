@@ -1,0 +1,34 @@
+{
+  "id": "bullone_braccio_ant",
+  "nome": "Bullone anteriore del braccio",
+  "gruppo": "sospensione_anteriore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio zincato", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_filetto": {"valore": 12.0, "unita": "mm", "stato": "stimato", "nota": "Dal foro di catalogo da 12,2 mm."},
+    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "stimato", "nota": "Passo fine usuale su quest'auto. Da misurare."},
+    "lunghezza": {"valore": 74.0, "unita": "mm", "stato": "stimato", "nota": "Ricavata dallo spessore da stringere. Da misurare."},
+    "chiave": {"valore": 18.0, "unita": "mm", "stato": "catalogo", "fonte": "guida_braccio"},
+    "altezza_testa": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_flangia": {"valore": 26.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/bullone_braccio_ant_nuovo.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda filetto e testa.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Si avvita nel dado saldato alla culla: 120 Nm, da confermare. Si stringe col braccio in posizione di marcia, o la gomma resta torta"}
+  },
+  "mostra": [["Filetto", "diametro_filetto"], ["Lunghezza", "lunghezza"], ["Chiave", "chiave"]],
+  "serraggi": {
+    "braccio_telaio": {"valore": 120, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_braccio"}
+  },
+  "montaggio": {"origine": "sotto la testa", "asse_godot": "gambo verso -Y"},
+  "fonti": {
+    "stark": "https://www.autodoc.de/talosa/9683970",
+    "guida_braccio": "https://club.auto-doc.it/manuals/come-cambiare-braccio-inferiore-anteriore-su-fiat-panda-169-guida-alla-sostituzione-10250"
+  }
+}

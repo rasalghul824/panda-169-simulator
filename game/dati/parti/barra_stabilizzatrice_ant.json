@@ -1,0 +1,34 @@
+{
+  "id": "barra_stabilizzatrice_ant",
+  "nome": "Barra stabilizzatrice (metà)",
+  "gruppo": "sospensione_anteriore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "lato": "destro (il sinistro e' speculare)",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio per molle", "densita_kg_m3": 7850},
+  "massa_catalogo_kg": [3.952, 3.952],
+  "massa_catalogo_nota": "Barra intera, versione da 21 mm.",
+  "quote": {
+    "diametro": {"valore": 19.0, "unita": "mm", "stato": "catalogo", "fonte": "topautoricambi", "nota": "I cataloghi elencano 19, 20, 21 e 22 mm: dipende dalla versione, controllare dal telaio."},
+    "lunghezza": {"valore": 1045.0, "unita": "mm", "stato": "catalogo", "fonte": "autoparti", "nota": "Barra intera, versione da 19 mm. Nel gioco se ne vede meta'."},
+    "braccio": {"valore": 111.0, "unita": "mm", "stato": "stimato", "nota": "Dall'asse della barra all'occhio della bielletta, in avanti. Da misurare."},
+    "diametro_foro": {"valore": 10.5, "unita": "mm", "stato": "stimato", "nota": "Per il perno M10."},
+    "spessore_occhio": {"valore": 6.0, "unita": "mm", "stato": "stimato", "nota": "Estremita' schiacciata a caldo. Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/barra_stabilizzatrice_ant_nuova.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda i gommini che la tengono alla culla.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Gommini aderenti: in curva la barra si torce e tiene l'auto più piatta. Se sono laschi, scricchiola"}
+  },
+  "mostra": [["Diametro", "diametro"], ["Lunghezza intera", "lunghezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse della barra, all'altezza dell'occhio", "alto_godot": "-X"},
+  "fonti": {
+    "topautoricambi": "https://www.topautoricambi.it/pezzi-di-ricambio/gommini-barra-stabilizzatrice/10696/fiat-panda-169/504-1-2-169axf2a-169axf1a",
+    "autoparti": "https://www.autoparti.it/barra-stabilizzatrice/fiat/panda-169"
+  }
+}

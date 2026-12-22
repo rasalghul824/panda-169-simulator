@@ -12,8 +12,9 @@ from shapely.ops import unary_union
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import bpy  # noqa: E402, F401  rende disponibile mathutils
 from mathutils import Matrix  # noqa: E402
-from comune import (carica, chiudi, cilindro, esporta, estruso, fondi, materiale, posa, rifinisci, ruggine,  # noqa: E402
-                    scena_vuota, sottrai, tornito, unisci, uv_cubica, vesti)
+from comune import (carica, chiudi, cilindro, estruso, fondi, materiale, posa, rifinisci, ruggine,  # noqa: E402
+                    sottrai, tornito, unisci, uv_cubica, vesti)
+from minuteria import genera  # noqa: E402
 
 ID = "ammortizzatore_ant"
 SOTTO = 24.0  # la staffa scende sotto il bullone inferiore
@@ -34,7 +35,7 @@ def verticale(area, y0, y1):
     return posa(estruso("lamiera", contorno(area), -y1, -y0), (0, 0, 0), PIANO_XZ)
 
 
-def saldato(q):
+def saldato(q, specchio=1):
     """Tubo, staffa, piattello e linguette: un solo pezzo verniciato."""
     r, s, m = q["diametro_corpo"] / 2, q["spessore_staffa"], q["luce_staffa"] / 2
     fondo = -q["interasse_bulloni"] - SOTTO
@@ -55,7 +56,7 @@ def saldato(q):
     fondi(ogg, posa(piatto, (e, 0, 0)))
     fondi(ogg, tornito("collare", [(r - 1, zp - 22), (r + 1.5, zp - 22), (r + 2.5, zp - 20), (r + 2.5, zp - 6), (r - 1, zp - 6)], 96))
     # Fermo contro cui si appoggia la punta della molla (che parte a 93 gradi, vedi molla_ant).
-    fondi(ogg, posa(estruso("fermo", [(-2.5, 62), (2.5, 62), (2.5, 72), (-2.5, 72)], zp - 3.5, zp + 7, 0.6), (e, 0, 0)))
+    fondi(ogg, posa(estruso("fermo", [(-2.5, 62 * specchio), (2.5, 62 * specchio), (2.5, 72 * specchio), (-2.5, 72 * specchio)], zp - 3.5, zp + 7, 0.6), (e, 0, 0)))
     # Linguetta del tirante della barra stabilizzatrice, davanti al tubo.
     zb = cima - q["distanza_attacco_barra"]
     fondi(ogg, verticale(unary_union([Point(-36, zb).buffer(13, 24), box(-36, zb - 16, 3, zb + 16)]).convex_hull, r - 3.5, r))
@@ -67,16 +68,21 @@ def saldato(q):
     lama = lama.intersection(box(-26, basso, 12.7, gz + 7)).difference(unary_union([Point(0, gz).buffer(GOLA_GOMMINO + 0.3, 32), box(-GOLA_GOMMINO + 0.4, gz, GOLA_GOMMINO - 0.4, gz + 30)]))
     piano = Matrix(((math.cos(a), 0, math.sin(a)), (math.sin(a), 0, -math.cos(a)), (0, 1, 0))).to_quaternion()
     fondi(ogg, posa(estruso("linguetta", contorno(lama), -1.5, 1.5, 0.3), (q["gommino_x"], q["gommino_avanti"], 0), piano))
+    # Linguetta posteriore per il fermaglio del cavo ABS, aperta all'indietro.
+    zf, yf = q["fermaglio_y"], q["fermaglio_indietro"]
+    lingua = box(-8, -yf - 4, 8, -r + 3).difference(unary_union([Point(0, -yf).buffer(4.4, 24), box(-3.6, -yf - 20, 3.6, -yf)]))
+    fondi(ogg, estruso("lingua", contorno(lingua), zf - 1.5, zf + 1.5, 0.3))
     return ogg
 
 
-def crea(variante="nuovo"):
+def crea(variante="nuovo", sinistra=False):
+    """A sinistra il resto e' speculare, ma la molla e' la stessa: solo il suo fermo cambia posto."""
     q = quote()
     r, rs = q["diametro_corpo"] / 2, q["diametro_stelo"] / 2
     fondo = -q["interasse_bulloni"] - SOTTO
     cima = fondo + q["lunghezza_corpo"]
     punta = fondo + q["lunghezza_compressa" if variante == "scarico" else "lunghezza_estesa"]
-    corpo = saldato(q)
+    corpo = saldato(q, -1 if sinistra else 1)
     rc, hc = q["diametro_cappello"] / 2, q["altezza_cappello"]
     cappello = tornito("cappello", [(rs + 0.1, cima - 1), (rs + 2.5, cima), (rc - 2, cima), (rc, cima - 2), (rc, cima - hc), (r + 0.02, cima - hc), (r + 0.02, cima - 5.9), (rs + 0.1, cima - 5.9)], 96)
     rf, p, lf = q["diametro_filetto"] / 2, q["passo_filetto"], q["lunghezza_filetto"]
@@ -104,11 +110,5 @@ def crea(variante="nuovo"):
     return ogg
 
 
-def genera():
-    for variante in carica(ID)["varianti"]:
-        scena_vuota()
-        print("creato", esporta(crea(variante), f"{ID}_{variante}.glb"))
-
-
 if __name__ == "__main__":
-    genera()
+    genera(ID, crea)

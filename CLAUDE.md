@@ -23,6 +23,8 @@ Simulatore didattico di una sola auto: Fiat Panda (169) 1.2 8v. L'utente impara 
 - Stati delle quote: `misurato`, `catalogo`, `da_foto`, `stimato`, `da_confermare`.
 - Coppie di serraggio: `da_confermare` finché non verificate sul manuale d'officina.
 - Nomi in italiano. Niente loghi o marchi sui modelli; non salvare foto dei cataloghi nella repo.
+- Bulloni, dadi e teste sferiche: usare `blender/minuteria.py`.
+- Si modella il lato destro; il sinistro lo specchia il gioco. Se il ricambio sinistro e' diverso: `modello_sx` e `codici_sinistro` nella scheda.
 - Importare `bpy` prima di `bmesh`.
 - Assegnare i materiali con `comune.vesti` dopo le booleane, che lasciano slot vuoti.
 - `tests/misure.py` separa i solidi per materiale. Ogni nuovo pezzo ha anche test di accoppiamento coi vicini.
@@ -35,5 +37,5 @@ Simulatore didattico di una sola auto: Fiat Panda (169) 1.2 8v. L'utente impara 
 
 `GODOT=... strumenti/foto.sh nome_file --vista=pinza_freno_ant --variante=usata --azione`
 
-Le viste sono in `PEZZI` (`game/script/visore.gd`). In `montati`, ogni `--azione` avanza di un passo dello smontaggio.
+Le viste sono in `PEZZI` (`game/script/visore.gd`). In `montati`, ogni `--azione` avanza di un passo dello smontaggio; `--passi=N` ne fa N, `--sinistra` mostra l'altro lato.
 Lanciare prima `strumenti/test.sh`, che importa i modelli nuovi.

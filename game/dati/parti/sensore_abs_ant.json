@@ -1,0 +1,41 @@
+{
+  "id": "sensore_abs_ant",
+  "nome": "Sensore ABS anteriore",
+  "gruppo": "sospensione_anteriore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": ["Ridex 412W0299", "Triscan 8180 15136"]},
+  "materiale": {"nome": "plastica e cavo in gomma", "densita_kg_m3": 1400},
+  "massa_catalogo_kg": [0.062, 0.085],
+  "quote": {
+    "lunghezza": {"valore": 910.0, "unita": "mm", "stato": "catalogo", "fonte": "ridex", "nota": "Cavo. Altri marchi 920-986 mm."},
+    "profondita_montaggio": {"valore": 27.8, "unita": "mm", "stato": "catalogo", "fonte": "triscan"},
+    "diametro_sonda": {"valore": 6.8, "unita": "mm", "stato": "stimato", "nota": "Entra nella finestra da 7 mm vista in foto sul montante."},
+    "diametro_cavo": {"valore": 5.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "posizione_gommino": {"valore": 215.0, "unita": "mm", "stato": "stimato", "nota": "Fermaglio sull'ammortizzatore. Da misurare."},
+    "fine_guaina": {"valore": 412.0, "unita": "mm", "stato": "stimato", "nota": "Passacavo sulla scocca: da qui il cavo e' nel vano motore. Da misurare."},
+    "distanza_vite": {"valore": 17.0, "unita": "mm", "stato": "stimato", "nota": "Dalla sonda alla vite. Da misurare."},
+    "raggio_minimo_curva": {"valore": 20.0, "unita": "mm", "stato": "stimato", "nota": "Limite prudente per il cavo: serve ai test."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/sensore_abs_ant_nuovo.glb"},
+    "sporco": {"etichetta": "Sporco", "modello": "res://modelli/sensore_abs_ant_sporco.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda la punta e il cavo, poi misura la distanza dall'anello magnetico.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Punta pulita, cavo intero: legge l'anello magnetico del cuscinetto"},
+    "sporco": {"esito": 1, "testo": "Limatura sulla punta: la spia ABS può accendersi. Pulisci e riprova prima di comprarlo. Se il cuscinetto è montato al contrario, non legge nulla"}
+  },
+  "mostra": [["Cavo", "lunghezza"], ["Profondità", "profondita_montaggio"]],
+  "serraggi": {
+    "sensore_abs": {"valore": 7, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_cuscinetto", "nota": "Un'altra guida riporta 4 Nm."}
+  },
+  "montaggio": {"origine": "uscita del cavo", "sonda_godot": "+X", "cavo_godot": "+Y"},
+  "fonti": {
+    "triscan": "https://www.auto-doc.it/pezzi-di-ricambio/sensore-abs-10138/fiat/panda/panda-169/1498-1-3-jtd-multijet-4x4-169axg1a-169axg2a",
+    "ridex": "https://www.auto-doc.it/pezzi-di-ricambio/sensore-abs-10138/fiat/panda/panda-169/17627-1-1-169-axa1a",
+    "topautoricambi": "https://www.topautoricambi.it/pezzi-di-ricambio/sensore-abs/10138/fiat-panda-169",
+    "guida_cuscinetto": "https://club.autodoc.co.uk/manuals/how-to-change-front-wheel-bearing-on-fiat-panda-169-replacement-guide-10248"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "culla_ant",
+  "nome": "Culla anteriore (tratto)",
+  "gruppo": "sospensione_anteriore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "lato": "destro (il sinistro e' speculare)",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "lamiera d'acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "luce": {"valore": 52.0, "unita": "mm", "stato": "stimato", "nota": "Boccola di catalogo 51,8 mm piu' 0,2."},
+    "spessore": {"valore": 4.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "interasse": {"valore": 270.0, "unita": "mm", "stato": "catalogo", "fonte": "skf", "nota": "Come le boccole del braccio."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/culla_ant_nuova.glb"}
+  },
+  "ispezione": {
+    "invito": "Cerca crepe e ruggine attorno ai due attacchi del braccio.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Attacchi dritti. È solo un tratto, con forma ipotizzata: la culla vera regge anche scatola sterzo e motore"}
+  },
+  "mostra": [["Interasse attacchi", "interasse"], ["Luce", "luce"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse della boccola anteriore"},
+  "fonti": {
+    "skf": "https://www.auto-doc.it/skf/13663817"
+  }
+}

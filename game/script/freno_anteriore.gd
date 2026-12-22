@@ -1,7 +1,8 @@
 class_name FrenoAnteriore
 extends Node3D
-## Ruota anteriore: freno, montante e ammortizzatore. Origine: asse ruota, faccia interna del disco nuovo.
-## +Y = lato ruota, -X = alto, -Z = avanti. Con la pinza davanti all'asse e' il lato DESTRO dell'auto (vedi docs/STATO.md).
+## Ruota anteriore completa: freno, montante, gamba e avantreno. Origine: asse ruota, faccia interna del disco nuovo.
+## +Y = lato ruota, -X = alto, -Z = avanti. Con la pinza davanti all'asse e' il lato DESTRO dell'auto.
+## Il sinistro e' lo stesso gruppo specchiato lungo Z da chi lo mostra: qui cambiano solo il verso delle viti e i pezzi con modello_sx.
 ## La pinza e' flottante: le dita seguono la pastiglia esterna, il pistoncino quella interna.
 
 const CORSA := 0.05          ## Scostamento della pastiglia esterna.
@@ -53,6 +54,12 @@ var ammortizzatore := Parte.carica("ammortizzatore_ant")
 var bullone_montante := Parte.carica("bullone_montante_ant")
 var dado_montante := Parte.carica("dado_montante_ant")
 
+var mano := 1.0  ## -1 a sinistra: svitare resta antiorario anche nel gruppo specchiato.
+var avantreno: Avantreno
+var terra: MeshInstance3D
+var _portati := {}  ## Nodo -> posizione: escono insieme al montante.
+var _attacco_sede: Transform3D
+var _raccordo_sede: Transform3D
 var gamba: GambaMolleggiata  ## Ammortizzatore e molla: asse Y = stelo, origine all'altezza del bullone superiore.
 var attacco: Node3D  ## Duomo della scocca, scodellino e dado da 19. Origine: spallamento dello stelo.
 var _dado_duomo_sede: Vector3
@@ -130,7 +137,7 @@ var viti_tolte := 0.0:
 		for i in viti.size():
 			var corsa := 0.05 * v
 			viti[i].position = _viti_sede[i] + Vector3(0, -corsa, 0)
-			viti[i].rotation.y = -TAU * minf(corsa, FILETTO_IN_PRESA) / PASSO_VITE
+			viti[i].rotation.y = -mano * TAU * minf(corsa, FILETTO_IN_PRESA) / PASSO_VITE
 
 ## 1 = supporto e pinza sfilati insieme dal disco e legati vicino al montante: il tubo resta collegato.
 var supporto_tolto := 0.0:
@@ -148,7 +155,7 @@ var bulloni_tolti := 0.0:
 			var turno := [0, 2, 1, 3].find(i)
 			var t := clampf(v * 2.5 - turno * 0.5, 0.0, 1.0)
 			bulloni[i].position = _bulloni_sede[i] + Vector3(0, 0.06 * t, 0)
-			bulloni[i].rotation.y = TAU * minf(0.06 * t, 0.012) / PASSO_VITE
+			bulloni[i].rotation.y = mano * TAU * minf(0.06 * t, 0.012) / PASSO_VITE
 
 ## 1 = ruota sfilata e messa da parte (non si vede piu': coprirebbe il freno).
 var ruota_tolta := 0.0:
@@ -166,7 +173,7 @@ var viti_disco_tolte := 0.0:
 			var corsa := 0.05 * v
 			var lato := signf(_viti_disco_sede[i].x)
 			viti_disco[i].position = _viti_disco_sede[i] + _lungo([Vector3.ZERO, Vector3(0, 0.05, 0), Vector3(lato * 0.11, 0.05, 0)], v)
-			viti_disco[i].rotation.y = TAU * minf(corsa * 2.0, 0.014) / PASSO_VITE  # testa verso +Y: svitare gira al contrario
+			viti_disco[i].rotation.y = mano * TAU * minf(corsa * 2.0, 0.014) / PASSO_VITE  # testa verso +Y: svitare gira al contrario
 
 ## 1 = disco sfilato dal mozzo.
 var disco_tolto := 0.0:
@@ -192,7 +199,7 @@ var bulloni_montante_tolti := 0.0:
 			var s := _fissaggi_sede[i]
 			bulloni_montante[i].transform = Transform3D(s.basis, s.origin + s.basis.y * 0.075 * vite_fuori)
 			var d := _fissaggi_sede[i + bulloni_montante.size()]
-			var giri := TAU * minf(0.05 * dado, 0.0186) / PASSO_VITE
+			var giri := mano * TAU * minf(0.05 * dado, 0.0186) / PASSO_VITE
 			dadi_montante[i].transform = Transform3D(d.basis * Basis(Vector3.UP, -giri), d.origin - d.basis.y * 0.05 * dado)
 
 ## 1 = dado da 19 e scodellino tolti da sopra il duomo. Il dado da 27, sotto, non si tocca: trattiene la molla.
@@ -202,7 +209,7 @@ var dado_duomo_tolto := 0.0:
 		if attacco:
 			var dado := attacco.get_node("Dado") as Node3D
 			dado.position = _dado_duomo_sede + Vector3(0, 0.07 * v, 0)
-			dado.rotation.y = TAU * minf(0.07 * v, 0.0107) / PASSO_VITE
+			dado.rotation.y = mano * TAU * minf(0.07 * v, 0.0107) / PASSO_VITE
 			(attacco.get_node("Scodellino") as Node3D).position.y = 0.045 * clampf(v * 2.0 - 1.0, 0.0, 1.0)
 
 ## 1 = gamba sfilata da sotto e portata al banco (non si vede piu').
@@ -217,12 +224,69 @@ var ammortizzatore_tolto := 0.0:
 			gamba.transform = _gamba_sede * Transform3D(giro, cima - giro * cima - Vector3(0, giu, 0))
 			gamba.visible = v < 1.0
 
+## 1 = auto sulle ruote: lo stelo rientra e la scocca scende. Solo a gruppo tutto montato.
+var a_terra := 0.0:
+	set(v):
+		a_terra = v
+		if avantreno == null or attacco == null:
+			return
+		avantreno.corsa = ammortizzatore.quota("corsa_a_terra") * v
+		gamba.corsa = avantreno.corsa
+		var s := Transform3D(avantreno.scocca.basis, avantreno.scocca.origin / 1000.0)
+		attacco.transform = s * _attacco_sede
+		(get_node("Raccordo") as Node3D).transform = s * _raccordo_sede
+		terra.position.x = pneumatico.quota("diametro_esterno") / 2000.0 + 0.0105 + 0.1 * (1.0 - v)
+		terra.visible = v > 0.0
+		_segui()
+
+## Passi dell'avantreno, da 0 a 1: vedi Avantreno.
+var dado_semiasse_allentato := 0.0:
+	set(v):
+		dado_semiasse_allentato = v
+		if avantreno:
+			avantreno.dado_allentato = v
+var dado_semiasse_tolto := 0.0:
+	set(v):
+		dado_semiasse_tolto = v
+		if avantreno:
+			avantreno.dado_tolto = v
+var sensore_tolto := 0.0:
+	set(v):
+		sensore_tolto = v
+		if avantreno:
+			avantreno.sensore_tolto = v
+var bielletta_tolta := 0.0:
+	set(v):
+		bielletta_tolta = v
+		if avantreno:
+			avantreno.bielletta_tolta = v
+var testina_tolta := 0.0:
+	set(v):
+		testina_tolta = v
+		if avantreno:
+			avantreno.testina_tolta = v
+var bullone_sfera_tolto := 0.0:
+	set(v):
+		bullone_sfera_tolto = v
+		if avantreno:
+			avantreno.bullone_sfera_tolto = v
+
+## 1 = montante, mozzo e cuscinetto fuori: prima su, dal perno della sfera, poi verso di noi, dalla semiasse.
+var montante_tolto := 0.0:
+	set(v):
+		montante_tolto = v
+		if avantreno:
+			avantreno.montante_tolto = v
+			# Cio' che e' gia' smontato e' sul banco: resterebbe sulla strada del montante.
+			for n in [corpo, interna, esterna, spina, molletta] + viti + viti_disco + bulloni_montante + dadi_montante:
+				n.visible = v == 0.0
+			for n in _portati:
+				n.position = _portati[n] + Avantreno.lungo(Avantreno.USCITA, v)
+
 
 ## Punto a frazione v (0-1) di una spezzata, un tratto alla volta.
 func _lungo(tappe: Array, v: float) -> Vector3:
-	var t := clampf(v, 0.0, 1.0) * (tappe.size() - 1)
-	var i := mini(int(t), tappe.size() - 2)
-	return tappe[i].lerp(tappe[i + 1], t - i)
+	return Avantreno.lungo(tappe, v)
 
 
 ## Il tubo segue la pinza.
@@ -232,10 +296,12 @@ func _segui() -> void:
 	var t := gruppo.transform * cerniera.transform * (cerniera.get_node("Pinza") as Node3D).transform
 	flessibile.piega(t * (ATTACCO / 1000.0) * 1000.0, (t.basis * VERSO_ATTACCO).normalized(),
 			gommino.lerp(LIBERO + LEGATA * 1000.0 * SEGUE * supporto_tolto, tubo_sganciato),
-			_verso_gommino.lerp(VERSO_LIBERO.normalized(), tubo_sganciato).normalized(), SCOCCA, VERSO_SCOCCA.normalized())
+			_verso_gommino.lerp(VERSO_LIBERO.normalized(), tubo_sganciato).normalized(),
+			avantreno.scocca * SCOCCA, (avantreno.scocca.basis * VERSO_SCOCCA).normalized())
 
 
-func monta(var_disco: String, var_pastiglia: String, var_pinza := "nuova") -> void:
+func monta(var_disco: String, var_pastiglia: String, var_pinza := "nuova", sinistra := false) -> void:
+	mano = -1.0 if sinistra else 1.0
 	for n in get_children():
 		remove_child(n)
 		n.queue_free()
@@ -292,7 +358,7 @@ func monta(var_disco: String, var_pastiglia: String, var_pinza := "nuova") -> vo
 	molletta = coppiglia.modello("nuova")
 	molletta.rotation.y = deg_to_rad(-110.0)  # lo spazio tra pinza e cerchio e' poco: la coppiglia sta di traverso
 	_molletta_sede = _spina_sede - Vector3(0, perno_inferiore.quota("distanza_foro_coppiglia") / 1000.0, 0)
-	_monta_sospensione(usato)
+	_monta_sospensione(usato, sinistra)
 	flessibile = TuboFlessibile.new()
 	flessibile.name = "Tubo"
 	flessibile.prepara(tubo, "screpolato" if usato else "nuovo")
@@ -301,6 +367,7 @@ func monta(var_disco: String, var_pastiglia: String, var_pinza := "nuova") -> vo
 	var y := VERSO_SCOCCA.normalized()
 	var x := y.cross(Vector3.BACK).normalized()
 	dado.transform = Transform3D(Basis(x, y, x.cross(y)), (SCOCCA - y * AVVITATO) / 1000.0) * dado.transform
+	_raccordo_sede = dado.transform
 	var faccia := (disco.quota("altezza_totale") - disco.quota("spessore_flangia")) / 1000.0
 	var perno_ruota := mozzo.modello("arrugginito" if usato else "nuovo")
 	perno_ruota.name = "Mozzo"
@@ -331,9 +398,13 @@ func monta(var_disco: String, var_pastiglia: String, var_pinza := "nuova") -> vo
 		bulloni.append(b)
 		_bulloni_sede.append(Vector3(g * cos(TAU * i / 4.0), CONO_BULLONE / 1000.0, -g * sin(TAU * i / 4.0)))
 		ruota.add_child(b)
-	for n in [ruota, corpo, interna, esterna, gruppo, spina, molletta, flessibile, dado, perno_ruota, sfere, gamba, attacco] + viti + viti_disco + bulloni_montante + dadi_montante:
+	for n in [ruota, corpo, interna, esterna, gruppo, spina, molletta, flessibile, dado, perno_ruota, sfere, gamba, attacco, avantreno, terra] + viti + viti_disco + bulloni_montante + dadi_montante:
 		add_child(n)
-	for p in ["bulloni_tolti", "ruota_tolta", "apertura", "scostamento", "coppiglia_tolta", "perno_tolto", "viti_tolte", "supporto_tolto", "viti_disco_tolte", "disco_tolto",
+	_portati = {}
+	for n in ["Montante", "Anello", "Mozzo", "Cuscinetto"]:
+		_portati[get_node(n)] = (get_node(n) as Node3D).position
+	for p in ["a_terra", "dado_semiasse_allentato", "dado_semiasse_tolto", "sensore_tolto", "bielletta_tolta", "testina_tolta", "bullone_sfera_tolto", "montante_tolto",
+			"bulloni_tolti", "ruota_tolta", "apertura", "scostamento", "coppiglia_tolta", "perno_tolto", "viti_tolte", "supporto_tolto", "viti_disco_tolte", "disco_tolto",
 			"tubo_sganciato", "bulloni_montante_tolti", "dado_duomo_tolto", "ammortizzatore_tolto"]:
 		set(p, get(p))
 
@@ -347,7 +418,7 @@ func _posa_gamba() -> Transform3D:
 	return Transform3D(Basis(fuori, su, Vector3.BACK), (bullone_alto - fuori * ammortizzatore.quota("distanza_bulloni")) / 1000.0)
 
 
-func _monta_sospensione(usato: bool) -> void:
+func _monta_sospensione(usato: bool, sinistra: bool) -> void:
 	var fuso := montante.modello("arrugginito" if usato else "nuovo")
 	fuso.name = "Montante"
 	add_child(fuso)
@@ -360,10 +431,22 @@ func _monta_sospensione(usato: bool) -> void:
 	_gamba_sede = _posa_gamba()
 	gamba = GambaMolleggiata.new()
 	gamba.name = "Gamba"
-	gamba.monta(usato)
+	gamba.monta(usato, sinistra)
+	avantreno = Avantreno.new()
+	avantreno.name = "Avantreno"
+	avantreno.monta(usato, sinistra, _gamba_sede, gamba.spallamento)
+	terra = MeshInstance3D.new()
+	terra.name = "Terra"
+	var lastra := BoxMesh.new()
+	lastra.size = Vector3(0.02, 0.42, 0.7)
+	var grigio := StandardMaterial3D.new()
+	grigio.albedo_color = Color(0.32, 0.33, 0.35)
+	lastra.material = grigio
+	terra.mesh = lastra
 	attacco = Node3D.new()
 	attacco.name = "Attacco"
-	attacco.transform = _gamba_sede.translated_local(Vector3(0, gamba.spallamento, 0))
+	_attacco_sede = _gamba_sede.translated_local(Vector3(0, gamba.spallamento, 0))
+	attacco.transform = _attacco_sede
 	_dado_duomo_sede = Vector3(0, 0.03436, 0)
 	for p in [["Duomo", "duomo_ant"], ["Scodellino", "scodellino_duomo_ant"], ["Dado", "dado_duomo_ant"]]:
 		var n := Parte.carica(p[1]).modello("nuovo")

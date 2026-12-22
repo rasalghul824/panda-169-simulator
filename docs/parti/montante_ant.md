@@ -31,7 +31,7 @@ Dalle foto delle due guide Autodoc su una 169 vera, prendendo a scala cuscinetto
 - Interasse dei due bulloni (60 mm, le foto danno 55-66) e loro diametro: M10 dedotto dalle chiavi 15 e 17.
 - Altezza e rientro dei bulloni, inclinazione dell'ammortizzatore (8 gradi, stimata). L'incidenza non e' modellata.
 - Linguetta del tubo freno: in foto sta piu' indietro. Qui e' dove il tubo da 465 mm arriva senza tirare.
-- Fori di testina e testa sferica, posizione dell'attacco della barra stabilizzatrice.
+- Posizione dell'attacco della barra stabilizzatrice. Fori di testina e testa sferica ora seguono i ricambi: vedi `braccio_ant.md`.
 - Coppie: 75, 32, 40 e 7 Nm dalle guide Autodoc.
 
 ## Correzioni ad altri pezzi

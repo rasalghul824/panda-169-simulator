@@ -1,4 +1,4 @@
-"""Supporto della pinza anteriore sinistra (Bendix, disco 240x11).
+"""Supporto della pinza anteriore destra (Bendix, disco 240x11).
 
 Origine: asse ruota, z=0 = faccia interna del disco nuovo. +Z = lato ruota, +Y = verso l'esterno, guida a -X.
 La forma nasce dallo spazio libero: sagome piane da cui si tolgono pastiglie e volume spazzato dalla pinza che ruota.

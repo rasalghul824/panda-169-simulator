@@ -1,0 +1,48 @@
+{
+  "id": "testina_sterzo_ant",
+  "nome": "Testina dello sterzo",
+  "gruppo": "sospensione_anteriore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "lato": "destro (il sinistro e' speculare)",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": ["TRW JTE1121", "Ridex 914T0201", "Moog FI-ES-2517"]},
+  "codici_sinistro": {"oem": [], "equivalenti": ["TRW JTE1120", "Ridex 914T0200", "Moog FI-ES-2516"]},
+  "materiale": {"nome": "acciaio forgiato", "densita_kg_m3": 7850},
+  "massa_catalogo_kg": [0.461, 0.5],
+  "quote": {
+    "lunghezza": {"valore": 144.0, "unita": "mm", "stato": "catalogo", "fonte": "espertoautoricambi", "nota": "144-145 mm: attribuita alla distanza tra centro della sfera ed estremita'."},
+    "diametro_filetto": {"valore": 10.0, "unita": "mm", "stato": "catalogo", "fonte": "espertoautoricambi", "nota": "Perno M10x1,25"},
+    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "catalogo", "fonte": "espertoautoricambi"},
+    "diametro_filetto_tirante": {"valore": 12.0, "unita": "mm", "stato": "catalogo", "fonte": "espertoautoricambi", "nota": "Femmina M12x1,5"},
+    "passo_filetto_tirante": {"valore": 1.5, "unita": "mm", "stato": "catalogo", "fonte": "espertoautoricambi"},
+    "diametro_cono": {"valore": 11.4, "unita": "mm", "stato": "catalogo", "fonte": "pezzidiricambio24", "nota": "Tra 11,2 e 11,5 mm secondo il marchio: attribuito al lato stretto."},
+    "conicita": {"valore": 6, "unita": "", "stato": "catalogo", "fonte": "motordoctor", "nota": "Passo del codolo conico 1/6: il diametro cresce di 1 mm ogni 6."},
+    "diametro_scodella": {"valore": 33.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_sfera": {"valore": 22.0, "unita": "mm", "stato": "stimato", "nota": "Non visibile: valore tipico."},
+    "diametro_gambo": {"valore": 22.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "altezza_sfera": {"valore": 17.0, "unita": "mm", "stato": "stimato", "nota": "Dal centro della sfera alla faccia del montante."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/testina_sterzo_ant_nuova.glb"},
+    "usurata": {"etichetta": "Con gioco", "modello": "res://modelli/testina_sterzo_ant_usurata.glb"}
+  },
+  "ispezione": {
+    "invito": "Ruota sollevata: scuotila tenendola a ore 3 e 9, con una mano sulla testina.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Nessun gioco, cuffia intera e piena di grasso"},
+    "usurata": {"esito": 2, "testo": "Cuffia aperta e gioco: lo sterzo balla e la gomma si consuma a gradini. Sostituire e rifare la convergenza"}
+  },
+  "mostra": [["Lunghezza", "lunghezza"], ["Filetto perno", "diametro_filetto"], ["Filetto tirante", "diametro_filetto_tirante"]],
+  "serraggi": {
+    "testina_sterzo": {"valore": 40, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_cuscinetto"}
+  },
+  "montaggio": {"origine": "centro della sfera", "basso_godot": "+X", "centro_auto_godot": "-Y", "nota": "Contare i giri quando si svita dal tirante: rimontata uguale, l'auto arriva dritta dal gommista."},
+  "fonti": {
+    "trw": "https://www.tuttiautopezzi.it/comando/testine-sterzo/fiat/panda/panda-169",
+    "espertoautoricambi": "https://www.espertoautoricambi.it/ricambi-online/testine-sterzo/fiat-panda/panda-169",
+    "pezzidiricambio24": "https://www.pezzidiricambio24.it/ricambios/testine-sterzo/fiat/panda-169",
+    "motordoctor": "https://www.motordoctor.it/testine-sterzo/fiat/panda",
+    "autodoc": "https://www.auto-doc.it/pezzi-di-ricambio/testina-dello-sterzo-10703/fiat/panda/panda-169",
+    "guida_cuscinetto": "https://club.autodoc.co.uk/manuals/how-to-change-front-wheel-bearing-on-fiat-panda-169-replacement-guide-10248"
+  }
+}

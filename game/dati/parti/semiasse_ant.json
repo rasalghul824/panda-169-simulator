@@ -1,0 +1,47 @@
+{
+  "id": "semiasse_ant",
+  "nome": "Semiasse anteriore",
+  "gruppo": "sospensione_anteriore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "lato": "destro (il sinistro e' piu' corto, non speculare)",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio, cuffie in gomma", "densita_kg_m3": 7850},
+  "quote": {
+    "lunghezza": {"valore": 827.0, "unita": "mm", "stato": "catalogo", "fonte": "tuttoautoricambi", "nota": "Destra. Le schede danno 822-828 mm secondo marchio e versione."},
+    "lunghezza_sinistra": {"valore": 596.0, "unita": "mm", "stato": "catalogo", "fonte": "tuttoautoricambi", "nota": "Sinistra: 595-596 mm. Altre versioni del cambio 507 o 632: ordinarla col telaio."},
+    "diametro_albero": {"valore": 24.5, "unita": "mm", "stato": "catalogo", "fonte": "tuttoautoricambi", "nota": "Destra."},
+    "diametro_albero_sinistra": {"valore": 23.0, "unita": "mm", "stato": "catalogo", "fonte": "tuttoautoricambi"},
+    "diametro_giunto_ruota": {"valore": 72.3, "unita": "mm", "stato": "catalogo", "fonte": "lpr"},
+    "lunghezza_giunto_ruota": {"valore": 130.0, "unita": "mm", "stato": "catalogo", "fonte": "fast", "nota": "Dalla punta del codolo al fondo della campana."},
+    "denti_ruota": {"valore": 22, "unita": "", "stato": "catalogo", "fonte": "lpr", "nota": "Gli stessi del mozzo."},
+    "diametro_fascia": {"valore": 47.0, "unita": "mm", "stato": "catalogo", "fonte": "lpr", "nota": "La scheda dice diametro anello di tenuta: attribuito allo spallamento che preme sul cuscinetto."},
+    "diametro_filetto": {"valore": 22.0, "unita": "mm", "stato": "catalogo", "fonte": "lpr", "nota": "M22x1,5"},
+    "passo_filetto": {"valore": 1.5, "unita": "mm", "stato": "catalogo", "fonte": "lpr"},
+    "diametro_giunto_cambio": {"valore": 69.0, "unita": "mm", "stato": "catalogo", "fonte": "autoparti", "nota": "Tra 66,8 e 76 secondo marchio e lato."},
+    "denti_cambio": {"valore": 22, "unita": "", "stato": "catalogo", "fonte": "autodoc_504"},
+    "lunghezza_codolo_cambio": {"valore": 60.0, "unita": "mm", "stato": "stimato", "nota": "Tratto scanalato dentro il differenziale. Da misurare."},
+    "lunghezza_cuffia_ruota": {"valore": 95.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "centro_giunto_ruota": {"valore": 45.0, "unita": "mm", "stato": "stimato", "nota": "Dallo spallamento al centro delle sfere. Interno dei giunti non modellato."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/semiasse_ant_nuova.glb", "modello_sx": "res://modelli/semiasse_ant_nuova_sx.glb"},
+    "strappata": {"etichetta": "Cuffia rotta", "modello": "res://modelli/semiasse_ant_strappata.glb", "modello_sx": "res://modelli/semiasse_ant_strappata_sx.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda le cuffie dei due giunti, poi scuoti l'albero.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Cuffie intere, fascette strette, nessun gioco: il grasso resta dentro"},
+    "strappata": {"esito": 2, "testo": "Cuffia tagliata: il grasso esce ed entra sabbia. Se a ruote sterzate non batte ancora, basta la cuffia; se batte si cambia il giunto"}
+  },
+  "mostra": [["Lunghezza destra", "lunghezza"], ["Lunghezza sinistra", "lunghezza_sinistra"], ["Giunto ruota", "diametro_giunto_ruota"], ["Albero", "diametro_albero"]],
+  "serraggi": {},
+  "montaggio": {"origine": "spallamento contro l'anello interno del cuscinetto", "asse_godot": "+Y", "nota": "Senza semiasse stretta il cuscinetto non va caricato: non appoggiare l'auto sulle ruote."},
+  "fonti": {
+    "tuttoautoricambi": "https://www.tuttoautoricambi.it/marca-automobilistica/pezzi-di-ricambio-fiat/panda-169/17628/10162/semiasse.html",
+    "autoparti": "https://www.autoparti.it/fiat/panda-169/17628/10162/semiasse",
+    "autodoc_504": "https://www.auto-doc.it/pezzi-di-ricambio/semiasse-10162/fiat/panda/panda-169/504-1-2-169axf2a-169axf1a",
+    "lpr": "https://www.autodoc.co.uk/lpr/453365",
+    "fast": "https://www.partsinmotion.co.uk/car-parts/transmission/cvjoint-cvshaft/vehicle/fiat/panda-140/panda-169/fiat-panda"
+  }
+}

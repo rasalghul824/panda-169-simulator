@@ -1,0 +1,31 @@
+{
+  "id": "dado_sfera_ant",
+  "nome": "Dado della testa sferica",
+  "gruppo": "sospensione_anteriore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio zincato", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_filetto": {"valore": 10.0, "unita": "mm", "stato": "stimato", "nota": "Come il bullone."},
+    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "stimato", "nota": "Come il bullone."},
+    "chiave": {"valore": 13.0, "unita": "mm", "stato": "catalogo", "fonte": "guida_braccio", "nota": "Attribuita al dado."},
+    "altezza": {"valore": 9.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/dado_sfera_ant_nuovo.glb"}
+  },
+  "ispezione": {
+    "invito": "Provalo a mano sul filetto.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Si tiene fermo con la 13 mentre la 16 stringe il bullone: 32 Nm, da confermare"}
+  },
+  "mostra": [["Filetto", "diametro_filetto"], ["Chiave", "chiave"]],
+  "serraggi": {
+    "testa_sferica": {"valore": 32, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_braccio"}
+  },
+  "montaggio": {"origine": "faccia d'appoggio", "asse_godot": "dado verso -Y"},
+  "fonti": {
+    "guida_braccio": "https://club.auto-doc.it/manuals/come-cambiare-braccio-inferiore-anteriore-su-fiat-panda-169-guida-alla-sostituzione-10250"
+  }
+}

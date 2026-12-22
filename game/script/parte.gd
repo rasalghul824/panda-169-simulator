@@ -20,8 +20,31 @@ func quota(nome: String) -> float:
 	return dati.quote[nome].valore
 
 
-func modello(variante: String) -> Node3D:
-	return (load(dati.varianti[variante].modello) as PackedScene).instantiate()
+## A sinistra si usa lo stesso modello, specchiato da chi lo monta. Fanno eccezione i pezzi con modello_sx.
+func modello(variante: String, sinistra := false) -> Node3D:
+	var v: Dictionary = dati.varianti[variante]
+	return (load(v.get("modello_sx", v.modello) if sinistra else v.modello) as PackedScene).instantiate()
+
+
+## Vero se destra e sinistra sono diverse.
+func ha_lato() -> bool:
+	return str(dati.get("lato", "")).begins_with("destro")
+
+
+## Un nodo per ogni materiale del modello, con quel nome: serve quando le parti di un pezzo si muovono tra loro.
+static func separa(modello_: Node3D) -> Dictionary:
+	var origine := (modello_ if modello_ is MeshInstance3D else modello_.find_children("*", "MeshInstance3D", true, false)[0]) as MeshInstance3D
+	var parti := {}
+	for sup in origine.mesh.get_surface_count():
+		var m := ArrayMesh.new()
+		m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, origine.mesh.surface_get_arrays(sup))
+		m.surface_set_material(0, origine.mesh.surface_get_material(sup))
+		var n := MeshInstance3D.new()
+		n.mesh = m
+		n.name = origine.mesh.surface_get_material(sup).resource_name
+		parti[String(n.name)] = n
+	modello_.free()
+	return parti
 
 
 ## Esito del controllo: {esito, testo} e, per i pezzi soggetti a usura, anche {misura}.

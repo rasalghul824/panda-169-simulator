@@ -1,0 +1,36 @@
+{
+  "id": "dado_testina_ant",
+  "nome": "Dado della testina",
+  "gruppo": "sospensione_anteriore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio zincato", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_filetto": {"valore": 10.0, "unita": "mm", "stato": "catalogo", "fonte": "espertoautoricambi", "nota": "M10x1,25"},
+    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "catalogo", "fonte": "espertoautoricambi"},
+    "chiave": {"valore": 17.0, "unita": "mm", "stato": "catalogo", "fonte": "guida_cuscinetto"},
+    "altezza": {"valore": 10.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/dado_testina_ant_nuovo.glb"}
+  },
+  "ispezione": {
+    "invito": "Provalo a mano sul filetto.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Autobloccante, sempre nuovo: 40 Nm, da confermare sul manuale. Se il perno gira, premi la testina nel cono"}
+  },
+  "mostra": [["Filetto", "diametro_filetto"], ["Chiave", "chiave"]],
+  "serraggi": {
+    "testina_sterzo": {"valore": 40, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_cuscinetto"}
+  },
+  "montaggio": {"origine": "faccia d'appoggio", "asse_godot": "dado verso -Y"},
+  "fonti": {
+    "trw": "https://www.tuttiautopezzi.it/comando/testine-sterzo/fiat/panda/panda-169",
+    "espertoautoricambi": "https://www.espertoautoricambi.it/ricambi-online/testine-sterzo/fiat-panda/panda-169",
+    "pezzidiricambio24": "https://www.pezzidiricambio24.it/ricambios/testine-sterzo/fiat/panda-169",
+    "motordoctor": "https://www.motordoctor.it/testine-sterzo/fiat/panda",
+    "autodoc": "https://www.auto-doc.it/pezzi-di-ricambio/testina-dello-sterzo-10703/fiat/panda/panda-169",
+    "guida_cuscinetto": "https://club.autodoc.co.uk/manuals/how-to-change-front-wheel-bearing-on-fiat-panda-169-replacement-guide-10248"
+  }
+}

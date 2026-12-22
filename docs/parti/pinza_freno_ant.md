@@ -1,6 +1,6 @@
 # Pinza freno anteriore, pistoncino e perno di guida
 
-Pinza flottante Bendix sinistra, un pistoncino da 48 mm, attacco M10x1. OEM 77364841.
+Pinza flottante Bendix destra, un pistoncino da 48 mm, attacco M10x1. OEM 77364842; sinistra 77364841 (Febi e quasi tutti i rivenditori; un negozio li inverte).
 Schede: `pinza_freno_ant`, `pistoncino_freno_ant`, `perno_guida_pinza_ant` in `game/dati/parti/`.
 
 ![Render](../img/pinza_freno_ant_render.png)

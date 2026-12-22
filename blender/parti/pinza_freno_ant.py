@@ -1,4 +1,4 @@
-"""Pinza freno anteriore sinistra, Bendix flottante a un pistoncino da 48 mm. Supporto escluso.
+"""Pinza freno anteriore destra, Bendix flottante a un pistoncino da 48 mm. Supporto escluso.
 
 Origine: asse del pistoncino, sulla bocca del cilindro (z=0). +Z = lato ruota, +Y = verso l'esterno del disco.
 Il perno di guida e' a -X, la forcella del perno inferiore a +X. L'asse ruota passa per y = -raggio_asse_pistoncino.

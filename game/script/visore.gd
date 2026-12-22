@@ -36,6 +36,22 @@ const PEZZI := {
 	"dado_duomo_ant": ["Dado duomo", 0.06, Vector2(0.6, 0.6)],
 	"scodellino_duomo_ant": ["Scodellino", 0.17, Vector2(0.6, 0.7)],
 	"duomo_ant": ["Duomo", 0.36, Vector2(0.6, 0.6)],
+	"semiasse_ant": ["Semiasse", 1.2, Vector2(0.6, 0.3)],
+	"dado_semiasse_ant": ["Dado 32", 0.09, Vector2(0.6, 0.6)],
+	"braccio_ant": ["Braccio", 0.62, Vector2(-1.0, 0.35)],
+	"bullone_sfera_ant": ["Bull. sfera", 0.11, Vector2(0.6, 0.35)],
+	"dado_sfera_ant": ["Dado sfera", 0.05, Vector2(0.6, 0.6)],
+	"bullone_braccio_ant": ["Bull. ant.", 0.16, Vector2(0.6, 0.35)],
+	"bullone_braccio_ant_post": ["Bull. post.", 0.16, Vector2(0.6, 0.35)],
+	"culla_ant": ["Culla", 0.6, Vector2(-1.0, 0.35)],
+	"bielletta_ant": ["Bielletta", 0.5, Vector2(0.6, 0.3)],
+	"dado_bielletta_ant": ["Dado biell.", 0.06, Vector2(0.6, 0.6)],
+	"barra_stabilizzatrice_ant": ["Barra", 0.85, Vector2(-1.0, 0.35)],
+	"testina_sterzo_ant": ["Testina", 0.27, Vector2(0.75, 0.6)],
+	"dado_testina_ant": ["Dado test.", 0.06, Vector2(0.6, 0.6)],
+	"tirante_sterzo_ant": ["Tirante", 0.42, Vector2(0.6, 0.35)],
+	"sensore_abs_ant": ["Sens. ABS", 1.25, Vector2(0.9, 0.35)],
+	"vite_sensore_ant": ["Vite ABS", 0.07, Vector2(0.6, 0.35)],
 	"banco": ["Al banco", 1.15, Vector2(0.35, 0.12)],
 	"montati": ["Montati", 0.76, Vector2(0.55, 0.2)],
 }
@@ -46,11 +62,16 @@ const GRUPPI := {
 		"perno_inferiore_pinza_ant", "coppiglia_pinza_ant", "tubo_freno_ant", "raccordo_tubo_freno_ant", "vite_spina_disco_ant", "vite_disco_ant"],
 	"Sospens.": ["montante_ant", "bullone_montante_ant", "dado_montante_ant", "ammortizzatore_ant", "molla_ant", "piattello_superiore_ant", "cuscinetto_ammortizzatore_ant",
 		"supporto_ammortizzatore_ant", "tampone_ant", "cuffia_ammortizzatore_ant", "dado_stelo_ant", "dado_duomo_ant", "scodellino_duomo_ant", "duomo_ant"],
+	"Braccio": ["braccio_ant", "bullone_sfera_ant", "dado_sfera_ant", "bullone_braccio_ant", "bullone_braccio_ant_post", "culla_ant", "bielletta_ant", "dado_bielletta_ant", "barra_stabilizzatrice_ant"],
+	"Sterzo": ["testina_sterzo_ant", "dado_testina_ant", "tirante_sterzo_ant"],
+	"Semiasse": ["semiasse_ant", "dado_semiasse_ant", "sensore_abs_ant", "vite_sensore_ant"],
 	"Insieme": ["montati", "banco"],
 }
 ## Sequenza di smontaggio: testo del pulsante, proprieta' animata, valore finale, spiegazione.
 const PASSI := [
-	["Svita i bulloni", "bulloni_tolti", 1.0, "Ruota montata. Allenta di un giro con la ruota ancora a terra, poi alza l'auto sui cavalletti. Chiave 17, in croce."],
+	["Allenta il dado da 32", "dado_semiasse_allentato", 1.0, "Auto a terra. Raddrizza il collare, poi mezzo giro: chiave 32 e leva lunga, freno a mano tirato. Allenta anche i bulloni ruota. Serve solo per togliere il montante."],
+	["Alza l'auto", "a_terra", 0.0, "Cavalletti sotto i punti del libretto, mai solo il cric. Guarda la gamba: senza peso la ruota scende e lo stelo esce."],
+	["Svita i bulloni", "bulloni_tolti", 1.0, "Ruota sollevata, bulloni già allentati a terra. Chiave 17, in croce."],
 	["Togli la ruota", "ruota_tolta", 1.0, "Tieni la ruota mentre togli l'ultimo bullone: la spina la guida, ma non la regge."],
 	["Togli la coppiglia", "coppiglia_tolta", 1.0, "Ruota via. Sporgenza pistoncino: %s mm. Per la coppiglia serve una pinza a becchi tondi."],
 	["Sfila il perno", "perno_tolto", 1.0, "Coppiglia tolta: conservala. Ora il perno esce verso l'interno, con cacciaspine e martello."],
@@ -61,12 +82,24 @@ const PASSI := [
 	["Togli il supporto", "supporto_tolto", 1.0, "Il tubo resta collegato: lega la pinza con un filo, non deve pendere dal tubo."],
 	["Svita il disco", "viti_disco_tolte", 1.0, "Pinza legata, tubo senza tensione. Ora le due viti del disco: chiave 12, e una ha la spina che guida il cerchio."],
 	["Sfila il disco", "disco_tolto", 1.0, "Se è incollato dalla ruggine, colpi di mazzuolo di gomma sulla campana."],
+	["Stacca il sensore ABS", "sensore_tolto", 1.0, "Esagono incassato da 5, poi libera il cavo dall'ammortizzatore. Se la sonda è bloccata, sbloccante e pazienza: tirando il cavo si rompe."],
+	["Stacca la bielletta", "bielletta_tolta", 1.0, "Solo il dado sull'ammortizzatore: chiave 16, perno fermo con l'esagono da 6."],
 	["Svita il montante", "bulloni_montante_tolti", 1.0, "Spazzola e sbloccante, poi due bulloni: 15 sulla testa, 17 sul dado. Il disco poteva anche restare."],
 	["Svita il dado in alto", "dado_duomo_tolto", 1.0, "Dal cofano: solo il dado da 19, tenendo lo stelo con l'esagono incassato. Sotto lo scodellino c'è quello da 27: NON toccarlo, trattiene la molla compressa."],
 	["Togli la gamba", "ammortizzatore_tolto", 1.0, "Sostieni la gamba prima di togliere l'ultimo filetto: cade. Lega anche il montante. Il fondo rientra, poi si scende."],
+	["Stacca la testina", "testina_tolta", 1.0, "Per la sola gamba basta così. Per il montante: dado da 17, poi estrattore per testine. Il martello sul filetto lo rovina."],
+	["Togli il dado da 32", "dado_semiasse_tolto", 1.0, "Era già allentato a terra: ora viene a mano. Da buttare, si monta sempre nuovo."],
+	["Togli il bullone della sfera", "bullone_sfera_tolto", 1.0, "Chiavi 13 e 16. Va sfilato del tutto: passa accanto al perno e lo trattiene."],
+	["Togli il montante", "montante_tolto", 1.0, "Abbassa il braccio con una leva finché il perno esce, poi sfila il montante dalla semiasse. Non tirare la semiasse: il giunto interno può aprirsi."],
+	["Rimetti il montante", "montante_tolto", 0.0, "Lega la semiasse, non deve pendere. Controlla le cuffie, pulisci lo scanalato e infila prima quello, poi il perno della sfera."],
+	["Stringi la sfera", "bullone_sfera_tolto", 0.0, "Perno a fondo nel morsetto, bullone nuovo: 32 Nm, da confermare sul manuale."],
+	["Imbocca il dado da 32", "dado_semiasse_tolto", 0.0, "Dado nuovo, accostato: la coppia vera si dà con la ruota a terra."],
+	["Attacca la testina", "testina_tolta", 0.0, "Coni puliti e senza grasso. Dado nuovo: 40 Nm, da confermare."],
 	["Rimonta la gamba", "ammortizzatore_tolto", 0.0, "La gamba è al banco: per cambiare molla o ammortizzatore vai in 'Al banco'. Si cambiano in coppia, destra e sinistra."],
-	["Avvita il dado in alto", "dado_duomo_tolto", 0.0, "Scodellino e dado da 19, solo appuntato: 45 Nm a ruote a terra, da confermare sul manuale."],
+	["Avvita il dado in alto", "dado_duomo_tolto", 0.0, "Scodellino e dado da 19, solo appuntato: 45 Nm quando l'auto è a terra, da confermare sul manuale."],
 	["Avvita il montante", "bulloni_montante_tolti", 0.0, "Infila i bulloni a mano, poi dinamometrica: 75 Nm, da confermare. Alla fine controlla la convergenza."],
+	["Attacca la bielletta", "bielletta_tolta", 0.0, "Dado da 16 e perno fermo con l'esagono: 23 Nm, da confermare."],
+	["Rimonta il sensore", "sensore_tolto", 0.0, "Sede e punta pulite, poca coppia: 4 o 7 Nm secondo la guida. Cavo nel fermaglio, lontano dalla gomma."],
 	["Rimonta il disco", "disco_tolto", 0.0, "Mozzo scoperto. Spazzola la faccia: con la ruggine il disco appoggia storto e il pedale vibra."],
 	["Avvita il disco", "viti_disco_tolte", 0.0, "Poca coppia: le fonti danno da 8 a 12 Nm, da confermare sul manuale."],
 	["Rimonta il supporto", "supporto_tolto", 0.0, "Disco sgrassato con pulitore freni. Pulisci anche le guide del supporto."],
@@ -77,7 +110,9 @@ const PASSI := [
 	["Infila il perno", "perno_tolto", 0.0, "La linguetta della pinza va tra le due orecchie del supporto."],
 	["Rimetti la coppiglia", "coppiglia_tolta", 0.0, "Senza coppiglia il perno può sfilarsi: è un pezzo di sicurezza."],
 	["Monta la ruota", "ruota_tolta", 0.0, "Freno completo. Infila il cerchio sulla spina: i fori si allineano da soli."],
-	["Avvita i bulloni", "bulloni_tolti", 0.0, "Primo bullone vicino alla valvola, filetti senza grasso. A terra, in croce: 98 Nm, da confermare."],
+	["Avvita i bulloni", "bulloni_tolti", 0.0, "Primo bullone vicino alla valvola, filetti senza grasso. Accostali in croce."],
+	["Abbassa l'auto", "a_terra", 1.0, "Via i cavalletti, piano. Lo stelo rientra di circa 4 cm e la cuffia si chiude: il peso ora è sulla molla."],
+	["Stringi il dado da 32", "dado_semiasse_allentato", 0.0, "Ora che la ruota è ferma: dado da 32 a 185 Nm e ribadisci il collare, bulloni ruota a 98 Nm in croce. Tutte da confermare. Poi convergenza."],
 ]
 
 ## Smontaggio della gamba al banco.
@@ -107,7 +142,9 @@ var contenuto: Node3D
 var rotazione := Vector2.ZERO
 var distanza := 0.44
 var passo := 0
-var gruppi: HBoxContainer
+var gruppi: GridContainer
+var lati: HBoxContainer
+var sinistra := false  ## Mostra il lato sinistro: stesso gruppo, specchiato.
 
 @onready var perno: Node3D = $Perno
 @onready var camera: Camera3D = $Perno/Camera
@@ -115,7 +152,8 @@ var gruppi: HBoxContainer
 
 
 func _ready() -> void:
-	gruppi = HBoxContainer.new()
+	gruppi = GridContainer.new()
+	gruppi.columns = 4
 	%Viste.get_parent().add_child(gruppi)
 	%Viste.get_parent().move_child(gruppi, 0)
 	for g in GRUPPI:
@@ -129,9 +167,24 @@ func _ready() -> void:
 		b.set_meta("vista", id)
 		b.pressed.connect(apri.bind(id))
 		%Viste.add_child(b)
+	lati = HBoxContainer.new()
+	%Titolo.get_parent().add_child(lati)
+	%Titolo.get_parent().move_child(lati, %Titolo.get_index())
+	for s in [["Lato destro", false], ["Lato sinistro", true]]:
+		var b := _pulsante(s[0])
+		b.set_meta("sinistra", s[1])
+		b.pressed.connect(scegli_lato.bind(s[1]))
+		lati.add_child(b)
 	%Azione.pressed.connect(_azione)
 	apri("disco_freno_ant")
 	_foto_da_riga_di_comando()
+
+
+func scegli_lato(s: bool) -> void:
+	sinistra = s
+	var prima := variante
+	apri(vista)
+	mostra(prima)
 
 
 func _mostra_gruppo(g: String) -> void:
@@ -151,9 +204,14 @@ func apri(nome: String) -> void:
 	_mostra_gruppo(GRUPPI.keys().filter(func(g): return nome in GRUPPI[g])[0])
 	distanza = PEZZI[nome][1]
 	rotazione = PEZZI[nome][2]
+	if sinistra and (nome in ["montati", "banco"] or Parte.carica(nome).ha_lato()):
+		rotazione.x *= -1.0  # il davanti dell'auto e' dall'altra parte
 	_aggiorna_camera()
 	for b in %Viste.get_children():
 		b.button_pressed = b.get_meta("vista") == nome
+	for b in lati.get_children():
+		b.button_pressed = b.get_meta("sinistra") == sinistra
+	lati.visible = nome in ["montati", "banco"] or Parte.carica(nome).ha_lato()
 	if nome == "banco":
 		parte = null
 		%Titolo.text = "Gamba al banco"
@@ -163,16 +221,19 @@ func apri(nome: String) -> void:
 		return
 	if nome == "montati":
 		parte = null
-		%Titolo.text = "Ruota, freno e gamba"
-		%Info.text = "Lato destro: la pinza sta davanti all'asse.\n\nIl montante porta cuscinetto, mozzo e pinza. Due bulloni lo fissano all'ammortizzatore, che lo tiene dritto.\n\nIl pezzo arancione è un tratto di scocca. Manca la semiasse."
+		%Titolo.text = "Ruota anteriore"
+		%Info.text = "La pinza sta davanti all'asse.\n\nIl montante porta mozzo e pinza. In alto lo tiene la gamba, in basso il braccio, dietro lo sterzo. La semiasse lo attraversa.\n\nArancione: tratti di scocca."
 		_pulsanti({"nuovi": "Nuovi", "usurati": "Usurati"})
 		mostra("nuovi")
 		return
 	parte = Parte.carica(nome)
 	%Titolo.text = parte.dati.nome
 	var righe := ["%s" % parte.dati.veicolo]
-	if not parte.dati.codici.oem.is_empty():
-		righe.append("Codice OEM %s" % parte.dati.codici.oem[0])
+	var codici: Dictionary = parte.dati.get("codici_sinistro", parte.dati.codici) if sinistra and parte.ha_lato() else parte.dati.codici
+	if not codici.oem.is_empty():
+		righe.append("Codice OEM %s" % codici.oem[0])
+	elif not codici.equivalenti.is_empty():
+		righe.append("Ricambio %s" % codici.equivalenti[0])
 	righe.append("")
 	for r in parte.dati.mostra:
 		righe.append("%s  %s mm" % [r[0], italiano("%.1f", parte.quota(r[1]))])
@@ -199,26 +260,42 @@ func mostra(nome: String) -> void:
 		_aggiorna_camera()
 		var freno := FrenoAnteriore.new()
 		if nome == "nuovi":
-			freno.monta("nuovo", "nuova")
+			freno.monta("nuovo", "nuova", "nuova", sinistra)
 		else:
-			freno.monta("usurato", "usurata", "usata")
-		freno.basis = Basis(Vector3.DOWN, Vector3.BACK, Vector3.LEFT)  # in piedi come sull'auto: alto = +Y, ruota verso chi guarda
+			freno.monta("usurato", "usurata", "usata", sinistra)
+		freno.a_terra = 1.0
+		# In piedi come sull'auto: alto = +Y, ruota verso chi guarda. A sinistra il davanti sta dall'altra parte.
+		freno.basis = Basis(Vector3.DOWN, Vector3.BACK, Vector3.RIGHT if sinistra else Vector3.LEFT)
 		contenuto = freno
 		passo = 0
 	elif vista == "banco":
 		var gamba := GambaMolleggiata.new()
-		gamba.monta(nome == "usurati")
+		gamba.monta(nome == "usurati", sinistra)
+		if sinistra:
+			gamba.scale.z = -1.0
 		contenuto = gamba
 		passo = 0
 	else:
-		contenuto = parte.modello(nome)
+		contenuto = parte.modello(nome, sinistra and parte.ha_lato())
+		if sinistra and parte.ha_lato():
+			contenuto.scale.z *= -1.0
 		var prova: Dictionary = parte.dati.get("ispezione", parte.dati.get("controllo"))
 		%Azione.text = prova.get("azione", "Misura con il %s" % prova.get("strumento", ""))
 		esito.text = prova.invito
 	$Supporto.add_child(contenuto)
+	_solidi_chiusi()
 	_centra()
 	if _passi():
 		_mostra_passo()
+
+
+## I modelli arrivano a doppia faccia: nel gruppo specchiato la luce verrebbe rovesciata. Sono solidi chiusi, basta la faccia esterna.
+func _solidi_chiusi() -> void:
+	for m: MeshInstance3D in contenuto.find_children("*", "MeshInstance3D", true, false) + ([contenuto] if contenuto is MeshInstance3D else []):
+		for i in m.mesh.get_surface_count():
+			var mat := m.mesh.surface_get_material(i) as BaseMaterial3D
+			if mat:
+				mat.cull_mode = BaseMaterial3D.CULL_BACK
 
 
 func _mostra_passo() -> void:
@@ -244,6 +321,10 @@ func _azione() -> void:
 			var va: bool = p[2] == 1.0
 			create_tween().set_trans(Tween.TRANS_CUBIC).tween_method(_allontana, distanza, distanza * (1.35 if va else 1 / 1.35), 0.9)
 			create_tween().set_trans(Tween.TRANS_CUBIC).tween_property(perno, "position:y", ALZATA if va else 0.0, 0.9)
+		if p[1] == "testina_tolta":  # dalla gamba si scende a braccio e sterzo
+			var giu: bool = p[2] == 1.0
+			create_tween().set_trans(Tween.TRANS_CUBIC).tween_property(perno, "position:y", -0.02 if giu else ALZATA, 0.9)
+			create_tween().set_trans(Tween.TRANS_CUBIC).tween_method(_allontana, distanza, distanza * (0.75 if giu else 1 / 0.75), 0.9)
 		if p[1] == "supporto_tolto":  # arretra per tenere tutto nell'inquadratura
 			create_tween().set_trans(Tween.TRANS_CUBIC).tween_method(_allontana, distanza, distanza * (1.25 if p[2] == 1.0 else 1 / 1.25), 0.9)
 		passo = (passo + 1) % _passi().size()
@@ -271,7 +352,7 @@ func _pulsante(testo: String) -> Button:
 	var b := Button.new()
 	b.text = testo
 	b.toggle_mode = true
-	b.custom_minimum_size.y = 32
+	b.custom_minimum_size.y = 28
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.add_theme_font_size_override("font_size", 14)
 	return b
@@ -287,7 +368,7 @@ func _centra() -> void:
 	var tutto := AABB()
 	var primo := true
 	for m: MeshInstance3D in contenuto.find_children("*", "MeshInstance3D", true, false) + ([contenuto] if contenuto is MeshInstance3D else []):
-		if m.get_parent() is Skeleton3D or "ruota" in contenuto and [contenuto.ruota, contenuto.gamba, contenuto.attacco].any(func(n): return n.is_ancestor_of(m)):
+		if m.get_parent() is Skeleton3D or "ruota" in contenuto and [contenuto.ruota, contenuto.gamba, contenuto.attacco, contenuto.avantreno, contenuto.terra].any(func(n): return n.is_ancestor_of(m)):
 			continue  # tubo, ruota e ammortizzatore non devono spostare il centro: conta il freno
 		var a := contenuto.global_transform.affine_inverse() * m.global_transform * m.get_aabb()
 		tutto = a if primo else tutto.merge(a)
@@ -337,6 +418,12 @@ func _foto_da_riga_di_comando() -> void:
 			var g := a.trim_prefix("--angolo=").split_floats(",")
 			rotazione = Vector2(g[0], g[1])
 			_aggiorna_camera()
+		elif a == "--sinistra":
+			scegli_lato(true)
+		elif a.begins_with("--passi="):  # avanza di piu' passi
+			for i in int(a.trim_prefix("--passi=")):
+				_azione()
+				await get_tree().create_timer(1.1).timeout
 		elif a == "--azione":
 			_azione()
 			if _passi():

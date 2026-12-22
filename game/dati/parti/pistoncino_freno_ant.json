@@ -3,7 +3,7 @@
   "nome": "Pistoncino pinza anteriore",
   "gruppo": "freni_anteriori",
   "veicolo": "Fiat Panda (169) 1.2 8v",
-  "lato": "sinistro (il destro e' speculare)",
+  "lato": "uguale a destra e a sinistra",
   "quantita_per_auto": 2,
   "codici": {"oem": [], "equivalenti": []},
   "materiale": {"nome": "acciaio cromato", "densita_kg_m3": 7850},

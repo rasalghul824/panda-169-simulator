@@ -24,9 +24,11 @@
     "spessore_linguetta": {"valore": 30.0, "unita": "mm", "stato": "da_foto", "fonte": "guida_cuscinetto", "nota": "Circa 32 mm nella foto della morsa (passo 41), prendendo a scala il cuscinetto."},
     "diametro_foro_bulloni": {"valore": 10.2, "unita": "mm", "stato": "stimato", "nota": "Per bulloni M10."},
     "braccio_sterzo": {"valore": 125.0, "unita": "mm", "stato": "da_foto", "fonte": "guida_cuscinetto", "nota": "Dall'asse ruota al foro della testina, all'indietro, con circa 15 mm di incertezza (passo 38)."},
-    "diametro_foro_testina": {"valore": 12.0, "unita": "mm", "stato": "stimato", "nota": "Diametro minore del foro conico. Dado chiave 17, quindi filetto probabile M10."},
+    "diametro_foro_testina": {"valore": 11.4, "unita": "mm", "stato": "catalogo", "fonte": "testina", "nota": "Lato stretto del foro conico, come il perno della testina (11,2-11,5 mm). Prima era stimato 12."},
+    "conicita_testina": {"valore": 6, "unita": "", "stato": "catalogo", "fonte": "testina_moog", "nota": "Conicita' 1/6, come la testina. Prima il foro era 1/10."},
     "distanza_testa_sferica": {"valore": 82.0, "unita": "mm", "stato": "da_foto", "fonte": "guida_cuscinetto", "nota": "Dall'asse ruota al centro del morsetto, in basso: 78 e 83 mm in due foto."},
-    "diametro_testa_sferica": {"valore": 16.0, "unita": "mm", "stato": "stimato", "nota": "Perno della testa sferica nel morsetto. Da misurare."},
+    "diametro_testa_sferica": {"valore": 15.0, "unita": "mm", "stato": "catalogo", "fonte": "braccio", "nota": "Perno della testa sferica nel morsetto. Prima era stimato 16."},
+    "distanza_vite_sensore": {"valore": 17.0, "unita": "mm", "stato": "stimato", "nota": "Dalla finestra al foro M6 della vite del sensore. Da misurare."},
     "diametro_foro_sensore": {"valore": 7.0, "unita": "mm", "stato": "da_foto", "fonte": "guida_cuscinetto", "nota": "Finestra da cui il sensore ABS legge l'anello magnetico del cuscinetto: 6-7 mm in foto."}
   },
   "varianti": {
@@ -46,8 +48,11 @@
     "testina_sterzo": {"valore": 40, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_cuscinetto", "nota": "Dado chiave 17."},
     "sensore_abs": {"valore": 7, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_cuscinetto", "nota": "Esagono incassato 5. Un'altra guida riporta 4 Nm."}
   },
-  "montaggio": {"origine": "asse ruota, faccia interna del disco nuovo", "lato_ruota": "+Y", "alto_godot": "-X", "avanti_godot": "-Z", "smontare_prima": ["disco_freno_ant", "bullone_montante_ant"], "nota": "Per toglierlo davvero servono anche dado della semiasse, testina e testa sferica, ancora da modellare."},
+  "montaggio": {"origine": "asse ruota, faccia interna del disco nuovo", "lato_ruota": "+Y", "alto_godot": "-X", "avanti_godot": "-Z", "smontare_prima": ["disco_freno_ant", "dado_semiasse_ant", "sensore_abs_ant", "bullone_montante_ant", "testina_sterzo_ant", "bullone_sfera_ant"]},
   "fonti": {
+    "braccio": "https://www.autodoc.de/talosa/9683970",
+    "testina": "https://www.pezzidiricambio24.it/ricambios/testine-sterzo/fiat/panda-169",
+    "testina_moog": "https://www.motordoctor.it/testine-sterzo/fiat/panda",
     "guida_cuscinetto": "https://club.autodoc.co.uk/manuals/how-to-change-front-wheel-bearing-on-fiat-panda-169-replacement-guide-10248",
     "guida_ammortizzatore": "https://club.auto-doc.it/manuals/come-cambiare-ammortizzatore-a-molla-della-parte-anteriore-su-fiat-panda-169-guida-alla-sostituzione-10124",
     "skf": "https://www.autodoc.de/autoteile/radnabe-10678/fiat/panda/panda-169/17628-1-2"

@@ -1,0 +1,32 @@
+{
+  "id": "tirante_sterzo_ant",
+  "nome": "Tirante dello sterzo",
+  "gruppo": "sospensione_anteriore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_filetto": {"valore": 12.0, "unita": "mm", "stato": "catalogo", "fonte": "espertoautoricambi", "nota": "M12x1,5, come la testina."},
+    "passo_filetto": {"valore": 1.5, "unita": "mm", "stato": "catalogo", "fonte": "espertoautoricambi"},
+    "lunghezza": {"valore": 198.0, "unita": "mm", "stato": "stimato", "nota": "Dalla punta filettata al centro dello snodo interno: scelta perche' il tirante resti parallelo al braccio."},
+    "diametro_asta": {"valore": 14.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "lunghezza_filetto": {"valore": 70.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_snodo": {"valore": 32.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare. Cuffia della scatola sterzo non modellata."},
+    "chiave_controdado": {"valore": 19.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/tirante_sterzo_ant_nuovo.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda il filetto dove si avvita la testina.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Filetto pulito, dritto. Il controdado blocca la testina: prima di svitarla segna la posizione, decide la convergenza"}
+  },
+  "mostra": [["Filetto", "diametro_filetto"], ["Asta", "diametro_asta"]],
+  "serraggi": {},
+  "montaggio": {"origine": "punta filettata", "asse_godot": "+Y verso la ruota"},
+  "fonti": {
+    "espertoautoricambi": "https://www.espertoautoricambi.it/ricambi-online/testine-sterzo/fiat-panda/panda-169"
+  }
+}

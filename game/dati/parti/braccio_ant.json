@@ -1,0 +1,50 @@
+{
+  "id": "braccio_ant",
+  "nome": "Braccio oscillante anteriore",
+  "gruppo": "sospensione_anteriore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "lato": "destro (il sinistro e' speculare)",
+  "quantita_per_auto": 2,
+  "codici": {"oem": ["51857134"], "equivalenti": ["Ridex 273C0105", "Febi 40681", "Monroe L15534"]},
+  "codici_sinistro": {"oem": [], "equivalenti": ["Febi 40680", "Monroe L15533"]},
+  "materiale": {"nome": "ghisa sferoidale, perno in acciaio", "densita_kg_m3": 7100},
+  "massa_catalogo_kg": [3.0, 3.4],
+  "massa_catalogo_nota": "Monroe 3,0-3,2 kg, Febi 3,4 con bulloni.",
+  "quote": {
+    "lunghezza": {"valore": 316.0, "unita": "mm", "stato": "da_confermare", "fonte": "stark", "nota": "316 mm a catalogo, senza dire tra quali punti: attribuita alla distanza tra testa sferica e asse delle boccole."},
+    "interasse_boccole": {"valore": 270.0, "unita": "mm", "stato": "catalogo", "fonte": "skf", "nota": "Distanza foro 1 / foro 2."},
+    "diametro_perno": {"valore": 15.0, "unita": "mm", "stato": "catalogo", "fonte": "stark", "nota": "Calibro del perno della testa sferica. Prima, nel montante, era stimato 16."},
+    "diametro_foro_anteriore": {"valore": 12.2, "unita": "mm", "stato": "catalogo", "fonte": "stark"},
+    "diametro_foro_posteriore": {"valore": 14.2, "unita": "mm", "stato": "catalogo", "fonte": "stark"},
+    "lunghezza_boccola": {"valore": 51.8, "unita": "mm", "stato": "catalogo", "fonte": "autoparti", "nota": "Canotto interno. La posteriore e' ipotizzata uguale."},
+    "diametro_boccola_anteriore": {"valore": 35.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_boccola_posteriore": {"valore": 44.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare. Anche il verso dell'asse, parallelo all'anteriore, e' un'ipotesi."},
+    "diametro_scodella": {"valore": 48.0, "unita": "mm", "stato": "stimato", "nota": "Alloggiamento della sfera. Da misurare."},
+    "diametro_sfera": {"valore": 27.0, "unita": "mm", "stato": "stimato", "nota": "Non visibile: valore tipico."},
+    "altezza_bordo": {"valore": 25.0, "unita": "mm", "stato": "da_foto", "fonte": "guida_braccio", "nota": "Bordi rialzati della fusione (passo 7), in proporzione."},
+    "spessore_anima": {"valore": 6.0, "unita": "mm", "stato": "stimato", "nota": "Scelto per dare il peso di catalogo."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/braccio_ant_nuovo.glb"},
+    "usurato": {"etichetta": "Usurato", "modello": "res://modelli/braccio_ant_usurato.glb"}
+  },
+  "ispezione": {
+    "invito": "Fai leva tra braccio e montante, poi guarda cuffia e boccole.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Sfera dura da muovere e senza gioco, boccole intere"},
+    "usurato": {"esito": 2, "testo": "Cuffia tagliata e sfera con gioco: se esce, la ruota si piega sotto l'auto. Qui la sfera non si cambia da sola: braccio nuovo, meglio in coppia"}
+  },
+  "mostra": [["Lunghezza", "lunghezza"], ["Interasse boccole", "interasse_boccole"], ["Perno sfera", "diametro_perno"], ["Foro anteriore", "diametro_foro_anteriore"]],
+  "serraggi": {
+    "testa_sferica": {"valore": 32, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_braccio", "nota": "Bullone del morsetto, chiavi 13 e 16."},
+    "braccio_telaio": {"valore": 120, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_braccio", "nota": "Davanti e dietro, chiave 18, col braccio sollevato nella posizione di marcia."}
+  },
+  "montaggio": {"origine": "centro della sfera, braccio orizzontale", "alto_godot": "-X", "lato_ruota_godot": "+Y", "avanti_godot": "-Z"},
+  "fonti": {
+    "stark": "https://www.autodoc.de/talosa/9683970",
+    "skf": "https://www.auto-doc.it/skf/13663817",
+    "autoparti": "https://www.autoparti.it/silent-block/fiat/panda-169",
+    "oem": "https://www.ebay.de/itm/177196289250",
+    "guida_braccio": "https://club.auto-doc.it/manuals/come-cambiare-braccio-inferiore-anteriore-su-fiat-panda-169-guida-alla-sostituzione-10250"
+  }
+}

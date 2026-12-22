@@ -16,8 +16,8 @@ var _scheletro := Skeleton3D.new()
 var _mesh := MeshInstance3D.new()
 
 
-func prepara(parte: Parte, variante: String) -> void:
-	_s0 = 40.0
+func prepara(parte: Parte, variante: String, rigido := 40.0) -> void:
+	_s0 = rigido
 	_g = parte.quota("posizione_gommino")
 	_s1 = parte.quota("fine_guaina")
 	_lunghezza = parte.quota("lunghezza")
@@ -50,7 +50,7 @@ func prepara(parte: Parte, variante: String) -> void:
 
 
 ## Tutto in mm. a, da = punta del maschio e verso d'uscita; g, dg = centro del gommino; b, db = punta della femmina.
-func piega(a: Vector3, da: Vector3, g: Vector3, dg: Vector3, b: Vector3, db: Vector3) -> void:
+func piega(a: Vector3, da: Vector3, g: Vector3, dg: Vector3, b: Vector3, db: Vector3, verso_x := Vector3.ZERO) -> void:
 	var l1 := _g - MEZZO_GOMMINO - _s0
 	var l2 := _s1 - _g - MEZZO_GOMMINO
 	var p1 := a + da * _s0
@@ -73,7 +73,7 @@ func piega(a: Vector3, da: Vector3, g: Vector3, dg: Vector3, b: Vector3, db: Vec
 			punti.append(c2.sample_baked(s - _g - MEZZO_GOMMINO))
 		else:
 			punti.append(b - db * (_lunghezza - s))
-	_posa()
+	_posa(verso_x)
 
 
 ## Curva dolce tra due estremi con la lunghezza richiesta: si allargano le tangenti finche' non torna.
@@ -94,7 +94,8 @@ func _curva(p: Vector3, dp: Vector3, q: Vector3, dq: Vector3, lungo: float) -> C
 	return c
 
 
-func _posa() -> void:
+## verso_x: direzione del fianco +X del modello al primo osso; serve ai pezzi che non sono di rivoluzione.
+func _posa(verso_x: Vector3) -> void:
 	var n := punti.size()
 	var x := Vector3.ZERO
 	var prima := Vector3.ZERO
@@ -102,7 +103,7 @@ func _posa() -> void:
 	for i in n:
 		var y := (punti[mini(i + 1, n - 1)] - punti[maxi(i - 1, 0)]).normalized()
 		if i == 0:
-			x = y.cross(Vector3.UP if absf(y.y) < 0.9 else Vector3.RIGHT).normalized()
+			x = verso_x if verso_x else y.cross(Vector3.UP if absf(y.y) < 0.9 else Vector3.RIGHT).normalized()
 		else:
 			x = Quaternion(prima, y) * x  # nessuna torsione lungo il tubo
 			x = (x - y * x.dot(y)).normalized()

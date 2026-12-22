@@ -1,0 +1,41 @@
+{
+  "id": "bielletta_ant",
+  "nome": "Bielletta barra stabilizzatrice",
+  "gruppo": "sospensione_anteriore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": ["51856872"], "equivalenti": ["Febi 27433", "Ridex 3229S0018", "Moog FI-LS-3830"]},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "massa_catalogo_kg": [0.395, 0.42],
+  "quote": {
+    "lunghezza": {"valore": 313.0, "unita": "mm", "stato": "catalogo", "fonte": "ridex", "nota": "Tra 311 e 315 mm secondo il marchio."},
+    "diametro_asta": {"valore": 9.0, "unita": "mm", "stato": "catalogo", "fonte": "moog"},
+    "ingombro_perno": {"valore": 64.0, "unita": "mm", "stato": "catalogo", "fonte": "febi", "nota": "Spessore: dal fondo della scodella alla punta del perno."},
+    "lunghezza_filetto": {"valore": 25.0, "unita": "mm", "stato": "catalogo", "fonte": "febi"},
+    "diametro_filetto": {"valore": 10.0, "unita": "mm", "stato": "catalogo", "fonte": "moog", "nota": "M10x1,25"},
+    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "catalogo", "fonte": "moog"},
+    "diametro_scodella": {"valore": 28.0, "unita": "mm", "stato": "da_foto", "fonte": "guida_bielletta", "nota": "In proporzione al tubo da 45 mm (passo 8)."},
+    "chiave_esagonale": {"valore": 6.0, "unita": "mm", "stato": "catalogo", "fonte": "guida_bielletta"}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/bielletta_ant_nuova.glb"},
+    "usurata": {"etichetta": "Con gioco", "modello": "res://modelli/bielletta_ant_usurata.glb"}
+  },
+  "ispezione": {
+    "invito": "Prendila in mano e muovila: gli snodi devono opporre resistenza.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Snodi duri e senza gioco"},
+    "usurata": {"esito": 2, "testo": "Snodo lasco: è il classico rumore secco sulle buche piccole. Si cambiano in coppia"}
+  },
+  "mostra": [["Lunghezza", "lunghezza"], ["Asta", "diametro_asta"], ["Filetto", "diametro_filetto"]],
+  "serraggi": {
+    "tirante_barra": {"valore": 23, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_bielletta", "nota": "Perno fermo con l'esagono incassato da 6."}
+  },
+  "montaggio": {"origine": "centro dello snodo alto", "basso_godot": "-Y", "nota": "Alcuni allestimenti base non hanno la barra: controllare dal telaio."},
+  "fonti": {
+    "febi": "https://www.auto-doc.it/febi-bilstein/12829161",
+    "ridex": "https://www.autoparti.it/ridex-plus/18357286",
+    "moog": "https://www.auto-doc.it/moog/7026267",
+    "guida_bielletta": "https://club.auto-doc.it/manuals/come-cambiare-biellette-barra-stabilizzatrice-della-parte-anteriore-su-fiat-panda-169-guida-alla-sostituzione-10106"
+  }
+}

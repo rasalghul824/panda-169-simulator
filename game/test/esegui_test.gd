@@ -53,6 +53,12 @@ func _esegui() -> void:
 			["scodellino_duomo_ant", Vector3(72, 0, 72), 1], ["duomo_ant", Vector3(180, 0, 180), 1]]:
 		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
 	_prova_banco()
+	for m in [["semiasse_ant", Vector3(0, 827, 0), 5], ["dado_semiasse_ant", Vector3(0, 18, 32), 1], ["braccio_ant", Vector3.ZERO, 5], ["bullone_sfera_ant", Vector3(0, 49, 0), 1], ["dado_sfera_ant", Vector3(0, 9, 0), 1],
+			["bullone_braccio_ant", Vector3(0, 82, 0), 1], ["bullone_braccio_ant_post", Vector3(0, 83, 0), 1], ["testina_sterzo_ant", Vector3.ZERO, 3], ["dado_testina_ant", Vector3(0, 10, 0), 1], ["tirante_sterzo_ant", Vector3(0, 260, 32), 3],
+			["bielletta_ant", Vector3.ZERO, 4], ["dado_bielletta_ant", Vector3(0, 9, 0), 1], ["barra_stabilizzatrice_ant", Vector3.ZERO, 3], ["vite_sensore_ant", Vector3(0, 24, 0), 1], ["culla_ant", Vector3.ZERO, 1]]:
+		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
+	_prova_a_terra()
+	_prova_lato_sinistro()
 
 	var E := Diagnosi.Esito
 	var d := func(mm): return Diagnosi.usura(mm, 11.0, 9.2)
@@ -104,6 +110,9 @@ func _esegui() -> void:
 			["molla_ant", 0, "compressore", "compressa"], ["molla_ant", 1, "spira bassa", "entrambe"], ["supporto_ammortizzatore_ant", 1, "crepata", "cuscinetto"], ["cuscinetto_ammortizzatore_ant", 1, "scatti", "sterzo duro"],
 			["piattello_superiore_ant", 1, "spazzola", "deformato"], ["tampone_ant", 1, "metallo", "cuffia"], ["cuffia_ammortizzatore_ant", 1, "riga lo stelo", "tenuta"], ["dado_stelo_ant", 0, "PERICOLO", "compressore"],
 			["dado_duomo_ant", 0, "scocca", "manuale"], ["scodellino_duomo_ant", 0, "acqua", "gamba"], ["duomo_ant", 0, "crepe", "carrozziere"],
+			["semiasse_ant", 1, "grasso", "giunto"], ["dado_semiasse_ant", 0, "185 Nm", "manuale"], ["dado_semiasse_ant", 1, "raddrizza", "nuovo"], ["braccio_ant", 1, "gioco", "coppia"], ["bullone_sfera_ant", 0, "32 Nm", "manuale"], ["dado_sfera_ant", 0, "13", "32 Nm"],
+			["bullone_braccio_ant", 0, "120 Nm", "posizione di marcia"], ["bullone_braccio_ant_post", 0, "120 Nm", "posizione di marcia"], ["culla_ant", 0, "ipotizzata", "tratto"], ["bielletta_ant", 1, "buche", "coppia"], ["dado_bielletta_ant", 0, "23 Nm", "esagono"],
+			["barra_stabilizzatrice_ant", 0, "curva", "Gommini"], ["testina_sterzo_ant", 1, "gioco", "convergenza"], ["dado_testina_ant", 0, "40 Nm", "manuale"], ["tirante_sterzo_ant", 0, "Filetto", "convergenza"], ["sensore_abs_ant", 1, "spia ABS", "cuscinetto"], ["vite_sensore_ant", 0, "Poca coppia", "manuale"],
 			["vite_spina_disco_ant", 0, "guida", "allineati"], ["vite_disco_ant", 0, "bulloni", "Poca coppia"], ["raccordo_tubo_freno_ant", 1, "chiave per raccordi", "Sbloccante"]]:
 		_premi_vista(visore, caso[0])
 		visore.get_node("%Varianti").get_child(caso[1]).pressed.emit()
@@ -111,22 +120,37 @@ func _esegui() -> void:
 		verifica(caso[2] in visore.esito.text and caso[3] in visore.esito.text, "pulsanti: %s, stato %d" % [caso[0], caso[1]])
 	_premi_vista(visore, "montati")
 	# Ordine reale: ogni pezzo si toglie solo dopo quelli che lo bloccano, e si rimonta al contrario.
-	var ordine := ["bulloni_tolti", "ruota_tolta", "coppiglia_tolta", "perno_tolto", "apertura", "scostamento", "viti_tolte", "tubo_sganciato", "supporto_tolto", "viti_disco_tolte", "disco_tolto",
-			"bulloni_montante_tolti", "dado_duomo_tolto", "ammortizzatore_tolto"]
+	verifica(is_equal_approx(visore.contenuto.a_terra, 1.0) and "Auto a terra" in visore.esito.text, "si comincia con l'auto a terra")
+	var ordine := ["dado_semiasse_allentato", "a_terra", "bulloni_tolti", "ruota_tolta", "coppiglia_tolta", "perno_tolto", "apertura", "scostamento", "viti_tolte", "tubo_sganciato", "supporto_tolto", "viti_disco_tolte", "disco_tolto",
+			"sensore_tolto", "bielletta_tolta", "bulloni_montante_tolti", "dado_duomo_tolto", "ammortizzatore_tolto", "testina_tolta", "dado_semiasse_tolto", "bullone_sfera_tolto", "montante_tolto"]
+	verifica(visore.PASSI.size() == ordine.size() * 2, "ogni passo ha il suo contrario")
 	for giro in [[ordine, 1.0], [ordine.duplicate(), 0.0]]:
 		if giro[1] == 0.0:
 			giro[0].reverse()
 		for proprieta in giro[0]:
 			visore.get_node("%Azione").pressed.emit()
 			await create_timer(1.1).timeout
-			verifica(is_equal_approx(visore.contenuto.get(proprieta), giro[1]), "sequenza: %s = %s" % [proprieta, giro[1]])
-	verifica("Ruota montata" in visore.esito.text and visore.contenuto.ruota.visible, "sequenza: a fine giro la ruota e' di nuovo montata")
+			var atteso: float = 1.0 - giro[1] if proprieta == "a_terra" else giro[1]
+			verifica(is_equal_approx(visore.contenuto.get(proprieta), atteso), "sequenza: %s = %s" % [proprieta, atteso])
+	verifica("Auto a terra" in visore.esito.text and visore.contenuto.ruota.visible and visore.contenuto.corpo.visible, "sequenza: a fine giro la ruota e' di nuovo montata e a terra")
+	verifica(absf(visore.perno.position.y) < 0.001, "la camera torna all'altezza iniziale")
 	verifica(is_equal_approx(visore.distanza, 0.76 * visore.LONTANO), "la camera torna alla distanza iniziale")
-	visore.get_node("%Azione").pressed.emit()
-	await create_timer(1.1).timeout
-	visore.get_node("%Azione").pressed.emit()
-	await create_timer(1.1).timeout
+	for i in 4:
+		visore.get_node("%Azione").pressed.emit()
+		await create_timer(1.1).timeout
 	verifica("2,4 mm" in visore.esito.text and not visore.contenuto.ruota.visible, "tolta la ruota mostra la sporgenza del pistoncino")
+
+	# Codici del ricambio: ogni lato ha i suoi.
+	for lato in [[false, "77364842"], [true, "77364841"]]:
+		visore.scegli_lato(lato[0])
+		_premi_vista(visore, "pinza_freno_ant")
+		verifica(lato[1] in visore.get_node("%Info").text and visore.lati.visible, "pinza %s: codice %s" % ["sinistra" if lato[0] else "destra", lato[1]])
+		verifica(signf(visore.contenuto.global_basis.determinant()) == (-1.0 if lato[0] else 1.0), "  modello %s" % ("specchiato" if lato[0] else "diritto"))
+	_premi_vista(visore, "disco_freno_ant")
+	verifica(not visore.lati.visible and visore.contenuto.global_basis.determinant() > 0, "il disco e' uguale sui due lati: niente scelta")
+	_premi_vista(visore, "montati")
+	verifica(visore.contenuto.global_basis.determinant() < 0 and visore.contenuto.mano == -1.0, "montati: gruppo sinistro")
+	visore.scegli_lato(false)
 
 	_premi_vista(visore, "banco")
 	verifica("PERICOLO" in visore.esito.text and "N, come" in visore.esito.text, "banco: il primo passo avverte del pericolo")
@@ -138,6 +162,7 @@ func _esegui() -> void:
 			visore.get_node("%Azione").pressed.emit()
 			await create_timer(1.1).timeout
 			verifica(is_equal_approx(visore.contenuto.get(proprieta), giro[1]), "banco: %s = %s" % [proprieta, giro[1]])
+	await _prova_pannello(visore)
 	var visti := {}
 	for g in visore.GRUPPI:
 		for id in visore.GRUPPI[g]:
@@ -146,6 +171,137 @@ func _esegui() -> void:
 
 	print("Godot: %d prove, %d errori" % [prove, errori])
 	quit(1 if errori else 0)
+
+
+## Tutto il testo deve stare nello schermo, in ogni vista, stato e passo.
+func _prova_pannello(visore: Node) -> void:
+	var fuori := []
+	var pannello := visore.get_node("UI/Pannello") as Control
+	for id in visore.PEZZI:
+		_premi_vista(visore, id)
+		if visore._passi():
+			for i in visore._passi().size():
+				visore.passo = i
+				visore._mostra_passo()
+				pannello.reset_size()
+				await process_frame
+				if pannello.position.y + pannello.get_combined_minimum_size().y > 720.0:
+					fuori.append([id, i])
+			continue
+		for b in visore.get_node("%Varianti").get_children():
+			b.pressed.emit()
+			visore.get_node("%Azione").pressed.emit()
+			await process_frame
+			await process_frame
+			if pannello.position.y + pannello.get_combined_minimum_size().y > 720.0:
+				fuori.append([id, b.text, pannello.get_combined_minimum_size().y])
+	verifica(fuori.is_empty(), "il testo del pannello sta sempre nello schermo %s" % [fuori])
+
+
+## Auto a terra: la scocca scende, le lunghezze restano vere, tubo e cavo non tirano e non toccano.
+func _prova_a_terra() -> void:
+	for usato in [false, true]:
+		var f := FrenoAnteriore.new()
+		root.add_child(f)
+		f.monta("usurato" if usato else "nuovo", "usurata" if usato else "nuova", "usata" if usato else "nuova")
+		var a := f.avantreno
+		var chi := "a terra, %s: " % ("usurati" if usato else "nuovi")
+		var peggio := {"bielletta": 0.0, "plunge": 0.0, "tubo": 0.0, "cavo": 0.0, "raggio": INF, "raggio_tubo": INF}
+		var urti := {}
+		for i in 9:
+			f.a_terra = i / 8.0
+			peggio.bielletta = maxf(peggio.bielletta, absf(a.bielletta_reale - 313.0))
+			peggio.plunge = maxf(peggio.plunge, a.plunge)
+			peggio.tubo = maxf(peggio.tubo, f.flessibile.tensione)
+			peggio.cavo = maxf(peggio.cavo, a.cavo.tensione)
+			peggio.raggio = minf(peggio.raggio, a.cavo.raggio_minimo())
+			peggio.raggio_tubo = minf(peggio.raggio_tubo, f.flessibile.raggio_minimo())
+			for n: Node3D in [f.get_node("Montante"), f.gamba, f.attacco, f.ruota.get_node("Cerchio"), f.ruota.get_node("Pneumatico")]:
+				if _tocca(f.flessibile, n):
+					urti["tubo " + n.name] = i
+				if _cavo_tocca(a.cavo, n):
+					urti["cavo " + n.name] = i
+			for n in a.nodi:
+				if n.begins_with("semiasse gomma"):
+					continue
+				if _tocca(f.flessibile, a.nodi[n]):
+					urti["tubo " + n] = i
+				if n != "vite sensore" and _cavo_tocca(a.cavo, a.nodi[n]):
+					urti["cavo " + n] = i
+		verifica(peggio.bielletta < 0.05, chi + "la bielletta resta lunga 313 mm")
+		verifica(peggio.plunge < 12.0, chi + "il giunto lato cambio scorre di %.1f mm" % peggio.plunge)
+		verifica(absf(a.inclinazione + 0.80) < 0.03, chi + "la scocca si inclina di %.2f gradi, come in tests/avantreno.py" % a.inclinazione)
+		verifica(peggio.tubo < 0.95 and peggio.raggio_tubo >= f.tubo.quota("raggio_minimo_curva"), chi + "tubo freno mai teso (%.2f), curva %.0f mm" % [peggio.tubo, peggio.raggio_tubo])
+		verifica(peggio.cavo < 0.95 and peggio.raggio >= 20.0, chi + "cavo ABS mai teso (%.2f), curva %.0f mm" % [peggio.cavo, peggio.raggio])
+		verifica(urti.is_empty(), chi + "tubo e cavo non toccano nulla %s" % urti)
+		var m := f.gamba
+		verifica(absf(m.lunghezza_molla() - 225.5) < 0.1 and (usato or absf(_alta(m) - 225.5) < 0.4), chi + "molla compressa a %.1f mm" % _alta(m))
+		verifica(m.spinta() > 2000 and m.spinta() < 2300, chi + "la molla spinge %.0f N" % m.spinta())
+		verifica(absf(m.stelo.position.y + 0.039) < 0.00001 and m.pezzi.Cuffia.scale.y < 0.95, chi + "stelo rientrato, cuffia chiusa")
+		var fondo: float = (m.pezzi.Cuffia.transform * _mesh(m.pezzi.Cuffia).get_aabb()).position.y
+		verifica(fondo > m.appoggio + 0.007, chi + "la cuffia non attraversa il piattello")
+		f.a_terra = 0.0
+		verifica(a.scocca.is_equal_approx(Transform3D()) and m.pezzi.Cuffia.scale.y == 1.0, chi + "rialzata, tutto torna in sede")
+		# Smontaggio: il cavo non deve impigliarsi.
+		urti.clear()
+		f.ruota_tolta = 1.0
+		for i in 41:
+			var t := i / 10.0
+			f.sensore_tolto = clampf(t, 0, 1)
+			f.bielletta_tolta = clampf(t - 1, 0, 1)
+			f.ammortizzatore_tolto = clampf(t - 2, 0, 1)
+			f.montante_tolto = clampf(t - 3, 0, 1)
+			f.testina_tolta = 1.0 if t > 3 else 0.0
+			for n: Node3D in [f.get_node("Montante"), f.get_node("Mozzo"), a.nodi["bielletta vernice"], a.nodi["testina fusione"], a.nodi["semiasse giunto"]] + ([f.gamba] if f.gamba.visible else []):
+				if _cavo_tocca(a.cavo, n):
+					urti[n.name] = urti.get(n.name, []) + [i]
+			peggio.bielletta = maxf(peggio.bielletta, absf(a.bielletta_reale - 313.0))
+			peggio.cavo = maxf(peggio.cavo, a.cavo.tensione)
+		verifica(urti.is_empty() and peggio.cavo < 0.97, chi + "il cavo segue lo smontaggio senza toccare %s, tensione %.2f" % [urti, peggio.cavo])
+		verifica(peggio.bielletta < 0.05, chi + "la bielletta staccata non si allunga")
+		verifica(f.get_node("Mozzo").position.y > 0.25 and not f.corpo.visible, chi + "montante fuori dalla semiasse, disco sul banco")
+		f.free()
+
+
+## Il gruppo sinistro e' specchiato, ma viti e molla no: svitare resta antiorario e le spire girano dallo stesso verso.
+func _prova_lato_sinistro() -> void:
+	var segni := []
+	var lunghezze := []
+	for sinistra in [false, true]:
+		var f := FrenoAnteriore.new()
+		f.monta("nuovo", "nuova", "nuova", sinistra)
+		f.basis = Basis(Vector3.DOWN, Vector3.BACK, Vector3.RIGHT if sinistra else Vector3.LEFT)
+		root.add_child(f)
+		var verso := []
+		for p in [["viti_tolte", f.viti[0]], ["bulloni_tolti", f.bulloni[0]], ["viti_disco_tolte", f.viti_disco[0]], ["bulloni_montante_tolti", f.dadi_montante[0]], ["dado_duomo_tolto", f.attacco.get_node("Dado")],
+				["dado_semiasse_allentato", f.avantreno.nodi["dado semiasse"]], ["sensore_tolto", f.avantreno.nodi["vite sensore"]], ["bielletta_tolta", f.avantreno.nodi["dado bielletta alto"]],
+				["testina_tolta", f.avantreno.nodi["dado testina"]], ["bullone_sfera_tolto", f.avantreno.nodi["dado sfera"]]]:
+			var n: Node3D = p[1]
+			var prima := n.global_basis.orthonormalized()
+			f.set(p[0], 0.004)
+			var giro := (n.global_basis.orthonormalized() * prima.inverse()).get_rotation_quaternion()
+			f.set(p[0], 0.0)
+			verso.append(signf(Vector3(giro.x, giro.y, giro.z).dot(n.global_basis.y)))
+		segni.append(verso)
+		verifica(f.gamba.pezzi.Molla.global_basis.determinant() > 0, "molla %s: non specchiata, e' lo stesso ricambio" % ("sinistra" if sinistra else "destra"))
+		var s: Array = f.avantreno.nodi.keys().filter(func(k): return k in ["semiasse giunto", "semiasse interno"]).map(func(k): return f.avantreno.nodi[k].transform * _mesh(f.avantreno.nodi[k]).get_aabb())
+		lunghezze.append((s[0].merge(s[1]) as AABB).size.y * 1000.0)
+		f.free()
+	verifica(not 0.0 in segni[0] and segni[0] == segni[1], "sinistra: ogni vite si svita nello stesso verso della destra %s %s" % segni)
+	verifica(lunghezze[0] > 820 and lunghezze[0] < 830 and lunghezze[1] > 588 and lunghezze[1] < 600, "semiassi montate: destra %.0f mm, sinistra %.0f mm" % lunghezze)
+
+
+## Cavo ABS contro una mesh, dall'uscita del sensore al passacavo. Il fermaglio si salta: tocca la linguetta di proposito.
+func _cavo_tocca(t: TuboFlessibile, n: Node3D) -> bool:
+	for m: MeshInstance3D in _tutte(n):
+		var inv := m.global_transform.affine_inverse()
+		inv.origin *= 1000.0
+		for i in range(4, 82):
+			if absf((i + 0.5) * TuboFlessibile.PASSO - t._g) < 11.0:
+				continue
+			if _cilindro_tocca(_in_mm(m), inv, t.punti[i], t.punti[i + 1], 3.0):
+				return true
+	return false
 
 
 ## Il tubo segue la pinza in tutta la sequenza: lunghezza costante, mai teso, mai troppo piegato, senza toccare nulla.

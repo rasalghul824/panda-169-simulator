@@ -3,9 +3,10 @@
   "nome": "Supporto pinza anteriore",
   "gruppo": "freni_anteriori",
   "veicolo": "Fiat Panda (169) 1.2 8v",
-  "lato": "sinistro (il destro e' speculare)",
+  "lato": "destro (il sinistro e' speculare)",
   "quantita_per_auto": 2,
-  "codici": {"oem": ["77364677", "77362585"], "equivalenti": ["Budweg 382446-1"]},
+  "codici": {"oem": ["77362586", "77364675"], "equivalenti": ["Budweg 382447-1"]},
+  "codici_sinistro": {"oem": ["77364677", "77362585"], "equivalenti": ["Budweg 382446-1"]},
   "materiale": {"nome": "ghisa sferoidale", "densita_kg_m3": 7100},
   "quote": {
     "interasse_viti": {"valore": 100.0, "unita": "mm", "stato": "da_foto", "fonte": "guida_foto", "nota": "Una scheda della pinza riporta 100 mm. In foto gli attacchi del montante risultano a 97 +- 4 mm, prendendo a scala il mozzo."},
@@ -35,6 +36,7 @@
   },
   "montaggio": {"origine": "asse ruota, faccia interna del disco nuovo", "lato_ruota": "+Y", "smontare_prima": ["ruota_ant", "pastiglia_freno_ant", "vite_supporto_ant"]},
   "fonti": {
+    "lato_budweg": "https://www.euautopezzi.it/catalogo-ricambi/pinza-freno-supporto-sopporto-12329/fiat/panda",
     "manuale_forum": "https://www.fiatforum.com/panda/418441-brake-caliper-bracket-bolts-tightening.html",
     "filetti_forum": "https://www.fiatforum.com/threads/high-tensile-bolts-rebuild.457338/",
     "budweg": "https://www.auto-doc.it/budweg-caliper/21904574",
