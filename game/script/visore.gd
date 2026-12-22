@@ -12,7 +12,9 @@ const PEZZI := {
 	"vite_supporto_ant": ["Vite", 0.1, Vector2(0.6, -0.4)],
 	"perno_inferiore_pinza_ant": ["Perno inf.", 0.12, Vector2(0.6, 0.35)],
 	"coppiglia_pinza_ant": ["Coppiglia", 0.1, Vector2(0.3, 1.1)],
-	"montati": ["Montati", 0.62, Vector2(2.75, 0.45)],
+	"tubo_freno_ant": ["Tubo", 0.68, Vector2(1.1, 0.25)],
+	"raccordo_tubo_freno_ant": ["Raccordo", 0.15, Vector2(0.6, 0.35)],
+	"montati": ["Montati", 0.76, Vector2(2.75, 0.45)],
 }
 ## Sequenza di smontaggio: testo del pulsante, proprieta' animata, valore finale, spiegazione.
 const PASSI := [
@@ -21,8 +23,8 @@ const PASSI := [
 	["Apri la pinza", "apertura", 1.0, "Niente la blocca più: ruota verso l'alto sul perno di guida."],
 	["Estrai le pastiglie", "scostamento", 1.0, "Da ora non premere il pedale: il pistoncino può uscire."],
 	["Svita il supporto", "viti_tolte", 1.0, "Per le sole pastiglie basta così. Per il disco si toglie anche il supporto: due viti, chiave 18."],
-	["Togli il supporto", "supporto_tolto", 1.0, "Pinza e supporto escono insieme. Legali con un filo: non devono pendere dal tubo."],
-	["Rimonta il supporto", "supporto_tolto", 0.0, "Disco libero. Pulisci le guide del supporto prima di rimontare."],
+	["Togli il supporto", "supporto_tolto", 1.0, "Il tubo resta collegato: lega la pinza con un filo, non deve pendere dal tubo."],
+	["Rimonta il supporto", "supporto_tolto", 0.0, "Pinza legata, tubo senza tensione. Pulisci le guide del supporto prima di rimontare."],
 	["Avvita il supporto", "viti_tolte", 0.0, "Imbocca le viti a mano, poi dinamometrica: 55 Nm, da confermare sul manuale."],
 	["Rimetti le pastiglie", "scostamento", 0.0, "Se monti pastiglie nuove, prima fai rientrare il pistoncino."],
 	["Chiudi la pinza", "apertura", 0.0, "Pastiglie in sede, con la guarnizione verso il disco."],
@@ -64,7 +66,7 @@ func apri(nome: String) -> void:
 	if nome == "montati":
 		parte = null
 		%Titolo.text = "Freno anteriore"
-		%Info.text = "Lato sinistro.\n\nPremendo il pedale il pistoncino spinge la pastiglia interna. La pinza scorre sul perno e le dita tirano quella esterna.\n\nTra le viti e il supporto manca il montante: arriverà con le sospensioni."
+		%Info.text = "Lato sinistro.\n\nPremendo il pedale il pistoncino spinge la pastiglia interna. La pinza scorre sul perno e le dita tirano quella esterna.\n\nIl tubo segue la pinza. Montante e staffe del tubo arriveranno con le sospensioni."
 		_pulsanti({"nuovi": "Nuovi", "usurati": "Usurati"})
 		mostra("nuovi")
 		return
@@ -123,7 +125,7 @@ func _azione() -> void:
 		var p: Array = PASSI[passo]
 		create_tween().set_trans(Tween.TRANS_CUBIC).tween_property(contenuto, p[1], p[2], 0.9)
 		if p[1] == "supporto_tolto":  # arretra per tenere tutto nell'inquadratura
-			create_tween().set_trans(Tween.TRANS_CUBIC).tween_method(_allontana, distanza, distanza * (1.7 if p[2] == 1.0 else 1 / 1.7), 0.9)
+			create_tween().set_trans(Tween.TRANS_CUBIC).tween_method(_allontana, distanza, distanza * (1.25 if p[2] == 1.0 else 1 / 1.25), 0.9)
 		passo = (passo + 1) % PASSI.size()
 		_mostra_passo()
 		return
@@ -149,7 +151,7 @@ func _pulsante(testo: String) -> Button:
 	var b := Button.new()
 	b.text = testo
 	b.toggle_mode = true
-	b.custom_minimum_size.y = 44
+	b.custom_minimum_size.y = 35
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.add_theme_font_size_override("font_size", 17)
 	return b
@@ -165,6 +167,8 @@ func _centra() -> void:
 	var tutto := AABB()
 	var primo := true
 	for m: MeshInstance3D in contenuto.find_children("*", "MeshInstance3D", true, false) + ([contenuto] if contenuto is MeshInstance3D else []):
+		if m.get_parent() is Skeleton3D:
+			continue  # il tubo esce dall'inquadratura: non deve spostarla
 		var a := contenuto.global_transform.affine_inverse() * m.global_transform * m.get_aabb()
 		tutto = a if primo else tutto.merge(a)
 		primo = false

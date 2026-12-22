@@ -24,12 +24,12 @@ Coppiglia, perno inferiore, apertura, pastiglie, viti, supporto con la pinza. Il
 - Con il perno inferiore la pinza non si apre; senza, si apre da 3 a 75 gradi, anche a pezzi consumati.
 - Le pastiglie sono trattenute nei due versi di rotazione e verso il centro, ma escono a pinza aperta.
 - Supporto e pinza si sfilano insieme dal disco. La coppiglia impedisce al perno di uscire.
-- Massa calcolata del supporto: 0,71 kg, nessun dato di catalogo con cui confrontarla.
+- Massa calcolata del supporto: 0,72 kg, nessun dato di catalogo con cui confrontarla.
 
 ## Da verificare sul pezzo reale
 
-Tutte le quote del supporto. Le piu' importanti: interasse dei fori (100 mm), filetto delle viti (M12x1,25), diametro del perno inferiore (3,8 mm).
-Coppia delle viti: 55, 60 o 70 Nm secondo la fonte.
+Tutte le quote del supporto. Le piu' importanti: interasse dei fori (100 mm), filetto delle viti (M10x1,25, corretto dopo aver trovato un manuale citato in un forum: prima era stimato M12), diametro del perno inferiore (3,8 mm).
+Coppia delle viti: 55, 57, 60, 70 o 75 Nm secondo la fonte.
 
 ## Lezioni apprese
 

@@ -1,0 +1,51 @@
+{
+  "id": "tubo_freno_ant",
+  "nome": "Tubo freno anteriore",
+  "gruppo": "freni_anteriori",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": ["51718921"], "equivalenti": ["Ridex 83B0357", "A.B.S. SL 5650", "Bosch 1 987 476 079"]},
+  "materiale": {"nome": "gomma telata, raccordi in acciaio zincato", "densita_kg_m3": 1250},
+  "massa_catalogo_kg": [0.13, 0.15],
+  "quote": {
+    "lunghezza": {"valore": 465.0, "unita": "mm", "stato": "catalogo", "fonte": "ridex", "nota": "Altri marchi, per lo stesso codice OEM, riportano 440-442 mm."},
+    "diametro_filetto": {"valore": 10.0, "unita": "mm", "stato": "catalogo", "fonte": "ridex", "nota": "M10x1: maschio verso la pinza, femmina verso il tubo rigido."},
+    "passo_filetto": {"valore": 1.0, "unita": "mm", "stato": "catalogo", "fonte": "ridex"},
+    "lunghezza_filetto_maschio": {"valore": 14.0, "unita": "mm", "stato": "catalogo", "fonte": "metzger"},
+    "lunghezza_filetto_femmina": {"valore": 9.5, "unita": "mm", "stato": "catalogo", "fonte": "metzger"},
+    "chiave_maschio": {"valore": 14.0, "unita": "mm", "stato": "catalogo", "fonte": "mapco", "nota": "La scheda riporta 14/17: attribuzione ai due lati da confermare."},
+    "chiave_femmina": {"valore": 17.0, "unita": "mm", "stato": "catalogo", "fonte": "mapco", "nota": "Vedi chiave_maschio."},
+    "diametro_esterno": {"valore": 10.5, "unita": "mm", "stato": "da_foto", "fonte": "ridex", "nota": "Misurato in proporzione alla lunghezza."},
+    "posizione_gommino": {"valore": 222.0, "unita": "mm", "stato": "da_foto", "fonte": "abs", "nota": "Dalla punta del maschio al centro del gommino."},
+    "diametro_gommino": {"valore": 29.0, "unita": "mm", "stato": "da_foto", "fonte": "abs"},
+    "inizio_guaina": {"valore": 336.0, "unita": "mm", "stato": "da_foto", "fonte": "abs"},
+    "fine_guaina": {"valore": 449.0, "unita": "mm", "stato": "da_foto", "fonte": "abs"},
+    "diametro_guaina": {"valore": 18.0, "unita": "mm", "stato": "da_foto", "fonte": "abs"},
+    "raggio_minimo_curva": {"valore": 35.0, "unita": "mm", "stato": "stimato", "nota": "Limite prudente per un tubo da 10,5 mm: serve ai test. Da confermare con il produttore."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/tubo_freno_ant_nuovo.glb"},
+    "screpolato": {"etichetta": "Crepato", "modello": "res://modelli/tubo_freno_ant_screpolato.glb"},
+    "gonfio": {"etichetta": "Gonfio", "modello": "res://modelli/tubo_freno_ant_gonfio.glb"}
+  },
+  "ispezione": {
+    "invito": "Piega il tubo con le dita e guarda la gomma, soprattutto vicino ai raccordi.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Gomma elastica, nessuna crepa, raccordi asciutti"},
+    "screpolato": {"esito": 2, "testo": "Crepe nella gomma: può cedere in frenata. Sostituire entrambi i tubi dell'asse e spurgare"},
+    "gonfio": {"esito": 2, "testo": "Rigonfiamento: la tela interna ha ceduto e può scoppiare. Pedale spugnoso. Non guidare, sostituire entrambi"}
+  },
+  "mostra": [["Lunghezza", "lunghezza"], ["Filetto", "diametro_filetto"], ["Tubo", "diametro_esterno"], ["Chiave lato pinza", "chiave_maschio"]],
+  "serraggi": {
+    "tubo_su_pinza": {"valore": 15, "unita": "Nm", "stato": "da_confermare", "nota": "Valore tipico dei raccordi M10x1, non trovato per questa auto: usare il manuale d'officina."}
+  },
+  "montaggio": {"origine": "punta del raccordo maschio", "asse_godot": "+Y", "nota": "Nella guida il gommino si sgancia da una staffa sull'ammortizzatore. Staffa e attacco alla scocca non sono ancora modellati: le posizioni nel gioco sono provvisorie."},
+  "fonti": {
+    "ridex": "https://www.auto-doc.at/ridex/13631602",
+    "abs": "https://www.auto-doc.at/abs/7795650",
+    "metzger": "https://www.auto-doc.at/metzger/1816489",
+    "mapco": "https://www.autoparti.it/bosch/1189004",
+    "nk": "https://www.auto-doc.it/nk/62256",
+    "guida_montante": "https://club.autodoc.co.uk/manuals/how-to-change-front-wheel-bearing-on-fiat-panda-169-replacement-guide-10248"
+  }
+}

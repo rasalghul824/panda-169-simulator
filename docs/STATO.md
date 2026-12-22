@@ -16,8 +16,8 @@ Aggiornato: 22 dicembre 2026
 | Pastiglie | Fatto, 9 quote da verificare |
 | Pinza, pistoncino e perno di guida | Fatto (sinistra), 23 quote da verificare |
 | Supporto pinza, viti, perno inferiore e coppiglia | Fatto (sinistra), 23 quote da verificare |
-| Tubo flessibile e raccordo | **Prossimo** |
-| Mozzo e viti di fissaggio disco | Da fare |
+| Tubo flessibile e raccordo | Fatto, 10 quote da verificare |
+| Mozzo e viti di fissaggio disco | **Prossimo** |
 | Bulloni ruota | Da fare |
 | Cerchio e pneumatico | Da fare |
 | Smontaggio completo del gruppo | Da fare |
@@ -30,7 +30,7 @@ Motore, trasmissione, sospensioni e sterzo, impianti, carrozzeria e interni, dia
 
 - Verificare sul pezzo reale: flangia, campana, piste e fori di fissaggio del disco.
 - Coppia dei bulloni ruota: 98 Nm (cataloghi e guida attuale) o 120 Nm (vecchio PDF Autodoc). Da confermare sul manuale.
-- Coppia delle viti del supporto: 55 Nm (guida Autodoc attuale), 60 Nm (forum Fiat), 70 Nm (vecchio PDF Autodoc). Da confermare sul manuale.
+- Viti del supporto: corrette da M12 (stima) a M10x1,25, da confermare. Coppia 55, 57, 60, 70 o 75 Nm secondo la fonte.
 - Forma del supporto ricavata dai pezzi vicini e da foto: servono misure o foto del pezzo vero.
 - Impianto scelto: Bendix (pastiglie WVA 21436). Alcuni cataloghi elencano per la 169 anche pastiglie Bosch diverse (123 x 51,7 mm): sull'auto vera controllare la pinza.
 - Guarnizione minima 2 mm: dato di un rivenditore, da confermare sul manuale.
@@ -39,15 +39,15 @@ Motore, trasmissione, sospensioni e sterzo, impianti, carrozzeria e interni, dia
 - Manca la pinza destra: e' speculare, si genera quando il gruppo sinistro e' completo.
 - Non modellati: condotti interni dell'olio, cuffia del pistoncino che si allunga, cappuccio dello spurgo.
 
-## Appunti per il tubo flessibile
-
-- Si avvita nel foro M10x1 della pinza, sul lato -X (vedi `pinza_freno_ant`). Il tubo deve seguire la pinza quando si apre a 75 gradi e quando esce con il supporto.
-- Nelle foto della guida si vede un tratto metallico curvo tra pinza e tubo di gomma.
-- Procedura completa: https://club.autodoc.co.uk/manuals/how-to-change-front-brake-discs-on-fiat-panda-169-replacement-guide-10108
-
 ## Appunti per mozzo e viti disco
 
-- Viti di fissaggio del disco: chiave 12; coppie discordanti (8, 9 o 12 Nm).
+- Viti di fissaggio del disco: chiave 12; M8 a 12 Nm secondo un manuale citato in un forum, 8 o 9 Nm nelle guide Autodoc.
+- Cuscinetto con mozzo SKF VKBA 3540: flangia 117 mm, 4 fori. Metzger WM 2081: 117 mm, interno 30, larghezza 61. Senza ABS esiste un cuscinetto diverso (66 x 35 x 33): scegliere la versione.
+- Guida: https://club.autodoc.co.uk/manuals/how-to-change-front-wheel-bearing-on-fiat-panda-169-replacement-guide-10248
+
+## Appunti per il montante
+
+- Staffa del tubo sull'ammortizzatore e staffa sulla scocca: aggiornare `GOMMINO` e `SCOCCA` in `freno_anteriore.gd`.
 
 ## Repo GitHub
 

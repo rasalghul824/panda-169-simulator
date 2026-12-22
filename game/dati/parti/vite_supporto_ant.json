@@ -7,12 +7,12 @@
   "codici": {"oem": [], "equivalenti": []},
   "materiale": {"nome": "acciaio zincato", "densita_kg_m3": 7850},
   "quote": {
-    "diametro_filetto": {"valore": 12.0, "unita": "mm", "stato": "stimato", "nota": "Dedotto dalla chiave da 18."},
-    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "stimato", "nota": "Da misurare con il contafiletti."},
+    "diametro_filetto": {"valore": 10.0, "unita": "mm", "stato": "da_confermare", "fonte": "manuale_forum", "nota": "M10x1,25 per i benzina, M12x1,25 per il Multijet, secondo un manuale citato in un forum. Prima era stimato M12."},
+    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "da_confermare", "fonte": "manuale_forum"},
     "lunghezza": {"valore": 24.0, "unita": "mm", "stato": "stimato", "nota": "Attacco da 12,5 mm piu' montante stimato 12 mm."},
-    "chiave": {"valore": 18.0, "unita": "mm", "stato": "catalogo", "fonte": "guida_foto", "nota": "Nei forum si citano anche 17 e 19 mm: provare la bussola prima di forzare."},
-    "altezza_testa": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Tipica di una vite M12."},
-    "diametro_flangia": {"valore": 24.0, "unita": "mm", "stato": "stimato", "nota": "Tipico di una vite flangiata M12."}
+    "chiave": {"valore": 18.0, "unita": "mm", "stato": "catalogo", "fonte": "guida_foto", "nota": "Nei forum si citano anche 17 e 19 mm: per una M10 e' piu' comune il 17. Provare la bussola prima di forzare."},
+    "altezza_testa": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_flangia": {"valore": 24.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
   },
   "varianti": {
     "nuova": {"etichetta": "Nuova", "modello": "res://modelli/vite_supporto_ant_nuova.glb"}
@@ -24,10 +24,12 @@
   },
   "mostra": [["Filetto", "diametro_filetto"], ["Lunghezza", "lunghezza"], ["Chiave", "chiave"]],
   "serraggi": {
-    "vite_supporto": {"valore": 55, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_foto", "nota": "Le fonti non concordano: 55 Nm (guida Autodoc attuale), 70 Nm (vecchio PDF Autodoc), 60 Nm (forum Fiat). Verificare sul manuale d'officina."}
+    "vite_supporto": {"valore": 55, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_foto", "nota": "Le fonti non concordano: 55 Nm (guida Autodoc attuale), 57 Nm per il gruppo pinza dei benzina (manuale citato in un forum), 60 Nm (altro forum), 70 e 75 Nm (vecchi PDF Autodoc). Verificare sul manuale d'officina."}
   },
   "montaggio": {"testa_godot": "-Y", "smontare_prima": ["pastiglia_freno_ant"]},
   "fonti": {
+    "manuale_forum": "https://www.fiatforum.com/panda/418441-brake-caliper-bracket-bolts-tightening.html",
+    "filetti_forum": "https://www.fiatforum.com/threads/high-tensile-bolts-rebuild.457338/",
     "budweg": "https://www.auto-doc.it/budweg-caliper/21904574",
     "ebay_sx": "https://www.ebay.co.uk/itm/137271734295",
     "guida_foto": "https://club.autodoc.co.uk/manuals/how-to-change-front-brake-discs-on-fiat-panda-169-replacement-guide-10108",

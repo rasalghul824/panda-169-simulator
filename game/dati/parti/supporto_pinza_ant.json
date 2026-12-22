@@ -10,7 +10,7 @@
   "quote": {
     "interasse_viti": {"valore": 100.0, "unita": "mm", "stato": "da_confermare", "nota": "Una scheda della pinza riporta 100 mm tra i fori di fissaggio, senza dire quali.", "fonte": "ridex_pinza"},
     "raggio_viti_y": {"valore": 70.0, "unita": "mm", "stato": "stimato", "nota": "Distanza radiale dei fori dall'asse ruota, misurata lungo il piano di simmetria. Rivedere con il montante."},
-    "diametro_filetto_viti": {"valore": 12.0, "unita": "mm", "stato": "stimato", "nota": "Dedotto dalla chiave da 18."},
+    "diametro_filetto_viti": {"valore": 10.0, "unita": "mm", "stato": "da_confermare", "fonte": "manuale_forum", "nota": "M10x1,25 per i benzina, M12x1,25 per il Multijet, secondo un manuale citato in un forum. Prima era stimato M12."},
     "spessore_attacco": {"valore": 12.5, "unita": "mm", "stato": "stimato", "nota": "Piastra interna, davanti alla faccia del disco."},
     "gioco_disco": {"valore": 1.5, "unita": "mm", "stato": "stimato", "nota": "Aria tra supporto e disco nuovo, per lato."},
     "gioco_pastiglia": {"valore": 0.5, "unita": "mm", "stato": "stimato", "nota": "Aria attorno alle ali delle pastiglie: devono scorrere libere."},
@@ -31,10 +31,12 @@
   },
   "mostra": [["Interasse viti", "interasse_viti"], ["Filetto viti", "diametro_filetto_viti"], ["Luce tra le orecchie", "luce_orecchie"]],
   "serraggi": {
-    "viti_supporto": {"valore": 55, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_foto", "nota": "Le fonti non concordano: 55 Nm (guida Autodoc attuale), 70 Nm (vecchio PDF Autodoc), 60 Nm (forum Fiat). Verificare sul manuale d'officina."}
+    "viti_supporto": {"valore": 55, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_foto", "nota": "Le fonti non concordano: 55 Nm (guida Autodoc attuale), 57 Nm per il gruppo pinza dei benzina (manuale citato in un forum), 60 Nm (altro forum), 70 e 75 Nm (vecchi PDF Autodoc). Verificare sul manuale d'officina."}
   },
   "montaggio": {"origine": "asse ruota, faccia interna del disco nuovo", "lato_ruota": "+Y", "smontare_prima": ["ruota_ant", "pastiglia_freno_ant", "vite_supporto_ant"]},
   "fonti": {
+    "manuale_forum": "https://www.fiatforum.com/panda/418441-brake-caliper-bracket-bolts-tightening.html",
+    "filetti_forum": "https://www.fiatforum.com/threads/high-tensile-bolts-rebuild.457338/",
     "budweg": "https://www.auto-doc.it/budweg-caliper/21904574",
     "ebay_sx": "https://www.ebay.co.uk/itm/137271734295",
     "guida_foto": "https://club.autodoc.co.uk/manuals/how-to-change-front-brake-discs-on-fiat-panda-169-replacement-guide-10108",

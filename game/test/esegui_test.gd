@@ -28,6 +28,8 @@ func _esegui() -> void:
 	_prova_modelli(Parte.carica("vite_supporto_ant"), Vector3(0, 32, 0), 1)
 	_prova_modelli(Parte.carica("perno_inferiore_pinza_ant"), Vector3(7, 42, 7), 1)
 	_prova_modelli(Parte.carica("coppiglia_pinza_ant"), Vector3.ZERO, 1)
+	_prova_modelli(Parte.carica("tubo_freno_ant"), Vector3(29, 465, 29), 2)
+	_prova_modelli(Parte.carica("raccordo_tubo_freno_ant"), Vector3(0, 60, 0), 2)
 
 	var E := Diagnosi.Esito
 	var d := func(mm): return Diagnosi.usura(mm, 11.0, 9.2)
@@ -57,6 +59,9 @@ func _esegui() -> void:
 		verifica(absf(f.viti[0].rotation.y + TAU * 9.2) < 0.01, "  la vite si svita in senso antiorario, 9,2 giri")
 		f.queue_free()
 
+	for stato in [["nuovo", "nuova", "nuova"], ["usurato", "usurata", "usata"]]:
+		await _prova_tubo(stato)
+
 	var visore: Node = load("res://scene/visore.tscn").instantiate()
 	root.add_child(visore)
 	await process_frame
@@ -65,7 +70,8 @@ func _esegui() -> void:
 			["pastiglia_freno_ant", 2, "1,50 mm", "tutte e 4"], ["pinza_freno_ant", 1, "superficie", "normale"],
 			["pistoncino_freno_ant", 1, "bucata", "sostituire"], ["perno_guida_pinza_ant", 1, "non scorre", "Sostituire"],
 			["supporto_pinza_ant", 1, "incepparsi", "spazzola"], ["perno_inferiore_pinza_ant", 1, "blocca", "perno nuovo"],
-			["vite_supporto_ant", 0, "55 Nm", "manuale"], ["coppiglia_pinza_ant", 0, "riutilizzabile", "sostituirla"]]:
+			["vite_supporto_ant", 0, "55 Nm", "manuale"], ["coppiglia_pinza_ant", 0, "riutilizzabile", "sostituirla"],
+			["tubo_freno_ant", 1, "Crepe", "entrambi"], ["tubo_freno_ant", 2, "spugnoso", "Non guidare"], ["raccordo_tubo_freno_ant", 1, "chiave per raccordi", "Sbloccante"]]:
 		_premi_vista(visore, caso[0])
 		visore.get_node("%Varianti").get_child(caso[1]).pressed.emit()
 		visore.get_node("%Azione").pressed.emit()
@@ -84,6 +90,53 @@ func _esegui() -> void:
 
 	print("Godot: %d prove, %d errori" % [prove, errori])
 	quit(1 if errori else 0)
+
+
+## Il tubo segue la pinza in tutta la sequenza: lunghezza costante, mai teso, mai troppo piegato, senza toccare nulla.
+func _prova_tubo(stato: Array) -> void:
+	var f := FrenoAnteriore.new()
+	root.add_child(f)
+	f.monta(stato[0], stato[1], stato[2])
+	var t := f.flessibile
+	var pinza := f.cerniera.get_node("Pinza") as Node3D
+	var peggio := {"lunghezza": 0.0, "tensione": 0.0, "raggio": INF, "attacco": 0.0}
+	var urti := {}
+	for i in 41:
+		f.apertura = minf(i / 20.0, 1.0)
+		f.supporto_tolto = maxf(i / 20.0 - 1.0, 0.0)
+		peggio.lunghezza = maxf(peggio.lunghezza, absf(t.lunghezza() - 465.0))
+		peggio.tensione = maxf(peggio.tensione, t.tensione)
+		peggio.raggio = minf(peggio.raggio, t.raggio_minimo())
+		peggio.attacco = maxf(peggio.attacco, (pinza.global_transform * (FrenoAnteriore.ATTACCO / 1000.0)).distance_to(t.punti[0] / 1000.0) * 1000.0)
+		for n: Node3D in [pinza, f.gruppo.get_node("Supporto"), f.gruppo.get_node("Perno"), f.corpo]:
+			if _tocca(t, n):
+				urti[n.name] = urti.get(n.name, []) + [i]
+	var chi := "tubo %s: " % stato[0]
+	verifica(peggio.lunghezza < 1.0, chi + "lunghezza costante, scarto %.2f mm" % peggio.lunghezza)
+	verifica(peggio.tensione < 0.95, chi + "mai teso, massimo %.2f" % peggio.tensione)
+	verifica(peggio.raggio >= f.tubo.quota("raggio_minimo_curva"), chi + "curva piu' stretta %.0f mm" % peggio.raggio)
+	verifica(peggio.attacco < 0.01, chi + "resta avvitato alla pinza")
+	verifica(urti.is_empty(), chi + "non tocca pinza, supporto, perno e disco %s" % urti)
+	f.queue_free()
+	await process_frame
+
+
+## Vero se la superficie del tubo, dal raccordo in poi, attraversa la mesh.
+func _tocca(t: TuboFlessibile, n: Node3D) -> bool:
+	var m := _mesh(n)
+	var tri := m.mesh.generate_triangle_mesh()
+	var inv := m.global_transform.affine_inverse()
+	for i in range(3, t.punti.size() - 1):
+		var a := t.punti[i]
+		var b := t.punti[i + 1]
+		var y := (b - a).normalized()
+		var x := y.cross(Vector3.UP if absf(y.y) < 0.9 else Vector3.RIGHT).normalized()
+		var r := 9.0 if i * TuboFlessibile.PASSO < 40 or i * TuboFlessibile.PASSO > 336 else 6.0
+		for k in 12:
+			var fuori := x.rotated(y, TAU * k / 12.0) * r
+			if not tri.intersect_segment(inv * ((a + fuori) / 1000.0), inv * ((b + fuori) / 1000.0)).is_empty():
+				return true
+	return false
 
 
 func _mesh(n: Node3D) -> MeshInstance3D:

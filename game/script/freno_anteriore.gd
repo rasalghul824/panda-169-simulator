@@ -7,9 +7,18 @@ const CORSA := 0.05          ## Scostamento della pastiglia esterna.
 const FUORI_GUIDE := -0.024  ## Dorso della pastiglia interna quando le ali sono fuori dalle guide.
 const APERTURA := 75.0       ## Gradi di rotazione della pinza aperta.
 const PUNTA_PERNO := -0.003  ## Punta del perno di guida, avvitato nel supporto.
+const LEGATA := Vector3(-0.032, 0, -0.074)  ## Spostamento che libera il disco senza tendere il tubo.
 const PUNTA_VITE := -0.0025
 const PUNTA_INFERIORE := 0.0269
 const PASSO_VITE := 0.00125
+## Attacco del tubo nella pinza (sistema della pinza, mm) e fissaggi del tubo (sistema disco, mm).
+const ATTACCO := Vector3(-25.17, -62.75, -6.0)
+const VERSO_ATTACCO := Vector3(-0.8662, -0.4997, 0.0)
+const GOMMINO := Vector3(-225, -132, -88)        ## Provvisorio: la staffa e' sul montante, ancora da fare.
+const VERSO_GOMMINO := Vector3(-0.916, 0, -0.401)
+const SCOCCA := Vector3(-390, -260, -160)         ## Provvisorio: staffa della scocca, ancora da fare.
+const VERSO_SCOCCA := Vector3(-0.266, -0.959, -0.1)
+const AVVITATO := 9.1  ## mm di raccordo dentro la femmina.
 const FILETTO_IN_PRESA := 0.0115
 
 var disco := Parte.carica("disco_freno_ant")
@@ -26,6 +35,9 @@ var interna: Node3D
 var esterna: Node3D
 var corpo: Node3D
 var cerniera: Node3D  ## Ruota attorno al perno di guida e porta pinza e pistoncino.
+var tubo := Parte.carica("tubo_freno_ant")
+var raccordo := Parte.carica("raccordo_tubo_freno_ant")
+var flessibile: TuboFlessibile
 var gruppo: Node3D    ## Supporto, pinza e perno di guida: con le viti tolte escono insieme.
 var viti: Array[Node3D] = []
 var spina: Node3D
@@ -45,6 +57,7 @@ var apertura := 0.0:
 		apertura = v
 		if cerniera:
 			cerniera.rotation.y = deg_to_rad(APERTURA) * v
+			_segui()
 
 ## 0 = pastiglie a contatto, 1 = scostate del tutto. Possibile solo a pinza aperta.
 var scostamento := 0.0:
@@ -77,12 +90,13 @@ var viti_tolte := 0.0:
 			viti[i].position = _viti_sede[i] + Vector3(0, -corsa, 0)
 			viti[i].rotation.y = -TAU * minf(corsa, FILETTO_IN_PRESA) / PASSO_VITE
 
-## 1 = supporto e pinza sfilati insieme dal disco.
+## 1 = supporto e pinza sfilati insieme dal disco e legati vicino al montante: il tubo resta collegato.
 var supporto_tolto := 0.0:
 	set(v):
 		supporto_tolto = v
 		if gruppo:
-			gruppo.position.z = -0.16 * v
+			gruppo.position = LEGATA * v
+			_segui()
 
 
 ## Punto a frazione v (0-1) di una spezzata, un tratto alla volta.
@@ -90,6 +104,15 @@ func _lungo(tappe: Array, v: float) -> Vector3:
 	var t := clampf(v, 0.0, 1.0) * (tappe.size() - 1)
 	var i := mini(int(t), tappe.size() - 2)
 	return tappe[i].lerp(tappe[i + 1], t - i)
+
+
+## Il tubo segue la pinza.
+func _segui() -> void:
+	if flessibile == null or gruppo == null:
+		return
+	var t := gruppo.transform * cerniera.transform * (cerniera.get_node("Pinza") as Node3D).transform
+	flessibile.piega(t * (ATTACCO / 1000.0) * 1000.0, (t.basis * VERSO_ATTACCO).normalized(),
+			GOMMINO, VERSO_GOMMINO.normalized(), SCOCCA, VERSO_SCOCCA.normalized())
 
 
 func monta(var_disco: String, var_pastiglia: String, var_pinza := "nuova") -> void:
@@ -146,7 +169,15 @@ func monta(var_disco: String, var_pastiglia: String, var_pinza := "nuova") -> vo
 	_spina_sede = Vector3(supporto.quota("raggio_perno_inferiore_x") / 1000.0, PUNTA_INFERIORE, -supporto.quota("raggio_perno_inferiore_y") / 1000.0)
 	molletta = coppiglia.modello("nuova")
 	_molletta_sede = _spina_sede - Vector3(0, perno_inferiore.quota("distanza_foro_coppiglia") / 1000.0, 0)
-	for n in [corpo, interna, esterna, gruppo, spina, molletta] + viti:
+	flessibile = TuboFlessibile.new()
+	flessibile.name = "Tubo"
+	flessibile.prepara(tubo, "screpolato" if usato else "nuovo")
+	var dado := raccordo.modello("corroso" if usato else "nuovo")
+	dado.name = "Raccordo"
+	var y := VERSO_SCOCCA.normalized()
+	var x := y.cross(Vector3.BACK).normalized()
+	dado.transform = Transform3D(Basis(x, y, x.cross(y)), (SCOCCA - y * AVVITATO) / 1000.0) * dado.transform
+	for n in [corpo, interna, esterna, gruppo, spina, molletta, flessibile, dado] + viti:
 		add_child(n)
 	for p in ["apertura", "scostamento", "coppiglia_tolta", "perno_tolto", "viti_tolte", "supporto_tolto"]:
 		set(p, get(p))

@@ -132,10 +132,18 @@ def test_le_pastiglie_sono_trattenute(supporto):
             assert compenetrazione(supporto, sposta(p, x=dx, z=dz)) > 5, f"libera verso {dx, dz}"
 
 
-@pytest.mark.parametrize("fuori", [10, 30, 60, 100, 160])
-def test_supporto_si_sfila_dal_disco(supporto, fuori):
+@pytest.mark.parametrize("t", [0.05, 0.1, 0.2, 0.35, 0.5, 0.75, 1.0])
+def test_supporto_si_sfila_dal_disco(supporto, t):
+    """Stesso spostamento di FrenoAnteriore.LEGATA: pinza e supporto escono senza staccare il tubo."""
     for m in (supporto, pinza_montata("nuovo", "nuova", 75)):
-        assert compenetrazione(sposta(m, z=-fuori), tutto(DISCO, "nuovo")) < 0.5
+        assert compenetrazione(sposta(m, x=-32 * t, z=-74 * t), tutto(DISCO, "nuovo")) < 0.5
+
+
+def test_supporto_tolto_libera_il_disco(supporto):
+    """Il disco deve poter uscire dritto verso la ruota."""
+    for m in (supporto, pinza_montata("nuovo", "nuova", 75)):
+        for d in range(5, 100, 10):
+            assert compenetrazione(sposta(m, x=-32, z=-74), sposta(tutto(DISCO, "nuovo"), y=d)) < 0.5
 
 
 def test_perno_e_coppiglia_si_sfilano(supporto, minuteria):

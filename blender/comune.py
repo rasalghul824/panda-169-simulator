@@ -327,6 +327,32 @@ def ruggine(nome, metallo, macchia, quota, seme, lato=256):
     return img
 
 
+def crepe(nome, seme, gomma=(0.13, 0.125, 0.115), quante=60, lato=512):
+    """Texture ripetibile di gomma vecchia: crepe corte e trasversali (u = giro del tubo). Restituisce colore e normali."""
+    rng = np.random.default_rng(seme)
+    h = np.zeros((lato, lato))
+    for _ in range(quante):
+        v, u, n = rng.integers(lato), rng.integers(lato), rng.integers(lato // 12, lato // 3)
+        riga = v + np.cumsum(rng.normal(0, 0.35, n))
+        largo = 1.5 + 4 * np.sin(np.linspace(0, np.pi, n))
+        for d in range(-6, 7):
+            i, j = np.round(riga + d).astype(int) % lato, (u + np.arange(n)) % lato
+            h[i, j] = np.maximum(h[i, j], np.clip(largo - abs(d), 0, 1))
+    px = np.ones((lato, lato, 4), np.float32)
+    px[..., :3] = np.array(gomma) * (1 + 0.12 * rng.normal(0, 1, (lato, lato, 1))) * (1 - 0.9 * h[..., None])
+    col = bpy.data.images.new(nome, lato, lato)
+    col.pixels.foreach_set(np.clip(px, 0, 1).ravel())
+    col.pack()
+    dx, dy = np.roll(h, -1, 1) - np.roll(h, 1, 1), np.roll(h, -1, 0) - np.roll(h, 1, 0)
+    m = np.sqrt(dx ** 2 + dy ** 2 + 1)
+    px[..., 0], px[..., 1], px[..., 2] = dx / m / 2 + 0.5, dy / m / 2 + 0.5, 1 / m / 2 + 0.5
+    nor = bpy.data.images.new(nome + "_n", lato, lato)
+    nor.colorspace_settings.name = "Non-Color"
+    nor.pixels.foreach_set(px.ravel())
+    nor.pack()
+    return col, nor
+
+
 def materiale(nome, colore, metallo, ruvidita, normale=None, immagine=None):
     m = bpy.data.materials.new(nome)
     m.use_nodes = True
