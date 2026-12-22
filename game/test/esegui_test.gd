@@ -21,6 +21,9 @@ func _esegui() -> void:
 	var past := Parte.carica("pastiglia_freno_ant")
 	_prova_modelli(disco, Vector3(240, 40, 240), 2)
 	_prova_modelli(past, Vector3(114.9, 0, 0), 3)
+	_prova_modelli(Parte.carica("pinza_freno_ant"), Vector3.ZERO, 4)
+	_prova_modelli(Parte.carica("pistoncino_freno_ant"), Vector3(47.9, 50, 47.9), 1)
+	_prova_modelli(Parte.carica("perno_guida_pinza_ant"), Vector3(17, 90, 17), 1)
 
 	var E := Diagnosi.Esito
 	var d := func(mm): return Diagnosi.usura(mm, 11.0, 9.2)
@@ -36,6 +39,12 @@ func _esegui() -> void:
 		var s: float = disco.dati.varianti[stato[0]].spessore / 1000.0
 		var gola: float = _faccia(f.esterna, true) - _faccia(f.interna, false)
 		verifica(absf(gola - s) < 0.00002, "disco %s, pastiglie %s: contatto senza gioco ne' compenetrazione" % stato)
+		var pist: float = _faccia(f.cerniera.get_node("Pistoncino"), false)
+		verifica(absf(pist - f.interna.global_position.y) < 0.00002, "  il pistoncino tocca la pastiglia interna")
+		var dita: float = f.cerniera.get_node("Pinza").global_position.y + f.pinza.quota("apertura_gola") / 1000.0
+		verifica(absf(dita - f.esterna.global_position.y) < 0.00002, "  le dita toccano la pastiglia esterna")
+		var attesa: float = {"nuovonuova": 2.4, "usuratousurata": 24.4}.get(stato[0] + stato[1], f.sporgenza)
+		verifica(absf(f.sporgenza - attesa) < 0.01, "  sporgenza del pistoncino %.1f mm" % f.sporgenza)
 		f.scostamento = 1.0
 		verifica(absf(_faccia(f.esterna, true) - _faccia(f.interna, false) - s - 0.1) < 0.00002, "  si scostano di 5 cm per lato")
 		f.queue_free()
@@ -43,20 +52,20 @@ func _esegui() -> void:
 	var visore: Node = load("res://scene/visore.tscn").instantiate()
 	root.add_child(visore)
 	await process_frame
-	for caso in [["VistaDisco", 0, "11,00 mm", "utilizzabile"], ["VistaDisco", 1, "9,00 mm", "entrambi i dischi"],
-			["VistaPastiglia", 0, "11,50 mm", "utilizzabile"], ["VistaPastiglia", 1, "3,50 mm", "pianificare"],
-			["VistaPastiglia", 2, "1,50 mm", "tutte e 4"]]:
-		visore.get_node("%" + caso[0]).pressed.emit()
+	for caso in [["disco_freno_ant", 0, "11,00 mm", "utilizzabile"], ["disco_freno_ant", 1, "9,00 mm", "entrambi i dischi"],
+			["pastiglia_freno_ant", 0, "11,50 mm", "utilizzabile"], ["pastiglia_freno_ant", 1, "3,50 mm", "pianificare"],
+			["pastiglia_freno_ant", 2, "1,50 mm", "tutte e 4"], ["pinza_freno_ant", 1, "superficie", "normale"],
+			["pistoncino_freno_ant", 1, "bucata", "sostituire"], ["perno_guida_pinza_ant", 1, "non scorre", "Sostituire"]]:
+		_premi_vista(visore, caso[0])
 		visore.get_node("%Varianti").get_child(caso[1]).pressed.emit()
 		visore.get_node("%Azione").pressed.emit()
 		verifica(caso[2] in visore.esito.text and caso[3] in visore.esito.text, "pulsanti: %s, stato %d" % [caso[0], caso[1]])
-	visore.get_node("%VistaMontati").pressed.emit()
-	visore.get_node("%Azione").pressed.emit()
-	await create_timer(0.9).timeout
-	verifica(is_equal_approx(visore.contenuto.scostamento, 1.0), "pulsanti: le pastiglie si scostano")
-	visore.get_node("%Azione").pressed.emit()
-	await create_timer(0.9).timeout
-	verifica(is_zero_approx(visore.contenuto.scostamento), "pulsanti: le pastiglie tornano a contatto")
+	_premi_vista(visore, "montati")
+	for atteso in [["apertura", 1.0], ["scostamento", 1.0], ["scostamento", 0.0], ["apertura", 0.0]]:
+		visore.get_node("%Azione").pressed.emit()
+		await create_timer(0.8).timeout
+		verifica(is_equal_approx(visore.contenuto.get(atteso[0]), atteso[1]), "smontaggio: %s = %s" % atteso)
+	verifica("2,4 mm" in visore.esito.text, "smontaggio: a fine giro mostra la sporgenza del pistoncino")
 
 	print("Godot: %d prove, %d errori" % [prove, errori])
 	quit(1 if errori else 0)
@@ -84,3 +93,9 @@ func _prova_modelli(p: Parte, mm: Vector3, materiali: int) -> void:
 			ok = ok and (mm[i] == 0 or absf(s[i] - mm[i]) < 0.05)
 		verifica(ok and m.mesh.get_surface_count() == materiali, "%s %s: scala reale e %d materiali" % [p.dati.id, v, materiali])
 		n.free()
+
+
+func _premi_vista(visore: Node, id: String) -> void:
+	for b in visore.get_node("%Viste").get_children():
+		if b.get_meta("vista") == id:
+			b.pressed.emit()

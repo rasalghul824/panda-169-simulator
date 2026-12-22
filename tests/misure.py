@@ -24,3 +24,16 @@ def solidi(d, variante):
         m.merge_vertices(merge_tex=True, merge_norm=True)
         out[nome] = m
     return out
+
+
+def insieme(solidi_, *nomi):
+    """Un solido solo dai pezzi di superficie che hanno materiali diversi (getto e lavorazioni)."""
+    m = trimesh.util.concatenate([trimesh.Trimesh(solidi_[n].vertices, solidi_[n].faces) for n in nomi])
+    m.merge_vertices()
+    return m
+
+
+def compenetrazione(a, b):
+    """Volume in mm3 occupato da entrambi i solidi."""
+    r = trimesh.boolean.intersection([a, b], engine="manifold")
+    return 0.0 if r.is_empty else abs(r.volume)

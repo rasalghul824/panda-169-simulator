@@ -24,8 +24,10 @@ func modello(variante: String) -> Node3D:
 	return (load(dati.varianti[variante].modello) as PackedScene).instantiate()
 
 
-## Esito del controllo d'usura: {esito, misura, testo}.
+## Esito del controllo: {esito, testo} e, per i pezzi soggetti a usura, anche {misura}.
 func controlla(variante: String) -> Dictionary:
+	if dati.has("ispezione"):
+		return {"esito": int(dati.ispezione[variante].esito), "testo": dati.ispezione[variante].testo}
 	var c: Dictionary = dati.controllo
 	var mm: float = dati.varianti[variante].spessore
 	var esito := Diagnosi.usura(mm, quota(c.quota_nuovo), quota(c.quota_minimo))

@@ -6,3 +6,4 @@ networkx
 shapely
 rtree
 pytest
+manifold3d

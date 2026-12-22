@@ -1,0 +1,39 @@
+{
+  "id": "perno_guida_pinza_ant",
+  "nome": "Perno di guida pinza",
+  "gruppo": "freni_anteriori",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "lato": "sinistro (il destro e' speculare)",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio zincato", "densita_kg_m3": 7850},
+  "quote": {
+    "lunghezza": {"valore": 90.0, "unita": "mm", "stato": "da_foto", "fonte": "ridex"},
+    "diametro_gambo": {"valore": 12.0, "unita": "mm", "stato": "da_foto", "fonte": "ridex"},
+    "diametro_testa": {"valore": 17.0, "unita": "mm", "stato": "da_foto", "fonte": "ridex"},
+    "diametro_filetto": {"valore": 12.0, "unita": "mm", "stato": "da_foto", "fonte": "ridex", "nota": "Misurato in proporzione. Una scheda riporta M8x1,25 senza dire per quale vite."},
+    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "stimato", "nota": "Da misurare con il contafiletti."},
+    "lunghezza_filetto": {"valore": 17.0, "unita": "mm", "stato": "da_foto", "fonte": "ridex"},
+    "chiave_esagonale": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Esagono incassato visibile in foto, misura da confermare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/perno_guida_pinza_ant_nuovo.glb"},
+    "grippato": {"etichetta": "Arrugginito", "modello": "res://modelli/perno_guida_pinza_ant_grippato.glb"}
+  },
+  "ispezione": {
+    "invito": "Il perno deve scorrere libero nella sua sede.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Superficie liscia: scorre bene"},
+    "grippato": {"esito": 2, "testo": "Arrugginito: la pinza non scorre e consuma una pastiglia più dell'altra. Sostituire perno e cuffie"}
+  },
+  "mostra": [["Lunghezza", "lunghezza"], ["Gambo", "diametro_gambo"], ["Testa", "diametro_testa"], ["Filetto", "diametro_filetto"]],
+  "serraggi": {},
+  "montaggio": {"testa_godot": "-Y", "smontare_prima": ["ruota_ant"]},
+  "fonti": {
+    "ridex": "https://www.auto-doc.at/ridex/8226128",
+    "brembo": "https://www.auto-doc.at/brembo/7777316",
+    "masse": "https://www.auto-doc.it/pezzi-di-ricambio/pinza-freno-10907/fiat/panda/panda-169/17628-1-2-169-axb11-169-axb1a",
+    "massa_ruville": "https://www.topautoricambi.it/pezzi-di-ricambio/pinza-freno/10907/fiat-panda-169/504-1-2-169axf2a-169axf1a",
+    "massa_minima": "https://www.auto-doc.at/autoteile/bremssattel-10907/fiat/panda/panda-169"
+  }
+}

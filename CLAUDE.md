@@ -27,10 +27,13 @@ Simulatore didattico di una sola auto: Fiat Panda (169) 1.2 8v. L'utente impara 
 - Assegnare i materiali con `comune.vesti` dopo le booleane, che lasciano slot vuoti.
 - `tests/misure.py` separa i solidi per materiale. Ogni nuovo pezzo ha anche test di accoppiamento coi vicini.
 - Se un test di accoppiamento fallisce, correggere la quota stimata, non la tolleranza.
+- Pezzi fusi: `come_fusione` per il grezzo, poi le lavorazioni con `sottrai`, infine `chiudi`. Mai utensili con facce sullo stesso piano: prolungarli oltre.
+- `controllo` per i pezzi da misurare, `ispezione` per quelli da valutare a vista.
 - La scheda contiene anche `controllo` (misura e diagnosi) e `mostra` (quote nel pannello).
 
 ## Screenshot del gioco senza schermo
 
-`xvfb-run -a godot --path game --rendering-driver opengl3 --audio-driver Dummy -- --foto=/tmp/a.png --vista=pastiglia_freno_ant --variante=usurata --azione`
+`GODOT=... strumenti/foto.sh nome_file --vista=pinza_freno_ant --variante=usata --azione`
 
-Viste: `disco_freno_ant`, `pastiglia_freno_ant`, `montati` (varianti `nuovi`, `usurati`).
+Le viste sono in `PEZZI` (`game/script/visore.gd`). In `montati`, ogni `--azione` avanza di un passo dello smontaggio.
+Lanciare prima `strumenti/test.sh`, che importa i modelli nuovi.

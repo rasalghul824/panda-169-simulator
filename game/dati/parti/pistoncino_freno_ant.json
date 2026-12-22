@@ -1,0 +1,36 @@
+{
+  "id": "pistoncino_freno_ant",
+  "nome": "Pistoncino pinza anteriore",
+  "gruppo": "freni_anteriori",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "lato": "sinistro (il destro e' speculare)",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio cromato", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro": {"valore": 47.9, "unita": "mm", "stato": "stimato", "nota": "Alesaggio di catalogo 48 mm; il gioco di 0,1 mm e' una stima."},
+    "lunghezza": {"valore": 50.0, "unita": "mm", "stato": "da_foto", "fonte": "ridex"},
+    "parete": {"valore": 4.8, "unita": "mm", "stato": "da_foto", "fonte": "ridex"},
+    "spessore_fondo": {"valore": 6.0, "unita": "mm", "stato": "stimato", "nota": "Non visibile nelle foto."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/pistoncino_freno_ant_nuovo.glb"},
+    "corroso": {"etichetta": "Corroso", "modello": "res://modelli/pistoncino_freno_ant_corroso.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda la superficie cromata su cui striscia la guarnizione.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Cromatura liscia: pistoncino a posto"},
+    "corroso": {"esito": 2, "testo": "Cromatura bucata: rovina la guarnizione e può bloccarsi. Revisionare o sostituire la pinza"}
+  },
+  "mostra": [["Diametro", "diametro"], ["Lunghezza", "lunghezza"], ["Parete", "parete"]],
+  "serraggi": {},
+  "montaggio": {"faccia_verso_pastiglia_godot": "+Y", "smontare_prima": ["pinza_freno_ant"]},
+  "fonti": {
+    "ridex": "https://www.auto-doc.at/ridex/8226128",
+    "brembo": "https://www.auto-doc.at/brembo/7777316",
+    "masse": "https://www.auto-doc.it/pezzi-di-ricambio/pinza-freno-10907/fiat/panda/panda-169/17628-1-2-169-axb11-169-axb1a",
+    "massa_ruville": "https://www.topautoricambi.it/pezzi-di-ricambio/pinza-freno/10907/fiat-panda-169/504-1-2-169axf2a-169axf1a",
+    "massa_minima": "https://www.auto-doc.at/autoteile/bremssattel-10907/fiat/panda/panda-169"
+  }
+}

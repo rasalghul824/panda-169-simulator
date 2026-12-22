@@ -1,0 +1,53 @@
+{
+  "id": "pinza_freno_ant",
+  "nome": "Pinza freno anteriore",
+  "gruppo": "freni_anteriori",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "lato": "sinistro (il destro e' speculare)",
+  "quantita_per_auto": 2,
+  "codici": {"oem": ["77364841", "77364676"], "equivalenti": ["Brembo F 23 084", "Ridex 78B0405"]},
+  "materiale": {"nome": "ghisa zincata", "densita_kg_m3": 7200},
+  "massa_catalogo_kg": [1.5, 2.14],
+  "massa_catalogo_nota": "I rivenditori riportano 1,5 - 1,6 - 1,86 - 2,14 kg senza supporto: non e' chiaro che cosa comprenda ogni peso.",
+  "quote": {
+    "diametro_cilindro": {"valore": 48.0, "unita": "mm", "stato": "catalogo", "fonte": "ridex"},
+    "apertura_gola": {"valore": 47.4, "unita": "mm", "stato": "catalogo", "fonte": "ridex", "nota": "Dalla bocca del cilindro alle dita. Disco nuovo e due pastiglie nuove occupano 45 mm."},
+    "larghezza_totale": {"valore": 153.0, "unita": "mm", "stato": "catalogo", "fonte": "ridex", "nota": "Nel disegno e' l'ingombro dalla forcella al bordo della guida."},
+    "diametro_sede_guida": {"valore": 17.1, "unita": "mm", "stato": "catalogo", "fonte": "ridex"},
+    "diametro_filetto_tubo": {"valore": 10.0, "unita": "mm", "stato": "catalogo", "fonte": "ridex", "nota": "M10x1"},
+    "passo_filetto_tubo": {"valore": 1.0, "unita": "mm", "stato": "catalogo", "fonte": "ridex"},
+    "profondita_cilindro": {"valore": 52.0, "unita": "mm", "stato": "da_foto", "fonte": "ridex"},
+    "lunghezza_corpo_cilindro": {"valore": 64.0, "unita": "mm", "stato": "da_foto", "fonte": "ridex"},
+    "diametro_esterno_cilindro": {"valore": 63.0, "unita": "mm", "stato": "da_foto", "fonte": "ridex"},
+    "diametro_bocca": {"valore": 70.0, "unita": "mm", "stato": "da_foto", "fonte": "ridex"},
+    "spessore_dita": {"valore": 16.0, "unita": "mm", "stato": "da_foto", "fonte": "ridex"},
+    "larghezza_ponte": {"valore": 107.0, "unita": "mm", "stato": "da_foto", "fonte": "ridex"},
+    "spessore_ponte": {"valore": 9.0, "unita": "mm", "stato": "da_foto", "fonte": "ridex"},
+    "distanza_guida": {"valore": 70.3, "unita": "mm", "stato": "da_foto", "fonte": "ridex", "nota": "Dall'asse del pistoncino."},
+    "diametro_guida": {"valore": 34.6, "unita": "mm", "stato": "da_foto", "fonte": "ridex"},
+    "lunghezza_guida": {"valore": 48.0, "unita": "mm", "stato": "da_foto", "fonte": "ridex"},
+    "raggio_interno_ponte": {"valore": 122.8, "unita": "mm", "stato": "stimato", "nota": "Lascia 2,8 mm sul disco e poco piu' di 1 mm sulle pastiglie. Rivedere sul pezzo reale."},
+    "raggio_asse_pistoncino": {"valore": 98.0, "unita": "mm", "stato": "stimato", "nota": "Distanza dall'asse ruota: centra il pistoncino sulla guarnizione. Rivedere con il supporto."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/pinza_freno_ant_nuova.glb"},
+    "usata": {"etichetta": "Usata", "modello": "res://modelli/pinza_freno_ant_usata.glb"}
+  },
+  "ispezione": {
+    "invito": "Controlla corpo, cuffie e spurgo.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Cuffie integre, spurgo libero: pinza a posto"},
+    "usata": {"esito": 0, "testo": "Ruggine solo in superficie: normale. Contano cuffie, tenuta e scorrimento"}
+  },
+  "mostra": [["Diametro pistoncino", "diametro_cilindro"], ["Apertura gola", "apertura_gola"], ["Larghezza", "larghezza_totale"], ["Sede perno guida", "diametro_sede_guida"], ["Attacco tubo M10, passo", "passo_filetto_tubo"]],
+  "serraggi": {},
+  "montaggio": {"lato_ruota": "+Y", "verso_esterno_disco_godot": "-Z", "smontare_prima": ["ruota_ant", "coppiglia_pinza", "perno_inferiore_pinza"], "nota": "Per cambiare le pastiglie si toglie il perno inferiore e si ruota la pinza sul perno di guida superiore. Non premere il pedale a pinza aperta: il pistoncino puo' uscire."},
+  "fonti": {
+    "ridex": "https://www.auto-doc.at/ridex/8226128",
+    "brembo": "https://www.auto-doc.at/brembo/7777316",
+    "masse": "https://www.auto-doc.it/pezzi-di-ricambio/pinza-freno-10907/fiat/panda/panda-169/17628-1-2-169-axb11-169-axb1a",
+    "massa_ruville": "https://www.topautoricambi.it/pezzi-di-ricambio/pinza-freno/10907/fiat-panda-169/504-1-2-169axf2a-169axf1a",
+    "massa_minima": "https://www.auto-doc.at/autoteile/bremssattel-10907/fiat/panda/panda-169",
+    "procedura": "https://club.autodoc.co.uk/manuals/how-to-change-front-brake-pads-on-fiat-panda-169-replacement-guide-10107"
+  }
+}

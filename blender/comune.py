@@ -6,6 +6,7 @@ from pathlib import Path
 import bpy  # prima di bmesh: e' bpy che lo rende disponibile
 import bmesh
 import numpy as np
+from mathutils import Matrix, Vector
 
 RADICE = Path(__file__).resolve().parent.parent
 DATI = RADICE / "game" / "dati" / "parti"
@@ -163,9 +164,61 @@ def fondi(ogg, altro):
     sottrai(ogg, altro, "UNION")
 
 
+def interseca(ogg, altro):
+    sottrai(ogg, altro, "INTERSECT")
+
+
+def cilindro(p0, p1, raggio, segmenti=48, smusso=0.5):
+    """Cilindro smussato tra due punti in mm, comunque orientato."""
+    a, b = Vector(p0), Vector(p1)
+    n = (b - a).length
+    o = tornito("cilindro", [(0, 0), (raggio - smusso, 0), (raggio, smusso), (raggio, n - smusso), (raggio - smusso, n), (0, n)], segmenti)
+    return posa(o, a, (b - a).to_track_quat("Z", "Y"))
+
+
+def posa(ogg, posizione_mm, rotazione=None):
+    """Sposta e ruota applicando subito la trasformazione alla mesh."""
+    m = Matrix.Translation(Vector(posizione_mm) * MM)
+    if rotazione is not None:
+        m = m @ rotazione.to_matrix().to_4x4()
+    ogg.data.transform(m)
+    return ogg
+
+
+def come_fusione(ogg, voxel_mm=0.9, giri=8, triangoli=9000):
+    """Raccorda gli spigoli come in un getto di ghisa. Le lavorazioni precise vanno fatte dopo."""
+    bpy.context.view_layer.objects.active = ogg
+    ogg.data.remesh_voxel_size = voxel_mm * MM
+    bpy.ops.object.voxel_remesh()
+    m = ogg.modifiers.new("liscia", "SMOOTH")
+    m.factor, m.iterations = 0.5, giri
+    bpy.ops.object.modifier_apply(modifier=m.name)
+    m = ogg.modifiers.new("riduci", "DECIMATE")
+    m.ratio = min(1.0, triangoli / (2 * len(ogg.data.polygons)))
+    bpy.ops.object.modifier_apply(modifier=m.name)
+
+
+def uv_cubica(ogg, uv_mm=20):
+    """UV proiettate sulla faccia dominante: grana uniforme su forme qualsiasi."""
+    bm = bmesh.new()
+    bm.from_mesh(ogg.data)
+    uv = bm.loops.layers.uv.verify()
+    k = 1 / (uv_mm * MM)
+    for f in bm.faces:
+        n = [abs(c) for c in f.normal]
+        a = n.index(max(n))
+        i, j = [c for c in range(3) if c != a]
+        for loop in f.loops:
+            loop[uv].uv = (loop.vert.co[i] * k, loop.vert.co[j] * k)
+    bm.to_mesh(ogg.data)
+    bm.free()
+
+
 def sottrai(ogg, utensile, operazione="DIFFERENCE"):
     mod = ogg.modifiers.new("foro", "BOOLEAN")
     mod.operation, mod.solver, mod.object = operazione, "EXACT", utensile
+    if utensile.data.materials and ogg.data.materials:
+        mod.material_mode = "TRANSFER"  # la superficie tagliata prende il materiale dell'utensile
     bpy.context.view_layer.objects.active = ogg
     bpy.ops.object.modifier_apply(modifier=mod.name)
     bpy.data.objects.remove(utensile, do_unlink=True)
@@ -208,6 +261,39 @@ def grana(nome, base, variazione, seme, lato=256):
     return img
 
 
+def normale_grana(nome, forza, seme, lato=256):
+    """Normal map ripetibile con la buccia ruvida della fusione in sabbia."""
+    rng = np.random.default_rng(seme)
+    f = np.fft.fft2(rng.normal(0, 1, (lato, lato)))
+    k = np.hypot(np.fft.fftfreq(lato)[:, None], np.fft.fftfreq(lato)[None, :]) * lato
+    h = np.real(np.fft.ifft2(f * np.exp(-((k - 22) / 16) ** 2)))
+    h /= h.std()
+    dx, dy = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) * forza, (np.roll(h, -1, 0) - np.roll(h, 1, 0)) * forza
+    m = np.sqrt(dx ** 2 + dy ** 2 + 1)
+    px = np.ones((lato, lato, 4), np.float32)
+    px[..., 0], px[..., 1], px[..., 2] = -dx / m / 2 + 0.5, -dy / m / 2 + 0.5, 1 / m / 2 + 0.5
+    img = bpy.data.images.new(nome, lato, lato)
+    img.colorspace_settings.name = "Non-Color"
+    img.pixels.foreach_set(px.ravel())
+    img.pack()
+    return img
+
+
+def ruggine(nome, metallo, macchia, quota, seme, lato=256):
+    """Texture ripetibile di metallo con macchie di ruggine; quota = parte coperta (0-1)."""
+    rng = np.random.default_rng(seme)
+    k = np.hypot(np.fft.fftfreq(lato)[:, None], np.fft.fftfreq(lato)[None, :]) * lato
+    h = np.real(np.fft.ifft2(np.fft.fft2(rng.normal(0, 1, (lato, lato))) / (1 + (k / 14) ** 2)))
+    m = np.clip((h - np.quantile(h, 1 - quota)) / h.std() * 2, 0, 1)[..., None]
+    v = 1 + 0.15 * rng.normal(0, 1, (lato, lato, 1))
+    px = np.ones((lato, lato, 4), np.float32)
+    px[..., :3] = np.clip(np.array(metallo) * (1 - m) + np.array(macchia) * v * m, 0, 1)
+    img = bpy.data.images.new(nome, lato, lato)
+    img.pixels.foreach_set(px.ravel())
+    img.pack()
+    return img
+
+
 def materiale(nome, colore, metallo, ruvidita, normale=None, immagine=None):
     m = bpy.data.materials.new(nome)
     m.use_nodes = True
@@ -233,6 +319,27 @@ def vesti(ogg, mat):
     ogg.data.materials.clear()
     ogg.data.materials.append(mat)
     ogg.data.polygons.foreach_set("material_index", [0] * len(ogg.data.polygons))
+
+
+def chiudi(ogg):
+    """Triangola senza creare spigoli doppi. Se il solido non resta chiuso ferma la generazione.
+
+    Dopo molte booleane restano facce sottilissime: triangolate dall'esportatore possono condividere una diagonale.
+    """
+    for tolleranza in (1e-7, 1e-6, 3e-6, 1e-5, 2e-5):
+        for metodo in ("BEAUTY", "EAR_CLIP"):
+            bm = bmesh.new()
+            bm.from_mesh(ogg.data)
+            bmesh.ops.dissolve_degenerate(bm, dist=tolleranza, edges=bm.edges)
+            bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=tolleranza)
+            bmesh.ops.triangulate(bm, faces=bm.faces, ngon_method=metodo)
+            buono = all(e.is_manifold for e in bm.edges) and all(v.is_manifold for v in bm.verts)
+            if buono:
+                bm.to_mesh(ogg.data)
+            bm.free()
+            if buono:
+                return
+    raise RuntimeError(f"{ogg.name}: il solido non e' chiuso, controllare gli utensili con facce sullo stesso piano")
 
 
 def rifinisci(ogg, angolo=30):

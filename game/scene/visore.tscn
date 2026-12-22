@@ -57,59 +57,37 @@ mouse_filter = 0
 
 [node name="Margine" type="MarginContainer" parent="UI/Pannello"]
 theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 18
+theme_override_constants/margin_top = 14
 theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 18
+theme_override_constants/margin_bottom = 14
 
 [node name="Colonna" type="VBoxContainer" parent="UI/Pannello/Margine"]
-theme_override_constants/separation = 12
+theme_override_constants/separation = 10
 
-[node name="Viste" type="HBoxContainer" parent="UI/Pannello/Margine/Colonna"]
-
-[node name="VistaDisco" type="Button" parent="UI/Pannello/Margine/Colonna/Viste"]
+[node name="Viste" type="GridContainer" parent="UI/Pannello/Margine/Colonna"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 48)
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 18
-toggle_mode = true
-text = "Disco"
-
-[node name="VistaPastiglia" type="Button" parent="UI/Pannello/Margine/Colonna/Viste"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 48)
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 18
-toggle_mode = true
-text = "Pastiglia"
-
-[node name="VistaMontati" type="Button" parent="UI/Pannello/Margine/Colonna/Viste"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 48)
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 18
-toggle_mode = true
-text = "Montati"
+columns = 3
 
 [node name="Titolo" type="Label" parent="UI/Pannello/Margine/Colonna"]
 unique_name_in_owner = true
-theme_override_font_sizes/font_size = 26
+theme_override_font_sizes/font_size = 24
 
 [node name="Info" type="Label" parent="UI/Pannello/Margine/Colonna"]
 unique_name_in_owner = true
 autowrap_mode = 3
 custom_minimum_size = Vector2(320, 0)
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 17
 
 [node name="Varianti" type="HBoxContainer" parent="UI/Pannello/Margine/Colonna"]
 unique_name_in_owner = true
 
 [node name="Azione" type="Button" parent="UI/Pannello/Margine/Colonna"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 52)
-theme_override_font_sizes/font_size = 18
+custom_minimum_size = Vector2(0, 48)
+theme_override_font_sizes/font_size = 17
 
 [node name="Esito" type="Label" parent="UI/Pannello/Margine/Colonna"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(320, 90)
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 18
 autowrap_mode = 3

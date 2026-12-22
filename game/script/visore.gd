@@ -2,8 +2,21 @@ extends Node3D
 ## Banco di prova: osserva i pezzi, cambia stato, misurali e montali insieme.
 
 const COLORI := [Color("6fcf97"), Color("f2c94c"), Color("ff7b72")]
-const DISTANZE := {"disco_freno_ant": 0.44, "pastiglia_freno_ant": 0.23, "montati": 0.42}
-const ANGOLI := {"disco_freno_ant": Vector2(0.75, 0.5), "pastiglia_freno_ant": Vector2(0.45, 0.85), "montati": Vector2(2.55, 0.3)}
+const PEZZI := {
+	"disco_freno_ant": ["Disco", 0.44, Vector2(0.75, 0.5)],
+	"pastiglia_freno_ant": ["Pastiglia", 0.23, Vector2(0.45, 0.85)],
+	"pinza_freno_ant": ["Pinza", 0.32, Vector2(0.5, 0.7)],
+	"pistoncino_freno_ant": ["Pistoncino", 0.15, Vector2(0.6, 0.5)],
+	"perno_guida_pinza_ant": ["Perno", 0.19, Vector2(0.6, 0.35)],
+	"montati": ["Montati", 0.62, Vector2(2.75, 0.45)],
+}
+## Sequenza di smontaggio: testo del pulsante, proprieta' animata, valore finale, spiegazione.
+const PASSI := [
+	["Apri la pinza", "apertura", 1.0, "Pinza chiusa sulle pastiglie. Sporgenza pistoncino: %s mm."],
+	["Estrai le pastiglie", "scostamento", 1.0, "Pinza ruotata sul perno. Ora non premere il pedale: il pistoncino può uscire."],
+	["Rimetti le pastiglie", "scostamento", 0.0, "Pastiglie libere. Se monti quelle nuove, prima fai rientrare il pistoncino."],
+	["Chiudi la pinza", "apertura", 0.0, "Pastiglie in sede, con la guarnizione verso il disco."],
+]
 
 var vista := ""
 var parte: Parte
@@ -11,6 +24,7 @@ var variante := ""
 var contenuto: Node3D
 var rotazione := Vector2.ZERO
 var distanza := 0.44
+var passo := 0
 
 @onready var perno: Node3D = $Perno
 @onready var camera: Camera3D = $Perno/Camera
@@ -18,9 +32,11 @@ var distanza := 0.44
 
 
 func _ready() -> void:
-	%VistaDisco.pressed.connect(apri.bind("disco_freno_ant"))
-	%VistaPastiglia.pressed.connect(apri.bind("pastiglia_freno_ant"))
-	%VistaMontati.pressed.connect(apri.bind("montati"))
+	for id in PEZZI:
+		var b := _pulsante(PEZZI[id][0])
+		b.set_meta("vista", id)
+		b.pressed.connect(apri.bind(id))
+		%Viste.add_child(b)
 	%Azione.pressed.connect(_azione)
 	apri("disco_freno_ant")
 	_foto_da_riga_di_comando()
@@ -28,22 +44,24 @@ func _ready() -> void:
 
 func apri(nome: String) -> void:
 	vista = nome
-	distanza = DISTANZE[nome]
-	rotazione = ANGOLI[nome]
+	distanza = PEZZI[nome][1]
+	rotazione = PEZZI[nome][2]
 	_aggiorna_camera()
-	%VistaDisco.button_pressed = nome == "disco_freno_ant"
-	%VistaPastiglia.button_pressed = nome == "pastiglia_freno_ant"
-	%VistaMontati.button_pressed = nome == "montati"
+	for b in %Viste.get_children():
+		b.button_pressed = b.get_meta("vista") == nome
 	if nome == "montati":
 		parte = null
 		%Titolo.text = "Freno anteriore"
-		%Info.text = "Disco e pastiglie a contatto, come in frenata.\n\nLe due pastiglie sono uguali: quella esterna è girata verso il disco.\n\nLa pinza che le tiene in sede arriverà con il prossimo componente."
+		%Info.text = "Lato sinistro.\n\nPremendo il pedale il pistoncino spinge la pastiglia interna. La pinza scorre sul perno e le dita tirano quella esterna.\n\nMancano ancora supporto, perno inferiore e coppiglia."
 		_pulsanti({"nuovi": "Nuovi", "usurati": "Usurati"})
 		mostra("nuovi")
 		return
 	parte = Parte.carica(nome)
 	%Titolo.text = parte.dati.nome
-	var righe := ["%s" % parte.dati.veicolo, "Codice OEM %s" % parte.dati.codici.oem[0], ""]
+	var righe := ["%s" % parte.dati.veicolo]
+	if not parte.dati.codici.oem.is_empty():
+		righe.append("Codice OEM %s" % parte.dati.codici.oem[0])
+	righe.append("")
 	for r in parte.dati.mostra:
 		righe.append("%s  %s mm" % [r[0], italiano("%.1f", parte.quota(r[1]))])
 	righe += ["", "Quote da verificare: %d su %d" % [parte.da_verificare().size(), parte.dati.quote.size()]]
@@ -68,26 +86,37 @@ func mostra(nome: String) -> void:
 		if nome == "nuovi":
 			freno.monta("nuovo", "nuova")
 		else:
-			freno.monta("usurato", "usurata")
+			freno.monta("usurato", "usurata", "usata")
 		contenuto = freno
-		%Azione.text = "Scosta le pastiglie"
-		esito.text = ""
+		passo = 0
 	else:
 		contenuto = parte.modello(nome)
-		%Azione.text = "Misura con il %s" % parte.dati.controllo.strumento
-		esito.text = parte.dati.controllo.invito
+		var prova: Dictionary = parte.dati.get("ispezione", parte.dati.get("controllo"))
+		%Azione.text = prova.get("azione", "Misura con il %s" % prova.get("strumento", ""))
+		esito.text = prova.invito
 	$Supporto.add_child(contenuto)
 	_centra()
+	if vista == "montati":
+		_mostra_passo()
+
+
+func _mostra_passo() -> void:
+	%Azione.text = PASSI[passo][0]
+	var testo: String = PASSI[passo][3]
+	esito.text = testo % italiano("%.1f", contenuto.sporgenza) if "%s" in testo else testo
 
 
 func _azione() -> void:
 	if vista == "montati":
-		var apri_pastiglie: bool = contenuto.scostamento < 0.5
-		%Azione.text = "Riaccosta le pastiglie" if apri_pastiglie else "Scosta le pastiglie"
-		create_tween().set_trans(Tween.TRANS_CUBIC).tween_property(contenuto, "scostamento", 1.0 if apri_pastiglie else 0.0, 0.6)
+		var p: Array = PASSI[passo]
+		create_tween().set_trans(Tween.TRANS_CUBIC).tween_property(contenuto, p[1], p[2], 0.6)
+		passo = (passo + 1) % PASSI.size()
+		_mostra_passo()
 		return
 	var r := parte.controlla(variante)
-	esito.text = "%s: %s mm\n%s" % [parte.dati.controllo.cosa, italiano("%.2f", r.misura), r.testo]
+	esito.text = r.testo
+	if r.has("misura"):
+		esito.text = "%s: %s mm\n%s" % [parte.dati.controllo.cosa, italiano("%.2f", r.misura), r.testo]
 	esito.modulate = COLORI[r.esito]
 
 
@@ -96,15 +125,20 @@ func _pulsanti(etichette: Dictionary) -> void:
 		%Varianti.remove_child(b)
 		b.queue_free()
 	for v in etichette:
-		var b := Button.new()
-		b.text = etichette[v]
-		b.toggle_mode = true
+		var b := _pulsante(etichette[v])
 		b.set_meta("variante", v)
-		b.custom_minimum_size.y = 52
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.add_theme_font_size_override("font_size", 18)
 		b.pressed.connect(mostra.bind(v))
 		%Varianti.add_child(b)
+
+
+func _pulsante(testo: String) -> Button:
+	var b := Button.new()
+	b.text = testo
+	b.toggle_mode = true
+	b.custom_minimum_size.y = 44
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.add_theme_font_size_override("font_size", 17)
+	return b
 
 
 ## Numero con la virgola decimale.
@@ -146,6 +180,7 @@ func _aggiorna_camera() -> void:
 
 
 ## Uso: godot --path game -- --foto=/tmp/a.png --vista=pastiglia_freno_ant --variante=usurata --azione
+## Nella vista montati --azione si puo' ripetere: ogni volta avanza di un passo.
 func _foto_da_riga_di_comando() -> void:
 	var file := ""
 	for a in OS.get_cmdline_user_args():
@@ -157,6 +192,8 @@ func _foto_da_riga_di_comando() -> void:
 			mostra(a.trim_prefix("--variante="))
 		elif a == "--azione":
 			_azione()
+			if vista == "montati":
+				await get_tree().create_timer(0.8).timeout
 	if file:
 		await get_tree().create_timer(1.0).timeout
 		await RenderingServer.frame_post_draw
