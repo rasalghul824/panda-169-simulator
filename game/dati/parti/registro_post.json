@@ -1,0 +1,33 @@
+{
+  "id": "registro_post",
+  "nome": "Puntone con registro",
+  "gruppo": "freni_posteriori",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio zincato", "densita_kg_m3": 7850},
+  "quote": {
+    "lunghezza": {"valore": 96.0, "unita": "mm", "stato": "stimato", "nota": "Tra i fondi delle due tacche nelle ganasce."},
+    "diametro_filetto": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_rotella": {"valore": 13.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "denti": {"valore": 16, "unita": "", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/registro_post_nuovo.glb"},
+    "bloccato": {"etichetta": "Bloccato", "modello": "res://modelli/registro_post_bloccato.glb"}
+  },
+  "ispezione": {
+    "invito": "Gira la rotella con le dita.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Gira libero: allungandolo si riprende il gioco delle ganasce consumate"},
+    "bloccato": {"esito": 1, "testo": "Filetto grippato: il pedale scende troppo e il freno a mano tira tardi. Pulisci, un velo di grasso, o cambialo"}
+  },
+  "mostra": [["Lunghezza", "lunghezza"], ["Filetto", "diametro_filetto"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota, faccia del mozzo su cui appoggia il tamburo", "lato_ruota": "+Y", "alto_godot": "-X", "avanti_godot": "-Z"},
+  "fonti": {
+    "mister_auto": "https://www.mister-auto.it/kit-ganasce-freno/fiat/panda/panda-169-1-2-44kw-2003/",
+    "brembo_kit": "https://www.bremboparts.com/europe/it/catalogue/fiat-panda-169-1-2-169axf2a-169axf1a/000000504-1",
+    "guida_ganasce": "https://club.auto-doc.it/manuals/come-cambiare-ganasce-freno-della-parte-posteriore-su-fiat-panda-169-guida-alla-sostituzione-10401"
+  }
+}

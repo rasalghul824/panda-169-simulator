@@ -52,8 +52,24 @@ const PEZZI := {
 	"tirante_sterzo_ant": ["Tirante", 0.42, Vector2(0.6, 0.35)],
 	"sensore_abs_ant": ["Sens. ABS", 1.25, Vector2(0.9, 0.35)],
 	"vite_sensore_ant": ["Vite ABS", 0.07, Vector2(0.6, 0.35)],
+	"tamburo_post": ["Tamburo", 0.36, Vector2(0.6, -0.6)],
+	"ganascia_post": ["Ganascia", 0.32, Vector2(0.5, 0.9)],
+	"cilindretto_post": ["Cilindretto", 0.17, Vector2(0.6, 0.7)],
+	"registro_post": ["Puntone", 0.17, Vector2(0.4, 0.9)],
+	"leva_freno_mano_post": ["Leva", 0.22, Vector2(0.4, 1.0)],
+	"cavo_freno_mano_post": ["Cavo", 0.26, Vector2(0.4, 0.8)],
+	"molla_superiore_post": ["Molla alta", 0.18, Vector2(0.4, 1.0)],
+	"molla_inferiore_post": ["Molla bassa", 0.18, Vector2(0.4, 1.0)],
+	"fermo_ganascia_post": ["Fermo", 0.11, Vector2(0.6, 0.35)],
+	"piatto_post": ["Piatto", 0.42, Vector2(0.5, 0.8)],
+	"mozzo_post": ["Mozzo", 0.25, Vector2(0.6, 0.6)],
+	"dado_mozzo_post": ["Dado 32", 0.09, Vector2(0.6, 0.6)],
+	"coperchietto_post": ["Coperch.", 0.13, Vector2(0.6, 0.5)],
+	"vite_cilindretto_post": ["Vite cil.", 0.07, Vector2(0.6, 0.35)],
+	"fuso_post": ["Fuso", 0.4, Vector2(0.7, 0.5)],
+	"posteriore": ["Dietro", 0.62, Vector2(0.55, 0.2)],
 	"banco": ["Al banco", 1.15, Vector2(0.35, 0.12)],
-	"montati": ["Montati", 0.76, Vector2(0.55, 0.2)],
+	"montati": ["Davanti", 0.76, Vector2(0.55, 0.2)],
 }
 ## Pulsanti divisi per gruppo: se ne vede uno alla volta.
 const GRUPPI := {
@@ -65,7 +81,9 @@ const GRUPPI := {
 	"Braccio": ["braccio_ant", "bullone_sfera_ant", "dado_sfera_ant", "bullone_braccio_ant", "bullone_braccio_ant_post", "culla_ant", "bielletta_ant", "dado_bielletta_ant", "barra_stabilizzatrice_ant"],
 	"Sterzo": ["testina_sterzo_ant", "dado_testina_ant", "tirante_sterzo_ant"],
 	"Semiasse": ["semiasse_ant", "dado_semiasse_ant", "sensore_abs_ant", "vite_sensore_ant"],
-	"Insieme": ["montati", "banco"],
+	"Post.": ["tamburo_post", "ganascia_post", "cilindretto_post", "registro_post", "leva_freno_mano_post", "cavo_freno_mano_post", "molla_superiore_post", "molla_inferiore_post",
+		"fermo_ganascia_post", "piatto_post", "mozzo_post", "dado_mozzo_post", "coperchietto_post", "vite_cilindretto_post", "fuso_post"],
+	"Insieme": ["montati", "posteriore", "banco"],
 }
 ## Sequenza di smontaggio: testo del pulsante, proprieta' animata, valore finale, spiegazione.
 const PASSI := [
@@ -131,6 +149,40 @@ const PASSI_BANCO := [
 	["Libera la molla", "compressa", 0.0, "Allenta il compressore guardando che la molla si appoggi bene, sopra e sotto."],
 ]
 
+## Freno posteriore a tamburo.
+const PASSI_POSTERIORE := [
+	["Rilascia il freno a mano", "freno_a_mano_rilasciato", 1.0, "Bulloni allentati a terra, cunei alle ruote davanti, marcia inserita, auto sui cavalletti. Solo ora giù il freno a mano: se resta tirato il tamburo non esce."],
+	["Svita i bulloni", "bulloni_tolti", 1.0, "Freno rilasciato: la ruota gira. Chiave 17, in croce."],
+	["Togli la ruota", "ruota_tolta", 1.0, "Stessa ruota e stessi bulloni dell'anteriore."],
+	["Svita il tamburo", "viti_tamburo_tolte", 1.0, "Due viti, chiave 12: una ha la spina che guida il cerchio."],
+	["Sfila il tamburo", "tamburo_tolto", 1.0, "Se è incollato, mazzuolo di gomma tutt'attorno. Se si pianta a metà, lo scalino d'usura prende le ganasce: vanno richiuse. Non respirare la polvere."],
+	["Togli il coperchietto", "coperchietto_tolto", 1.0, "Per guardare le ganasce basta così. Per cambiarle, togliere il mozzo dà spazio per lavorare."],
+	["Svita il dado da 32", "dado_tolto", 1.0, "È strettissimo: leva lunga e auto ben ferma sui cavalletti. Il fuso non gira, quindi non serve bloccare nulla. Dado da buttare."],
+	["Sfila il mozzo", "mozzo_tolto", 1.0, "Mozzo e cuscinetto escono insieme. Fallo girare: se ronza, si cambia intero."],
+	["Togli la molla bassa", "molla_bassa_tolta", 1.0, "Fotografa tutto prima di toccare. Occhiali: le molle saltano via. Lavora su una ruota sola, l'altra ti fa da modello."],
+	["Togli i fermi", "fermi_tolti", 1.0, "Tieni il perno da dietro, premi il piattello e gira di un quarto: esce verso di te."],
+	["Stacca il cavo", "cavo_staccato", 1.0, "Schiaccia la molla del cavo con una pinza e sgancialo dalla leva del freno a mano."],
+	["Togli le ganasce", "ganasce_tolte", 1.0, "Escono insieme, con puntone e molla alta. Da ora non premere il pedale: i pistoncini salterebbero fuori."],
+	["Separa le ganasce", "ganasce_separate", 1.0, "Sul banco: molla alta, puntone, e la leva resta sulla ganascia dietro. Segna i versi."],
+	["Togli il cilindretto", "cilindretto_tolto", 1.0, "Solo se perde. Prima il raccordo del tubo con la sua chiave, poi le due viti da dietro. Tappa il tubo: il liquido rovina la vernice."],
+	["Monta il cilindretto", "cilindretto_tolto", 0.0, "Raccordo imboccato a mano, poi le due viti: 10 Nm, da confermare. Alla fine lo spurgo è obbligatorio."],
+	["Unisci le ganasce", "ganasce_separate", 0.0, "Ganasce nuove su tutte e due le ruote. Puntone accorciato al minimo, filetto pulito."],
+	["Rimetti le ganasce", "ganasce_tolte", 0.0, "Velo di grasso per alte temperature sui sei appoggi del piatto, mai sulle guarnizioni. Le punte vanno sui pistoncini."],
+	["Aggancia il cavo", "cavo_staccato", 0.0, "L'occhio va nel foro in basso della leva. Tira e lascia: deve tornare da solo."],
+	["Rimetti i fermi", "fermi_tolti", 0.0, "Perno da dietro, molla e piattello: premi, gira di un quarto e controlla che sia agganciato."],
+	["Rimetti la molla bassa", "molla_bassa_tolta", 0.0, "Tutte e due le ganasce devono poggiare in basso sul fermo."],
+	["Infila il mozzo", "mozzo_tolto", 0.0, "Fuso pulito. Spingi sull'anello interno, mai a martellate sulla flangia."],
+	["Stringi il dado da 32", "dado_tolto", 0.0, "Dado nuovo: 280 Nm, da confermare sul manuale. Poi si ribadisce il collare nella cava del fuso."],
+	["Metti il coperchietto", "coperchietto_tolto", 0.0, "Bordo dritto e tutto a contatto: tiene fuori l'acqua."],
+	["Infila il tamburo", "tamburo_tolto", 0.0, "Sgrassato con pulitore freni. Allunga il puntone finché striscia appena, poi torna un poco indietro."],
+	["Avvita il tamburo", "viti_tamburo_tolte", 0.0, "Poca coppia: circa 10 Nm, da confermare."],
+	["Monta la ruota", "ruota_tolta", 0.0, "Il cerchio va sulla spina, come davanti."],
+	["Avvita i bulloni", "bulloni_tolti", 0.0, "Accostali in croce. A terra 98 Nm, da confermare."],
+	["Tira il freno a mano", "freno_a_mano_rilasciato", 0.0, "Prima premi il pedale più volte, piano: centra le ganasce. Poi conta gli scatti e prova da fermo, a 5 km/h, prima della strada."],
+]
+
+## Viste con piu' pezzi: hanno i passi e si vedono da tutti e due i lati.
+const COMPLESSIVI := ["montati", "posteriore", "banco"]
 ## Con la ruota montata, o con il duomo in vista, la camera arretra.
 const LONTANO := 1.95
 const ALZATA := 0.17  ## m: quanto sale lo sguardo per vedere il duomo.
@@ -196,7 +248,7 @@ func _mostra_gruppo(g: String) -> void:
 
 ## I passi da fare nelle viste con piu' pezzi; vuoto per i pezzi singoli.
 func _passi() -> Array:
-	return {"montati": PASSI, "banco": PASSI_BANCO}.get(vista, [])
+	return {"montati": PASSI, "posteriore": PASSI_POSTERIORE, "banco": PASSI_BANCO}.get(vista, [])
 
 
 func apri(nome: String) -> void:
@@ -204,18 +256,25 @@ func apri(nome: String) -> void:
 	_mostra_gruppo(GRUPPI.keys().filter(func(g): return nome in GRUPPI[g])[0])
 	distanza = PEZZI[nome][1]
 	rotazione = PEZZI[nome][2]
-	if sinistra and (nome in ["montati", "banco"] or Parte.carica(nome).ha_lato()):
+	if sinistra and (nome in COMPLESSIVI or Parte.carica(nome).ha_lato()):
 		rotazione.x *= -1.0  # il davanti dell'auto e' dall'altra parte
 	_aggiorna_camera()
 	for b in %Viste.get_children():
 		b.button_pressed = b.get_meta("vista") == nome
 	for b in lati.get_children():
 		b.button_pressed = b.get_meta("sinistra") == sinistra
-	lati.visible = nome in ["montati", "banco"] or Parte.carica(nome).ha_lato()
+	lati.visible = nome in COMPLESSIVI or Parte.carica(nome).ha_lato()
 	if nome == "banco":
 		parte = null
 		%Titolo.text = "Gamba al banco"
 		%Info.text = "Ammortizzatore, molla e supporto superiore fuori dall'auto.\n\nLa molla resta compressa anche qui: la trattiene solo il dado da 27.\n\nIl compressore non è disegnato, ma sull'auto vera è obbligatorio."
+		_pulsanti({"nuovi": "Nuovi", "usurati": "Usurati"})
+		mostra("nuovi")
+		return
+	if nome == "posteriore":
+		parte = null
+		%Titolo.text = "Ruota posteriore"
+		%Info.text = "Freno a tamburo: il cilindretto allarga due ganasce contro il tamburo che gira.\n\nIl freno a mano usa le stesse ganasce: cavo, leva, puntone.\n\nArancione: tratto di assale."
 		_pulsanti({"nuovi": "Nuovi", "usurati": "Usurati"})
 		mostra("nuovi")
 		return
@@ -267,6 +326,14 @@ func mostra(nome: String) -> void:
 		# In piedi come sull'auto: alto = +Y, ruota verso chi guarda. A sinistra il davanti sta dall'altra parte.
 		freno.basis = Basis(Vector3.DOWN, Vector3.BACK, Vector3.RIGHT if sinistra else Vector3.LEFT)
 		contenuto = freno
+		passo = 0
+	elif vista == "posteriore":
+		distanza = PEZZI[vista][1] * LONTANO
+		_aggiorna_camera()
+		var dietro := FrenoPosteriore.new()
+		dietro.monta(nome == "usurati", sinistra)
+		dietro.basis = Basis(Vector3.DOWN, Vector3.BACK, Vector3.RIGHT if sinistra else Vector3.LEFT)
+		contenuto = dietro
 		passo = 0
 	elif vista == "banco":
 		var gamba := GambaMolleggiata.new()
@@ -325,6 +392,12 @@ func _azione() -> void:
 			var giu: bool = p[2] == 1.0
 			create_tween().set_trans(Tween.TRANS_CUBIC).tween_property(perno, "position:y", -0.02 if giu else ALZATA, 0.9)
 			create_tween().set_trans(Tween.TRANS_CUBIC).tween_method(_allontana, distanza, distanza * (0.75 if giu else 1 / 0.75), 0.9)
+		if p[1] == "tamburo_tolto":  # si guarda dentro il freno
+			create_tween().set_trans(Tween.TRANS_CUBIC).tween_method(_allontana, distanza, distanza * (0.72 if p[2] == 1.0 else 1 / 0.72), 0.9)
+		if p[1] == "ganasce_tolte":  # si posano sotto al piatto: lo sguardo scende
+			var posate: bool = p[2] == 1.0
+			create_tween().set_trans(Tween.TRANS_CUBIC).tween_property(perno, "position:y", -0.08 if posate else 0.0, 0.9)
+			create_tween().set_trans(Tween.TRANS_CUBIC).tween_method(_allontana, distanza, distanza * (1.6 if posate else 1 / 1.6), 0.9)
 		if p[1] == "supporto_tolto":  # arretra per tenere tutto nell'inquadratura
 			create_tween().set_trans(Tween.TRANS_CUBIC).tween_method(_allontana, distanza, distanza * (1.25 if p[2] == 1.0 else 1 / 1.25), 0.9)
 		passo = (passo + 1) % _passi().size()
@@ -368,8 +441,8 @@ func _centra() -> void:
 	var tutto := AABB()
 	var primo := true
 	for m: MeshInstance3D in contenuto.find_children("*", "MeshInstance3D", true, false) + ([contenuto] if contenuto is MeshInstance3D else []):
-		if m.get_parent() is Skeleton3D or "ruota" in contenuto and [contenuto.ruota, contenuto.gamba, contenuto.attacco, contenuto.avantreno, contenuto.terra].any(func(n): return n.is_ancestor_of(m)):
-			continue  # tubo, ruota e ammortizzatore non devono spostare il centro: conta il freno
+		if m.get_parent() is Skeleton3D or contenuto is FrenoPosteriore and [contenuto.ruota, contenuto.pezzi.Fuso].any(func(n): return n == m or n.is_ancestor_of(m)) or contenuto is FrenoAnteriore and [contenuto.ruota, contenuto.gamba, contenuto.attacco, contenuto.avantreno, contenuto.terra].any(func(n): return n.is_ancestor_of(m)):
+			continue  # tubo, ruota, ammortizzatore e assale non devono spostare il centro: conta il freno
 		var a := contenuto.global_transform.affine_inverse() * m.global_transform * m.get_aabb()
 		tutto = a if primo else tutto.merge(a)
 		primo = false

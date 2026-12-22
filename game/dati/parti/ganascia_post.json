@@ -1,0 +1,40 @@
+{
+  "id": "ganascia_post",
+  "nome": "Ganascia freno posteriore",
+  "gruppo": "freni_posteriori",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 4,
+  "codici": {"oem": [], "equivalenti": ["Bosch 0 986 487 704", "LPR 08780", "Ridex 70B0349"]},
+  "materiale": {"nome": "acciaio e materiale d'attrito", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_tamburo": {"valore": 180.0, "unita": "mm", "stato": "catalogo", "fonte": "brembo_kit"},
+    "larghezza": {"valore": 32.0, "unita": "mm", "stato": "catalogo", "fonte": "brembo_kit"},
+    "spessore_nuovo": {"valore": 4.5, "unita": "mm", "stato": "catalogo", "fonte": "mister_auto", "nota": "Impianto Bosch: 4,5 mm. Lockheed 5 mm: i due impianti non sono intercambiabili."},
+    "spessore_minimo": {"valore": 1.5, "unita": "mm", "stato": "da_confermare", "nota": "Limite usuale per guarnizioni incollate, non trovato per quest'auto: usare il manuale d'officina."},
+    "gioco": {"valore": 0.4, "unita": "mm", "stato": "stimato", "nota": "Aria tra guarnizione e tamburo a freno rilasciato, per lato."},
+    "spessore_suola": {"valore": 2.5, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "spessore_anima": {"valore": 5.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "altezza_anima": {"valore": 21.0, "unita": "mm", "stato": "stimato", "nota": "Resta fuori dalla flangia del mozzo."},
+    "arco_guarnizione": {"valore": 110.0, "unita": "gradi", "stato": "da_foto", "fonte": "guida_ganasce"}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "misura": 4.5, "modello": "res://modelli/ganascia_post_nuova.glb"},
+    "usurata": {"etichetta": "Usurata", "misura": 1.2, "modello": "res://modelli/ganascia_post_usurata.glb"}
+  },
+  "controllo": {
+    "strumento": "calibro",
+    "cosa": "Guarnizione",
+    "quota_nuovo": "spessore_nuovo",
+    "quota_minimo": "spessore_minimo",
+    "invito": "Misura la guarnizione nel punto più sottile, senza la suola di metallo.",
+    "testi": ["Ganascia utilizzabile", "Vicina al limite: pianificare la sostituzione", "Sotto il minimo: cambiare tutte e 4. Se una è unta, prima ripara la perdita"]
+  },
+  "mostra": [["Tamburo", "diametro_tamburo"], ["Larghezza", "larghezza"], ["Guarnizione nuova", "spessore_nuovo"], ["Guarnizione minima", "spessore_minimo"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota, faccia del mozzo su cui appoggia il tamburo", "lato_ruota": "+Y", "alto_godot": "-X", "avanti_godot": "-Z", "nota": "Modello: ganascia anteriore. La posteriore e' la stessa girata di mezzo giro attorno alla verticale."},
+  "fonti": {
+    "mister_auto": "https://www.mister-auto.it/kit-ganasce-freno/fiat/panda/panda-169-1-2-44kw-2003/",
+    "brembo_kit": "https://www.bremboparts.com/europe/it/catalogue/fiat-panda-169-1-2-169axf2a-169axf1a/000000504-1",
+    "guida_ganasce": "https://club.auto-doc.it/manuals/come-cambiare-ganasce-freno-della-parte-posteriore-su-fiat-panda-169-guida-alla-sostituzione-10401"
+  }
+}

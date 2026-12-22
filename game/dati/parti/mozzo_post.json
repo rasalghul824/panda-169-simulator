@@ -1,0 +1,46 @@
+{
+  "id": "mozzo_post",
+  "nome": "Mozzo posteriore con cuscinetto",
+  "gruppo": "freni_posteriori",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": ["46519901"], "equivalenti": ["SKF VKBA 3540", "Febi 171142", "Moog FI-WB-11612"]},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "massa_catalogo_kg": [1.19, 1.19],
+  "quote": {
+    "diametro_flangia": {"valore": 117.0, "unita": "mm", "stato": "catalogo", "fonte": "skf"},
+    "altezza_totale": {"valore": 60.8, "unita": "mm", "stato": "catalogo", "fonte": "febi", "nota": "Tra 60,8 e 62 mm secondo il marchio."},
+    "diametro_interno": {"valore": 30.0, "unita": "mm", "stato": "catalogo", "fonte": "febi"},
+    "diametro_sede_coperchietto": {"valore": 52.0, "unita": "mm", "stato": "catalogo", "fonte": "febi", "nota": "Diametro interno riportato senza dire dove: attribuito alla sede del coperchietto."},
+    "interasse_fori": {"valore": 98.0, "unita": "mm", "stato": "catalogo", "fonte": "febi"},
+    "diametro_centraggio_tamburo": {"valore": 59.0, "unita": "mm", "stato": "stimato", "nota": "Come il foro del tamburo, di catalogo."},
+    "diametro_centraggio_ruota": {"valore": 58.0, "unita": "mm", "stato": "stimato", "nota": "Come davanti."},
+    "altezza_centraggio": {"valore": 13.0, "unita": "mm", "stato": "stimato", "nota": "Come davanti."},
+    "spessore_flangia": {"valore": 9.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_corpo": {"valore": 62.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_filetto_ruota": {"valore": 12.0, "unita": "mm", "stato": "stimato", "nota": "M12x1,25: stessi bulloni dell'anteriore."},
+    "passo_filetto_ruota": {"valore": 1.25, "unita": "mm", "stato": "stimato", "nota": "Come davanti."},
+    "diametro_filetto_viti": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "M8x1,25: stesse viti da 12."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/mozzo_post_nuovo.glb"},
+    "rumoroso": {"etichetta": "Rumoroso", "modello": "res://modelli/mozzo_post_rumoroso.glb"}
+  },
+  "ispezione": {
+    "invito": "Falla girare a mano, con l'orecchio vicino, poi scuotila.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Silenzioso e senza gioco. Mozzo e cuscinetto sono un pezzo solo"},
+    "rumoroso": {"esito": 2, "testo": "Ronzio che cresce con la velocità: cuscinetto finito. Non si apre: si cambia il gruppo intero, col dado nuovo"}
+  },
+  "mostra": [["Flangia", "diametro_flangia"], ["Altezza", "altezza_totale"], ["Foro del fuso", "diametro_interno"]],
+  "serraggi": {
+    "dado_mozzo_post": {"valore": 280, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_cuscinetto", "nota": "Chiave 32. Molto piu' stretto dell'anteriore."}
+  },
+  "montaggio": {"origine": "asse ruota, faccia del mozzo su cui appoggia il tamburo", "lato_ruota": "+Y", "alto_godot": "-X", "avanti_godot": "-Z"},
+  "fonti": {
+    "febi": "https://www.auto-doc.it/skf/1362653",
+    "skf": "https://www.rexbo.it/skf/kit-cuscinetto-ruota-vkba3540",
+    "guida_cuscinetto": "https://club.auto-doc.it/manuals/come-cambiare-cuscinetto-ruota-della-parte-posteriore-su-fiat-panda-169-guida-alla-sostituzione-10130",
+    "guida_ganasce": "https://club.auto-doc.it/manuals/come-cambiare-ganasce-freno-della-parte-posteriore-su-fiat-panda-169-guida-alla-sostituzione-10401"
+  }
+}

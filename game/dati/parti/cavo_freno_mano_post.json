@@ -1,0 +1,29 @@
+{
+  "id": "cavo_freno_mano_post",
+  "nome": "Cavo del freno a mano (estremità)",
+  "gruppo": "freni_posteriori",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "lato": "destro (il sinistro e' speculare)",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio e gomma", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_fune": {"valore": 3.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_molla": {"valore": 9.0, "unita": "mm", "stato": "da_foto", "fonte": "guida_ganasce"},
+    "diametro_guaina": {"valore": 9.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/cavo_freno_mano_post_nuovo.glb"}
+  },
+  "ispezione": {
+    "invito": "Tiralo e lascialo: deve tornare da solo.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Scorre libero. Se resta tirato, le ganasce strisciano e il tamburo scotta: cambiarlo"}
+  },
+  "mostra": [["Fune", "diametro_fune"], ["Guaina", "diametro_guaina"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota, faccia del mozzo su cui appoggia il tamburo", "lato_ruota": "+Y", "alto_godot": "-X", "avanti_godot": "-Z"},
+  "fonti": {
+    "guida_ganasce": "https://club.auto-doc.it/manuals/come-cambiare-ganasce-freno-della-parte-posteriore-su-fiat-panda-169-guida-alla-sostituzione-10401"
+  }
+}

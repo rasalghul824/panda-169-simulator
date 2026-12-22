@@ -1,0 +1,51 @@
+{
+  "id": "tamburo_post",
+  "nome": "Tamburo freno posteriore",
+  "gruppo": "freni_posteriori",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": ["51863510"], "equivalenti": ["Brembo 14.6755.10"]},
+  "materiale": {"nome": "ghisa grigia", "densita_kg_m3": 7200},
+  "massa_catalogo_kg": [3.1, 3.1],
+  "quote": {
+    "diametro_interno": {"valore": 180.0, "unita": "mm", "stato": "catalogo", "fonte": "autodoc"},
+    "diametro_massimo": {"valore": 181.3, "unita": "mm", "stato": "catalogo", "fonte": "brembo", "nota": "181,35 secondo un altro marchio. Sul pezzo reale vale il MAX stampigliato."},
+    "diametro_esterno": {"valore": 214.0, "unita": "mm", "stato": "catalogo", "fonte": "tuttoautoricambi", "nota": "Bordo piu' largo, contro il piatto."},
+    "altezza_totale": {"valore": 54.0, "unita": "mm", "stato": "catalogo", "fonte": "autodoc"},
+    "profondita_pista": {"valore": 40.0, "unita": "mm", "stato": "catalogo", "fonte": "autodoc", "nota": "Altezza interna: 37-40 mm secondo il marchio."},
+    "diametro_centraggio": {"valore": 59.0, "unita": "mm", "stato": "catalogo", "fonte": "brembo"},
+    "interasse_fori": {"valore": 98.0, "unita": "mm", "stato": "catalogo", "fonte": "motordoctor"},
+    "numero_fori_bulloni": {"valore": 4, "unita": "", "stato": "catalogo", "fonte": "autodoc"},
+    "spessore_flangia": {"valore": 7.0, "unita": "mm", "stato": "stimato", "nota": "Come il disco anteriore: stessi bulloni e stesse viti. Da misurare."},
+    "diametro_fori_bulloni": {"valore": 13.5, "unita": "mm", "stato": "stimato", "nota": "Come il disco anteriore."},
+    "numero_fori_fissaggio": {"valore": 2, "unita": "", "stato": "da_foto", "fonte": "guida_ganasce", "nota": "Alcuni cataloghi scrivono 1."},
+    "diametro_fori_fissaggio": {"valore": 8.5, "unita": "mm", "stato": "stimato", "nota": "Come il disco anteriore."},
+    "diametro_fascia": {"valore": 196.0, "unita": "mm", "stato": "stimato", "nota": "Esterno sopra la pista: scelto per il peso di catalogo."},
+    "altezza_bordo": {"valore": 9.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "misura": 180.0, "modello": "res://modelli/tamburo_post_nuovo.glb"},
+    "usurato": {"etichetta": "Usurato", "misura": 181.5, "modello": "res://modelli/tamburo_post_usurato.glb"}
+  },
+  "controllo": {
+    "strumento": "calibro per tamburi",
+    "cosa": "Pista",
+    "quota_nuovo": "diametro_interno",
+    "quota_massima": "diametro_massimo",
+    "invito": "Misura il diametro interno sulla pista, non sul gradino del bordo.",
+    "testi": ["Tamburo utilizzabile", "Vicino al limite: pianificare la sostituzione", "Oltre il massimo: sostituire entrambi i tamburi, con le ganasce"]
+  },
+  "mostra": [["Diametro interno", "diametro_interno"], ["Diametro massimo", "diametro_massimo"], ["Altezza", "altezza_totale"], ["Interasse fori", "interasse_fori"]],
+  "serraggi": {
+    "viti_tamburo": {"valore": 10, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_cuscinetto", "nota": "Chiave 12, come le viti del disco."}
+  },
+  "montaggio": {"origine": "asse ruota, faccia del mozzo su cui appoggia il tamburo", "lato_ruota": "+Y", "alto_godot": "-X", "avanti_godot": "-Z", "smontare_prima": ["ruota_ant", "vite_disco_ant"]},
+  "fonti": {
+    "autodoc": "https://www.auto-doc.it/pezzi-di-ricambio/tamburo-freno-10133/fiat/panda/panda-169/17628-1-2-169-axb11-169-axb1a",
+    "brembo": "https://www.auto-doc.it/pezzi-di-ricambio/tamburo-freno-10133/fiat/panda/panda-169/26621-1-2-natural-power-169-axb1a",
+    "tuttoautoricambi": "https://www.tuttoautoricambi.it/pezzi-di-ricambio/fiat/freno-a-tamburo/panda-169.html",
+    "motordoctor": "https://www.motordoctor.it/freni-a-tamburo/fiat/panda",
+    "guida_ganasce": "https://club.auto-doc.it/manuals/come-cambiare-ganasce-freno-della-parte-posteriore-su-fiat-panda-169-guida-alla-sostituzione-10401",
+    "guida_cuscinetto": "https://club.auto-doc.it/manuals/come-cambiare-cuscinetto-ruota-della-parte-posteriore-su-fiat-panda-169-guida-alla-sostituzione-10130"
+  }
+}

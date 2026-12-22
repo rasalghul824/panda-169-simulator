@@ -1,0 +1,29 @@
+{
+  "id": "coperchietto_post",
+  "nome": "Coperchietto del mozzo",
+  "gruppo": "freni_posteriori",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio zincato", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro": {"valore": 52.0, "unita": "mm", "stato": "catalogo", "fonte": "febi", "nota": "Entra nella sede del mozzo."},
+    "altezza": {"valore": 25.0, "unita": "mm", "stato": "da_foto", "fonte": "guida_ganasce", "nota": "In proporzione al diametro (passo 8)."},
+    "spessore": {"valore": 1.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/coperchietto_post_nuovo.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda se il bordo è dritto.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Bordo tondo: tiene acqua e polvere fuori dal cuscinetto. Se lo ammacchi togliendolo, mettilo nuovo"}
+  },
+  "mostra": [["Diametro", "diametro"], ["Altezza", "altezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota, faccia del mozzo su cui appoggia il tamburo", "lato_ruota": "+Y", "alto_godot": "-X", "avanti_godot": "-Z"},
+  "fonti": {
+    "febi": "https://www.auto-doc.it/skf/1362653",
+    "guida_ganasce": "https://club.auto-doc.it/manuals/come-cambiare-ganasce-freno-della-parte-posteriore-su-fiat-panda-169-guida-alla-sostituzione-10401"
+  }
+}

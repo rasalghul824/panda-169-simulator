@@ -73,6 +73,43 @@ def fascia(area, asse, a0, a1, smusso=0.0):
     return ogg
 
 
+def tubo3d(nome, punti, raggio, lati=12):
+    """Tondino lungo una spezzata nello spazio [(x, y, z)] in mm, senza torsione, chiuso ai capi."""
+    import bmesh
+    import bpy
+    from mathutils import Vector
+    p = [Vector(q) for q in punti]
+    n, x, giri, bm = len(p), None, [], bmesh.new()
+    for i in range(n):
+        t = (p[min(i + 1, n - 1)] - p[max(i - 1, 0)]).normalized()
+        x = t.orthogonal().normalized() if x is None else (x - t * x.dot(t)).normalized()
+        y = t.cross(x)
+        giri.append([bm.verts.new((p[i] + (x * math.cos(a) + y * math.sin(a)) * raggio) * 0.001) for a in (2 * math.pi * k / lati for k in range(lati))])
+    bm.faces.new(giri[0])
+    bm.faces.new(giri[-1])
+    for a, b in zip(giri, giri[1:]):
+        for k in range(lati):
+            bm.faces.new((a[k], a[(k + 1) % lati], b[(k + 1) % lati], b[k]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    mesh = bpy.data.meshes.new(nome)
+    bm.to_mesh(mesh)
+    bm.free()
+    ogg = bpy.data.objects.new(nome, mesh)
+    bpy.context.scene.collection.objects.link(ogg)
+    return ogg
+
+
+def molla_tirata(nome, lunghezza, esterno, filo, spire, gancio):
+    """Molla di trazione lungo Y, centrata, con l'asse in z=0. I capi piegano verso -Z di `gancio` mm, dentro i fori."""
+    r, passo = (esterno - filo) / 2, filo * 1.06
+    mezza, corpo = lunghezza / 2, spire * passo / 2
+    capo = [(0, mezza, -gancio), (0, mezza, -1.6), (0, mezza - 0.5, -0.5), (0, mezza - 1.6, 0), (0, corpo + 3.5, 0), (r * 0.4, corpo + 1.6, 0)]
+    n = int(spire * 16)
+    elica = [(r * math.cos(2 * math.pi * i / 16), corpo - 2 * corpo * i / n, r * math.sin(2 * math.pi * i / 16)) for i in range(n + 1)]
+    fine = [(r * 0.4, -corpo - 1.6, 0), *[(x, -y, z) for x, y, z in reversed(capo[:-1])]]
+    return tubo3d(nome, capo + elica + fine, filo / 2, 10)
+
+
 def genera(id_parte, crea):
     """Esporta ogni variante e, se la scheda ha modello_sx, anche la versione sinistra."""
     for nome, v in carica(id_parte)["varianti"].items():

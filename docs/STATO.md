@@ -38,7 +38,20 @@ Aggiornato: 22 dicembre 2026
 | Auto a terra | Fatto: stelo, molla, cuffia, tubo freno e cavo seguono |
 | Parapolvere del disco | **Non fatto di proposito**: vedi Questioni aperte |
 
-L'avantreno e' completo. **Prossimo: freno posteriore a tamburo**, oppure scatola dello sterzo.
+L'avantreno e' completo.
+
+## Gruppo 3: ruota e freno posteriore
+
+| Componente | Stato |
+|---|---|
+| Tamburo e ganasce | Fatto, 12 quote da verificare |
+| Cilindretto e viti | Fatto, 11 quote da verificare |
+| Puntone, leva e cavo del freno a mano (estremita') | Fatto, 10 quote da verificare |
+| Molle, fermi, piatto | Fatto, 17 quote da verificare |
+| Mozzo, dado da 32, coperchietto, fuso | Fatto, 19 quote da verificare |
+| Smontaggio completo | Fatto: 28 passi, destra e sinistra (vista "Dietro") |
+
+Scheda unica: `docs/parti/tamburo_post.md`. **Prossimo: sospensione posteriore** (assale, molla, ammortizzatore), oppure scatola dello sterzo.
 
 ## Lato
 
@@ -49,10 +62,14 @@ Codice pinza: Febi, Brembo e quasi tutti i rivenditori danno 77364842 a destra; 
 
 ## Gruppi successivi
 
-Freno posteriore e sospensione posteriore, scatola sterzo, motore, cambio, impianti, carrozzeria e interni, diagnosi completa.
+Sospensione posteriore, scatola sterzo, motore, cambio, impianti, carrozzeria e interni, diagnosi completa.
 
 ## Questioni aperte
 
+- **Freno posteriore**: scelto l'impianto Bosch; il Lockheed ha pezzi diversi. Guardare quale monta l'auto.
+- Non modellati dietro: interno del cuscinetto, assale vero, cavo del freno a mano oltre il piatto, sensore ABS posteriore, spurgo come procedura.
+- Dado del mozzo posteriore: filetto M22x1,5 stimato, 280 Nm da confermare sul manuale.
+- Registro "bloccato" e ganasce usurate: nel gioco la leva del freno a mano si muove come da nuova, la corsa piu' lunga non e' simulata.
 - **Parapolvere del disco**: nelle foto della guida Autodoc del braccio (passo 7) il lato interno del disco e' scoperto, la guida del cuscinetto non lo nomina e nei cataloghi non c'e' un ricambio per la 169. Guardare sull'auto vera: se c'e', va modellato.
 - **Braccio**: i 316 mm di catalogo sono attribuiti alla distanza sfera-boccole. Verso della boccola posteriore, sagoma e altezza degli attacchi sono ipotesi: da qui dipende l'inclinazione della scocca (0,8 gradi tra ruota sollevata e a terra).
 - **Culla, passacavo ABS e staffa del tubo freno**: posizioni provvisorie, non misurate.
@@ -91,11 +108,12 @@ Il freno posteriore e' a tamburo.
 - Gli stessi conti, in Python, sono in `tests/avantreno.py`: cambiarli insieme.
 - `Parte.separa` divide un modello per materiale: serve per i pezzi snodati (perno della sfera, giunti, stelo).
 - `blender/minuteria.py` fa bulloni e dadi con i filetti in fase: usarlo per ogni nuova vite.
-- `foto.sh` accetta anche `--passi=N` e `--sinistra`.
+- `foto.sh` accetta anche `--passi=N` e `--sinistra` (metterla prima di `--passi`: cambiare lato ricomincia da capo).
+- Il pneumatico non si specchia a sinistra, altrimenti le scritte vanno al contrario.
 
 ## Appunti
 
-- **SKF VKBA 3540 e' il gruppo mozzo POSTERIORE**: serve per il prossimo gruppo. Davanti: VKBA 3577 con ABS, 1401 senza.
+- **SKF VKBA 3540 e' il gruppo mozzo POSTERIORE**, gia' usato in `mozzo_post`. Davanti: VKBA 3577 con ABS, 1401 senza.
 - Il perno di guida nel supporto ha ancora un filetto solo estetico (foro largo).
 - Smontaggio del braccio dalla culla: pezzi pronti (bulloni e dadi saldati), passi non ancora nel gioco.
 

@@ -1,0 +1,29 @@
+{
+  "id": "molla_inferiore_post",
+  "nome": "Molla inferiore delle ganasce",
+  "gruppo": "freni_posteriori",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio zincato", "densita_kg_m3": 7850},
+  "quote": {
+    "lunghezza": {"valore": 94.0, "unita": "mm", "stato": "stimato", "nota": "Tra i due ganci, montata."},
+    "diametro_esterno": {"valore": 8.0, "unita": "mm", "stato": "da_foto", "fonte": "guida_ganasce"},
+    "diametro_filo": {"valore": 1.8, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "spire": {"valore": 12, "unita": "", "stato": "da_foto", "fonte": "guida_ganasce"}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/molla_inferiore_post_nuova.glb"}
+  },
+  "ispezione": {
+    "invito": "Confrontala con una nuova: le spire devono essere serrate.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Tiene le ganasce contro l'appoggio basso. Si toglie per prima, con occhiali: può saltare via"}
+  },
+  "mostra": [["Lunghezza", "lunghezza"], ["Filo", "diametro_filo"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota, faccia del mozzo su cui appoggia il tamburo", "lato_ruota": "+Y", "alto_godot": "-X", "avanti_godot": "-Z"},
+  "fonti": {
+    "guida_ganasce": "https://club.auto-doc.it/manuals/come-cambiare-ganasce-freno-della-parte-posteriore-su-fiat-panda-169-guida-alla-sostituzione-10401"
+  }
+}

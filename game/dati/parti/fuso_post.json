@@ -1,0 +1,30 @@
+{
+  "id": "fuso_post",
+  "nome": "Fuso (tratto di assale)",
+  "gruppo": "freni_posteriori",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_fuso": {"valore": 30.0, "unita": "mm", "stato": "catalogo", "fonte": "febi", "nota": "Come il foro del mozzo."},
+    "diametro_filetto": {"valore": 22.0, "unita": "mm", "stato": "stimato", "nota": "Come il dado."},
+    "passo_filetto": {"valore": 1.5, "unita": "mm", "stato": "stimato", "nota": "Come il dado."},
+    "diametro_flangia": {"valore": 104.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "spessore_flangia": {"valore": 10.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/fuso_post_nuovo.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda la superficie su cui entra il cuscinetto.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Liscio, senza segni blu di calore. È fisso all'assale: gira solo il mozzo. L'assale vero non è modellato"}
+  },
+  "mostra": [["Fuso", "diametro_fuso"], ["Filetto", "diametro_filetto"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota, faccia del mozzo su cui appoggia il tamburo", "lato_ruota": "+Y", "alto_godot": "-X", "avanti_godot": "-Z"},
+  "fonti": {
+    "febi": "https://www.auto-doc.it/skf/1362653"
+  }
+}

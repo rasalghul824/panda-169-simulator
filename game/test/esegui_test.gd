@@ -57,6 +57,11 @@ func _esegui() -> void:
 			["bullone_braccio_ant", Vector3(0, 82, 0), 1], ["bullone_braccio_ant_post", Vector3(0, 83, 0), 1], ["testina_sterzo_ant", Vector3.ZERO, 3], ["dado_testina_ant", Vector3(0, 10, 0), 1], ["tirante_sterzo_ant", Vector3(0, 260, 32), 3],
 			["bielletta_ant", Vector3.ZERO, 4], ["dado_bielletta_ant", Vector3(0, 9, 0), 1], ["barra_stabilizzatrice_ant", Vector3.ZERO, 3], ["vite_sensore_ant", Vector3(0, 24, 0), 1], ["culla_ant", Vector3.ZERO, 1]]:
 		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
+	for m in [["tamburo_post", Vector3(0, 54, 0), 2], ["ganascia_post", Vector3(0, 32, 0), 2], ["leva_freno_mano_post", Vector3.ZERO, 1], ["cilindretto_post", Vector3.ZERO, 4], ["vite_cilindretto_post", Vector3.ZERO, 1], ["registro_post", Vector3.ZERO, 2],
+			["molla_superiore_post", Vector3.ZERO, 1], ["molla_inferiore_post", Vector3.ZERO, 1], ["fermo_ganascia_post", Vector3.ZERO, 3], ["cavo_freno_mano_post", Vector3.ZERO, 4], ["piatto_post", Vector3(0, 0, 210), 2],
+			["mozzo_post", Vector3(117, 60.8, 117), 4], ["dado_mozzo_post", Vector3.ZERO, 1], ["coperchietto_post", Vector3.ZERO, 1], ["fuso_post", Vector3.ZERO, 1]]:
+		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
+	_prova_posteriore()
 	_prova_a_terra()
 	_prova_lato_sinistro()
 
@@ -66,6 +71,10 @@ func _esegui() -> void:
 	verifica(d.call(9.2) == E.ATTENZIONE and d.call(9.19) == E.SOSTITUIRE, "disco: 9,2 ancora ammesso, 9,19 da sostituire")
 	var esiti: Array = past.dati.varianti.keys().map(func(v): return past.controlla(v).esito)
 	verifica(esiti == [E.OK, E.ATTENZIONE, E.SOSTITUIRE], "pastiglia: un esito diverso per ogni stato")
+
+	var tam := Parte.carica("tamburo_post")
+	verifica(tam.controlla("nuovo").esito == E.OK and tam.controlla("usurato").esito == E.SOSTITUIRE, "tamburo: 180,0 utilizzabile, 181,5 oltre il massimo")
+	verifica(Diagnosi.usura(-181.3, -180.0, -181.3) == E.ATTENZIONE and Diagnosi.usura(-181.31, -180.0, -181.3) == E.SOSTITUIRE, "tamburo: 181,3 ancora ammesso")
 
 	for stato in [["nuovo", "nuova"], ["usurato", "usurata"], ["nuovo", "usurata"], ["usurato", "nuova"]]:
 		var f := FrenoAnteriore.new()
@@ -113,6 +122,10 @@ func _esegui() -> void:
 			["semiasse_ant", 1, "grasso", "giunto"], ["dado_semiasse_ant", 0, "185 Nm", "manuale"], ["dado_semiasse_ant", 1, "raddrizza", "nuovo"], ["braccio_ant", 1, "gioco", "coppia"], ["bullone_sfera_ant", 0, "32 Nm", "manuale"], ["dado_sfera_ant", 0, "13", "32 Nm"],
 			["bullone_braccio_ant", 0, "120 Nm", "posizione di marcia"], ["bullone_braccio_ant_post", 0, "120 Nm", "posizione di marcia"], ["culla_ant", 0, "ipotizzata", "tratto"], ["bielletta_ant", 1, "buche", "coppia"], ["dado_bielletta_ant", 0, "23 Nm", "esagono"],
 			["barra_stabilizzatrice_ant", 0, "curva", "Gommini"], ["testina_sterzo_ant", 1, "gioco", "convergenza"], ["dado_testina_ant", 0, "40 Nm", "manuale"], ["tirante_sterzo_ant", 0, "Filetto", "convergenza"], ["sensore_abs_ant", 1, "spia ABS", "cuscinetto"], ["vite_sensore_ant", 0, "Poca coppia", "manuale"],
+			["tamburo_post", 0, "180,00 mm", "utilizzabile"], ["tamburo_post", 1, "181,50 mm", "tamburi"], ["ganascia_post", 0, "4,50 mm", "utilizzabile"], ["ganascia_post", 1, "1,20 mm", "tutte e 4"],
+			["cilindretto_post", 1, "cuffia", "spurgo"], ["registro_post", 1, "grippato", "pedale"], ["leva_freno_mano_post", 0, "puntone", "ganasce"], ["cavo_freno_mano_post", 0, "strisciano", "scotta"], ["molla_superiore_post", 0, "pistoncini", "snervata"],
+			["molla_inferiore_post", 0, "occhiali", "appoggio"], ["fermo_ganascia_post", 0, "quarto", "piatto"], ["piatto_post", 1, "impuntano", "grasso"], ["mozzo_post", 1, "Ronzio", "intero"], ["dado_mozzo_post", 0, "280 Nm", "manuale"],
+			["coperchietto_post", 0, "acqua", "nuovo"], ["vite_cilindretto_post", 0, "chiave 10", "manuale"], ["fuso_post", 0, "calore", "assale"],
 			["vite_spina_disco_ant", 0, "guida", "allineati"], ["vite_disco_ant", 0, "bulloni", "Poca coppia"], ["raccordo_tubo_freno_ant", 1, "chiave per raccordi", "Sbloccante"]]:
 		_premi_vista(visore, caso[0])
 		visore.get_node("%Varianti").get_child(caso[1]).pressed.emit()
@@ -162,6 +175,19 @@ func _esegui() -> void:
 			visore.get_node("%Azione").pressed.emit()
 			await create_timer(1.1).timeout
 			verifica(is_equal_approx(visore.contenuto.get(proprieta), giro[1]), "banco: %s = %s" % [proprieta, giro[1]])
+	_premi_vista(visore, "posteriore")
+	verifica("cunei" in visore.esito.text and "cavalletti" in visore.esito.text, "dietro: prima di tutto l'auto e' messa in sicurezza")
+	var dietro := ["freno_a_mano_rilasciato", "bulloni_tolti", "ruota_tolta", "viti_tamburo_tolte", "tamburo_tolto", "coperchietto_tolto", "dado_tolto", "mozzo_tolto", "molla_bassa_tolta", "fermi_tolti", "cavo_staccato", "ganasce_tolte",
+			"ganasce_separate", "cilindretto_tolto"]
+	verifica(visore.PASSI_POSTERIORE.size() == dietro.size() * 2, "dietro: ogni passo ha il suo contrario")
+	for giro in [[dietro, 1.0], [dietro.duplicate(), 0.0]]:
+		if giro[1] == 0.0:
+			giro[0].reverse()
+		for proprieta in giro[0]:
+			visore.get_node("%Azione").pressed.emit()
+			await create_timer(1.1).timeout
+			verifica(is_equal_approx(visore.contenuto.get(proprieta), giro[1]), "dietro: %s = %s" % [proprieta, giro[1]])
+	verifica(is_equal_approx(visore.distanza, 0.62 * visore.LONTANO) and absf(visore.perno.position.y) < 0.001, "dietro: la camera torna dov'era")
 	await _prova_pannello(visore)
 	var visti := {}
 	for g in visore.GRUPPI:
@@ -283,6 +309,7 @@ func _prova_lato_sinistro() -> void:
 			f.set(p[0], 0.0)
 			verso.append(signf(Vector3(giro.x, giro.y, giro.z).dot(n.global_basis.y)))
 		segni.append(verso)
+		verifica((f.ruota.get_node("Pneumatico") as Node3D).global_basis.determinant() > 0, "gomma %s: non specchiata, le scritte si leggono" % ("sinistra" if sinistra else "destra"))
 		verifica(f.gamba.pezzi.Molla.global_basis.determinant() > 0, "molla %s: non specchiata, e' lo stesso ricambio" % ("sinistra" if sinistra else "destra"))
 		var s: Array = f.avantreno.nodi.keys().filter(func(k): return k in ["semiasse giunto", "semiasse interno"]).map(func(k): return f.avantreno.nodi[k].transform * _mesh(f.avantreno.nodi[k]).get_aabb())
 		lunghezze.append((s[0].merge(s[1]) as AABB).size.y * 1000.0)
@@ -405,6 +432,41 @@ func _in_mm(m: MeshInstance3D) -> TriangleMesh:
 		_triangoli[chiave] = TriangleMesh.new()
 		_triangoli[chiave].create_from_faces(facce)
 	return _triangoli[chiave]
+
+
+## Freno a tamburo: tutto in sede, freno a mano che allarga le ganasce, viti che girano dal verso giusto sui due lati.
+func _prova_posteriore() -> void:
+	var segni := []
+	for sinistra in [false, true]:
+		var f := FrenoPosteriore.new()
+		f.monta(false, sinistra)
+		f.basis = Basis(Vector3.DOWN, Vector3.BACK, Vector3.RIGHT if sinistra else Vector3.LEFT)
+		root.add_child(f)
+		var chi := "posteriore %s: " % ("sinistro" if sinistra else "destro")
+		verifica(f.global_basis.determinant() * (-1.0 if sinistra else 1.0) > 0, chi + "gruppo del lato giusto")
+		verifica(f.pezzi.Pneumatico.global_basis.determinant() > 0, chi + "gomma non specchiata: le scritte si leggono")
+		var davanti: float = f.pezzi["Ganascia davanti"].position.z
+		f.freno_a_mano_rilasciato = 1.0
+		verifica(absf(f.pezzi["Ganascia davanti"].position.z - davanti - 0.0004) < 1e-6 and absf(f.angolo_leva()) < 1e-6, chi + "rilasciando il freno a mano le ganasce si staccano di 0,4 mm")
+		var verso := []
+		for p in [["bulloni_tolti", "Bullone 0"], ["viti_tamburo_tolte", "Vite spina"], ["dado_tolto", "Dado"], ["cilindretto_tolto", "Raccordo"]]:
+			var n: Node3D = f.pezzi[p[1]]
+			var prima := n.global_basis.orthonormalized()
+			f.set(p[0], 0.002)
+			var giro := (n.global_basis.orthonormalized() * prima.inverse()).get_rotation_quaternion()
+			f.set(p[0], 0.0)
+			verso.append(signf(Vector3(giro.x, giro.y, giro.z).dot(n.global_basis.y)))
+		segni.append(verso)
+		for p in ["bulloni_tolti", "ruota_tolta", "viti_tamburo_tolte", "tamburo_tolto", "coperchietto_tolto", "dado_tolto", "mozzo_tolto", "molla_bassa_tolta", "fermi_tolti", "cavo_staccato", "ganasce_tolte", "ganasce_separate", "cilindretto_tolto"]:
+			f.set(p, 1.0)
+		var restano: Array = f.pezzi.keys().filter(func(n): return f.pezzi[n].is_visible_in_tree())
+		restano.sort()
+		verifica(restano == ["Cavo", "Fuso", "Ganascia davanti", "Ganascia dietro", "Leva", "Molla alta", "Piatto", "Raccordo", "Registro"], chi + "smontato, restano piatto e ganasce a parte %s" % [restano])
+		for p in ["bulloni_tolti", "ruota_tolta", "viti_tamburo_tolte", "tamburo_tolto", "coperchietto_tolto", "dado_tolto", "mozzo_tolto", "molla_bassa_tolta", "fermi_tolti", "cavo_staccato", "ganasce_tolte", "ganasce_separate", "cilindretto_tolto"]:
+			f.set(p, 0.0)
+		verifica(f.pezzi.keys().all(func(n): return f.pezzi[n].visible and f.pezzi[n].transform.is_equal_approx(f._sede[f.pezzi[n]])), chi + "rimontato, ogni pezzo e' in sede")
+		f.free()
+	verifica(segni[0] == segni[1] and segni[0] == [1.0, 1.0, 1.0, 1.0], "posteriore: si svita sempre in senso antiorario, sui due lati %s" % [segni])
 
 
 ## La gamba al banco: la molla riempie lo spazio, si stringe, si rilascia, e i pezzi tornano in sede.

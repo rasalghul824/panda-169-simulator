@@ -1,0 +1,29 @@
+{
+  "id": "fermo_ganascia_post",
+  "nome": "Fermo della ganascia",
+  "gruppo": "freni_posteriori",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 4,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio zincato", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_perno": {"valore": 3.6, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_piattello": {"valore": 18.0, "unita": "mm", "stato": "da_foto", "fonte": "guida_ganasce", "nota": "In proporzione alla guarnizione (passi 16 e 25)."},
+    "diametro_filo": {"valore": 1.5, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "spire": {"valore": 4, "unita": "", "stato": "da_foto", "fonte": "guida_ganasce"}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/fermo_ganascia_post_nuovo.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda perno, molla e piattello.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Tiene la ganascia contro il piatto. Premi il piattello, gira di un quarto e si sgancia"}
+  },
+  "mostra": [["Piattello", "diametro_piattello"], ["Perno", "diametro_perno"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota, faccia del mozzo su cui appoggia il tamburo", "lato_ruota": "+Y", "alto_godot": "-X", "avanti_godot": "-Z"},
+  "fonti": {
+    "guida_ganasce": "https://club.auto-doc.it/manuals/come-cambiare-ganasce-freno-della-parte-posteriore-su-fiat-panda-169-guida-alla-sostituzione-10401"
+  }
+}

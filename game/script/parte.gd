@@ -52,8 +52,10 @@ func controlla(variante: String) -> Dictionary:
 	if dati.has("ispezione"):
 		return {"esito": int(dati.ispezione[variante].esito), "testo": dati.ispezione[variante].testo}
 	var c: Dictionary = dati.controllo
-	var mm: float = dati.varianti[variante].spessore
-	var esito := Diagnosi.usura(mm, quota(c.quota_nuovo), quota(c.quota_minimo))
+	var v: Dictionary = dati.varianti[variante]
+	var mm: float = v.get("misura", v.get("spessore", 0.0))
+	# Il tamburo si allarga consumandosi: ha un massimo, non un minimo. Stessa regola, col segno cambiato.
+	var esito := Diagnosi.usura(-mm, -quota(c.quota_nuovo), -quota(c.quota_massima)) if c.has("quota_massima") else Diagnosi.usura(mm, quota(c.quota_nuovo), quota(c.quota_minimo))
 	return {"esito": esito, "misura": mm, "testo": c.testi[esito]}
 
 

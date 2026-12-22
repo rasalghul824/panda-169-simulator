@@ -388,6 +388,7 @@ func monta(var_disco: String, var_pastiglia: String, var_pinza := "nuova", sinis
 	ferro.name = "Cerchio"
 	var gomma := pneumatico.modello("consumato" if usato else "nuovo")
 	gomma.name = "Pneumatico"
+	gomma.scale.z = mano  # e' lo stesso ricambio sui due lati: specchiato avrebbe le scritte al contrario
 	ruota.add_child(ferro)
 	ruota.add_child(gomma)
 	bulloni.clear()
