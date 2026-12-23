@@ -1,0 +1,33 @@
+{
+  "id": "pompa_acqua",
+  "nome": "Pompa acqua",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "alluminio", "densita_kg_m3": 2700},
+  "quote": {
+    "denti": {"valore": 23, "unita": "n", "stato": "catalogo", "fonte": "pompa_acqua"},
+    "diametro_puleggia": {"valore": 57.2, "unita": "mm", "stato": "catalogo", "fonte": "pompa_acqua"},
+    "diametro_girante": {"valore": 62.0, "unita": "mm", "stato": "catalogo", "fonte": "pompa_acqua"}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/pompa_acqua_nuova.glb"},
+    "perde": {"etichetta": "Perde", "modello": "res://modelli/pompa_acqua_perde.glb"}
+  },
+  "ispezione": {
+    "invito": "Muovi l'alberino e guarda il forellino di spurgo.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "La muove la cinghia della distribuzione: per questo si cambiano insieme. Gira libera, senza gioco"},
+    "perde": {"esito": 2, "testo": "Traccia di antigelo dal forellino di spurgo: la tenuta è finita. Se si blocca porta via la cinghia"}
+  },
+  "mostra": [["Denti", "denti"], ["Puleggia", "diametro_puleggia"], ["Girante", "diametro_girante"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {
+    "pompa_acqua": "https://www.pezzidiricambio24.it/fiat-ricambio/panda-169/26621/10191/pompa-acqua"
+  }
+}

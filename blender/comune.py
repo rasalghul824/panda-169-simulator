@@ -267,18 +267,41 @@ def uv_cubica(ogg, uv_mm=20):
     bm.free()
 
 
+def _volume(ogg):
+    bm = bmesh.new()
+    bm.from_mesh(ogg.data)
+    v, chiuso = bm.calc_volume(signed=True), all(e.is_manifold for e in bm.edges)
+    bm.free()
+    return v, chiuso
+
+
 def sottrai(ogg, utensile, operazione="DIFFERENCE"):
-    mod = ogg.modifiers.new("foro", "BOOLEAN")
-    mod.operation, mod.solver, mod.object = operazione, "EXACT", utensile
-    if utensile.data.materials and ogg.data.materials:
-        mod.material_mode = "TRANSFER"  # la superficie tagliata prende il materiale dell'utensile
-    bpy.context.view_layer.objects.active = ogg
-    bpy.ops.object.modifier_apply(modifier=mod.name)
+    """Booleana. Il risolutore EXACT ogni tanto restituisce un solido sbagliato: se il volume non torna si rifa' con MANIFOLD."""
+    prima, (v0, _), (vu, _) = ogg.data.copy(), _volume(ogg), _volume(utensile)
+    minimo, massimo = {"DIFFERENCE": (v0 - vu, v0), "UNION": (max(v0, vu), v0 + vu), "INTERSECT": (0, min(v0, vu))}[operazione]
+    margine = 1e-3 * max(v0, vu) + 1e-10
+    for solutore in ("EXACT", "MANIFOLD"):
+        mod = ogg.modifiers.new("foro", "BOOLEAN")
+        mod.operation, mod.solver, mod.object = operazione, solutore, utensile
+        if solutore == "EXACT" and utensile.data.materials and ogg.data.materials:
+            mod.material_mode = "TRANSFER"  # la superficie tagliata prende il materiale dell'utensile
+        bpy.context.view_layer.objects.active = ogg
+        bpy.ops.object.modifier_apply(modifier=mod.name)
+        ogg.modifiers.clear()  # se il risolutore rifiuta gli ingressi il modificatore resta appeso
+        v, _ = _volume(ogg)
+        if minimo - margine <= v <= massimo + margine:
+            break
+        if solutore == "EXACT":
+            esatto, ogg.data = ogg.data, prima.copy()
+        elif not len(ogg.data.polygons):
+            ogg.data = esatto  # MANIFOLD rifiuta gli ingressi aperti: meglio il primo risultato, decidera' chiudi()
     bpy.data.objects.remove(utensile, do_unlink=True)
     bm = bmesh.new()
     bm.from_mesh(ogg.data)
+    era_chiuso = all(e.is_manifold for e in bm.edges)
     bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-7)
-    bm.to_mesh(ogg.data)
+    if not era_chiuso or all(e.is_manifold for e in bm.edges):
+        bm.to_mesh(ogg.data)  # la saldatura non deve aprire un solido chiuso
     bm.free()
 
 

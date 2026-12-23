@@ -1,0 +1,37 @@
+{
+  "id": "vite_testata",
+  "nome": "Vite della testata",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 10,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "acciaio zincato", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_filetto": {"valore": 9.0, "unita": "mm", "stato": "catalogo", "fonte": "valvole"},
+    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "catalogo", "fonte": "valvole"},
+    "lunghezza": {"valore": 96.0, "unita": "mm", "stato": "catalogo", "fonte": "valvole"},
+    "chiave": {"valore": 13.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "altezza_testa": {"valore": 9.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_flangia": {"valore": 17.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/vite_testata_nuova.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda filetto e spigoli.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Coppia più angolo, dal centro verso fuori a chiocciola. Fori puliti: l'olio in fondo a un foro cieco spacca il basamento"}
+  },
+  "mostra": [["Filetto", "diametro_filetto"], ["Lunghezza", "lunghezza"], ["Chiave", "chiave"]],
+  "serraggi": {
+    "testata": {"valore": 30, "unita": "Nm", "stato": "da_confermare", "fonte": "coppie", "nota": "30 Nm, poi 90 gradi, poi altri 90. Da un forum: verificare sul manuale."}
+  },
+  "montaggio": {"origine": "sotto la testa", "asse_godot": "gambo verso -Y"},
+  "fonti": {
+    "valvole": "https://www.motordoctor.it/testata/fiat/panda/panda-169/26621-1-2-natural-power-169-axb1a",
+    "coppie": "https://lnx.ilpuntomanutenzione.it/forum/threads/motore-1-2-8v-188a4000-coppie-di-serraggio.524/"
+  }
+}

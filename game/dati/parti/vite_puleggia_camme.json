@@ -1,0 +1,36 @@
+{
+  "id": "vite_puleggia_camme",
+  "nome": "Vite della puleggia a camme",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "acciaio zincato", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_filetto": {"valore": 10.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "stimato", "nota": "Passo usuale per questo diametro. Da misurare."},
+    "lunghezza": {"valore": 40.0, "unita": "mm", "stato": "stimato", "nota": "Ricavata dallo spessore da stringere. Da misurare."},
+    "chiave": {"valore": 15.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "altezza_testa": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_flangia": {"valore": 26.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/vite_puleggia_camme_nuova.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda filetto e spigoli.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Si stringe con l'albero a camme bloccato dalla dima, mai facendo forza sulla cinghia"}
+  },
+  "mostra": [["Filetto", "diametro_filetto"], ["Lunghezza", "lunghezza"], ["Chiave", "chiave"]],
+  "serraggi": {
+    "puleggia_camme": {"valore": 70, "unita": "Nm", "stato": "da_confermare", "fonte": "coppie_pulegge", "nota": "70 Nm; altri danno 20 Nm + 90 gradi. Verificare sul manuale."}
+  },
+  "montaggio": {"origine": "sotto la testa", "asse_godot": "gambo verso -Y"},
+  "fonti": {
+    "coppie_pulegge": "https://lnx.ilpuntomanutenzione.it/forum/threads/punto-mk2-1-2-8v-coppie-serraggio-ingranaggio-albero-motore-e-ingranaggio-distribuzione.7405/"
+  }
+}

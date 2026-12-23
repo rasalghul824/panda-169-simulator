@@ -1,0 +1,33 @@
+{
+  "id": "volano",
+  "nome": "Volano",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "ghisa", "densita_kg_m3": 7200},
+  "quote": {
+    "diametro_corona": {"valore": 252.0, "unita": "mm", "stato": "stimato", "nota": "Da denti e modulo stimati."},
+    "denti": {"valore": 110, "unita": "n", "stato": "stimato", "nota": "Da contare."},
+    "larghezza_corona": {"valore": 12.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_frizione": {"valore": 190.0, "unita": "mm", "stato": "stimato", "nota": "Il disco frizione è da 180 mm nella maggior parte dei cataloghi."},
+    "spessore": {"valore": 18.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/volano_nuovo.glb"},
+    "bruciato": {"etichetta": "Bruciato", "modello": "res://modelli/volano_bruciato.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda la faccia e i denti della corona.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Faccia liscia e corona intera. La sua massa tiene regolare il giro tra uno scoppio e l'altro"},
+    "bruciato": {"esito": 1, "testo": "Macchie blu: la frizione ha slittato. Piccole crepe si spianano, quelle profonde no"}
+  },
+  "mostra": [["Corona", "diametro_corona"], ["Spessore", "spessore"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {}
+}

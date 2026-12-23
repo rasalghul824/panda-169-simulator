@@ -1,0 +1,36 @@
+{
+  "id": "vite_ingranaggio",
+  "nome": "Vite centrale dell'albero motore",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "acciaio zincato", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_filetto": {"valore": 12.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "stimato", "nota": "Passo usuale per questo diametro. Da misurare."},
+    "lunghezza": {"valore": 46.0, "unita": "mm", "stato": "stimato", "nota": "Ricavata dallo spessore da stringere. Da misurare."},
+    "chiave": {"valore": 17.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "altezza_testa": {"valore": 9.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_flangia": {"valore": 28.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/vite_ingranaggio_nuova.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda filetto e spigoli.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Una sola vite, coppia più angolo"}
+  },
+  "mostra": [["Filetto", "diametro_filetto"], ["Lunghezza", "lunghezza"], ["Chiave", "chiave"]],
+  "serraggi": {
+    "ingranaggio": {"valore": 20, "unita": "Nm", "stato": "da_confermare", "fonte": "coppie_pulegge", "nota": "20 Nm + 90 gradi, da un forum. Verificare sul manuale."}
+  },
+  "montaggio": {"origine": "sotto la testa", "asse_godot": "gambo verso -Y"},
+  "fonti": {
+    "coppie_pulegge": "https://lnx.ilpuntomanutenzione.it/forum/threads/punto-mk2-1-2-8v-coppie-serraggio-ingranaggio-albero-motore-e-ingranaggio-distribuzione.7405/"
+  }
+}

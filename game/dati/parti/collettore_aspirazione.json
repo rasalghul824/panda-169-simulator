@@ -1,0 +1,30 @@
+{
+  "id": "collettore_aspirazione",
+  "nome": "Collettore di aspirazione",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "plastica", "densita_kg_m3": 1200},
+  "quote": {
+    "diametro_condotti": {"valore": 26.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_polmone": {"valore": 72.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/collettore_aspirazione_nuovo.glb"},
+    "crepato": {"etichetta": "Crepato", "modello": "res://modelli/collettore_aspirazione_crepato.glb"}
+  },
+  "ispezione": {
+    "invito": "Ascolta un fischio al minimo.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Plastica: leggero e non scalda l'aria. Quattro condotti lunghi uguali"},
+    "crepato": {"esito": 2, "testo": "Aspira aria da una crepa: minimo irregolare e fischio. Spruzzando pulitore sulla crepa il minimo cambia"}
+  },
+  "mostra": [["Condotti", "diametro_condotti"], ["Polmone", "diametro_polmone"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {}
+}

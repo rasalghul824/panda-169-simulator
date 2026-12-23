@@ -1,0 +1,29 @@
+{
+  "id": "cappello_camme",
+  "nome": "Cappello dell'albero a camme",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 3,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "alluminio", "densita_kg_m3": 2700},
+  "quote": {
+    "larghezza": {"valore": 64.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "spessore": {"valore": 24.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "altezza": {"valore": 20.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/cappello_camme_nuovo.glb"}
+  },
+  "ispezione": {
+    "invito": "Cerca numero e verso.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Tre cappelli, lavorati insieme alla testata: ognuno al suo posto e nel suo verso. Si allentano poco per volta, le molle spingono"}
+  },
+  "mostra": [["Larghezza", "larghezza"], ["Spessore", "spessore"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse a camme, mezzeria del supporto", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {}
+}

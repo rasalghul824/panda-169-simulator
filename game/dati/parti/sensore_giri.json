@@ -1,0 +1,34 @@
+{
+  "id": "sensore_giri",
+  "nome": "Sensore di giri",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "plastica", "densita_kg_m3": 1200},
+  "quote": {
+    "diametro": {"valore": 17.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "lunghezza": {"valore": 26.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "traferro": {"valore": 1.0, "unita": "mm", "stato": "stimato", "nota": "0,5-1,5 usuale. Da confermare."},
+    "resistenza": {"valore": 1260, "unita": "ohm", "stato": "catalogo", "fonte": "fiat_iniezione", "nota": "1134-1386 ohm a 20 gradi."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/sensore_giri_nuovo.glb"},
+    "guasto": {"etichetta": "Guasto", "modello": "res://modelli/sensore_giri_guasto.glb"}
+  },
+  "ispezione": {
+    "invito": "Stacca la spina e misura la resistenza.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Tra 1134 e 1386 ohm a 20 gradi. Dice alla centralina giri e posizione dell'albero"},
+    "guasto": {"esito": 2, "testo": "Circuito interrotto: il motore gira ma non parte, perché senza giri la centralina non dà né scintilla né benzina"}
+  },
+  "mostra": [["Diametro", "diametro"], ["Traferro", "traferro"]],
+  "serraggi": {},
+  "montaggio": {"origine": "punta verso -Y", "asse_godot": "punta verso -Y"},
+  "fonti": {
+    "fiat_iniezione": "https://aftersales.fiat.com/elearnsections/frmMainPage.aspx?nodeID=2748045&languageID=1&markID=1&modelID=2000044&valID=2000900&prodID=169000000&modelName=Fiat+-+169+-+Panda&langDesc=Italiano&sectionName=Descrizioni&validityName=1.1"
+  }
+}

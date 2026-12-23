@@ -1,0 +1,34 @@
+{
+  "id": "tappo_coppa",
+  "nome": "Tappo di scarico",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_filetto": {"valore": 14.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "passo_filetto": {"valore": 1.5, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "lunghezza": {"valore": 14.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "chiave": {"valore": 17.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "altezza_testa": {"valore": 9.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_flangia": {"valore": 24.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/tappo_coppa_nuovo.glb"},
+    "spanato": {"etichetta": "Rovinato", "modello": "res://modelli/tappo_coppa_spanato.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda filetto, spigoli e rondella.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Rondella nuova a ogni cambio. Si avvita a mano per diversi giri: se è duro subito è storto"},
+    "spanato": {"esito": 2, "testo": "Spigoli tondi: chi c'è stato prima ha usato una chiave sbagliata. Tappo nuovo"}
+  },
+  "mostra": [["Filetto", "diametro_filetto"], ["Chiave", "chiave"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sotto la testa", "asse_godot": "gambo verso -Y"},
+  "fonti": {}
+}

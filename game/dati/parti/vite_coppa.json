@@ -1,0 +1,32 @@
+{
+  "id": "vite_coppa",
+  "nome": "Vite della coppa",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 14,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "acciaio zincato", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_filetto": {"valore": 6.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "passo_filetto": {"valore": 1.0, "unita": "mm", "stato": "stimato", "nota": "Passo usuale per questo diametro. Da misurare."},
+    "lunghezza": {"valore": 20.0, "unita": "mm", "stato": "stimato", "nota": "Ricavata dallo spessore da stringere. Da misurare."},
+    "chiave": {"valore": 10.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "altezza_testa": {"valore": 6.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_flangia": {"valore": 14.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/vite_coppa_nuova.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda filetto e spigoli.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Si stringono in croce, a poco a poco"}
+  },
+  "mostra": [["Filetto", "diametro_filetto"], ["Lunghezza", "lunghezza"], ["Chiave", "chiave"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sotto la testa", "asse_godot": "gambo verso -Y"},
+  "fonti": {}
+}

@@ -1,0 +1,34 @@
+"""Collettore di aspirazione in plastica: flangia, quattro condotti, polmone. Assi del motore."""
+import sys
+from pathlib import Path
+
+sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
+from motore import ASPIRAZIONI, DX, IND, P, PLASTICA, POLMONE, PORTO, SOTTO_TESTA, SU, VITI_ASPIRAZIONE, box, cil, fondi, giro, meno, parete, passante, pezzo, scatola, sottrai, tubo_cavo  # noqa: E402
+from minuteria import genera, quote  # noqa: E402
+
+ID = "collettore_aspirazione"
+
+
+def crea(variante="nuovo"):
+    q = quote(ID)
+    r, rp, S = q["diametro_condotti"] / 2, q["diametro_polmone"] / 2, SOTTO_TESTA
+    flangia = parete(box(-135, S + 5, 135, S + 60).buffer(-5).buffer(5), 63.05, 75, 0.8)
+    linea = lambda y, z0: [P(PORTO, y, z0), P(PORTO, y, 104), P(S + 58, y * 0.96, 138), P(S + 100, y * 0.96, 138)]  # noqa: E731
+    o = flangia
+    for y in ASPIRAZIONI:
+        fondi(o, tubo_cavo(linea(y, 70), r + 3))
+        fondi(o, cil(P(PORTO, y, 84), SU, 0, 24, 10, 32, 0.6))
+    fondi(o, giro([(0, -112), (rp + 4, -112), (rp + 4, -106), (rp, -104), (rp, 104), (rp - 4, 110), (rp - 14, 113), (0, 113)], POLMONE, DX, 64))
+    for y in (-75.0, -25.0, 25.0, 75.0):
+        fondi(o, giro([(rp - 5, y - 1.5), (rp + 2.5, y - 1.5), (rp + 2.5, y + 1.5), (rp - 5, y + 1.5)], POLMONE, DX, 64))
+    vuoti = [giro([(0, -130), (21, -130), (21, -106), (rp - 3, -100), (rp - 3, 103), (rp - 15, 110), (0, 110)], POLMONE, DX, 64)]
+    vuoti += [tubo_cavo(linea(y, 55), r) for y in ASPIRAZIONI] + [cil(P(PORTO + 6, y, 84), SU, 0, 40, 6.6, 32, 0.1) for y in ASPIRAZIONI]
+    vuoti += [passante(P(u, y, 75), IND, 4.3, -10, 30) for u, y in VITI_ASPIRAZIONE]
+    meno(o, vuoti)
+    if variante != "nuovo":
+        sottrai(o, scatola(S + 132, S + 150, -22, 13, 137.4, 138.4, 0))
+    return pezzo(ID, [(o, "plastica", PLASTICA)])
+
+
+if __name__ == "__main__":
+    genera(ID, crea)

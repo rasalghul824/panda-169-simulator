@@ -1,0 +1,33 @@
+{
+  "id": "coperchio_punterie",
+  "nome": "Coperchio punterie",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": ["55193167", "55193169"],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "plastica", "densita_kg_m3": 1200},
+  "quote": {
+    "lunghezza": {"valore": 350.0, "unita": "mm", "stato": "catalogo", "fonte": "coperchio", "nota": "Dalla guarnizione."},
+    "larghezza": {"valore": 115.0, "unita": "mm", "stato": "catalogo", "fonte": "coperchio", "nota": "Dalla guarnizione."},
+    "altezza": {"valore": 52.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/coperchio_punterie_nuovo.glb"},
+    "perde": {"etichetta": "Perde", "modello": "res://modelli/coperchio_punterie_perde.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda la guarnizione e cerca tracce d'olio.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Guarnizione di gomma nella gola, intera. Ospita il tappo dell'olio e il sensore di fase"},
+    "perde": {"esito": 1, "testo": "Olio lungo il motore, verso lo scarico caldo: si sente odore di bruciato. Quasi sempre basta la guarnizione"}
+  },
+  "mostra": [["Lunghezza", "lunghezza"], ["Larghezza", "larghezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {
+    "coperchio": "https://motordoctor.it/guarnizione-coperchio-punterie/fiat/panda/panda-169/17628-1-2"
+  }
+}

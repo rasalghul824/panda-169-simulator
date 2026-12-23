@@ -3,6 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 GODOT="${GODOT:-godot}"
+python3 blender/motore.py | grep creato
 for f in blender/parti/*.py; do python3 "$f" | grep creato; done
 python3 -m pytest -q tests
 "$GODOT" --headless --path game --import >/dev/null 2>&1

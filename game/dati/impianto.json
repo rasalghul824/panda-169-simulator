@@ -12,6 +12,8 @@
   "piantone_basso": [-295.0, -965.6, 319.0],
   "pedale_perno": [-550.0, -895.0, 425.0],
   "servofreno": [-450.0, -895.0, 310.0],
+  "motore": [-108.0, -540.0, -165.0],
+  "motore_nota": "Asse dell'albero motore, supporto di banco centrale. Stimato: e' la posizione che non tocca semiassi, barra, scatola, freni.",
   "abs": [-330.0, -1060.0, -170.0],
   "scocca_tubo_ant": [-266.0, -198.0, 83.0],
   "scocca_tubo_ant_verso": [-0.91, -0.39, -0.13],

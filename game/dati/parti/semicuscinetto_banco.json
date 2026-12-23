@@ -1,0 +1,34 @@
+{
+  "id": "semicuscinetto_banco",
+  "nome": "Semicuscinetto di banco",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 10,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_esterno": {"valore": 51.709, "unita": "mm", "stato": "catalogo", "fonte": "fiat_manovellismo", "nota": "Diametro della sede."},
+    "spessore": {"valore": 1.84, "unita": "mm", "stato": "stimato", "nota": "Dalla sede e dal perno, con il gioco Fiat di 0,025-0,040 mm."},
+    "larghezza": {"valore": 19.0, "unita": "mm", "stato": "stimato", "nota": "Come quello di biella. Da misurare."},
+    "gioco": {"valore": 0.03, "unita": "mm", "stato": "catalogo", "fonte": "fiat_manovellismo", "nota": "0,025-0,040 mm."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/semicuscinetto_banco_nuovo.glb"},
+    "consumato": {"etichetta": "Consumato", "modello": "res://modelli/semicuscinetto_banco_consumato.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda il colore della superficie.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Grigio uniforme. Il gioco si controlla con il filo calibrato: 0,025-0,040 mm"},
+    "consumato": {"esito": 2, "testo": "Si vede il rame: lo strato buono è finito. Si cambiano tutti e si controlla l'albero"}
+  },
+  "mostra": [["Sede", "diametro_esterno"], ["Spessore", "spessore"], ["Gioco", "gioco"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse dell'albero", "asse_godot": "mezzo guscio verso +Y"},
+  "fonti": {
+    "fiat_manovellismo": "https://aftersales.fiat.com/elearnsections/frmMainPage.aspx?dhb=SERIE+DI+PISTONI+CON+BIELLE+-+S.R.+A+MOTORE+E+TESTA/E+CILINDRI+STACCATA/E&isExaminer=&langDesc=Italiano&languageID=1&markID=1&modelID=199000000&modelName=Fiat+-+199+-+Grande+Punto&nodeID=199000406&prodID=199000000&sectionName=Diagnosi+per+DTC&valID=199000001"
+  }
+}

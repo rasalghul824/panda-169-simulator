@@ -1,0 +1,34 @@
+{
+  "id": "puleggia_albero_motore",
+  "nome": "Puleggia dei servizi con ruota fonica",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro": {"valore": 150.0, "unita": "mm", "stato": "catalogo", "fonte": "puleggia"},
+    "spessore": {"valore": 39.5, "unita": "mm", "stato": "catalogo", "fonte": "puleggia"},
+    "gole": {"valore": 4, "unita": "n", "stato": "catalogo", "fonte": "puleggia"},
+    "denti_fonica": {"valore": 58, "unita": "n", "stato": "stimato", "nota": "60 meno 2: disposizione usuale per queste centraline. Da contare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Buona", "modello": "res://modelli/puleggia_albero_motore_nuova.glb"},
+    "scollata": {"etichetta": "Scollata", "modello": "res://modelli/puleggia_albero_motore_scollata.glb"}
+  },
+  "ispezione": {
+    "invito": "Segna i due anelli con un gesso e guarda se restano allineati.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Due anelli uniti da gomma: smorza le vibrazioni dell'albero"},
+    "scollata": {"esito": 2, "testo": "La gomma ha ceduto e l'anello balla: rumore, cinghia storta. Si sostituisce"}
+  },
+  "mostra": [["Diametro", "diametro"], ["Spessore", "spessore"], ["Gole", "gole"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {
+    "puleggia": "https://www.autoparti.it/fiat/panda-169/17628/12071/puleggia-albero-motore"
+  }
+}

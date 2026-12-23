@@ -1,0 +1,30 @@
+{
+  "id": "corpo_farfallato",
+  "nome": "Corpo farfallato",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "alluminio", "densita_kg_m3": 2700},
+  "quote": {
+    "diametro_farfalla": {"valore": 38.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "lunghezza": {"valore": 48.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Pulito", "modello": "res://modelli/corpo_farfallato_nuovo.glb"},
+    "sporco": {"etichetta": "Sporco", "modello": "res://modelli/corpo_farfallato_sporco.glb"}
+  },
+  "ispezione": {
+    "invito": "Apri la farfalla con le dita e guarda il bordo.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "La farfalla decide quanta aria entra; la centralina misura la pressione e aggiunge la benzina"},
+    "sporco": {"esito": 1, "testo": "Anello nero attorno alla farfalla: minimo basso e motore che si spegne. Si pulisce col suo spray"}
+  },
+  "mostra": [["Farfalla", "diametro_farfalla"], ["Lunghezza", "lunghezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {}
+}

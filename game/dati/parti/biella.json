@@ -1,0 +1,37 @@
+{
+  "id": "biella",
+  "nome": "Biella",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 4,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "interasse": {"valore": 129.0, "unita": "mm", "stato": "da_confermare", "fonte": "biella_forum", "nota": "128,95-129 mm secondo gli appassionati: nessun catalogo lo riporta. Da misurare."},
+    "diametro_testa": {"valore": 45.133, "unita": "mm", "stato": "catalogo", "fonte": "bronzine", "nota": "45,127-45,140."},
+    "diametro_piede": {"valore": 18.0, "unita": "mm", "stato": "catalogo", "fonte": "pistone_2", "nota": "Diametro dello spinotto."},
+    "larghezza_testa": {"valore": 24.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "larghezza_piede": {"valore": 20.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Buona", "modello": "res://modelli/biella_nuova.glb"},
+    "piegata": {"etichetta": "Piegata", "modello": "res://modelli/biella_piegata.glb"}
+  },
+  "ispezione": {
+    "invito": "Appoggiala su un piano e confronta corpo e cappello.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Dritta, stesso numero su corpo e cappello. Entra dall'alto, passando per il cilindro"},
+    "piegata": {"esito": 2, "testo": "Piegata: succede quando nel cilindro entra acqua, che non si comprime. Si sostituisce e si cerca da dove è entrata"}
+  },
+  "mostra": [["Interasse", "interasse"], ["Testa", "diametro_testa"], ["Piede", "diametro_piede"]],
+  "serraggi": {},
+  "montaggio": {"origine": "centro della testa di biella", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {
+    "bronzine": "https://www.auto-doc.it/pezzi-di-ricambio/semicuscinetto-di-testa-della-biella-10625/fiat/punto/punto-188/12751-1-2-60-188-030-050-130-150-230-250",
+    "pistone_2": "https://www.motordoctor.it/pistone/fiat/panda",
+    "biella_forum": "https://www.fiatforum.com/threads/1242cc-fire-build.443652/"
+  }
+}

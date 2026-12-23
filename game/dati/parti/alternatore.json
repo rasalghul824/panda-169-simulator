@@ -1,0 +1,34 @@
+{
+  "id": "alternatore",
+  "nome": "Alternatore",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "alluminio", "densita_kg_m3": 2700},
+  "quote": {
+    "diametro_puleggia": {"valore": 54.0, "unita": "mm", "stato": "catalogo", "fonte": "alternatore"},
+    "diametro_corpo": {"valore": 124.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "lunghezza_corpo": {"valore": 92.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "corrente": {"valore": 70, "unita": "A", "stato": "catalogo", "fonte": "alternatore"}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/alternatore_nuovo.glb"},
+    "guasto": {"etichetta": "Guasto", "modello": "res://modelli/alternatore_guasto.glb"}
+  },
+  "ispezione": {
+    "invito": "Misura la tensione della batteria a motore acceso.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "A motore acceso la batteria deve stare tra 13,8 e 14,5 volt"},
+    "guasto": {"esito": 2, "testo": "Meno di 13 volt a motore acceso: spia accesa e batteria che si scarica. Prima controlla la cinghia, poi le spazzole"}
+  },
+  "mostra": [["Puleggia", "diametro_puleggia"], ["Corpo", "diametro_corpo"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {
+    "alternatore": "https://www.espertoautoricambi.it/fiat-ricambi/panda-169/26621/10450/alternatore"
+  }
+}

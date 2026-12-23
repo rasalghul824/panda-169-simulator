@@ -1,0 +1,34 @@
+{
+  "id": "cinghia_servizi",
+  "nome": "Cinghia dell'alternatore",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": ["46809420"],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "gomma", "densita_kg_m3": 1200},
+  "quote": {
+    "lunghezza": {"valore": 668.0, "unita": "mm", "stato": "catalogo", "fonte": "servizi", "nota": "Auto senza climatizzatore. Con il clima: 5PK1145."},
+    "nervature": {"valore": 4, "unita": "n", "stato": "catalogo", "fonte": "servizi"},
+    "larghezza": {"valore": 14.24, "unita": "mm", "stato": "catalogo", "fonte": "servizi"},
+    "spessore": {"valore": 4.45, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/cinghia_servizi_nuova.glb"},
+    "screpolata": {"etichetta": "Screpolata", "modello": "res://modelli/cinghia_servizi_screpolata.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda il lato con le nervature.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "4PK668: è della versione senza climatizzatore. Al centro del tratto lungo deve cedere poco"},
+    "screpolata": {"esito": 2, "testo": "Crepe attraverso le nervature: se si rompe si accende la spia della batteria"}
+  },
+  "mostra": [["Lunghezza", "lunghezza"], ["Larghezza", "larghezza"], ["Nervature", "nervature"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {
+    "servizi": "https://www.autoparti.it/fiat/panda-169/26621/10531/cinghia-poly-v"
+  }
+}

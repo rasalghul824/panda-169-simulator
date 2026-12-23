@@ -1,0 +1,33 @@
+{
+  "id": "paraolio_valvola",
+  "nome": "Gommino paraolio della valvola",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 8,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "gomma", "densita_kg_m3": 1200},
+  "quote": {
+    "diametro_interno": {"valore": 4.8, "unita": "mm", "stato": "stimato", "nota": "Stringe il gambo da 5."},
+    "diametro_esterno": {"valore": 11.0, "unita": "mm", "stato": "da_confermare", "fonte": "valvole", "nota": "Da catalogo gommini per motori dal 2533529."},
+    "altezza": {"valore": 10.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/paraolio_valvola_nuovo.glb"},
+    "indurito": {"etichetta": "Indurito", "modello": "res://modelli/paraolio_valvola_indurito.glb"}
+  },
+  "ispezione": {
+    "invito": "Schiaccialo tra le dita.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Morbido. Si infila con un velo d'olio e una bussola, senza tagliarlo sulle cave dei semiconi"},
+    "indurito": {"esito": 2, "testo": "Duro come plastica: fumata azzurra all'avviamento e quando si rilascia l'acceleratore"}
+  },
+  "mostra": [["Esterno", "diametro_esterno"], ["Altezza", "altezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "base sulla guida", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {
+    "valvole": "https://www.motordoctor.it/testata/fiat/panda/panda-169/26621-1-2-natural-power-169-axb1a"
+  }
+}

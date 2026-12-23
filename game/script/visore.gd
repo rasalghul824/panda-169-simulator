@@ -102,6 +102,71 @@ const PEZZI := {
 	"dado_assale_post": ["Dado", 0.06, Vector2(0.6, 0.6)],
 	"vite_staffa_assale_post": ["Vite staffa", 0.08, Vector2(0.6, 0.35)],
 	"scocca_post": ["Scocca", 0.8, Vector2(-0.9, 0.4)],
+	"blocco_motore": ["Basamento", 0.83, Vector2(0.6, 0.35)],
+	"cappello_banco": ["Capp. banco", 0.17, Vector2(0.6, 0.35)],
+	"vite_banco": ["Vite banco", 0.14, Vector2(0.6, 0.35)],
+	"semicuscinetto_banco": ["Semic. banco", 0.11, Vector2(0.6, 0.35)],
+	"albero_motore": ["Albero mot.", 0.76, Vector2(0.6, 0.35)],
+	"biella": ["Biella", 0.32, Vector2(0.6, 0.35)],
+	"vite_biella": ["Vite biella", 0.1, Vector2(0.6, 0.35)],
+	"semicuscinetto_biella": ["Semic. biella", 0.09, Vector2(0.6, 0.35)],
+	"pistone": ["Pistone", 0.19, Vector2(0.6, 0.35)],
+	"fasce_pistone": ["Fasce", 0.18, Vector2(0.6, 0.35)],
+	"pompa_olio": ["Pompa olio", 0.37, Vector2(0.6, 0.35)],
+	"vite_pompa_olio": ["Vite pompa", 0.07, Vector2(0.6, 0.35)],
+	"pescante_olio": ["Pescante", 0.31, Vector2(0.6, 0.35)],
+	"coppa_olio": ["Coppa", 0.74, Vector2(0.6, 0.7)],
+	"vite_coppa": ["Vite coppa", 0.07, Vector2(0.6, 0.35)],
+	"tappo_coppa": ["Tappo olio", 0.07, Vector2(0.6, 0.35)],
+	"filtro_olio": ["Filtro olio", 0.24, Vector2(0.6, 0.35)],
+	"flangia_paraolio": ["Flangia", 0.37, Vector2(0.6, 0.35)],
+	"volano": ["Volano", 0.62, Vector2(-2.3, 0.3)],
+	"vite_volano": ["Vite volano", 0.07, Vector2(0.6, 0.35)],
+	"astina_olio": ["Astina", 0.63, Vector2(0.6, 0.35)],
+	"testata": ["Testata", 0.7, Vector2(0.6, 0.7)],
+	"guarnizione_testata": ["Guarnizione", 0.63, Vector2(0.6, 0.35)],
+	"vite_testata": ["Vite testata", 0.19, Vector2(0.6, 0.35)],
+	"albero_camme": ["Camme", 0.67, Vector2(0.6, 0.35)],
+	"cappello_camme": ["Capp. camme", 0.12, Vector2(0.6, 0.35)],
+	"vite_camme": ["Vite camme", 0.09, Vector2(0.6, 0.35)],
+	"valvola_aspirazione": ["Valv. aspir.", 0.19, Vector2(0.6, 0.35)],
+	"valvola_scarico": ["Valv. scar.", 0.19, Vector2(0.6, 0.35)],
+	"molla_valvola": ["Molla", 0.09, Vector2(0.6, 0.35)],
+	"piattello_valvola": ["Semiconi", 0.07, Vector2(0.6, 0.35)],
+	"paraolio_valvola": ["Gommino", 0.07, Vector2(0.6, 0.35)],
+	"punteria": ["Punteria", 0.09, Vector2(0.6, 0.35)],
+	"coperchio_punterie": ["Coperchio", 0.66, Vector2(0.6, 0.35)],
+	"vite_coperchio": ["Vite cop.", 0.07, Vector2(0.6, 0.35)],
+	"cinghia_distribuzione": ["Cinghia", 0.79, Vector2(0.6, 0.35)],
+	"tenditore": ["Tenditore", 0.19, Vector2(0.6, 0.35)],
+	"dado_tenditore": ["Dado tend.", 0.07, Vector2(0.6, 0.35)],
+	"pompa_acqua": ["Pompa acqua", 0.25, Vector2(0.6, 0.35)],
+	"vite_pompa_acqua": ["Vite pompa", 0.07, Vector2(0.6, 0.35)],
+	"puleggia_camme": ["Pul. camme", 0.3, Vector2(0.6, 0.35)],
+	"vite_puleggia_camme": ["Vite camme", 0.11, Vector2(0.6, 0.35)],
+	"ingranaggio_albero_motore": ["Ingranaggio", 0.17, Vector2(0.6, 0.35)],
+	"vite_ingranaggio": ["Vite centr.", 0.12, Vector2(0.6, 0.35)],
+	"carter_distribuzione": ["Carter", 0.84, Vector2(0.6, 0.35)],
+	"vite_carter": ["Vite carter", 0.07, Vector2(0.6, 0.35)],
+	"puleggia_albero_motore": ["Pul. servizi", 0.38, Vector2(0.6, 0.35)],
+	"vite_puleggia": ["Vite puleg.", 0.07, Vector2(0.6, 0.35)],
+	"candela": ["Candela", 0.14, Vector2(0.6, 0.35)],
+	"bobina_accensione": ["Bobina", 0.64, Vector2(2.5, 0.35)],
+	"collettore_aspirazione": ["Aspirazione", 0.57, Vector2(-0.8, 0.4)],
+	"corpo_farfallato": ["Farfalla", 0.23, Vector2(-0.8, 0.4)],
+	"rampa_iniettori": ["Iniettori", 0.54, Vector2(-0.8, 0.4)],
+	"collettore_scarico": ["Scarico", 0.86, Vector2(2.5, 0.35)],
+	"dado_collettore": ["Dado scar.", 0.07, Vector2(0.6, 0.35)],
+	"sonda_lambda": ["Lambda", 0.21, Vector2(0.6, 0.35)],
+	"alternatore": ["Alternatore", 0.43, Vector2(0.6, 0.35)],
+	"cinghia_servizi": ["Cinghia alt.", 0.55, Vector2(0.6, 0.35)],
+	"motorino_avviamento": ["Avviamento", 0.44, Vector2(-0.8, 0.4)],
+	"termostato": ["Termostato", 0.25, Vector2(-2.3, 0.3)],
+	"sensore_giri": ["Sens. giri", 0.17, Vector2(0.6, 0.35)],
+	"sensore_fase": ["Sens. fase", 0.11, Vector2(0.6, 0.35)],
+	"supporto_motore": ["Supporto", 0.45, Vector2(0.6, 0.35)],
+	"vite_accessori": ["Vite M8", 0.07, Vector2(0.6, 0.35)],
+	"motore": ["Motore", 1.75, Vector2(0.62, 0.28)],
 	"sospensione_post": ["Assale dietro", 0.95, Vector2(1.0, 0.02)],
 	"sterzo": ["Sterzo", 2.0, Vector2(-1.0, 0.32)],
 	"impianto_freni": ["Freni", 3.5, Vector2(0.72, 0.6)],
@@ -124,7 +189,15 @@ const GRUPPI := {
 		"fermo_ganascia_post", "piatto_post", "mozzo_post", "dado_mozzo_post", "coperchietto_post", "vite_cilindretto_post", "fuso_post"],
 	"Assale": ["assale_post", "molla_post", "ammortizzatore_post", "boccola_assale_post", "staffa_assale_post", "tampone_post", "piattello_molla_post", "vite_ammortizzatore_post", "bullone_ammortizzatore_post",
 		"bullone_boccola_post", "dado_assale_post", "vite_staffa_assale_post", "scocca_post"],
-	"Insieme": ["montati", "posteriore", "sospensione_post", "banco", "sterzo", "impianto_freni"],
+	"Blocco": ["blocco_motore", "cappello_banco", "vite_banco", "semicuscinetto_banco", "albero_motore", "biella", "vite_biella", "semicuscinetto_biella", "pistone", "fasce_pistone",
+		"pompa_olio", "vite_pompa_olio", "pescante_olio", "coppa_olio", "vite_coppa", "tappo_coppa", "filtro_olio", "flangia_paraolio", "volano", "vite_volano", "astina_olio"],
+	"Testata": ["testata", "guarnizione_testata", "vite_testata", "albero_camme", "cappello_camme", "vite_camme", "valvola_aspirazione",
+		"valvola_scarico", "molla_valvola", "piattello_valvola", "paraolio_valvola", "punteria", "coperchio_punterie", "vite_coperchio"],
+	"Distrib.": ["cinghia_distribuzione", "tenditore", "dado_tenditore", "pompa_acqua", "vite_pompa_acqua", "puleggia_camme",
+		"vite_puleggia_camme", "ingranaggio_albero_motore", "vite_ingranaggio", "carter_distribuzione", "vite_carter", "puleggia_albero_motore", "vite_puleggia"],
+	"Accessori": ["candela", "bobina_accensione", "collettore_aspirazione", "corpo_farfallato", "rampa_iniettori", "collettore_scarico", "dado_collettore", "sonda_lambda",
+		"alternatore", "cinghia_servizi", "motorino_avviamento", "termostato", "sensore_giri", "sensore_fase", "supporto_motore", "vite_accessori"],
+	"Insieme": ["motore", "montati", "posteriore", "sospensione_post", "banco", "sterzo", "impianto_freni"],
 }
 ## Sequenza di smontaggio: testo del pulsante, proprieta' animata, valore finale, spiegazione.
 const PASSI := [
@@ -258,8 +331,9 @@ const PASSI_ASSALE := [
 const COMPLESSIVI := ["montati", "posteriore", "sospensione_post", "banco"]
 ## Viste con tutta l'auto: hanno i passi ma non un lato.
 const AUTO := {
-	"sterzo": ["Sterzo", "Dal volante alle ruote. Trascina il cursore: tutto si muove con le misure vere.\n\nIl servosterzo è elettrico e sta sul piantone; la scatola è solo meccanica.\n\nMancano motore e carrozzeria: molte posizioni sono stimate."],
+	"sterzo": ["Sterzo", "Dal volante alle ruote. Trascina il cursore: tutto si muove con le misure vere.\n\nIl servosterzo è elettrico e sta sul piantone; la scatola è solo meccanica.\n\nManca la carrozzeria: molte posizioni sono stimate."],
 	"impianto_freni": ["Impianto freni", "Due circuiti incrociati più il freno a mano, che è solo meccanico.\n\nGiallo e azzurro si accendono quando c'è pressione.\n\nPercorso dei tubi e posizione dell'ABS sono stimati."],
+	"motore": ["Motore 1.2 8v", "Tutto il motore, con le misure vere dove ci sono: alesaggio 70,8 e corsa 78,86 mm.\n\nTrascina il cursore per girare l'albero motore: due giri fanno un ciclo.\n\nForme dei getti e posizione nell'auto sono stimate."],
 }
 ## Con la ruota montata, o con il duomo in vista, la camera arretra.
 const LONTANO := 1.95
@@ -285,11 +359,12 @@ var sinistra := false  ## Mostra il lato sinistro: stesso gruppo, specchiato.
 
 func _ready() -> void:
 	gruppi = GridContainer.new()
-	gruppi.columns = 4
+	gruppi.columns = 5
 	%Viste.get_parent().add_child(gruppi)
 	%Viste.get_parent().move_child(gruppi, 0)
 	for g in GRUPPI:
 		var b := _pulsante(g)
+		b.add_theme_font_size_override("font_size", 13)
 		b.set_meta("gruppo", g)
 		b.pressed.connect(_mostra_gruppo.bind(g))
 		gruppi.add_child(b)
@@ -336,7 +411,7 @@ func _mostra_gruppo(g: String) -> void:
 
 ## I passi da fare nelle viste con piu' pezzi; vuoto per i pezzi singoli.
 func _passi() -> Array:
-	return {"montati": PASSI, "posteriore": PASSI_POSTERIORE, "sospensione_post": PASSI_ASSALE, "banco": PASSI_BANCO, "sterzo": Sterzo.PASSI, "impianto_freni": ImpiantoFreni.PASSI}.get(vista, [])
+	return {"montati": PASSI, "posteriore": PASSI_POSTERIORE, "sospensione_post": PASSI_ASSALE, "banco": PASSI_BANCO, "sterzo": Sterzo.PASSI, "impianto_freni": ImpiantoFreni.PASSI, "motore": Motore.PASSI}.get(vista, [])
 
 
 func apri(nome: String) -> void:
@@ -351,7 +426,9 @@ func apri(nome: String) -> void:
 		b.button_pressed = b.get_meta("vista") == nome
 	for b in lati.get_children():
 		b.button_pressed = b.get_meta("sinistra") == sinistra
-	cursore.visible = nome == "sterzo"
+	cursore.visible = nome in ["sterzo", "motore"]
+	cursore.min_value = 0.0 if nome == "motore" else -1.0
+	cursore.max_value = 1.995 if nome == "motore" else 1.0
 	if nome in AUTO:
 		parte = null
 		lati.visible = false
@@ -399,7 +476,7 @@ func apri(nome: String) -> void:
 		righe.append("Ricambio %s" % codici.equivalenti[0])
 	righe.append("")
 	for r in parte.dati.mostra:
-		righe.append("%s  %s mm" % [r[0], italiano("%.1f", parte.quota(r[1]))])
+		righe.append(_riga(r[0], parte.dati.quote[r[1]]))
 	righe += ["", "Quote da verificare: %d su %d" % [parte.da_verificare().size(), parte.dati.quote.size()]]
 	%Info.text = "\n".join(righe)
 	var etichette := {}
@@ -407,6 +484,13 @@ func apri(nome: String) -> void:
 		etichette[v] = parte.dati.varianti[v].etichetta
 	_pulsanti(etichette)
 	mostra(parte.dati.varianti.keys()[0])
+
+
+## "Corsa  78,9 mm", "Denti  129": i conteggi senza unita', le misure sottili con due decimali.
+func _riga(nome: String, q: Dictionary) -> String:
+	if q.unita == "n":
+		return "%s  %d" % [nome, q.valore]
+	return "%s  %s %s" % [nome, italiano("%.2f" if q.valore < 5.0 else "%.1f", q.valore), {"gradi": "°"}.get(q.unita, q.unita)]
 
 
 func mostra(nome: String) -> void:
@@ -449,7 +533,7 @@ func mostra(nome: String) -> void:
 		contenuto = assale
 		passo = 0
 	elif vista in AUTO:
-		contenuto = Sterzo.new() if vista == "sterzo" else ImpiantoFreni.new()
+		contenuto = {"sterzo": Sterzo, "impianto_freni": ImpiantoFreni, "motore": Motore}[vista].new()
 		contenuto.monta(nome == "usurati")
 		contenuto.basis = Basis(Vector3.DOWN, Vector3.BACK, Vector3.LEFT)
 		cursore.set_value_no_signal(0.0)
@@ -467,6 +551,8 @@ func mostra(nome: String) -> void:
 		contenuto = parte.modello(nome, sinistra and parte.ha_lato())
 		if sinistra and parte.ha_lato():
 			contenuto.scale.z *= -1.0
+		if parte.dati.gruppo == "motore" and parte.dati.montaggio.has("alto_godot"):
+			contenuto.basis = Basis(Vector3.DOWN, Vector3.BACK, Vector3.LEFT)  # in piedi, come sull'auto
 		var prova: Dictionary = parte.dati.get("ispezione", parte.dati.get("controllo"))
 		%Azione.text = prova.get("azione", "Misura con il %s" % prova.get("strumento", ""))
 		esito.text = prova.invito
@@ -504,7 +590,7 @@ func _mostra_passo() -> void:
 func _azione() -> void:
 	if _passi():
 		var p: Array = _passi()[passo]
-		create_tween().set_trans(Tween.TRANS_CUBIC).tween_property(contenuto, p[1], p[2], 0.9)
+		create_tween().set_trans(Tween.TRANS_CUBIC).tween_property(contenuto, p[1], p[2], Motore.DURATE.get(p[1], 0.9) if vista == "motore" else 0.9)
 		if p[1] == "ruota_tolta":
 			create_tween().set_trans(Tween.TRANS_CUBIC).tween_method(_allontana, distanza, distanza / _lontano() if p[2] == 1.0 else distanza * _lontano(), 0.9)
 		if p[1] == "dado_duomo_tolto":
@@ -528,6 +614,8 @@ func _azione() -> void:
 			_guarda(contenuto.SGUARDI.get(chiave, [contenuto.centro, PEZZI[vista][1], PEZZI[vista][2]]))
 		if vista == "sterzo" and p[1] == "volante_giro":
 			create_tween().set_trans(Tween.TRANS_CUBIC).tween_method(cursore.set_value_no_signal, cursore.value, -p[2], 0.9)
+		if vista == "motore" and p[1] == "giri":
+			create_tween().set_trans(Tween.TRANS_CUBIC).tween_method(func(g: float) -> void: cursore.set_value_no_signal(fposmod(g, 2.0)), contenuto.giri, p[2], Motore.DURATE.giri)
 		passo = (passo + 1) % _passi().size()
 		_mostra_passo()
 		return
@@ -551,6 +639,10 @@ func _guarda(meta: Array) -> void:
 
 ## Il cursore va da destra a sinistra come il volante. A sterzo smontato non fa nulla.
 func _gira_volante(v: float) -> void:
+	if contenuto is Motore:
+		contenuto.giri = v
+		var fasi := range(4).map(func(c: int) -> String: return "%d %s" % [c + 1, Motore.FASI[contenuto.fase(c)]])
+		esito.text = "Albero motore %.0f°, camme %.0f°.\n%s" % [contenuto.gradi, contenuto.gradi / 2.0, ", ".join(fasi)]
 	if contenuto is Sterzo and contenuto.testine_tolte == 0.0:
 		contenuto.volante_giro = -v
 		esito.text = "Volante %s giri, cremagliera %s mm.\nRuota destra %s°, sinistra %s°." % [italiano("%.2f", absf(v) * 1.5), italiano("%.0f", absf(contenuto.corsa)), italiano("%.0f", absf(contenuto.gradi[0])), italiano("%.0f", absf(contenuto.gradi[1]))]
@@ -588,7 +680,7 @@ func italiano(formato: String, valore: float) -> String:
 
 ## Mette il centro dell'ingombro nel punto osservato.
 func _centra() -> void:
-	if contenuto is SospensionePosteriore or contenuto is Sterzo or contenuto is ImpiantoFreni:
+	if contenuto is SospensionePosteriore or contenuto is Sterzo or contenuto is ImpiantoFreni or contenuto is Motore:
 		contenuto.position = -(contenuto.basis * contenuto.centro)
 		return
 	var tutto := AABB()
@@ -649,11 +741,13 @@ func _foto_da_riga_di_comando() -> void:
 		elif a.begins_with("--passi="):  # avanza di piu' passi
 			for i in int(a.trim_prefix("--passi=")):
 				_azione()
-				await get_tree().create_timer(1.1).timeout
+				await get_tree().create_timer(1.1 if vista != "motore" else Motore.DURATE.get(_passi()[posmod(passo - 1, _passi().size())][1], 0.9) + 0.2).timeout
 		elif a == "--azione":
 			_azione()
 			if _passi():
 				await get_tree().create_timer(1.1).timeout
+		elif a.begins_with("--cursore="):  # volante o albero motore
+			cursore.value = float(a.trim_prefix("--cursore="))
 	if file:
 		await get_tree().create_timer(1.0).timeout
 		await RenderingServer.frame_post_draw

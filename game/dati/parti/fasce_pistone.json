@@ -1,0 +1,36 @@
+{
+  "id": "fasce_pistone",
+  "nome": "Fasce elastiche",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 4,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "ghisa", "densita_kg_m3": 7200},
+  "quote": {
+    "diametro": {"valore": 70.8, "unita": "mm", "stato": "catalogo", "fonte": "pistone"},
+    "altezza_1": {"valore": 1.2, "unita": "mm", "stato": "catalogo", "fonte": "pistone"},
+    "altezza_2": {"valore": 1.2, "unita": "mm", "stato": "catalogo", "fonte": "pistone"},
+    "altezza_3": {"valore": 2.5, "unita": "mm", "stato": "catalogo", "fonte": "pistone"},
+    "luce": {"valore": 0.3, "unita": "mm", "stato": "stimato", "nota": "A fascia nel cilindro. Da confermare sul manuale."},
+    "spessore_radiale": {"valore": 2.8, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuove": {"etichetta": "Nuove", "modello": "res://modelli/fasce_pistone_nuove.glb"},
+    "consumate": {"etichetta": "Consumate", "modello": "res://modelli/fasce_pistone_consumate.glb"}
+  },
+  "ispezione": {
+    "invito": "Infila la fascia nel cilindro e misura l'apertura con lo spessimetro.",
+    "azione": "Ispeziona",
+    "nuove": {"esito": 0, "testo": "Due di tenuta e un raschiaolio. Le aperture vanno sfalsate di 120 gradi"},
+    "consumate": {"esito": 2, "testo": "Luce troppo larga: compressione bassa e fumo azzurro. Prova: qualche goccia d'olio dal foro candela, se la pressione sale sono le fasce"}
+  },
+  "mostra": [["Prima", "altezza_1"], ["Seconda", "altezza_2"], ["Raschiaolio", "altezza_3"]],
+  "serraggi": {},
+  "montaggio": {"origine": "centro dello spinotto", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {
+    "pistone": "https://andreadisparts.com/en/products-1/pistons/arco-piston-fiat-70-8mm-std-8v-1242cc"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "flangia_paraolio",
+  "nome": "Flangia con paraolio posteriore",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "alluminio", "densita_kg_m3": 2700},
+  "quote": {
+    "spessore": {"valore": 13.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_paraolio": {"valore": 76.0, "unita": "mm", "stato": "stimato", "nota": "Come la flangia dell'albero."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Buona", "modello": "res://modelli/flangia_paraolio_nuova.glb"},
+    "perde": {"etichetta": "Perde", "modello": "res://modelli/flangia_paraolio_perde.glb"}
+  },
+  "ispezione": {
+    "invito": "Tocca il labbro di gomma.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Labbro morbido e intero. Si monta con la bussola di plastica, senza toccare il labbro"},
+    "perde": {"esito": 2, "testo": "Labbro indurito: olio tra motore e cambio, che può arrivare alla frizione. Per cambiarla si toglie il cambio"}
+  },
+  "mostra": [["Spessore", "spessore"], ["Paraolio", "diametro_paraolio"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {}
+}

@@ -1,0 +1,30 @@
+{
+  "id": "carter_distribuzione",
+  "nome": "Carter della distribuzione",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "plastica", "densita_kg_m3": 1200},
+  "quote": {
+    "spessore": {"valore": 2.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "profondita": {"valore": 32.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/carter_distribuzione_nuovo.glb"},
+    "rotto": {"etichetta": "Rotto", "modello": "res://modelli/carter_distribuzione_rotto.glb"}
+  },
+  "ispezione": {
+    "invito": "Cerca crepe e segni di sfregamento.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Tiene fuori sassi e acqua. Un carter che sfrega consuma la cinghia: va fissato bene"},
+    "rotto": {"esito": 1, "testo": "Manca un pezzo: può entrare un sasso tra cinghia e puleggia. Si sostituisce"}
+  },
+  "mostra": [["Spessore", "spessore"], ["Profondità", "profondita"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {}
+}

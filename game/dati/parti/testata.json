@@ -1,0 +1,36 @@
+{
+  "id": "testata",
+  "nome": "Testata",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": ["71715332"],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "alluminio", "densita_kg_m3": 2700},
+  "quote": {
+    "altezza_asse_camme": {"valore": 130.0, "unita": "mm", "stato": "stimato", "nota": "Dalla lunghezza delle valvole, più pastiglia e camma. Da misurare."},
+    "interasse_valvole": {"valore": 36.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "profondita_camera": {"valore": 9.7, "unita": "mm", "stato": "stimato", "nota": "Ricavata dal rapporto di compressione."},
+    "larghezza_camera": {"valore": 48.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_condotto_aspirazione": {"valore": 26.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_condotto_scarico": {"valore": 23.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "larghezza": {"valore": 126.0, "unita": "mm", "stato": "stimato", "nota": "Dalla guarnizione larga 135."},
+    "rapporto_compressione": {"valore": 9.8, "unita": "", "stato": "stimato", "nota": "I cataloghi danno 9,5, 9,8 o 10,6. Da confermare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Buona", "modello": "res://modelli/testata_nuova.glb"},
+    "crepata": {"etichetta": "Crepata", "modello": "res://modelli/testata_crepata.glb"}
+  },
+  "ispezione": {
+    "invito": "Appoggia la riga sul piano, anche in diagonale, e prova con lo spessimetro.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Piano dritto: con riga e spessimetro non passa il foglio da 0,05. Otto valvole in fila, un solo albero a camme"},
+    "crepata": {"esito": 2, "testo": "Crepa tra le sedi delle valvole: il motore ha bollito. Si prova in pressione in rettifica; spesso si sostituisce"}
+  },
+  "mostra": [["Asse a camme", "altezza_asse_camme"], ["Tra le valvole", "interasse_valvole"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {}
+}

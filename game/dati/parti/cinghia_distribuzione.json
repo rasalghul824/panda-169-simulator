@@ -1,0 +1,34 @@
+{
+  "id": "cinghia_distribuzione",
+  "nome": "Cinghia della distribuzione",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": ["CT1115", "KTB466"]
+  },
+  "materiale": {"nome": "gomma", "densita_kg_m3": 1200},
+  "quote": {
+    "denti": {"valore": 129, "unita": "n", "stato": "catalogo", "fonte": "distribuzione"},
+    "larghezza": {"valore": 22.0, "unita": "mm", "stato": "catalogo", "fonte": "distribuzione", "nota": "Dal motore 2533529; prima era larga 15."},
+    "lunghezza": {"valore": 1032.0, "unita": "mm", "stato": "catalogo", "fonte": "distribuzione"},
+    "passo_denti": {"valore": 8.0, "unita": "mm", "stato": "catalogo", "fonte": "distribuzione"}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/cinghia_distribuzione_nuova.glb"},
+    "consumata": {"etichetta": "Consumata", "modello": "res://modelli/cinghia_distribuzione_consumata.glb"}
+  },
+  "ispezione": {
+    "invito": "Piegala appena e guarda il fondo dei denti.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Denti interi, dorso pulito. Si cambia a tempo oltre che a chilometri, con tenditore e pompa acqua. Mai piegarla stretta"},
+    "consumata": {"esito": 2, "testo": "Crepe sul dorso e denti mangiati: può saltare o rompersi da un momento all'altro. Il motore si ferma di colpo"}
+  },
+  "mostra": [["Denti", "denti"], ["Larghezza", "larghezza"], ["Lunghezza", "lunghezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {
+    "distribuzione": "https://www.auto-doc.it/pezzi-di-ricambio/pompa-acqua-kit-cinghia-distribuzione-10553/fiat/panda/panda-169/18093-1-2-4x4-169-axb2a"
+  }
+}

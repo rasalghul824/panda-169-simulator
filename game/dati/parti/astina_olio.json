@@ -1,0 +1,30 @@
+{
+  "id": "astina_olio",
+  "nome": "Astina dell'olio",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_tubo": {"valore": 9.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "lunghezza": {"valore": 420.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Livello giusto", "modello": "res://modelli/astina_olio_nuova.glb"},
+    "bassa": {"etichetta": "Livello basso", "modello": "res://modelli/astina_olio_bassa.glb"}
+  },
+  "ispezione": {
+    "invito": "Pulisci l'astina, infilala fino in fondo e rileggi.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Tra minimo e massimo, auto in piano e motore spento da qualche minuto"},
+    "bassa": {"esito": 2, "testo": "Sotto il minimo: rabbocca subito. Se cala spesso, o perde o lo brucia"}
+  },
+  "mostra": [["Tubo", "diametro_tubo"], ["Lunghezza", "lunghezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {}
+}

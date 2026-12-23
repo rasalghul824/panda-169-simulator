@@ -1,0 +1,29 @@
+{
+  "id": "cappello_banco",
+  "nome": "Cappello di banco",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 5,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "ghisa", "densita_kg_m3": 7200},
+  "quote": {
+    "larghezza": {"valore": 84.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "altezza": {"valore": 38.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "spessore": {"valore": 22.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/cappello_banco_nuovo.glb"}
+  },
+  "ispezione": {
+    "invito": "Cerca il numero e il verso.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Ogni cappello va al suo posto e nel suo verso: è lavorato insieme al basamento. Numerali prima di smontare"}
+  },
+  "mostra": [["Larghezza", "larghezza"], ["Spessore", "spessore"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse dell'albero, mezzeria del supporto", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {}
+}

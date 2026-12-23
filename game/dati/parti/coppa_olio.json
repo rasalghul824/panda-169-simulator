@@ -1,0 +1,31 @@
+{
+  "id": "coppa_olio",
+  "nome": "Coppa dell'olio",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "profondita": {"valore": 78.0, "unita": "mm", "stato": "stimato", "nota": "Limitata dalla barra stabilizzatrice che passa sotto. Da misurare."},
+    "spessore_lamiera": {"valore": 1.5, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "lunghezza": {"valore": 372.0, "unita": "mm", "stato": "stimato", "nota": "Copre anche pompa olio e flangia posteriore. Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Buona", "modello": "res://modelli/coppa_olio_nuova.glb"},
+    "ammaccata": {"etichetta": "Ammaccata", "modello": "res://modelli/coppa_olio_ammaccata.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda fondo e bordo.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Lamiera sana, bordo dritto. La tenuta la fa un cordone di sigillante, non una guarnizione di carta"},
+    "ammaccata": {"esito": 1, "testo": "Botta sul fondo: controlla che non tocchi il pescante. Se lo schiaccia, la pompa non aspira"}
+  },
+  "mostra": [["Profondità", "profondita"], ["Lunghezza", "lunghezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {}
+}

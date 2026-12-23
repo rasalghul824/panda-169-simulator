@@ -1,0 +1,34 @@
+{
+  "id": "guarnizione_testata",
+  "nome": "Guarnizione della testata",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": ["ELRING 040.554"]
+  },
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "spessore": {"valore": 0.49, "unita": "mm", "stato": "catalogo", "fonte": "guarnizione", "nota": "Multistrato, dal motore 1890666. Le vecchie sono da 1,65-1,9."},
+    "diametro_foro": {"valore": 72.4, "unita": "mm", "stato": "catalogo", "fonte": "guarnizione"},
+    "lunghezza": {"valore": 335.0, "unita": "mm", "stato": "catalogo", "fonte": "guarnizione"},
+    "larghezza": {"valore": 135.0, "unita": "mm", "stato": "catalogo", "fonte": "guarnizione"}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/guarnizione_testata_nuova.glb"},
+    "bruciata": {"etichetta": "Bruciata", "modello": "res://modelli/guarnizione_testata_bruciata.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda i bordi dei fori grandi.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Due strati di acciaio. Si monta asciutta, piani perfettamente puliti, una volta sola"},
+    "bruciata": {"esito": 2, "testo": "Bruciata tra due cilindri: il gas passa dall'uno all'altro o nell'acqua. Vaso che bolle, olio color caffelatte, compressione bassa su due cilindri vicini"}
+  },
+  "mostra": [["Spessore", "spessore"], ["Foro", "diametro_foro"], ["Lunghezza", "lunghezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {
+    "guarnizione": "https://www.autoparti.it/fiat/panda-169/17628/10325/guarnizione-testata"
+  }
+}

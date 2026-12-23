@@ -1,0 +1,31 @@
+{
+  "id": "pescante_olio",
+  "nome": "Pescante dell'olio",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_tubo": {"valore": 16.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_retina": {"valore": 52.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "distanza_fondo": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Pulito", "modello": "res://modelli/pescante_olio_nuovo.glb"},
+    "intasato": {"etichetta": "Intasato", "modello": "res://modelli/pescante_olio_intasato.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda la retina in controluce.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "La retina ferma i trucioli prima della pompa. Il tappo di gomma tra tubo e pompa va sempre nuovo: se aspira aria, niente pressione"},
+    "intasato": {"esito": 2, "testo": "Retina coperta di morchia: olio cambiato troppo tardi. Pulire tutto o il motore resta senza pressione"}
+  },
+  "mostra": [["Tubo", "diametro_tubo"], ["Retina", "diametro_retina"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {}
+}

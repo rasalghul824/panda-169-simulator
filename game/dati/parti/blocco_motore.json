@@ -1,0 +1,38 @@
+{
+  "id": "blocco_motore",
+  "nome": "Basamento",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "ghisa", "densita_kg_m3": 7200},
+  "quote": {
+    "alesaggio": {"valore": 70.8, "unita": "mm", "stato": "catalogo", "fonte": "cilindrata"},
+    "interasse_cilindri": {"valore": 78.0, "unita": "mm", "stato": "stimato", "nota": "Compatibile con la guarnizione lunga 330-335 mm. Da misurare."},
+    "altezza_piano": {"valore": 196.6, "unita": "mm", "stato": "stimato", "nota": "Manovella 39,43 + biella 129 + altezza di compressione 28, con lo stantuffo 0,2 mm sotto il piano. Da misurare."},
+    "diametro_sede_banco": {"valore": 51.709, "unita": "mm", "stato": "catalogo", "fonte": "fiat_manovellismo", "nota": "Classe 1-2, dal manuale elettronico Fiat (stesso motore sulla Grande Punto)."},
+    "larghezza_banco": {"valore": 22.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "larghezza": {"valore": 126.0, "unita": "mm", "stato": "stimato", "nota": "Al piano della testa. Dalla guarnizione larga 135."},
+    "ovalizzazione_massima": {"valore": 0.05, "unita": "mm", "stato": "stimato", "nota": "Limite usuale, da confermare sul manuale."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/blocco_motore_nuovo.glb"},
+    "rigato": {"etichetta": "Rigato", "modello": "res://modelli/blocco_motore_rigato.glb"}
+  },
+  "ispezione": {
+    "invito": "Passa l'unghia nel cilindro e misura il diametro in alto, al centro e in basso.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Canne lisce con la rigatura incrociata ancora visibile: trattiene l'olio. Le canne sono ricavate nella ghisa, non si sfilano"},
+    "rigato": {"esito": 2, "testo": "Righe verticali e niente più rigatura incrociata: il motore beve olio. Si rettifica e si montano pistoni maggiorati"}
+  },
+  "mostra": [["Alesaggio", "alesaggio"], ["Tra i cilindri", "interasse_cilindri"], ["Altezza piano", "altezza_piano"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {
+    "cilindrata": "https://aftersales.fiat.com/eLumData/IT/00/319_PANDA/00_319_PANDA_603.85.396_IT_02_11.21_L_LG/00_319_PANDA_603.85.396_IT_02_11.21_L_LG.pdf",
+    "fiat_manovellismo": "https://aftersales.fiat.com/elearnsections/frmMainPage.aspx?dhb=SERIE+DI+PISTONI+CON+BIELLE+-+S.R.+A+MOTORE+E+TESTA/E+CILINDRI+STACCATA/E&isExaminer=&langDesc=Italiano&languageID=1&markID=1&modelID=199000000&modelName=Fiat+-+199+-+Grande+Punto&nodeID=199000406&prodID=199000000&sectionName=Diagnosi+per+DTC&valID=199000001"
+  }
+}

@@ -73,6 +73,7 @@ func _esegui() -> void:
 		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
 	_prova_sterzo()
 	_prova_impianto_freni()
+	_prova_motore()
 	_prova_posteriore()
 	_prova_sospensione_posteriore()
 	_prova_a_terra()
@@ -598,6 +599,81 @@ func _prova_impianto_freni() -> void:
 		f.set(p, 0.0)
 	verifica(f.pezzi.keys().all(func(n): return f.pezzi[n].visible and f.pezzi[n].transform.is_equal_approx(prima[n])), "freni: rimontato, ogni pezzo e' in sede")
 	f.free()
+
+
+## Motore: due giri fanno un ciclo, le valvole seguono le camme, la cinghia corre, ogni pezzo si smonta e torna in sede.
+func _prova_motore() -> void:
+	var f := FileAccess.get_file_as_string("res://dati/motore.json")
+	for id in ["blocco_motore", "albero_motore", "pistone", "testata", "albero_camme", "cinghia_distribuzione", "collettore_scarico"]:
+		var p := Parte.carica(id)
+		verifica(p.dati.gruppo == "motore" and f.contains('"id": "%s"' % id), "motore: %s ha scheda e posizione" % id)
+	for m in [["pistone", Vector3(48, 0, 0)], ["guarnizione_testata", Vector3(0.49, 335, 135)], ["cinghia_distribuzione", Vector3(0, 22, 0)], ["valvola_aspirazione", Vector3(98, 31.9, 31.9)]]:
+		var a: AABB = _mesh(Parte.carica(m[0]).modello(Parte.carica(m[0]).dati.varianti.keys()[0])).get_aabb()
+		verifica(range(3).all(func(i: int) -> bool: return m[1][i] == 0 or absf(a.size[i] * 1000.0 - m[1][i]) < 0.1), "motore: %s in scala reale" % m[0])
+	var e := Motore.new()
+	root.add_child(e)
+	e.monta(false, false)
+	verifica(e.voci.size() > 215, "motore: %d pezzi montati" % e.voci.size())
+	var prima := {}
+	for v in e.voci:
+		prima[v.nome] = v.nodo.transform
+	verifica(e.voci.all(func(v): return v.nodo.transform.origin.distance_to(v.sede.origin / 1000.0) < 1e-5 or alzate(e, v)), "motore: a 0 gradi tutto e' in sede")
+	verifica(e.voci.all(func(v): return v.id == "blocco_motore" or v.id == "testata" or not v.mosse.is_empty()), "motore: ogni pezzo ha il suo passo di smontaggio")
+	e.giri = 0.5
+	var corsa: float = (e.pezzi["pistone 0"].position.x - prima["pistone 0"].origin.x) * 1000.0
+	verifica(absf(corsa - 78.86) < 0.01, "motore: mezzo giro, il pistone 1 scende di %.2f mm" % corsa)
+	verifica(e.fase(0) == 1 and e.fase(2) == 0, "motore: dopo mezzo giro scoppia il cilindro 3")
+	var angolo: float = e.pezzi["albero_camme"].basis.get_rotation_quaternion().get_angle()
+	verifica(absf(angolo - PI / 2.0) < 1e-4, "motore: le camme girano a meta' velocita'")
+	# Spinotto e piede di biella restano insieme.
+	for g in [0.1, 0.37, 0.8, 1.3]:
+		e.giri = g
+		var b: Node3D = e.pezzi["biella 1"]
+		var piede: Vector3 = b.transform * Vector3(-0.129, 0, 0)
+		verifica(piede.distance_to(e.pezzi["pistone 1"].position) < 1e-5, "motore: biella e spinotto uniti a %.0f gradi" % (g * 360.0))
+	e.giri = e.moti.valvole.a0 / 360.0
+	verifica(absf((e.pezzi["valvola a0"].position.x - prima["valvola a0"].origin.x) * 1000.0 - 7.8) < 0.01, "motore: aspirazione 1 aperta di 7,8 mm")
+	# Un dente avanti la cinghia e' uguale a prima, mezzo dente no.
+	var vertici := func() -> PackedVector3Array: return e._cinghia.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	e.giri = 0.0
+	var v0: PackedVector3Array = vertici.call()
+	e.giri = 7.5 / 360.0
+	var strada := 0.0
+	var v1: PackedVector3Array = vertici.call()
+	for i in range(0, v0.size(), 97):
+		strada += v0[i].distance_to(v1[i]) * 1000.0 / ceili(v0.size() / 97.0)
+	verifica(absf(strada - 4.0) < 0.15, "motore: mezzo dente di giro, la cinghia corre in media di %.2f mm" % strada)
+	e.giri = 6.0
+	verifica(e.giri == 0.0 and e.voci.all(func(v): return v.nodo.transform.is_equal_approx(prima[v.nome])), "motore: dopo i giri a mano le tacche tornano")
+	# Svitare e' antiorario visto da chi svita, per viti e dadi.
+	for c in [["puleggia_tolta", "vite_puleggia 0", 1.0], ["scarico_tolto", "dado_collettore 0", -1.0]]:
+		e.set(c[0], 0.21)
+		var q: Quaternion = (e.pezzi[c[1]].basis * prima[c[1]].basis.inverse()).get_rotation_quaternion()
+		var verso: Vector3 = prima[c[1]].basis.y * c[2]
+		var esce: Vector3 = e.pezzi[c[1]].position - prima[c[1]].origin
+		verifica(Vector3(q.x, q.y, q.z).dot(verso) * signf(q.w) > 0 and esce.dot(verso) > 0, "motore: %s si svita in senso antiorario ed esce" % c[1])
+		e.set(c[0], 0.0)
+	var fatti := []
+	for p in Motore.PASSI:
+		if Motore.MOSSE.has(p[1]):
+			e.set(p[1], p[2])
+			fatti.append(p[1])
+			if p[1] == "albero_tolto" and p[2] == 1.0:
+				var restano: Array = e.voci.filter(func(v): return v.nodo.visible).map(func(v): return v.nome)
+				verifica(restano == ["blocco_motore"], "motore: smontato tutto, resta il basamento nudo %s" % [restano])
+	verifica(Motore.MOSSE.keys().all(func(k): return fatti.count(k) == 2), "motore: ogni passo si smonta e si rimonta una volta")
+	verifica(e.voci.all(func(v): return v.nodo.visible and v.nodo.transform.is_equal_approx(prima[v.nome])), "motore: rimontato, ogni pezzo e' in sede")
+	e.spaccato = 1.0
+	verifica(_mesh(e.pezzi["blocco_motore"]).get_surface_override_material(0) != null and _mesh(e.pezzi["albero_motore"]).get_surface_override_material(0) == null, "motore: in trasparenza il basamento, non l'albero")
+	e.spaccato = 0.0
+	verifica(_mesh(e.pezzi["blocco_motore"]).get_surface_override_material(0) == null, "motore: richiuso")
+	e.free()
+
+
+## Valvole gia' aperte al PMS del cilindro 1, con i pezzi che le seguono.
+func alzate(e: Motore, v: Dictionary) -> bool:
+	var n: String = v.nome.get_slice(" ", 1)
+	return e.moti.valvole.has(n) and absf(v.nodo.transform.origin.x * 1000.0 - v.sede.origin.x - e.alzata(0.0, n)) < 0.01
 
 
 func _alta_mesh(m: MeshInstance3D) -> float:

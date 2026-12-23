@@ -87,7 +87,20 @@ Scheda unica: `docs/parti/sterzo.md`.
 | Spurgo | Fatto: una ruota alla volta, con bottiglia |
 | Vista "Freni" | Fatto: tutta l'auto, 21 passi |
 
-Scheda unica: `docs/parti/impianto_freni.md`. Freni, sospensioni e sterzo sono completi, salvo i pezzi elencati in Questioni aperte. **Prossimo: motore** (serve prima decidere da dove cominciare) oppure culla intera e scocca anteriore, per dare una posizione vera a cio' che oggi e' stimato.
+Scheda unica: `docs/parti/impianto_freni.md`. Freni, sospensioni e sterzo sono completi, salvo i pezzi elencati in Questioni aperte.
+
+## Gruppo 7: motore 1.2 8v
+
+| Componente | Stato |
+|---|---|
+| Basamento e manovellismo | Fatto: 21 schede, 74 quote da verificare |
+| Testata | Fatto: 14 schede, 47 quote da verificare |
+| Distribuzione | Fatto: 13 schede, 43 quote da verificare |
+| Accessori | Fatto: 16 schede, 38 quote da verificare |
+| Vista "Motore" | Fatto: gira davvero (cursore), trasparenza, 43 passi |
+
+Scheda unica: `docs/parti/motore.md`. Versione: 188A4.000 dal motore 2533529 (valvole con gambo da 5, cinghia larga 22), senza clima.
+**Prossimo: cambio e frizione**, poi raffreddamento, scarico e scocca anteriore.
 
 ## Lato
 
@@ -98,10 +111,13 @@ Codice pinza: Febi, Brembo e quasi tutti i rivenditori danno 77364842 a destra; 
 
 ## Gruppi successivi
 
-Motore, cambio, impianti, carrozzeria e interni, diagnosi completa.
+Cambio, impianti, carrozzeria e interni, diagnosi completa.
 
 ## Questioni aperte
 
+- **Motore**: forma dei getti, denti delle pulegge, alzata, fasatura e disposizione degli accessori sono stimati. Contare i denti e fare foto del motore vero da davanti, dietro e lato distribuzione. Elenco completo in `docs/parti/motore.md`.
+- **Motore libero**: nel modello le valvole non toccano i pistoni a cinghia rotta, ma dipende da quote stimate. Confermare.
+- **Posizione del motore** (`motore` in `impianto.json`): scelta perche' non tocca nulla. L'albero sta 108 mm sopra il centro ruota: misurarlo.
 - **Diametro di sterzata**: 7,2 m nel modello contro 9,1 del libretto. Dipende dal braccio di sterzo (125 mm da foto, +-15). Provato 140: la testina tocca il cerchio. Misurare braccio e corsa.
 - **Posizioni di sterzo e freni** (`game/dati/impianto.json`): volante, piantone, pedale, servofreno, ABS, leva, percorsi dei tubi. Tutte stimate finche' non ci sono motore e scocca.
 - Coppie senza fonte: viti della scatola, snodi interni, giunto, volante, dadi della pompa.
@@ -149,6 +165,13 @@ Il freno posteriore e' a tamburo.
 - `Sterzo` e `tests/sterzo.py`, `ImpiantoFreni` e `tests/freni.py`: stessi conti, cambiarli insieme.
 - `SGUARDI` dice dove guarda la camera a ogni passo. Le viste senza lato sono in `AUTO` (visore.gd).
 - `foto.sh` in queste viste e' lento: circa 10 secondi per passo.
+
+## Come e' fatto il motore
+
+- Sistema proprio: origine sull'albero motore al supporto centrale, stessi assi dell'auto. `blender/motore.py` scrive `game/dati/motore.json` con posizioni e moti (lo lancia anche `test.sh`).
+- `Motore` (motore.gd) e `tests/motore.py`: stessi conti, cambiarli insieme.
+- `test.sh` ora dura circa 17 minuti; il solo motore: `pytest tests/test_motore.py`, 3 minuti.
+- `foto.sh` accetta `--cursore=N` (giri, da 0 a 2) nella vista Motore. E' lento: da 1 a 5 minuti dopo molti passi.
 
 ## Come e' fatta la gamba nel gioco
 

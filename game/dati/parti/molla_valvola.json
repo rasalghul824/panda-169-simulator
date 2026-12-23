@@ -1,0 +1,30 @@
+{
+  "id": "molla_valvola",
+  "nome": "Molla della valvola",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 8,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_esterno": {"valore": 25.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "filo": {"valore": 3.2, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "lunghezza_montata": {"valore": 34.5, "unita": "mm", "stato": "stimato", "nota": "Dallo spazio tra testata e piattello."},
+    "spire": {"valore": 5.0, "unita": "n", "stato": "stimato", "nota": "Da contare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Buona", "modello": "res://modelli/molla_valvola_nuova.glb"}
+  },
+  "ispezione": {
+    "invito": "Mettile in fila su un piano e confronta le altezze.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Tutte alte uguali. Tiene la punteria contro la camma anche ad alto numero di giri"}
+  },
+  "mostra": [["Diametro", "diametro_esterno"], ["Filo", "filo"], ["Montata", "lunghezza_montata"]],
+  "serraggi": {},
+  "montaggio": {"origine": "appoggio sulla testata", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {}
+}

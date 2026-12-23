@@ -1,0 +1,34 @@
+{
+  "id": "filtro_olio",
+  "nome": "Filtro olio",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro": {"valore": 76.0, "unita": "mm", "stato": "catalogo", "fonte": "filtro"},
+    "altezza": {"valore": 85.0, "unita": "mm", "stato": "catalogo", "fonte": "filtro", "nota": "74-92 secondo la marca."},
+    "diametro_filetto": {"valore": 20.0, "unita": "mm", "stato": "catalogo", "fonte": "filtro"},
+    "passo_filetto": {"valore": 1.5, "unita": "mm", "stato": "catalogo", "fonte": "filtro"}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/filtro_olio_nuovo.glb"},
+    "vecchio": {"etichetta": "Vecchio", "modello": "res://modelli/filtro_olio_vecchio.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda guarnizione e data.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Ungi la guarnizione con olio nuovo e avvita a mano: dal contatto, altri tre quarti di giro. Mai con la chiave"},
+    "vecchio": {"esito": 1, "testo": "Va cambiato insieme all'olio. Controlla che la vecchia guarnizione non sia rimasta attaccata al motore"}
+  },
+  "mostra": [["Diametro", "diametro"], ["Altezza", "altezza"], ["Filetto", "diametro_filetto"]],
+  "serraggi": {},
+  "montaggio": {"origine": "faccia d'appoggio", "asse_godot": "corpo verso +Y"},
+  "fonti": {
+    "filtro": "https://www.pezzidiricambio24.it/fiat-ricambio/panda-169/26621/10359/filtro-olio"
+  }
+}

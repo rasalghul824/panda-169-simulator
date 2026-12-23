@@ -1,0 +1,31 @@
+{
+  "id": "collettore_scarico",
+  "nome": "Collettore di scarico con catalizzatore",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_tubi": {"valore": 24.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_catalizzatore": {"valore": 104.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "spessore": {"valore": 2.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/collettore_scarico_nuovo.glb"},
+    "crepato": {"etichetta": "Crepato", "modello": "res://modelli/collettore_scarico_crepato.glb"}
+  },
+  "ispezione": {
+    "invito": "A motore freddo, avvia e ascolta un soffio ritmico.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Sta davanti al motore. Il catalizzatore è attaccato: così si scalda in pochi secondi"},
+    "crepato": {"esito": 2, "testo": "Soffio ritmico a freddo e alone nero sulla crepa. La sonda legge aria in più e la miscela si sbaglia"}
+  },
+  "mostra": [["Tubi", "diametro_tubi"], ["Catalizzatore", "diametro_catalizzatore"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {}
+}

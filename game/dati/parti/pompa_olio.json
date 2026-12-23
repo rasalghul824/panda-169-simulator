@@ -1,0 +1,32 @@
+{
+  "id": "pompa_olio",
+  "nome": "Pompa olio e paraolio anteriore",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "alluminio", "densita_kg_m3": 2700},
+  "quote": {
+    "spessore": {"valore": 22.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_paraolio": {"valore": 42.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "denti_interni": {"valore": 8, "unita": "n", "stato": "stimato", "nota": "Lobi della ruota interna, stimati."},
+    "denti_esterni": {"valore": 9, "unita": "n", "stato": "stimato", "nota": "Uno in più dell'interna."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Buona", "modello": "res://modelli/pompa_olio_nuova.glb"},
+    "rigata": {"etichetta": "Rigata", "modello": "res://modelli/pompa_olio_rigata.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda le ruote e misura i giochi con lo spessimetro.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "È infilata sull'albero motore: gira con lui, senza cinghie. Prima di montarla riempila d'olio, altrimenti a secco non aspira"},
+    "rigata": {"esito": 2, "testo": "Ruote rigate: la pressione a caldo è bassa e la spia tremola al minimo. Si sostituisce la pompa"}
+  },
+  "mostra": [["Spessore", "spessore"], ["Paraolio", "diametro_paraolio"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {}
+}

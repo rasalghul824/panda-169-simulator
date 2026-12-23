@@ -1,0 +1,40 @@
+{
+  "id": "pistone",
+  "nome": "Pistone con spinotto",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 4,
+  "codici": {
+    "oem": [],
+    "equivalenti": ["FP23-101700"]
+  },
+  "materiale": {"nome": "alluminio", "densita_kg_m3": 2700},
+  "quote": {
+    "diametro": {"valore": 70.76, "unita": "mm", "stato": "stimato", "nota": "Alesaggio meno 0,04 mm di gioco. Da misurare a 10 mm dal fondo del mantello."},
+    "altezza": {"valore": 48.0, "unita": "mm", "stato": "catalogo", "fonte": "pistone"},
+    "altezza_compressione": {"valore": 28.0, "unita": "mm", "stato": "catalogo", "fonte": "pistone", "nota": "Dal centro dello spinotto al cielo."},
+    "diametro_spinotto": {"valore": 17.98, "unita": "mm", "stato": "catalogo", "fonte": "pistone"},
+    "lunghezza_spinotto": {"valore": 53.0, "unita": "mm", "stato": "catalogo", "fonte": "pistone"},
+    "gola_1": {"valore": 1.2, "unita": "mm", "stato": "catalogo", "fonte": "pistone"},
+    "gola_2": {"valore": 1.2, "unita": "mm", "stato": "catalogo", "fonte": "pistone"},
+    "gola_3": {"valore": 2.5, "unita": "mm", "stato": "catalogo", "fonte": "pistone"},
+    "profondita_camera": {"valore": 2.1, "unita": "mm", "stato": "catalogo", "fonte": "pistone_2", "nota": "1,8, 2,1 o 3,9 secondo la versione."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/pistone_nuovo.glb"},
+    "bruciato": {"etichetta": "Grippato", "modello": "res://modelli/pistone_bruciato.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda cielo e mantello.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Cielo pulito, mantello senza righe. La freccia guarda la distribuzione"},
+    "bruciato": {"esito": 2, "testo": "Mantello strisciato: ha toccato la canna per caldo o mancanza d'olio. Pistone e cilindro sono da rifare"}
+  },
+  "mostra": [["Diametro", "diametro"], ["Altezza", "altezza"], ["Spinotto", "diametro_spinotto"]],
+  "serraggi": {},
+  "montaggio": {"origine": "centro dello spinotto", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {
+    "pistone": "https://andreadisparts.com/en/products-1/pistons/arco-piston-fiat-70-8mm-std-8v-1242cc",
+    "pistone_2": "https://www.motordoctor.it/pistone/fiat/panda"
+  }
+}

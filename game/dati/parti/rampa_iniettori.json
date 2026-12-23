@@ -1,0 +1,30 @@
+{
+  "id": "rampa_iniettori",
+  "nome": "Rampa con iniettori",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_rampa": {"valore": 16.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_iniettore": {"valore": 13.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Buona", "modello": "res://modelli/rampa_iniettori_nuova.glb"},
+    "perde": {"etichetta": "Perde", "modello": "res://modelli/rampa_iniettori_perde.glb"}
+  },
+  "ispezione": {
+    "invito": "Annusa e guarda gli O-ring.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Quattro iniettori elettrici, uno per cilindro. Attenzione: la benzina resta in pressione anche a motore spento"},
+    "perde": {"esito": 2, "testo": "Odore di benzina e anello bagnato: O-ring rotto. Rischio incendio, non avviare"}
+  },
+  "mostra": [["Rampa", "diametro_rampa"], ["Iniettore", "diametro_iniettore"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {}
+}

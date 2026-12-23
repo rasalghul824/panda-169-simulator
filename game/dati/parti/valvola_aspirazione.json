@@ -1,0 +1,34 @@
+{
+  "id": "valvola_aspirazione",
+  "nome": "Valvola di aspirazione",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 4,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_testa": {"valore": 31.9, "unita": "mm", "stato": "catalogo", "fonte": "valvole", "nota": "Versione dal motore 2533529, con gambo da 5 mm. Prima il gambo era da 7."},
+    "diametro_stelo": {"valore": 4.98, "unita": "mm", "stato": "catalogo", "fonte": "valvole", "nota": "Nominale 5."},
+    "lunghezza": {"valore": 98.0, "unita": "mm", "stato": "catalogo", "fonte": "valvole"},
+    "angolo_sede": {"valore": 45.0, "unita": "gradi", "stato": "catalogo", "fonte": "valvole", "nota": "Gradi."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Buona", "modello": "res://modelli/valvola_aspirazione_nuova.glb"},
+    "incrostata": {"etichetta": "Incrostata", "modello": "res://modelli/valvola_aspirazione_incrostata.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda la fascia di tenuta e fai rotolare il gambo su un piano.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Bordo pulito e fascia di tenuta grigia e continua. È la più grande: l'aria entra solo perché il pistone la aspira"},
+    "incrostata": {"esito": 1, "testo": "Croste di carbone sul gambo: l'olio scende dal gommino. Si pulisce, si smeriglia e si cambiano i gommini"}
+  },
+  "mostra": [["Fungo", "diametro_testa"], ["Gambo", "diametro_stelo"], ["Lunghezza", "lunghezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "faccia del fungo, gambo verso l'alto", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {
+    "valvole": "https://www.motordoctor.it/testata/fiat/panda/panda-169/26621-1-2-natural-power-169-axb1a"
+  }
+}

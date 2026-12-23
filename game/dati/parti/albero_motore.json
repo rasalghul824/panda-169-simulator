@@ -1,0 +1,38 @@
+{
+  "id": "albero_motore",
+  "nome": "Albero motore",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "ghisa", "densita_kg_m3": 7200},
+  "quote": {
+    "corsa": {"valore": 78.86, "unita": "mm", "stato": "catalogo", "fonte": "cilindrata"},
+    "diametro_banco": {"valore": 47.99, "unita": "mm", "stato": "stimato", "nota": "Dalla sede di 51,709 e dal gioco Fiat. Da misurare."},
+    "diametro_biella": {"valore": 41.998, "unita": "mm", "stato": "catalogo", "fonte": "bronzine", "nota": "Tra 41,988 e 42,008."},
+    "gioco_assiale": {"valore": 0.16, "unita": "mm", "stato": "catalogo", "fonte": "fiat_manovellismo", "nota": "0,055-0,265 mm."},
+    "diametro_flangia": {"valore": 76.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "raggio_contrappesi": {"valore": 62.0, "unita": "mm", "stato": "stimato", "nota": "Passa sotto il mantello dello stantuffo. Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/albero_motore_nuovo.glb"},
+    "rigato": {"etichetta": "Rigato", "modello": "res://modelli/albero_motore_rigato.glb"}
+  },
+  "ispezione": {
+    "invito": "Passa l'unghia sui perni, poi misura col micrometro.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Perni lucidi, nessun segno sotto l'unghia. Ruotando, i pistoni 1 e 4 salgono insieme e 2 e 3 scendono"},
+    "rigato": {"esito": 2, "testo": "Perni di biella segnati: ha girato senza olio. Si rettifica e si montano semicuscinetti maggiorati di 0,254 o 0,508"}
+  },
+  "mostra": [["Corsa", "corsa"], ["Perni di banco", "diametro_banco"], ["Perni di biella", "diametro_biella"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {
+    "cilindrata": "https://aftersales.fiat.com/eLumData/IT/00/319_PANDA/00_319_PANDA_603.85.396_IT_02_11.21_L_LG/00_319_PANDA_603.85.396_IT_02_11.21_L_LG.pdf",
+    "bronzine": "https://www.auto-doc.it/pezzi-di-ricambio/semicuscinetto-di-testa-della-biella-10625/fiat/punto/punto-188/12751-1-2-60-188-030-050-130-150-230-250",
+    "fiat_manovellismo": "https://aftersales.fiat.com/elearnsections/frmMainPage.aspx?dhb=SERIE+DI+PISTONI+CON+BIELLE+-+S.R.+A+MOTORE+E+TESTA/E+CILINDRI+STACCATA/E&isExaminer=&langDesc=Italiano&languageID=1&markID=1&modelID=199000000&modelName=Fiat+-+199+-+Grande+Punto&nodeID=199000406&prodID=199000000&sectionName=Diagnosi+per+DTC&valID=199000001"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "ingranaggio_albero_motore",
+  "nome": "Ingranaggio dell'albero motore",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "denti": {"valore": 24, "unita": "n", "stato": "stimato", "nota": "Compatibile con un ingranaggio da 62 mm di diametro e 30 di altezza trovato a catalogo: da contare."},
+    "larghezza": {"valore": 30.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_bordo": {"valore": 66.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/ingranaggio_albero_motore_nuovo.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda i denti e il paraolio dietro.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Trascina cinghia, pompa acqua e camme. La cinghia servizi è sulla puleggia avvitata davanti"}
+  },
+  "mostra": [["Denti", "denti"], ["Larghezza", "larghezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {}
+}

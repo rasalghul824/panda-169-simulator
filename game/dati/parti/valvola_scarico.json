@@ -1,0 +1,34 @@
+{
+  "id": "valvola_scarico",
+  "nome": "Valvola di scarico",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 4,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_testa": {"valore": 27.3, "unita": "mm", "stato": "catalogo", "fonte": "valvole", "nota": "Versione dal motore 2533529, con gambo da 5 mm. Prima il gambo era da 7."},
+    "diametro_stelo": {"valore": 4.98, "unita": "mm", "stato": "catalogo", "fonte": "valvole", "nota": "Nominale 5."},
+    "lunghezza": {"valore": 98.7, "unita": "mm", "stato": "catalogo", "fonte": "valvole", "nota": "Attribuita allo scarico: il catalogo non lo dice chiaramente."},
+    "angolo_sede": {"valore": 45.0, "unita": "gradi", "stato": "catalogo", "fonte": "valvole", "nota": "Gradi."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Buona", "modello": "res://modelli/valvola_scarico_nuova.glb"},
+    "bruciata": {"etichetta": "Bruciata", "modello": "res://modelli/valvola_scarico_bruciata.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda il bordo del fungo in controluce.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Lavora rovente e si raffredda solo appoggiando sulla sede: per questo il gioco giusto è importante"},
+    "bruciata": {"esito": 2, "testo": "Manca un pezzo di bordo: gioco troppo piccolo, la valvola non chiudeva. Compressione zero, il motore va a tre"}
+  },
+  "mostra": [["Fungo", "diametro_testa"], ["Gambo", "diametro_stelo"], ["Lunghezza", "lunghezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "faccia del fungo, gambo verso l'alto", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {
+    "valvole": "https://www.motordoctor.it/testata/fiat/panda/panda-169/26621-1-2-natural-power-169-axb1a"
+  }
+}

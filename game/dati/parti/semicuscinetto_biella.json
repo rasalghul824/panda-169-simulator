@@ -1,0 +1,34 @@
+{
+  "id": "semicuscinetto_biella",
+  "nome": "Semicuscinetto di biella",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 8,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_esterno": {"valore": 45.133, "unita": "mm", "stato": "catalogo", "fonte": "bronzine"},
+    "spessore": {"valore": 1.544, "unita": "mm", "stato": "catalogo", "fonte": "bronzine", "nota": "1,540-1,548."},
+    "larghezza": {"valore": 19.0, "unita": "mm", "stato": "catalogo", "fonte": "bronzine"},
+    "gioco": {"valore": 0.048, "unita": "mm", "stato": "catalogo", "fonte": "bronzine", "nota": "0,023-0,072 mm."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/semicuscinetto_biella_nuovo.glb"},
+    "consumato": {"etichetta": "Consumato", "modello": "res://modelli/semicuscinetto_biella_consumato.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda il colore della superficie.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Liscio e grigio. Si monta asciutto dietro e oliato davanti"},
+    "consumato": {"esito": 2, "testo": "Rame in vista: è il battito sordo che si sente accelerando. Fermare il motore subito, prima che la biella rompa il basamento"}
+  },
+  "mostra": [["Sede", "diametro_esterno"], ["Spessore", "spessore"], ["Larghezza", "larghezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "centro del perno", "asse_godot": "mezzo guscio verso +Y"},
+  "fonti": {
+    "bronzine": "https://www.auto-doc.it/pezzi-di-ricambio/semicuscinetto-di-testa-della-biella-10625/fiat/punto/punto-188/12751-1-2-60-188-030-050-130-150-230-250"
+  }
+}

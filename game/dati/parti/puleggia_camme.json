@@ -1,0 +1,28 @@
+{
+  "id": "puleggia_camme",
+  "nome": "Puleggia dell'albero a camme",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "denti": {"valore": 48, "unita": "n", "stato": "stimato", "nota": "Doppio dell'albero motore. Con la cinghia da 129 denti il tenditore cade in una posizione possibile: da contare."},
+    "larghezza": {"valore": 28.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Buona", "modello": "res://modelli/puleggia_camme_nuova.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda i denti e cerca olio.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Non ha chiavetta: gira libera sull'albero finché non si stringe la vite. Senza gli attrezzi di fasatura il motore perde il passo"}
+  },
+  "mostra": [["Denti", "denti"], ["Larghezza", "larghezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {}
+}

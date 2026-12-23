@@ -1,0 +1,30 @@
+{
+  "id": "termostato",
+  "nome": "Termostato con il suo corpo",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "alluminio", "densita_kg_m3": 2700},
+  "quote": {
+    "diametro_bocchettone": {"valore": 32.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "temperatura": {"valore": 87.0, "unita": "gradi", "stato": "stimato", "nota": "Apertura usuale. Da confermare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/termostato_nuovo.glb"},
+    "bloccato": {"etichetta": "Bloccato", "modello": "res://modelli/termostato_bloccato.glb"}
+  },
+  "ispezione": {
+    "invito": "Tocca il manicotto mentre il motore si scalda.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "A freddo è chiuso: l'acqua gira solo nel motore, che si scalda presto. Poi apre verso il radiatore"},
+    "bloccato": {"esito": 2, "testo": "Aperto: motore sempre freddo e consumi alti. Chiuso: bolle. Tocca il manicotto del radiatore: deve scaldarsi di colpo"}
+  },
+  "mostra": [["Bocchettone", "diametro_bocchettone"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {}
+}

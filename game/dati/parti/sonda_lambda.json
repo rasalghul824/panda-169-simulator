@@ -1,0 +1,32 @@
+{
+  "id": "sonda_lambda",
+  "nome": "Sonda lambda",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_filetto": {"valore": 18.0, "unita": "mm", "stato": "stimato", "nota": "Misura usuale. Da confermare."},
+    "passo_filetto": {"valore": 1.5, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "chiave": {"valore": 22.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "lunghezza": {"valore": 66.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Buona", "modello": "res://modelli/sonda_lambda_nuova.glb"},
+    "avvelenata": {"etichetta": "Avvelenata", "modello": "res://modelli/sonda_lambda_avvelenata.glb"}
+  },
+  "ispezione": {
+    "invito": "Leggi il segnale con lo strumento di diagnosi.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Misura l'ossigeno rimasto nei gas. La centralina corregge la benzina molte volte al secondo"},
+    "avvelenata": {"esito": 2, "testo": "Punta bianca o nera e risposta lenta: consumi alti e spia motore. Prima escludi perdite d'aria e d'olio"}
+  },
+  "mostra": [["Filetto", "diametro_filetto"], ["Chiave", "chiave"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sotto la testa", "asse_godot": "punta verso -Y"},
+  "fonti": {}
+}

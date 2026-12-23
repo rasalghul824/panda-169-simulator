@@ -1,0 +1,40 @@
+{
+  "id": "candela",
+  "nome": "Candela",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 4,
+  "codici": {
+    "oem": ["55188857"],
+    "equivalenti": ["NGK DCPR7EN-10", "NGK ZKR7A-10"]
+  },
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_filetto": {"valore": 12.0, "unita": "mm", "stato": "catalogo", "fonte": "candela"},
+    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "catalogo", "fonte": "candela"},
+    "lunghezza_filetto": {"valore": 19.0, "unita": "mm", "stato": "catalogo", "fonte": "candela"},
+    "chiave": {"valore": 16.0, "unita": "mm", "stato": "catalogo", "fonte": "candela"},
+    "distanza_elettrodi": {"valore": 1.0, "unita": "mm", "stato": "catalogo", "fonte": "candela"},
+    "sporgenza_scintilla": {"valore": 3.0, "unita": "mm", "stato": "catalogo", "fonte": "candela"}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Buona", "modello": "res://modelli/candela_nuova.glb"},
+    "nera": {"etichetta": "Nera", "modello": "res://modelli/candela_nera.glb"},
+    "consumata": {"etichetta": "Consumata", "modello": "res://modelli/candela_consumata.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda il colore dell'isolante e misura la distanza.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Elettrodi a 1 mm, isolante nocciola chiaro: miscela giusta"},
+    "nera": {"esito": 1, "testo": "Fuliggine nera e asciutta: miscela ricca o scintilla debole. Se è unta passa olio"},
+    "consumata": {"esito": 2, "testo": "Elettrodi arrotondati e distanza grande: il motore strappa. Si cambiano tutte e quattro"}
+  },
+  "mostra": [["Filetto", "diametro_filetto"], ["Lungo", "lunghezza_filetto"], ["Elettrodi", "distanza_elettrodi"]],
+  "serraggi": {
+    "candela": {"valore": 23, "unita": "Nm", "stato": "catalogo", "fonte": "candela", "nota": "A motore freddo. La guida Autodoc dà 25."}
+  },
+  "montaggio": {"origine": "sede sulla testata", "asse_godot": "corpo verso +Y"},
+  "fonti": {
+    "candela": "https://www.autoparti.it/mopar/26120925"
+  }
+}

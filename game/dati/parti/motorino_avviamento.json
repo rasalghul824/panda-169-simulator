@@ -1,0 +1,34 @@
+{
+  "id": "motorino_avviamento",
+  "nome": "Motorino di avviamento",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "denti": {"valore": 9, "unita": "n", "stato": "catalogo", "fonte": "avviamento", "nota": "8, 9 o 10 secondo la marca."},
+    "diametro_centraggio": {"valore": 63.0, "unita": "mm", "stato": "catalogo", "fonte": "avviamento"},
+    "diametro_corpo": {"valore": 74.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "lunghezza": {"valore": 190.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/motorino_avviamento_nuovo.glb"},
+    "consumato": {"etichetta": "Consumato", "modello": "res://modelli/motorino_avviamento_consumato.glb"}
+  },
+  "ispezione": {
+    "invito": "Ascolta: gira piano, fa clic o non fa nulla?",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Il pignone si spinge nella corona del volano, gira e poi torna indietro"},
+    "consumato": {"esito": 2, "testo": "Fa solo un clic: contatti o spazzole finite. Prima però controlla batteria e massa"}
+  },
+  "mostra": [["Denti", "denti"], ["Centraggio", "diametro_centraggio"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {
+    "avviamento": "https://www.autoparti.it/fiat/panda-169/26621/10459/motorino-davviamento"
+  }
+}

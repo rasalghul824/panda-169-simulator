@@ -1,0 +1,30 @@
+{
+  "id": "bobina_accensione",
+  "nome": "Bobina e cavi candela",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "plastica", "densita_kg_m3": 1200},
+  "quote": {
+    "diametro_cavo": {"valore": 7.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "larghezza": {"valore": 110.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Buona", "modello": "res://modelli/bobina_accensione_nuova.glb"},
+    "scarica": {"etichetta": "Scarica", "modello": "res://modelli/bobina_accensione_scarica.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda i cavi al buio a motore acceso, senza toccarli.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Due bobine per quattro candele: la scintilla scocca insieme in 1 e 4, poi in 2 e 3. Una delle due è sempre a vuoto, nello scarico"},
+    "scarica": {"esito": 2, "testo": "Cavo tagliato: al buio si vede la scintilla verso massa. Strappi, soprattutto con l'umido"}
+  },
+  "mostra": [["Cavo", "diametro_cavo"], ["Larghezza", "larghezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {}
+}
