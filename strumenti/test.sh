@@ -4,7 +4,9 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 GODOT="${GODOT:-godot}"
 python3 blender/motore.py | grep creato
+python3 blender/cambio.py | grep creato
 for f in blender/parti/*.py; do python3 "$f" | grep creato; done
-python3 -m pytest -q tests
+# Un processo per file: tutti insieme superano 8 GB di memoria.
+for f in tests/test_*.py; do echo "$f"; python3 -m pytest -q "$f"; done
 "$GODOT" --headless --path game --import >/dev/null 2>&1
 "$GODOT" --headless --path game -s res://test/esegui_test.gd

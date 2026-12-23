@@ -139,7 +139,7 @@ def centrali(corsa=0.0, n=0):
     out["bullone snodo"] = sum(tutto("bullone_snodo_sterzo").values()).apply_transform(giri["forcella_pignone"] @ T(testa) @ base(asse))
     out["vite volante"] = sum(tutto("vite_volante").values()).apply_transform(giri["forcella_piantone"] @ T(P["volante"] + PIANTONE * -31.95) @ base(PIANTONE))
     for i, s in enumerate((1, -1)):
-        t = [P["cremagliera"][0] + 14 - QC["altezza_orecchie"] / 2 - 0.05, MEZZO + s * QC["distanza_fori"] / 2, P["cremagliera"][2] - QC["avanti_fori"]]
+        t = [P["cremagliera"][0] + 14 - QC["altezza_orecchie"] / 2 - 0.05, MEZZO + s * QC["distanza_fori"] / 2, P["cremagliera"][2] + QC["indietro_fori"]]
         out[f"vite scatola {i}"] = sum(tutto("vite_scatola_sterzo").values()).apply_transform(T(t) @ R(np.pi / 2, [0, 0, 1]))
     return out
 

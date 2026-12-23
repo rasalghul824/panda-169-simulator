@@ -1,0 +1,26 @@
+{
+  "id": "forcella_5",
+  "nome": "Forcella della quinta",
+  "gruppo": "cambio",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "spessore_pattini": {"valore": 5.4, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Buona", "modello": "res://modelli/forcella_5_nuova.glb"},
+    "piegata": {"etichetta": "Pattini finiti", "modello": "res://modelli/forcella_5_piegata.glb"}
+  },
+  "ispezione": {
+    "invito": "Prova i pattini nella gola del manicotto.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Fissata all'asta con una spina: si toglie prima di aprire la scatola"},
+    "piegata": {"esito": 2, "testo": "Pattini consumati: la quinta non entra tutta e salta, spesso in autostrada"}
+  },
+  "mostra": [["Pattini", "spessore_pattini"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {}
+}

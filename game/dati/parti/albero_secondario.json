@@ -1,0 +1,28 @@
+{
+  "id": "albero_secondario",
+  "nome": "Albero secondario con pignone",
+  "gruppo": "cambio",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "denti_pignone": {"valore": 16, "unita": "n", "stato": "stimato", "nota": "Dedotto dal rapporto finale 3,438 (55/16): da contare."},
+    "larghezza_pignone": {"valore": 21.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_cuscinetti": {"valore": 28.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/albero_secondario_nuovo.glb"},
+    "rigato": {"etichetta": "Rigato", "modello": "res://modelli/albero_secondario_rigato.glb"}
+  },
+  "ispezione": {
+    "invito": "Passa l'unghia sulle piste.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Piste lisce dove girano gli ingranaggi folli"},
+    "rigato": {"esito": 2, "testo": "Piste rigate: ha girato senza olio. Si cambia, insieme alla corona"}
+  },
+  "mostra": [["Denti pignone", "denti_pignone"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {}
+}

@@ -83,13 +83,13 @@ def crea(variante="nuova"):
     pezzi.append(giro([(0, 0), (19, 0), (19, 30), (15.5, 31), (15.5, 35), (0, 35)], (x, CENTRO.y, z), -NORMALE, 48))
     h = q["altezza_orecchie"]
     for s in (-1, 1):
-        ox, oz = x + 14, z - q["avanti_fori"]
+        ox, oz = x + 14, z + q["indietro_fori"]
         pezzi.append(asta((ox - h / 2, yc + s * foro, oz), (ox + h / 2, yc + s * foro, oz), 10, 48, 0.6))
-        pezzi.append(blocco((ox, yc + s * foro, z - q["avanti_fori"] / 2 - 3), (h / 2 - 2, 9, q["avanti_fori"] / 2 - 3), 1.5))
+        pezzi.append(blocco((ox, yc + s * foro, z + q["indietro_fori"] / 2 + 3), (h / 2 - 2, 9, q["indietro_fori"] / 2 - 3), 1.5))
     guscio = somma([guscio] + pezzi)
     vuoti = [asta(p(-corpo - 20), p(corpo + 20), r + 0.6, 64, 0.1),
              giro([(0, -30), (13.2, -30), (13.2, 20), (ps + 0.6, 21), (ps + 0.6, 80), (0, 80)], CENTRO, PIGNONE)]
-    vuoti += [asta((x - 40, yc + s * foro, z - q["avanti_fori"]), (x + 60, yc + s * foro, z - q["avanti_fori"]), q["diametro_fori"] / 2, 48, 0.1) for s in (-1, 1)]
+    vuoti += [asta((x - 40, yc + s * foro, z + q["indietro_fori"]), (x + 60, yc + s * foro, z + q["indietro_fori"]), q["diametro_fori"] / 2, 48, 0.1) for s in (-1, 1)]
     meno(guscio, vuoti)
     vecchia = variante != "nuova"
     tappo = giro([(0, 35.05), (9, 35.05), (9, 41), (0, 41)], (x, CENTRO.y, z), -NORMALE, 6)

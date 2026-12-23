@@ -100,7 +100,19 @@ Scheda unica: `docs/parti/impianto_freni.md`. Freni, sospensioni e sterzo sono c
 | Vista "Motore" | Fatto: gira davvero (cursore), trasparenza, 43 passi |
 
 Scheda unica: `docs/parti/motore.md`. Versione: 188A4.000 dal motore 2533529 (valvole con gambo da 5, cinghia larga 22), senza clima.
-**Prossimo: cambio e frizione**, poi raffreddamento, scarico e scocca anteriore.
+
+## Gruppo 8: frizione e cambio
+
+| Componente | Stato |
+|---|---|
+| Frizione: disco, spingidisco, reggispinta, leva | Fatto: 5 schede, 21 quote da verificare |
+| Involucro, forcelle e comando | Fatto: 17 schede, 56 quote da verificare |
+| Alberi, cinque marce, retro, sincronizzatori | Fatto: 20 schede, 60 quote da verificare |
+| Differenziale | Fatto: 8 schede, 20 quote da verificare |
+| Vista "Cambio" | Fatto: frizione, marce e differenziale funzionano; 51 passi |
+
+Scheda unica: `docs/parti/cambio.md`. Cambio C514, rapporti della 1.2 8v (finale 3,438), frizione da 180 mm a cavo.
+**Prossimo: comandi** (pedale e cavo della frizione, leva e cavi delle marce), poi raffreddamento, scarico e scocca anteriore.
 
 ## Lato
 
@@ -111,9 +123,13 @@ Codice pinza: Febi, Brembo e quasi tutti i rivenditori danno 77364842 a destra; 
 
 ## Gruppi successivi
 
-Cambio, impianti, carrozzeria e interni, diagnosi completa.
+Comandi del cambio, impianti, carrozzeria e interni, diagnosi completa.
 
 ## Questioni aperte
+
+- **Cambio**: denti dedotti dai rapporti, disposizione interna, interassi e forma dei getti stimati. Elenco in `docs/parti/cambio.md`.
+- **Viti del volano**: nel modello M10 a 44 Nm; un utente di forum cita M8x22, 20 Nm + 90 gradi, per una 1.1 del 2005. Guardare la vite vera.
+- **Sterzo spostato per far posto al differenziale**: fissaggi della scatola dietro la cremagliera (prima davanti), traversa piu' stretta, pignone 60 mm piu' verso il centro. Controllare sull'auto da che parte sono i fissaggi.
 
 - **Motore**: forma dei getti, denti delle pulegge, alzata, fasatura e disposizione degli accessori sono stimati. Contare i denti e fare foto del motore vero da davanti, dietro e lato distribuzione. Elenco completo in `docs/parti/motore.md`.
 - **Motore libero**: nel modello le valvole non toccano i pistoni a cinghia rotta, ma dipende da quote stimate. Confermare.
@@ -170,8 +186,16 @@ Il freno posteriore e' a tamburo.
 
 - Sistema proprio: origine sull'albero motore al supporto centrale, stessi assi dell'auto. `blender/motore.py` scrive `game/dati/motore.json` con posizioni e moti (lo lancia anche `test.sh`).
 - `Motore` (motore.gd) e `tests/motore.py`: stessi conti, cambiarli insieme.
-- `test.sh` ora dura circa 17 minuti; il solo motore: `pytest tests/test_motore.py`, 3 minuti.
+- `test.sh` ora dura circa mezz'ora (un processo per file di test, altrimenti la memoria non basta); il solo motore: `pytest tests/test_motore.py`, 3 minuti.
 - `foto.sh` accetta `--cursore=N` (giri, da 0 a 2) nella vista Motore. E' lento: da 1 a 5 minuti dopo molti passi.
+
+## Come e' fatto il cambio
+
+- Stesso sistema del motore. `blender/cambio.py` scrive `game/dati/cambio.json`; `Cambio` (cambio.gd) e `tests/cambio.py`: stessi conti, cambiarli insieme.
+- Le marce sono proprieta' `marcia_1`..`marcia_5`, `marcia_R` (0-1); `pedale` 1 = premuto; `giri` fa girare il motore.
+- La vista contiene un `Motore` intero, che contiene uno `Sterzo`: e' la piu' pesante.
+- `foto.sh` accetta `--salta=N` nelle viste di tutta l'auto: fa N passi senza animazioni, circa 15 secondi. Per il motore e il cambio usare questo, non `--passi`.
+- Solo il cambio: `pytest tests/test_cambio.py`, circa un minuto e mezzo.
 
 ## Come e' fatta la gamba nel gioco
 

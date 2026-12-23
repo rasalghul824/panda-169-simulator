@@ -10,7 +10,7 @@
   },
   "materiale": {"nome": "acciaio zincato", "densita_kg_m3": 7850},
   "quote": {
-    "diametro_filetto": {"valore": 10.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_filetto": {"valore": 10.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare: un utente di forum cita M8x22 per una 1.1 del 2005."},
     "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "stimato", "nota": "Passo usuale per questo diametro. Da misurare."},
     "lunghezza": {"valore": 22.0, "unita": "mm", "stato": "stimato", "nota": "Ricavata dallo spessore da stringere. Da misurare."},
     "chiave": {"valore": 17.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},

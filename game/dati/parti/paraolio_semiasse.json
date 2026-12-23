@@ -1,0 +1,30 @@
+{
+  "id": "paraolio_semiasse",
+  "nome": "Paraolio della semiasse",
+  "gruppo": "cambio",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "gomma e acciaio", "densita_kg_m3": 2500},
+  "quote": {
+    "diametro_interno": {"valore": 36.0, "unita": "mm", "stato": "catalogo", "fonte": "paraolio", "nota": "36x54x10: ricambio lato destro di 500 e Punto con lo stesso cambio. Da confermare sulla 169."},
+    "diametro_esterno": {"valore": 54.0, "unita": "mm", "stato": "catalogo", "fonte": "paraolio"},
+    "larghezza": {"valore": 10.0, "unita": "mm", "stato": "catalogo", "fonte": "paraolio"}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/paraolio_semiasse_nuovo.glb"},
+    "perde": {"etichetta": "Perde", "modello": "res://modelli/paraolio_semiasse_perde.glb"}
+  },
+  "ispezione": {
+    "invito": "Tocca il labbro.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Labbro morbido. Si unge e si pianta dritto con un tubo largo quanto il bordo"},
+    "perde": {"esito": 2, "testo": "Labbro indurito: olio che cola sul giunto. Si cambia ogni volta che si sfilano le semiassi"}
+  },
+  "mostra": [["Interno", "diametro_interno"], ["Esterno", "diametro_esterno"], ["Larghezza", "larghezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "centro del paraolio", "asse_godot": "+Y"},
+  "fonti": {
+    "paraolio": "https://www.ebay.de/itm/263447332543"
+  }
+}

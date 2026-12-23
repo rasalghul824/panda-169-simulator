@@ -1,0 +1,25 @@
+{
+  "id": "scatola_differenziale",
+  "nome": "Scatola del differenziale",
+  "gruppo": "cambio",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "ghisa sferoidale", "densita_kg_m3": 7200},
+  "quote": {
+    "diametro_perni": {"valore": 35.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_flangia": {"valore": 148.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Buona", "modello": "res://modelli/scatola_differenziale_nuova.glb"}
+  },
+  "ispezione": {
+    "invito": "Guardalo da vicino.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Sedi lisce: planetari e satelliti ci girano dentro"}
+  },
+  "mostra": [["Perni cuscinetti", "diametro_perni"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {}
+}

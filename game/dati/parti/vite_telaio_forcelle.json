@@ -1,0 +1,31 @@
+{
+  "id": "vite_telaio_forcelle",
+  "nome": "Vite del telaio delle forcelle",
+  "gruppo": "cambio",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio zincato", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_filetto": {"valore": 8.0, "unita": "mm", "stato": "catalogo", "fonte": "viti_campana", "nota": "Due viti M8, dalla stessa discussione."},
+    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "stimato", "nota": "Passo usuale per questo diametro. Da misurare."},
+    "lunghezza": {"valore": 24.0, "unita": "mm", "stato": "stimato", "nota": "Ricavata dallo spessore da stringere. Da misurare."},
+    "chiave": {"valore": 13.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "altezza_testa": {"valore": 6.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_flangia": {"valore": 16.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/vite_telaio_forcelle_nuova.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda filetto e spigoli.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Due viti: senza di loro le aste non sono guidate"}
+  },
+  "mostra": [["Filetto", "diametro_filetto"], ["Lunghezza", "lunghezza"], ["Chiave", "chiave"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sotto la testa", "asse_godot": "gambo verso -Y"},
+  "fonti": {
+    "viti_campana": "https://fiatforum.com/threads/clutch-slip-2004-panda-1-2.483277/page-3"
+  }
+}

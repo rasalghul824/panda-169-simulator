@@ -41,6 +41,15 @@ Dal volante alle ruote. Gruppo **Sterzo**; vista **Insieme > Sterzo**: cursore d
 | Tirante dentro la testina | 35 | 20 | Da punta a punta servono 990 mm |
 | Testina verso il centro auto | 46 | 62 | Come sopra |
 
+## Quote corrette montando il cambio
+
+| Quota | Prima | Ora | Perche' |
+|---|---|---|---|
+| Fissaggi della scatola | 42 davanti alla cremagliera | 42 dietro | Davanti c'e' il differenziale |
+| Larghezza della traversa | 210 | 145 | Come sopra |
+| Pignone (`pignone_y`) | -828 | -768 | Il suo fondo toccava la corona |
+| Sbandamento del pignone | 15 gradi | 16,5 | Cardani sotto i 40 gradi |
+
 ## Cosa provano i test
 
 Solidi chiusi, quote, 990 mm da punta a punta, nessun contatto da un fermo all'altro (denti e cardani compresi), filetti in presa, tirante di lunghezza costante, verso giusto, scatola che esce dal passaruota.

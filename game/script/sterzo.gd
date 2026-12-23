@@ -149,7 +149,7 @@ func monta(usato: bool) -> void:
 	var c := Punti.punto("cremagliera")
 	for i in 2:
 		var lato := 1.0 if i == 0 else -1.0
-		var testa := Vector3(c.x + 14.0 - _quota("scatola_sterzo_ant", "altezza_orecchie") / 2.0 - 0.05, _mezzeria + lato * _quota("scatola_sterzo_ant", "distanza_fori") / 2.0, c.z - _quota("scatola_sterzo_ant", "avanti_fori"))
+		var testa := Vector3(c.x + 14.0 - _quota("scatola_sterzo_ant", "altezza_orecchie") / 2.0 - 0.05, _mezzeria + lato * _quota("scatola_sterzo_ant", "distanza_fori") / 2.0, c.z + _quota("scatola_sterzo_ant", "indietro_fori"))
 		_aggiungi("Vite scatola %d" % i, "vite_scatola_sterzo", usato, Transform3D(Basis(Vector3.BACK, PI / 2.0), testa))
 		_monta_lato(i, usato)
 	_posa()

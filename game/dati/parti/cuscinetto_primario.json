@@ -1,0 +1,29 @@
+{
+  "id": "cuscinetto_primario",
+  "nome": "Cuscinetto del primario",
+  "gruppo": "cambio",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_interno": {"valore": 25.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_esterno": {"valore": 52.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "larghezza": {"valore": 15.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "rulli": {"valore": 11, "unita": "n", "stato": "stimato", "nota": "Da contare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/cuscinetto_primario_nuovo.glb"},
+    "rumoroso": {"etichetta": "Rumoroso", "modello": "res://modelli/cuscinetto_primario_rumoroso.glb"}
+  },
+  "ispezione": {
+    "invito": "Fallo girare e ascolta.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Gira liscio, senza gioco"},
+    "rumoroso": {"esito": 2, "testo": "Ronza in folle col pedale su e tace premendo il pedale: è il primario che si ferma"}
+  },
+  "mostra": [["Interno", "diametro_interno"], ["Esterno", "diametro_esterno"], ["Larghezza", "larghezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "centro del cuscinetto", "asse_godot": "+Y"},
+  "fonti": {}
+}

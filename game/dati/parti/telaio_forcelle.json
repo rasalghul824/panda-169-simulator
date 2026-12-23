@@ -1,0 +1,24 @@
+{
+  "id": "telaio_forcelle",
+  "nome": "Telaio delle forcelle",
+  "gruppo": "cambio",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "spessore": {"valore": 6.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/telaio_forcelle_nuovo.glb"}
+  },
+  "ispezione": {
+    "invito": "Guardalo da vicino.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Regge le tre aste e il perno della leva di retro"}
+  },
+  "mostra": [["Spessore", "spessore"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {}
+}

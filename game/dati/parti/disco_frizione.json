@@ -1,0 +1,39 @@
+{
+  "id": "disco_frizione",
+  "nome": "Disco della frizione",
+  "gruppo": "frizione",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro": {"valore": 180.0, "unita": "mm", "stato": "catalogo", "fonte": "frizione_misure"},
+    "diametro_interno": {"valore": 126.0, "unita": "mm", "stato": "catalogo", "fonte": "frizione_misure"},
+    "denti": {"valore": 20, "unita": "n", "stato": "catalogo", "fonte": "frizione_misure"},
+    "profilo_esterno": {"valore": 17.3, "unita": "mm", "stato": "catalogo", "fonte": "profilo_mozzo", "nota": "Millerighe 15,1 x 17,3."},
+    "profilo_interno": {"valore": 15.1, "unita": "mm", "stato": "catalogo", "fonte": "profilo_mozzo"},
+    "spessore_nuovo": {"valore": 7.5, "unita": "mm", "stato": "stimato", "nota": "Valore usuale per dischi da 180. Da misurare su un disco nuovo."},
+    "spessore_minimo": {"valore": 5.6, "unita": "mm", "stato": "stimato", "nota": "Chiodi quasi a filo. Limite da confermare."},
+    "molle_parastrappi": {"valore": 4, "unita": "n", "stato": "stimato", "nota": "Da foto di dischi simili."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "spessore": 7.5, "modello": "res://modelli/disco_frizione_nuovo.glb"},
+    "al_limite": {"etichetta": "Al limite", "spessore": 6.2, "modello": "res://modelli/disco_frizione_al_limite.glb"},
+    "consumato": {"etichetta": "Consumato", "spessore": 5.4, "modello": "res://modelli/disco_frizione_consumato.glb"}
+  },
+  "controllo": {
+    "strumento": "calibro",
+    "cosa": "Disco",
+    "quota_nuovo": "spessore_nuovo",
+    "quota_minimo": "spessore_minimo",
+    "invito": "Misura lo spessore sulle guarnizioni, senza ungerle con le dita.",
+    "testi": ["Disco utilizzabile", "Resta poco: già che il cambio è giù, si cambia il kit", "Finito: i chiodi toccano e rigano volano e spingidisco. Kit completo"]
+  },
+  "mostra": [["Diametro", "diametro"], ["Spessore nuovo", "spessore_nuovo"], ["Denti", "denti"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {
+    "frizione_misure": "https://www.auto-doc.it/ashika/10497829",
+    "profilo_mozzo": "https://www.autoparti.it/sachs/1221696"
+  }
+}

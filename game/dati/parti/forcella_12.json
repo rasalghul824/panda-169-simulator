@@ -1,0 +1,28 @@
+{
+  "id": "forcella_12",
+  "nome": "Forcella 1ª-2ª con asta",
+  "gruppo": "cambio",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_asta": {"valore": 11.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "spessore_pattini": {"valore": 5.4, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "corsa": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Buona", "modello": "res://modelli/forcella_12_nuova.glb"},
+    "piegata": {"etichetta": "Pattini finiti", "modello": "res://modelli/forcella_12_piegata.glb"}
+  },
+  "ispezione": {
+    "invito": "Prova i pattini nella gola del manicotto.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Pattini lisci e diritta"},
+    "piegata": {"esito": 2, "testo": "Pattini consumati: la marcia non entra tutta e salta"}
+  },
+  "mostra": [["Asta", "diametro_asta"], ["Corsa", "corsa"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {}
+}

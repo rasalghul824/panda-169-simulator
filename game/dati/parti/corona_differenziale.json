@@ -1,0 +1,30 @@
+{
+  "id": "corona_differenziale",
+  "nome": "Corona del differenziale",
+  "gruppo": "cambio",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "denti": {"valore": 55, "unita": "n", "stato": "stimato", "nota": "Dedotto dal rapporto finale 3,438 (55/16): da contare."},
+    "rapporto": {"valore": 3.438, "unita": "n", "stato": "catalogo", "fonte": "rapporti"},
+    "larghezza": {"valore": 19.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Buona", "modello": "res://modelli/corona_differenziale_nuova.glb"},
+    "rovinata": {"etichetta": "Rovinata", "modello": "res://modelli/corona_differenziale_rovinata.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda i denti e passaci una calamita.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Denti lucidi. È avvitata alla scatola del differenziale"},
+    "rovinata": {"esito": 2, "testo": "Denti sbriciolati: truciolo in tutto il cambio. Si cambia in coppia col secondario"}
+  },
+  "mostra": [["Denti", "denti"], ["Larghezza", "larghezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {
+    "rapporti": "https://www.fiatforum.com/threads/gearbox-ratios.498089/"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "satellite",
+  "nome": "Satellite",
+  "gruppo": "cambio",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "denti": {"valore": 11, "unita": "n", "stato": "stimato", "nota": "Da contare."},
+    "diametro_foro": {"valore": 16.1, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/satellite_nuovo.glb"}
+  },
+  "ispezione": {
+    "invito": "Guardalo da vicino.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "In rettilineo sta fermo sul perno; in curva gira e lascia correre di più la ruota esterna"}
+  },
+  "mostra": [["Denti", "denti"]],
+  "serraggi": {},
+  "montaggio": {"origine": "centro del differenziale", "asse_godot": "+Y"},
+  "fonti": {}
+}

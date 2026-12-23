@@ -10,14 +10,14 @@ ID = "traversa_ant"
 SU = (-1, 0, 0)
 ALTO = 53.0  # faccia sopra dello scatolato: allineata alla culla
 CULLA = 219.6  # dalla mezzeria alla fine dei tratti di culla
-Z0 = 40.0
+Z0 = 106.0  # davanti passa il differenziale
 
 
 def crea(variante="nuova"):
     q, qs, qv = quote(ID), quote("scatola_sterzo_ant"), quote("vite_scatola_sterzo")
     x, yc, z = PUNTI["cremagliera"]
     h, w, s = q["altezza"], q["larghezza"], q["spessore"]
-    cima, zf = x + 14 + qs["altezza_orecchie"] / 2, z - qs["avanti_fori"]
+    cima, zf = x + 14 + qs["altezza_orecchie"] / 2, z + qs["indietro_fori"]
     trave = blocco((ALTO + h / 2, yc, Z0 + w / 2), (h / 2, CULLA, w / 2), 4)
     pezzi = [trave]
     for v in (-1, 1):

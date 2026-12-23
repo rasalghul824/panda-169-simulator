@@ -7,7 +7,7 @@
   "codici": {"oem": [], "equivalenti": []},
   "materiale": {"nome": "lamiera d'acciaio", "densita_kg_m3": 7850},
   "quote": {
-    "larghezza": {"valore": 210.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "larghezza": {"valore": 145.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
     "altezza": {"valore": 40.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
     "spessore": {"valore": 3.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
     "distanza_fori": {"valore": 339.0, "unita": "mm", "stato": "catalogo", "fonte": "tuttoautoricambi", "nota": "Come i fissaggi della scatola."}

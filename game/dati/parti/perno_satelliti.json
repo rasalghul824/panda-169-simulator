@@ -1,0 +1,27 @@
+{
+  "id": "perno_satelliti",
+  "nome": "Perno dei satelliti",
+  "gruppo": "cambio",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro": {"valore": 16.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "lunghezza": {"valore": 92.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/perno_satelliti_nuovo.glb"},
+    "consumato": {"etichetta": "Consumato", "modello": "res://modelli/perno_satelliti_consumato.glb"}
+  },
+  "ispezione": {
+    "invito": "Passa l'unghia dove girano i satelliti.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Liscio e lucido"},
+    "consumato": {"esito": 2, "testo": "Scavato: di solito dopo lunghi slittamenti di una ruota sola. Si cambia prima che spacchi la scatola"}
+  },
+  "mostra": [["Diametro", "diametro"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {}
+}

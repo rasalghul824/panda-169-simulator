@@ -1,0 +1,31 @@
+{
+  "id": "reggispinta",
+  "nome": "Cuscinetto reggispinta",
+  "gruppo": "frizione",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": ["55220302", "46466726"], "equivalenti": ["SKF VKC 2183"]},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_guida": {"valore": 23.78, "unita": "mm", "stato": "catalogo", "fonte": "reggispinta", "nota": "La scheda dice diametro interno: attribuito alla guida."},
+    "diametro_contatto": {"valore": 34.44, "unita": "mm", "stato": "catalogo", "fonte": "reggispinta", "nota": "Attribuito all'anello che tocca il diaframma."},
+    "larghezza": {"valore": 53.91, "unita": "mm", "stato": "catalogo", "fonte": "reggispinta", "nota": "Attribuita all'ingombro delle orecchie."},
+    "altezza": {"valore": 13.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/reggispinta_nuovo.glb"},
+    "rumoroso": {"etichetta": "Rumoroso", "modello": "res://modelli/reggispinta_rumoroso.glb"}
+  },
+  "ispezione": {
+    "invito": "Fallo girare vicino all'orecchio.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Gira silenzioso e senza gioco. Non lavarlo con solventi: perderebbe il grasso"},
+    "rumoroso": {"esito": 2, "testo": "Ronza premendo il pedale e gratta girandolo a mano. Costa poco, ma per arrivarci si toglie il cambio: si cambia sempre con la frizione"}
+  },
+  "mostra": [["Guida", "diametro_guida"], ["Contatto", "diametro_contatto"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {
+    "reggispinta": "https://www.autoparti.it/skf/17082"
+  }
+}

@@ -13,7 +13,7 @@
     "diametro_corona": {"valore": 252.0, "unita": "mm", "stato": "stimato", "nota": "Da denti e modulo stimati."},
     "denti": {"valore": 110, "unita": "n", "stato": "stimato", "nota": "Da contare."},
     "larghezza_corona": {"valore": 12.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
-    "diametro_frizione": {"valore": 190.0, "unita": "mm", "stato": "stimato", "nota": "Il disco frizione è da 180 mm nella maggior parte dei cataloghi."},
+    "diametro_frizione": {"valore": 190.0, "unita": "mm", "stato": "stimato", "nota": "Il disco è da 180 mm (catalogo). Qui è la faccia rettificata."},
     "spessore": {"valore": 18.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
   },
   "varianti": {

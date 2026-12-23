@@ -1,0 +1,30 @@
+{
+  "id": "campana_cambio",
+  "nome": "Campana della frizione",
+  "gruppo": "cambio",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "alluminio", "densita_kg_m3": 2700},
+  "quote": {
+    "spessore_parete": {"valore": 5.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "profondita": {"valore": 94.0, "unita": "mm", "stato": "stimato", "nota": "Dal piano del motore al piano della scatola. Da misurare."},
+    "interasse_motore_differenziale": {"valore": 182.0, "unita": "mm", "stato": "catalogo", "fonte": "c514", "nota": "Il catalogo dà 170 o 182 mm: col motore e le semiassi del modello torna 181,7."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Buona", "modello": "res://modelli/campana_cambio_nuova.glb"},
+    "unta": {"etichetta": "Unta", "modello": "res://modelli/campana_cambio_unta.glb"}
+  },
+  "ispezione": {
+    "invito": "Cerca tracce d'olio e annusale.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Piani puliti, nessuna traccia d'olio: né dal motore né dal cambio"},
+    "unta": {"esito": 1, "testo": "Olio nella campana: se odora di zolfo viene dal cambio (paraolio del primario), altrimenti dal motore. Prima si ripara la perdita, poi si monta la frizione nuova"}
+  },
+  "mostra": [["Profondità", "profondita"], ["Albero-differenziale", "interasse_motore_differenziale"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {
+    "c514": "https://www.fiatforum.com/threads/more-gearbox-qs-c514-vs-c510.179935/"
+  }
+}

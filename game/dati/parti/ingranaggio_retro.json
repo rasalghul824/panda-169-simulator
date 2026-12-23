@@ -1,0 +1,28 @@
+{
+  "id": "ingranaggio_retro",
+  "nome": "Ingranaggio di rinvio della retro",
+  "gruppo": "cambio",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "denti": {"valore": 22, "unita": "n", "stato": "stimato", "nota": "Non cambia il rapporto: scelto per lo spazio. Da contare."},
+    "larghezza_denti": {"valore": 11.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "corsa": {"valore": 21.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/ingranaggio_retro_nuovo.glb"},
+    "scheggiato": {"etichetta": "Scheggiato", "modello": "res://modelli/ingranaggio_retro_scheggiato.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda gli inviti dei denti.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Denti dritti con gli inviti smussati"},
+    "scheggiato": {"esito": 2, "testo": "Inviti mangiati: la retro va messa da fermi, contando fino a tre"}
+  },
+  "mostra": [["Denti", "denti"], ["Corsa", "corsa"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {}
+}

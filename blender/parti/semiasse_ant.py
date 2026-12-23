@@ -60,9 +60,10 @@ def crea(variante="nuova", sinistra=False):
     giunto = tornito("giunto", profilo, 96)
     fondi(giunto, estruso("scanalato", denti(q["denti_ruota"], 12.8, 11.4), 1.5, FACCIA - 1.5))
     sottrai(giunto, estruso("cava", rettangolo(rf - 2.2, rf + 3, -2.5, 2.5), FACCIA + 9, PUNTA + 3))
+    rn = q["diametro_collo_cambio"] / 2 - 0.05  # dove striscia il paraolio del cambio
     rc, zc = q["diametro_giunto_cambio"] / 2, fondo + q["lunghezza_codolo_cambio"]
     albero = tornito("albero", [(0, zg - 2), (ra, zg - 2), (ra, zc + 82), (0, zc + 82)], 64)
-    interno = tornito("interno", [(0, fondo), (11.5, fondo), (12.5, fondo + 1.5), (12.5, zc - 6), (16, zc - 5), (16, zc), (rc - 6, zc), (rc, zc + 8), (rc, zc + 79), (rc - 2, zc + 81), (0, zc + 81)], 96)
+    interno = tornito("interno", [(0, fondo), (11.5, fondo), (12.5, fondo + 1.5), (12.5, zc - 12.4), (rn, zc - 12), (rn, zc), (rc - 6, zc), (rc, zc + 8), (rc, zc + 79), (rc - 2, zc + 81), (0, zc + 81)], 96)
     fondi(interno, estruso("scanalato", denti(q["denti_cambio"], 14.0, 12.4), fondo + 2, zc - 12))
     cuffia = soffietto(rg, CAMPANA, ra, CAMPANA - q["lunghezza_cuffia_ruota"], 5)
     cuffia_interna = soffietto(rc, zc + 72, ra, zc + 142, 3)

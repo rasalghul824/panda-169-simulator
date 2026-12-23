@@ -1,0 +1,25 @@
+{
+  "id": "leva_retro",
+  "nome": "Leva della retro",
+  "gruppo": "cambio",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "braccio_asta": {"valore": 35.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "braccio_ingranaggio": {"valore": 91.9, "unita": "mm", "stato": "stimato", "nota": "Per 21 mm di corsa con 8 dell'asta."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Buona", "modello": "res://modelli/leva_retro_nuova.glb"}
+  },
+  "ispezione": {
+    "invito": "Guardalo da vicino.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Trasforma 8 mm dell'asta in 21 dell'ingranaggio, nel verso opposto"}
+  },
+  "mostra": [["Braccio corto", "braccio_asta"], ["Braccio lungo", "braccio_ingranaggio"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {}
+}

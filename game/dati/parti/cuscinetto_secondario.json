@@ -1,0 +1,29 @@
+{
+  "id": "cuscinetto_secondario",
+  "nome": "Cuscinetto del secondario",
+  "gruppo": "cambio",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_interno": {"valore": 28.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_esterno": {"valore": 62.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "larghezza": {"valore": 15.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "rulli": {"valore": 12, "unita": "n", "stato": "stimato", "nota": "Da contare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/cuscinetto_secondario_nuovo.glb"},
+    "rumoroso": {"etichetta": "Rumoroso", "modello": "res://modelli/cuscinetto_secondario_rumoroso.glb"}
+  },
+  "ispezione": {
+    "invito": "Fallo girare e ascolta.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Gira liscio, senza gioco"},
+    "rumoroso": {"esito": 2, "testo": "Ronza in marcia, col pedale su e giù: il secondario gira sempre con le ruote"}
+  },
+  "mostra": [["Interno", "diametro_interno"], ["Esterno", "diametro_esterno"], ["Larghezza", "larghezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "centro del cuscinetto", "asse_godot": "+Y"},
+  "fonti": {}
+}

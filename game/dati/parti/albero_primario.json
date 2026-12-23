@@ -1,0 +1,33 @@
+{
+  "id": "albero_primario",
+  "nome": "Albero primario",
+  "gruppo": "cambio",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "denti_prima": {"valore": 11, "unita": "n", "stato": "stimato", "nota": "Dedotto dal rapporto 3,909 (43/11): da contare."},
+    "denti_retro": {"valore": 11, "unita": "n", "stato": "stimato", "nota": "Dedotto dal rapporto 3,818 (42/11): da contare."},
+    "denti_seconda": {"valore": 19, "unita": "n", "stato": "stimato", "nota": "Dedotto dal rapporto 2,158 (41/19): da contare."},
+    "denti_terza": {"valore": 25, "unita": "n", "stato": "stimato", "nota": "Dedotto dal rapporto 1,480 (37/25): da contare."},
+    "denti_quarta": {"valore": 33, "unita": "n", "stato": "stimato", "nota": "Dedotto dal rapporto 1,121 (37/33): da contare."},
+    "angolo_elica": {"valore": 27.0, "unita": "gradi", "stato": "stimato", "nota": "Da misurare."},
+    "larghezza_denti": {"valore": 17.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_cuscinetti": {"valore": 25.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/albero_primario_nuovo.glb"},
+    "scheggiato": {"etichetta": "Scheggiato", "modello": "res://modelli/albero_primario_scheggiato.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda i denti uno per uno.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Denti lucidi e regolari, millerighe diritto"},
+    "scheggiato": {"esito": 2, "testo": "Denti della prima scheggiati: rumore a ogni giro, solo in prima. I pignoni sono ricavati dall'albero: si cambia intero"}
+  },
+  "mostra": [["Denti 1ª", "denti_prima"], ["Denti 2ª", "denti_seconda"], ["Denti 3ª", "denti_terza"], ["Denti 4ª", "denti_quarta"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {}
+}

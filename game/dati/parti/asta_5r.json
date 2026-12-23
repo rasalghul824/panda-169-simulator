@@ -1,0 +1,25 @@
+{
+  "id": "asta_5r",
+  "nome": "Asta 5ª-retro",
+  "gruppo": "cambio",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro": {"valore": 11.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "corsa": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Buona", "modello": "res://modelli/asta_5r_nuova.glb"}
+  },
+  "ispezione": {
+    "invito": "Guardalo da vicino.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Da una parte tira la forcella della quinta, dall'altra spinge la leva di retro"}
+  },
+  "mostra": [["Diametro", "diametro"], ["Corsa", "corsa"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {}
+}

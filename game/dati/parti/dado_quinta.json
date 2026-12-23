@@ -1,0 +1,29 @@
+{
+  "id": "dado_quinta",
+  "nome": "Dado degli alberi",
+  "gruppo": "cambio",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_filetto": {"valore": 20.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "passo_filetto": {"valore": 1.5, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "altezza": {"valore": 10.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "chiave": {"valore": 30.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/dado_quinta_nuovo.glb"}
+  },
+  "ispezione": {
+    "invito": "Guardalo da vicino.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Dopo averlo stretto si ribadisce il collare. Per bloccare gli alberi si innestano due marce insieme"}
+  },
+  "mostra": [["Filetto", "diametro_filetto"], ["Chiave", "chiave"]],
+  "serraggi": {
+    "dado": {"valore": 115, "unita": "Nm", "stato": "da_confermare", "nota": "Ordine di grandezza per M20: cercarlo sul manuale."}
+  },
+  "montaggio": {"origine": "faccia d'appoggio", "asse_godot": "dado verso -Y"},
+  "fonti": {}
+}

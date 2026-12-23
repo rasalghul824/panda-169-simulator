@@ -394,6 +394,9 @@ SUPPORTI_CAMME = [2 * PASSO_CIL, 0.0, -2 * PASSO_CIL]
 GOLE = [5.0, 9.7, 14.4]
 SEDE_VITE_CAMME = ALTO_TESTA + 12.0
 VITI_VOLANO = [(27.0 * math.cos(math.radians(60 * k + 30)), 27.0 * math.sin(math.radians(60 * k + 30))) for k in range(6)]
+# Attacco del cambio, in comune con blender/cambio.py: (su, indietro).
+VITI_SPINGIDISCO = [(105.0 * math.cos(math.radians(a)), 105.0 * math.sin(math.radians(a))) for a in range(20, 380, 60)]
+VITI_CAMPANA = [(115.0, 96.0), (138.0, -66.0), (-34.0, -146.0)]
 VITI_PULEGGIA = [(20.5 * math.cos(math.radians(120 * k + 90)), 20.5 * math.sin(math.radians(120 * k + 90))) for k in range(3)]
 FACCIA_VOLANO = -184.0
 VITI_COPPA = [(z, y) for y in (-150.0, -75.0, 0.0, 75.0, 150.0) for z in (-85.0, 85.0)] + [(z, y) for y in (-175.0, 180.0) for z in (-45.0, 45.0)]

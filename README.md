@@ -13,6 +13,8 @@ I pezzi nascono da script Blender in misure reali. Il gioco è in Godot 4.6.
 ![Impianto freni](docs/img/freni_pedale.png)
 ![Motore nell'auto](docs/img/motore_auto.png)
 ![Motore in trasparenza](docs/img/motore_dentro.png)
+![Frizione e cambio in trasparenza](docs/img/cambio_dentro.png)
+![Alberi e forcelle](docs/img/cambio_alberi.png)
 
 ## Provare il gioco
 

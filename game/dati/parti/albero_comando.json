@@ -1,0 +1,29 @@
+{
+  "id": "albero_comando",
+  "nome": "Albero di comando delle marce",
+  "gruppo": "cambio",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro": {"valore": 14.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "raggio_dito": {"valore": 18.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "passo_piani": {"valore": 16.0, "unita": "mm", "stato": "stimato", "nota": "Tra un'asta e l'altra. Da misurare."},
+    "angolo": {"valore": 26.4, "unita": "gradi", "stato": "stimato", "nota": "Per 8 mm di corsa."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/albero_comando_nuovo.glb"},
+    "gioco": {"etichetta": "Con gioco", "modello": "res://modelli/albero_comando_gioco.glb"}
+  },
+  "ispezione": {
+    "invito": "Muovilo nei due sensi.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Sale e scende per scegliere, gira per innestare: un cavo per ogni movimento"},
+    "gioco": {"esito": 1, "testo": "Gioco nel dito e nella boccola: la leva balla e le marce si cercano. Prima controlla i due cavi, che si regolano da fuori"}
+  },
+  "mostra": [["Albero", "diametro"], ["Raggio dito", "raggio_dito"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {}
+}

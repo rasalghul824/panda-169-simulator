@@ -1,0 +1,24 @@
+{
+  "id": "conduttore_quinta",
+  "nome": "Conduttore della quinta",
+  "gruppo": "cambio",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "denti": {"valore": 39, "unita": "n", "stato": "stimato", "nota": "Dedotto dal rapporto 0,897 (35/39): da contare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/conduttore_quinta_nuovo.glb"}
+  },
+  "ispezione": {
+    "invito": "Guardalo da vicino.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Calettato sul primario, fuori dalla scatola"}
+  },
+  "mostra": [["Denti", "denti"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {}
+}

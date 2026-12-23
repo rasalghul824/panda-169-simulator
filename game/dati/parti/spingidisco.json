@@ -1,0 +1,35 @@
+{
+  "id": "spingidisco",
+  "nome": "Spingidisco a diaframma",
+  "gruppo": "frizione",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_esterno": {"valore": 225.0, "unita": "mm", "stato": "catalogo", "fonte": "frizione_misure", "nota": "La scheda dice diametro di montaggio: attribuito all'ingombro del coperchio."},
+    "interasse_viti": {"valore": 210.0, "unita": "mm", "stato": "stimato", "nota": "Dai fori del volano, stimati anche loro."},
+    "diametro_piatto": {"valore": 184.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "spessore_diaframma": {"valore": 2.2, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "raggio_fulcro": {"valore": 76.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "raggio_punte": {"valore": 17.5, "unita": "mm", "stato": "stimato", "nota": "Dove preme il reggispinta."},
+    "raggio_piatto": {"valore": 87.0, "unita": "mm", "stato": "stimato", "nota": "Dove il diaframma preme il piatto."},
+    "linguette": {"valore": 18, "unita": "n", "stato": "stimato", "nota": "Da contare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/spingidisco_nuovo.glb"},
+    "consumato": {"etichetta": "Consumato", "modello": "res://modelli/spingidisco_consumato.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda le punte del diaframma e la faccia del piatto.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Punte del diaframma tutte alla stessa altezza e piatto liscio"},
+    "consumato": {"esito": 2, "testo": "Punte scavate dal reggispinta e piatto con macchie blu: ha slittato e si è scaldato. Si cambia con disco e reggispinta"}
+  },
+  "mostra": [["Diametro", "diametro_esterno"], ["Punte diaframma", "linguette"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {
+    "frizione_misure": "https://www.auto-doc.it/ashika/10497829"
+  }
+}

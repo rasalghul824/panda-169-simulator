@@ -1,0 +1,28 @@
+{
+  "id": "paraolio_primario",
+  "nome": "Paraolio del primario",
+  "gruppo": "cambio",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "gomma e acciaio", "densita_kg_m3": 2500},
+  "quote": {
+    "diametro_interno": {"valore": 18.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_esterno": {"valore": 32.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "larghezza": {"valore": 5.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/paraolio_primario_nuovo.glb"},
+    "perde": {"etichetta": "Perde", "modello": "res://modelli/paraolio_primario_perde.glb"}
+  },
+  "ispezione": {
+    "invito": "Tocca il labbro.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Tiene l'olio del cambio lontano dalla frizione"},
+    "perde": {"esito": 2, "testo": "Indurito: l'olio arriva sul disco e la frizione strappa o slitta"}
+  },
+  "mostra": [["Interno", "diametro_interno"], ["Esterno", "diametro_esterno"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {}
+}

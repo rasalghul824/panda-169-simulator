@@ -1,0 +1,30 @@
+{
+  "id": "anello_sincronizzatore",
+  "nome": "Anello sincronizzatore",
+  "gruppo": "cambio",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 5,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "ottone", "densita_kg_m3": 8400},
+  "quote": {
+    "denti": {"valore": 30, "unita": "n", "stato": "stimato", "nota": "Come i dentini d'innesto."},
+    "gioco_nuovo": {"valore": 1.0, "unita": "mm", "stato": "stimato", "nota": "Tra anello e ingranaggio, premuto sul cono. Da misurare su un anello nuovo."},
+    "gioco_minimo": {"valore": 0.5, "unita": "mm", "stato": "stimato", "nota": "Limite usuale, da confermare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "spessore": 1.0, "modello": "res://modelli/anello_sincronizzatore_nuovo.glb"},
+    "consumato": {"etichetta": "Consumato", "spessore": 0.3, "modello": "res://modelli/anello_sincronizzatore_consumato.glb"}
+  },
+  "controllo": {
+    "strumento": "spessimetro",
+    "cosa": "Gioco sul cono",
+    "quota_nuovo": "gioco_nuovo",
+    "quota_minimo": "gioco_minimo",
+    "invito": "Premi l'anello sul cono e misura lo spazio rimasto verso l'ingranaggio.",
+    "testi": ["Frena bene: la marcia entra senza grattare", "Consumato, ancora funziona: cambialo finché il cambio è aperto", "L'anello arriva in fondo e non frena più: la marcia gratta. Si cambia"]
+  },
+  "mostra": [["Gioco nuovo", "gioco_nuovo"], ["Gioco minimo", "gioco_minimo"]],
+  "serraggi": {},
+  "montaggio": {"origine": "faccia dell'ingranaggio", "asse_godot": "+Y verso il mozzo"},
+  "fonti": {}
+}

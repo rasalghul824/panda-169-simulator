@@ -1,0 +1,27 @@
+{
+  "id": "coperchio_quinta",
+  "nome": "Coperchio della quinta",
+  "gruppo": "cambio",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "lamiera d'acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "profondita": {"valore": 64.0, "unita": "mm", "stato": "stimato", "nota": "Per arrivare ai 362 mm di catalogo."},
+    "spessore_lamiera": {"valore": 2.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/coperchio_quinta_nuovo.glb"},
+    "ammaccato": {"etichetta": "Bordo storto", "modello": "res://modelli/coperchio_quinta_ammaccato.glb"}
+  },
+  "ispezione": {
+    "invito": "Appoggia il bordo su un piano.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Bordo piano. Tolto questo, la quinta si raggiunge anche col cambio sull'auto"},
+    "ammaccato": {"esito": 1, "testo": "Bordo piegato: lì l'olio filtra. Si raddrizza su un piano e si rimonta col sigillante"}
+  },
+  "mostra": [["Profondità", "profondita"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {}
+}

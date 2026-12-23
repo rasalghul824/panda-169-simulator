@@ -1,0 +1,186 @@
+{
+"nota": "Scritto da blender/cambio.py: non modificare a mano. mm, assi del motore: x basso, y distribuzione, z indietro.",
+"moti": {
+ "secondario": [
+  -14.9534,
+  73.4942
+ ],
+ "differenziale": [
+  -76.0,
+  165.0
+ ],
+ "rinvio": [
+  34.7985,
+  17.1046
+ ],
+ "centro_differenziale": 253.5,
+ "marce": {
+  "1": [
+   11,
+   43
+  ],
+  "2": [
+   19,
+   41
+  ],
+  "3": [
+   25,
+   37
+  ],
+  "4": [
+   33,
+   37
+  ],
+  "5": [
+   39,
+   35
+  ]
+ },
+ "retro": [
+  11,
+  22,
+  42
+ ],
+ "finale": [
+  16,
+  55
+ ],
+ "avvitamento_corona": 0.31354,
+ "denti_innesto": 30,
+ "corsa": 8.0,
+ "corsa_rinvio": 21.0,
+ "piani": {
+  "1": 6.0,
+  "2": 6.0,
+  "3": 22.0,
+  "4": 22.0,
+  "5": 38.0,
+  "R": 38.0
+ },
+ "piano_folle": 22.0,
+ "comando": [
+  170.0,
+  376.0
+ ],
+ "raggio_dito": 18.0,
+ "fulcro": [
+  111.0,
+  329.0
+ ],
+ "braccio_asta": 35.0,
+ "bevel": [
+  16,
+  11
+ ],
+ "frizione": {
+  "albero": [
+   -38.0,
+   244.0
+  ],
+  "angolo": 12.2,
+  "braccio": 38.0,
+  "pattino": 3.4,
+  "fulcro": 76.0,
+  "punte": 17.5,
+  "piatto": 87.0
+ }
+},
+"sedi": [
+  {"nome": "campana_cambio", "id": "campana_cambio", "p": [0.0, 0.0, 0.0]},
+  {"nome": "scatola_cambio", "id": "scatola_cambio", "p": [0.0, 0.0, 0.0]},
+  {"nome": "coperchio_quinta", "id": "coperchio_quinta", "p": [0.0, 0.0, 0.0]},
+  {"nome": "supporto_cambio", "id": "supporto_cambio", "p": [0.0, 0.0, 0.0]},
+  {"nome": "albero_primario", "id": "albero_primario", "p": [0.0, 0.0, 0.0]},
+  {"nome": "albero_secondario", "id": "albero_secondario", "p": [0.0, 0.0, 0.0]},
+  {"nome": "ingranaggio_prima", "id": "ingranaggio_prima", "p": [0.0, 0.0, 0.0]},
+  {"nome": "ingranaggio_seconda", "id": "ingranaggio_seconda", "p": [0.0, 0.0, 0.0]},
+  {"nome": "ingranaggio_terza", "id": "ingranaggio_terza", "p": [0.0, 0.0, 0.0]},
+  {"nome": "ingranaggio_quarta", "id": "ingranaggio_quarta", "p": [0.0, 0.0, 0.0]},
+  {"nome": "ingranaggio_quinta", "id": "ingranaggio_quinta", "p": [0.0, 0.0, 0.0]},
+  {"nome": "conduttore_quinta", "id": "conduttore_quinta", "p": [0.0, 0.0, 0.0]},
+  {"nome": "mozzo_12", "id": "mozzo_12", "p": [0.0, 0.0, 0.0]},
+  {"nome": "mozzo_34", "id": "mozzo_34", "p": [0.0, 0.0, 0.0]},
+  {"nome": "mozzo_5", "id": "mozzo_5", "p": [0.0, 0.0, 0.0]},
+  {"nome": "manicotto_12", "id": "manicotto_12", "p": [0.0, 0.0, 0.0]},
+  {"nome": "ingranaggio_retro", "id": "ingranaggio_retro", "p": [0.0, 0.0, 0.0]},
+  {"nome": "perno_retro", "id": "perno_retro", "p": [0.0, 0.0, 0.0]},
+  {"nome": "forcella_12", "id": "forcella_12", "p": [0.0, 0.0, 0.0]},
+  {"nome": "forcella_34", "id": "forcella_34", "p": [0.0, 0.0, 0.0]},
+  {"nome": "forcella_5", "id": "forcella_5", "p": [0.0, 0.0, 0.0]},
+  {"nome": "asta_5r", "id": "asta_5r", "p": [0.0, 0.0, 0.0]},
+  {"nome": "leva_retro", "id": "leva_retro", "p": [0.0, 0.0, 0.0]},
+  {"nome": "telaio_forcelle", "id": "telaio_forcelle", "p": [0.0, 0.0, 0.0]},
+  {"nome": "albero_comando", "id": "albero_comando", "p": [0.0, 0.0, 0.0]},
+  {"nome": "corona_differenziale", "id": "corona_differenziale", "p": [0.0, 0.0, 0.0]},
+  {"nome": "scatola_differenziale", "id": "scatola_differenziale", "p": [0.0, 0.0, 0.0]},
+  {"nome": "perno_satelliti", "id": "perno_satelliti", "p": [0.0, 0.0, 0.0]},
+  {"nome": "disco_frizione", "id": "disco_frizione", "p": [0.0, 0.0, 0.0]},
+  {"nome": "spingidisco", "id": "spingidisco", "p": [0.0, 0.0, 0.0]},
+  {"nome": "reggispinta", "id": "reggispinta", "p": [0.0, 0.0, 0.0]},
+  {"nome": "forcella_frizione", "id": "forcella_frizione", "p": [0.0, 0.0, 0.0]},
+  {"nome": "manicotto_sincronizzatore 34", "id": "manicotto_sincronizzatore", "p": [14.9534, -410.0, 73.4942]},
+  {"nome": "manicotto_sincronizzatore 5", "id": "manicotto_sincronizzatore", "p": [14.9534, -501.0, 73.4942]},
+  {"nome": "anello_sincronizzatore prima", "id": "anello_sincronizzatore", "p": [14.9534, -313.0, 73.4942], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
+  {"nome": "anello_sincronizzatore seconda", "id": "anello_sincronizzatore", "p": [14.9534, -355.0, 73.4942], "base": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]},
+  {"nome": "anello_sincronizzatore terza", "id": "anello_sincronizzatore", "p": [14.9534, -393.0, 73.4942], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
+  {"nome": "anello_sincronizzatore quarta", "id": "anello_sincronizzatore", "p": [14.9534, -427.0, 73.4942], "base": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]},
+  {"nome": "anello_sincronizzatore quinta", "id": "anello_sincronizzatore", "p": [14.9534, -484.0, 73.4942], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
+  {"nome": "cuscinetto_primario 0", "id": "cuscinetto_primario", "p": [-0.0, -263.5, 0.0]},
+  {"nome": "cuscinetto_primario 1", "id": "cuscinetto_primario", "p": [-0.0, -454.5, 0.0]},
+  {"nome": "cuscinetto_secondario 0", "id": "cuscinetto_secondario", "p": [14.9534, -254.5, 73.4942]},
+  {"nome": "cuscinetto_secondario 1", "id": "cuscinetto_secondario", "p": [14.9534, -454.5, 73.4942]},
+  {"nome": "cuscinetto_differenziale 0", "id": "cuscinetto_differenziale", "p": [76.0, -202.3, 165.0]},
+  {"nome": "cuscinetto_differenziale 1", "id": "cuscinetto_differenziale", "p": [76.0, -305.7, 165.0]},
+  {"nome": "paraolio_semiasse 0", "id": "paraolio_semiasse", "p": [76.0, -187.5, 165.0], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
+  {"nome": "paraolio_semiasse 1", "id": "paraolio_semiasse", "p": [76.0, -320.0, 165.0], "base": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]},
+  {"nome": "paraolio_primario", "id": "paraolio_primario", "p": [0.0, -253.2, 0.0], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
+  {"nome": "planetario 0", "id": "planetario", "p": [76.0, -253.5, 165.0], "base": [[0.980785, 0.0, -0.19509], [0.0, 1.0, 0.0], [0.19509, -0.0, 0.980785]]},
+  {"nome": "planetario 1", "id": "planetario", "p": [76.0, -253.5, 165.0], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
+  {"nome": "satellite 0", "id": "satellite", "p": [76.0, -253.5, 165.0], "base": [[0.0, 1.0, -0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]},
+  {"nome": "satellite 1", "id": "satellite", "p": [76.0, -253.5, 165.0], "base": [[0.0, 1.0, 0.0], [1.0, -0.0, -0.0], [0.0, 0.0, -1.0]]},
+  {"nome": "vite_spingidisco 0", "id": "vite_spingidisco", "p": [-98.6677, -203.6, 35.9121], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
+  {"nome": "vite_spingidisco 1", "id": "vite_spingidisco", "p": [-18.2331, -203.6, 103.4048], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
+  {"nome": "vite_spingidisco 2", "id": "vite_spingidisco", "p": [80.4347, -203.6, 67.4927], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
+  {"nome": "vite_spingidisco 3", "id": "vite_spingidisco", "p": [98.6677, -203.6, -35.9121], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
+  {"nome": "vite_spingidisco 4", "id": "vite_spingidisco", "p": [18.2331, -203.6, -103.4048], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
+  {"nome": "vite_spingidisco 5", "id": "vite_spingidisco", "p": [-80.4347, -203.6, -67.4927], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
+  {"nome": "vite_campana 0", "id": "vite_campana", "p": [-115.0, -186.0, 96.0], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
+  {"nome": "vite_campana 1", "id": "vite_campana", "p": [-138.0, -186.0, -66.0], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
+  {"nome": "vite_campana 2", "id": "vite_campana", "p": [34.0, -186.0, -146.0], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
+  {"nome": "vite_cambio 0", "id": "vite_cambio", "p": [109.8476, -290.0, 64.7879], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
+  {"nome": "vite_cambio 1", "id": "vite_cambio", "p": [176.5636, -290.0, 132.142], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
+  {"nome": "vite_cambio 2", "id": "vite_cambio", "p": [162.507, -290.0, 225.9084], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
+  {"nome": "vite_cambio 3", "id": "vite_cambio", "p": [78.9671, -290.0, 270.7296], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
+  {"nome": "vite_cambio 4", "id": "vite_cambio", "p": [-6.9355, -290.0, 230.6482], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
+  {"nome": "vite_cambio 5", "id": "vite_cambio", "p": [-88.951, -290.0, 200.7301], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
+  {"nome": "vite_cambio 6", "id": "vite_cambio", "p": [-94.7518, -290.0, 104.2547], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
+  {"nome": "vite_cambio 7", "id": "vite_cambio", "p": [-83.7875, -290.0, 10.9393], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
+  {"nome": "vite_cambio 8", "id": "vite_cambio", "p": [-16.1579, -290.0, -54.4323], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
+  {"nome": "vite_cambio 9", "id": "vite_cambio", "p": [56.3154, -290.0, -7.2502], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
+  {"nome": "vite_coperchio_quinta 0", "id": "vite_coperchio_quinta", "p": [3.3213, -468.0, -52.3845], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
+  {"nome": "vite_coperchio_quinta 1", "id": "vite_coperchio_quinta", "p": [51.8516, -468.0, -8.2057], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
+  {"nome": "vite_coperchio_quinta 2", "id": "vite_coperchio_quinta", "p": [64.1295, -468.0, 61.6185], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
+  {"nome": "vite_coperchio_quinta 3", "id": "vite_coperchio_quinta", "p": [35.3874, -468.0, 120.9042], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
+  {"nome": "vite_coperchio_quinta 4", "id": "vite_coperchio_quinta", "p": [-22.4338, -468.0, 161.9271], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
+  {"nome": "vite_coperchio_quinta 5", "id": "vite_coperchio_quinta", "p": [-59.0443, -468.0, 126.7361], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
+  {"nome": "vite_coperchio_quinta 6", "id": "vite_coperchio_quinta", "p": [-55.4265, -468.0, 55.933], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
+  {"nome": "vite_coperchio_quinta 7", "id": "vite_coperchio_quinta", "p": [-50.3951, -468.0, -14.6874], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
+  {"nome": "vite_corona 0", "id": "vite_corona", "p": [11.0, -283.0, 165.0], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
+  {"nome": "vite_corona 1", "id": "vite_corona", "p": [30.0381, -283.0, 210.9619], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
+  {"nome": "vite_corona 2", "id": "vite_corona", "p": [76.0, -283.0, 230.0], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
+  {"nome": "vite_corona 3", "id": "vite_corona", "p": [121.9619, -283.0, 210.9619], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
+  {"nome": "vite_corona 4", "id": "vite_corona", "p": [141.0, -283.0, 165.0], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
+  {"nome": "vite_corona 5", "id": "vite_corona", "p": [121.9619, -283.0, 119.0381], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
+  {"nome": "vite_corona 6", "id": "vite_corona", "p": [76.0, -283.0, 100.0], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
+  {"nome": "vite_corona 7", "id": "vite_corona", "p": [30.0381, -283.0, 119.0381], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
+  {"nome": "vite_telaio_forcelle 0", "id": "vite_telaio_forcelle", "p": [-62.0, -297.0, 177.0], "base": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]},
+  {"nome": "vite_telaio_forcelle 1", "id": "vite_telaio_forcelle", "p": [3.0, -297.0, 177.0], "base": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]},
+  {"nome": "vite_supporto_cambio 0", "id": "vite_supporto_cambio", "p": [-94.0, -395.0, 24.0], "base": [[0.0, 1.0, -0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]},
+  {"nome": "vite_supporto_cambio 1", "id": "vite_supporto_cambio", "p": [-94.0, -395.0, 60.0], "base": [[0.0, 1.0, -0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]},
+  {"nome": "vite_supporto_cambio 2", "id": "vite_supporto_cambio", "p": [-94.0, -440.0, 42.0], "base": [[0.0, 1.0, -0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]},
+  {"nome": "tappo_cambio carico", "id": "tappo_cambio", "p": [14.0, -390.0, -53.0], "base": [[0.0, -1.0, 0.0], [0.0, 0.0, -1.0], [1.0, 0.0, 0.0]]},
+  {"nome": "tappo_cambio scarico", "id": "tappo_cambio", "p": [176.0, -280.0, 165.0], "base": [[0.0, -1.0, 0.0], [1.0, -0.0, -0.0], [0.0, 0.0, 1.0]]},
+  {"nome": "dado_quinta primario", "id": "dado_quinta", "p": [0.0, -486.2, 0.0], "base": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]},
+  {"nome": "dado_quinta secondario", "id": "dado_quinta", "p": [14.9534, -508.2, 73.4942], "base": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]}
+]
+}

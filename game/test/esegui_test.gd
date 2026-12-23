@@ -74,6 +74,7 @@ func _esegui() -> void:
 	_prova_sterzo()
 	_prova_impianto_freni()
 	_prova_motore()
+	_prova_cambio()
 	_prova_posteriore()
 	_prova_sospensione_posteriore()
 	_prova_a_terra()
@@ -674,6 +675,89 @@ func _prova_motore() -> void:
 func alzate(e: Motore, v: Dictionary) -> bool:
 	var n: String = v.nome.get_slice(" ", 1)
 	return e.moti.valvole.has(n) and absf(v.nodo.transform.origin.x * 1000.0 - v.sede.origin.x - e.alzata(0.0, n)) < 0.01
+
+
+## Frizione e cambio: il pedale stacca, ogni marcia ha il suo rapporto, il differenziale divide il moto, tutto si smonta e torna in sede.
+func _prova_cambio() -> void:
+	var e := Cambio.new()
+	root.add_child(e)
+	e.monta(false, false)
+	verifica(e.voci.size() > 100, "cambio: %d pezzi montati" % e.voci.size())
+	for v in e.voci:
+		if not v.id in ["planetario", "satellite"] and not v.nodo.transform.origin.is_equal_approx(v.sede.origin / 1000.0):
+			verifica(false, "cambio: %s non e' in sede" % v.nome)
+	verifica(e.voci.all(func(v): return not v.mosse.is_empty() or v.id == "albero_secondario"), "cambio: ogni pezzo ha il suo passo di smontaggio")
+	var prima := {}
+	for v in e.voci:
+		prima[v.nome] = v.nodo.transform
+	e.giri = 2.0
+	verifica(absf(e.primario - 720.0) < 1e-3 and e.secondario == 0.0 and e.corona == 0.0, "cambio: in folle il primario gira e le ruote no")
+	e.pedale = 1.0
+	verifica(absf(e.corsa_frizione() - 8.1) < 0.1 and (e.pezzi["spingidisco piatto"].position.y) * 1000.0 < -1.4, "cambio: premendo, il piatto si stacca di %.2f mm" % absf(e.pezzi["spingidisco piatto"].position.y * 1000.0))
+	var punte := _mesh(e.pezzi["spingidisco diaframma"]).mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX] as PackedVector3Array
+	var mosse := 0.0
+	for i in punte.size():
+		mosse = maxf(mosse, (punte[i].y - e._a_riposo[i].y) * 1000.0)
+	verifica(mosse > 8.0 and mosse < 9.0, "cambio: le punte del diaframma vanno avanti di %.1f mm" % mosse)
+	e.giri = 3.3
+	verifica(absf(e.primario - 720.0) < 1e-3 and absf(e.volano - 1188.0) < 1e-3, "cambio: a pedale premuto il volano gira e il primario no")
+	# Giri di motore per uno di ruota: la tabella Fiat della 1.2 8V.
+	for c in [["1", 13.439], ["2", 7.419], ["3", 5.088], ["4", 3.854], ["5", 3.084], ["R", -13.126]]:
+		e.pedale = 1.0
+		var sec := e.secondario
+		e.set("marcia_" + c[0], 0.2)
+		e.set("marcia_" + c[0], 1.0)
+		verifica(absf(e.secondario - sec) <= 6.001, "cambio: marcia %s, il sincronizzatore sposta il secondario di %.1f gradi" % [c[0], absf(e.secondario - sec)])
+		var a: String = {"12": "forcella_12", "34": "forcella_34", "5r": "asta_5r"}[Cambio.ASTA[c[0]]]
+		verifica(absf(absf(e.pezzi[a].position.y - prima[a].origin.y) * 1000.0 - 8.0) < 1e-3, "cambio: marcia %s, l'asta scorre di 8 mm" % c[0])
+		e.pedale = 0.0
+		var da := e.corona
+		var ruota: float = e.ruote[0]
+		e.giri += 5.0
+		verifica(absf(1800.0 / (e.corona - da) - c[1]) < 0.005 and absf(e.ruote[0] - ruota - e.corona + da) < 1e-3, "cambio: marcia %s, %.3f giri di motore per uno di ruota" % [c[0], 1800.0 / (e.corona - da)])
+		if c[0] == "1":
+			e.ruota_ferma = 1.0
+			var r := e.ruote.duplicate()
+			da = e.corona
+			e.giri += 5.0
+			verifica(absf(e.ruote[1] - r[1]) < 1e-4 and absf((e.ruote[0] - r[0]) / (e.corona - da) - 2.0) < 1e-4, "cambio: una ruota ferma, l'altra va al doppio")
+			e.ruota_ferma = 0.0
+		if c[0] == "R":
+			verifica(absf((e.pezzi["ingranaggio_retro"].position.y - prima["ingranaggio_retro"].origin.y) * 1000.0 - 21.0) < 0.01 and e.corsa_asta("5r") == -8.0, "cambio: la retro usa l'asta della quinta, dall'altra parte")
+		e.pedale = 1.0
+		e.set("marcia_" + c[0], 0.0)
+		verifica(e.marcia == "", "cambio: di nuovo in folle")
+		e.pedale = 0.0
+	# Smontaggio e rimontaggio completi.
+	for v in e.voci:
+		prima[v.nome] = v.nodo.transform
+	var fatti := []
+	for p in Cambio.PASSI:
+		if Cambio.MOSSE.has(p[1]) or p[1] in ["cambio_tolto", "al_banco"]:
+			e.set(p[1], p[2])
+			fatti.append(p[1])
+			if p[1] == "cambio_tolto" and p[2] == 1.0:
+				verifica(not e.pezzi["scatola_cambio"].visible and e.pezzi["disco_frizione"].visible, "cambio: sceso il cambio, la frizione resta sul motore")
+			if p[1] == "marce_tolte" and p[2] == 1.0:
+				var restano: Array = e.voci.filter(func(v): return v.nodo.visible).map(func(v): return v.nome)
+				verifica(restano == ["albero_secondario"], "cambio: smontato tutto, resta il secondario nudo %s" % [restano])
+	verifica(Cambio.MOSSE.keys().all(func(k): return fatti.count(k) == 2), "cambio: ogni passo si smonta e si rimonta una volta")
+	verifica(e.voci.all(func(v): return (v.nodo.visible or v.id == "semiasse_ant") and v.nodo.transform.is_equal_approx(prima[v.nome])), "cambio: rimontato, ogni pezzo e' in sede")
+	e.spaccato = 1.0
+	verifica(_mesh(e.pezzi["scatola_cambio"]).get_surface_override_material(0) != null and _mesh(e.pezzi["albero_primario"]).get_surface_override_material(0) == null, "cambio: in trasparenza la scatola, non gli alberi")
+	e.free()
+	# Le semiassi arrivano ai planetari: la punta sta a pochi millimetri dal perno dei satelliti.
+	var c := Cambio.new()
+	root.add_child(c)
+	c.monta(false)
+	for s in ["semiasse destra", "semiasse sinistra"]:
+		var vicina := INF
+		for m: MeshInstance3D in c.pezzi[s].find_children("*", "MeshInstance3D", true, false):
+			for p in m.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]:
+				vicina = minf(vicina, absf((c.gruppo.global_transform.affine_inverse() * m.global_transform * p).y * 1000.0 + c.moti.centro_differenziale))
+		verifica(vicina > 9.0 and vicina < 15.0, "cambio: %s infilata nel planetario, a %.1f mm dal centro" % [s, vicina])
+	verifica(c.motore.visible and c.motore.pezzi.has("volano"), "cambio: il motore e' al suo posto")
+	c.free()
 
 
 func _alta_mesh(m: MeshInstance3D) -> float:

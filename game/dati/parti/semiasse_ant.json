@@ -21,6 +21,7 @@
     "diametro_giunto_cambio": {"valore": 69.0, "unita": "mm", "stato": "catalogo", "fonte": "autoparti", "nota": "Tra 66,8 e 76 secondo marchio e lato."},
     "denti_cambio": {"valore": 22, "unita": "", "stato": "catalogo", "fonte": "autodoc_504"},
     "lunghezza_codolo_cambio": {"valore": 60.0, "unita": "mm", "stato": "stimato", "nota": "Tratto scanalato dentro il differenziale. Da misurare."},
+    "diametro_collo_cambio": {"valore": 36.0, "unita": "mm", "stato": "da_confermare", "fonte": "paraolio", "nota": "Dal paraolio 36x54x10 di 500 e Punto con lo stesso cambio."},
     "lunghezza_cuffia_ruota": {"valore": 95.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
     "centro_giunto_ruota": {"valore": 45.0, "unita": "mm", "stato": "stimato", "nota": "Dallo spallamento al centro delle sfere. Interno dei giunti non modellato."}
   },
@@ -41,6 +42,7 @@
     "tuttoautoricambi": "https://www.tuttoautoricambi.it/marca-automobilistica/pezzi-di-ricambio-fiat/panda-169/17628/10162/semiasse.html",
     "autoparti": "https://www.autoparti.it/fiat/panda-169/17628/10162/semiasse",
     "autodoc_504": "https://www.auto-doc.it/pezzi-di-ricambio/semiasse-10162/fiat/panda/panda-169/504-1-2-169axf2a-169axf1a",
+    "paraolio": "https://www.ebay.de/itm/263447332543",
     "lpr": "https://www.autodoc.co.uk/lpr/453365",
     "fast": "https://www.partsinmotion.co.uk/car-parts/transmission/cvjoint-cvshaft/vehicle/fiat/panda-140/panda-169/fiat-panda"
   }

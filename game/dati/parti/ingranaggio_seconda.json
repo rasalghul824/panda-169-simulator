@@ -1,0 +1,30 @@
+{
+  "id": "ingranaggio_seconda",
+  "nome": "Ingranaggio della seconda",
+  "gruppo": "cambio",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "denti": {"valore": 41, "unita": "n", "stato": "stimato", "nota": "Dedotto dal rapporto 2,158: da contare."},
+    "rapporto": {"valore": 2.158, "unita": "n", "stato": "catalogo", "fonte": "rapporti", "nota": "Dal rapporto alle ruote della 1.2 8V diviso il finale 3,438."},
+    "denti_innesto": {"valore": 30, "unita": "n", "stato": "stimato", "nota": "Da contare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/ingranaggio_seconda_nuovo.glb"},
+    "consumato": {"etichetta": "Consumato", "modello": "res://modelli/ingranaggio_seconda_consumato.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda i dentini d'innesto, non solo quelli grandi.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Gira folle sull'albero. Denti d'innesto appuntiti"},
+    "consumato": {"esito": 2, "testo": "Denti d'innesto arrotondati: la marcia salta fuori da sola quando rilasci il gas"}
+  },
+  "mostra": [["Denti", "denti"], ["Denti d'innesto", "denti_innesto"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {
+    "rapporti": "https://www.fiatforum.com/threads/gearbox-ratios.498089/"
+  }
+}

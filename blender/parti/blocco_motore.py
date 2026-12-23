@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
-from motore import CILINDRI, DX, FILTRO, FILTRO_VERSO, FONDO, GHISA, GIU, IND, LAVORATO, MEZZO_BLOCCO, P, PASSO_CIL, PIANO, Point, Polygon, SEDE_VITE_BANCO, SEDE_VITE_TESTA, SU, SX, TENDITORE, VITI_BANCO, VITI_CARTER, VITI_COPPA, VITI_POMPA_ACQUA, VITI_POMPA_OLIO, VITI_SUPPORTO, VITI_TESTA, box, cil, dipingi, fetta, filettato, fondi, giro, meno, passante, pezzo, piano, scatola, sottrai, unary_union, unisci  # noqa: E402
+from motore import CILINDRI, DX, FILTRO, FILTRO_VERSO, FONDO, GHISA, GIU, IND, LAVORATO, MEZZO_BLOCCO, P, PASSO_CIL, PIANO, Point, Polygon, SEDE_VITE_BANCO, SEDE_VITE_TESTA, SU, SX, TENDITORE, VITI_BANCO, VITI_CAMPANA, VITI_CARTER, VITI_COPPA, VITI_POMPA_ACQUA, VITI_POMPA_OLIO, VITI_SUPPORTO, VITI_TESTA, box, cil, dipingi, fetta, filettato, fondi, giro, meno, passante, pezzo, piano, scatola, sottrai, unary_union, unisci  # noqa: E402
 from minuteria import FASE, filetto, genera, quote  # noqa: E402
 
 ID = "blocco_motore"
@@ -29,6 +29,9 @@ def crea(variante="nuovo"):
     fondi(corpo, fetta(Point(95, -72).buffer(45, 48).union(box(60, -72, 140, -20)).convex_hull, 140.3, MEZZO_BLOCCO, 1.0))
     fondi(corpo, cil(FILTRO, FILTRO_VERSO, -62, 0, 34, 64, 1.0))
     fondi(corpo, fetta(Polygon([(56, -108), (44, -120), (32, -108), (28, -80), (66, -72)]).buffer(1), 128.2, 149.95, 1.0))
+    # Orecchie dove si avvita il cambio.
+    for (u, z), spalla in zip(VITI_CAMPANA, (box(88, 50, 138, 60), box(110, -58, 165, -48), box(-46, -90, -20, -80))):
+        fondi(corpo, fetta(Point(u, z).buffer(13, 32).union(spalla).convex_hull, -MEZZO_BLOCCO + 0.05, -136, 0.8))
     # Attacco filettato del filtro.
     f = quote("filtro_olio")
     rf, pf = f["diametro_filetto"] / 2, f["passo_filetto"]
@@ -55,6 +58,7 @@ def crea(variante="nuovo"):
     fori += [passante(P(u, y, z), DX, 3.05, 5, 23) for u, z, y in VITI_CARTER[1:]]
     fori += [passante(P(u, y, 75), IND, 4.05, 5, 24) for u, y in VITI_SUPPORTO] + [passante(P(44, 162, -108), DX, 4.05, 5, 25)]
     fori += [cil(P(TENDITORE.x * -1, 0, TENDITORE.z), DX, 157, 180, 4.05, 32, 0.1), cil(P(10, -160, -120), IND, 0, 50, 4.6, 24, 0.1)]
+    fori += [filettato("vite_campana", P(u, -186, z), SX, 17, 46, 2) for u, z in VITI_CAMPANA]
     meno(corpo, fori)
     # Tappi della camicia, dietro.
     tappi = []

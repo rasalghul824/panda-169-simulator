@@ -19,7 +19,7 @@
     "diametro_tubo": {"valore": 32.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
     "denti_pignone": {"valore": 8, "unita": "denti", "stato": "stimato", "nota": "Valore tipico. Con 3 giri per 152 mm il dente viene lungo 6,1 mm, plausibile."},
     "altezza_orecchie": {"valore": 24.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
-    "avanti_fori": {"valore": 42.0, "unita": "mm", "stato": "stimato", "nota": "Dall'asse della cremagliera ai fori, in avanti."},
+    "indietro_fori": {"valore": 42.0, "unita": "mm", "stato": "stimato", "nota": "Dall'asse della cremagliera ai fori, all'indietro: davanti c'e' il differenziale. Da misurare."},
     "diametro_fori": {"valore": 10.5, "unita": "mm", "stato": "stimato", "nota": "Foro liscio per la vite M10."}
   },
   "varianti": {

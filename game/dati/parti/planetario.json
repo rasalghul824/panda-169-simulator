@@ -1,0 +1,25 @@
+{
+  "id": "planetario",
+  "nome": "Planetario",
+  "gruppo": "cambio",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "denti": {"valore": 16, "unita": "n", "stato": "stimato", "nota": "Da contare."},
+    "denti_semiasse": {"valore": 22, "unita": "n", "stato": "stimato", "nota": "Gli stessi della semiasse."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/planetario_nuovo.glb"}
+  },
+  "ispezione": {
+    "invito": "Guardalo da vicino.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "La semiasse ci entra col suo millerighe"}
+  },
+  "mostra": [["Denti", "denti"], ["Denti semiasse", "denti_semiasse"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {}
+}

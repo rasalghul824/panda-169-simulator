@@ -1,0 +1,29 @@
+{
+  "id": "forcella_frizione",
+  "nome": "Leva della frizione con forcella",
+  "gruppo": "frizione",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_albero": {"valore": 16.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "braccio_interno": {"valore": 38.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "braccio_esterno": {"valore": 85.0, "unita": "mm", "stato": "stimato", "nota": "Dal centro all'occhio del cavo. Da misurare."},
+    "angolo": {"valore": 12.2, "unita": "gradi", "stato": "stimato", "nota": "Per 8 mm di corsa del reggispinta."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Buona", "modello": "res://modelli/forcella_frizione_nuova.glb"},
+    "secca": {"etichetta": "Secca", "modello": "res://modelli/forcella_frizione_secca.glb"}
+  },
+  "ispezione": {
+    "invito": "Muovi la leva a mano.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Gira libera nelle boccole. Un velo di grasso sulle punte e basta"},
+    "secca": {"esito": 1, "testo": "Boccole secche e arrugginite: è il motivo più comune di un pedale duro. Si smonta, si pulisce e si ingrassa"}
+  },
+  "mostra": [["Albero", "diametro_albero"], ["Leva esterna", "braccio_esterno"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {}
+}
