@@ -1,0 +1,34 @@
+{
+  "id": "centralina_abs",
+  "nome": "Gruppo ABS",
+  "gruppo": "impianto_freni",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": ["Bosch 8"]},
+  "materiale": {"nome": "alluminio", "densita_kg_m3": 2700},
+  "quote": {
+    "diametro_motore": {"valore": 70.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "canali": {"valore": 4, "unita": "canali", "stato": "catalogo", "fonte": "fiat_novita", "nota": "Bosch 8, quattro canali e quattro sensori: dal manuale elettronico Fiat."},
+    "diametro_filetto": {"valore": 10.0, "unita": "mm", "stato": "stimato", "nota": "M10x1 come i raccordi dell'impianto. Alcune bocche potrebbero essere M12x1: da controllare."},
+    "passo_filetto": {"valore": 1.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/centralina_abs_nuova.glb"},
+    "guasta": {"etichetta": "Guasta", "modello": "res://modelli/centralina_abs_guasta.glb"}
+  },
+  "ispezione": {
+    "invito": "Accendi il quadro: la spia ABS deve accendersi e poi spegnersi.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Spia spenta dopo pochi secondi. Quando una ruota si blocca, il gruppo toglie e ridà pressione solo a quella"},
+    "guasta": {"esito": 2, "testo": "Spia fissa: i freni funzionano, ma senza ABS. Leggi gli errori: quasi sempre è un sensore ruota o un connettore ossidato, non il gruppo"}
+  },
+  "mostra": [["Motore", "diametro_motore"], ["Bocche", "diametro_filetto"]],
+  "serraggi": {
+    "raccordi": {"valore": 16, "unita": "Nm", "stato": "catalogo", "fonte": "fiat_servofreno", "nota": "1,6 daNm, dal manuale elettronico Fiat."}
+  },
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {
+    "fiat_novita": "https://aftersales.fiat.com/elearnsections/frmMainPage.aspx?isExaminer=&langDesc=Italiano&languageID=1&markID=1&modelID=2000044&modelName=Fiat+-+169+-+Panda&nodeID=5002404&prodID=169000000&sectionName=Service+News&valID=2000900&validityName=1.1",
+    "fiat_servofreno": "https://aftersales.fiat.com/elearnsections/frmMainPage.aspx?nodeID=2747323&languageID=1&markID=1&modelID=2000044&valID=2000901&prodID=169000000&sectionName=Diagnosi"
+  }
+}

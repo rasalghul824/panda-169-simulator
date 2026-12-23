@@ -12,7 +12,7 @@ ID = "testina_sterzo_ant"
 GIU = Matrix(((0, 0, 1), (0, 1, 0), (-1, 0, 0))).to_quaternion()
 OCCHIO = 21.2  # spessore del montante attorno al cono
 SPORGE = 12.0  # filetto sotto il montante
-PRESA = 35.0   # tirante avvitato nella testina
+PRESA = 20.0   # tirante avvitato nella testina: da punta a punta dei tiranti devono restare 990 mm
 CRESTA = 1.0   # cresta del tirante, dalla sua punta
 
 

@@ -6,7 +6,7 @@ extends Node3D
 
 const SPALLAMENTO := 15.0       ## La semiasse preme sul cuscinetto a questa distanza dalla faccia interna del disco.
 const FACCIA_DADO := 26.0       ## Faccia del mozzo su cui stringe il dado da 32.
-const PRESA_TIRANTE := 35.0
+const PRESA_TIRANTE := 20.0
 const SALITA_BRACCIO := 49.0    ## Di quanto le boccole stanno sopra la sfera, a ruota sollevata.
 const SALITA_TIRANTE := 46.0
 const SALITA_CAMBIO := 32.0
@@ -30,6 +30,9 @@ var bielletta_reale := 0.0       ## Distanza tra i due snodi, mm: deve restare q
 var plunge := 0.0                ## Scorrimento del giunto lato cambio, mm.
 var nodi := {}
 var cavo: TuboFlessibile
+var cuffia: Soffietto
+var _mezzeria := 0.0
+var _centrali := Transform3D()  ## La scatola non e' speculare: a sinistra torna diritta.
 var _q := {}
 var _gamba: Transform3D  ## Gamba, in mm.
 var _cima: Vector3
@@ -71,6 +74,15 @@ var bullone_sfera_tolto := 0.0:
 	set(v):
 		bullone_sfera_tolto = v
 		aggiorna()
+## 1 = i due bulloni delle boccole tolti, uno in avanti e uno all'indietro.
+var bulloni_braccio_tolti := 0.0:
+	set(v):
+		bulloni_braccio_tolti = v
+		aggiorna()
+var braccio_tolto := 0.0:
+	set(v):
+		braccio_tolto = v
+		aggiorna()
 var montante_tolto := 0.0:
 	set(v):
 		montante_tolto = v
@@ -100,8 +112,20 @@ func monta(usato: bool, sinistra: bool, gamba: Transform3D, spallamento: float) 
 			["vite sensore", "vite_sensore_ant", "nuova"], ["culla", "culla_ant", "nuova"]]:
 		nodi[p[0]] = Parte.carica(p[1]).modello(p[2])
 		nodi[p[0]].name = p[0]
+	_mezzeria = Punti.numero("mezzeria")
+	_centrali = Montaggio.specchio(_mezzeria) if sinistra else Transform3D()
+	var scatola := Parte.separa(Parte.carica("scatola_sterzo_ant").modello("usurata" if usato else "nuova"))
+	for n in scatola:
+		nodi["scatola " + n] = scatola[n]
+	nodi["traversa"] = Parte.carica("traversa_ant").modello("nuova")
+	for i in 2:
+		nodi["vite scatola %d" % i] = Parte.carica("vite_scatola_sterzo").modello("nuova")
 	for n in nodi.values():
 		add_child(n)
+	cuffia = Soffietto.new()
+	cuffia.name = "Cuffia sterzo"
+	cuffia.prepara("strappata" if usato else "nuova")
+	add_child(cuffia)
 	cavo = TuboFlessibile.new()
 	cavo.name = "Cavo ABS"
 	cavo.prepara(Parte.carica("sensore_abs_ant"), "sporco" if usato else "nuovo", 15.0)
@@ -114,7 +138,7 @@ func _punti(sinistra: bool, spallamento: float) -> void:
 	_cima = _gamba * Vector3(0, spallamento, 0)
 	_sfera = Vector3(_quota("montante_ant", "distanza_testa_sferica") + 40.0, -28.0, 0)
 	var braccio := _quota("montante_ant", "braccio_sterzo")
-	_testina = Vector3(-braccio * sin(deg_to_rad(7.0)) - 10.6 - _quota("testina_sterzo_ant", "altezza_sfera"), -46.0, braccio * cos(deg_to_rad(7.0)))
+	_testina = Vector3(-braccio * sin(deg_to_rad(7.0)) - 10.6 - _quota("testina_sterzo_ant", "altezza_sfera"), -_quota("montante_ant", "rientro_testina"), braccio * cos(deg_to_rad(7.0)))
 	_giunto = Vector3(0, -SPALLAMENTO - _quota("semiasse_ant", "centro_giunto_ruota"), 0)
 	var fondo := _quota("ammortizzatore_ant", "lunghezza_corpo") - 84.0
 	_linguetta = _gamba * Vector3(-36.0, fondo - _quota("ammortizzatore_ant", "distanza_attacco_barra"), -22.5)
@@ -175,14 +199,21 @@ func aggiorna() -> void:
 
 func _braccio_e_sterzo() -> void:
 	var giro := Basis(Vector3.BACK, _verso(_sfera, scocca * _boccola))
+	var fuori := Avantreno.lungo([Vector3.ZERO, Vector3(0, 90, 0), Vector3(120, 330, 0)], braccio_tolto)
 	for n in ["ghisa", "gomma", "canotti"]:
-		_metti("braccio " + n, _sfera, giro)
-	_metti("braccio perno", _sfera)
-	_metti("braccio cuffia", _sfera)
+		_metti("braccio " + n, _sfera + fuori, giro)
+	_metti("braccio perno", _sfera + fuori)
+	_metti("braccio cuffia", _sfera + fuori)
+	for n in ["ghisa", "gomma", "canotti", "perno", "cuffia"]:
+		nodi["braccio " + n].visible = braccio_tolto < 1.0
 	_metti("culla", scocca * _boccola, scocca.basis)
 	var m := _quota("culla_ant", "luce") / 2.0 + _quota("culla_ant", "spessore")
-	_metti("bullone anteriore", scocca * (_boccola + Vector3(0, 0, -m)), scocca.basis * Basis(Vector3.RIGHT, -PI / 2.0))
-	_metti("bullone posteriore", scocca * (_boccola + Vector3(0, 0, _quota("braccio_ant", "interasse_boccole") + m)), scocca.basis * Basis(Vector3.RIGHT, PI / 2.0))
+	var via := [95.0 * clampf(bulloni_braccio_tolti * 2.0, 0.0, 1.0), 95.0 * clampf(bulloni_braccio_tolti * 2.0 - 1.0, 0.0, 1.0)]
+	var giri := via.map(func(d: float) -> Basis: return Basis(Vector3.UP, mano * TAU * minf(d, 22.0) / PASSO / 1000.0))
+	_metti("bullone anteriore", scocca * (_boccola + Vector3(0, 0, -m - via[0])), scocca.basis * Basis(Vector3.RIGHT, -PI / 2.0) * giri[0])
+	_metti("bullone posteriore", scocca * (_boccola + Vector3(0, 0, _quota("braccio_ant", "interasse_boccole") + m + via[1])), scocca.basis * Basis(Vector3.RIGHT, PI / 2.0) * giri[1])
+	nodi["bullone anteriore"].visible = via[0] < 95.0
+	nodi["bullone posteriore"].visible = via[1] < 95.0
 	# Bullone del morsetto: testa davanti, dado dietro.
 	var morsetto := Vector3(_sfera.x - 40.0, -42.0, 0)
 	var avanti := Basis(Vector3.RIGHT, -PI / 2.0)
@@ -201,12 +232,33 @@ func _braccio_e_sterzo() -> void:
 	_metti("tirante asta", punta, a)
 	_metti("tirante zinco", punta, a)
 	# La cremagliera scorre di quel poco che serve: la lunghezza del tirante e' fissa.
-	_metti("tirante cremagliera", centro + a * Vector3(0, -_tirante(), 0) + Vector3(0, _quota("tirante_sterzo_ant", "lunghezza"), 0))
+	var fermo := centro + a * Vector3(0, -_tirante(), 0)
+	_metti("tirante snodo", fermo + Vector3(0, _quota("tirante_sterzo_ant", "lunghezza"), 0))
+	_scatola(fermo, a)
 	var su := Basis(Vector3.BACK, PI / 2.0)
 	_metti("dado testina", _testina + Vector3(_quota("testina_sterzo_ant", "altezza_sfera") + 21.2 + 40.0 * svita, 0, 0), su * Basis(Vector3.UP, -mano * TAU * minf(0.04 * svita, 0.012) / PASSO))
 	nodi["dado testina"].visible = testina_tolta < 1.0
 	nodi["dado sfera"].visible = bullone_sfera_tolto < 1.0
 	nodi["bullone sfera"].visible = bullone_sfera_tolto < 1.0
+
+
+## Scatola e traversa stanno sulla scocca; la cuffia va dalla scatola alla gola del tirante.
+func _scatola(fermo: Vector3, a: Basis) -> void:
+	var s := Transform3D(scocca.basis, scocca.origin / 1000.0)
+	for n in nodi:
+		if n.begins_with("scatola "):
+			nodi[n].transform = s * _centrali
+	var c := Punti.punto("cremagliera")
+	nodi["scatola cremagliera"].transform = Transform3D(Basis(), Vector3(0, (fermo.y - (scocca * _snodo).y) / 1000.0, 0)) * nodi["scatola cremagliera"].transform
+	nodi["traversa"].transform = s
+	for i in 2:
+		var lato := 1.0 if i == 0 else -1.0
+		var testa := Vector3(c.x + 14.0 - _quota("scatola_sterzo_ant", "altezza_orecchie") / 2.0 - 0.05, _mezzeria + lato * _quota("scatola_sterzo_ant", "distanza_fori") / 2.0, c.z - _quota("scatola_sterzo_ant", "avanti_fori"))
+		_metti("vite scatola %d" % i, scocca * testa, scocca.basis * Basis(Vector3.BACK, PI / 2.0))
+	if cuffia:
+		var capo := scocca * Vector3(c.x, _mezzeria + _quota("scatola_sterzo_ant", "lunghezza_corpo") / 2.0 - Sterzo.COLLARE, c.z)
+		var coda := fermo + a * Vector3(0, _quota("tirante_sterzo_ant", "posizione_gola") + Sterzo.BORDO_CUFFIA, 0)
+		cuffia.piega(Transform3D(scocca.basis, capo), Transform3D(a, coda))
 
 
 ## Punto di una spezzata, un tratto alla volta.

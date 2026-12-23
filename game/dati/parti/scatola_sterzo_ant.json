@@ -1,0 +1,47 @@
+{
+  "id": "scatola_sterzo_ant",
+  "nome": "Scatola dello sterzo",
+  "gruppo": "sterzo",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": ["51708841", "51708840", "51876158"], "equivalenti": ["TRW JRM482", "FI4125"]},
+  "materiale": {"nome": "alluminio e acciaio", "densita_kg_m3": 2700},
+  "massa_catalogo_kg": [4.6, 4.63],
+  "quote": {
+    "lunghezza_con_tiranti": {"valore": 990.0, "unita": "mm", "stato": "catalogo", "fonte": "dipa", "nota": "Da punta a punta dei tiranti, senza testine. I cataloghi danno da 982 a 1000 mm."},
+    "corsa": {"valore": 152.0, "unita": "mm", "stato": "catalogo", "fonte": "tuttoautoricambi", "nota": "Tutta la corsa della cremagliera. Altri cataloghi: 153, 155 e 156 mm."},
+    "distanza_fori": {"valore": 339.0, "unita": "mm", "stato": "catalogo", "fonte": "tuttoautoricambi", "nota": "Tra i due fissaggi alla traversa."},
+    "diametro_stelo": {"valore": 14.2, "unita": "mm", "stato": "catalogo", "fonte": "tuttoautoricambi", "nota": "Stelo d'entrata del pignone."},
+    "giri_volante": {"valore": 3.0, "unita": "giri", "stato": "catalogo", "fonte": "pezzidiricambio24", "nota": "Da un finecorsa all'altro."},
+    "lunghezza_cremagliera": {"valore": 534.2, "unita": "mm", "stato": "stimato", "nota": "Dai cataloghi: 990 mm meno i due tiranti da 228 fa 534. Qui 534,2 perche' i tiranti sono un poco inclinati."},
+    "diametro_cremagliera": {"valore": 23.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare. Deve contenere il filetto M14 dello snodo."},
+    "lunghezza_corpo": {"valore": 381.0, "unita": "mm", "stato": "stimato", "nota": "Lascia agli snodi 76,7 mm per lato: poco piu' di meta' corsa."},
+    "diametro_tubo": {"valore": 32.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "denti_pignone": {"valore": 8, "unita": "denti", "stato": "stimato", "nota": "Valore tipico. Con 3 giri per 152 mm il dente viene lungo 6,1 mm, plausibile."},
+    "altezza_orecchie": {"valore": 24.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "avanti_fori": {"valore": 42.0, "unita": "mm", "stato": "stimato", "nota": "Dall'asse della cremagliera ai fori, in avanti."},
+    "diametro_fori": {"valore": 10.5, "unita": "mm", "stato": "stimato", "nota": "Foro liscio per la vite M10."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/scatola_sterzo_ant_nuova.glb"},
+    "usurata": {"etichetta": "Con gioco", "modello": "res://modelli/scatola_sterzo_ant_usurata.glb"}
+  },
+  "ispezione": {
+    "invito": "Ruote dritte a terra: muovi il volante di pochi gradi, avanti e indietro.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Nessun gioco: le ruote seguono subito il volante. Il pignone trasforma il giro in uno spostamento: 3 giri, 152 mm"},
+    "usurata": {"esito": 2, "testo": "Colpi sul volante e gioco al centro: denti e boccola consumati dove si guida dritti. Si sostituisce intera, poi convergenza"}
+  },
+  "mostra": [["Con i tiranti", "lunghezza_con_tiranti"], ["Corsa", "corsa"], ["Tra i fissaggi", "distanza_fori"], ["Stelo pignone", "diametro_stelo"]],
+  "serraggi": {
+    "scatola_traversa": {"valore": 70, "unita": "Nm", "stato": "da_confermare", "nota": "Due viti alla traversa. Nessuna fonte trovata: 70 Nm e' solo l'ordine di grandezza per una M10. Serve il manuale d'officina."}
+  },
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {
+    "autodoc_scatola": "https://www.auto-doc.it/pezzi-di-ricambio/scatola-comando-sterzo-pompa-10299/fiat/panda/panda-169/17627-1-1-169-axa1a",
+    "dipa": "https://www.dipacommerce.com/it/scatola-sterzo-meccanica-fiat-panda-169.html",
+    "espertoautoricambi": "https://www.espertoautoricambi.it/ricambi-online/scatola-guida/fiat-panda/panda-169",
+    "pezzidiricambio24": "https://www.pezzidiricambio24.it/ricambios/scatola-sterzo/fiat/panda-169",
+    "tuttoautoricambi": "https://www.tuttoautoricambi.it/pezzi-di-ricambio/fiat/servosterzo/panda-169.html"
+  }
+}

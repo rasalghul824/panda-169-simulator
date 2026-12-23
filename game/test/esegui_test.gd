@@ -54,7 +54,7 @@ func _esegui() -> void:
 		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
 	_prova_banco()
 	for m in [["semiasse_ant", Vector3(0, 827, 0), 5], ["dado_semiasse_ant", Vector3(0, 18, 32), 1], ["braccio_ant", Vector3.ZERO, 5], ["bullone_sfera_ant", Vector3(0, 49, 0), 1], ["dado_sfera_ant", Vector3(0, 9, 0), 1],
-			["bullone_braccio_ant", Vector3(0, 82, 0), 1], ["bullone_braccio_ant_post", Vector3(0, 83, 0), 1], ["testina_sterzo_ant", Vector3.ZERO, 3], ["dado_testina_ant", Vector3(0, 10, 0), 1], ["tirante_sterzo_ant", Vector3(0, 260, 32), 3],
+			["bullone_braccio_ant", Vector3(0, 82, 0), 1], ["bullone_braccio_ant_post", Vector3(0, 83, 0), 1], ["testina_sterzo_ant", Vector3.ZERO, 3], ["dado_testina_ant", Vector3(0, 10, 0), 1], ["tirante_sterzo_ant", Vector3(0, 242, 35), 3],
 			["bielletta_ant", Vector3.ZERO, 4], ["dado_bielletta_ant", Vector3(0, 9, 0), 1], ["barra_stabilizzatrice_ant", Vector3.ZERO, 3], ["vite_sensore_ant", Vector3(0, 24, 0), 1], ["culla_ant", Vector3.ZERO, 1]]:
 		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
 	for m in [["tamburo_post", Vector3(0, 54, 0), 2], ["ganascia_post", Vector3(0, 32, 0), 2], ["leva_freno_mano_post", Vector3.ZERO, 1], ["cilindretto_post", Vector3.ZERO, 4], ["vite_cilindretto_post", Vector3.ZERO, 1], ["registro_post", Vector3.ZERO, 2],
@@ -66,6 +66,13 @@ func _esegui() -> void:
 			["dado_assale_post", Vector3(0, 10, 0), 1], ["vite_staffa_assale_post", Vector3.ZERO, 1], ["scocca_post", Vector3.ZERO, 1]]:
 		if m[0] != "molla_post":  # la mesh con forma chiave ha un ingombro che comprende anche la forma compressa
 			_prova_modelli(Parte.carica(m[0]), m[1], m[2])
+	for m in [["scatola_sterzo_ant", Vector3.ZERO, 4], ["cuffia_sterzo_ant", Vector3(0, 200, 0), 3], ["traversa_ant", Vector3.ZERO, 1], ["vite_scatola_sterzo", Vector3(0, 55, 0), 1], ["albero_sterzo", Vector3.ZERO, 5], ["bullone_snodo_sterzo", Vector3(0, 38, 0), 1],
+			["piantone_sterzo", Vector3.ZERO, 6], ["volante", Vector3.ZERO, 3], ["vite_volante", Vector3(0, 38, 0), 1], ["pedale_freno", Vector3.ZERO, 5], ["servofreno", Vector3(0, 244, 0), 4], ["dado_servofreno", Vector3(0, 8, 0), 1], ["pompa_freni", Vector3(0, 0, 150), 3],
+			["dado_pompa_freni", Vector3(0, 8, 0), 1], ["serbatoio_freni", Vector3(0, 0, 108), 5], ["centralina_abs", Vector3.ZERO, 4], ["tubi_freno", Vector3.ZERO, 8], ["tubo_freno_post", Vector3(0, 188, 0), 2], ["tubo_assale_post", Vector3.ZERO, 2], ["leva_freno_mano", Vector3.ZERO, 11],
+			["cavo_freno_mano", Vector3.ZERO, 4], ["bottiglia_spurgo", Vector3(64, 129, 64), 3]]:
+		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
+	_prova_sterzo()
+	_prova_impianto_freni()
 	_prova_posteriore()
 	_prova_sospensione_posteriore()
 	_prova_a_terra()
@@ -135,6 +142,11 @@ func _esegui() -> void:
 			["assale_post", 1, "crepa", "non si salda"], ["molla_post", 1, "spira bassa", "entrambe"], ["ammortizzatore_post", 1, "saltella", "entrambi"], ["boccola_assale_post", 1, "coppia", "a terra"], ["staffa_assale_post", 0, "segna", "ruote"],
 			["tampone_post", 1, "metallo", "coppia"], ["piattello_molla_post", 0, "scocca", "colpo"], ["vite_ammortizzatore_post", 0, "70 Nm", "manuale"], ["bullone_ammortizzatore_post", 0, "70 Nm", "ruggine"], ["bullone_boccola_post", 0, "auto a terra", "manuale"],
 			["dado_assale_post", 0, "Autobloccante", "nuovo"], ["vite_staffa_assale_post", 0, "Tre per lato", "manuale"], ["scocca_post", 0, "ipotizzata", "carrozziere"],
+			["scatola_sterzo_ant", 0, "152 mm", "pignone"], ["scatola_sterzo_ant", 1, "gioco", "convergenza"], ["cuffia_sterzo_ant", 1, "sabbia", "snodo"], ["vite_scatola_sterzo", 0, "batte", "manuale"], ["traversa_ant", 0, "ipotizzata", "scatola"],
+			["albero_sterzo", 0, "Due giunti", "strappi"], ["bullone_snodo_sterzo", 0, "PERICOLO", "gola"], ["piantone_sterzo", 1, "Spia", "sensore di coppia"], ["volante", 0, "airbag", "batteria"], ["vite_volante", 0, "segna", "manuale"],
+			["pedale_freno", 0, "spugnoso", "trafila"], ["servofreno", 1, "duro", "valvola"], ["dado_servofreno", 0, "22 Nm", "pedale"], ["pompa_freni", 1, "scende piano", "spurga"], ["dado_pompa_freni", 0, "pompa", "manuale"], ["serbatoio_freni", 1, "perdita", "spurgo"],
+			["centralina_abs", 1, "sensore", "senza ABS"], ["tubi_freno", 0, "incrociato", "opposta"], ["tubi_freno", 1, "scoppiare", "spurga"], ["tubo_freno_post", 1, "Crepe", "spurgare"], ["tubo_assale_post", 1, "Ruggine", "spurgo"], ["leva_freno_mano", 0, "scatti", "ganasce"],
+			["cavo_freno_mano", 0, "guaina", "sinistro"], ["cavo_freno_mano", 1, "27 mm", "corto"], ["bottiglia_spurgo", 0, "immerso", "vernice"],
 			["vite_spina_disco_ant", 0, "guida", "allineati"], ["vite_disco_ant", 0, "bulloni", "Poca coppia"], ["raccordo_tubo_freno_ant", 1, "chiave per raccordi", "Sbloccante"]]:
 		_premi_vista(visore, caso[0])
 		visore.get_node("%Varianti").get_child(caso[1]).pressed.emit()
@@ -144,7 +156,7 @@ func _esegui() -> void:
 	# Ordine reale: ogni pezzo si toglie solo dopo quelli che lo bloccano, e si rimonta al contrario.
 	verifica(is_equal_approx(visore.contenuto.a_terra, 1.0) and "Auto a terra" in visore.esito.text, "si comincia con l'auto a terra")
 	var ordine := ["dado_semiasse_allentato", "a_terra", "bulloni_tolti", "ruota_tolta", "coppiglia_tolta", "perno_tolto", "apertura", "scostamento", "viti_tolte", "tubo_sganciato", "supporto_tolto", "viti_disco_tolte", "disco_tolto",
-			"sensore_tolto", "bielletta_tolta", "bulloni_montante_tolti", "dado_duomo_tolto", "ammortizzatore_tolto", "testina_tolta", "dado_semiasse_tolto", "bullone_sfera_tolto", "montante_tolto"]
+			"sensore_tolto", "bielletta_tolta", "bulloni_montante_tolti", "dado_duomo_tolto", "ammortizzatore_tolto", "testina_tolta", "dado_semiasse_tolto", "bullone_sfera_tolto", "montante_tolto", "bulloni_braccio_tolti", "braccio_tolto"]
 	verifica(visore.PASSI.size() == ordine.size() * 2, "ogni passo ha il suo contrario")
 	for giro in [[ordine, 1.0], [ordine.duplicate(), 0.0]]:
 		if giro[1] == 0.0:
@@ -161,6 +173,19 @@ func _esegui() -> void:
 		visore.get_node("%Azione").pressed.emit()
 		await create_timer(1.1).timeout
 	verifica("2,4 mm" in visore.esito.text and not visore.contenuto.ruota.visible, "tolta la ruota mostra la sporgenza del pistoncino")
+
+	# Viste di tutta l'auto: ogni passo porta la sua proprieta' al valore giusto e la camera torna indietro.
+	for v in ["sterzo", "impianto_freni"]:
+		_premi_vista(visore, v)
+		verifica(not visore.lati.visible and visore.cursore.visible == (v == "sterzo"), v + ": nessun lato da scegliere")
+		for p in visore._passi():
+			visore.get_node("%Azione").pressed.emit()
+			await create_timer(1.1).timeout
+			verifica(is_equal_approx(visore.contenuto.get(p[1]), 0.0 if p[2] == 5.0 else p[2]), "%s: %s = %s" % [v, p[1], p[2]])
+		verifica(visore.passo == 0 and visore.perno.position.length() < 0.001 and is_equal_approx(visore.distanza, visore.PEZZI[v][1]), v + ": a fine giro la camera e' tornata")
+	_premi_vista(visore, "sterzo")
+	visore.cursore.value = 1.0
+	verifica(is_equal_approx(visore.contenuto.volante_giro, -1.0) and "76 mm" in visore.esito.text, "cursore a destra: volante a destra, 76 mm")
 
 	# Codici del ricambio: ogni lato ha i suoi.
 	for lato in [[false, "77364842"], [true, "77364841"]]:
@@ -502,6 +527,77 @@ func _prova_sospensione_posteriore() -> void:
 			verifica(f.pezzi.keys().all(func(n): return f.pezzi[n].visible and f.pezzi[n].transform.is_equal_approx(prima[n])), chi + "rimontato, ogni pezzo e' in sede")
 			f.free()
 	verifica(segni.all(func(v): return v == [1.0, 1.0, 1.0, 1.0]), "assale: ogni vite e ogni dado si svita in senso antiorario %s" % [segni])
+
+
+## Volante, pignone, cremagliera e ruote legati con le misure vere.
+func _prova_sterzo() -> void:
+	for usato in [false, true]:
+		var s := Sterzo.new()
+		root.add_child(s)
+		s.monta(usato)
+		var prima := {}
+		for n in s.pezzi:
+			prima[n] = s.pezzi[n].transform
+		verifica(absf(s.gradi[0]) < 0.05 and absf(s.gradi[1]) < 0.05, "sterzo: volante dritto, ruote dritte")
+		s.volante_giro = 1.0
+		verifica(is_equal_approx(s.corsa, 76.0) and absf(s.angoli()[0]) / TAU > 1.49, "sterzo: un giro e mezzo di pignone, 76 mm")
+		verifica(s.gradi[0] > 28 and s.gradi[1] > s.gradi[0], "sterzo: tutto a sinistra, interna %.1f gradi, esterna %.1f" % [s.gradi[1], s.gradi[0]])
+		var davanti: Vector3 = s._ruotano[0].global_basis * Vector3(0, 0, -1)
+		verifica(davanti.y < 0, "sterzo: la ruota destra punta a sinistra")
+		verifica(absf(absf(s.angoli()[2]) - PI) < 0.05, "sterzo: a fondo corsa il volante e' capovolto, un giro e mezzo")
+		verifica(s.cuffie[0].lunghezza > 260 and s.cuffie[1].lunghezza < 140, "sterzo: una cuffia si allunga (%.0f mm), l'altra si schiaccia (%.0f)" % [s.cuffie[0].lunghezza, s.cuffie[1].lunghezza])
+		var snodo: Vector3 = s._nodi[0]["tirante snodo"].global_position * 1000.0 - Vector3(0, s._quota("tirante_sterzo_ant", "lunghezza"), 0)
+		var sfera: Vector3 = s._nodi[0]["testina perno"].global_position * 1000.0
+		verifica(absf(snodo.distance_to(sfera) - s._tirante) < 0.05 and sfera.distance_to(s._ruotano[0].global_transform * (s._testina / 1000.0) * 1000.0) < 0.05, "sterzo: tirante lungo uguale e testina nel suo foro anche a ruote girate")
+		s.volante_giro = 0.0
+		var passi := ["ruote_tolte", "testine_tolte", "bullone_snodo_tolto", "volante_tolto", "piantone_tolto", "viti_scatola_tolte", "scatola_tolta", "testine_svitate", "cuffie_tolte", "tiranti_tolti"]
+		for p in passi:
+			s.set(p, 1.0)
+		var a: Vector3 = s.pezzi["scatola alluminio"].global_position - s._nodi[0].fuori.global_position
+		var b: Vector3 = s.pezzi["scatola alluminio"].global_position - Montaggio.specchio(s._mezzeria).affine_inverse() * s._nodi[1].fuori.global_position
+		verifica(a.length() < 0.0001 and b.length() < 0.0001, "sterzo: tolta la scatola, i due tiranti la seguono")
+		passi.reverse()
+		for p in passi:
+			s.set(p, 0.0)
+		verifica(s.pezzi.keys().all(func(n): return s.pezzi[n].visible and s.pezzi[n].transform.is_equal_approx(prima[n])), "sterzo: rimontato, ogni pezzo e' in sede")
+		s.free()
+
+
+## Pressione nei due circuiti, freno a mano che allarga davvero le ganasce, spurgo e smontaggio.
+func _prova_impianto_freni() -> void:
+	var f := ImpiantoFreni.new()
+	root.add_child(f)
+	f.monta(false)
+	var prima := {}
+	for n in f.pezzi:
+		prima[n] = f.pezzi[n].transform
+	f.pedale = 1.0
+	verifica(is_equal_approx(f.corsa_pedale(), 48.0) and f.pressione.a == 1.0 and f.pressione.b == 1.0, "freni: pedale giu' di 48 mm, due circuiti in pressione")
+	f.pedale = 0.0
+	f.guasto = 1.0
+	verifica(f.corsa_pedale() > 100.0 and f.pressione.a == 1.0 and f.pressione.b == 0.0, "freni: circuito rotto, pedale lungo %.0f mm ma l'altro frena" % f.corsa_pedale())
+	f.guasto = 0.0
+	verifica(f.dietro.all(func(d): return d.freno.freno_a_mano_rilasciato == 1.0), "freni: leva giu', ganasce libere")
+	f.leva_tirata = 1.0
+	verifica(f.dietro.all(func(d): return absf(d.freno.angolo_leva()) > 0.05) and f.pezzi["leva bilanciere"].position.z < -0.01, "freni: leva su, il bilanciere tira e le ganasce si allargano")
+	f.leva_tirata = 0.0
+	for t in f.flessibili:
+		verifica(t.tensione < 0.95 and absf(t.lunghezza() - 185.0) < 2.0 and t.raggio_minimo() > 20.0, "freni: flessibile posteriore lungo %.0f mm, non tira" % t.lunghezza())
+	for i in [1, 2, 3, 4]:
+		f.spurgo = float(i)
+		var dove: Vector3 = f.bottiglia.position
+		verifica(f.bottiglia.visible and (dove.y < -0.678) == (i in [2, 3]) and (dove.z > 1.0) == (i in [1, 3]), "freni: bottiglia alla ruota " + f.RUOTE[i - 1])
+	f.spurgo = 5.0
+	verifica(not f.bottiglia.visible and f.spurgo == 0.0 and f.pedale == 0.0, "freni: spurgo finito")
+	var passi := ["serbatoio_svuotato", "tubi_pompa_staccati", "pompa_tolta", "pedale_sganciato", "servofreno_tolto"]
+	for p in passi:
+		f.set(p, 1.0)
+	verifica(not f.pezzi["pompa alluminio"].visible and not f.pezzi["servo guscio"].visible and f.pezzi["abs alluminio"].visible, "freni: pompa e servofreno tolti, l'ABS resta")
+	passi.reverse()
+	for p in passi:
+		f.set(p, 0.0)
+	verifica(f.pezzi.keys().all(func(n): return f.pezzi[n].visible and f.pezzi[n].transform.is_equal_approx(prima[n])), "freni: rimontato, ogni pezzo e' in sede")
+	f.free()
 
 
 func _alta_mesh(m: MeshInstance3D) -> float:

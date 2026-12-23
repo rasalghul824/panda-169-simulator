@@ -42,3 +42,15 @@ func _svita(nome: String, corsa: float, presa: float, passo: float) -> void:
 	if pezzi.has(nome):
 		var s: Transform3D = _sede[pezzi[nome]]
 		pezzi[nome].transform = s * Transform3D(Basis(Vector3.UP, mano * TAU * minf(corsa, presa) / passo), Vector3(0, corsa / 1000.0, 0))
+
+
+## Un nodo per materiale, chiamati "prefisso materiale". Per i pezzi che nascono in sede e si muovono a parti.
+func _parti(prefisso: String, id: String, variante: String, padre: Node3D = self, dove := Transform3D()) -> void:
+	var p := Parte.separa(Parte.carica(id).modello(variante))
+	for n in p:
+		_metti(prefisso + " " + n, p[n], dove, padre)
+
+
+## Specchio rispetto al piano y = mezzeria (mm): porta il lato destro sul sinistro.
+static func specchio(mezzeria: float) -> Transform3D:
+	return Transform3D(Basis.from_scale(Vector3(1, -1, 1)), Vector3(0, 2.0 * mezzeria / 1000.0, 0))

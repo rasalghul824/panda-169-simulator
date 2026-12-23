@@ -13,6 +13,7 @@ ID = ("semiasse_ant", "dado_semiasse_ant", "braccio_ant", "bullone_sfera_ant", "
 SCHEDE = {i: scheda(i) for i in ID}
 Q = {i: {k: v["valore"] for k, v in d["quote"].items()} for i, d in SCHEDE.items()}
 QB, QT, QR, QL, QS, QE, QX = (Q[i] for i in ("braccio_ant", "testina_sterzo_ant", "tirante_sterzo_ant", "bielletta_ant", "semiasse_ant", "sensore_abs_ant", "barra_stabilizzatrice_ant"))
+PRESA = 20.0  # tirante dentro la testina
 CORSA = QA["corsa_a_terra"]
 
 
@@ -24,7 +25,7 @@ def w(x, y, z):
 # Punti fissi sul montante.
 SFERA = w(QM["distanza_testa_sferica"] + 40.0, 0, -28.0)
 _s = np.radians(7)
-TESTINA = w(-QM["braccio_sterzo"] * np.sin(_s) - 10.6 - QT["altezza_sfera"], -QM["braccio_sterzo"] * np.cos(_s), -46.0)
+TESTINA = w(-QM["braccio_sterzo"] * np.sin(_s) - 10.6 - QT["altezza_sfera"], -QM["braccio_sterzo"] * np.cos(_s), -QM["rientro_testina"])
 SPALLAMENTO = 15.0  # dietro la faccia interna del disco: li' finisce l'anello interno del cuscinetto
 GIUNTO = w(0, 0, -SPALLAMENTO - QS["centro_giunto_ruota"])
 CIMA = (GAMBA @ [0, SPALLA, 0, 1])[:3]  # spallamento dello stelo tutto esteso
@@ -32,7 +33,7 @@ LINGUETTA = (GAMBA @ [-36.0, QA["lunghezza_corpo"] - 84.0 - QA["distanza_attacco
 # Punti fissi sulla scocca, a ruota sollevata.
 SALITA = 49.0  # di quanto l'attacco del braccio sta sopra la sfera
 BOCCOLA = SFERA + [-SALITA, -np.sqrt(QB["lunghezza"] ** 2 - SALITA ** 2), 0]
-SNODO = TESTINA + [-46.0, -np.sqrt((QT["lunghezza"] - 35 + QR["lunghezza"]) ** 2 - 46.0 ** 2), 0]
+SNODO = TESTINA + [-46.0, -np.sqrt((QT["lunghezza"] - PRESA + QR["lunghezza"]) ** 2 - 46.0 ** 2), 0]
 CAMBIO = GIUNTO + [-32.0, -(QS["lunghezza"] - 61 - QS["centro_giunto_ruota"] - 111.0), 0]
 OCCHIO0 = LINGUETTA + [QL["lunghezza"], -30.0, -27.0]  # occhio della barra a ruota sollevata, prima di chiudere la bielletta
 ASSE_BARRA = OCCHIO0 + [-20.0, 0, -QX["braccio"]]
@@ -112,9 +113,9 @@ def monta(corsa=0.0, variante=0):
         out["testina " + n] = sposta(m, TESTINA)
     tir = tutto_di("tirante_sterzo_ant")
     for n in ("asta", "zinco"):
-        out["tirante " + n] = sposta(sposta(tir[n], [0, -(QT["lunghezza"] - 35), 0]).apply_transform(ruota_attorno(z, at, [0, 0, 0])), TESTINA)
-    fine = TESTINA + (ruota_attorno(z, at, [0, 0, 0]) @ [0, -(QT["lunghezza"] - 35 + QR["lunghezza"]), 0, 1])[:3]
-    out["cremagliera"] = sposta(sposta(tir["cremagliera"], [0, QR["lunghezza"], 0]), fine)  # scorre di pochi decimi
+        out["tirante " + n] = sposta(sposta(tir[n], [0, -(QT["lunghezza"] - PRESA), 0]).apply_transform(ruota_attorno(z, at, [0, 0, 0])), TESTINA)
+    fine = TESTINA + (ruota_attorno(z, at, [0, 0, 0]) @ [0, -(QT["lunghezza"] - PRESA + QR["lunghezza"]), 0, 1])[:3]
+    out["tirante snodo"] = sposta(sposta(tir["snodo"], [0, QR["lunghezza"], 0]), fine)  # scorre di pochi decimi
     s = tutto_di("semiasse_ant", scegli("semiasse_ant"))
     centro = [0, -QS["centro_giunto_ruota"], 0]
     a = verso(GIUNTO, f(CAMBIO))

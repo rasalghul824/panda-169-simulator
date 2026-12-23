@@ -18,9 +18,9 @@ var _mesh := MeshInstance3D.new()
 
 func prepara(parte: Parte, variante: String, rigido := 40.0) -> void:
 	_s0 = rigido
-	_g = parte.quota("posizione_gommino")
-	_s1 = parte.quota("fine_guaina")
-	_lunghezza = parte.quota("lunghezza")
+	_lunghezza = parte.dati.quote.get("lunghezza_totale", parte.dati.quote.lunghezza).valore
+	_g = parte.quota("posizione_gommino") if parte.dati.quote.has("posizione_gommino") else 0.0
+	_s1 = parte.quota("fine_guaina") if parte.dati.quote.has("fine_guaina") else _lunghezza - rigido
 	var n := int(_lunghezza / PASSO) + 1
 	for i in n:
 		_scheletro.add_bone("o%d" % i)
@@ -74,6 +74,19 @@ func piega(a: Vector3, da: Vector3, g: Vector3, dg: Vector3, b: Vector3, db: Vec
 		else:
 			punti.append(b - db * (_lunghezza - s))
 	_posa(verso_x)
+
+
+## Come piega, ma per un tubo senza gommino: una curva sola tra i due raccordi.
+func piega_libera(a: Vector3, da: Vector3, b: Vector3, db: Vector3) -> void:
+	var p := a + da * _s0
+	var q := b - db * (_lunghezza - _s1)
+	tensione = p.distance_to(q) / (_s1 - _s0)
+	var c := _curva(p, da, q, db, _s1 - _s0)
+	punti.clear()
+	for i in _scheletro.get_bone_count():
+		var s := i * PASSO
+		punti.append(a + da * s if s <= _s0 else c.sample_baked(s - _s0) if s < _s1 else b - db * (_lunghezza - s))
+	_posa(Vector3.ZERO)
 
 
 ## Curva dolce tra due estremi con la lunghezza richiesta: si allargano le tangenti finche' non torna.

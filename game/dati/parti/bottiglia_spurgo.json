@@ -1,0 +1,25 @@
+{
+  "id": "bottiglia_spurgo",
+  "nome": "Bottiglia per lo spurgo",
+  "gruppo": "attrezzi",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "plastica", "densita_kg_m3": 950},
+  "quote": {
+    "diametro": {"valore": 64.0, "unita": "mm", "stato": "stimato", "nota": "Attrezzo generico."},
+    "altezza": {"valore": 120.0, "unita": "mm", "stato": "stimato", "nota": "Attrezzo generico."}
+  },
+  "varianti": {
+    "attrezzo": {"etichetta": "Attrezzo", "modello": "res://modelli/bottiglia_spurgo_attrezzo.glb"}
+  },
+  "ispezione": {
+    "invito": "Prima di usarla, versa un dito di liquido nuovo.",
+    "azione": "Ispeziona",
+    "attrezzo": {"esito": 0, "testo": "Il tubo deve restare immerso: così al rilascio non torna aria. Il liquido usato non si riusa e corrode la vernice"}
+  },
+  "mostra": [["Diametro", "diametro"], ["Altezza", "altezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {}
+}

@@ -1,32 +1,46 @@
 {
   "id": "tirante_sterzo_ant",
   "nome": "Tirante dello sterzo",
-  "gruppo": "sospensione_anteriore",
+  "gruppo": "sterzo",
   "veicolo": "Fiat Panda (169) 1.2 8v",
   "quantita_per_auto": 2,
-  "codici": {"oem": [], "equivalenti": []},
+  "codici": {"oem": [], "equivalenti": ["SKF VKDY 322012", "Delphi TA1969", "Febi 22959"]},
   "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "massa_catalogo_kg": [0.415, 0.418],
   "quote": {
-    "diametro_filetto": {"valore": 12.0, "unita": "mm", "stato": "catalogo", "fonte": "espertoautoricambi", "nota": "M12x1,5, come la testina."},
-    "passo_filetto": {"valore": 1.5, "unita": "mm", "stato": "catalogo", "fonte": "espertoautoricambi"},
-    "lunghezza": {"valore": 198.0, "unita": "mm", "stato": "stimato", "nota": "Dalla punta filettata al centro dello snodo interno: scelta perche' il tirante resti parallelo al braccio."},
+    "diametro_filetto": {"valore": 12.0, "unita": "mm", "stato": "catalogo", "fonte": "testine", "nota": "M12x1,5, come la testina."},
+    "passo_filetto": {"valore": 1.5, "unita": "mm", "stato": "catalogo", "fonte": "testine"},
+    "lunghezza_totale": {"valore": 242.0, "unita": "mm", "stato": "catalogo", "fonte": "tirante_2407", "nota": "SKF VKDY 322012. Altri marchi: 240 e 241,5 mm."},
+    "lunghezza_alla_spalla": {"valore": 228.0, "unita": "mm", "stato": "catalogo", "fonte": "tirante_2407", "nota": "Fino alla battuta contro la cremagliera: il resto e' il filetto M14."},
+    "diametro_filetto_snodo": {"valore": 14.0, "unita": "mm", "stato": "catalogo", "fonte": "tirante_2407", "nota": "M14x1,5"},
+    "passo_filetto_snodo": {"valore": 1.5, "unita": "mm", "stato": "catalogo", "fonte": "tirante_2407"},
+    "lunghezza_filetto_snodo": {"valore": 14.0, "unita": "mm", "stato": "catalogo", "fonte": "tirante_2407", "nota": "242 meno 228."},
+    "lunghezza": {"valore": 213.0, "unita": "mm", "stato": "stimato", "nota": "Dalla punta filettata al centro dello snodo: 228 meno la spalla. Prima era stimata 198."},
+    "spalla_snodo": {"valore": 15.0, "unita": "mm", "stato": "stimato", "nota": "Dal centro della sfera alla battuta."},
     "diametro_asta": {"valore": 14.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
     "lunghezza_filetto": {"valore": 70.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
-    "diametro_snodo": {"valore": 32.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare. Cuffia della scatola sterzo non modellata."},
+    "diametro_gola": {"valore": 12.0, "unita": "mm", "stato": "catalogo", "fonte": "cuffie", "nota": "La cuffia ha il bordo da 10-12 mm."},
+    "posizione_gola": {"valore": 93.5, "unita": "mm", "stato": "stimato", "nota": "Dal centro dello snodo a dove stringe la cuffia, a ruote dritte."},
+    "diametro_snodo": {"valore": 35.0, "unita": "mm", "stato": "catalogo", "fonte": "delphi", "nota": "Ingombro del ricambio: 35 x 35 mm."},
     "chiave_controdado": {"valore": 19.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
   },
   "varianti": {
     "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/tirante_sterzo_ant_nuovo.glb"}
   },
   "ispezione": {
-    "invito": "Guarda il filetto dove si avvita la testina.",
+    "invito": "Guarda il filetto e muovi lo snodo interno.",
     "azione": "Ispeziona",
-    "nuovo": {"esito": 0, "testo": "Filetto pulito, dritto. Il controdado blocca la testina: prima di svitarla segna la posizione, decide la convergenza"}
+    "nuovo": {"esito": 0, "testo": "Filetto pulito e snodo duro ma senza gioco. Il controdado blocca la testina: segna la posizione, decide la convergenza"}
   },
-  "mostra": [["Filetto", "diametro_filetto"], ["Asta", "diametro_asta"]],
-  "serraggi": {},
+  "mostra": [["Lunghezza", "lunghezza_totale"], ["Filetto testina", "diametro_filetto"], ["Filetto cremagliera", "diametro_filetto_snodo"]],
+  "serraggi": {
+    "snodo_cremagliera": {"valore": 70, "unita": "Nm", "stato": "da_confermare", "nota": "Nessuna fonte trovata: ordine di grandezza per una M14. Serve il manuale d'officina."}
+  },
   "montaggio": {"origine": "punta filettata", "asse_godot": "+Y verso la ruota"},
   "fonti": {
-    "espertoautoricambi": "https://www.espertoautoricambi.it/ricambi-online/testine-sterzo/fiat-panda/panda-169"
+    "cuffie": "https://www.tuttoautoricambi.it/pezzi-di-ricambio/fiat/cuffia-scatola-sterzo/panda-169.html",
+    "delphi": "https://www.autovaux.co.uk/delphi-ta1969-inner-tie-rod-lh-rh-fiat-panda",
+    "testine": "https://www.espertoautoricambi.it/ricambi-online/testine-sterzo/fiat-panda/panda-169",
+    "tirante_2407": "https://2407.pl/en/traction-steering/fiat-cars/panda-van-169-4177/"
   }
 }

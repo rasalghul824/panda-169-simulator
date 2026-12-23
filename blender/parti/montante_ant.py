@@ -79,7 +79,7 @@ def getto(q):
     pezzi.append(parete(scafo(cerchio(-60, -38, 7), cerchio(-32, -14, 8), cerchio(-32, 6, 8)), -21, 21))
     # Braccio dello sterzo, all'indietro.
     L = q["braccio_sterzo"]
-    ys, xt, zt = -L * math.cos(math.radians(7)), -L * math.sin(math.radians(7)), -46
+    ys, xt, zt = -L * math.cos(math.radians(7)), -L * math.sin(math.radians(7)), -q["rientro_testina"]
     pezzi.append(cilindro((xt - 11, ys, zt), (xt + 11, ys, zt), 14, 40, 1.5))
     m = estruso("sterzo", contorno(unary_union([scafo(cerchio(ys, zt, 9), cerchio(-36, -14, 9), cerchio(-36, -4, 9))])), -9, 9)
     m.data.transform(Matrix(((0, 0, 1), (1, 0, 0), (0, 1, 0))).to_4x4())
@@ -133,9 +133,9 @@ def lavora(corpo, q, lucido):
     L, rt, k = q["braccio_sterzo"], q["diametro_foro_testina"] / 2, 1 / (2 * q["conicita_testina"])
     ys, xt = -L * math.cos(math.radians(7)), -L * math.sin(math.radians(7))
     cono = tornito("cono", [(0, -30), (rt - 19.4 * k, -30), (rt + 40.6 * k, 30), (0, 30)], 48)
-    taglia(posa(cono, (xt, ys, -46), Matrix(((0, 0, -1), (0, 1, 0), (1, 0, 0))).to_quaternion()))
+    taglia(posa(cono, (xt, ys, -q["rientro_testina"]), Matrix(((0, 0, -1), (0, 1, 0), (1, 0, 0))).to_quaternion()))
     for lato in (-1, 1):
-        taglia(cilindro((xt + lato * 10.6, ys, -46), (xt + lato * 40, ys, -46), 11.5, 48, 0.1))
+        taglia(cilindro((xt + lato * 10.6, ys, -q["rientro_testina"]), (xt + lato * 40, ys, -q["rientro_testina"]), 11.5, 48, 0.1))
     # Morsetto: foro del perno, taglio e bullone di traverso, che passa accanto al perno.
     xb, zb, rp = q["distanza_testa_sferica"], -28, q["diametro_testa_sferica"] / 2
     taglia(cilindro((xb - 14.7, 0, zb), (xb + 40, 0, zb), rp, 64, 0.1))

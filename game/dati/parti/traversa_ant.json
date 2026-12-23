@@ -1,0 +1,30 @@
+{
+  "id": "traversa_ant",
+  "nome": "Traversa anteriore (parte centrale)",
+  "gruppo": "sterzo",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "lamiera d'acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "larghezza": {"valore": 210.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "altezza": {"valore": 40.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "spessore": {"valore": 3.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "distanza_fori": {"valore": 339.0, "unita": "mm", "stato": "catalogo", "fonte": "tuttoautoricambi", "nota": "Come i fissaggi della scatola."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/traversa_ant_nuova.glb"}
+  },
+  "ispezione": {
+    "invito": "Cerca ruggine, crepe e fori ovali dove si avvita la scatola.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Unisce i due tratti di culla e porta la scatola sterzo. Sagoma ipotizzata: la traversa vera pesa 10,5 o 15,2 kg secondo il ricambio"}
+  },
+  "mostra": [["Larghezza", "larghezza"], ["Tra i fori", "distanza_fori"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {
+    "culla": "https://www.autoparti.it/ponte-assale/fiat/panda-169",
+    "tuttoautoricambi": "https://www.tuttoautoricambi.it/pezzi-di-ricambio/fiat/servosterzo/panda-169.html"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "serbatoio_freni",
+  "nome": "Serbatoio del liquido freni",
+  "gruppo": "impianto_freni",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "polipropilene", "densita_kg_m3": 900},
+  "quote": {
+    "altezza": {"valore": 70.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "larghezza": {"valore": 72.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "lunghezza": {"valore": 108.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "spessore": {"valore": 2.5, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Al livello", "modello": "res://modelli/serbatoio_freni_nuovo.glb"},
+    "basso": {"etichetta": "Basso e scuro", "modello": "res://modelli/serbatoio_freni_basso.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda livello e colore, senza aprire se non serve.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Livello giusto e liquido chiaro. Il liquido assorbe acqua: si cambia a scadenza anche se sembra buono"},
+    "basso": {"esito": 2, "testo": "Basso e scuro. Prima di rabboccare cerca il motivo: pastiglie finite o una perdita. Poi liquido nuovo e spurgo"}
+  },
+  "mostra": [["Altezza", "altezza"], ["Lunghezza", "lunghezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {}
+}

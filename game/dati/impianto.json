@@ -1,0 +1,23 @@
+{
+  "nota": "Punti comuni di sterzo e impianto freni, letti da blender/auto.py, tests/ e game/script. mm. x = basso, y = verso la ruota destra, z = indietro. Origine: asse ruota anteriore destra, faccia interna del disco, auto sollevata. Dove non c'e' una fonte sono posizioni stimate.",
+  "mezzeria": -678.0,
+  "mezzeria_nota": "40 (faccia del disco) - 35 (campanatura) - 683 (meta' carreggiata da 1366).",
+  "posteriore": [-10.7, 35.5, 2299.0],
+  "posteriore_nota": "Origine della ruota posteriore destra: passo 2299, carreggiata 1357; 10,7 = differenza tra le due corse a ruota sollevata.",
+  "cremagliera": [-88.83, -678.0, 124.07],
+  "inclinazione_pignone": 25.0,
+  "sbandamento_pignone": 15.0,
+  "pignone_y": -828.0,
+  "volante": [-640.0, -988.0, 760.0],
+  "piantone_basso": [-295.0, -965.6, 319.0],
+  "pedale_perno": [-550.0, -895.0, 425.0],
+  "servofreno": [-450.0, -895.0, 310.0],
+  "abs": [-330.0, -1060.0, -170.0],
+  "scocca_tubo_ant": [-266.0, -198.0, 83.0],
+  "scocca_tubo_ant_verso": [-0.91, -0.39, -0.13],
+  "tubo_post_assale": [-95.0, -165.0, -250.0],
+  "tubo_post_assale_verso": [-0.744, -0.373, -0.555],
+  "tubo_post_scocca": [-158.8, -274.3, -240.7],
+  "tubo_post_scocca_verso": [0.394, -0.917, 0.065],
+  "leva_perno": [-28.0, -698.0, 1270.0]
+}

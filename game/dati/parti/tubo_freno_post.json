@@ -1,0 +1,36 @@
+{
+  "id": "tubo_freno_post",
+  "nome": "Tubo freno posteriore",
+  "gruppo": "impianto_freni",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": ["Ridex 83B0350", "Mapco 3339"]},
+  "materiale": {"nome": "gomma e acciaio", "densita_kg_m3": 1300},
+  "quote": {
+    "lunghezza_totale": {"valore": 188.0, "unita": "mm", "stato": "catalogo", "fonte": "tubi_post", "nota": "Con i raccordi. Alcune versioni hanno invece un tubo da 245 mm: controllare dal telaio."},
+    "lunghezza": {"valore": 165.0, "unita": "mm", "stato": "catalogo", "fonte": "tubi_post", "nota": "Lunghezza utile di catalogo."},
+    "diametro_filetto": {"valore": 10.0, "unita": "mm", "stato": "catalogo", "fonte": "tubi_post", "nota": "Femmina M10x1 ai due capi."},
+    "passo_filetto": {"valore": 1.0, "unita": "mm", "stato": "catalogo", "fonte": "tubi_post"},
+    "chiave": {"valore": 17.0, "unita": "mm", "stato": "catalogo", "fonte": "tubi_post", "nota": "Catalogo: chiave 17 / 17."},
+    "diametro_esterno": {"valore": 10.5, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/tubo_freno_post_nuovo.glb"},
+    "screpolato": {"etichetta": "Screpolato", "modello": "res://modelli/tubo_freno_post_screpolato.glb"}
+  },
+  "ispezione": {
+    "invito": "Piegalo tra le dita e cerca crepe e bagnato.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Morbido e asciutto. Collega la scocca all'assale, che si muove"},
+    "screpolato": {"esito": 2, "testo": "Crepe nella gomma: cambiarli entrambi e spurgare"}
+  },
+  "mostra": [["Lunghezza", "lunghezza_totale"], ["Filetto", "diametro_filetto"], ["Chiave", "chiave"]],
+  "serraggi": {
+    "raccordi": {"valore": 16, "unita": "Nm", "stato": "catalogo", "fonte": "fiat_servofreno", "nota": "1,6 daNm, dal manuale elettronico Fiat."}
+  },
+  "montaggio": {"origine": "bocca sull'assale", "asse_godot": "+Y verso la scocca"},
+  "fonti": {
+    "fiat_servofreno": "https://aftersales.fiat.com/elearnsections/frmMainPage.aspx?nodeID=2747323&languageID=1&markID=1&modelID=2000044&valID=2000901&prodID=169000000&sectionName=Diagnosi",
+    "tubi_post": "https://www.autoparti.it/tubi-freno/fiat/panda-169"
+  }
+}

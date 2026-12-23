@@ -271,6 +271,17 @@ var bullone_sfera_tolto := 0.0:
 		if avantreno:
 			avantreno.bullone_sfera_tolto = v
 
+var bulloni_braccio_tolti := 0.0:
+	set(v):
+		bulloni_braccio_tolti = v
+		if avantreno:
+			avantreno.bulloni_braccio_tolti = v
+var braccio_tolto := 0.0:
+	set(v):
+		braccio_tolto = v
+		if avantreno:
+			avantreno.braccio_tolto = v
+
 ## 1 = montante, mozzo e cuscinetto fuori: prima su, dal perno della sfera, poi verso di noi, dalla semiasse.
 var montante_tolto := 0.0:
 	set(v):
@@ -404,7 +415,7 @@ func monta(var_disco: String, var_pastiglia: String, var_pinza := "nuova", sinis
 	_portati = {}
 	for n in ["Montante", "Anello", "Mozzo", "Cuscinetto"]:
 		_portati[get_node(n)] = (get_node(n) as Node3D).position
-	for p in ["a_terra", "dado_semiasse_allentato", "dado_semiasse_tolto", "sensore_tolto", "bielletta_tolta", "testina_tolta", "bullone_sfera_tolto", "montante_tolto",
+	for p in ["a_terra", "dado_semiasse_allentato", "dado_semiasse_tolto", "sensore_tolto", "bielletta_tolta", "testina_tolta", "bullone_sfera_tolto", "montante_tolto", "bulloni_braccio_tolti", "braccio_tolto",
 			"bulloni_tolti", "ruota_tolta", "apertura", "scostamento", "coppiglia_tolta", "perno_tolto", "viti_tolte", "supporto_tolto", "viti_disco_tolte", "disco_tolto",
 			"tubo_sganciato", "bulloni_montante_tolti", "dado_duomo_tolto", "ammortizzatore_tolto"]:
 		set(p, get(p))

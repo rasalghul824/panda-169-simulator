@@ -1,6 +1,6 @@
 # Stato del progetto
 
-Aggiornato: 22 dicembre 2026
+Aggiornato: 23 dicembre 2026
 
 ## Decisioni prese
 
@@ -20,22 +20,23 @@ Aggiornato: 22 dicembre 2026
 | Mozzo, cuscinetto (ABS) e viti disco | Fatto, 17 quote da verificare |
 | Bulloni ruota | Fatto, 1 quota da verificare |
 | Cerchio e pneumatico | Fatto, 13 quote da verificare |
-| Smontaggio completo del gruppo | Fatto: 44 passi tra smontaggio e rimontaggio, da auto a terra ad auto a terra, piu' 12 al banco per la molla |
+| Smontaggio completo del gruppo | Fatto: 48 passi tra smontaggio e rimontaggio, da auto a terra ad auto a terra, piu' 12 al banco per la molla |
 | Lato sinistro | Fatto: pulsante "Lato sinistro" nel gioco |
 
 ## Gruppo 2: sospensione anteriore
 
 | Componente | Stato |
 |---|---|
-| Montante e anello elastico | Fatto, 22 quote da verificare |
+| Montante e anello elastico | Fatto, 23 quote da verificare |
 | Ammortizzatore, bulloni e dadi | Fatto, 30 quote da verificare |
 | Molla, piattello, cuscinetto e supporto superiore, tampone, cuffia, dadi, scodellino, duomo | Fatto, 34 quote da verificare |
 | Semiasse (destra 827 mm, sinistra 596) e dado da 32 | Fatto, 6 quote da verificare |
 | Braccio con testa sferica, bulloni, tratto di culla | Fatto, 27 quote da verificare |
-| Testina, dado e tirante dello sterzo | Fatto, 10 quote da verificare |
+| Testina, dado e tirante dello sterzo | Fatto, 11 quote da verificare (il resto dello sterzo e' il gruppo 5) |
 | Bielletta, dado e barra stabilizzatrice (meta') | Fatto, 5 quote da verificare |
 | Sensore ABS e vite | Fatto, 9 quote da verificare |
 | Auto a terra | Fatto: stelo, molla, cuffia, tubo freno e cavo seguono |
+| Smontaggio del braccio dalla culla | Fatto: ultimi due passi della vista "Davanti" |
 | Parapolvere del disco | **Non fatto di proposito**: vedi Questioni aperte |
 
 L'avantreno e' completo.
@@ -63,7 +64,30 @@ Scheda unica: `docs/parti/tamburo_post.md`.
 | Viti, bulloni e dado | Fatto, 26 quote da verificare |
 | Smontaggio completo | Fatto: 24 passi, destra e sinistra (vista "Assale dietro") |
 
-Scheda unica: `docs/parti/assale_post.md`. Le quattro ruote sono complete. **Prossimo: scatola dello sterzo**, oppure impianto freni (pompa, tubi, cavo del freno a mano, spurgo).
+Scheda unica: `docs/parti/assale_post.md`. Le quattro ruote sono complete.
+
+## Gruppo 5: sterzo
+
+| Componente | Stato |
+|---|---|
+| Scatola, viti, cuffie, traversa | Fatto, 18 quote da verificare |
+| Albero con due cardani e bullone | Fatto, 10 quote da verificare |
+| Piantone elettrico, volante e vite | Fatto, 15 quote da verificare |
+| Vista "Sterzo" | Fatto: cursore del volante, 3 manovre e 20 passi |
+
+Scheda unica: `docs/parti/sterzo.md`.
+
+## Gruppo 6: impianto freni e freno a mano
+
+| Componente | Stato |
+|---|---|
+| Pedale, servofreno, pompa, serbatoio e dadi | Fatto, 23 quote da verificare |
+| Gruppo ABS, tubi rigidi, flessibili posteriori | Fatto, 6 quote da verificare |
+| Leva e cavi del freno a mano | Fatto, 8 quote da verificare |
+| Spurgo | Fatto: una ruota alla volta, con bottiglia |
+| Vista "Freni" | Fatto: tutta l'auto, 21 passi |
+
+Scheda unica: `docs/parti/impianto_freni.md`. Freni, sospensioni e sterzo sono completi, salvo i pezzi elencati in Questioni aperte. **Prossimo: motore** (serve prima decidere da dove cominciare) oppure culla intera e scocca anteriore, per dare una posizione vera a cio' che oggi e' stimato.
 
 ## Lato
 
@@ -74,14 +98,20 @@ Codice pinza: Febi, Brembo e quasi tutti i rivenditori danno 77364842 a destra; 
 
 ## Gruppi successivi
 
-Scatola sterzo, impianto freni, motore, cambio, impianti, carrozzeria e interni, diagnosi completa.
+Motore, cambio, impianti, carrozzeria e interni, diagnosi completa.
 
 ## Questioni aperte
+
+- **Diametro di sterzata**: 7,2 m nel modello contro 9,1 del libretto. Dipende dal braccio di sterzo (125 mm da foto, +-15). Provato 140: la testina tocca il cerchio. Misurare braccio e corsa.
+- **Posizioni di sterzo e freni** (`game/dati/impianto.json`): volante, piantone, pedale, servofreno, ABS, leva, percorsi dei tubi. Tutte stimate finche' non ci sono motore e scocca.
+- Coppie senza fonte: viti della scatola, snodi interni, giunto, volante, dadi della pompa.
+- Ordine di spurgo da confermare.
+- Non modellati: sensore ABS posteriore, tubo di depressione, fascette dei tubi, interno del servofreno.
 
 - **Assale posteriore**: sagoma da foto, in proporzione al tamburo. Coppie di boccola e staffa non trovate: manuale d'officina.
 - Corsa posteriore a terra (molla 267 mm) calcolata da rigidita' e peso: misurarla.
 - **Freno posteriore**: scelto l'impianto Bosch; il Lockheed ha pezzi diversi. Guardare quale monta l'auto.
-- Non modellati dietro: interno del cuscinetto, cavo del freno a mano oltre il piatto, sensore ABS posteriore, spurgo come procedura.
+- Non modellati dietro: interno del cuscinetto, sensore ABS posteriore.
 - Dado del mozzo posteriore: filetto M22x1,5 stimato, 280 Nm da confermare sul manuale.
 - Registro "bloccato" e ganasce usurate: nel gioco la leva del freno a mano si muove come da nuova, la corsa piu' lunga non e' simulata.
 - **Parapolvere del disco**: nelle foto della guida Autodoc del braccio (passo 7) il lato interno del disco e' scoperto, la guida del cuscinetto non lo nomina e nei cataloghi non c'e' un ricambio per la 169. Guardare sull'auto vera: se c'e', va modellato.
@@ -89,7 +119,7 @@ Scatola sterzo, impianto freni, motore, cambio, impianti, carrozzeria e interni,
 - **Culla, passacavo ABS e staffa del tubo freno**: posizioni provvisorie, non misurate.
 - Corsa a terra 39 mm: calcolata da molla e peso (la vecchia stima di 60 non toglieva ruota e freno). Misurarla sull'auto: distanza tra mozzo e parafango, sollevata e a terra.
 - Barra stabilizzatrice: 19, 20, 21 o 22 mm secondo la versione; alcuni allestimenti non la hanno.
-- Interno dei giunti omocinetici e cuffia della scatola sterzo non modellati.
+- Interno dei giunti omocinetici non modellato.
 - Verificare sul pezzo reale: flangia, campana, piste e fori di fissaggio del disco.
 - Coppia dei bulloni ruota: 98 Nm (cataloghi e guida attuale), 86 Nm per i cerchi in acciaio (articolo Autodoc) o 120 Nm (vecchio PDF). Il libretto Fiat non la riporta nelle parti lette. Da confermare sul manuale.
 - Viti del supporto: corrette da M12 (stima) a M10x1,25, da confermare. Coppia 55, 57, 60, 70 o 75 Nm secondo la fonte.
@@ -107,6 +137,18 @@ Scatola sterzo, impianto freni, motore, cambio, impianti, carrozzeria e interni,
 Libretto Fiat 603.81.222 (luglio 2007): https://aftersales.fiat.com/eLumData/IT/00/169_PANDA/00_169_PANDA_603.81.222_IT_01_07.07_L_LG/00_169_PANDA_603.81.222_IT_01_07.07_L_LG.pdf
 Usato per cerchi, gomme, pressioni, usura e cambio ruota (pp. 126-131, 170-171, 184-186). Contiene anche fluidi, motore, sospensioni e freni: consultarlo per ogni nuovo gruppo.
 Il freno posteriore e' a tamburo.
+
+## Manuale elettronico Fiat (eLearn)
+
+`aftersales.fiat.com/elearnsections/...`: contiene procedure e coppie della 169. Le pagine non si aprono da qui (errore del server), ma la ricerca web ne mostra dei brani: cosi' sono stati trovati circuito incrociato, servofreno da 9 pollici, ABS Bosch 8, raccordi 16 Nm e dadi del servofreno 22 Nm. Cercare "aftersales.fiat.com elearn 169 Panda" piu' il nome del pezzo; se si aprono dal browser, usarle per confermare tutte le coppie.
+
+## Come sono fatti sterzo e impianto freni
+
+- I pezzi nascono in sede, in coordinate dell'auto: `blender/auto.py` (origine sulla ruota anteriore destra). I punti comuni sono in `game/dati/impianto.json`, unica copia per Blender, test e gioco.
+- Il lato sinistro e' lo specchio rispetto alla mezzeria (`Montaggio.specchio`).
+- `Sterzo` e `tests/sterzo.py`, `ImpiantoFreni` e `tests/freni.py`: stessi conti, cambiarli insieme.
+- `SGUARDI` dice dove guarda la camera a ogni passo. Le viste senza lato sono in `AUTO` (visore.gd).
+- `foto.sh` in queste viste e' lento: circa 10 secondi per passo.
 
 ## Come e' fatta la gamba nel gioco
 
@@ -129,7 +171,6 @@ Il freno posteriore e' a tamburo.
 
 - **SKF VKBA 3540 e' il gruppo mozzo POSTERIORE**, gia' usato in `mozzo_post`. Davanti: VKBA 3577 con ABS, 1401 senza.
 - Il perno di guida nel supporto ha ancora un filetto solo estetico (foro largo).
-- Smontaggio del braccio dalla culla: pezzi pronti (bulloni e dadi saldati), passi non ancora nel gioco.
 
 ## Repo GitHub
 

@@ -1,0 +1,33 @@
+{
+  "id": "tubi_freno",
+  "nome": "Tubi rigidi dell'impianto",
+  "gruppo": "impianto_freni",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro": {"valore": 4.75, "unita": "mm", "stato": "stimato", "nota": "3/16 di pollice, misura comune. Da misurare."},
+    "diametro_filetto": {"valore": 10.0, "unita": "mm", "stato": "catalogo", "fonte": "ridex", "nota": "M10x1, come i flessibili."}
+  },
+  "varianti": {
+    "nuovi": {"etichetta": "Nuovi", "modello": "res://modelli/tubi_freno_nuovi.glb"},
+    "arrugginiti": {"etichetta": "Arrugginiti", "modello": "res://modelli/tubi_freno_arrugginiti.glb"}
+  },
+  "ispezione": {
+    "invito": "Segui i tubi sotto la scocca, soprattutto dove passano le fascette.",
+    "azione": "Ispeziona",
+    "nuovi": {"esito": 0, "testo": "Asciutti e senza ruggine. Circuito incrociato: ogni metà della pompa frena una ruota davanti e quella dietro opposta"},
+    "arrugginiti": {"esito": 2, "testo": "Ruggine profonda: sotto pressione possono scoppiare. Si rifà il tubo intero, con le svasature giuste, e si spurga"}
+  },
+  "mostra": [["Tubo", "diametro"], ["Raccordi", "diametro_filetto"]],
+  "serraggi": {
+    "raccordi": {"valore": 16, "unita": "Nm", "stato": "catalogo", "fonte": "fiat_servofreno", "nota": "1,6 daNm, dal manuale elettronico Fiat."}
+  },
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {
+    "fiat_freni": "https://aftersales.fiat.com/elearnsections/frmMainPage.aspx?nodeID=2748058&languageID=1&markID=1&modelID=2000044&valID=2000900&prodID=169000000&modelName=Fiat+-+169+-+Panda&langDesc=Italiano&sectionName=Descrizioni&validityName=1.1",
+    "fiat_servofreno": "https://aftersales.fiat.com/elearnsections/frmMainPage.aspx?nodeID=2747323&languageID=1&markID=1&modelID=2000044&valID=2000901&prodID=169000000&sectionName=Diagnosi",
+    "ridex": "https://www.auto-doc.at/ridex/13631602"
+  }
+}

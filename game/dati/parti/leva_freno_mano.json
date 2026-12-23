@@ -1,0 +1,29 @@
+{
+  "id": "leva_freno_mano",
+  "nome": "Leva del freno a mano",
+  "gruppo": "freno_a_mano",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "lunghezza": {"valore": 330.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_perno": {"valore": 10.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "angolo_tirata": {"valore": 22.0, "unita": "gradi", "stato": "stimato", "nota": "Leva tirata, dopo alcuni scatti."},
+    "diametro_filetto": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "chiave_registro": {"valore": 13.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/leva_freno_mano_nuova.glb"}
+  },
+  "ispezione": {
+    "invito": "Tira la leva e conta gli scatti.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Blocca dopo pochi scatti. Se sale troppo, prima si guardano le ganasce, poi si registra il dado in fondo al tirante"}
+  },
+  "mostra": [["Lunghezza", "lunghezza"], ["Tirante", "diametro_filetto"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {}
+}

@@ -1,0 +1,34 @@
+{
+  "id": "cavo_freno_mano",
+  "nome": "Cavo del freno a mano",
+  "gruppo": "freno_a_mano",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": ["Lamperti 2892"]},
+  "materiale": {"nome": "acciaio e gomma", "densita_kg_m3": 7850},
+  "quote": {
+    "lunghezza": {"valore": 1430.0, "unita": "mm", "stato": "catalogo", "fonte": "cavi", "nota": "Destro, per freno a tamburo."},
+    "lunghezza_guaina": {"valore": 1182.0, "unita": "mm", "stato": "catalogo", "fonte": "cavi"},
+    "lunghezza_sinistra": {"valore": 1403.0, "unita": "mm", "stato": "catalogo", "fonte": "cavi_sx", "nota": "Sinistro."},
+    "lunghezza_guaina_sinistra": {"valore": 1157.0, "unita": "mm", "stato": "catalogo", "fonte": "cavi_sx"},
+    "diametro_fune": {"valore": 3.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_guaina": {"valore": 9.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "destro": {"etichetta": "Destro", "modello": "res://modelli/cavo_freno_mano_destro.glb"},
+    "sinistro": {"etichetta": "Sinistro", "modello": "res://modelli/cavo_freno_mano_sinistro.glb"}
+  },
+  "ispezione": {
+    "invito": "Leva giù: gira le ruote dietro a mano.",
+    "azione": "Ispeziona",
+    "destro": {"esito": 0, "testo": "Ruota libera: il cavo torna. Se resta duro, la guaina è arrugginita dentro: si cambia, non si ingrassa. È più lungo del sinistro"},
+    "sinistro": {"esito": 0, "testo": "Ruota libera: il cavo torna. È più corto del destro di 27 mm: non si scambiano"}
+  },
+  "mostra": [["Destro", "lunghezza"], ["Sinistro", "lunghezza_sinistra"], ["Guaina", "diametro_guaina"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {
+    "cavi": "https://www.auto-doc.it/lamperti/17726399",
+    "cavi_sx": "https://www.espertoautoricambi.it/ricambi-online/filo-freno-a-mano/fiat-panda/panda-169"
+  }
+}

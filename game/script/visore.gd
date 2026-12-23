@@ -52,6 +52,28 @@ const PEZZI := {
 	"tirante_sterzo_ant": ["Tirante", 0.42, Vector2(0.6, 0.35)],
 	"sensore_abs_ant": ["Sens. ABS", 1.25, Vector2(0.9, 0.35)],
 	"vite_sensore_ant": ["Vite ABS", 0.07, Vector2(0.6, 0.35)],
+	"scatola_sterzo_ant": ["Scatola", 0.85, Vector2(-0.5, 0.45)],
+	"cuffia_sterzo_ant": ["Cuffia", 0.34, Vector2(1.0, 0.2)],
+	"vite_scatola_sterzo": ["Vite scat.", 0.13, Vector2(0.6, 0.35)],
+	"traversa_ant": ["Traversa", 0.85, Vector2(-0.6, 0.6)],
+	"albero_sterzo": ["Albero", 0.5, Vector2(-0.8, 0.3)],
+	"bullone_snodo_sterzo": ["Bull. giunto", 0.1, Vector2(0.6, 0.35)],
+	"piantone_sterzo": ["Piantone", 0.95, Vector2(-0.9, 0.35)],
+	"volante": ["Volante", 0.75, Vector2(-1.2, 0.5)],
+	"vite_volante": ["Vite vol.", 0.1, Vector2(0.6, 0.35)],
+	"pedale_freno": ["Pedale", 0.75, Vector2(-1.0, 0.25)],
+	"servofreno": ["Servofreno", 0.6, Vector2(1.1, 0.3)],
+	"dado_servofreno": ["Dado servo", 0.05, Vector2(0.6, 0.6)],
+	"pompa_freni": ["Pompa", 0.3, Vector2(0.7, 0.4)],
+	"dado_pompa_freni": ["Dado pompa", 0.05, Vector2(0.6, 0.6)],
+	"serbatoio_freni": ["Serbatoio", 0.3, Vector2(0.7, 0.3)],
+	"centralina_abs": ["ABS", 0.36, Vector2(0.7, 0.5)],
+	"tubi_freno": ["Tubi rigidi", 2.7, Vector2(0.8, 0.5)],
+	"tubo_freno_post": ["Fless. post.", 0.3, Vector2(1.1, 0.25)],
+	"tubo_assale_post": ["Tubo assale", 0.45, Vector2(-0.8, 0.4)],
+	"leva_freno_mano": ["Leva a mano", 0.65, Vector2(0.8, 0.3)],
+	"cavo_freno_mano": ["Cavo a mano", 1.5, Vector2(0.8, 0.6)],
+	"bottiglia_spurgo": ["Spurgo", 0.28, Vector2(0.6, 0.3)],
 	"tamburo_post": ["Tamburo", 0.36, Vector2(0.6, -0.6)],
 	"ganascia_post": ["Ganascia", 0.32, Vector2(0.5, 0.9)],
 	"cilindretto_post": ["Cilindretto", 0.17, Vector2(0.6, 0.7)],
@@ -81,6 +103,8 @@ const PEZZI := {
 	"vite_staffa_assale_post": ["Vite staffa", 0.08, Vector2(0.6, 0.35)],
 	"scocca_post": ["Scocca", 0.8, Vector2(-0.9, 0.4)],
 	"sospensione_post": ["Assale dietro", 0.95, Vector2(1.0, 0.02)],
+	"sterzo": ["Sterzo", 2.0, Vector2(-1.0, 0.32)],
+	"impianto_freni": ["Freni", 3.5, Vector2(0.72, 0.6)],
 	"posteriore": ["Freno dietro", 0.62, Vector2(0.55, 0.2)],
 	"banco": ["Al banco", 1.15, Vector2(0.35, 0.12)],
 	"montati": ["Davanti", 0.76, Vector2(0.55, 0.2)],
@@ -93,13 +117,14 @@ const GRUPPI := {
 	"Sospens.": ["montante_ant", "bullone_montante_ant", "dado_montante_ant", "ammortizzatore_ant", "molla_ant", "piattello_superiore_ant", "cuscinetto_ammortizzatore_ant",
 		"supporto_ammortizzatore_ant", "tampone_ant", "cuffia_ammortizzatore_ant", "dado_stelo_ant", "dado_duomo_ant", "scodellino_duomo_ant", "duomo_ant"],
 	"Braccio": ["braccio_ant", "bullone_sfera_ant", "dado_sfera_ant", "bullone_braccio_ant", "bullone_braccio_ant_post", "culla_ant", "bielletta_ant", "dado_bielletta_ant", "barra_stabilizzatrice_ant"],
-	"Sterzo": ["testina_sterzo_ant", "dado_testina_ant", "tirante_sterzo_ant"],
+	"Sterzo": ["testina_sterzo_ant", "dado_testina_ant", "tirante_sterzo_ant", "cuffia_sterzo_ant", "scatola_sterzo_ant", "vite_scatola_sterzo", "traversa_ant", "albero_sterzo", "bullone_snodo_sterzo", "piantone_sterzo", "volante", "vite_volante"],
+	"Impianto": ["pedale_freno", "servofreno", "dado_servofreno", "pompa_freni", "dado_pompa_freni", "serbatoio_freni", "centralina_abs", "tubi_freno", "tubo_freno_post", "tubo_assale_post", "leva_freno_mano", "cavo_freno_mano", "bottiglia_spurgo"],
 	"Semiasse": ["semiasse_ant", "dado_semiasse_ant", "sensore_abs_ant", "vite_sensore_ant"],
 	"Tamburo": ["tamburo_post", "ganascia_post", "cilindretto_post", "registro_post", "leva_freno_mano_post", "cavo_freno_mano_post", "molla_superiore_post", "molla_inferiore_post",
 		"fermo_ganascia_post", "piatto_post", "mozzo_post", "dado_mozzo_post", "coperchietto_post", "vite_cilindretto_post", "fuso_post"],
 	"Assale": ["assale_post", "molla_post", "ammortizzatore_post", "boccola_assale_post", "staffa_assale_post", "tampone_post", "piattello_molla_post", "vite_ammortizzatore_post", "bullone_ammortizzatore_post",
 		"bullone_boccola_post", "dado_assale_post", "vite_staffa_assale_post", "scocca_post"],
-	"Insieme": ["montati", "posteriore", "sospensione_post", "banco"],
+	"Insieme": ["montati", "posteriore", "sospensione_post", "banco", "sterzo", "impianto_freni"],
 }
 ## Sequenza di smontaggio: testo del pulsante, proprieta' animata, valore finale, spiegazione.
 const PASSI := [
@@ -125,6 +150,10 @@ const PASSI := [
 	["Togli il dado da 32", "dado_semiasse_tolto", 1.0, "Era già allentato a terra: ora viene a mano. Da buttare, si monta sempre nuovo."],
 	["Togli il bullone della sfera", "bullone_sfera_tolto", 1.0, "Chiavi 13 e 16. Va sfilato del tutto: passa accanto al perno e lo trattiene."],
 	["Togli il montante", "montante_tolto", 1.0, "Abbassa il braccio con una leva finché il perno esce, poi sfila il montante dalla semiasse. Non tirare la semiasse: il giunto interno può aprirsi."],
+	["Svita il braccio", "bulloni_braccio_tolti", 1.0, "Due bulloni sulla culla, uno per boccola. Segna il verso: la testa di quello davanti guarda avanti."],
+	["Togli il braccio", "braccio_tolto", 1.0, "Si sfila verso di te. Sfera e boccole consumate: si cambia il braccio intero, sui due lati."],
+	["Rimetti il braccio", "braccio_tolto", 0.0, "Pulisci gli attacchi della culla e cerca crepe. Le boccole entrano a filo, senza forzare."],
+	["Avvita il braccio", "bulloni_braccio_tolti", 0.0, "Solo accostati: 120 Nm, da confermare, si danno con l'auto a terra. Stretti a ruota appesa, le boccole si strappano."],
 	["Rimetti il montante", "montante_tolto", 0.0, "Lega la semiasse, non deve pendere. Controlla le cuffie, pulisci lo scanalato e infila prima quello, poi il perno della sfera."],
 	["Stringi la sfera", "bullone_sfera_tolto", 0.0, "Perno a fondo nel morsetto, bullone nuovo: 32 Nm, da confermare sul manuale."],
 	["Imbocca il dado da 32", "dado_semiasse_tolto", 0.0, "Dado nuovo, accostato: la coppia vera si dà con la ruota a terra."],
@@ -227,6 +256,11 @@ const PASSI_ASSALE := [
 
 ## Viste con piu' pezzi: hanno i passi e si vedono da tutti e due i lati.
 const COMPLESSIVI := ["montati", "posteriore", "sospensione_post", "banco"]
+## Viste con tutta l'auto: hanno i passi ma non un lato.
+const AUTO := {
+	"sterzo": ["Sterzo", "Dal volante alle ruote. Trascina il cursore: tutto si muove con le misure vere.\n\nIl servosterzo è elettrico e sta sul piantone; la scatola è solo meccanica.\n\nMancano motore e carrozzeria: molte posizioni sono stimate."],
+	"impianto_freni": ["Impianto freni", "Due circuiti incrociati più il freno a mano, che è solo meccanico.\n\nGiallo e azzurro si accendono quando c'è pressione.\n\nPercorso dei tubi e posizione dell'ABS sono stimati."],
+}
 ## Con la ruota montata, o con il duomo in vista, la camera arretra.
 const LONTANO := 1.95
 const LONTANO_ASSALE := 1.2
@@ -241,6 +275,7 @@ var distanza := 0.44
 var passo := 0
 var gruppi: GridContainer
 var lati: HBoxContainer
+var cursore: HSlider  ## Il volante, nella vista Sterzo.
 var sinistra := false  ## Mostra il lato sinistro: stesso gruppo, specchiato.
 
 @onready var perno: Node3D = $Perno
@@ -272,6 +307,14 @@ func _ready() -> void:
 		b.set_meta("sinistra", s[1])
 		b.pressed.connect(scegli_lato.bind(s[1]))
 		lati.add_child(b)
+	cursore = HSlider.new()
+	cursore.min_value = -1.0
+	cursore.max_value = 1.0
+	cursore.step = 0.005
+	cursore.custom_minimum_size.y = 28
+	cursore.value_changed.connect(_gira_volante)
+	%Azione.get_parent().add_child(cursore)
+	%Azione.get_parent().move_child(cursore, %Azione.get_index())
 	%Azione.pressed.connect(_azione)
 	apri("disco_freno_ant")
 	_foto_da_riga_di_comando()
@@ -293,7 +336,7 @@ func _mostra_gruppo(g: String) -> void:
 
 ## I passi da fare nelle viste con piu' pezzi; vuoto per i pezzi singoli.
 func _passi() -> Array:
-	return {"montati": PASSI, "posteriore": PASSI_POSTERIORE, "sospensione_post": PASSI_ASSALE, "banco": PASSI_BANCO}.get(vista, [])
+	return {"montati": PASSI, "posteriore": PASSI_POSTERIORE, "sospensione_post": PASSI_ASSALE, "banco": PASSI_BANCO, "sterzo": Sterzo.PASSI, "impianto_freni": ImpiantoFreni.PASSI}.get(vista, [])
 
 
 func apri(nome: String) -> void:
@@ -301,13 +344,22 @@ func apri(nome: String) -> void:
 	_mostra_gruppo(GRUPPI.keys().filter(func(g): return nome in GRUPPI[g])[0])
 	distanza = PEZZI[nome][1]
 	rotazione = PEZZI[nome][2]
-	if sinistra and (nome in COMPLESSIVI or Parte.carica(nome).ha_lato()):
+	if sinistra and not nome in AUTO and (nome in COMPLESSIVI or Parte.carica(nome).ha_lato()):
 		rotazione.x *= -1.0  # il davanti dell'auto e' dall'altra parte
 	_aggiorna_camera()
 	for b in %Viste.get_children():
 		b.button_pressed = b.get_meta("vista") == nome
 	for b in lati.get_children():
 		b.button_pressed = b.get_meta("sinistra") == sinistra
+	cursore.visible = nome == "sterzo"
+	if nome in AUTO:
+		parte = null
+		lati.visible = false
+		%Titolo.text = AUTO[nome][0]
+		%Info.text = AUTO[nome][1]
+		_pulsanti({"nuovi": "Nuovi", "usurati": "Usurati"})
+		mostra("nuovi")
+		return
 	lati.visible = nome in COMPLESSIVI or Parte.carica(nome).ha_lato()
 	if nome == "banco":
 		parte = null
@@ -365,7 +417,7 @@ func mostra(nome: String) -> void:
 		$Supporto.remove_child(contenuto)
 		contenuto.queue_free()
 	esito.modulate = Color.WHITE
-	perno.position.y = 0.0
+	perno.position = Vector3.ZERO
 	if vista == "montati":
 		distanza = PEZZI[vista][1] * LONTANO  # parte con la ruota montata
 		_aggiorna_camera()
@@ -396,6 +448,14 @@ func mostra(nome: String) -> void:
 		assale.basis = Basis(Vector3.DOWN, Vector3.BACK, Vector3.RIGHT if sinistra else Vector3.LEFT)
 		contenuto = assale
 		passo = 0
+	elif vista in AUTO:
+		contenuto = Sterzo.new() if vista == "sterzo" else ImpiantoFreni.new()
+		contenuto.monta(nome == "usurati")
+		contenuto.basis = Basis(Vector3.DOWN, Vector3.BACK, Vector3.LEFT)
+		cursore.set_value_no_signal(0.0)
+		distanza = PEZZI[vista][1]
+		_aggiorna_camera()
+		passo = 0
 	elif vista == "banco":
 		var gamba := GambaMolleggiata.new()
 		gamba.monta(nome == "usurati", sinistra)
@@ -420,6 +480,8 @@ func mostra(nome: String) -> void:
 ## I modelli arrivano a doppia faccia: nel gruppo specchiato la luce verrebbe rovesciata. Sono solidi chiusi, basta la faccia esterna.
 func _solidi_chiusi() -> void:
 	for m: MeshInstance3D in contenuto.find_children("*", "MeshInstance3D", true, false) + ([contenuto] if contenuto is MeshInstance3D else []):
+		if m.mesh == null:
+			continue
 		for i in m.mesh.get_surface_count():
 			var mat := m.mesh.surface_get_material(i) as BaseMaterial3D
 			if mat:
@@ -461,6 +523,11 @@ func _azione() -> void:
 			create_tween().set_trans(Tween.TRANS_CUBIC).tween_method(_allontana, distanza, distanza * (1.6 if posate else 1 / 1.6), 0.9)
 		if p[1] == "supporto_tolto":  # arretra per tenere tutto nell'inquadratura
 			create_tween().set_trans(Tween.TRANS_CUBIC).tween_method(_allontana, distanza, distanza * (1.25 if p[2] == 1.0 else 1 / 1.25), 0.9)
+		if vista in AUTO:
+			var chiave: String = "spurgo %d" % p[2] if p[1] == "spurgo" else p[1]
+			_guarda(contenuto.SGUARDI.get(chiave, [contenuto.centro, PEZZI[vista][1], PEZZI[vista][2]]))
+		if vista == "sterzo" and p[1] == "volante_giro":
+			create_tween().set_trans(Tween.TRANS_CUBIC).tween_method(cursore.set_value_no_signal, cursore.value, -p[2], 0.9)
 		passo = (passo + 1) % _passi().size()
 		_mostra_passo()
 		return
@@ -469,6 +536,24 @@ func _azione() -> void:
 	if r.has("misura"):
 		esito.text = "%s: %s mm\n%s" % [parte.dati.controllo.cosa, italiano("%.2f", r.misura), r.testo]
 	esito.modulate = COLORI[r.esito]
+
+
+## Porta la camera su un punto dell'auto: [punto in metri, distanza, rotazione].
+func _guarda(meta: Array) -> void:
+	var da := [perno.position, distanza, rotazione]
+	var a: Vector3 = contenuto.basis * (meta[0] - contenuto.centro)
+	create_tween().set_trans(Tween.TRANS_CUBIC).tween_method(func(t: float) -> void:
+		perno.position = da[0].lerp(a, t)
+		distanza = lerpf(da[1], meta[1], t)
+		rotazione = da[2].lerp(meta[2], t)
+		_aggiorna_camera(), 0.0, 1.0, 0.9)
+
+
+## Il cursore va da destra a sinistra come il volante. A sterzo smontato non fa nulla.
+func _gira_volante(v: float) -> void:
+	if contenuto is Sterzo and contenuto.testine_tolte == 0.0:
+		contenuto.volante_giro = -v
+		esito.text = "Volante %s giri, cremagliera %s mm.\nRuota destra %s°, sinistra %s°." % [italiano("%.2f", absf(v) * 1.5), italiano("%.0f", absf(contenuto.corsa)), italiano("%.0f", absf(contenuto.gradi[0])), italiano("%.0f", absf(contenuto.gradi[1]))]
 
 
 func _lontano() -> float:
@@ -503,7 +588,7 @@ func italiano(formato: String, valore: float) -> String:
 
 ## Mette il centro dell'ingombro nel punto osservato.
 func _centra() -> void:
-	if contenuto is SospensionePosteriore:
+	if contenuto is SospensionePosteriore or contenuto is Sterzo or contenuto is ImpiantoFreni:
 		contenuto.position = -(contenuto.basis * contenuto.centro)
 		return
 	var tutto := AABB()
@@ -538,7 +623,7 @@ func _allontana(d: float) -> void:
 
 func _aggiorna_camera() -> void:
 	rotazione.y = clampf(rotazione.y, -1.5, 1.5)
-	distanza = clampf(distanza, 0.07, 2.5)
+	distanza = clampf(distanza, 0.07, 5.0)
 	perno.rotation = Vector3(-rotazione.y, rotazione.x, 0)
 	camera.position = Vector3(0, 0, distanza)
 	camera.h_offset = -distanza * 0.193  # lascia libero il pannello a sinistra

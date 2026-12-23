@@ -1,0 +1,30 @@
+{
+  "id": "albero_sterzo",
+  "nome": "Albero con due giunti cardanici",
+  "gruppo": "sterzo",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_stelo": {"valore": 14.2, "unita": "mm", "stato": "catalogo", "fonte": "tuttoautoricambi", "nota": "Foro del morsetto, uguale allo stelo del pignone."},
+    "diametro_albero": {"valore": 20.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_crociera": {"valore": 9.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "apertura_forcella": {"valore": 24.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "distanza_bullone": {"valore": 43.0, "unita": "mm", "stato": "stimato", "nota": "Dal centro del giunto al bullone del morsetto."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/albero_sterzo_nuovo.glb"}
+  },
+  "ispezione": {
+    "invito": "Afferra il giunto e prova a torcerlo.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Nessuno scatto. Due giunti perche' volante e scatola non sono in linea: con uno solo il volante girerebbe a strappi"}
+  },
+  "mostra": [["Morsetto", "diametro_stelo"], ["Albero", "diametro_albero"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {
+    "tuttoautoricambi": "https://www.tuttoautoricambi.it/pezzi-di-ricambio/fiat/servosterzo/panda-169.html"
+  }
+}

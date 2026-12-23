@@ -1,0 +1,31 @@
+{
+  "id": "cuffia_sterzo_ant",
+  "nome": "Cuffia della scatola sterzo",
+  "gruppo": "sterzo",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": ["Delphi TBR1000"]},
+  "materiale": {"nome": "gomma", "densita_kg_m3": 1200},
+  "quote": {
+    "lunghezza": {"valore": 200.0, "unita": "mm", "stato": "catalogo", "fonte": "cuffie", "nota": "Altri marchi: 195 e 205 mm."},
+    "diametro_interno_scatola": {"valore": 55.0, "unita": "mm", "stato": "catalogo", "fonte": "cuffie"},
+    "diametro_interno_tirante": {"valore": 12.0, "unita": "mm", "stato": "catalogo", "fonte": "cuffie", "nota": "Da 10 a 12 mm secondo il marchio."},
+    "pieghe": {"valore": 12, "unita": "pieghe", "stato": "stimato", "nota": "Da contare sul pezzo."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/cuffia_sterzo_ant_nuova.glb"},
+    "strappata": {"etichetta": "Strappata", "modello": "res://modelli/cuffia_sterzo_ant_strappata.glb"}
+  },
+  "ispezione": {
+    "invito": "Sterza tutto da un lato: la cuffia si apre e si vedono i tagli.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Intera, con le due fascette strette. A volante girato si allunga da una parte e si schiaccia dall'altra"},
+    "strappata": {"esito": 2, "testo": "Strappata: entrano acqua e sabbia, la cremagliera arrugginisce. Cambiare subito la cuffia e controllare lo snodo sotto"}
+  },
+  "mostra": [["Lunghezza", "lunghezza"], ["Lato scatola", "diametro_interno_scatola"], ["Lato tirante", "diametro_interno_tirante"]],
+  "serraggi": {},
+  "montaggio": {"origine": "bordo largo, sulla scatola", "asse_godot": "+Y verso la ruota"},
+  "fonti": {
+    "cuffie": "https://www.tuttoautoricambi.it/pezzi-di-ricambio/fiat/cuffia-scatola-sterzo/panda-169.html"
+  }
+}

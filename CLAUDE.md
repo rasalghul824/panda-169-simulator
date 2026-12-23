@@ -25,6 +25,7 @@ Simulatore didattico di una sola auto: Fiat Panda (169) 1.2 8v. L'utente impara 
 - Nomi in italiano. Niente loghi o marchi sui modelli; non salvare foto dei cataloghi nella repo.
 - Bulloni, dadi e teste sferiche: usare `blender/minuteria.py`.
 - Si modella il lato destro; il sinistro lo specchia il gioco. Se il ricambio sinistro e' diverso: `modello_sx` e `codici_sinistro` nella scheda.
+- Pezzi centrali (sterzo, impianto freni): nascono in sede con `blender/auto.py`; punti comuni in `game/dati/impianto.json`.
 - Importare `bpy` prima di `bmesh`.
 - Assegnare i materiali con `comune.vesti` dopo le booleane, che lasciano slot vuoti.
 - `tests/misure.py` separa i solidi per materiale. Ogni nuovo pezzo ha anche test di accoppiamento coi vicini.

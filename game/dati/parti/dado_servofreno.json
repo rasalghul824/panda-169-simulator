@@ -1,0 +1,31 @@
+{
+  "id": "dado_servofreno",
+  "nome": "Dado del servofreno",
+  "gruppo": "impianto_freni",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 4,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio zincato", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_filetto": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "stimato", "nota": "Passo usuale per questo diametro. Da misurare."},
+    "altezza": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "chiave": {"valore": 13.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/dado_servofreno_nuovo.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda filetto e spigoli.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Quattro dadi in abitacolo, dietro la pedaliera: 22 Nm dal manuale Fiat. Tengono insieme servofreno e supporto del pedale"}
+  },
+  "mostra": [["Filetto", "diametro_filetto"], ["Altezza", "altezza"], ["Chiave", "chiave"]],
+  "serraggi": {
+    "servofreno": {"valore": 22, "unita": "Nm", "stato": "catalogo", "fonte": "fiat_servofreno", "nota": "2,2 daNm, dado M8, dal manuale elettronico Fiat."}
+  },
+  "montaggio": {"origine": "faccia d'appoggio", "asse_godot": "dado verso -Y"},
+  "fonti": {
+    "fiat_servofreno": "https://aftersales.fiat.com/elearnsections/frmMainPage.aspx?nodeID=2747323&languageID=1&markID=1&modelID=2000044&valID=2000901&prodID=169000000&sectionName=Diagnosi"
+  }
+}
