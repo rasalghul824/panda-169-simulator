@@ -1,0 +1,116 @@
+{
+"nota": "Scritto da blender/comandi.py: non modificare a mano. mm, coordinate dell'auto: x basso, y verso la ruota destra, z indietro.",
+"moti": {
+ "snodo": {
+  "frizione": [
+   -256.0,
+   -850.0,
+   -203.0
+  ],
+  "innesto": [
+   -266.0,
+   -877.0,
+   5.0
+  ],
+  "selezione": [
+   -267.0,
+   -916.0,
+   45.0
+  ]
+ },
+ "uscita": {
+  "frizione": [
+   -256.0,
+   -850.0,
+   38.0
+  ],
+  "innesto": [
+   -266.0,
+   -877.0,
+   130.0
+  ],
+  "selezione": [
+   -267.0,
+   -916.0,
+   130.0
+  ]
+ },
+ "attacco": {
+  "frizione": [
+   -589.3828,
+   -1055.0,
+   405.0
+  ],
+  "innesto": [
+   -260.0,
+   -678.0,
+   640.0
+  ],
+  "selezione": [
+   -346.0,
+   -728.0,
+   675.0
+  ]
+ },
+ "entrata": {
+  "frizione": [
+   -589.3828,
+   -1055.0,
+   300.0
+  ],
+  "innesto": [
+   -260.0,
+   -678.0,
+   455.0
+  ],
+  "selezione": [
+   -346.0,
+   -728.0,
+   473.0
+  ]
+ },
+ "perno_pedale": [
+  -550.0,
+  -1055.0,
+  412.0
+ ],
+ "piede": [
+  -157.6787,
+  -1055.0,
+  490.0
+ ],
+ "angolo_pedale": 20.15732,
+ "perno_leva": [
+  -310.0,
+  -678.0,
+  640.0
+ ],
+ "pomello": [
+  -480.0,
+  -678.0,
+  640.0
+ ],
+ "sfera_lato": [
+  -310.0,
+  -728.0,
+  640.0
+ ],
+ "perno_squadretta": [
+  -310.0,
+  -728.0,
+  675.0
+ ]
+},
+"sedi": [
+  {"nome": "pedale_frizione", "id": "pedale_frizione", "p": [0.0, 0.0, 0.0]},
+  {"nome": "cavo_frizione", "id": "cavo_frizione", "p": [0.0, 0.0, 0.0]},
+  {"nome": "registro_frizione", "id": "registro_frizione", "p": [0.0, 0.0, 0.0]},
+  {"nome": "cavo_innesto", "id": "cavo_innesto", "p": [0.0, 0.0, 0.0]},
+  {"nome": "cavo_selezione", "id": "cavo_selezione", "p": [0.0, 0.0, 0.0]},
+  {"nome": "leva_cambio", "id": "leva_cambio", "p": [0.0, 0.0, 0.0]},
+  {"nome": "molletta_cavo innesto cambio", "id": "molletta_cavo", "p": [-266.0, -877.0, 137.9], "base": [[0.0, -1.0, 0.0], [0.0, 0.0, 1.0], [-1.0, 0.0, 0.0]]},
+  {"nome": "molletta_cavo innesto leva", "id": "molletta_cavo", "p": [-260.0, -678.0, 447.1], "base": [[0.0, 1.0, -0.0], [-0.0, -0.0, -1.0], [-1.0, 0.0, 0.0]]},
+  {"nome": "molletta_cavo selezione cambio", "id": "molletta_cavo", "p": [-267.0, -916.0, 137.9], "base": [[0.0, -1.0, 0.0], [0.0, 0.0, 1.0], [-1.0, 0.0, 0.0]]},
+  {"nome": "molletta_cavo selezione leva", "id": "molletta_cavo", "p": [-346.0, -728.0, 465.1], "base": [[0.0, 1.0, -0.0], [-0.0, -0.0, -1.0], [-1.0, 0.0, 0.0]]}
+]
+}

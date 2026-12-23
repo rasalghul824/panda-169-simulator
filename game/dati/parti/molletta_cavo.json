@@ -1,0 +1,28 @@
+{
+  "id": "molletta_cavo",
+  "nome": "Molletta del cavo marce",
+  "gruppo": "comandi",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 4,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio per molle", "densita_kg_m3": 7850},
+  "quote": {
+    "spessore": {"valore": 1.4, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "larghezza": {"valore": 26.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "apertura": {"valore": 11.2, "unita": "mm", "stato": "stimato", "nota": "Come il collo del capo della guaina."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Buona", "modello": "res://modelli/molletta_cavo_nuova.glb"}
+  },
+  "ispezione": {
+    "invito": "Controlla che sia infilata fino in fondo.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Ferma la guaina nella staffa: una per ogni capo, quattro in tutto. Se manca, si muove la guaina invece della marcia"}
+  },
+  "mostra": [["Spessore", "spessore"], ["Apertura", "apertura"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse del collo del capo", "asse_godot": "cavo lungo +Y, si infila verso -X"},
+  "fonti": {
+    "sfere": "https://www.fiatforum.com/threads/shifter-cables.493053/"
+  }
+}

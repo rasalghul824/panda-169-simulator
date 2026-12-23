@@ -1,0 +1,33 @@
+{
+  "id": "leva_cambio",
+  "nome": "Leva del cambio",
+  "gruppo": "comandi",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio e plastica", "densita_kg_m3": 7850},
+  "quote": {
+    "altezza_pomello": {"valore": 170.0, "unita": "mm", "stato": "stimato", "nota": "Dal centro di rotazione al pomello. Da misurare."},
+    "braccio_innesto": {"valore": 50.0, "unita": "mm", "stato": "stimato", "nota": "Dal centro alla sfera in basso. Da misurare."},
+    "braccio_laterale": {"valore": 50.0, "unita": "mm", "stato": "stimato", "nota": "Dal centro alla sfera di lato. Da misurare."},
+    "braccio_rinvio": {"valore": 35.0, "unita": "mm", "stato": "stimato", "nota": "Forcella della squadretta. Da misurare."},
+    "braccio_cavo": {"valore": 36.0, "unita": "mm", "stato": "stimato", "nota": "Squadretta, dal perno alla sfera del cavo. Da misurare."},
+    "diametro_sfera": {"valore": 22.0, "unita": "mm", "stato": "stimato", "nota": "Snodo centrale. Da misurare."},
+    "diametro_sfera_innesto": {"valore": 13.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_sfera_selezione": {"valore": 10.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Buona", "modello": "res://modelli/leva_cambio_nuova.glb"},
+    "gioco": {"etichetta": "Con gioco", "modello": "res://modelli/leva_cambio_gioco.glb"}
+  },
+  "ispezione": {
+    "invito": "Muovila in folle nei quattro versi.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Avanti e indietro muove il cavo d'innesto, destra e sinistra quello di selezione attraverso la squadretta"},
+    "gioco": {"esito": 1, "testo": "Snodo consumato: la leva balla in folle. Prima guarda terminali e mollette dei cavi, che costano meno"}
+  },
+  "mostra": [["Pomello", "altezza_pomello"], ["Verso il cavo", "braccio_innesto"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {}
+}

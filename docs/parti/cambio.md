@@ -1,6 +1,6 @@
 # Frizione e cambio
 
-Gruppi **Frizione**, **Cambio**, **Marce** e **Differenz.**; vista **Insieme > Cambio**: 50 schede, 96 pezzi montati, 51 passi tra prove, smontaggio completo e rimontaggio, piu' un cursore che gira il motore.
+Gruppi **Frizione**, **Cambio**, **Marce** e **Differenz.**; vista **Insieme > Cambio**: 50 schede piu' le 3 dei comandi, 101 pezzi montati, 51 passi tra prove, smontaggio completo e rimontaggio, piu' un cursore che gira il motore.
 
 ![Nell'auto](../img/cambio_auto.png)
 ![In trasparenza, in prima](../img/cambio_dentro.png)
@@ -50,7 +50,7 @@ I rapporti vengono da una tabella Fiat per la "1.2 8V" (immagine sul forum), dis
 | Asta 5ª-retro | nessuna | 2 su 2 |
 | Leva della retro | nessuna | 2 su 2 |
 | Telaio delle forcelle | nessuna | 1 su 1 |
-| Albero di comando delle marce | nessuna | 4 su 4 |
+| Albero di comando delle marce | nessuna | 6 su 6 |
 | Vite del telaio delle forcelle | diametro filetto 8 | 5 su 6 |
 
 ### Alberi e marce
@@ -137,7 +137,7 @@ Solidi chiusi, quote, denti contati sulle sezioni, rapporti alle ruote, **nessun
 
 ## Non modellati
 
-Pedale e cavo della frizione, leva e cavi delle marce, molle e sfere di scatto delle aste, chiavette dei sincronizzatori, sensore di velocita', interruttore della retro, sfiato, fissaggi dell'avviamento, anelli elastici delle semiassi, olio.
+Pedale, leva e cavi stanno in `comandi.md`. Mancano: molle e sfere di scatto delle aste, chiavette dei sincronizzatori, sensore di velocita', interruttore della retro, sfiato, fissaggi dell'avviamento, anelli elastici delle semiassi, olio.
 
 ## Fonti
 

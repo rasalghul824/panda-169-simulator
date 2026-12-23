@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
-from cambio import ASTE, C, CAVO_CORONA, CAVO_INGRANAGGI, COMANDO, COPERCHIO, DIFF, DX, FONDO_SCATOLA, FUORI_CORONA, FUORI_INGRANAGGI, FUORI, G, GETTO, L, LAVORATO, P, PIANO_CAMPANA, PRIMARIO, SECONDARIO, SU, SX, TAPPI, TESTA_CAMBIO, TESTA_COPERCHIO, TETTO, VITI_CAMBIO, VITI_COPERCHIO, VITI_SUPPORTO, VITI_TELAIO, Z_ASTE, cil, dipingi, filettato, fondi, genera, meno, passante, pezzo, quote, scatola, tondo, unary_union  # noqa: E402
+from cambio import ASTE, C, CAVO_CORONA, CAVO_INGRANAGGI, COMANDO, COPERCHIO, DIFF, DX, FONDO_SCATOLA, FUORI_CORONA, FUORI_INGRANAGGI, FUORI, G, GETTO, L, LAVORATO, P, PIANO_CAMPANA, PIASTRA_CAVI, PRIMARIO, SECONDARIO, SU, SX, TAPPI, TESTA_CAMBIO, TESTA_COPERCHIO, TETTO, VITI_CAMBIO, VITI_COPERCHIO, VITI_STAFFA, VITI_SUPPORTO, VITI_TELAIO, Z_ASTE, cil, dipingi, filettato, fondi, genera, meno, passante, pezzo, quote, scatola, tondo, unary_union  # noqa: E402
 
 ID = "scatola_cambio"
 
@@ -17,6 +17,8 @@ def crea(variante="nuova"):
     fondi(o, L(COPERCHIO.buffer(16).union(FUORI_INGRANAGGI), 450, f, 0.8))
     zc, sc = COMANDO
     fondi(o, cil(P(0, -sc, zc), SU, 76, 108, 13, 48, 1.0))
+    for z, s in VITI_STAFFA:
+        fondi(o, cil(P(0, -s, z), SU, 79, PIASTRA_CAVI[0], 9, 48, 0.6))
     fondi(o, scatola(48, TETTO, -452, -383, 12, 72, 1.0))
     for (u, z), v, s in TAPPI.values():
         fondi(o, cil(P(u, -s, z), v, -14, 0, 17, 48, 0.8))
@@ -33,6 +35,7 @@ def crea(variante="nuova"):
     utensili += [filettato("vite_coperchio_quinta", P(u, -TESTA_COPERCHIO, z), SX, 1, 14, 2) for u, z in VITI_COPERCHIO]
     utensili += [filettato("vite_telaio_forcelle", P(u, -297, z), DX, 5, 24, 2) for u, z in VITI_TELAIO]
     utensili += [filettato("vite_supporto_cambio", P(TETTO + 8, -s, z), SU, 7, 22, 1.5) for s, z in VITI_SUPPORTO]
+    utensili += [filettato("vite_staffa_cavi", P(PIASTRA_CAVI[1], -s, z), SU, 3, 17, 1.0) for z, s in VITI_STAFFA]
     utensili += [cil(P(u, -s, z), v, -1.6, 3, 11.1, 48, 0.1) for (u, z), v, s in TAPPI.values()]
     utensili += [filettato("tappo_cambio", P(u, -s, z), v, -2, 13, 6) for (u, z), v, s in TAPPI.values()]
     if variante != "nuova":   # crepa che parte dalla sede del differenziale

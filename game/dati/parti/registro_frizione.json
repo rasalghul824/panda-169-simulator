@@ -1,0 +1,32 @@
+{
+  "id": "registro_frizione",
+  "nome": "Dado di registro con bussola",
+  "gruppo": "comandi",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio e plastica", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_filetto": {"valore": 6.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "passo_filetto": {"valore": 1.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "altezza": {"valore": 6.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "chiave": {"valore": 10.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_bussola": {"valore": 16.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/registro_frizione_nuovo.glb"},
+    "vecchio": {"etichetta": "Bussola consumata", "modello": "res://modelli/registro_frizione_vecchio.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda dove il dado appoggia.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Il dado entra nella bussola di plastica, la bussola nella leva. Avvitando il pedale sale, svitando scende: un giro vale circa un centimetro al piede. La guaina non ha registro"},
+    "vecchio": {"esito": 1, "testo": "Bussola mangiata: il cavo tira storto e il pedale gratta. Si cambia insieme al cavo"}
+  },
+  "mostra": [["Filetto", "diametro_filetto"], ["Chiave", "chiave"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {
+    "registro": "https://www.fiatforum.com/threads/clutch-cable-adjustment.515355"
+  }
+}

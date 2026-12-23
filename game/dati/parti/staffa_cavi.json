@@ -1,0 +1,27 @@
+{
+  "id": "staffa_cavi",
+  "nome": "Staffa dei cavi sul cambio",
+  "gruppo": "cambio",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "spessore": {"valore": 4.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_centraggio": {"valore": 29.0, "unita": "mm", "stato": "stimato", "nota": "Foro attorno alla torretta del comando. Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Buona", "modello": "res://modelli/staffa_cavi_nuova.glb"}
+  },
+  "ispezione": {
+    "invito": "Prova a muoverla a mano.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Tiene ferme le tre guaine: se si muove, le marce si perdono. La guaina della frizione si infila e basta, quelle delle marce hanno la molletta"}
+  },
+  "mostra": [["Lamiera", "spessore"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {
+    "registro": "https://www.fiatforum.com/threads/clutch-cable-adjustment.515355"
+  }
+}

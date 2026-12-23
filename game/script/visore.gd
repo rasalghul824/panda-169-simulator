@@ -216,6 +216,17 @@ const PEZZI := {
 	"vite_corona": ["Vite corona", 0.08, Vector2(0.6, 0.35)],
 	"cuscinetto_differenziale": ["Cusc. diff.", 0.15, Vector2(0.6, 0.35)],
 	"paraolio_semiasse": ["Paraolio", 0.13, Vector2(0.6, 0.6)],
+	"staffa_cavi": ["Staffa cavi", 0.42, Vector2(2.6, 0.5)],
+	"vite_staffa_cavi": ["Vite staffa", 0.08, Vector2(0.6, 0.35)],
+	"rinvio_selezione": ["Rinvio sel.", 0.17, Vector2(0.6, 0.35)],
+	"pedale_frizione": ["Pedale", 0.75, Vector2(-1.0, 0.25)],
+	"cavo_frizione": ["Cavo friz.", 0.95, Vector2(-1.0, 0.4)],
+	"registro_frizione": ["Registro", 0.07, Vector2(2.6, 0.35)],
+	"leva_cambio": ["Leva marce", 0.62, Vector2(-0.8, 0.3)],
+	"cavo_innesto": ["Cavo innesto", 0.95, Vector2(-1.0, 0.4)],
+	"cavo_selezione": ["Cavo selez.", 0.95, Vector2(-1.0, 0.4)],
+	"molletta_cavo": ["Molletta", 0.08, Vector2(0.6, 0.6)],
+	"comandi": ["Comandi", 1.35, Vector2(-0.95, 0.4)],
 	"cambio": ["Cambio", 1.5, Vector2(2.6, 0.3)],
 	"motore": ["Motore", 1.75, Vector2(0.62, 0.28)],
 	"sospensione_post": ["Assale dietro", 0.95, Vector2(1.0, 0.02)],
@@ -250,10 +261,11 @@ const GRUPPI := {
 		"alternatore", "cinghia_servizi", "motorino_avviamento", "termostato", "sensore_giri", "sensore_fase", "supporto_motore", "vite_accessori"],
 	"Frizione": ["disco_frizione", "spingidisco", "reggispinta", "forcella_frizione", "vite_spingidisco"],
 	"Cambio": ["campana_cambio", "scatola_cambio", "coperchio_quinta", "supporto_cambio", "tappo_cambio", "vite_campana", "vite_cambio", "vite_coperchio_quinta", "vite_supporto_cambio",
-		"forcella_12", "forcella_34", "forcella_5", "asta_5r", "leva_retro", "telaio_forcelle", "albero_comando", "vite_telaio_forcelle"],
+		"forcella_12", "forcella_34", "forcella_5", "asta_5r", "leva_retro", "telaio_forcelle", "albero_comando", "vite_telaio_forcelle", "staffa_cavi", "vite_staffa_cavi", "rinvio_selezione"],
+	"Comandi": ["pedale_frizione", "cavo_frizione", "registro_frizione", "leva_cambio", "cavo_innesto", "cavo_selezione", "molletta_cavo"],
 	"Marce": ["albero_primario", "albero_secondario", "ingranaggio_prima", "ingranaggio_seconda", "ingranaggio_terza", "ingranaggio_quarta", "ingranaggio_quinta", "conduttore_quinta", "mozzo_12", "mozzo_34", "mozzo_5", "manicotto_12", "manicotto_sincronizzatore", "anello_sincronizzatore", "ingranaggio_retro", "perno_retro", "cuscinetto_primario", "cuscinetto_secondario", "paraolio_primario", "dado_quinta"],
 	"Differenz.": ["corona_differenziale", "scatola_differenziale", "planetario", "satellite", "perno_satelliti", "vite_corona", "cuscinetto_differenziale", "paraolio_semiasse"],
-	"Insieme": ["motore", "cambio", "montati", "posteriore", "sospensione_post", "banco", "sterzo", "impianto_freni"],
+	"Insieme": ["motore", "cambio", "comandi", "montati", "posteriore", "sospensione_post", "banco", "sterzo", "impianto_freni"],
 }
 ## Sequenza di smontaggio: testo del pulsante, proprieta' animata, valore finale, spiegazione.
 const PASSI := [
@@ -391,6 +403,7 @@ const AUTO := {
 	"impianto_freni": ["Impianto freni", "Due circuiti incrociati più il freno a mano, che è solo meccanico.\n\nGiallo e azzurro si accendono quando c'è pressione.\n\nPercorso dei tubi e posizione dell'ABS sono stimati."],
 	"motore": ["Motore 1.2 8v", "Tutto il motore, con le misure vere dove ci sono: alesaggio 70,8 e corsa 78,86 mm.\n\nTrascina il cursore per girare l'albero motore: due giri fanno un ciclo.\n\nForme dei getti e posizione nell'auto sono stimate."],
 	"cambio": ["Frizione e cambio", "Cambio C514 a cinque marce, coi rapporti veri della 1.2 8v: i denti si contano.\n\nTrascina il cursore per girare il motore: col pedale giù o in folle le ruote stanno ferme.\n\nForme dei getti e disposizione interna sono stimate."],
+	"comandi": ["Comandi del cambio", "Pedale e leva, tre cavi, cambio. Ogni cavo ha la sua lunghezza vera: quello che entra da un lato esce dall'altro.\n\nArancione: frizione. Giallo: innesto. Azzurro: selezione. Sull'auto sono neri.\n\nMotore non disegnato. Posizioni e percorso delle guaine sono stimati."],
 }
 ## Con la ruota montata, o con il duomo in vista, la camera arretra.
 const LONTANO := 1.95
@@ -416,12 +429,13 @@ var sinistra := false  ## Mostra il lato sinistro: stesso gruppo, specchiato.
 
 func _ready() -> void:
 	gruppi = GridContainer.new()
-	gruppi.columns = 6
+	gruppi.columns = 7
+	gruppi.add_theme_constant_override("h_separation", 1)
 	%Viste.get_parent().add_child(gruppi)
 	%Viste.get_parent().move_child(gruppi, 0)
 	for g in GRUPPI:
 		var b := _pulsante(g)
-		b.add_theme_font_size_override("font_size", 12)
+		b.add_theme_font_size_override("font_size", 11)
 		b.set_meta("gruppo", g)
 		b.pressed.connect(_mostra_gruppo.bind(g))
 		gruppi.add_child(b)
@@ -468,7 +482,7 @@ func _mostra_gruppo(g: String) -> void:
 
 ## I passi da fare nelle viste con piu' pezzi; vuoto per i pezzi singoli.
 func _passi() -> Array:
-	return {"montati": PASSI, "posteriore": PASSI_POSTERIORE, "sospensione_post": PASSI_ASSALE, "banco": PASSI_BANCO, "sterzo": Sterzo.PASSI, "impianto_freni": ImpiantoFreni.PASSI, "motore": Motore.PASSI, "cambio": Cambio.PASSI}.get(vista, [])
+	return {"montati": PASSI, "posteriore": PASSI_POSTERIORE, "sospensione_post": PASSI_ASSALE, "banco": PASSI_BANCO, "sterzo": Sterzo.PASSI, "impianto_freni": ImpiantoFreni.PASSI, "motore": Motore.PASSI, "cambio": Cambio.PASSI, "comandi": Comandi.PASSI}.get(vista, [])
 
 
 func apri(nome: String) -> void:
@@ -590,7 +604,7 @@ func mostra(nome: String) -> void:
 		contenuto = assale
 		passo = 0
 	elif vista in AUTO:
-		contenuto = {"sterzo": Sterzo, "impianto_freni": ImpiantoFreni, "motore": Motore, "cambio": Cambio}[vista].new()
+		contenuto = {"sterzo": Sterzo, "impianto_freni": ImpiantoFreni, "motore": Motore, "cambio": Cambio, "comandi": Comandi}[vista].new()
 		contenuto.monta(nome == "usurati")
 		contenuto.basis = Basis(Vector3.DOWN, Vector3.BACK, Vector3.LEFT)
 		cursore.set_value_no_signal(0.0)
@@ -608,7 +622,7 @@ func mostra(nome: String) -> void:
 		contenuto = parte.modello(nome, sinistra and parte.ha_lato())
 		if sinistra and parte.ha_lato():
 			contenuto.scale.z *= -1.0
-		if parte.dati.gruppo in ["motore", "cambio", "frizione"] and parte.dati.montaggio.has("alto_godot"):
+		if parte.dati.gruppo in ["motore", "cambio", "frizione", "comandi"] and parte.dati.montaggio.has("alto_godot"):
 			contenuto.basis = Basis(Vector3.DOWN, Vector3.BACK, Vector3.LEFT)  # in piedi, come sull'auto
 		var prova: Dictionary = parte.dati.get("ispezione", parte.dati.get("controllo"))
 		%Azione.text = prova.get("azione", "Misura con il %s" % prova.get("strumento", ""))
@@ -749,7 +763,7 @@ func italiano(formato: String, valore: float) -> String:
 
 ## Mette il centro dell'ingombro nel punto osservato.
 func _centra() -> void:
-	if contenuto is SospensionePosteriore or contenuto is Sterzo or contenuto is ImpiantoFreni or contenuto is Motore or contenuto is Cambio:
+	if contenuto is SospensionePosteriore or contenuto is Sterzo or contenuto is ImpiantoFreni or contenuto is Motore or contenuto is Cambio or contenuto is Comandi:
 		contenuto.position = -(contenuto.basis * contenuto.centro)
 		return
 	var tutto := AABB()

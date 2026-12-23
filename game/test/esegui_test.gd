@@ -71,6 +71,10 @@ func _esegui() -> void:
 			["dado_pompa_freni", Vector3(0, 8, 0), 1], ["serbatoio_freni", Vector3(0, 0, 108), 5], ["centralina_abs", Vector3.ZERO, 4], ["tubi_freno", Vector3.ZERO, 8], ["tubo_freno_post", Vector3(0, 188, 0), 2], ["tubo_assale_post", Vector3.ZERO, 2], ["leva_freno_mano", Vector3.ZERO, 11],
 			["cavo_freno_mano", Vector3.ZERO, 4], ["bottiglia_spurgo", Vector3(64, 129, 64), 3]]:
 		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
+	for m in [["pedale_frizione", Vector3.ZERO, 4], ["cavo_frizione", Vector3.ZERO, 6], ["registro_frizione", Vector3.ZERO, 2], ["leva_cambio", Vector3.ZERO, 5], ["cavo_innesto", Vector3.ZERO, 8], ["cavo_selezione", Vector3.ZERO, 8],
+			["molletta_cavo", Vector3(26, 1.4, 0), 1], ["staffa_cavi", Vector3.ZERO, 1], ["rinvio_selezione", Vector3.ZERO, 2], ["vite_staffa_cavi", Vector3(0, 25, 0), 1]]:
+		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
+	_prova_comandi()
 	_prova_sterzo()
 	_prova_impianto_freni()
 	_prova_motore()
@@ -149,6 +153,8 @@ func _esegui() -> void:
 			["pedale_freno", 0, "spugnoso", "trafila"], ["servofreno", 1, "duro", "valvola"], ["dado_servofreno", 0, "22 Nm", "pedale"], ["pompa_freni", 1, "scende piano", "spurga"], ["dado_pompa_freni", 0, "pompa", "manuale"], ["serbatoio_freni", 1, "perdita", "spurgo"],
 			["centralina_abs", 1, "sensore", "senza ABS"], ["tubi_freno", 0, "incrociato", "opposta"], ["tubi_freno", 1, "scoppiare", "spurga"], ["tubo_freno_post", 1, "Crepe", "spurgare"], ["tubo_assale_post", 1, "Ruggine", "spurgo"], ["leva_freno_mano", 0, "scatti", "ganasce"],
 			["cavo_freno_mano", 0, "guaina", "sinistro"], ["cavo_freno_mano", 1, "27 mm", "corto"], ["bottiglia_spurgo", 0, "immerso", "vernice"],
+			["pedale_frizione", 1, "liscio", "cavo"], ["cavo_frizione", 1, "Fili rotti", "avviso"], ["registro_frizione", 0, "un giro", "pedale sale"], ["leva_cambio", 1, "balla", "mollette"], ["cavo_innesto", 1, "teflon", "non si ingrassa"],
+			["cavo_selezione", 1, "sfera", "fascetta"], ["molletta_cavo", 0, "quattro", "guaina"], ["staffa_cavi", 0, "tre guaine", "molletta"], ["rinvio_selezione", 1, "arrugginito", "cavi"], ["vite_staffa_cavi", 0, "25 Nm", "usuale"],
 			["vite_spina_disco_ant", 0, "guida", "allineati"], ["vite_disco_ant", 0, "bulloni", "Poca coppia"], ["raccordo_tubo_freno_ant", 1, "chiave per raccordi", "Sbloccante"]]:
 		_premi_vista(visore, caso[0])
 		visore.get_node("%Varianti").get_child(caso[1]).pressed.emit()
@@ -177,7 +183,7 @@ func _esegui() -> void:
 	verifica("2,4 mm" in visore.esito.text and not visore.contenuto.ruota.visible, "tolta la ruota mostra la sporgenza del pistoncino")
 
 	# Viste di tutta l'auto: ogni passo porta la sua proprieta' al valore giusto e la camera torna indietro.
-	for v in ["sterzo", "impianto_freni"]:
+	for v in ["sterzo", "impianto_freni", "comandi"]:
 		_premi_vista(visore, v)
 		verifica(not visore.lati.visible and visore.cursore.visible == (v == "sterzo"), v + ": nessun lato da scegliere")
 		for p in visore._passi():
@@ -758,6 +764,43 @@ func _prova_cambio() -> void:
 		verifica(vicina > 9.0 and vicina < 15.0, "cambio: %s infilata nel planetario, a %.1f mm dal centro" % [s, vicina])
 	verifica(c.motore.visible and c.motore.pezzi.has("volano"), "cambio: il motore e' al suo posto")
 	c.free()
+
+
+## Pedale, leva e cavi: gli angoli escono dalle lunghezze dei cavi, gli stessi numeri di tests/comandi.py.
+func _prova_comandi() -> void:
+	var e := Comandi.new()
+	root.add_child(e)
+	e.monta(false)
+	var prima := {}
+	for v in e.voci:
+		prima[v.nome] = v.nodo.transform
+		verifica(v.nodo.transform.origin.distance_to(v.sede.origin / 1000.0) < 1e-5, "comandi: %s in sede" % v.nome)
+	e.pedale = 1.0
+	verifica(absf(e.corsa_piede() - 140.0) < 1.5 and absf(e.cambio.corsa_frizione() - 8.1) < 0.1, "comandi: %.1f mm al piede, %.1f al reggispinta" % [e.corsa_piede(), e.cambio.corsa_frizione()])
+	var fondo: float = e.angoli.pedale
+	e.cavo_lento = 1.0
+	verifica(absf(e.angoli.pedale - fondo) < 0.15 and e.cambio.corsa_frizione() < 7.1, "comandi: cavo lento, a fondo corsa il reggispinta fa solo %.1f mm" % e.cambio.corsa_frizione())
+	e.pedale = 0.0
+	verifica(absf(e.corsa_piede() - 20.0) < 1.0, "comandi: cavo lento, il pedale riposa %.0f mm piu' in basso" % e.corsa_piede())
+	e.cavo_lento = 0.0
+	for c in [["1", -1, -1], ["2", 1, -1], ["3", -1, 0], ["4", 1, 0], ["5", -1, 1], ["R", 1, 1]]:
+		e.set("marcia_" + c[0], 1.0)
+		var p := e.pomello()
+		verifica(signf(p.z) == c[1] and absf(p.z) > 50.0 and absf(p.y - 36.5 * c[2]) < 1.0 and e.cambio.marcia == c[0], "comandi: marcia %s, pomello %.0f mm avanti e %.0f a destra" % [c[0], -p.z, p.y])
+		for k in ["innesto", "selezione"]:
+			var tutto: float = e._snodo[k].distance_to(e.moti.uscita[k]) + e._attacco[k].distance_to(e.moti.entrata[k])
+			verifica(absf(tutto - e.moti.snodo[k].distance_to(e.moti.uscita[k]) - e.moti.attacco[k].distance_to(e.moti.entrata[k])) < 0.01, "  il cavo di %s non si allunga" % k)
+		e.set("marcia_" + c[0], 0.0)
+	var fatti := []
+	for p in Comandi.PASSI:
+		if Comandi.MOSSE.has(p[1]):
+			e.set(p[1], p[2])
+			fatti.append(p[1])
+			if p[1] == "pedale_tolto" and p[2] == 1.0:
+				verifica(e.voci.all(func(v): return not v.nodo.visible) and e.cambio.pezzi["staffa_cavi"].visible, "comandi: smontato tutto, sul cambio resta la staffa")
+	verifica(Comandi.MOSSE.keys().all(func(k): return fatti.count(k) == 2), "comandi: ogni passo si smonta e si rimonta una volta")
+	verifica(e.voci.all(func(v): return v.nodo.visible and v.nodo.transform.is_equal_approx(prima[v.nome])), "comandi: rimontato, ogni pezzo e' in sede")
+	e.free()
 
 
 func _alta_mesh(m: MeshInstance3D) -> float:

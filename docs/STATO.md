@@ -112,7 +112,18 @@ Scheda unica: `docs/parti/motore.md`. Versione: 188A4.000 dal motore 2533529 (va
 | Vista "Cambio" | Fatto: frizione, marce e differenziale funzionano; 51 passi |
 
 Scheda unica: `docs/parti/cambio.md`. Cambio C514, rapporti della 1.2 8v (finale 3,438), frizione da 180 mm a cavo.
-**Prossimo: comandi** (pedale e cavo della frizione, leva e cavi delle marce), poi raffreddamento, scarico e scocca anteriore.
+
+## Gruppo 9: comandi del cambio
+
+| Componente | Stato |
+|---|---|
+| Pedale, cavo e registro della frizione | Fatto: 3 schede |
+| Leva, cavi e mollette delle marce | Fatto: 4 schede |
+| Staffa, rinvio e viti sul cambio | Fatto: 3 schede (gruppo Cambio) |
+| Vista "Comandi" | Fatto: pedale e leva muovono il cambio attraverso i cavi, registro; 29 passi |
+
+Scheda unica: `docs/parti/comandi.md`. In tutto 44 quote da verificare.
+**Prossimo: raffreddamento** (radiatore, ventola, manicotti, vaschetta), poi scarico e scocca anteriore.
 
 ## Lato
 
@@ -123,10 +134,12 @@ Codice pinza: Febi, Brembo e quasi tutti i rivenditori danno 77364842 a destra; 
 
 ## Gruppi successivi
 
-Comandi del cambio, impianti, carrozzeria e interni, diagnosi completa.
+Impianti, carrozzeria e interni, diagnosi completa.
 
 ## Questioni aperte
 
+- **Comandi**: la leva della frizione sul cambio ora guarda a sinistra (in avanti il cavo di catalogo non arrivava): controllare sull'auto. Quale dei due cavi marce sia il lungo e' un'ipotesi. Corsa del pedale 140 o 115 mm. Elenco in `docs/parti/comandi.md`.
+- **Paratia**: sta a z = 310 per ipotesi. Il pedale della frizione a fondo corsa ci arriva vicino.
 - **Cambio**: denti dedotti dai rapporti, disposizione interna, interassi e forma dei getti stimati. Elenco in `docs/parti/cambio.md`.
 - **Viti del volano**: nel modello M10 a 44 Nm; un utente di forum cita M8x22, 20 Nm + 90 gradi, per una 1.1 del 2005. Guardare la vite vera.
 - **Sterzo spostato per far posto al differenziale**: fissaggi della scatola dietro la cremagliera (prima davanti), traversa piu' stretta, pignone 60 mm piu' verso il centro. Controllare sull'auto da che parte sono i fissaggi.
@@ -196,6 +209,13 @@ Il freno posteriore e' a tamburo.
 - La vista contiene un `Motore` intero, che contiene uno `Sterzo`: e' la piu' pesante.
 - `foto.sh` accetta `--salta=N` nelle viste di tutta l'auto: fa N passi senza animazioni, circa 15 secondi. Per il motore e il cambio usare questo, non `--passi`.
 - Solo il cambio: `pytest tests/test_cambio.py`, circa un minuto e mezzo.
+
+## Come sono fatti i comandi
+
+- Coordinate dell'auto. `blender/comandi.py` scrive `game/dati/comandi.json`; `Comandi` (comandi.gd) e `tests/comandi.py`: stessi conti, cambiarli insieme.
+- `Comandi` contiene un `Cambio` senza motore. Pedale e marce si comandano come in `Cambio`; gli angoli di pedale e leva si ricavano dalla lunghezza dei cavi.
+- Spostando un pezzo vicino alle guaine rilanciare `pytest tests/test_comandi.py` (12 secondi).
+- `GODOT` va passato a ogni comando, oppure mettere `godot` nel PATH: se manca, `foto.sh` non avverte e restano le foto vecchie.
 
 ## Come e' fatta la gamba nel gioco
 

@@ -1,0 +1,35 @@
+{
+  "id": "cavo_frizione",
+  "nome": "Cavo della frizione",
+  "gruppo": "comandi",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": ["Cofle 12.7201"]},
+  "materiale": {"nome": "acciaio e gomma", "densita_kg_m3": 7850},
+  "quote": {
+    "lunghezza": {"valore": 995.0, "unita": "mm", "stato": "catalogo", "fonte": "cavo", "nota": "Tutto il cavo, compreso il tirante filettato."},
+    "lunghezza_guaina": {"valore": 625.0, "unita": "mm", "stato": "catalogo", "fonte": "cavo", "nota": "Un altro catalogo la chiama lunghezza della camicia."},
+    "diametro_guaina": {"valore": 9.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_fune": {"valore": 3.2, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_filetto": {"valore": 6.0, "unita": "mm", "stato": "stimato", "nota": "Tirante filettato sul lato cambio. Da misurare."},
+    "passo_filetto": {"valore": 1.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "sporgenza_tirante": {"valore": 24.0, "unita": "mm", "stato": "stimato", "nota": "Quanto il tirante esce oltre lo snodo a cavo nuovo."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/cavo_frizione_nuovo.glb"},
+    "sfilacciato": {"etichetta": "Sfilacciato", "modello": "res://modelli/cavo_frizione_sfilacciato.glb"}
+  },
+  "ispezione": {
+    "invito": "Staccalo dal lato cambio e fallo scorrere a mano.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Scorre liscio nella guaina. Curve larghe, lontano da spigoli e scarico"},
+    "sfilacciato": {"esito": 2, "testo": "Fili rotti vicino al tirante: sta per spezzarsi e resti senza frizione. Si cambia. Un pedale che diventa duro è il primo avviso"}
+  },
+  "mostra": [["Tutto il cavo", "lunghezza"], ["Guaina", "lunghezza_guaina"], ["Tirante", "diametro_filetto"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {
+    "cavo": "https://www.autoparti.it/triscan/7219634",
+    "registro": "https://www.fiatforum.com/threads/clutch-cable-adjustment.515355"
+  }
+}

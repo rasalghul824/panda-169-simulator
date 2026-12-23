@@ -1,0 +1,31 @@
+{
+  "id": "rinvio_selezione",
+  "nome": "Rinvio della selezione",
+  "gruppo": "cambio",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "braccio_forca": {"valore": 40.0, "unita": "mm", "stato": "stimato", "nota": "Dal perno all'albero di comando. Da misurare."},
+    "braccio_cavo": {"valore": 28.0, "unita": "mm", "stato": "stimato", "nota": "Dal perno alla sfera del cavo. Da misurare."},
+    "diametro_perno": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_sfera": {"valore": 10.0, "unita": "mm", "stato": "stimato", "nota": "Diversa da quella d'innesto: un utente di forum conferma che le due sfere non si scambiano."}
+  },
+  "varianti": {
+    "buono": {"etichetta": "Buono", "modello": "res://modelli/rinvio_selezione_buono.glb"},
+    "duro": {"etichetta": "Arrugginito", "modello": "res://modelli/rinvio_selezione_duro.glb"}
+  },
+  "ispezione": {
+    "invito": "Stacca il cavo e muovilo a mano.",
+    "azione": "Ispeziona",
+    "buono": {"esito": 0, "testo": "Trasforma il tiro del cavo in su e giù dell'albero di comando: così scegli il piano 1-2, 3-4 o 5-retro"},
+    "duro": {"esito": 1, "testo": "Perno arrugginito: la leva non torna al centro e la prima non si trova. Sbloccante, pulizia e grasso prima di cambiare i cavi"}
+  },
+  "mostra": [["Verso l'albero", "braccio_forca"], ["Verso il cavo", "braccio_cavo"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {
+    "sfere": "https://www.fiatforum.com/threads/shifter-cables.493053/"
+  }
+}

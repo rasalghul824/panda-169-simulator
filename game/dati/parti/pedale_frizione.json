@@ -1,0 +1,32 @@
+{
+  "id": "pedale_frizione",
+  "nome": "Pedale della frizione",
+  "gruppo": "comandi",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "corsa": {"valore": 140.0, "unita": "mm", "stato": "da_confermare", "fonte": "corsa", "nota": "Scheda Fiat riportata su un forum per la Panda; il testo della stessa procedura dice 115. Confermare sul manuale."},
+    "braccio_lungo": {"valore": 400.0, "unita": "mm", "stato": "stimato", "nota": "Dal perno al centro del gommino, come il pedale del freno."},
+    "braccio_corto": {"valore": 40.0, "unita": "mm", "stato": "stimato", "nota": "Dal perno al capocorda: ricavato da 140 mm al piede e 14 mm al cavo."},
+    "spessore": {"valore": 6.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_perno": {"valore": 12.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/pedale_frizione_nuovo.glb"},
+    "consumato": {"etichetta": "Gommino liscio", "modello": "res://modelli/pedale_frizione_consumato.glb"}
+  },
+  "ispezione": {
+    "invito": "Premilo piano fino in fondo e lascialo.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Sale da solo e non balla sul perno. All'altezza del freno o appena più alto: se è più basso, il cavo va regolato"},
+    "consumato": {"esito": 1, "testo": "Gommino liscio: il piede scivola, si cambia per pochi euro. Se il pedale è duro la colpa di solito è del cavo o della leva sul cambio, non del pedale"}
+  },
+  "mostra": [["Corsa", "corsa"], ["Leva lunga", "braccio_lungo"], ["Leva corta", "braccio_corto"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {
+    "corsa": "https://www.fiatforum.com/threads/clutch-cable-adjustment.494531"
+  }
+}

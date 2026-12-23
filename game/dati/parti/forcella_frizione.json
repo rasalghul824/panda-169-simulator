@@ -9,7 +9,7 @@
   "quote": {
     "diametro_albero": {"valore": 16.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
     "braccio_interno": {"valore": 38.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
-    "braccio_esterno": {"valore": 85.0, "unita": "mm", "stato": "stimato", "nota": "Dal centro all'occhio del cavo. Da misurare."},
+    "braccio_esterno": {"valore": 66.0, "unita": "mm", "stato": "stimato", "nota": "Dal centro allo snodo del cavo, rivolto a sinistra: in avanti, com'era prima, il cavo di catalogo non arrivava. Da misurare."},
     "angolo": {"valore": 12.2, "unita": "gradi", "stato": "stimato", "nota": "Per 8 mm di corsa del reggispinta."}
   },
   "varianti": {

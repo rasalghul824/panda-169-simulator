@@ -10,6 +10,8 @@
     "diametro": {"valore": 14.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
     "raggio_dito": {"valore": 18.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
     "passo_piani": {"valore": 16.0, "unita": "mm", "stato": "stimato", "nota": "Tra un'asta e l'altra. Da misurare."},
+    "braccio_innesto": {"valore": 39.0, "unita": "mm", "stato": "stimato", "nota": "Dall'albero alla sfera del cavo. Da misurare."},
+    "diametro_sfera": {"valore": 13.0, "unita": "mm", "stato": "stimato", "nota": "Diversa da quella di selezione. Da misurare."},
     "angolo": {"valore": 26.4, "unita": "gradi", "stato": "stimato", "nota": "Per 8 mm di corsa."}
   },
   "varianti": {

@@ -20,7 +20,7 @@ Q = {i: {k: v["valore"] for k, v in d["quote"].items()} for i, d in S.items()}
 R, T = trimesh.transformations.rotation_matrix, trimesh.transformations.translation_matrix
 SEC, DIFF, RINVIO = MOTI["secondario"], MOTI["differenziale"], MOTI["rinvio"]
 CUSCINETTI = ("cuscinetto_primario", "cuscinetto_secondario", "cuscinetto_differenziale")
-MOBILI = {"reggispinta": ("anello",), "spingidisco": ("piatto", "diaframma"), **{c: ("anello_interno", "rulli") for c in CUSCINETTI}}
+MOBILI = {"rinvio_selezione": ("leva",), "reggispinta": ("anello",), "spingidisco": ("piatto", "diaframma"), **{c: ("anello_interno", "rulli") for c in CUSCINETTI}}
 CON_PRIMARIO = ("albero_primario", "conduttore_quinta", "disco_frizione", "dado_quinta primario")
 CON_SECONDARIO = ("albero_secondario", "mozzo_", "manicotto_", "anello_sincronizzatore", "dado_quinta secondario")
 CON_CORONA = ("corona_differenziale", "scatola_differenziale", "perno_satelliti", "vite_corona")
@@ -73,6 +73,12 @@ class Stato:
         if marcia:
             self.asta[ASTA[marcia]] = VERSO[marcia] * MOTI["corsa"] * self.innesto
 
+    def piano(self):
+        """Altezza a cui sta il dito del comando: prima si sceglie il piano, poi si innesta."""
+        if not self.marcia:
+            return MOTI["piano_folle"]
+        return MOTI["piano_folle"] + (MOTI["piani"][self.marcia] - MOTI["piano_folle"]) * min(self.innesto * 5, 1.0)
+
     def rinvio(self):
         """Il rinvio va al contrario dell'asta, e solo verso la retro."""
         return max(0.0, -self.asta["5r"]) * MOTI["corsa_rinvio"] / MOTI["corsa"]
@@ -114,9 +120,13 @@ def dove(nome, st, materiale=None):
         d = max(0.0, -st.asta["5r"])
         g = np.arcsin((d - 4) / a) - np.arcsin(-4 / a)
         return R(g, [1, 0, 0], [0, -s, z]) @ m
+    if i == "rinvio_selezione" and materiale:   # la forca segue il collare
+        u, z = MOTI["rinvio_selezione"]["perno"]
+        s = MOTI["comando"][1]
+        return R(np.arcsin((st.piano() - MOTI["piano_folle"]) / MOTI["rinvio_selezione"]["braccio"]), [0, 1, 0], [-u, -s, z]) @ m
     if i == "albero_comando":
         z, s = MOTI["comando"]
-        piano = MOTI["piani"][st.marcia] if st.marcia else MOTI["piano_folle"]
+        piano = st.piano()
         y = st.asta[ASTA[st.marcia]] if st.marcia else 0.0
         return T([-(piano - MOTI["piano_folle"]), 0, 0]) @ R(np.arcsin(y / MOTI["raggio_dito"]), [1, 0, 0], [0, -s, z]) @ m
     if comincia(CON_CORONA):

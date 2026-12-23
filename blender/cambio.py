@@ -9,7 +9,7 @@ import math
 
 from motore import (  # noqa: F401
     ACCIAIO_SCURO, BRONZO, DATI, DX, GETTO, GHISA, GIU, GOMMA, IND, LAMIERA, LAVORATO, MM, NERO, P, RAME, SU, SX, VITI_CAMPANA, VITI_SPINGIDISCO, LineString, Point, Polygon, Vector,
-    affinity, b, bmesh, box, bpy, chiudi, cil, dipingi, fetta, filettato, fondi, giro, meno, passante, pezzo, piano, scatola, somma, sottrai, unary_union, unisci, verso_y)
+    affinity, b, bmesh, box, bpy, chiudi, cil, dipingi, fetta, filettato, fondi, giro, meno, parete, passante, pezzo, piano, scatola, somma, sottrai, unary_union, unisci, verso_y)
 from minuteria import FASE, bullone, filetto, genera, quote  # noqa: F401
 
 TEMPRATO = ((0.50, 0.50, 0.51), 1.0, 0.28)
@@ -78,6 +78,18 @@ QL = quote("leva_retro")
 ALBERO_FRIZIONE = (-38.0, 244.0)    # (indietro, s): asse verticale della leva
 PATTINO = 3.4                       # il pattino sta 3,4 mm piu' indietro dell'asse della leva
 ORECCHIE = 242.8                    # faccia posteriore delle orecchie del reggispinta
+
+# --- Attacchi dei cavi (altezza, s, indietro) --------------------------------------------------------------------------
+OCCHIO = (148.0, ALBERO_FRIZIONE[1] + QF["braccio_esterno"], ALBERO_FRIZIONE[0])   # snodo del tirante sulla leva della frizione
+QR = quote("rinvio_selezione")
+COLLARE = 131.0                     # centro della gola sull'albero di comando, nel piano di 3a e 4a
+PERNO_RINVIO = (COLLARE, COMANDO[0] + QR["braccio_forca"])                          # (altezza, indietro)
+SFERA_INNESTO = (158.0, COMANDO[1] - QC["braccio_innesto"], COMANDO[0])
+SFERA_SELEZIONE = (COLLARE + QR["braccio_cavo"], COMANDO[1], PERNO_RINVIO[1])
+FINE_GUAINA = {"frizione": 203.0, "innesto": 295.0, "selezione": 295.0}             # indietro: dove finisce ogni guaina
+PIASTRA_CAVI = (100.0, 104.0)       # altezza della staffa sulla scatola
+VITI_STAFFA = [(112.0, 335.0), (112.0, 418.0), (180.0, 425.0)]                      # (indietro, s)
+COLLO_CAPO = (4.0, 8.8)             # gola del capo della guaina, da dove finisce: li' stanno staffa e molletta
 
 
 def corsa_frizione(pedale):
@@ -435,7 +447,7 @@ def sedi():
         out.append((nome, id_, Vector(p), None if asse is None else verso_y(asse)))
     for id_ in ("campana_cambio", "scatola_cambio", "coperchio_quinta", "supporto_cambio", "albero_primario", "albero_secondario", "ingranaggio_prima", "ingranaggio_seconda", "ingranaggio_terza",
                 "ingranaggio_quarta", "ingranaggio_quinta", "conduttore_quinta", "mozzo_12", "mozzo_34", "mozzo_5", "manicotto_12", "ingranaggio_retro", "perno_retro", "forcella_12", "forcella_34",
-                "forcella_5", "asta_5r", "leva_retro", "telaio_forcelle", "albero_comando", "corona_differenziale", "scatola_differenziale", "perno_satelliti", "disco_frizione", "spingidisco", "reggispinta",
+                "forcella_5", "asta_5r", "leva_retro", "telaio_forcelle", "albero_comando", "staffa_cavi", "rinvio_selezione", "corona_differenziale", "scatola_differenziale", "perno_satelliti", "disco_frizione", "spingidisco", "reggispinta",
                 "forcella_frizione"):
         metti(id_, id_)
     for k, s in (("34", 410.0), ("5", 501.0)):
@@ -467,6 +479,8 @@ def sedi():
         metti(f"vite_telaio_forcelle {k}", "vite_telaio_forcelle", P(u, -297.0, z), DX)
     for k, (s, z) in enumerate(VITI_SUPPORTO):
         metti(f"vite_supporto_cambio {k}", "vite_supporto_cambio", P(TETTO + 8.0, -s, z), SU)
+    for k, (z, s) in enumerate(VITI_STAFFA):
+        metti(f"vite_staffa_cavi {k}", "vite_staffa_cavi", P(PIASTRA_CAVI[1], -s, z), SU)
     for n, (p, v, s) in TAPPI.items():
         metti(f"tappo_cambio {n}", "tappo_cambio", P(p[0], -s, p[1]), v)
     metti("dado_quinta primario", "dado_quinta", P(0, -486.2, 0), DX)
@@ -481,6 +495,7 @@ def moti():
             "avvitamento_corona": round(math.degrees(math.tan(math.radians(25.0)) / (A2 * QD["denti"] / (QD["denti"] + QS["denti_pignone"]))), 5),
             "denti_innesto": N_INNESTO, "corsa": CORSA, "corsa_rinvio": CORSA_RINVIO, "piani": {"1": ASTE["12"], "2": ASTE["12"], "3": ASTE["34"], "4": ASTE["34"], "5": ASTE["5r"], "R": ASTE["5r"]},
             "piano_folle": ASTE["34"], "comando": list(COMANDO), "raggio_dito": R_DITO, "fulcro": list(FULCRO), "braccio_asta": QL["braccio_asta"],
+            "rinvio_selezione": {"perno": list(PERNO_RINVIO), "braccio": QR["braccio_forca"]},
             "bevel": [int(quote("planetario")["denti"]), int(quote("satellite")["denti"])],
             "frizione": {"albero": list(ALBERO_FRIZIONE), "angolo": QF["angolo"], "braccio": QF["braccio_interno"], "pattino": PATTINO, "fulcro": QG["raggio_fulcro"], "punte": QG["raggio_punte"], "piatto": QG["raggio_piatto"]}}
 

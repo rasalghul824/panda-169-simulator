@@ -68,6 +68,13 @@
   329.0
  ],
  "braccio_asta": 35.0,
+ "rinvio_selezione": {
+  "perno": [
+   131.0,
+   210.0
+  ],
+  "braccio": 40.0
+ },
  "bevel": [
   16,
   11
@@ -111,6 +118,8 @@
   {"nome": "leva_retro", "id": "leva_retro", "p": [0.0, 0.0, 0.0]},
   {"nome": "telaio_forcelle", "id": "telaio_forcelle", "p": [0.0, 0.0, 0.0]},
   {"nome": "albero_comando", "id": "albero_comando", "p": [0.0, 0.0, 0.0]},
+  {"nome": "staffa_cavi", "id": "staffa_cavi", "p": [0.0, 0.0, 0.0]},
+  {"nome": "rinvio_selezione", "id": "rinvio_selezione", "p": [0.0, 0.0, 0.0]},
   {"nome": "corona_differenziale", "id": "corona_differenziale", "p": [0.0, 0.0, 0.0]},
   {"nome": "scatola_differenziale", "id": "scatola_differenziale", "p": [0.0, 0.0, 0.0]},
   {"nome": "perno_satelliti", "id": "perno_satelliti", "p": [0.0, 0.0, 0.0]},
@@ -178,6 +187,9 @@
   {"nome": "vite_supporto_cambio 0", "id": "vite_supporto_cambio", "p": [-94.0, -395.0, 24.0], "base": [[0.0, 1.0, -0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]},
   {"nome": "vite_supporto_cambio 1", "id": "vite_supporto_cambio", "p": [-94.0, -395.0, 60.0], "base": [[0.0, 1.0, -0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]},
   {"nome": "vite_supporto_cambio 2", "id": "vite_supporto_cambio", "p": [-94.0, -440.0, 42.0], "base": [[0.0, 1.0, -0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]},
+  {"nome": "vite_staffa_cavi 0", "id": "vite_staffa_cavi", "p": [-104.0, -335.0, 112.0], "base": [[0.0, 1.0, -0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]},
+  {"nome": "vite_staffa_cavi 1", "id": "vite_staffa_cavi", "p": [-104.0, -418.0, 112.0], "base": [[0.0, 1.0, -0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]},
+  {"nome": "vite_staffa_cavi 2", "id": "vite_staffa_cavi", "p": [-104.0, -425.0, 180.0], "base": [[0.0, 1.0, -0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]},
   {"nome": "tappo_cambio carico", "id": "tappo_cambio", "p": [14.0, -390.0, -53.0], "base": [[0.0, -1.0, 0.0], [0.0, 0.0, -1.0], [1.0, 0.0, 0.0]]},
   {"nome": "tappo_cambio scarico", "id": "tappo_cambio", "p": [176.0, -280.0, 165.0], "base": [[0.0, -1.0, 0.0], [1.0, -0.0, -0.0], [0.0, 0.0, 1.0]]},
   {"nome": "dado_quinta primario", "id": "dado_quinta", "p": [0.0, -486.2, 0.0], "base": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]},
