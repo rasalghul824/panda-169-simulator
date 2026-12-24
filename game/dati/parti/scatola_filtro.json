@@ -1,0 +1,30 @@
+{
+  "id": "scatola_filtro",
+  "nome": "Scatola del filtro aria",
+  "gruppo": "aria",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "polipropilene", "densita_kg_m3": 910},
+  "quote": {
+    "spessore": {"valore": 2.5, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_bocca": {"valore": 40.0, "unita": "mm", "stato": "stimato", "nota": "Dalla farfalla, che è stimata."}
+  },
+  "varianti": {
+    "buona": {"etichetta": "Buona", "modello": "res://modelli/scatola_filtro_buona.glb"},
+    "crepata": {"etichetta": "Crepata", "modello": "res://modelli/scatola_filtro_crepata.glb"}
+  },
+  "ispezione": {
+    "invito": "Cerca crepe e foglie nella parte davanti.",
+    "azione": "Ispeziona",
+    "buona": {"esito": 0, "testo": "Sta sopra la farfalla: due viti dietro e la bocca infilata nella guarnizione. Davanti l'aria sporca, dietro quella già filtrata"},
+    "crepata": {"esito": 2, "testo": "Crepa dietro il filtro: entra aria con polvere, che lima cilindri e fasce. Si cambia la scatola, il nastro non basta"}
+  },
+  "mostra": [["Parete", "spessore"], ["Bocca", "diametro_bocca"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {
+    "elearn_filtro": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752486",
+    "guida": "https://club.autodoc.co.uk/pdf-manuals/club/ii-169/hatchback/air-filter/pdf/EN-how-to-change-air-filter-on-fiat-panda-169-replacement-guide.pdf"
+  }
+}

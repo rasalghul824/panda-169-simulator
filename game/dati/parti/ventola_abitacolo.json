@@ -1,0 +1,32 @@
+{
+  "id": "ventola_abitacolo",
+  "nome": "Ventola dell'abitacolo",
+  "gruppo": "aria",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": ["Abakus 016-022-0006"]},
+  "materiale": {"nome": "polipropilene", "densita_kg_m3": 910},
+  "quote": {
+    "diametro": {"valore": 122.0, "unita": "mm", "stato": "da_confermare", "nota": "Ricambio Abakus 016-022-0006 per 500 e Panda senza clima: la scheda cita la Panda 3 serie, non la 169."},
+    "potenza": {"valore": 180.0, "unita": "W", "stato": "da_confermare", "nota": "Stesso ricambio."},
+    "altezza": {"valore": 58.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_motore": {"valore": 68.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Buona", "modello": "res://modelli/ventola_abitacolo_nuova.glb"},
+    "bruciata": {"etichetta": "Rumorosa", "modello": "res://modelli/ventola_abitacolo_bruciata.glb"}
+  },
+  "ispezione": {
+    "invito": "Falla girare a mano.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Motore e girante insieme. Si sfila girandola: un gancio e una vite. Il manuale però smonta prima plancia e scatola"},
+    "bruciata": {"esito": 1, "testo": "Fischia o raschia: foglie nella girante o boccole finite. Se è ferma, prima fusibile, poi resistenza, per ultima la ventola"}
+  },
+  "mostra": [["Diametro", "diametro"], ["Potenza", "potenza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {
+    "ventola": "https://www.auto-doc.it/abakus/22306438",
+    "elearn_scatola": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752865"
+  }
+}

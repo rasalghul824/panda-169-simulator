@@ -20,7 +20,7 @@ const DIETRO := Vector3(0, 0, 1)
 const MOSSE := {
 	"servizi_tolti": [["vite_accessori alternatore", "vite", 0.0, 0.4], ["cinghia_servizi", DX * 160, 0.3, 0.7], ["alternatore", -DIETRO * 220, 0.5, 1.0]],
 	"accensione_tolta": [["bobina_accensione", (SU - DIETRO) * 170, 0.0, 0.5], ["candela", "vite", 0.4, 1.0]],
-	"aspirazione_tolta": [["rampa_iniettori", SU * 170, 0.0, 0.4], ["corpo_farfallato", -DX * 150, 0.1, 0.5], ["vite_accessori aspirazione", "vite", 0.3, 0.7], ["collettore_aspirazione", DIETRO * 230, 0.6, 1.0]],
+	"aspirazione_tolta": [["rampa_iniettori", SU * 170, 0.0, 0.4], ["corpo_farfallato", SU * 170, 0.1, 0.5], ["vite_accessori aspirazione", "vite", 0.3, 0.7], ["collettore_aspirazione", DIETRO * 230, 0.6, 1.0]],
 	"scarico_tolto": [["sonda_lambda", "vite", 0.0, 0.4], ["sonda_valle", -DX * 110, 0.0, 0.4], ["dado_collettore", "vite", 0.2, 0.7], ["collettore_scarico", -DIETRO * 230, 0.6, 1.0]],
 	"puleggia_tolta": [["sensore_giri", DIETRO * 90, 0.0, 0.3], ["vite_puleggia ", "vite", 0.2, 0.6], ["puleggia_albero_motore", DX * 180, 0.5, 1.0]],
 	"carter_tolto": [["vite_accessori supporto", "vite", 0.0, 0.4], ["supporto_motore", (DX + DIETRO) * 130, 0.3, 0.7], ["vite_carter", "vite", 0.3, 0.7], ["carter_distribuzione", DX * 180, 0.6, 1.0]],

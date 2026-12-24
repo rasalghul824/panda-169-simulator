@@ -43,6 +43,7 @@ def P(u, y, z):
 
 # --- Quote prese dalle schede -----------------------------------------------------------------------------------------
 QB, QA, QR, QS = (quote(i) for i in ("blocco_motore", "albero_motore", "biella", "pistone"))
+POSTO = Vector(json.loads((DATI.parent / "impianto.json").read_text(encoding="utf-8"))["motore"])     # dove sta il motore nell'auto
 QT, QG, QC, QP = (quote(i) for i in ("testata", "guarnizione_testata", "albero_camme", "punteria"))
 QVA, QVS = quote("valvola_aspirazione"), quote("valvola_scarico")
 PASSO_CIL = QB["interasse_cilindri"]
@@ -424,6 +425,27 @@ VITI_SUPPORTO = [(125.0, 156.0), (162.0, 156.0), (125.0, 100.0)]                
 VITI_ASPIRAZIONE = [(SOTTO_TESTA + 13.0, y) for y in (-125.0, 0.0, 125.0)] + [(SOTTO_TESTA + 50.0, y) for y in (-78.0, 78.0)]
 POLMONE = P(SOTTO_TESTA + 104, 0, 138)                # asse del polmone di aspirazione
 RAMPA = P(SOTTO_TESTA + 94, 0, 84)
+# Il corpo farfallato sta in piedi sul polmone, con la bocca in alto: sopra ci va la scatola del filtro (manuale Fiat 1048A10, guida Autodoc).
+# Il pezzo si disegna coricato, con l'asse lungo y e la flangia a y = -112, poi si raddrizza: il lato del cambio va in alto, l'alto va indietro, il dietro va verso il cambio.
+FARFALLA = P(-POLMONE.x + 38.6, -116.0, POLMONE.z)    # centro della faccia sul polmone
+
+
+def raddrizza_verso(v):
+    v = Vector(v)
+    return SU * -v.y + IND * -v.x + SX * v.z
+
+
+def raddrizza(p):
+    return FARFALLA + raddrizza_verso(Vector(p) - Vector((POLMONE.x, -112.0, POLMONE.z)))
+
+
+def raddrizza_pezzo(o):
+    for q in o.data.vertices:
+        g = q.co / MM
+        q.co = b(raddrizza((g.x, g.z, -g.y))) * MM
+    return o
+
+
 # Attacchi rapidi dell'alimentazione, in comune con blender/alimentazione.py: base, il bocchettone da 22 mm guarda in alto.
 ATTACCO_RAMPA = RAMPA + DX * -168 + SU * 28
 ATTACCO_VAPORI = POLMONE + SU * 35.5 + DX * 40
@@ -449,6 +471,10 @@ DADO_FLANGIA = quote("guarnizione_scarico")["spessore"] + Q_TUBO["spessore_flang
 BORCHIE = [Vector((0, math.sin(a), -math.cos(a))) for a in (math.radians(-50), math.radians(50))]   # viti del paracalore, a U_BORCHIE sopra l'albero
 U_BORCHIE, FACCIA_BORCHIE = 115.0, quote("paracalore_scarico")["raggio"] - 0.45
 FILTRO, FILTRO_VERSO = P(12, 62, -110), P(-0.35, 0, -1).normalized()
+
+# Filtro aria, in comune con blender/aria.py: attacco dei vapori d'olio in cima al coperchio punterie e i due piedi sul collettore che reggono la scatola.
+VAPORI_OLIO, VAPORI_OLIO_LUNGO = P(ALTO_TESTA + quote("coperchio_punterie")["altezza"] - 0.5, 156, 30), 20.0
+PIEDI_FILTRO = [P(527.0 + POSTO.x, y, 187.0) for y in (-65.0, 100.0)]       # faccia alta, sotto le orecchie della scatola
 
 
 def candela(i):
@@ -542,7 +568,8 @@ SPINA_VALLE, SPINA_VALLE_VERSO = P(120, -195, -200), SU             # dove finis
 K36, K36_VERSO = Vector((-251.6, -191.0, 38.0)) + Vector((-0.94, 0, 0.34)).normalized() * 7.0, Vector((-0.94, 0, 0.34)).normalized()      # temperatura, sul termostato
 K43 = POLMONE + SU * 37.5 + DX * -50                # pressione aria, sul polmone
 K30, K50 = P(142, 39, 71), P(142, -122, 71)         # pressione olio e detonazione, dietro il basamento
-N74 = P(337, -137, 166)                             # minimo, sul corpo farfallato
+N74_CORICATO = P(337, -137, 166)                    # minimo, sul corpo farfallato prima di raddrizzarlo
+N74 = raddrizza(N74_CORICATO)
 VITE_K43 = 18.0                                     # dal becco alla vite, verso il cambio
 SENSORE_GIRI, SENSORE_GIRI_VERSO = P(0, 229.0, 76.0 + 26.0), IND
 SENSORE_FASE_Y = -78.0

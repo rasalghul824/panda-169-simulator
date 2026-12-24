@@ -37,7 +37,7 @@ const PASSI := [
 	["Lascia raffreddare", "temperatura", 20.0, "PERICOLO: a caldo il tappo non si tocca. L'impianto è a 1,4 bar: togliendolo l'acqua bolle di colpo e ti ustiona. Aspetta un paio d'ore."],
 	["Richiudi", "spaccato", 0.0, "Adesso si smonta. Chiave tolta, spina della ventola staccata: può partire da sola."],
 	["Togli il tappo", "tappo_tolto", 1.0, "Solo a motore freddo, con uno straccio, piano. Si toglie per primo: entra aria e l'acqua scende meglio."],
-	["Apri lo spurgo", "spurgo_aperto", 1.0, "La vite in cima al radiatore. L'altra è sul tubo del riscaldamento, vicino alla paratia: qui non è disegnata."],
+	["Apri lo spurgo", "spurgo_aperto", 1.0, "La vite in cima al radiatore. L'altra è rossa, sul tubo del riscaldamento vicino alla paratia: si vede nella vista 'Aria'."],
 	["Scola l'impianto", "manicotto_basso_tolto", 1.0, "Bacinella da 6 litri sotto, poi stacca il manicotto basso dal radiatore. L'antigelo è velenoso e dolce: lontano da bambini e animali. Va all'isola ecologica. Rovina anche la vernice."],
 	["Togli il manicotto alto", "manicotto_alto_tolto", 1.0, "Allenta le fascette e falle scorrere. Se la gomma è incollata ruotala, non fare leva: il bocchettone di plastica si spezza."],
 	["Togli la ventola", "ventola_tolta", 1.0, "Quattro viti nella plastica. Sfila il telaio verso l'alto senza strisciare sulle alette."],

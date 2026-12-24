@@ -29,7 +29,7 @@ In tutto 35 quote da verificare, piu' le tre dell'arco nella traversa.
 - **Silenziatore**: tre camere e tre tubi. I gas vanno in fondo, tornano davanti e ripartono verso la coda. Schema tipico, non quello vero della Panda.
 - **Gommini**: due fori. In alto il gancio della scocca, in basso il perno del tubo. Quattro, tutti uguali (Walker 80211, dato sia per il tubo sia per il silenziatore).
 - **Innesto**: il tubo da 44 del silenziatore entra 50 mm nel capo da 47 del tubo centrale, stretto da una fascetta da 48.
-- **Ordine di smontaggio**: paracalore, silenziatore, tubo centrale, collettore. E' quello del manuale elettronico Fiat (operazione 1076B10). Il manuale smonta prima anche il filtro aria, che qui non c'e' ancora.
+- **Ordine di smontaggio**: paracalore, silenziatore, tubo centrale, collettore. E' quello del manuale elettronico Fiat (operazione 1076B10). Il manuale smonta prima anche il filtro aria: ora c'e', nella vista 'Aria'.
 
 ## Percorso
 

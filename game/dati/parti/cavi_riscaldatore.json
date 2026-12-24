@@ -1,0 +1,29 @@
+{
+  "id": "cavi_riscaldatore",
+  "nome": "Cavi dei comandi",
+  "gruppo": "aria",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio e plastica", "densita_kg_m3": 3000},
+  "quote": {
+    "diametro_guaina": {"valore": 5.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_fune": {"valore": 1.6, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "buoni": {"etichetta": "Buoni", "modello": "res://modelli/cavi_riscaldatore_buoni.glb"},
+    "sfilati": {"etichetta": "Sganciati", "modello": "res://modelli/cavi_riscaldatore_sfilati.glb"}
+  },
+  "ispezione": {
+    "invito": "Muovi la manopola e guarda la leva.",
+    "azione": "Ispeziona",
+    "buoni": {"esito": 0, "testo": "Tre: miscela, direzione, ricircolo. Guaina ferma in un fermaglio, fune agganciata alla leva dello sportello. Azzurro, giallo, verde: sull'auto sono neri"},
+    "sfilati": {"esito": 1, "testo": "Guaina uscita dal fermaglio: la manopola gira ma lo sportello resta fermo. Si rimette in sede, spesso senza cambiare niente"}
+  },
+  "mostra": [["Guaina", "diametro_guaina"], ["Fune", "diametro_fune"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {
+    "elearn_scatola": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752865"
+  }
+}

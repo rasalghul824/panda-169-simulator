@@ -3,7 +3,8 @@ import sys
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
-from motore import ALTO_TESTA, CAMME, DX, P, PLASTICA, SENSORE_FASE_Y, SU, VITI_COPERCHIO, box, cil, dipingi, fondi, giro, meno, pezzo, piano, scatola, sottrai  # noqa: E402
+from motore import ALTO_TESTA, CAMME, DX, P, PLASTICA, SENSORE_FASE_Y, SU, VAPORI_OLIO, VAPORI_OLIO_LUNGO, VITI_COPERCHIO, box, cil, dipingi, fondi, giro, meno, pezzo, piano, scatola, sottrai  # noqa: E402
+from auto import bocchettone  # noqa: E402
 from minuteria import genera, quote  # noqa: E402
 
 ID = "coperchio_punterie"
@@ -23,6 +24,11 @@ def crea(variante="nuovo"):
     sottrai(o, piano(box(-80, -200, 80, 200).difference(pianta(0.3)), B - 5, B + 80, 0))
     meno(o, [cil(P(B + 8, y, z), SU, 0, 60, 8.4, 32, 0.1) for z, y in VITI_COPERCHIO] + [cil(P(B, y, z), SU, -5, 20, 3.2, 24, 0.1) for z, y in VITI_COPERCHIO])
     meno(o, [cil(CAMME, DX, 160, 190, 20.1, 64, 0.1), cil(P(B + 30, SENSORE_FASE_Y, 0), SU, 0, 40, 8.6, 32, 0.1), cil(P(B + 30, 66, 0), SU, 0, 40, 17.5, 48, 0.1)])
+    # Uscita dei vapori d'olio verso la scatola del filtro dell'aria.
+    d = quote("tubo_vapori_olio")["diametro_interno"]
+    fondi(o, cil(VAPORI_OLIO, SU, -2.0, 1.6, d / 2 + 2.5, 40, 0.3))
+    fondi(o, giro(bocchettone(d, VAPORI_OLIO_LUNGO), VAPORI_OLIO, SU, 40))
+    meno(o, [cil(VAPORI_OLIO, SU, -8, VAPORI_OLIO_LUNGO + 3, d / 2 - 2, 32, 0.1)])
     anello_ = pianta(1.0).difference(pianta(5.0))
     guarnizione = piano(anello_, B + 0.02, B + 2.0, 0)
     meno(guarnizione, [cil(CAMME, DX, 160, 190, 20.1, 64, 0.1)] + [cil(P(B, y, z), SU, -5, 20, 3.4, 24, 0.1) for z, y in VITI_COPERCHIO])

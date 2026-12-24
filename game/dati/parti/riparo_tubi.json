@@ -1,0 +1,27 @@
+{
+  "id": "riparo_tubi",
+  "nome": "Riparo dei tubi",
+  "gruppo": "aria",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "polipropilene", "densita_kg_m3": 910},
+  "quote": {
+    "spessore": {"valore": 2.5, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "buono": {"etichetta": "Buono", "modello": "res://modelli/riparo_tubi_buono.glb"}
+  },
+  "ispezione": {
+    "invito": "Tre viti.",
+    "azione": "Ispeziona",
+    "buono": {"esito": 0, "testo": "Coperchio di plastica sul fianco della scatola: tre viti da 10, poi si vede il radiatore. Tiene anche fermi i tubi"}
+  },
+  "mostra": [["Spessore", "spessore"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {
+    "elearn_scatola": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752865",
+    "forum_radiatore": "https://www.fiatforum.com/threads/replacing-heater-matrix-without-removing-dashboard.416331/"
+  }
+}

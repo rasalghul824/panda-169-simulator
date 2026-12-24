@@ -1,0 +1,29 @@
+{
+  "id": "guarnizione_farfalla",
+  "nome": "Guarnizione della farfalla",
+  "gruppo": "aria",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "gomma nitrilica", "densita_kg_m3": 1200},
+  "quote": {
+    "diametro_interno": {"valore": 40.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "altezza": {"valore": 16.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Buona", "modello": "res://modelli/guarnizione_farfalla_nuova.glb"},
+    "secca": {"etichetta": "Secca", "modello": "res://modelli/guarnizione_farfalla_secca.glb"}
+  },
+  "ispezione": {
+    "invito": "Schiacciala: deve tornare com'era.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Anello di gomma tra scatola e farfalla. Morbido e intero: da qui in poi l'aria non viene più filtrata"},
+    "secca": {"esito": 2, "testo": "Gomma dura e crepata: il motore aspira polvere e il minimo balla. Costa poco, cambiala"}
+  },
+  "mostra": [["Interno", "diametro_interno"], ["Altezza", "altezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {
+    "guida": "https://club.autodoc.co.uk/pdf-manuals/club/ii-169/hatchback/air-filter/pdf/EN-how-to-change-air-filter-on-fiat-panda-169-replacement-guide.pdf"
+  }
+}

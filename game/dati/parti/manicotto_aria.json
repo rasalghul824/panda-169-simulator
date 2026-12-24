@@ -1,0 +1,30 @@
+{
+  "id": "manicotto_aria",
+  "nome": "Manicotto dell'aria fredda",
+  "gruppo": "aria",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "gomma termoplastica", "densita_kg_m3": 1000},
+  "quote": {
+    "diametro": {"valore": 50.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "spessore": {"valore": 1.5, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "passo_pieghe": {"valore": 9.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "buono": {"etichetta": "Buono", "modello": "res://modelli/manicotto_aria_buono.glb"},
+    "bucato": {"etichetta": "Bucato", "modello": "res://modelli/manicotto_aria_bucato.glb"}
+  },
+  "ispezione": {
+    "invito": "Piegalo e guarda in fondo alle pieghe.",
+    "azione": "Ispeziona",
+    "buono": {"esito": 0, "testo": "Porta aria fredda dalla traversa davanti alla scatola. L'aria fredda è più densa: il motore rende di più"},
+    "bucato": {"esito": 1, "testo": "Strappo sul soffietto: aspira aria calda dal vano motore. Il filtro la pulisce lo stesso, ma si perde potenza"}
+  },
+  "mostra": [["Interno", "diametro"], ["Spessore", "spessore"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {
+    "elearn_filtro": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752486"
+  }
+}

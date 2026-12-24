@@ -1,0 +1,29 @@
+{
+  "id": "sportello_miscela",
+  "nome": "Sportello di miscela",
+  "gruppo": "aria",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "polipropilene", "densita_kg_m3": 910},
+  "quote": {
+    "spessore": {"valore": 2.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "corsa": {"valore": 33.0, "unita": "gradi", "stato": "stimato", "nota": "Dalla geometria del modello."}
+  },
+  "varianti": {
+    "buono": {"etichetta": "Buono", "modello": "res://modelli/sportello_miscela_buono.glb"},
+    "sfilato": {"etichetta": "Bloccato", "modello": "res://modelli/sportello_miscela_sfilato.glb"}
+  },
+  "ispezione": {
+    "invito": "Muovi la leva con un dito.",
+    "azione": "Ispeziona",
+    "buono": {"esito": 0, "testo": "Due ali sullo stesso perno: una chiude il radiatore, l'altra il passaggio freddo. In mezzo mescola. Lo muove la manopola della temperatura, con un cavo"},
+    "sfilato": {"esito": 1, "testo": "Resta sempre dalla stessa parte: manopola che gira a vuoto e aria sempre fredda, o sempre calda. Prima guarda il cavo e il suo fermaglio"}
+  },
+  "mostra": [["Spessore", "spessore"], ["Corsa", "corsa"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {
+    "elearn_scatola": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752865"
+  }
+}

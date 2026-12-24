@@ -1,0 +1,29 @@
+{
+  "id": "tubo_vapori_olio",
+  "nome": "Tubo dei vapori d'olio",
+  "gruppo": "aria",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "gomma nitrilica", "densita_kg_m3": 1250},
+  "quote": {
+    "diametro_interno": {"valore": 14.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "spessore": {"valore": 3.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "buono": {"etichetta": "Buono", "modello": "res://modelli/tubo_vapori_olio_buono.glb"},
+    "tappato": {"etichetta": "Tappato", "modello": "res://modelli/tubo_vapori_olio_tappato.glb"}
+  },
+  "ispezione": {
+    "invito": "Sfilalo e guarda dentro.",
+    "azione": "Ispeziona",
+    "buono": {"esito": 0, "testo": "Porta i vapori d'olio dal coperchio punterie all'aria già filtrata: il motore li brucia. Il manuale lo fa staccare prima della scatola"},
+    "tappato": {"esito": 2, "testo": "Pieno di morchia: la pressione resta nel motore e spinge l'olio fuori dai paraoli. Crema bianca = acqua di condensa, tipica dei viaggi corti"}
+  },
+  "mostra": [["Interno", "diametro_interno"], ["Spessore", "spessore"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {
+    "elearn_filtro": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752486"
+  }
+}

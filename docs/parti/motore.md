@@ -142,7 +142,7 @@ Solidi chiusi, quote, cilindrata e compressione, **nessun contatto tra i 213 pez
 
 ## Non modellati
 
-Passaggi dell'olio, filtro aria, cablaggi, dime di fasatura, supporto sul cambio, fissaggi di bobina, avviamento e termostato, chiavetta dell'ingranaggio.
+Passaggi dell'olio, cablaggi, dime di fasatura, supporto sul cambio, fissaggi di bobina, avviamento e termostato, chiavetta dell'ingranaggio.
 
 ## Fonti
 

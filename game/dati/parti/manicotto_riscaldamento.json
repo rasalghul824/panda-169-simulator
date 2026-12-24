@@ -1,0 +1,29 @@
+{
+  "id": "manicotto_riscaldamento",
+  "nome": "Manicotto di mandata al riscaldatore",
+  "gruppo": "aria",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "EPDM", "densita_kg_m3": 1200},
+  "quote": {
+    "spessore": {"valore": 4.0, "unita": "mm", "stato": "stimato", "nota": "Un ricambio pesa 70 g (Birth 56323, dal radiatore al tubo dell'acqua): sarebbe lungo poco più di 200 mm, quindi sull'auto il tubo di ferro è probabilmente più lungo."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/manicotto_riscaldamento_nuovo.glb"},
+    "gonfio": {"etichetta": "Gonfio", "modello": "res://modelli/manicotto_riscaldamento_gonfio.glb"}
+  },
+  "ispezione": {
+    "invito": "A motore freddo schiaccialo.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Dal termostato alla paratia. Scotta anche col termostato chiuso: per questo l'aria calda arriva prima che si scaldi il radiatore grande"},
+    "gonfio": {"esito": 2, "testo": "Rigonfio vicino alla paratia: può scoppiare in pressione. Si cambiano tutti e due, con fascette nuove"}
+  },
+  "mostra": [["Spessore", "spessore"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {
+    "manicotto": "https://www.auto-doc.it/birth/22292349",
+    "forum_spurgo": "https://www.fiatforum.com/threads/cannot-bleed-coolant.486739/"
+  }
+}

@@ -1,10 +1,10 @@
-"""Corpo farfallato motorizzato, quasi chiuso come al minimo. Assi del motore."""
+"""Corpo farfallato motorizzato, quasi chiuso come al minimo, in piedi sul polmone. Si disegna coricato e alla fine si raddrizza. Assi del motore."""
 import math
 import sys
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
-from motore import DX, GETTO, IND, LAVORATO, N74, P, POLMONE, SU, Vector, cil, dipingi, fondi, giro, meno, pezzo, scatola  # noqa: E402
+from motore import DX, GETTO, IND, LAVORATO, N74_CORICATO as N74, P, POLMONE, SU, Vector, cil, dipingi, fondi, giro, meno, pezzo, raddrizza_pezzo, scatola  # noqa: E402
 from minuteria import genera, quote  # noqa: E402
 
 ID = "corpo_farfallato"
@@ -29,6 +29,8 @@ def crea(variante="nuovo"):
     nero = ((0.03, 0.025, 0.02), 0.0, 0.85)
     dentro = lambda c, nn: math.hypot(c[0] + POLMONE.x, c[2] - POLMONE.z) < r + 0.1  # noqa: E731
     dipingi(o, "alluminio", GETTO, *([("morchia", nero, dentro)] if variante != "nuovo" else []))
+    for x in (o, farfalla):
+        raddrizza_pezzo(x)
     return pezzo(ID, [(o,), (farfalla, "farfalla", LAVORATO if variante == "nuovo" else nero)])
 
 

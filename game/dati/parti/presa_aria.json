@@ -1,0 +1,28 @@
+{
+  "id": "presa_aria",
+  "nome": "Presa d'aria",
+  "gruppo": "aria",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "polipropilene", "densita_kg_m3": 910},
+  "quote": {
+    "spessore": {"valore": 3.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "larghezza": {"valore": 80.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "altezza": {"valore": 64.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "buona": {"etichetta": "Buona", "modello": "res://modelli/presa_aria_buona.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda se è libera.",
+    "azione": "Ispeziona",
+    "buona": {"esito": 0, "testo": "Bocca dietro la griglia, sulla traversa. Pulisci foglie e insetti. ATTENZIONE ai guadi: se qui entra acqua il motore si rompe"}
+  },
+  "mostra": [["Larghezza", "larghezza"], ["Altezza", "altezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {
+    "elearn_filtro": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752486"
+  }
+}

@@ -12,6 +12,7 @@ python3 blender/alimentazione.py | grep creato
 python3 blender/scarico.py | grep creato
 python3 blender/scocca.py | grep creato
 python3 blender/carrozzeria.py | grep creato
+python3 blender/aria.py | grep creato
 for f in blender/parti/*.py; do python3 "$f" | grep creato; done
 # Un processo per file: tutti insieme superano 8 GB di memoria.
 for f in tests/test_*.py; do echo "$f"; python3 -m pytest -q "$f"; done

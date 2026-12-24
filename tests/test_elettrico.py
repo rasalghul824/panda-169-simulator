@@ -130,13 +130,20 @@ def test_fori_aperti_dove_serve():
 def test_aria_del_minimo(tutto):
     """A farfalla chiusa l'aria ha un'altra strada: dal condotto alla camera dell'attuatore e di nuovo nel condotto."""
     corpo = vicini()["motore corpo_farfallato"]
-    canali = [cilindro(auto(304, -137 + d, 152), [-1, 0, 0], 0, 33, 2.2) for d in (-5.5, 5.5)]
-    camera = cilindro(auto(337, -137, 166), [0, 0, 1], -16.8, -14.2, 6.0)
+    # Il corpo sta in piedi: canali verso l'alto del pezzo coricato = all'indietro, camera verso il cambio. Stessa rotazione di blender/motore.py.
+    f = np.array(auto(338.6 + 1.09, -116, 138))                     # centro della faccia sul polmone
+    polmone = np.array([-301.09, -112, 138])
+
+    def dritto(u, y, z):
+        d = np.array([-u, y, z]) - polmone
+        return f + np.array([d[1], -d[2], -d[0]])
+    canali = [cilindro(dritto(304, -137 + d, 152), [0, 0, 1], 0, 33, 2.2) for d in (-5.5, 5.5)]
+    camera = cilindro(dritto(337, -137, 166), [0, -1, 0], -16.8, -14.2, 6.0)
     for m in [*canali, camera]:
         assert (m ^ corpo).volume() < 0.5
     for m in canali:
         assert (m ^ camera).volume() > 5, "il canale sbocca nella camera"
-    assert (tutto["attuatore_minimo punta"] ^ camera.translate([0, 0, 3])).volume() > 20, "la punta sta nella camera"
+    assert (tutto["attuatore_minimo punta"] ^ camera.translate([0, -3, 0])).volume() > 20, "la punta sta nella camera"
 
 
 def test_sonda_a_valle():

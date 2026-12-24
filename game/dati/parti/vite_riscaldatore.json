@@ -1,0 +1,32 @@
+{
+  "id": "vite_riscaldatore",
+  "nome": "Vite del riscaldatore",
+  "gruppo": "aria",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 12,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio zincato", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_filetto": {"valore": 4.8, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "passo_filetto": {"valore": 1.6, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "lunghezza": {"valore": 14.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "chiave": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Quelle del riparo tubi: 10, secondo un forum. Da misurare."},
+    "altezza_testa": {"valore": 4.5, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_flangia": {"valore": 11.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/vite_riscaldatore_nuova.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda il filetto.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Dodici, nella plastica: imboccale a mano nel vecchio filetto e fermati appena tocca. Strette troppo girano a vuoto per sempre"}
+  },
+  "mostra": [["Filetto", "diametro_filetto"], ["Lunghezza", "lunghezza"], ["Chiave", "chiave"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sotto la testa", "asse_godot": "gambo verso -Y"},
+  "fonti": {
+    "elearn_scatola": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752865",
+    "forum_radiatore": "https://www.fiatforum.com/threads/replacing-heater-matrix-without-removing-dashboard.416331/"
+  }
+}

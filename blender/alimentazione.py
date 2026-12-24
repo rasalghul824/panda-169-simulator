@@ -211,10 +211,10 @@ INERZIALE = A(30.0, -1010.0, 950.0)     # base, sotto il sedile di guida
 # --- Tubi con attacchi rapidi -----------------------------------------------------------------------------------------
 # nome: (base e verso del primo attacco, punti in mezzo, base e verso del secondo)
 _TUBI = {
-    "tubo_mandata": ((MANDATA + AV * (MANDATA_LUNGA - ATTACCO), AV), [A(MANDATA.x * -1, POMPA_Y, 1590.0), A(200.0, -440.0, 1552.0), A(-20.0, -400.0, 1552.0), A(-20.0, -400.0, 288.0), A(480.0, -400.0, 288.0), A(486.0, -560.0, 130.0), A(525.0, -708.0, 10.0), A(525.0, dal_motore(ATTACCO_RAMPA).y, dal_motore(ATTACCO_RAMPA).z)], (dal_motore(ATTACCO_RAMPA), SU)),
+    "tubo_mandata": ((MANDATA + AV * (MANDATA_LUNGA - ATTACCO), AV), [A(MANDATA.x * -1, POMPA_Y, 1590.0), A(200.0, -440.0, 1552.0), A(-20.0, -400.0, 1552.0), A(-20.0, -400.0, 288.0), A(480.0, -400.0, 288.0), A(486.0, -560.0, 130.0), A(503.0, -716.0, 10.0), A(503.0, dal_motore(ATTACCO_RAMPA).y, dal_motore(ATTACCO_RAMPA).z)], (dal_motore(ATTACCO_RAMPA), SU)),
     "tubo_vapori_serbatoio": ((PLURI + SU * SU_PLURI + DX * 15.0, DX), [A(CIELO + SU_PLURI, -255.0, 1690.0), A(300.0, DAL_SERBATOIO.y, 1755.0)], (DAL_SERBATOIO, AV)),
     "tubo_vapori_motore": ((AL_MOTORE, AV), [A(262.0, AL_MOTORE.y, 1725.0), A(-20.0, -200.0, 1610.0), A(-20.0, -200.0, 1480.0), A(-20.0, -384.0, 1330.0), A(-20.0, -384.0, 288.0), A(480.0, -384.0, 288.0), A(505.0, -335.0, 170.0), A(505.0, -335.0, 60.0)], (VALVOLA + DX * (MEZZA_V - ATTACCO), DX)),
-    "tubo_vapori_aspirazione": ((VALVOLA + SX * (MEZZA_V - ATTACCO), SX), [A(505.0, -530.0, 60.0), A(520.0, -530.0, 0.0), A(520.0, dal_motore(ATTACCO_VAPORI).y, dal_motore(ATTACCO_VAPORI).z)], (dal_motore(ATTACCO_VAPORI), SU)),
+    "tubo_vapori_aspirazione": ((VALVOLA + SX * (MEZZA_V - ATTACCO), SX), [A(505.0, -530.0, 60.0), A(518.0, -530.0, 0.0), A(518.0, dal_motore(ATTACCO_VAPORI).y, dal_motore(ATTACCO_VAPORI).z)], (dal_motore(ATTACCO_VAPORI), SU)),
     "tubo_sfiato_serbatoio": ((SFIATO_S + DX, DX), [A(166.0, -190.0, 1730.0), A(215.0, -60.0, 1745.0), A(410.0, -50.0, 1795.0), A(-SFIATO_B.x, SFIATO_B.y, SFIATO_B.z - 95.0)], (SFIATO_B + AV * (D_B / 2 + 11), AV)),
 }
 RAGGI = {"tubo_mandata": 28.0, "tubo_sfiato_serbatoio": 40.0}

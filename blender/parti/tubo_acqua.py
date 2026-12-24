@@ -27,6 +27,12 @@ def crea(variante="nuovo"):
         meno(esterno, [piastra(list(buco.coords)[:-1], (VITE_TUBO.x, VITE_TUBO.y, z - 2), DX, SU, 7, 0)])
     meno(esterno, [asta(VITE_TUBO + AV * 8, VITE_TUBO + IND * 8, 3.3, 32, 0.1)])
     fondi(o, esterno)
+    # Stacco per il ritorno del riscaldamento. Posizione ipotizzata, in comune con aria.py: importata qui per non creare un giro.
+    from aria import D_TUBO, RITORNO, RITORNO_LUNGO, RITORNO_VERSO
+    from auto import bocchettone
+    fondi(o, asta(RITORNO - RITORNO_VERSO * 1.5, RITORNO + RITORNO_VERSO * 3.0, D_TUBO / 2 + 2.0, 40, 0.4))
+    fondi(o, giro(bocchettone(D_TUBO, RITORNO_LUNGO), RITORNO, RITORNO_VERSO, 40))
+    meno(o, [asta(RITORNO - RITORNO_VERSO * 4.0, RITORNO + RITORNO_VERSO * (RITORNO_LUNGO + 4), D_TUBO / 2 - 1.5, 40, 0.1)])
     anello = giro([(ri - 1.35, 8.6), (ri + 0.25, 8.6), (ri + 0.25, 10.4), (ri - 1.35, 10.4)], INNESTO + IND * 14.0 + AV * 14.0, IND, 48)
     vecchio = variante != "nuovo"
     return finito(ID, [(o, "ferro", RUGGINE if vecchio else FERRO), (anello, "guarnizione", GOMMA)])

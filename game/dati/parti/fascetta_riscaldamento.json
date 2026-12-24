@@ -1,0 +1,27 @@
+{
+  "id": "fascetta_riscaldamento",
+  "nome": "Fascetta del riscaldamento",
+  "gruppo": "aria",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 3,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro": {"valore": 26.2, "unita": "mm", "stato": "stimato", "nota": "Sul manicotto da 18."},
+    "larghezza": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/fascetta_riscaldamento_nuova.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda se il nastro è entrato nella gomma.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Tre. Di fabbrica sono a orecchio, usa e getta: si tagliano e si mettono nuove, anche a vite. Dietro il bordino, mai sopra"}
+  },
+  "mostra": [["Diametro", "diametro"], ["Larghezza", "larghezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "centro della fascetta", "asse_godot": "asse del foro lungo Y"},
+  "fonti": {
+    "forum_fascette": "https://fiatforum.com/threads/manual.482896"
+  }
+}

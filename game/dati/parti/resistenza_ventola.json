@@ -1,0 +1,30 @@
+{
+  "id": "resistenza_ventola",
+  "nome": "Resistenza della ventola",
+  "gruppo": "aria",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": ["46723713", "77364715"], "equivalenti": []},
+  "materiale": {"nome": "acciaio e plastica", "densita_kg_m3": 3000},
+  "quote": {
+    "lunghezza": {"valore": 72.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "larghezza": {"valore": 34.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Buona", "modello": "res://modelli/resistenza_ventola_nuova.glb"},
+    "bruciata": {"etichetta": "Bruciata", "modello": "res://modelli/resistenza_ventola_bruciata.glb"}
+  },
+  "ispezione": {
+    "invito": "Prova le quattro velocità.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Abbassa la tensione per le velocità 1, 2 e 3. Sta nel condotto perché l'aria della ventola la raffredda. Connettore O30 nel manuale"},
+    "bruciata": {"esito": 2, "testo": "Spirale interrotta: la ventola va SOLO alla velocità 4, che non passa di qui. È il guasto classico. Guarda anche la spina: se è fusa, cambia anche quella"}
+  },
+  "mostra": [["Lunghezza", "lunghezza"], ["Larghezza", "larghezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {
+    "resistenza": "https://www.auto-doc.it/swag/10130524",
+    "elearn_resistenza": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752868"
+  }
+}

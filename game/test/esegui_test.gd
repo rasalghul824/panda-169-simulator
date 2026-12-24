@@ -93,6 +93,13 @@ func _esegui() -> void:
 			["tampone_cofano", Vector3(0, 18, 18), 1], ["serratura_cofano", Vector3.ZERO, 3], ["cavo_cofano", Vector3.ZERO, 3], ["griglia_ant", Vector3.ZERO, 1], ["paraurti_ant", Vector3.ZERO, 1],
 			["vite_carrozzeria_m6", Vector3(0, 22, 0), 1], ["vite_cerniera_m8", Vector3(0, 28, 0), 1], ["vite_paraurti", Vector3(0, 23, 0), 1], ["vite_autofilettante", Vector3(0, 20.5, 0), 1]]:
 		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
+	for m in [["filtro_aria", Vector3(48, 282, 123), 2], ["scatola_filtro", Vector3.ZERO, 1], ["coperchio_filtro", Vector3.ZERO, 1], ["gancio_filtro", Vector3.ZERO, 1], ["guarnizione_farfalla", Vector3.ZERO, 1], ["vite_filtro_aria", Vector3(0, 22, 0), 1],
+			["manicotto_aria", Vector3.ZERO, 1], ["presa_aria", Vector3.ZERO, 1], ["tubo_vapori_olio", Vector3.ZERO, 0], ["radiatore_riscaldamento", Vector3.ZERO, 2], ["tubi_riscaldamento", Vector3.ZERO, 1], ["riparo_tubi", Vector3.ZERO, 1],
+			["guarnizione_paratia", Vector3(0, 0, 19.5), 1], ["mezza_scatola_dx", Vector3.ZERO, 1], ["mezza_scatola_sx", Vector3.ZERO, 1], ["sportello_miscela", Vector3.ZERO, 1], ["sportelli_aria", Vector3.ZERO, 3], ["ventola_abitacolo", Vector3.ZERO, 3],
+			["resistenza_ventola", Vector3.ZERO, 1], ["comandi_riscaldatore", Vector3.ZERO, 5], ["cavi_riscaldatore", Vector3.ZERO, 3], ["manicotto_riscaldamento", Vector3.ZERO, 1], ["manicotto_ritorno", Vector3.ZERO, 1],
+			["fascetta_riscaldamento", Vector3.ZERO, 1], ["vite_riscaldatore", Vector3(0, 18.5, 0), 1], ["vite_spurgo_riscaldamento", Vector3.ZERO, 1]]:
+		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
+	_prova_aria()
 	_prova_carrozzeria()
 	_prova_scocca()
 	_prova_alimentazione()
@@ -196,6 +203,7 @@ func _esegui() -> void:
 			["cerniera_cofano", 1, "Sbloccante", "grasso"], ["asta_cofano", 0, "vento", "asola"], ["tampone_cofano", 1, "balla", "Svitalo"], ["serratura_cofano", 0, "sicura", "asole"], ["serratura_cofano", 1, "grasso", "Mai chiudere"],
 			["cavo_cofano", 1, "Fili rotti", "SUBITO"], ["griglia_ant", 1, "linguetta", "vibra"], ["paraurti_ant", 0, "sei sotto", "in avanti"], ["paraurti_ant", 1, "salda", "traversa"], ["vite_carrozzeria_m6", 0, "Sedici", "sbloccante"],
 			["vite_cerniera_m8", 0, "Otto", "pennarello"], ["vite_paraurti", 0, "T30", "Dieci"], ["vite_autofilettante", 0, "Quattordici", "Poca coppia"],
+			["filtro_aria", 0, "282 x 123", "sigla del motore"], ["filtro_aria", 1, "non si soffia", "fiacco"], ["scatola_filtro", 1, "polvere", "nastro"], ["coperchio_filtro", 1, "linguetta", "indietro"], ["gancio_filtro", 0, "due", "leva"], ["guarnizione_farfalla", 1, "polvere", "minimo"], ["vite_filtro_aria", 0, "Tre", "plastica"], ["manicotto_aria", 1, "calda", "potenza"], ["presa_aria", 0, "guadi", "foglie"], ["tubo_vapori_olio", 1, "paraoli", "condensa"], ["radiatore_riscaldamento", 1, "vetri unti", "tappeto"], ["tubi_riscaldamento", 1, "fare leva", "lungo"], ["riparo_tubi", 0, "tre viti", "radiatore"], ["guarnizione_paratia", 1, "acqua", "nuova"], ["mezza_scatola_dx", 0, "passeggero", "sportelli"], ["mezza_scatola_sx", 0, "guidatore", "plancia"], ["sportello_miscela", 1, "a vuoto", "cavo"], ["sportelli_aria", 0, "appannano", "ricircolo"], ["ventola_abitacolo", 1, "fusibile", "resistenza"], ["resistenza_ventola", 1, "SOLO alla velocità 4", "spina"], ["comandi_riscaldatore", 1, "a vuoto", "cavo"], ["cavi_riscaldatore", 1, "fermaglio", "sportello"], ["vite_riscaldatore", 0, "Dodici", "plastica"], ["manicotto_riscaldamento", 1, "scoppiare", "fascette"], ["manicotto_ritorno", 0, "intasato", "tiepido"], ["manicotto_ritorno", 1, "scarico", "Cambialo"], ["fascetta_riscaldamento", 0, "orecchio", "bordino"], ["vite_spurgo_riscaldamento", 0, "FREDDO", "bolle"], ["vite_spurgo_riscaldamento", 1, "spezza", "pinza"],
 			["vite_scocca_m6", 0, "Sei", "dado saldato"], ["vite_scocca_m8", 0, "Sette", "fascia"], ["vite_scocca_m10", 0, "Quattro", "puntoni"],
 			["vite_spina_disco_ant", 0, "guida", "allineati"], ["vite_disco_ant", 0, "bulloni", "Poca coppia"], ["raccordo_tubo_freno_ant", 1, "chiave per raccordi", "Sbloccante"]]:
 		_premi_vista(visore, caso[0])
@@ -225,9 +233,9 @@ func _esegui() -> void:
 	verifica("2,4 mm" in visore.esito.text and not visore.contenuto.ruota.visible, "tolta la ruota mostra la sporgenza del pistoncino")
 
 	# Viste di tutta l'auto: ogni passo porta la sua proprieta' al valore giusto e la camera torna indietro.
-	for v in ["sterzo", "impianto_freni", "comandi", "alimentazione", "scarico", "scocca", "carrozzeria", "raffreddamento"]:
+	for v in ["sterzo", "impianto_freni", "comandi", "alimentazione", "scarico", "scocca", "carrozzeria", "aria", "raffreddamento"]:
 		_premi_vista(visore, v)
-		verifica(not visore.lati.visible and visore.cursore.visible == (v in ["sterzo", "raffreddamento", "alimentazione"]), v + ": nessun lato da scegliere")
+		verifica(not visore.lati.visible and visore.cursore.visible == (v in ["sterzo", "raffreddamento", "alimentazione", "aria"]), v + ": nessun lato da scegliere")
 		for p in visore._passi():
 			visore.get_node("%Azione").pressed.emit()
 			await create_timer(1.1).timeout
@@ -935,6 +943,59 @@ func _prova_raffreddamento() -> void:
 	e._posa()
 	verifica(e.voci.all(func(v): return v.nodo.visible and v.nodo.transform.is_equal_approx(prima[v.nome])), "raffreddamento: rimontato, ogni pezzo e' in sede")
 	verifica(e.temperatura == 20.0 and e.ventola == 0 and e.spurgo_aperto == 0.0, "raffreddamento: alla fine e' tutto freddo e chiuso")
+	e.free()
+
+
+## Aria: sportelli, manopole, ventola, smontaggio e ritorno. Stessi numeri di tests/test_aria.py.
+func _prova_aria() -> void:
+	var e := Aria.new()
+	root.add_child(e)
+	e.monta(false)
+	e.set_process(false)
+	var prima := {}
+	for v in e.voci:
+		prima[v.nome] = v.nodo.transform
+		if not v.nome in ["sportelli_aria ricircolo"]:
+			verifica(v.nodo.transform.origin.distance_to(v.sede.origin / 1000.0) < 1e-5 and v.nodo.visible, "aria: %s in sede" % v.nome)
+	verifica(e.strada(3)[2] == false and e.calda() == 0.0, "aria: manopola sul freddo, niente aria dal radiatore")
+	# Punta dell'ala bassa: sul freddo davanti al radiatore, sul caldo 33 gradi piu' avanti.
+	var punta := Vector3(-388.0, -640.0, 446.0)
+	verifica((e.moto("sportello_miscela") * punta).distance_to(punta) < 1e-3, "aria: sportello di miscela sul freddo")
+	e.miscela = 1.0
+	var avanti: float = punta.z - (e.moto("sportello_miscela") * punta).z
+	verifica(absf(avanti - 93.2) < 0.5, "aria: sul caldo la punta va avanti di %.1f mm" % avanti)
+	verifica(range(20).all(func(i: int) -> bool: return e.strada(i)[2]), "aria: manopola sul caldo, tutta l'aria dal radiatore")
+	e.miscela = 0.5
+	var calde: int = range(100).filter(func(i: int) -> bool: return e.strada(i)[2]).size()
+	verifica(absi(calde - 50) <= 2, "aria: a meta' manopola meta' dell'aria e' calda")
+	e.miscela = 0.0
+	e.direzione = 2.0
+	var bordo: Vector3 = e.moto("sportelli_aria alto") * Vector3(-685.0, -640.0, 505.0)
+	verifica(absf(-bordo.x - 635.0) < 0.5 and bordo.z > 549.0, "aria: sul parabrezza lo sportello chiude le bocchette")
+	e.direzione = 1.0
+	verifica(e.moto("sportelli_aria alto").is_equal_approx(Transform3D()) and (e.moto("sportelli_aria piedi") * Vector3(-386.0, -640.0, 555.0)).z < 515.0, "aria: sui piedi si apre solo la finestra bassa")
+	e.direzione = 0.0
+	e.ricircolo = 1.0
+	verifica(e.moto("sportelli_aria ricircolo").is_equal_approx(Transform3D()), "aria: col ricircolo la finestra verso fuori e' chiusa")
+	e.ricircolo = 0.0
+	e.velocita = 2.0
+	e.set_process(true)
+	e._process(0.1)
+	verifica(is_equal_approx(e.giro, 52.0), "aria: seconda velocita', 52 gradi in un decimo di secondo")
+	e.velocita = 0.0
+	e.giro = 0.0
+	e.set_process(false)
+	var fatti := []
+	for p in Aria.PASSI:
+		e.set(p[1], p[2])
+		fatti.append(p[1])
+		if p[1] == "scatola_aperta" and p[2] == 1.0:
+			var restano := ["mezza_scatola_dx", "sportello_miscela", "sportelli_aria", "presa_aria"]
+			for v in e.voci:
+				if v.proprio:
+					verifica(v.nodo.visible == (v.id in restano or v.nome == "vite_filtro_aria presa zinco"), "aria: smontata, %s" % v.nome)
+	verifica(Aria.PASSI.all(func(p): return fatti.count(p[1]) == 2) and fatti.size() == 32, "aria: ogni passo si fa e si disfa una volta")
+	verifica(e.voci.all(func(v): return v.nodo.visible and v.nodo.transform.is_equal_approx(prima[v.nome])), "aria: rimontata, ogni pezzo e' in sede")
 	e.free()
 
 

@@ -1,0 +1,29 @@
+{
+  "id": "coperchio_filtro",
+  "nome": "Coperchio del filtro aria",
+  "gruppo": "aria",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "polipropilene", "densita_kg_m3": 910},
+  "quote": {
+    "spessore": {"valore": 2.5, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "altezza": {"valore": 56.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "buono": {"etichetta": "Buono", "modello": "res://modelli/coperchio_filtro_buono.glb"},
+    "rotto": {"etichetta": "Linguetta rotta", "modello": "res://modelli/coperchio_filtro_rotto.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda le linguette dietro.",
+    "azione": "Ispeziona",
+    "buono": {"esito": 0, "testo": "Schiaccia il bordo del filtro. Due ganci davanti, due linguette dietro: prima si infilano le linguette, poi si chiudono i ganci"},
+    "rotto": {"esito": 1, "testo": "Manca una linguetta dietro: il bordo non stringe e l'aria passa di lato. Succede tirando il coperchio in su senza spostarlo indietro"}
+  },
+  "mostra": [["Parete", "spessore"], ["Altezza", "altezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {
+    "guida": "https://club.autodoc.co.uk/pdf-manuals/club/ii-169/hatchback/air-filter/pdf/EN-how-to-change-air-filter-on-fiat-panda-169-replacement-guide.pdf"
+  }
+}

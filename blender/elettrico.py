@@ -145,8 +145,8 @@ def dal_motore(u, y, z):
 K36 = Terna(M.K36 + MOTORE, DX, DIETRO)                         # base sulla borchia del termostato
 K36_VERSO = M.K36_VERSO
 K43 = Terna(M.K43 + MOTORE, DX, AVANTI)                         # w = su, sopra il polmone
-K56 = Terna(V((-460.1, -676.0, -25.0)), DX, AVANTI)            # w = su, sull'alberino della farfalla
-N74 = Terna(M.N74 + MOTORE, DX, SU)                             # w = indietro
+K56 = Terna(M.raddrizza(V((-460.1, -676.0, -25.0)) - MOTORE) + MOTORE, SU, M.raddrizza_verso(DIETRO))      # w = indietro, sull'alberino della farfalla; la spina guarda in basso
+N74 = Terna(M.N74 + MOTORE, M.raddrizza_verso(DX), M.raddrizza_verso(SU))      # w = verso il cambio
 K30 = Terna(M.K30 + MOTORE, DX, SU)
 K50 = Terna(M.K50 + MOTORE, DX, SU)
 I20 = Terna(C.I20 + MOTORE, SX, SU)                             # w = avanti
@@ -191,8 +191,8 @@ PORTE = {
     "H5": (H5.p(0, 38.2, -4), H5.v, 12, LATO, None),
     "K36": (K36.o + K36_VERSO * 40.2, K36_VERSO, 2, DX, None),
     "K43": (K43.p(22.2, 0, 13), DX, 4, DIETRO, None),
-    "K56": (K56.p(-30.2, 0, 11), SX, 3, DIETRO, None),
-    "N74": (N74.p(0, 0, 42.2), DIETRO, 4, SU, None),
+    "K56": (K56.p(-30.2, 0, 11), GIU, 3, DX, None),
+    "N74": (N74.p(0, 0, 42.2), SX, 4, DIETRO, None),
     "K30": (K30.p(0, 0, 40.2), DIETRO, 1, None, None),
     "K50": (K50.p(0, 14.2 + 14, 9), SU, 2, DX, None),
     "I20": (I20.p(0, 0, 36.2), AVANTI, 2, DX, None),

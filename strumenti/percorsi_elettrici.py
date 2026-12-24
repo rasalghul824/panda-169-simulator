@@ -72,7 +72,7 @@ class Spazio:
             mesh = m.to_mesh()
             segna(base, mesh)
             for n, d in VUOTO.items():
-                if d and k.replace("motore ", "").replace("dietro ", "").replace("acqua ", "").replace("scarico ", "").replace("benzina ", "").startswith(n):
+                if d and k.replace("motore ", "").replace("dietro ", "").replace("acqua ", "").replace("scarico ", "").replace("benzina ", "").replace("aria ", "").startswith(n):
                     segna(gruppi.setdefault(d, np.zeros(FORMA, bool)), mesh)
         passo = np.linspace(0, 1, 9)
         for d in E.PORTE.values():                                       # le spine volanti occupano posto

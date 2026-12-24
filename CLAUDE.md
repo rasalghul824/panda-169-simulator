@@ -35,6 +35,7 @@ Simulatore didattico di una sola auto: Fiat Panda (169) 1.2 8v. L'utente impara 
 - Impianto di scarico: come sopra, con `blender/scarico.py` e `game/dati/scarico.json`.
 - Traverse, staffe, supporto batteria e pianale: come sopra, con `blender/scocca.py` e `game/dati/scocca.json`. Dopo ogni modifica ristendere i cavi elettrici.
 - Parafanghi, cofano, griglia e paraurti: come sopra, con `blender/carrozzeria.py` e `game/dati/carrozzeria.json`. Lamiere curve con `guscio`.
+- Filtro aria e riscaldamento: come sopra, con `blender/aria.py` e `game/dati/aria.json`.
 - Importare `bpy` prima di `bmesh`.
 - Assegnare i materiali con `comune.vesti` dopo le booleane, che lasciano slot vuoti.
 - `tests/misure.py` separa i solidi per materiale. Ogni nuovo pezzo ha anche test di accoppiamento coi vicini.

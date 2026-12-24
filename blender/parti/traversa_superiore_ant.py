@@ -31,6 +31,8 @@ def crea(variante="nuova"):
     fronte = [(p, AV, "vite_carrozzeria_m6", QS["spessore"] + LASTRA_S[1] - LASTRA_S[0] + 2 * GIOCO) for p in VITI_S]
     fronte += [(p, SU, "vite_paraurti", QB_["spessore"] + s + 2 * GIOCO) for p, _ in VITI_PA]
     fronte += [(p, SU, "vite_autofilettante", QG["spessore"] + s + 2 * GIOCO) for p in VITI_G]
+    from aria import QP, VITE_PRESA                 # presa d'aria del filtro
+    fronte.append((VITE_PRESA, SU, "vite_filtro_aria", QP["spessore"] + s + 2 * GIOCO))
     viti = [(p, IND, "vite_scocca_m6", QSR["spessore"] + s + 2 * GIOCO) for p in VITI_STAFFE] + fronte
     for v in viti:
         fondi(corpo, dado_saldato(*v))

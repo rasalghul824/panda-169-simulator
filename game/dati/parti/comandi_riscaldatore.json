@@ -1,0 +1,29 @@
+{
+  "id": "comandi_riscaldatore",
+  "nome": "Comandi del riscaldamento",
+  "gruppo": "aria",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "polipropilene", "densita_kg_m3": 910},
+  "quote": {
+    "diametro_manopola": {"valore": 40.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "velocita": {"valore": 4.0, "unita": "n", "stato": "catalogo", "fonte": "elearn_manopole", "nota": "Dal disegno: da 0 a 4."}
+  },
+  "varianti": {
+    "buoni": {"etichetta": "Buoni", "modello": "res://modelli/comandi_riscaldatore_buoni.glb"},
+    "consumati": {"etichetta": "Manopola a vuoto", "modello": "res://modelli/comandi_riscaldatore_consumati.glb"}
+  },
+  "ispezione": {
+    "invito": "Girale tutte e tre.",
+    "azione": "Ispeziona",
+    "buoni": {"esito": 0, "testo": "Tre manopole: temperatura, ventola, direzione dell'aria. Si sfilano tirando con una spatola di plastica. Il cursore è il ricircolo"},
+    "consumati": {"esito": 1, "testo": "La manopola gira a vuoto sul suo perno: sfilala e guarda se il foro è spaccato. Poi controlla il cavo dietro"}
+  },
+  "mostra": [["Manopola", "diametro_manopola"], ["Velocità", "velocita"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {
+    "elearn_manopole": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752873"
+  }
+}

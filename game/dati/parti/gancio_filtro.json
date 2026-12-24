@@ -1,0 +1,27 @@
+{
+  "id": "gancio_filtro",
+  "nome": "Gancio del coperchio",
+  "gruppo": "aria",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio per molle", "densita_kg_m3": 7850},
+  "quote": {
+    "larghezza": {"valore": 12.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "spessore": {"valore": 1.6, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/gancio_filtro_nuovo.glb"}
+  },
+  "ispezione": {
+    "invito": "Deve scattare.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Sono due, davanti. Si apre facendo leva in basso con un cacciavite, l'altra mano davanti: salta via"}
+  },
+  "mostra": [["Larghezza", "larghezza"], ["Spessore", "spessore"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {
+    "guida": "https://club.autodoc.co.uk/pdf-manuals/club/ii-169/hatchback/air-filter/pdf/EN-how-to-change-air-filter-on-fiat-panda-169-replacement-guide.pdf"
+  }
+}

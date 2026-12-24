@@ -1,0 +1,35 @@
+{
+  "id": "filtro_aria",
+  "nome": "Filtro aria",
+  "gruppo": "aria",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": ["55183269", "71765454"], "equivalenti": ["Filtron AP 022/1"]},
+  "materiale": {"nome": "carta e poliuretano", "densita_kg_m3": 1150},
+  "quote": {
+    "lunghezza": {"valore": 282.0, "unita": "mm", "stato": "catalogo", "fonte": "filtro", "nota": "Altri ricambi: 280."},
+    "larghezza": {"valore": 123.0, "unita": "mm", "stato": "catalogo", "fonte": "filtro"},
+    "altezza": {"valore": 48.0, "unita": "mm", "stato": "catalogo", "fonte": "filtro", "nota": "Bordo compreso. Altri: 46."},
+    "peso": {"valore": 0.22, "unita": "kg", "stato": "catalogo", "fonte": "filtro_peso", "nota": "Altra scheda dello stesso ricambio: 0,218."},
+    "spessore_bordo": {"valore": 10.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "passo_pieghe": {"valore": 7.0, "unita": "mm", "stato": "stimato", "nota": "Contare le pieghe."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/filtro_aria_nuovo.glb"},
+    "sporco": {"etichetta": "Sporco", "modello": "res://modelli/filtro_aria_sporco.glb"}
+  },
+  "ispezione": {
+    "invito": "Guardalo controluce, dal lato pulito.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Carta chiara, bordo morbido. Questo è 282 x 123, per il 60 CV: il 69 CV ne ha un altro, controlla la sigla del motore"},
+    "sporco": {"esito": 2, "testo": "Pieghe grigie e foglie: motore fiacco, consuma di più. Si cambia, non si soffia: la carta si buca"}
+  },
+  "mostra": [["Lunghezza", "lunghezza"], ["Larghezza", "larghezza"], ["Altezza", "altezza"], ["Peso", "peso"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {
+    "filtro": "https://filtron.eu/en/catalog/search-results/product.html/ap022/1_filtron.html",
+    "filtro_peso": "https://www.auto-doc.it/ridex/8000687",
+    "elearn_filtro": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752486"
+  }
+}

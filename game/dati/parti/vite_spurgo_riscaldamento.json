@@ -1,0 +1,30 @@
+{
+  "id": "vite_spurgo_riscaldamento",
+  "nome": "Vite di spurgo del riscaldamento",
+  "gruppo": "aria",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "poliammide", "densita_kg_m3": 1300},
+  "quote": {
+    "diametro_filetto": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "lunghezza_filetto": {"valore": 9.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Buona", "modello": "res://modelli/vite_spurgo_riscaldamento_nuova.glb"},
+    "spezzata": {"etichetta": "Spezzata", "modello": "res://modelli/vite_spurgo_riscaldamento_spezzata.glb"}
+  },
+  "ispezione": {
+    "invito": "Tocca la testa: non deve muoversi.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Di plastica, vicino alla paratia: è il punto alto. Si apre a mano, a motore FREDDO, e si chiude quando esce liquido senza bolle. Se gorgoglia dietro la plancia, qui c'è aria"},
+    "spezzata": {"esito": 2, "testo": "Plastica secca, testa rotta: forzandola si spezza sempre. Due giri a mano, mai con la pinza"}
+  },
+  "mostra": [["Filetto", "diametro_filetto"], ["Lunghezza", "lunghezza_filetto"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sotto la testa", "asse_godot": "gambo verso -Y"},
+  "fonti": {
+    "forum_spurgo": "https://www.fiatforum.com/threads/cannot-bleed-coolant.486739/"
+  }
+}

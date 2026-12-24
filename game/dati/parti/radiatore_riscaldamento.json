@@ -1,0 +1,33 @@
+{
+  "id": "radiatore_riscaldamento",
+  "nome": "Radiatore del riscaldamento",
+  "gruppo": "aria",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": ["77362540"], "equivalenti": ["Ridex 467H0056", "Denso DRR09042"]},
+  "materiale": {"nome": "alluminio e plastica", "densita_kg_m3": 2700},
+  "quote": {
+    "lunghezza_massa": {"valore": 180.0, "unita": "mm", "stato": "catalogo", "fonte": "radiatore"},
+    "larghezza_massa": {"valore": 158.0, "unita": "mm", "stato": "catalogo", "fonte": "radiatore", "nota": "Altri: 157, 159 o 160."},
+    "spessore_massa": {"valore": 42.0, "unita": "mm", "stato": "catalogo", "fonte": "radiatore"},
+    "passo_alette": {"valore": 6.0, "unita": "mm", "stato": "stimato", "nota": "Disegnate più rade del vero."},
+    "spessore_vaschetta": {"valore": 2.5, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/radiatore_riscaldamento_nuovo.glb"},
+    "perde": {"etichetta": "Perde", "modello": "res://modelli/radiatore_riscaldamento_perde.glb"}
+  },
+  "ispezione": {
+    "invito": "Annusa e guarda sotto la vaschetta.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Dentro la plancia: l'acqua del motore ci gira sempre. Il caldo si regola con uno sportello, non con un rubinetto"},
+    "perde": {"esito": 2, "testo": "Alette bagnate. Segni in auto: vetri unti, odore dolce, tappeto bagnato. Si cambia, con le due guarnizioni dei tubi"}
+  },
+  "mostra": [["Lunghezza", "lunghezza_massa"], ["Larghezza", "larghezza_massa"], ["Spessore", "spessore_massa"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {
+    "radiatore": "https://www.auto-doc.it/ridex/13631563",
+    "elearn_radiatore": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752870"
+  }
+}
