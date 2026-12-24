@@ -1,0 +1,34 @@
+{
+  "id": "fascetta_scarico",
+  "nome": "Fascetta dello scarico",
+  "gruppo": "scarico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": ["Asso 99.1048", "Vegaz S-M8X48"]},
+  "materiale": {"nome": "acciaio zincato", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro": {"valore": 48.0, "unita": "mm", "stato": "catalogo", "fonte": "fascetta", "nota": "Collare a staffa M8 da 48 mm, sul capo da 47."},
+    "diametro_filetto": {"valore": 8.0, "unita": "mm", "stato": "catalogo", "fonte": "fascetta"},
+    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "stimato", "nota": "Passo usuale per M8."},
+    "larghezza_sella": {"valore": 22.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/fascetta_scarico_nuova.glb"},
+    "arrugginita": {"etichetta": "Arrugginita", "modello": "res://modelli/fascetta_scarico_arrugginita.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda filetti e sella.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Stringe il capo da 47 sul tubo da 44. Va messa a cavallo dei tagli, non sul bordo"},
+    "arrugginita": {"esito": 2, "testo": "Filetti mangiati: si taglia col seghetto e si cambia. Costa pochi euro, non si recupera"}
+  },
+  "mostra": [["Diametro", "diametro"], ["Filetto", "diametro_filetto"]],
+  "serraggi": {
+    "fascetta": {"valore": 20, "unita": "Nm", "stato": "da_confermare", "nota": "Nessuna coppia trovata. Troppo stretta schiaccia il tubo: serve il manuale d'officina."}
+  },
+  "montaggio": {"origine": "asse del tubo, mezzeria della fascetta", "alto_godot": "-X", "asse_godot": "tubo lungo Z, gambe verso +Y"},
+  "fonti": {
+    "fascetta": "https://www.autoparti.it/fiat/panda-169/18093/10414/marmitta",
+    "silenziatori": "https://www.espertoautoricambi.it/fiat-ricambi/panda-169/17628/10414/marmitta"
+  }
+}

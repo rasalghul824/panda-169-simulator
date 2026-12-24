@@ -1,6 +1,6 @@
 # Impianto elettrico
 
-Gruppi **Batteria**, **Elettrico**, **Sensori**, **Cablaggi**; viste **Insieme > Elettrico** (tutta l'auto, 22 passi) e **Insieme > Schema** (schema calcolato, tester, 15 guasti da trovare). In tutto 39 schede, 21 metri di fasci, 48 connettori.
+Gruppi **Batteria**, **Elettrico**, **Sensori**; viste **Insieme > Elettrico** (tutta l'auto, 22 passi) e **Insieme > Schema** (schema calcolato, tester, 15 guasti da trovare). In tutto 39 schede, 21 metri di fasci, 48 connettori.
 
 ![Tutti i cavi](../img/elettrico_auto.png)
 ![Il circuito dell'iniezione](../img/elettrico_iniezione.png)
@@ -26,6 +26,10 @@ Gruppi **Batteria**, **Elettrico**, **Sensori**, **Cablaggi**; viste **Insieme >
 | Fusibile a lama mini | nessuna | 3 su 3 |
 | Fusibile maxi | nessuna | 3 su 3 |
 | Relè | nessuna | 3 su 3 |
+| Cablaggio motore | nessuna | 2 su 2 |
+| Cablaggio anteriore | nessuna | 2 su 2 |
+| Cablaggio plancia | nessuna | 2 su 2 |
+| Cablaggio posteriore | nessuna | 2 su 2 |
 
 **Elettrico**
 
@@ -61,15 +65,6 @@ Gruppi **Batteria**, **Elettrico**, **Sensori**, **Cablaggi**; viste **Insieme >
 | Interruttore inerziale | nessuna | 2 su 2 |
 | Sensore ABS posteriore | nessuna | 2 su 2 |
 
-**Cablaggi**
-
-| Pezzo | Quote da catalogo | Da verificare |
-|---|---|---|
-| Cablaggio motore | nessuna | 2 su 2 |
-| Cablaggio anteriore | nessuna | 2 su 2 |
-| Cablaggio plancia | nessuna | 2 su 2 |
-| Cablaggio posteriore | nessuna | 2 su 2 |
-
 ## Dalle fonti
 
 - **Codici, fusibili e relè**: manuale Fiat eLearn della 169 (copia su 4cardata.info, leggibile). La pagina letta è quella della 1.1: per la 1.2 benzina ci si aspetta la stessa centralina, da confermare. Nella centralina vano motore: F01 plancia 70 A, F04 ABS 60, F05 servosterzo 60, F06 e F07 ventola 30 e 40, F10 clacson 15, F11 lambda 15, F14 abbaglianti 15, F16 iniezione 7,5, F17 iniezione 10, F18 centralina motore 7,5, F22 pompa 20, F23 blocchetto 20.
@@ -91,8 +86,8 @@ Gruppi **Batteria**, **Elettrico**, **Sensori**, **Cablaggi**; viste **Insieme >
 
 - `blender/elettrico.py`: posizioni dei pezzi e dei connettori (`PORTE`), scrive `game/dati/elettrico.json`.
 - `strumenti/percorsi_elettrici.py` legge **tutta l'auto** e trova da solo i percorsi: ogni ramo parte dalla spina e raggiunge il fascio, sta accosto ai pezzi, lontano da scarico, cinghie e ruote, passa la paratia nei fori. Conta i fili e da lì ricava la grossezza. Scrive `percorsi_elettrici.json`. Un minuto e mezzo.
-- **Raffreddamento già unito**: i cavi girano attorno a radiatore, vaschetta e manicotti, e la spina `N12` è sull'elettroventola.
-- **Quando arriva lo scarico**: rilanciarlo, poi rigenerare `cablaggio_*` e `cavo_*`. La sua zona è già lasciata libera (`RISERVATE`), e lì aspetta la spina `K18` della seconda lambda.
+- Raffreddamento e scarico sono già compresi: i cavi girano attorno a radiatore e manicotti, stanno a 60 mm dallo scarico, e la spina `N12` è sull'elettroventola. **Spostando un pezzo vicino**: rilanciarlo, poi rigenerare `cablaggio_*` e `cavo_*`.
+- La spina `K18` aspetta la seconda lambda: il manuale Fiat della 169 la elenca (codici K17 e K18), ma nel modello dello scarico non c'è ancora.
 - I colori dei cavi nel gioco servono a seguirli: sull'auto sono neri, e i colori dei singoli fili non sono stati trovati.
 
 ## Cosa provano i test
@@ -110,7 +105,7 @@ Solidi chiusi, quote, quantità; **nessun contatto tra cavi, pezzi nuovi e tutto
 
 ## Non modellati
 
-Staffa della batteria, frecce laterali, luci targa, fendinebbia, alzacristalli, chiusura centralizzata, lunotto, motorino del tergilunotto, ventola abitacolo, radio, airbag, presa diagnosi, serbatoio (la pompa è sospesa), fermagli dei cavi, molletta e cappuccio della H4. I fori filettati per i sensori **non sono ancora aperti** nei getti di basamento, cambio, termostato e collettore: sono i modelli su cui si lavora in parallelo, si aprono dopo aver unito i rami.
+Staffa della batteria, frecce laterali, luci targa, fendinebbia, alzacristalli, chiusura centralizzata, lunotto, motorino del tergilunotto, ventola abitacolo, radio, airbag, presa diagnosi, serbatoio (la pompa è sospesa), fermagli dei cavi, molletta e cappuccio della H4. I fori filettati per i sensori **non sono ancora aperti** nei getti di basamento, cambio, termostato e collettore: sono modelli di altri gruppi, su cui si lavorava in parallelo.
 
 ## Fonti
 

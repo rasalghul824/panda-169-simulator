@@ -10,7 +10,7 @@ const DX := Vector3(0, 1, 0)
 const COLORI_FUSIBILI := {5.0: Color("d9b98a"), 7.5: Color("8a4b22"), 10.0: Color("d92b2b"), 15.0: Color("3fa7e0"), 20.0: Color("f2d13a"), 30.0: Color("3bb559"), 40.0: Color("f08a24"), 60.0: Color("2b5fd9"), 70.0: Color("a8794a")}
 ## Il resto dell'auto, in trasparenza. Pezzi che nascono in sede: nelle coordinate del motore e in quelle dell'auto.
 const SFONDO_MOTORE := ["blocco_motore", "testata", "coperchio_punterie", "coppa_olio", "collettore_aspirazione", "corpo_farfallato", "collettore_scarico", "termostato", "scatola_cambio", "campana_cambio"]
-const SFONDO_AUTO := ["volante", "servofreno", "pedale_freno", "leva_freno_mano", "radiatore", "manicotto_superiore", "manicotto_inferiore", "vaschetta_acqua"]
+const SFONDO_AUTO := ["volante", "servofreno", "pedale_freno", "leva_freno_mano", "radiatore", "manicotto_superiore", "manicotto_inferiore", "vaschetta_acqua", "tubo_scarico_centrale", "silenziatore_post"]
 ## Pezzi elettrici gia' modellati con altri gruppi.
 const DEL_MOTORE := ["alternatore", "motorino_avviamento", "bobina_accensione", "rampa_iniettori", "sensore_giri", "sensore_fase", "sonda_lambda", "candela"]
 const DELL_AUTO := ["centralina_abs", "piantone_sterzo", "elettroventola"]

@@ -206,7 +206,7 @@ PORTE = {
     "N52": (V((-122.2, 5.0, -500.0)), SU, 2, DX, None),
     "F31": (F31.p(0, -30, -40.2), AVANTI, 6, SU, None),
     "N12": (V((-245.0, -523.0, -484.0)), DIETRO, 4, DX, None),      # blocchetto sul telaio dell'elettroventola
-    # Aspetta lo scarico: seconda lambda.
+    # Seconda lambda: il manuale della 169 la nomina, il modello dello scarico non ce l'ha ancora.
     "K18": (V((-120.0, -700.0, 215.0)), DIETRO, 4, DX, None),
 }
 for _n in ("F11 a", "F11 b", "F31"):   # il lato sinistro e' lo specchio

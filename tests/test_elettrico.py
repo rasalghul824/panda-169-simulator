@@ -88,7 +88,7 @@ def test_varianti_senza_contatti():
 def test_spine_infilate(cavi):
     """Ogni spina tocca il suo pezzo se la si spinge di 3 mm."""
     fermi = montati(senza=CABLAGGI) | vicini()
-    aspettano = {"K18", "K70 dx", "K70 sx"}     # lo scarico non c'e' ancora; i cavi ABS davanti li stende il gioco
+    aspettano = {"K18", "K70 dx", "K70 sx"}     # la seconda lambda non e' modellata; i cavi ABS davanti li stende il gioco
     for n, p in PORTE.items():
         if n in aspettano:
             continue

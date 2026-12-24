@@ -1,0 +1,25 @@
+{
+  "id": "gancio_scarico",
+  "nome": "Gancio sulla scocca",
+  "gruppo": "scarico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 4,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_perno": {"valore": 9.9, "unita": "mm", "stato": "stimato", "nota": "Entra appena nel foro del gommino."},
+    "altezza_gancio": {"valore": 45.0, "unita": "mm", "stato": "stimato", "nota": "Dal perno al fondo della scocca: ipotesi, la scocca non c'e' ancora."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/gancio_scarico_nuovo.glb"}
+  },
+  "ispezione": {
+    "invito": "Muovilo a mano: deve essere saldo.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "È saldato alla scocca. La punta allargata trattiene il gommino"}
+  },
+  "mostra": [["Perno", "diametro_perno"], ["Altezza", "altezza_gancio"]],
+  "serraggi": {},
+  "montaggio": {"origine": "centro del foro alto del gommino", "alto_godot": "-X", "asse_godot": "piastra verso +Y"},
+  "fonti": {}
+}

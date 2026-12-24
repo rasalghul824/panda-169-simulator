@@ -5,7 +5,7 @@ func _esegui() -> void:
 	var v: Node = load("res://scene/visore.tscn").instantiate()
 	root.add_child(v)
 	await process_frame
-	for g in ["Batteria", "Elettrico", "Sensori", "Cablaggi"]:
+	for g in ["Batteria", "Elettrico", "Sensori"]:
 		for id in v.GRUPPI[g]:
 			v.apri(id)
 			for s in v.parte.dati.varianti:

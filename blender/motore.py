@@ -230,6 +230,18 @@ def passante(p, asse, r, da, a, lati=32):
     return cil(p, -Vector(asse), da, a, r, lati, 0.1)
 
 
+def sagoma_flangia(foro, fori=True):
+    """Flangia dello scarico nel piano (FLANGIA_X, FLANGIA_Y): triangolo tondo, un foro in mezzo e, se serve, uno per prigioniero."""
+    punti = [Point(p.dot(FLANGIA_X), p.dot(FLANGIA_Y)) for p in PRIGIONIERI]
+    s = unary_union([Point(0, 0).buffer(31, 32)] + [p.buffer(9.5, 16) for p in punti]).convex_hull
+    return s.difference(unary_union(([Point(0, 0).buffer(foro, 32)] if foro else []) + ([p.buffer(4.4, 16) for p in punti] if fori else [])))
+
+
+def flangia(sagoma, da, a, smusso=0.4):
+    """Lastra tra due distanze dalla faccia del catalizzatore, positive verso il tubo centrale."""
+    return _lastra(sagoma, USCITA_SCARICO[-1] + VERSO_SCARICO * da, FLANGIA_X, FLANGIA_Y, a - da, smusso)
+
+
 # --- Distribuzione: ruote e percorso della cinghia --------------------------------------------------------------------
 QK = quote("cinghia_distribuzione")
 PASSO = QK["passo_denti"]
@@ -418,6 +430,16 @@ PORTO = SOTTO_TESTA + 36.0          # altezza dei condotti sulle facce della tes
 SCARICHI = [CILINDRI[i] - segno_asp(i) * SCARTO_VALVOLE for i in range(4)]
 ASPIRAZIONI = [CILINDRI[i] + segno_asp(i) * SCARTO_VALVOLE for i in range(4)]
 DADI_COLLETTORE = [(PORTO + 10, 152.0), (PORTO + 10, 0.0), (PORTO + 10, -152.0)] + [(PORTO - 15, SCARICHI[i] + segno_asp(i) * 14.0) for i in range(4)]  # (su, y)
+# Uscita del catalizzatore: tubo, poi flangia con i prigionieri che reggono il tubo centrale (blender/scarico.py).
+USCITA_SCARICO = [P(48, -15, -150), P(15, -15, -150), P(-40, -42, -132), P(-86, -45, -124)]
+VERSO_SCARICO = (USCITA_SCARICO[-1] - USCITA_SCARICO[-2]).normalized()
+FLANGIA_X = (-IND + VERSO_SCARICO * IND.dot(VERSO_SCARICO)).normalized()
+FLANGIA_Y = VERSO_SCARICO.cross(FLANGIA_X)
+Q_TUBO = quote("tubo_scarico_centrale")
+PRIGIONIERI = [(FLANGIA_X * math.cos(a) + FLANGIA_Y * math.sin(a)) * Q_TUBO["cerchio_prigionieri"] / 2 for a in (2 * math.pi * k / Q_TUBO["numero_prigionieri"] for k in range(int(Q_TUBO["numero_prigionieri"])))]
+DADO_FLANGIA = quote("guarnizione_scarico")["spessore"] + Q_TUBO["spessore_flangia"] + 0.15   # dalla flangia del catalizzatore alla faccia dei dadi
+BORCHIE = [Vector((0, math.sin(a), -math.cos(a))) for a in (math.radians(-50), math.radians(50))]   # viti del paracalore, a U_BORCHIE sopra l'albero
+U_BORCHIE, FACCIA_BORCHIE = 115.0, quote("paracalore_scarico")["raggio"] - 0.45
 FILTRO, FILTRO_VERSO = P(12, 62, -110), P(-0.35, 0, -1).normalized()
 
 

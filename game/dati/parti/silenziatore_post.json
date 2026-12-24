@@ -1,0 +1,38 @@
+{
+  "id": "silenziatore_post",
+  "nome": "Silenziatore posteriore",
+  "gruppo": "scarico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": ["46817652"], "equivalenti": ["Walker 22693", "Asso 12.7135", "Eberspächer 03.903.83"]},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "massa_catalogo_kg": [5.41, 5.8],
+  "quote": {
+    "lunghezza": {"valore": 820.0, "unita": "mm", "stato": "catalogo", "fonte": "walker_22693", "nota": "Walker 22693: ingombro da un capo all'altro. Altri ricambi: da 750 a 840 mm."},
+    "diametro_tubo": {"valore": 44.0, "unita": "mm", "stato": "catalogo", "fonte": "silenziatori", "nota": "Un solo catalogo (Pedol 012.187) dice 44, senza unita'. Torna col capo da 47 del tubo centrale."},
+    "spessore": {"valore": 1.4, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "spessore_guscio": {"valore": 1.2, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "lunghezza_corpo": {"valore": 320.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "larghezza_corpo": {"valore": 220.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "altezza_corpo": {"valore": 150.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_uscita": {"valore": 38.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/silenziatore_post_nuovo.glb"},
+    "bucato": {"etichetta": "Bucato", "modello": "res://modelli/silenziatore_post_bucato.glb"}
+  },
+  "ispezione": {
+    "invito": "Motore freddo: batti piano col manico del cacciavite, soprattutto in basso.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Suono pieno, niente che balla dentro. Un forellino in basso può essere di serie: scola la condensa"},
+    "bucato": {"esito": 2, "testo": "Bucato dalla ruggine in basso, dove ristagna l'acqua. Nei tragitti brevi non si asciuga mai. Si cambia: saldare la lamiera marcia dura poco"}
+  },
+  "mostra": [["Lunghezza", "lunghezza"], ["Tubo", "diametro_tubo"], ["Corpo", "lunghezza_corpo"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {
+    "elearn_scarico": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752511",
+    "silenziatori": "https://www.espertoautoricambi.it/fiat-ricambi/panda-169/17628/10414/marmitta",
+    "walker_22693": "https://www.auto-doc.it/pezzi-di-ricambio/marmitta-10414/fiat/panda/panda-169/26621-1-2-natural-power-169-axb1a"
+  }
+}
