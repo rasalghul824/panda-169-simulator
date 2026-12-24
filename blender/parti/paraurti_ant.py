@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
-from carrozzeria import A, ARCO_R, ARCO_SU, DX, GIOCO, IND, M, PLASTICA_NERA, QB_, SPESSO, SU, TINTA, TRAVE, VITI_L, VITI_P, VITI_PA, VITI_PB, Vector, Z_UNIONE, altro_lato, asta, bugna, dado_saldato, fianco, filettato, finito, fondi, foro, genera, meno, pelle_paraurti, quote, scatola  # noqa: E402
+from carrozzeria import A, ARCO_R, AV, BAIA, FARETTO, INCASSO, QCF, QNB, QPT, VITI_CF, VITI_TG, Z_TARGA, ARCO_SU, DX, GIOCO, IND, M, PLASTICA_NERA, QB_, SPESSO, SU, TINTA, TRAVE, VITI_L, VITI_P, VITI_PA, VITI_PB, Vector, Z_UNIONE, altro_lato, asta, bugna, dado_saldato, fianco, filettato, finito, fondi, foro, genera, meno, guscio, pelle_paraurti, piastra, quote, scatola, striscia, z_paraurti  # noqa: E402
 
 ID = "paraurti_ant"
 
@@ -14,6 +14,34 @@ def crea(variante="nuovo"):
     meno(corpo, [asta(A(ARCO_SU, *y, 0), A(ARCO_SU, *z, 0), ARCO_R, 160, 0.1) for y, z in (((0,), (200,)), ((altro_lato(200),), (altro_lato(0),)))])
     # Presa d'aria: tre feritoie.
     meno(corpo, [scatola(su, su + 24, M - 330, M + 330, -760, -640, 2) for su in (36, 70, 104)])
+    # Striscia di carrozzeria tra griglia e faro, fino al cofano; dietro un cordone la irrigidisce.
+    for lato in (False, True):
+        g = striscia()
+        if lato:
+            g = [[Vector((p.x, altro_lato(p.y), p.z)) for p in c] for c in g[::-1]]
+        fondi(corpo, guscio(g, s, (2, 12, AV)))
+    # Il bordo alto gira attorno alla colonna tra radiatore e faro.
+    meno(corpo, [scatola(338, 358, *sorted((M + v * 362, M + v * 456)), -606, -520, 0) for v in (1, -1)])
+    # Aperture dei fendinebbia, con tre appoggi filettati dietro ognuna.
+    d0, d1, u0, u1 = BAIA
+    r = 14.0
+    import math
+    from elettrico import tondo
+    sagoma = [(x + (d0 + d1) / 2, y + (u0 + u1) / 2) for x, y in tondo((d1 - d0) / 2, (u1 - u0) / 2, r, 5)]
+    for v in (1, -1):
+        meno(corpo, [piastra([(v * x, y) for x, y in sagoma][::v], (0, M, -740), DX, SU, 130, 0)])       # destra x alto = indietro
+    for p, _ in VITI_CF:
+        d, su = p.y - M, -p.x
+        dietro = p.z + 0.6 + QCF["spessore"] + 0.1
+        for y in (p.y, altro_lato(p.y)):
+            fondi(corpo, asta(Vector((p.x, y, dietro)), Vector((p.x, y, dietro + 14)), 6.4, 24, 0.4))
+            fuori = 1 if su > (u0 + u1) / 2 else -1
+            bordo_ = u1 if fuori > 0 else u0
+            fondi(corpo, scatola(min(su, bordo_ + fuori * 9), max(su, bordo_ + fuori * 9), y - 7, y + 7, dietro + 5, dietro + 14, 0.4))
+            fondi(corpo, scatola(min(bordo_ + fuori * 2.5, bordo_ + fuori * 9), max(bordo_ + fuori * 2.5, bordo_ + fuori * 9), y - 7, y + 7, z_paraurti(d, bordo_ + fuori * 6) + 1.2, dietro + 13, 0.4))
+    # Due borchie per la targa.
+    for p, _ in VITI_TG:
+        fondi(corpo, asta(Vector((p.x, p.y, Z_TARGA + 1.5)), Vector((p.x, p.y, Z_TARGA + 16)), 6.5, 24, 0.4))
     # Linguette sulla traversa, sotto la griglia.
     su0 = TRAVE[1] + GIOCO
     for p, _ in VITI_PA:
@@ -37,6 +65,8 @@ def crea(variante="nuovo"):
         vuoti.append(filettato(q, IND, "vite_carrozzeria_m6"))
     for q, v in VITI_L[:3]:
         vuoti += [filettato(q, v, "vite_autofilettante"), filettato(di_la(q), Vector((v.x, -v.y, v.z)), "vite_autofilettante")]
+    vuoti += [filettato(Vector((p.x, y, p.z)), v, "vite_autofilettante") for p, v in VITI_CF for y in (p.y, altro_lato(p.y))]
+    vuoti += [filettato(p, v, "vite_autofilettante") for p, v in VITI_TG]
     r = quote("vite_paraurti")["diametro_filetto"] / 2 + 0.87
     vuoti += [foro(q, v, r, 12) for q, v in VITI_PA + VITI_PB]
     meno(corpo, vuoti)

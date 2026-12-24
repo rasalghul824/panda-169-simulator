@@ -1,8 +1,9 @@
 # Carrozzeria anteriore
 
-Gruppo **Carrozz.**; vista **Insieme > Carrozz.**: 15 schede, 64 pezzi montati, 18 passi.
+Gruppo **Carrozz.**; vista **Insieme > Carrozz.**: 19 schede, 82 pezzi montati, 22 passi.
 
 ![Chiusa](../img/carrozzeria_chiusa.png)
+![Di tre quarti](../img/carrozzeria_muso.png)
 ![Cofano aperto sull'asta](../img/carrozzeria_aperta.png)
 ![Serratura, tolta la griglia](../img/carrozzeria_serratura.png)
 ![Paraurti tolto](../img/carrozzeria_paraurti.png)
@@ -21,12 +22,16 @@ Gruppo **Carrozz.**; vista **Insieme > Carrozz.**: 15 schede, 64 pezzi montati, 
 | Passaruota | 2 | nessuna | 2 su 2 |
 | Serratura del cofano | 1 | nessuna | 3 su 3 |
 | Tampone del cofano | 2 | nessuna | 1 su 1 |
-| Vite autofilettante | 14 | nessuna | 6 su 6 |
+| Fendinebbia | 2 | nessuna | 3 su 3 |
+| Cornice del fendinebbia | 2 | nessuna | 3 su 3 |
+| Portatarga | 1 | nessuna | 3 su 3 |
+| Targa | 1 | 360 x 110 | 1 su 3 |
+| Vite autofilettante | 26 | nessuna | 6 su 6 |
 | Vite M6 della carrozzeria | 16 | diametro filetto | 5 su 6 |
 | Vite M8 delle cerniere | 8 | diametro filetto | 5 su 6 |
 | Vite del paraurti | 10 | nessuna | 7 su 7 |
 
-In tutto 48 quote da verificare. **Le superfici non sono nelle quote: sono ipotesi**, tenute dentro larghezza e lunghezza vere dell'auto. Il muso non e' una copia di quello vero.
+In tutto 58 quote da verificare. **Le superfici non sono nelle quote: sono ipotesi**, tenute dentro larghezza e lunghezza vere dell'auto. Il muso non e' una copia di quello vero.
 
 ## Dalle fonti
 
@@ -38,6 +43,16 @@ In tutto 48 quote da verificare. **Le superfici non sono nelle quote: sono ipote
 - **Passaruota** (7055B91): prima la ruota. Il disegno indica 2 viti; un forum (2011) conta davanti 5 viti e 2 dadi. Qui 5 viti: ipotesi.
 - **Pesi**: cofano 8,4 kg, parafango 3,6, paraurti 4,0 (altre schede 4,2 e 3,14). Nel modello 8,3, 3,7 e 3,1.
 - **Cavo**: Cofle 1606.50, 1850/1675 mm. Con 1675 di guaina il percorso arriva sotto la plancia a sinistra: coerente.
+
+- **Fari** (foto di fronte e di tre quarti): vetro curvo che gira sul fianco e sale verso il parafango, a filo di cofano, parafango e paraurti. Una striscia di paraurti lo separa dalla griglia.
+- **Fendinebbia** (7055 e disegni 2752979): la cornice si toglie da davanti, tre viti, senza smontare il paraurti; poi il faretto. Non tutte le Panda li hanno.
+- **Targa**: 360 x 110 mm davanti, 520 x 110 dietro (Regolamento del Codice della strada, articolo 258). La sigla nel gioco, AA 000 AA, e' inventata.
+
+## Il faro
+
+- `griglia_faro` (`blender/carrozzeria.py`) da' la superficie del vetro: nasce dai bordi di cofano, parafango e paraurti, quindi **li segue da sola** se cambiano. Il pezzo e' in `faro_ant.py` (gruppo Elettrico): scatola, riflettore, maschera, freccia, vetro.
+- Larghezza e altezza vengono da foto, in proporzione alla larghezza dell'auto; profondita' stimata.
+- Cambiando il muso rigenerare anche `faro_ant`, poi ristendere i cavi.
 
 ## Come funziona
 
@@ -55,7 +70,7 @@ In tutto 48 quote da verificare. **Le superfici non sono nelle quote: sono ipote
 | Traversa superiore | Ha un telaio alto: tubo, due gambe, lamiera centrale | Nei disegni Fiat serratura e griglia sono avvitate li' |
 | Traversa di rinforzo | Ha una barretta bassa | Ci si avvita da sotto il paraurti. Sull'auto potrebbe essere un riparo di plastica |
 
-Cavi elettrici: nessun contatto, percorsi non ristesi.
+Cavi elettrici ristesi attorno a fari e fendinebbia nuovi.
 
 ## Scelte di modellazione
 
@@ -81,11 +96,13 @@ Solidi chiusi, pesi entro il 5% (paraurti dentro l'intervallo delle schede), vit
 
 ## Non modellati
 
-Molla e leva della serratura dove tira il cavo, clip laterali del paraurti, fendinebbia, targa, frecce laterali, isolante, guarnizioni, coperchio alla base del parabrezza. Il cavo passa la paratia senza gommino. I fari sono ancora quelli squadrati del gruppo elettrico: sopra resta un vuoto col parafango.
+Molla e leva della serratura dove tira il cavo, clip laterali del paraurti, viti del faro, cavi dei fendinebbia, frecce laterali, isolante, guarnizioni, coperchio alla base del parabrezza. Il cavo passa la paratia senza gommino.
 
 ## Fonti
 
-- http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753354 (parafango), 2753353 (paraurti), 2753355 e 2753134 (cofano), 2753138 (serratura), 2753303 (griglia), 2753310 (passaruota)
+- http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753354 (parafango), 2753353 (paraurti), 2753355 e 2753134 (cofano), 2753138 (serratura), 2753303 (griglia), 2753310 (passaruota), 2752974 (fari), 2752979 (fendinebbia)
+- https://commons.wikimedia.org/wiki/File:Fiat_Panda,_second_generation_(169).jpg e https://commons.wikimedia.org/wiki/File:Fiat_Panda_front_20070926.jpg (forma di fari, fendinebbia e portatarga; foto non salvate qui)
+- https://www.ebay.it/itm/252433149487 (cornice del fendinebbia, 735357172)
 - https://www.fiatforum.com/threads/headlamp-removal.503754/
 - https://www.fiatforum.com/threads/panda-grill-bumper-removal.458783/
 - https://club.autodoc.co.uk/pdf-manuals/club/ii-169/hatchback/headlights/pdf/EN-how-to-change-headlights-on-fiat-panda-169-replacement-guide.pdf

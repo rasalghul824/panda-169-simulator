@@ -5,12 +5,16 @@
   "veicolo": "Fiat Panda (169) 1.2 8v",
   "quantita_per_auto": 2,
   "lato": "destro; il sinistro e' lo specchio",
-  "codici": {"oem": [], "equivalenti": []},
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
   "materiale": {"nome": "plastica", "densita_kg_m3": 1100},
   "quote": {
-    "larghezza": {"valore": 270, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
-    "altezza": {"valore": 230, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
-    "profondita": {"valore": 150, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+    "larghezza": {"valore": 265.0, "unita": "mm", "stato": "da_foto", "nota": "Vista di fronte, in proporzione alla larghezza dell'auto. Più o meno 20 mm.", "fonte": "foto_fronte"},
+    "altezza": {"valore": 260.0, "unita": "mm", "stato": "da_foto", "nota": "Compreso l'angolo che sale sul fianco. Più o meno 25 mm.", "fonte": "foto_fronte"},
+    "profondita": {"valore": 165.0, "unita": "mm", "stato": "stimato", "nota": "Dal punto più avanti all'angolo sul fianco. Da misurare."},
+    "spessore_vetro": {"valore": 2.6, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
   },
   "varianti": {
     "nuovo": {"etichetta": "Buono", "modello": "res://modelli/faro_ant_nuovo.glb"},
@@ -22,8 +26,21 @@
     "nuovo": {"esito": 0, "testo": "Un solo riflettore con lampada H4: anabbagliante e abbagliante nella stessa ampolla. Dietro, il cappuccio di gomma"},
     "opaco": {"esito": 1, "testo": "Plastica ingiallita: si perde molta luce. Si lucida con paste sempre più fini, poi serve una vernice protettiva"}
   },
-  "mostra": [["Larghezza", "larghezza"], ["Altezza", "altezza"]],
+  "mostra": [
+    ["Larghezza", "larghezza"],
+    ["Altezza", "altezza"]
+  ],
   "serraggi": {},
-  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
-  "fonti": {"libretto": "https://aftersales.fiat.com/eLumData/IT/00/169_PANDA/00_169_PANDA_603.81.222_IT_01_07.07_L_LG/00_169_PANDA_603.81.222_IT_01_07.07_L_LG.pdf"}
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "libretto": "https://aftersales.fiat.com/eLumData/IT/00/169_PANDA/00_169_PANDA_603.81.222_IT_01_07.07_L_LG/00_169_PANDA_603.81.222_IT_01_07.07_L_LG.pdf",
+    "foto_fronte": "https://commons.wikimedia.org/wiki/File:Fiat_Panda,_second_generation_(169).jpg",
+    "foto_tre_quarti": "https://commons.wikimedia.org/wiki/File:Fiat_Panda_front_20070926.jpg",
+    "elearn": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752974"
+  }
 }

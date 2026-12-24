@@ -1,6 +1,6 @@
 # Frizione e cambio
 
-Gruppi **Frizione**, **Cambio**, **Marce** e **Differenz.**; vista **Insieme > Cambio**: 50 schede piu' le 3 dei comandi, 101 pezzi montati, 51 passi tra prove, smontaggio completo e rimontaggio, piu' un cursore che gira il motore.
+Gruppi **Frizione**, **Cambio**, **Marce** e **Differenz.**; vista **Insieme > Cambio**: 55 schede piu' le 3 dei comandi, 113 pezzi montati, 51 passi tra prove, smontaggio completo e rimontaggio, piu' un cursore che gira il motore.
 
 ![Nell'auto](../img/cambio_auto.png)
 ![In trasparenza, in prima](../img/cambio_dentro.png)
@@ -52,6 +52,10 @@ I rapporti vengono da una tabella Fiat per la "1.2 8V" (immagine sul forum), dis
 | Telaio delle forcelle | nessuna | 1 su 1 |
 | Albero di comando delle marce | nessuna | 6 su 6 |
 | Vite del telaio delle forcelle | diametro filetto 8 | 5 su 6 |
+| Sfera di scatto (3) | nessuna | 1 su 1 |
+| Molla di scatto (3) | nessuna | 4 su 4 |
+| Tappo dello scatto (3) | nessuna | 4 su 4 |
+| Sede del sensore di velocita' | nessuna | 5 su 5 |
 
 ### Alberi e marce
 
@@ -89,6 +93,7 @@ I rapporti vengono da una tabella Fiat per la "1.2 8V" (immagine sul forum), dis
 | Perno dei satelliti | nessuna | 2 su 2 |
 | Vite della corona | nessuna | 6 su 6 |
 | Cuscinetto del differenziale | nessuna | 4 su 4 |
+| Anello elastico della semiasse (2) | nessuna | 3 su 3 |
 | Paraolio della semiasse | diametro interno 36, diametro esterno 54, larghezza 10 | 0 su 3 |
 
 ## Come funziona nel modello
@@ -99,6 +104,12 @@ I rapporti vengono da una tabella Fiat per la "1.2 8V" (immagine sul forum), dis
 - Il diaframma e' una bilancia: 8,1 mm alle punte, 1,5 mm al piatto.
 - Quinta e retro stanno sulla stessa asta: una leva rovescia e moltiplica la corsa (8 mm diventano 21).
 - `ruota_ferma` blocca la ruota sinistra: l'altra va al doppio e i satelliti girano.
+
+- **Scatti**: ogni asta ha tre gole (due per la 5a-retro piu' folle). La sfera ci cade dentro spinta dalla molla, e risale il fianco mentre l'asta scorre: e' lo scatto che si sente in mano. Molla debole = marcia che salta fuori.
+- **Anelli delle semiassi**: stanno in una gola del codolo e scattano dietro la battuta del planetario. Tengono la semiasse nel cambio: per sfilarla serve un colpo secco.
+- **Sensore di velocita'**: con l'ABS sul cambio c'e' solo un **tappo** (Fiat 55187172, da un forum) e la velocita' arriva dai sensori delle ruote. Il gioco monta il tappo; la scheda ha anche il sensore vero, per le auto senza ABS, e il tappo che perde olio.
+
+![Gli scatti](../img/cambio_scatti.png)
 
 ## Scelte di modellazione
 
@@ -132,12 +143,14 @@ Solidi chiusi, quote, denti contati sulle sezioni, rapporti alle ruote, **nessun
 - **Spingidisco**: 10 Nm (forum) o 15 Nm (manuale a stampa citato nello stesso forum).
 - Le altre coppie (scatola, corona, dadi, campana) sono valori usuali per il diametro, **non** dati Fiat.
 - Reggispinta: catalogo con misure senza etichetta chiara, attribuite da noi. Paraolio delle semiassi: ricambio di 500 e Punto.
+- **Scatti**: numero, posto e misure di sfere, molle e tappi sono stimati; sul C514 potrebbero stare tutti sull'albero di comando.
+- **Tappo o sensore di velocita'**: guardare vicino alla semiasse. Una fonte dice che la 4x4 Climbing ha il sensore anche con l'ABS.
 - Olio: 1,65 litri per il C514 in generale. Controllare libretto e livello.
 - Un inserzionista vende un C514 "solo per frizione idraulica": sulla 1.2 60 CV i cataloghi danno il cavo (995/625 mm). Guardare l'auto.
 
 ## Non modellati
 
-Pedale, leva e cavi stanno in `comandi.md`. Mancano: molle e sfere di scatto delle aste, chiavette dei sincronizzatori, sensore di velocita', interruttore della retro, sfiato, fissaggi dell'avviamento, anelli elastici delle semiassi, olio.
+Pedale, leva e cavi stanno in `comandi.md`. Mancano: blocco tra le aste, chiavette dei sincronizzatori, interruttore della retro, sfiato, fissaggi dell'avviamento, olio.
 
 ## Fonti
 
@@ -149,5 +162,7 @@ Pedale, leva e cavi stanno in `comandi.md`. Mancano: molle e sfere di scatto del
 - https://www.autoparti.it/skf/17082
 - https://www.ebay.de/itm/263447332543
 - https://www.fiatforum.com/threads/gearbox-ratios.498089/
+- https://www.fiatforum.com/threads/broken-hex-bolt-near-driveshaft-causing-gearbox-oil-leak-fiat-panda-1-2-169.517649 e https://www.fiatforum.com/threads/speedometer-sensor-location.352444 (tappo e sensore di velocita')
+- https://www.ebay.de/itm/267416391915 (sensore)
 - https://www.fiatforum.com/threads/more-gearbox-qs-c514-vs-c510.179935/
 - https://www.fiatforum.com/threads/panda-mk3-clutch-replacement.513912/

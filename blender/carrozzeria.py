@@ -34,6 +34,30 @@ def lin(a, c, n):
     return [a + (c - a) * i / (n - 1) for i in range(n)]
 
 
+def tra_griglie(a, c):
+    """Solido chiuso tra due griglie di punti con la stessa forma."""
+    nu, nv = len(a), len(a[0])
+    bm = bmesh.new()
+    g = [[[bm.verts.new(b(Vector(q)) * 0.001) for q in r] for r in griglia] for griglia in (a, c)]
+    for h in g:
+        for i in range(nu - 1):
+            for j in range(nv - 1):
+                bm.faces.new((h[i][j], h[i + 1][j], h[i + 1][j + 1], h[i][j + 1]))
+    giro = [(i, 0) for i in range(nu)] + [(nu - 1, j) for j in range(1, nv)] + [(i, nv - 1) for i in range(nu - 2, -1, -1)] + [(0, j) for j in range(nv - 2, 0, -1)]
+    for (i, j), (k, l) in zip(giro, giro[1:] + giro[:1]):
+        bm.faces.new((g[0][i][j], g[0][k][l], g[1][k][l], g[1][i][j]))
+    bmesh.ops.triangulate(bm, faces=bm.faces)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    if bm.calc_volume(signed=True) < 0:
+        bmesh.ops.reverse_faces(bm, faces=bm.faces)
+    mesh = bpy.data.meshes.new("solido")
+    bm.to_mesh(mesh)
+    bm.free()
+    o = bpy.data.objects.new("solido", mesh)
+    bpy.context.scene.collection.objects.link(o)
+    return o
+
+
 def guscio(punti, spessore, verso):
     """Lamiera curva chiusa: griglia di punti dell'auto (faccia esterna) + la stessa spostata di `spessore` verso l'interno. verso = (i, j, direzione): da che parte sta l'esterno in quel punto."""
     nu, nv = len(punti), len(punti[0])
@@ -102,6 +126,7 @@ def rett(z0, z1, y0, y1):
 SPESSO = QF["spessore"]
 F_Z0, F_Z1 = QF["fine"] - QF["lunghezza"], QF["fine"]
 SOTTO, TAGLIO = -48.0, 312.5                        # orlo dietro la ruota; orlo davanti, sopra il paraurti
+SOPRA_P = 350.0                                     # bordo alto del paraurti sotto il faro: poi scende fino a TAGLIO sul fianco
 Y_CANALE = -28.0
 ARCO_SU, ARCO_R = 45.0, QF["raggio_arco"]
 
@@ -268,18 +293,30 @@ def punto_paraurti(d, z, dentro, su):
     return A(su, M + d * (1 - dentro / MEZZO_P), -P_LATO + (z + P_LATO) * (1 - dentro / (P_MUSO - P_LATO)))
 
 
-def alto_paraurti(d):
-    return 311.0 if d is None else 424.0 - 113.0 * liscio(d, 460.0, 478.0)
+STRISCIA = (443.0, 476.0)                           # di carrozzeria, tra griglia e faro: e' del paraurti
+
+
+def alto_paraurti(d, z=0.0):
+    if d is None:                                   # sul fianco scende verso l'arco della ruota
+        return 311.0 + (SOPRA_P - 311.0) * liscio(-z, 415.0, 500.0)
+    return 424.0 - (424.0 - SOPRA_P) * liscio(d, 460.0, 478.0)
+
+
+def pende(d, z, su):
+    """Quanto il paraurti rientra salendo. Accanto al faro segue il faro."""
+    x = 45.0 * max(0.0, (su - 180.0) / 244.0) ** 2 * liscio(-z, 500.0, 640.0)
+    k = liscio(d, 405.0, STRISCIA[0])
+    return x if k == 0.0 else x * (1 - k) + k * min(x, 45.0 * (174.0 / 244.0) ** 2) if su < SOPRA_P else x * (1 - k) + k * _dentro_faro(su)
 
 
 def pelle_paraurti():
     righe = []
     for d, z in giro_paraurti():
-        cima = alto_paraurti(d)
+        cima = alto_paraurti(d, z)
         ledge = 3.2 + 10.8 * liscio(-z, 240.0, 300.0) + 70.0 * liscio(-z, 540.0, 660.0)
-        pende = lambda su: 45.0 * max(0.0, (su - 180.0) / 244.0) ** 2 * (0 if d is None else liscio(-z, 500.0, 640.0))  # noqa: E731
-        r = [(pende(cima) + ledge * (0.45 if cima > 320 else 1), cima), (pende(cima) + 3.0, cima)]
-        r += [(pende(su), su) for su in lin(cima - 3.0, P_SOTTO + 4.0, 22)]
+        dentro = lambda su: 0.0 if d is None else pende(d, z, su)  # noqa: E731
+        r = [(dentro(cima) + ledge * (0.45 if cima > SOPRA_P + 9 else 1), cima), (dentro(cima) + 3.0, cima)]
+        r += [(dentro(su), su) for su in lin(cima - 3.0, P_SOTTO + 4.0, 22)]
         r += [(4.0, P_SOTTO), (6.0 + ledge, P_SOTTO)]
         righe.append([punto_paraurti(d, z, a, su) for a, su in r])
     sinistra = [[Vector((p.x, altro_lato(p.y), p.z)) for p in r] for r in righe[:0:-1]]
@@ -288,15 +325,173 @@ def pelle_paraurti():
 
 def z_griglia(d, su):
     """Al centro sporge: lo scontrino, salendo, va in avanti di 19 mm."""
-    return -646.0 - 15.0 * math.exp(-(d / 60.0) ** 2) + 28.0 * (d / 455.0) ** 2 + 0.06 * (su - 428.0)
+    return -646.0 - 15.0 * math.exp(-(d / 60.0) ** 2) + 6.0 * (d / 455.0) ** 2 + 0.06 * (su - 428.0)
+
+
+# --- Faro -----------------------------------------------------------------------------------------------------------------
+# Il vetro chiude il buco tra paraurti, striscia, cofano e parafango: sotto segue il paraurti, sopra il bordo del cofano, di lato la sezione del parafango.
+FARO_SOTTO = SOPRA_P + 4.0
+FARO_Z = F_Z0 - 3.6                                 # bordo sul fianco, davanti al parafango
+
+
+def _a_passi(p, n):
+    """n punti alla stessa distanza lungo una spezzata."""
+    l = [0.0]
+    for a, c in zip(p, p[1:]):
+        l.append(l[-1] + math.dist(a, c))
+    out, k = [], 0
+    for i in range(n):
+        s = l[-1] * i / (n - 1)
+        while k < len(p) - 2 and l[k + 1] < s:
+            k += 1
+        f = (s - l[k]) / (l[k + 1] - l[k])
+        out.append(tuple(x + (y - x) * f for x, y in zip(p[k], p[k + 1])))
+    return out
+
+
+def _base_faro():
+    """[(d, z)] del bordo basso: stessa pianta del paraurti alla stessa altezza."""
+    p = []
+    for d, z in giro_paraurti():
+        if d is None or d < 474.0:
+            continue
+        q = punto_paraurti(d, z, 45.0 * ((FARO_SOTTO - 180.0) / 244.0) ** 2 * liscio(-z, 500.0, 640.0), FARO_SOTTO)
+        p.append((q.y - M, q.z))
+    p = [(478.5, p[0][1])] + [q for q in p if q[0] > 480.0]
+    return p[:-1] + [(fianco(FARO_Z, FARO_SOTTO) - M, FARO_Z)]
+
+
+def _cima_faro():
+    """[(d, su, z)] del bordo alto: sotto il bordo del cofano, poi lungo il suo fianco fino al parafango."""
+    z0 = lambda d: MUSO_COFANO + 30.0 * (d / MEZZO_COFANO) ** 2 - 5.5  # noqa: E731
+    p = [Vector((d, linea(z0(d) + 5.5) - BOMBATURA * (d / MEZZO_COFANO) ** 2 - 1.5, z0(d))) for d in lin(478.5, MEZZO_COFANO + 5.4, 24)]
+    a = p[-1]
+    fine = Vector((MEZZO_COFANO + 5.6, bordo(FARO_Z) - 0.5, FARO_Z))
+    return [tuple(q) for q in morbida([*p[:-6:3], p[-6], a, (a + fine) / 2, fine], 30.0, 4.0)]
+
+
+def _forme(n):
+    """Due forme di colonna (orizzontale, verticale) da 0 a 1: di fronte quasi dritta, sul fianco come il parafango."""
+    fronte = _a_passi([(0.35 * v + 0.65 * v ** 4, v) for v in lin(0, 1, 60)], n)
+    s = [(q.y - M, -q.x) for q in sezione_parafango(FARO_Z)][4:]
+    s = [q for q in s if q[1] > FARO_SOTTO + 1][::-1]
+    d0, d1, u1 = fianco(FARO_Z, FARO_SOTTO) - M, MEZZO_COFANO + 5.6, bordo(FARO_Z) - 0.5
+    lato = [(0.0, 0.0)] + [((d0 - d) / (d0 - d1), (u - FARO_SOTTO) / (u1 - FARO_SOTTO)) for d, u in s] + [(1.0, 1.0)]
+    return fronte, _a_passi(lato, n)
+
+
+def griglia_faro(ns=41, nt=33, da=0.0, a=1.0, t0=0.0, t1=1.0):
+    """Punti della faccia esterna del vetro: griglia[colonna][riga], colonne dal centro dell'auto al fianco."""
+    basso, alto = _a_passi(_base_faro(), 201), _a_passi(_cima_faro(), 201)
+    fronte, lato = _forme(201)
+    g = []
+    for s in lin(da, a, ns):
+        i = min(200, max(0, s * 200))
+        k, f = min(199, int(i)), i - min(199, int(i))
+        (d0, z0), (d1, u1, z1) = (tuple(x + (y - x) * f for x, y in zip(v[k], v[k + 1])) for v in (basso, alto))
+        w, col = liscio(s, 0.5, 1.0), []
+        for t in lin(t0, t1, nt):
+            j = t * 200
+            c, e = min(199, int(j)), j - min(199, int(j))
+            (h0, v0), (h1, v1) = (tuple(x + (y - x) * e for x, y in zip(v[c], v[c + 1])) for v in (fronte, lato))
+            h, v = h0 + (h1 - h0) * w, v0 + (v1 - v0) * w
+            col.append(A(FARO_SOTTO + v * (u1 - FARO_SOTTO), M + d0 + (d1 - d0) * h, z0 + (z1 - z0) * h))
+        g.append(col)
+    return g
+
+
+def rientrata(g, quanto):
+    """Griglia spostata di `quanto` mm verso l'interno, lungo le normali. Vale per il faro: l'esterno guarda avanti o di lato."""
+    nu, nv = len(g), len(g[0])
+    n = [[(g[min(i + 1, nu - 1)][j] - g[max(i - 1, 0)][j]).cross(g[i][min(j + 1, nv - 1)] - g[i][max(j - 1, 0)]).normalized() for j in range(nv)] for i in range(nu)]
+    s = 1 if n[nu // 4][nv // 2].dot(AV) > 0 else -1
+    return [[g[i][j] - n[i][j] * (s * quanto) for j in range(nv)] for i in range(nu)]
+
+
+def posto_cofano(aria=3.0):
+    """Utensile: il cofano chiuso con la sua ossatura, un poco piu' grande. Toglie alla scatola del faro quello che gli starebbe dentro."""
+    basso, alto = [], []
+    for d in lin(440.0, MEZZO_COFANO + aria, 16):
+        z0 = MUSO_COFANO + 30.0 * (d / MEZZO_COFANO) ** 2 - aria
+        riga = [(z, linea(z) - BOMBATURA * (d / MEZZO_COFANO) ** 2) for z in lin(z0, -440.0, 12)]
+        basso.append([A(su - 20.0 - aria, M + d, z) for z, su in riga])
+        alto.append([A(su + 60.0, M + d, z) for z, su in riga])
+    return tra_griglie(basso, alto)
+
+
+CENTRO_FARO = Vector((-455.0, M + 590.0, -528.0))
+
+
+def fondo_faro(k):
+    """Il vetro rimpicciolito verso l'interno: fondo della scatola."""
+    return [[CENTRO_FARO + (q - CENTRO_FARO) * k for q in c] for c in griglia_faro()]
+
+
+def _z_interno(su):
+    """Quota z del bordo interno del vetro a una certa altezza: la striscia del paraurti la segue."""
+    global _COLONNA
+    if _COLONNA is None:
+        _COLONNA = [(-q.x, q.z) for q in griglia_faro(2, 60)[0]]
+    for (u0, z0), (u1, z1) in zip(_COLONNA, _COLONNA[1:]):
+        if u0 <= su <= u1:
+            return z0 + (z1 - z0) * (su - u0) / (u1 - u0)
+    return _COLONNA[0 if su < FARO_SOTTO else -1][1]
+
+
+_COLONNA = None
+
+
+def _dentro_faro(su):
+    """Rientro da dare a punto_paraurti perche' il paraurti stia a filo del faro."""
+    z = next(q for d, q in giro_paraurti() if d and d > 470)
+    return (1 - (_z_interno(su) + P_LATO) / (z + P_LATO)) * (P_MUSO - P_LATO) - 4e-5 * (su - 330.0) ** 2
+
+
+def striscia():
+    """Tra griglia e faro, fino al cofano: griglia di punti a filo del vetro."""
+    z = next(q for d, q in giro_paraurti() if d and d > 470)
+    cima = -griglia_faro(2, 3)[0][-1].x - 2.0
+    def p(d, su):
+        q = punto_paraurti(d, z, _dentro_faro(su), su)
+        return Vector((q.x, M + d, q.z))            # dritta: non si stringe salendo
+    return [[p(d, su) for su in lin(345.0, cima, 28)] for d in lin(*STRISCIA, 6)]
+
+
+# --- Fendinebbia e targa ----------------------------------------------------------------------------------------------------
+QNB, QCF, QPT, QTG = (quote(i) for i in ("fendinebbia", "cornice_fendinebbia", "portatarga_ant", "targa_ant"))
+BAIA = (396.0, 396.0 + QCF["larghezza"] + 2.0, 29.0, 29.0 + QCF["altezza"] + 2.0)       # d0, d1, su0, su1: apertura nel paraurti
+FARETTO = (458.0, 73.0)                             # (d, su) del centro
+
+
+def z_paraurti(d, su, dentro=0.0):
+    """Quota z della pelle del paraurti (di fronte) a distanza d dalla mezzeria."""
+    p = [(q.y - M, q.z) for q in (punto_paraurti(x, z, dentro, su) for x, z in giro_paraurti() if x is not None)]
+    for (d0, z0), (d1, z1) in zip(p, p[1:]):
+        if d0 <= d <= d1 and d1 > d0:
+            return z0 + (z1 - z0) * (d - d0) / (d1 - d0)
+    raise ValueError(d)
+
+
+INCASSO = 4.0                                       # la cornice sta un poco piu' dentro della pelle
+def _vite_cornice(d, su):  # noqa: E302
+    return A(su, M + d, z_paraurti(d, su, INCASSO) + 0.6)
+
+
+VITI_CF = [(_vite_cornice(d, su), AV) for d, su in ((530.0, 109.0), (606.0, 39.0), (407.0, 39.0))]
+Z_FARETTO = z_paraurti(FARETTO[0], FARETTO[1], INCASSO) + QCF["spessore"]        # dietro la cornice
+Z_ORECCHIE_NB = Z_FARETTO + 12.0
+VITI_NB = [(A(FARETTO[1], M + FARETTO[0] + v * QNB["interasse_orecchie"] / 2, Z_ORECCHIE_NB + 3.0 + GIOCO), IND) for v in (-1, 1)]
+SU_TARGA = 188.0
+Z_TARGA = min(z_paraurti(d, su) for d in (0.0, 100.0, 185.0) for su in (130.0, 188.0, 246.0)) - 0.6     # dietro il portatarga
+VITI_TG = [(A(SU_TARGA, M + d, Z_TARGA - QPT["spessore"] - QTG["spessore"] - 3 * GIOCO), AV) for d in (-140.0, 140.0)]
 
 
 def sedi():
     """[(nome, id, posizione, base, specchiato)]. base None = gia' in sede."""
     zero = Vector((0, 0, 0))
     lati = (("destro", False), ("sinistro", True))
-    out = [(f"{i} {n}", i, zero, None, s) for i in ("ossatura_parafango", "parafango_ant", "passaruota_ant", "cerniera_cofano", "tampone_cofano") for n, s in lati]
-    out += [(i, i, zero, None, False) for i in ("cofano_ant", "serratura_cofano", "cavo_cofano", "asta_cofano", "griglia_ant", "paraurti_ant")]
+    out = [(f"{i} {n}", i, zero, None, s) for i in ("ossatura_parafango", "parafango_ant", "passaruota_ant", "cerniera_cofano", "tampone_cofano", "cornice_fendinebbia", "fendinebbia") for n, s in lati]
+    out += [(i, i, zero, None, False) for i in ("cofano_ant", "serratura_cofano", "cavo_cofano", "asta_cofano", "griglia_ant", "paraurti_ant", "portatarga_ant", "targa_ant")]
     di_la = lambda p: Vector((p.x, altro_lato(p.y), p.z))  # noqa: E731
     viti = []
     for n, s in lati:
@@ -305,6 +500,9 @@ def sedi():
         viti += [(f"vite_autofilettante passaruota {n} {k}", "vite_autofilettante", q(p), v_(v)) for k, (p, v) in enumerate(VITI_L)]
         viti += [(f"vite_cerniera_m8 scocca {n} {k}", "vite_cerniera_m8", q(p), v_(v)) for k, (p, v) in enumerate(VITI_C)]
         viti += [(f"vite_cerniera_m8 cofano {n} {k}", "vite_cerniera_m8", q(p), v_(v)) for k, (p, v) in enumerate(VITI_D)]
+        viti += [(f"vite_autofilettante cornice {n} {k}", "vite_autofilettante", q(p), v_(v)) for k, (p, v) in enumerate(VITI_CF)]
+        viti += [(f"vite_autofilettante faretto {n} {k}", "vite_autofilettante", q(p), v_(v)) for k, (p, v) in enumerate(VITI_NB)]
+    viti += [(f"vite_autofilettante targa {k}", "vite_autofilettante", p, v) for k, (p, v) in enumerate(VITI_TG)]
     viti += [(f"vite_carrozzeria_m6 serratura {k}", "vite_carrozzeria_m6", p, AV) for k, p in enumerate(VITI_S)]
     viti += [(f"vite_autofilettante griglia {k}", "vite_autofilettante", p, SU) for k, p in enumerate(VITI_G)]
     viti += [(f"vite_paraurti sopra {k}", "vite_paraurti", p, v) for k, (p, v) in enumerate(VITI_PA)]

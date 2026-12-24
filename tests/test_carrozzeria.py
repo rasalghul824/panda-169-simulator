@@ -173,6 +173,43 @@ def test_luci_uguali(fermo):
     assert (c[1] + c[4]) / 2 == pytest.approx(-678, abs=0.1)
 
 
+def test_faro_chiude_il_muso(fermo):
+    """Il vetro sta a filo: pochi millimetri d'aria con cofano, parafango, paraurti e striscia, senza toccare; e non resta il vuoto di prima."""
+    import elettrico as El
+    faro = {k: m for k, m in El.montati().items() if k.startswith("faro_ant destro")}
+    vetro = faro["faro_ant destro vetro"]
+    assert urti(faro, fermo) == {}
+    for nome, v in (("cofano_ant carrozzeria", (0, 0, 1)), ("parafango_ant destro carrozzeria", (0, 0.1, 1)), ("paraurti_ant carrozzeria", (1, 0, 0)), ("paraurti_ant carrozzeria", (0, -1, 0))):
+        aria = next(d for d in np.arange(0.5, 20, 0.5) if tocca(vetro, fermo[nome], *(np.array(v) * d)) > 1)
+        assert 0.5 <= aria <= 8, (nome, aria)
+    # Tagliato a meta' altezza, dal centro dell'auto al fianco si incontra sempre qualcosa: griglia, striscia, vetro.
+    import manifold3d
+    for su in (400.0, 460.0, 520.0):
+        for d in np.arange(442, 735, 6.0):
+            raggio = manifold3d.Manifold.cube([1.5, 1.5, 260]).translate([-su, -678 + float(d), -760])
+            assert (raggio ^ vetro).volume() + (raggio ^ fermo["paraurti_ant carrozzeria"]).volume() + (raggio ^ fermo["griglia_ant plastica"]).volume() > 0.5 or 474 < d < 482, (su, d)
+
+
+def test_fendinebbia_e_targa(fermo):
+    """Cornice negli appoggi del paraurti, faretto nella cornice, targa nel portatarga; misure della targa dal Codice della strada."""
+    p = fermo["paraurti_ant carrozzeria"]
+    for l in ("destro", "sinistro"):
+        c, f = fermo[f"cornice_fendinebbia {l} plastica"], fermo[f"fendinebbia {l} plastica"]
+        for k in range(3):
+            v = fermo[f"vite_autofilettante cornice {l} {k} zinco"]
+            assert tocca(v, p, 0, 0, -0.5) > 1, "in presa nel paraurti"
+            assert tocca(v, c, 0, 0, 0.3) > 1, "stringe la cornice"
+        for k in range(2):
+            v = fermo[f"vite_autofilettante faretto {l} {k} zinco"]
+            assert tocca(v, c, 0, 0, 0.5) > 1 and tocca(v, f, 0, 0, -0.3) > 1
+    t = fermo["targa_ant targa"].bounding_box()
+    assert (t[4] - t[1], t[3] - t[0]) == (pytest.approx(360, abs=0.1), pytest.approx(110, abs=0.1))
+    assert (t[1] + t[4]) / 2 == pytest.approx(-678, abs=0.1), "al centro"
+    for k in range(2):
+        v = fermo[f"vite_autofilettante targa {k} zinco"]
+        assert tocca(v, p, 0, 0, -0.5) > 1 and tocca(v, fermo["targa_ant targa"], 0, 0, 0.3) > 1
+
+
 def test_smontaggio(auto):
     """Ordine del manuale: ogni pezzo esce senza toccare cio' che resta."""
     m = montati(alzato=1, sicura=1, asta=1)
@@ -193,6 +230,12 @@ def test_smontaggio(auto):
     m = via(m, "vite_autofilettante passaruota")
     for l, v in (("destro", 1), ("sinistro", -1)):
         esce((f"passaruota_ant {l}",), [(0, 0, 0)])       # di plastica: si flette e viene fuori
+    m = via(m, "vite_autofilettante targa")
+    esce(("targa_ant",), [(0, 0, -z) for z in (1, 10, 100)])
+    esce(("portatarga_ant",), [(0, 0, -z) for z in (1, 10, 100)])
+    m = via(m, "vite_autofilettante cornice")       # cornice e faretto escono insieme, da davanti: manuale Fiat 5540D10
+    for l in ("destro", "sinistro"):
+        esce((f"cornice_fendinebbia {l}", f"fendinebbia {l}", f"vite_autofilettante faretto {l}"), [(0, 0, -z) for z in (1, 10, 40, 80, 200)])
     m = via(m, "vite_paraurti", "vite_carrozzeria_m6 unione")
     esce(("paraurti_ant",), [(0, 0, -2), (0, 0, -20), (0, 0, -40), (25, 0, -40), (50, 0, -40), (50, 0, -100), (50, 0, -250), (50, 0, -450)])
     m = via(m, "vite_carrozzeria_m6 parafango")

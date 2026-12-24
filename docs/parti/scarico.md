@@ -5,6 +5,8 @@ Collettore, catalizzatore e sonda lambda sono nel gruppo Motore: `docs/parti/mot
 
 ![Insieme](../img/scarico_insieme.png)
 ![Le due sonde lambda](../img/scarico_sonde.png)
+![Staffa del catalizzatore](../img/scarico_staffa.png)
+![Paracalore sotto il pavimento](../img/scarico_scudo.png)
 ![I gas nel silenziatore](../img/scarico_gas.png)
 
 ## Pezzi
@@ -19,9 +21,12 @@ Collettore, catalizzatore e sonda lambda sono nel gruppo Motore: `docs/parti/mot
 | Gommino dello scarico | 4 | altezza 54, larghezza 43, spessore 24.8 | 2 su 5 |
 | Gancio sulla scocca | 4 | nessuna | 2 su 2 |
 | Paracalore del catalizzatore | 1 | nessuna | 4 su 4 |
-| Vite del paracalore | 2 | nessuna | 6 su 6 |
+| Vite del paracalore | 6 (2 al catalizzatore, 4 al pavimento) | nessuna | 6 su 6 |
+| Staffa del catalizzatore | 1 | nessuna | 3 su 3 |
+| Vite della staffa | 3 | nessuna | 6 su 6 |
+| Paracalore sotto il pavimento | 1 | nessuna | 5 su 5 |
 
-In tutto 35 quote da verificare, piu' le tre dell'arco nella traversa.
+In tutto 49 quote da verificare, piu' le tre dell'arco nella traversa.
 
 ## Come funziona nel modello
 
@@ -61,13 +66,14 @@ Solidi chiusi, ingombri e diametri di catalogo, masse, **nessun contatto con tut
 - Quanti gommini, quali e dove. Alcuni kit ne danno di due tipi per il solo silenziatore.
 - Forma e dimensioni del corpo del silenziatore.
 - **Seconda sonda lambda**: ora modellata sul tubo d'uscita del catalizzatore (`sonda_valle`). Controllare punto e lunghezza del cavo.
-- Staffa rigida tra catalizzatore e motore: citata in un forum, non modellata.
+- **Staffa del catalizzatore**: citata in un forum. Forma, posto e viti (due M8 sul basamento, una sul tubo) sono inventati per stare tra filtro olio e catalizzatore.
+- **Paracalore sotto il pavimento**: forma, lunghezza e quattro viti M6 su distanziali saldati al pianale sono un'ipotesi. Guardare da sotto quanto e' lungo.
 - **Dadi della flangia**: il manuale Fiat parla di un dado M10x1,25 a 40 Nm (pagina 2752513), qui sono tre M8.
 - Coppie: 25 Nm alla flangia e 20 Nm alla fascetta sono solo un ordine di grandezza.
 
 ## Non modellati
 
-Paracalore sotto il pavimento, staffa del catalizzatore. Nel gioco il silenziatore si toglie scendendo e attraversa l'assale: sull'auto va ruotato per sfilarlo.
+Paracalore del silenziatore. Nel gioco il silenziatore si toglie scendendo e attraversa l'assale: sull'auto va ruotato per sfilarlo.
 
 ## Fonti
 

@@ -81,7 +81,7 @@ Scheda unica: `docs/parti/sterzo.md`.
 
 | Componente | Stato |
 |---|---|
-| Pedale, servofreno, pompa, serbatoio e dadi | Fatto, 23 quote da verificare |
+| Pedale, servofreno con l'interno, tubo di depressione, pompa, serbatoio e dadi | Fatto, 30 quote da verificare |
 | Gruppo ABS, tubi rigidi, flessibili posteriori | Fatto, 6 quote da verificare |
 | Leva e cavi del freno a mano | Fatto, 8 quote da verificare |
 | Spurgo | Fatto: una ruota alla volta, con bottiglia |
@@ -97,6 +97,7 @@ Scheda unica: `docs/parti/impianto_freni.md`. Freni, sospensioni e sterzo sono c
 | Testata | Fatto: 14 schede, 47 quote da verificare |
 | Distribuzione | Fatto: 13 schede, 43 quote da verificare |
 | Accessori | Fatto: 17 schede, 38 quote da verificare. Due sonde lambda; fori filettati per i sensori |
+| Passaggi dell'olio | Fatto: fori veri dalla pompa alle camme, percorso ipotizzato; passo "Segui l'olio" |
 | Vista "Motore" | Fatto: gira davvero (cursore), trasparenza, 43 passi |
 
 Scheda unica: `docs/parti/motore.md`. Versione: 188A4.000 dal motore 2533529 (valvole con gambo da 5, cinghia larga 22), senza clima.
@@ -107,6 +108,7 @@ Scheda unica: `docs/parti/motore.md`. Versione: 188A4.000 dal motore 2533529 (va
 |---|---|
 | Frizione: disco, spingidisco, reggispinta, leva | Fatto: 5 schede, 21 quote da verificare |
 | Involucro, forcelle e comando | Fatto: 17 schede, 56 quote da verificare |
+| Scatti (sfere, molle, tappi), sede del sensore di velocita', anelli delle semiassi | Fatto: 5 schede, 17 quote da verificare |
 | Alberi, cinque marce, retro, sincronizzatori | Fatto: 20 schede, 60 quote da verificare |
 | Differenziale | Fatto: 8 schede, 20 quote da verificare |
 | Vista "Cambio" | Fatto: frizione, marce e differenziale funzionano; 51 passi |
@@ -142,10 +144,10 @@ Scheda unica: `docs/parti/raffreddamento.md`. In tutto 54 quote da verificare. V
 |---|---|
 | Tubo centrale con flessibile, silenziatore | Fatto: 2 schede |
 | Flangia, fascetta, gommini, ganci, dadi | Fatto: 5 schede |
-| Paracalore e viti | Fatto: 2 schede |
+| Paracalore del catalizzatore e del pavimento, staffa, viti | Fatto: 5 schede |
 | Vista "Scarico" | Fatto: gas in trasparenza, flessibile che si piega; 25 passi |
 
-Scheda unica: `docs/parti/scarico.md`. In tutto 35 quote da verificare.
+Scheda unica: `docs/parti/scarico.md`. In tutto 49 quote da verificare.
 
 ## Gruppo 12: alimentazione benzina
 
@@ -194,10 +196,12 @@ Scheda unica: `docs/parti/scocca.md`. In tutto 28 quote da verificare, e tutte l
 | Serratura con sicura, cavo di apertura | Fatto: 2 schede |
 | Parafanghi, longherine saldate, passaruota | Fatto: 3 schede |
 | Paraurti e griglia | Fatto: 2 schede |
+| Fari curvi, a filo di cofano e parafango | Fatto: scheda nel gruppo elettrico |
+| Fendinebbia con cornice, portatarga e targa | Fatto: 4 schede |
 | Viti M6, M8, T30, autofilettanti | Fatto: 4 schede |
-| Vista "Carrozz." | Fatto: serratura, sicura e asta funzionano; 18 passi |
+| Vista "Carrozz." | Fatto: serratura, sicura e asta funzionano; 22 passi |
 
-Scheda unica: `docs/parti/carrozzeria.md`. In tutto 48 quote da verificare. Numero e posto delle viti dai disegni Fiat, pesi dai cataloghi, superfici ipotizzate.
+Scheda unica: `docs/parti/carrozzeria.md`. In tutto 58 quote da verificare. Numero e posto delle viti dai disegni Fiat, pesi dai cataloghi, superfici ipotizzate.
 
 ## Gruppo 16: aria
 
@@ -255,13 +259,16 @@ Interni, resto della carrozzeria, diagnosi completa.
 - **Sonda lambda a valle**: messa sul tubo d'uscita del catalizzatore, prima della flangia. Il manuale Fiat la chiama "sul catalizzatore - 2" e non la nomina smontando il tubo centrale. Punto, inclinazione e posto della spina sono stimati. Cavo di catalogo da 210 mm, ma altri ricambi vanno da 200 a 480.
 - **Flangia del catalizzatore**: la pagina Fiat 2752513 parla di un dado M10x1,25 a 40 Nm; qui ci sono tre M8 a 25 Nm. Riletta due volte: nomina un dado solo. vedi 'Le cinque domande': il modello non e' stato cambiato. Guardare quanti sono e che chiave prendono, poi correggere.
 - **Vaschetta**: qui e' separata, ma molte 1.2 l'hanno attaccata al radiatore. Guardare per prima cosa: vedi 'Le cinque domande'. Indizio: nel disegno Fiat 1048A10 si vede un tappo rotondo davanti a destra, accanto alla traversa. Un proprietario di una 169 su FiatForum la mostra di fianco al radiatore (https://www.fiatforum.com/threads/oil-cap.489678/post-4614278). Posizioni, soglie della ventola e tubo di ferro sono stimati: elenco in `docs/parti/raffreddamento.md`.
-- **Carrozzeria**: superfici ipotizzate; servono foto di fronte e di fianco. Viti del paraurti in alto (3 o 4), viti e dadi del passaruota, lato dell'asta, sbalzo anteriore (700). I fari sono ancora squadrati e lasciano un vuoto sopra: rifarli con le foto. Elenco in `docs/parti/carrozzeria.md`.
+- **Carrozzeria**: superfici ipotizzate; servono foto di fronte e di fianco. Viti del paraurti in alto (3 o 4), viti e dadi del passaruota, lato dell'asta, sbalzo anteriore (700). Fari, fendinebbia e portatarga sono presi da due foto, in proporzione. I fendinebbia non hanno ancora cavi ne' circuito, e le viti del faro mancano. Elenco in `docs/parti/carrozzeria.md`.
 - **Scocca**: sagome di traverse, puntoni, supporto batteria e pianale tutte ipotizzate. Coppia delle M8 della traversa superiore: 24 o 40 Nm secondo la pagina del manuale Fiat. Elenco in `docs/parti/scocca.md`.
 - **Litri dell'impianto di raffreddamento**: qui 4,5 (forum), il manuale Fiat (2752378) dice 6,5. Controllare a quale versione si riferisce, poi correggere `liquido_impianto`.
-- **Scarico**: percorso, forma del silenziatore, numero dei prigionieri, lato e posizione dei gommini sono ipotesi. La traversa ha ora un arco per farlo passare. Staffa del catalizzatore non modellata. Elenco in `docs/parti/scarico.md`.
+- **Scarico**: percorso, forma del silenziatore, numero dei prigionieri, lato e posizione dei gommini sono ipotesi. La traversa ha ora un arco per farlo passare. Forma e viti della staffa del catalizzatore e del paracalore sotto il pavimento sono ipotesi. Elenco in `docs/parti/scarico.md`.
 - **Comandi**: la leva della frizione sul cambio ora guarda a sinistra (in avanti il cavo di catalogo non arrivava): controllare sull'auto. Quale dei due cavi marce sia il lungo e' un'ipotesi. Corsa del pedale 140 o 115 mm. Elenco in `docs/parti/comandi.md`.
 - **Paratia**: sta a z = 310 per ipotesi. Il pedale della frizione a fondo corsa ci arriva vicino.
 - **Cambio**: denti dedotti dai rapporti, disposizione interna, interassi e forma dei getti stimati. Elenco in `docs/parti/cambio.md`.
+- **Passaggi dell'olio**: percorso tipico, non Fiat (camme cave, salita attorno a una vite della testata). Serve un disegno o un basamento smontato.
+- **Scatti del cambio**: tre sfere sulle aste, ipotesi; potrebbero stare sull'albero di comando.
+- **Sensore di velocita'**: con ABS sul cambio c'e' un tappo (forum). Controllare vicino alla semiasse.
 - **Viti del volano**: nel modello M10 a 44 Nm; un utente di forum cita M8x22, 20 Nm + 90 gradi, per una 1.1 del 2005. Guardare la vite vera.
 - **Sterzo spostato per far posto al differenziale**: fissaggi della scatola dietro la cremagliera (prima davanti), traversa piu' stretta, pignone 60 mm piu' verso il centro. Controllare sull'auto da che parte sono i fissaggi.
 
@@ -272,7 +279,8 @@ Interni, resto della carrozzeria, diagnosi completa.
 - **Posizioni di sterzo e freni** (`game/dati/impianto.json`): volante, piantone, pedale, servofreno, ABS, leva, percorsi dei tubi. Tutte stimate finche' non ci sono motore e scocca.
 - Coppie senza fonte: viti della scatola, snodi interni, giunto, volante, dadi della pompa.
 - Ordine di spurgo da confermare.
-- Non modellati: sensore ABS posteriore, tubo di depressione, fascette dei tubi, interno del servofreno.
+- **Tubo di depressione**: percorso, lunghezza e punto sul collettore stimati.
+- Non modellati: sensore ABS posteriore, fascette dei tubi.
 
 - **Assale posteriore**: sagoma da foto, in proporzione al tamburo. Coppie di boccola e staffa non trovate: manuale d'officina.
 - Corsa posteriore a terra (molla 267 mm) calcolata da rigidita' e peso: misurarla.
@@ -294,7 +302,7 @@ Interni, resto della carrozzeria, diagnosi completa.
 - Guarnizione minima 2 mm: dato di un rivenditore, da confermare sul manuale.
 - Raggi di montaggio di pastiglie (101,5 mm) e pistoncino (98 mm) stimati: rivederli con il supporto.
 - Peso della pinza: 2,25 kg calcolati, 1,5-2,14 kg secondo i rivenditori. Pesarne una vera.
-- Non modellati: condotti interni dell'olio, cuffia del pistoncino che si allunga, cappuccio dello spurgo.
+- Non modellati (pinza): condotti interni, cuffia del pistoncino che si allunga, cappuccio dello spurgo.
 
 - Alcuni cataloghi elencano per la 169 anche un disco ventilato 240x20: dipende dalla versione, controllare dal telaio.
 
@@ -322,6 +330,7 @@ Il freno posteriore e' a tamburo.
 
 - Sistema proprio: origine sull'albero motore al supporto centrale, stessi assi dell'auto. `blender/motore.py` scrive `game/dati/motore.json` con posizioni e moti (lo lancia anche `test.sh`).
 - `Motore` (motore.gd) e `tests/motore.py`: stessi conti, cambiarli insieme.
+- I condotti dell'olio (`condotti_olio`) toccano molti pezzi: cambiandoli rigenerare basamento, testata, guarnizione, pompa olio, albero motore, albero a camme e semicuscinetti.
 - `test.sh` ora dura circa mezz'ora (un processo per file di test, altrimenti la memoria non basta); il solo motore: `pytest tests/test_motore.py`, 3 minuti.
 - `foto.sh` accetta `--cursore=N` (giri, da 0 a 2) nella vista Motore. E' lento: da 1 a 5 minuti dopo molti passi.
 
@@ -347,6 +356,9 @@ Il freno posteriore e' a tamburo.
 - Coordinate dell'auto. `blender/carrozzeria.py` scrive `game/dati/carrozzeria.json` (sedi e moti); `Carrozzeria` (carrozzeria.gd) e `tests/carrozzeria.py`: stessi conti, cambiarli insieme.
 - `traversa_superiore_ant` e `traversa_rinforzo_ant` usano posizioni di `carrozzeria.py`: rigenerarle se cambiano serratura, griglia o viti del paraurti.
 - Fa parte di `vicini()` in `tests/elettrico.py`, a cofano chiuso.
+- Il faro (`griglia_faro`) nasce dai bordi di cofano, parafango e paraurti: cambiando il muso rigenerare `faro_ant` e ristendere i cavi.
+- `piastra(contorno, p, x, y, sp)` estrude lungo x per y: con destra e su va all'INDIETRO.
+- Prove di alcune viste sole: `godot --headless --path game -s res://test/solo_gruppi.gd -- motore scarico cambio impianto_freni carrozzeria`.
 - Il manuale su `4cardata.info` ha dati anche nei disegni, che WebFetch non legge: aprire la pagina nel browser e guardarla.
 - Prove veloci: `pytest tests/test_carrozzeria.py` (mezzo minuto) e `solo_carrozzeria.gd` (20 secondi).
 

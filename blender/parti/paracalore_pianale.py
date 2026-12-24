@@ -12,6 +12,7 @@ ID = "paracalore_pianale"
 def crea(variante="nuovo"):
     q = quote(ID)
     s, m = q["spessore"], q["larghezza"] / 2
+    m -= s * 0.93981                                # la quota e' esterna: si toglie la lamiera inclinata del bordo
     z0, z1 = SCUDO_Z
     # Sezione (y, su) della faccia bassa: piana al centro, bordi verso il tubo.
     f = SU_SCUDO - s

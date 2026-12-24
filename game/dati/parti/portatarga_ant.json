@@ -1,0 +1,42 @@
+{
+  "id": "portatarga_ant",
+  "nome": "Portatarga anteriore",
+  "gruppo": "carrozzeria",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "polipropilene", "densita_kg_m3": 920},
+  "quote": {
+    "larghezza": {"valore": 372.0, "unita": "mm", "stato": "stimato", "nota": "Poco più della targa. Da misurare."},
+    "altezza": {"valore": 120.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "spessore": {"valore": 4.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Intero", "modello": "res://modelli/portatarga_ant_nuovo.glb"},
+    "crepato": {"etichetta": "Crepato", "modello": "res://modelli/portatarga_ant_crepato.glb"}
+  },
+  "ispezione": {
+    "invito": "Premi la targa agli angoli: non deve battere.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Una cornice di plastica tra targa e paraurti: tiene la targa piana e non fa grattare la vernice"},
+    "crepato": {"esito": 1, "testo": "Crepa accanto a una vite: la targa vibra e può perdersi. Costa pochissimo, si cambia"}
+  },
+  "mostra": [
+    ["Larghezza", "larghezza"],
+    ["Altezza", "altezza"]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "foto_fronte": "https://commons.wikimedia.org/wiki/File:Fiat_Panda,_second_generation_(169).jpg",
+    "foto_tre_quarti": "https://commons.wikimedia.org/wiki/File:Fiat_Panda_front_20070926.jpg"
+  }
+}

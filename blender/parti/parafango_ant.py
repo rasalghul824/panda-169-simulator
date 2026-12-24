@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
-from carrozzeria import A, ARCO_R, ARCO_SU, DX, F_Z1, GIU, IND, MONTANTE_Z, QF, SOTTO, SPESSO, TAGLIO, TINTA, VITI_P, Y_CANALE, Z_UNIONE, asta, bordo, fianco, finito, fondi, foro, genera, guscio, lastra, lin, meno, pelle_parafango, quote, rett, scatola  # noqa: E402
+from carrozzeria import A, ARCO_R, ARCO_SU, DX, F_Z1, GIU, IND, MONTANTE_Z, QF, SOTTO, SPESSO, SU, TAGLIO, TINTA, VITI_P, Y_CANALE, Z_UNIONE, alto_paraurti, asta, bordo, fianco, finito, fondi, foro, genera, guscio, lastra, lin, meno, pelle_parafango, piastra, quote, rett, scatola  # noqa: E402
 
 ID = "parafango_ant"
 
@@ -12,6 +12,9 @@ def crea(variante="nuovo"):
     corpo = pelle_parafango((230.0, 420.0, 16.0, 55.0) if variante != "nuovo" else None)
     # Arco della ruota e parte che spetta al paraurti.
     meno(corpo, [asta(A(ARCO_SU, 30, 0), A(ARCO_SU, 200, 0), ARCO_R, 160, 0.1), scatola(-200, TAGLIO, 30, 200, -700, 0, 0)])
+    # Davanti il taglio sale: li' il bordo del paraurti arriva sotto il faro.
+    salita = [(alto_paraurti(None, z) + 1.5, z) for z in lin(-520.0, -400.0, 25)]
+    meno(corpo, [piastra([(300.0, -520.0), *salita, (300.0, -400.0)], (0, 30, 0), SU, IND, 170, 0)])
     meno(corpo, [lastra(rett(47.0, 600.0, -120.0, Y_CANALE - 1.4), -30, 40)])       # via il canale dove lavora la cerniera
     import math
     a0, a1 = math.asin((TAGLIO + 0.3 - ARCO_SU) / ARCO_R), math.pi - math.asin((SOTTO - ARCO_SU) / ARCO_R)

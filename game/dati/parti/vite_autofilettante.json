@@ -3,7 +3,7 @@
   "nome": "Vite autofilettante",
   "gruppo": "carrozzeria",
   "veicolo": "Fiat Panda (169) 1.2 8v",
-  "quantita_per_auto": 14,
+  "quantita_per_auto": 26,
   "codici": {
     "oem": [],
     "equivalenti": []
@@ -61,7 +61,7 @@
     "azione": "Ispeziona",
     "nuova": {
       "esito": 0,
-      "testo": "Quattordici: cinque per passaruota, quattro per la griglia. Poca coppia: prende nella plastica o nella lamiera"
+      "testo": "Ventisei: cinque per passaruota, quattro per la griglia, cinque per fendinebbia, due per la targa. Poca coppia: prende nella plastica o nella lamiera"
     }
   },
   "mostra": [

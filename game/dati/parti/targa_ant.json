@@ -1,0 +1,41 @@
+{
+  "id": "targa_ant",
+  "nome": "Targa anteriore",
+  "gruppo": "carrozzeria",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "alluminio", "densita_kg_m3": 2700},
+  "quote": {
+    "larghezza": {"valore": 360.0, "unita": "mm", "stato": "catalogo", "nota": "Regolamento del Codice della strada, articolo 258.", "fonte": "art_258"},
+    "altezza": {"valore": 110.0, "unita": "mm", "stato": "catalogo", "nota": "Come sopra. Quella dietro è lunga 520.", "fonte": "art_258"},
+    "spessore": {"valore": 1.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Leggibile", "modello": "res://modelli/targa_ant_nuova.glb"},
+    "piegata": {"etichetta": "Piegata", "modello": "res://modelli/targa_ant_piegata.glb"}
+  },
+  "ispezione": {
+    "invito": "Pulita, dritta e ben avvitata?",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Davanti 360 x 110, dietro 520 x 110. Deve essere pulita e leggibile. La sigla qui è inventata"},
+    "piegata": {"esito": 1, "testo": "Raddrizzala a mano su un piano. Se si perde o non si legge più: denuncia e reimmatricolazione, non se ne può fare una copia da soli"}
+  },
+  "mostra": [
+    ["Larghezza", "larghezza"],
+    ["Altezza", "altezza"]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "art_258": "https://www.motorimagazine.it/regolamento-codice-della-strada/articolo-258/"
+  }
+}

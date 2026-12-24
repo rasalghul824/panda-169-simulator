@@ -107,6 +107,14 @@ Gruppi **Blocco**, **Testata**, **Distrib.** e **Accessori**; vista **Insieme > 
 - Il tenditore sta dove una cinghia di 1032 mm e' tesa: e' calcolato, non scelto. La cinghia corre coi suoi denti.
 - Rapporto di compressione misurato sul modello: 9,9 (i cataloghi danno 9,5, 9,8 o 10,6).
 
+## Il giro dell'olio
+
+Pescante, pompa, filtro, canale lungo il basamento, cinque salite ai supporti di banco, fori obliqui nell'albero verso le bielle, salita alla testata, alberi a camme cavo con un foro per appoggio, ritorno in coppa. Sono **fori veri**, tolti da basamento, testata, guarnizione, pompa, albero motore, semicuscinetti e albero a camme. Nella vista Motore il passo "Segui l'olio" fa scorrere le gocce.
+**Il percorso e' ipotizzato**: e' lo schema tipico di questi motori, non un disegno Fiat. In particolare: albero a camme cavo, olio che sale attorno alla vite centrale posteriore della testata, posto e diametro del canale. Il pressostato K30 ora si affaccia sul condotto.
+Numeri in `OLIO` e `condotti_olio` (`blender/motore.py`); i condotti si uniscono prima e si tolgono in una volta sola col risolutore MANIFOLD, perche' EXACT apriva il basamento.
+
+![Il giro dell'olio](../img/motore_olio.png)
+
 ## Scelte di modellazione
 
 - `blender/motore.py`: sistema del motore, posizioni e moti. Scrive `game/dati/motore.json`, unica copia per test e gioco: **non modificarlo a mano**.
@@ -142,7 +150,7 @@ Solidi chiusi, quote, cilindrata e compressione, **nessun contatto tra i 213 pez
 
 ## Non modellati
 
-Passaggi dell'olio, cablaggi, dime di fasatura, supporto sul cambio, fissaggi di bobina, avviamento e termostato, chiavetta dell'ingranaggio.
+Valvola di sovrapressione della pompa e by-pass del filtro, cablaggi, dime di fasatura, supporto sul cambio, fissaggi di bobina, avviamento e termostato, chiavetta dell'ingranaggio.
 
 ## Fonti
 

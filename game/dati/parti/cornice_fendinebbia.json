@@ -1,0 +1,46 @@
+{
+  "id": "cornice_fendinebbia",
+  "nome": "Cornice del fendinebbia",
+  "gruppo": "carrozzeria",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "lato": "destro; il sinistro e' lo specchio",
+  "codici": {
+    "oem": ["735357172"],
+    "equivalenti": ["tappo senza foro 735390884"]
+  },
+  "materiale": {"nome": "polipropilene", "densita_kg_m3": 920},
+  "quote": {
+    "larghezza": {"valore": 228.0, "unita": "mm", "stato": "da_foto", "nota": "In proporzione alla targa.", "fonte": "foto_tre_quarti"},
+    "altezza": {"valore": 88.0, "unita": "mm", "stato": "da_foto", "nota": "In proporzione alla targa.", "fonte": "foto_tre_quarti"},
+    "spessore": {"valore": 2.5, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Intera", "modello": "res://modelli/cornice_fendinebbia_nuova.glb"},
+    "rotta": {"etichetta": "Lamella rotta", "modello": "res://modelli/cornice_fendinebbia_rotta.glb"}
+  },
+  "ispezione": {
+    "invito": "Tira piano gli angoli: deve stare ferma.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Tre viti da davanti e viene via col faretto attaccato: la lampada si cambia senza togliere il paraurti. Senza fendinebbia al suo posto c'è un tappo chiuso"},
+    "rotta": {"esito": 1, "testo": "Una lamella è saltata: solo estetica, ma da lì entrano i sassi. È un ricambio da pochi euro, destra e sinistra diverse"}
+  },
+  "mostra": [
+    ["Larghezza", "larghezza"],
+    ["Altezza", "altezza"]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "foto_fronte": "https://commons.wikimedia.org/wiki/File:Fiat_Panda,_second_generation_(169).jpg",
+    "foto_tre_quarti": "https://commons.wikimedia.org/wiki/File:Fiat_Panda_front_20070926.jpg",
+    "elearn": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752979",
+    "ricambio": "https://www.ebay.de/itm/252433149487",
+    "tappo": "https://www.ebay.de/itm/396783755741"
+  }
+}

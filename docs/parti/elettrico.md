@@ -119,7 +119,7 @@ Solidi chiusi, quote, quantità; **nessun contatto tra cavi, pezzi nuovi e tutto
 
 ## Non modellati
 
-Frecce laterali, luci targa, fendinebbia, alzacristalli, chiusura centralizzata, lunotto, motorino del tergilunotto, radio, airbag, presa diagnosi, fermagli dei cavi, molletta e cappuccio della H4.
+Frecce laterali, luci targa, cavi e circuito dei fendinebbia (i faretti sono nella vista Carrozzeria), viti del faro, alzacristalli, chiusura centralizzata, lunotto, motorino del tergilunotto, radio, airbag, presa diagnosi, fermagli dei cavi, molletta e cappuccio della H4.
 
 ## Fonti
 

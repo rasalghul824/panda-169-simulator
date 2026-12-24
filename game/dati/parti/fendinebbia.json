@@ -1,0 +1,44 @@
+{
+  "id": "fendinebbia",
+  "nome": "Fendinebbia",
+  "gruppo": "carrozzeria",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "lato": "destro; il sinistro e' lo specchio",
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "plastica e vetro", "densita_kg_m3": 1500},
+  "quote": {
+    "diametro": {"valore": 70.0, "unita": "mm", "stato": "da_foto", "nota": "In proporzione alla targa e al paraurti. Più o meno 8 mm.", "fonte": "foto_tre_quarti"},
+    "profondita": {"valore": 62.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "interasse_orecchie": {"valore": 92.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/fendinebbia_nuovo.glb"},
+    "rotto": {"etichetta": "Vetro rotto", "modello": "res://modelli/fendinebbia_rotto.glb"}
+  },
+  "ispezione": {
+    "invito": "Sta in basso: guarda se il vetro è scheggiato.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Vetro pulito e lampada H1 o H11 secondo il ricambio: leggi l'attacco prima di comprarla. La spina è F15 a sinistra, F16 a destra"},
+    "rotto": {"esito": 1, "testo": "Un sasso: entra acqua e il riflettore diventa nero. Si cambia il faretto intero. Se fa la condensa ma è sano, spesso è solo il cappuccio dietro"}
+  },
+  "mostra": [
+    ["Diametro", "diametro"],
+    ["Profondità", "profondita"]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "foto_fronte": "https://commons.wikimedia.org/wiki/File:Fiat_Panda,_second_generation_(169).jpg",
+    "foto_tre_quarti": "https://commons.wikimedia.org/wiki/File:Fiat_Panda_front_20070926.jpg",
+    "elearn": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752979"
+  }
+}

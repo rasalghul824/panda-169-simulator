@@ -114,7 +114,7 @@ def auto(u, y, z):
 
 
 def test_fori_aperti_dove_serve():
-    """Acqua, aria e pallina passano; olio e detonazione sono fori ciechi, e dietro resta ghisa prima della camicia d'acqua."""
+    """Acqua, aria e pallina passano; il pressostato si affaccia sul condotto dell'olio; quello della detonazione e' un foro cieco, e dietro resta ghisa prima della camicia d'acqua."""
     v = np.array([-0.94, 0, 0.34]) / np.hypot(0.94, 0.34)
     k36 = np.array([-251.6, -191.0, 38.0]) + P["motore"] + v * 7
     assert (cilindro(k36, v, -20, 1, 4.1) ^ vicini()["motore termostato"]).volume() < 0.5, "il bulbo arriva nell'acqua"
@@ -122,9 +122,10 @@ def test_fori_aperti_dove_serve():
     assert (cilindro(k43, [-1, 0, 0], -30, 1, 5.5) ^ vicini()["motore collettore_aspirazione"]).volume() < 0.5, "il becco arriva nel polmone"
     i20 = np.array([4.0, -438.0, -54.0]) + P["motore"]
     assert (cilindro(i20, [0, 0, -1], -15, 1, 4) ^ vicini()["cambio scatola_cambio"]).volume() < 0.5, "la pallina sporge nel cambio"
-    for y, fondo in ((39, 12.6), (-122, 15.3)):
-        muro = cilindro(auto(142, y, 71), [0, 0, 1], -fondo - 3.5, -fondo, 6)
-        assert (muro ^ vicini()["motore blocco_motore"]).volume() == pytest.approx(muro.volume(), rel=0.01), "restano almeno 3,5 mm di ghisa"
+    blocco = vicini()["motore blocco_motore"]
+    muro = cilindro(auto(142, -122, 71), [0, 0, 1], -18.8, -15.3, 6)
+    assert (muro ^ blocco).volume() == pytest.approx(muro.volume(), rel=0.01), "restano almeno 3,5 mm di ghisa"
+    assert (cilindro(auto(142, 39, 71), [0, 0, 1], -14.5, -9, 1.5) ^ blocco).volume() < 0.5, "il pressostato sente l'olio del canale"
 
 
 def test_aria_del_minimo(tutto):
