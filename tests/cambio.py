@@ -62,6 +62,14 @@ def flessione(r, corsa):
     return corsa * (f["fulcro"] - r) / (f["fulcro"] - f["punte"])
 
 
+def alzata_sfera(corsa):
+    """Quanto sale la sfera di scatto con l'asta spostata di `corsa`: rotola sul bordo della gola, poi sul tondo, poi ricade nella gola accanto."""
+    r, h, passo = MOTI["scatto"]["sfera"], MOTI["scatto"]["gola"], MOTI["corsa"]
+    x = abs(corsa - passo * round(corsa / passo))
+    bordo = np.sqrt(r * r - (r - h) ** 2)
+    return h - r + np.sqrt(r * r - (bordo - x) ** 2) if x < bordo else h
+
+
 class Stato:
     def __init__(self, marcia="", innesto=1.0, primario=0.0, sec=0.0, pedale=0.0, volano=None, ruote=None):
         self.marcia, self.innesto, self.primario, self.pedale = marcia, innesto if marcia else 0.0, primario, pedale
@@ -114,6 +122,13 @@ def dove(nome, st, materiale=None):
     if i == "ingranaggio_retro":
         g = -st.primario * MOTI["retro"][0] / MOTI["retro"][1] if st.marcia == "R" else 0.0
         return T([0, st.rinvio(), 0]) @ orario(g, *RINVIO) @ m
+    if i in ("sfera_scatto", "molla_scatto"):   # la molla si accorcia tra sfera e grano
+        su = alzata_sfera(st.asta[nome.split()[1]])
+        k = np.eye(4)
+        k[1, 1] = 1 - su / MOTI["scatto"]["molla"]
+        return T([0, 0, su]) @ m if i == "sfera_scatto" else m @ k
+    if i == "anello_semiasse":
+        return orario(st.ruote[int(nome[-1])], *DIFF) @ m
     if i == "leva_retro":
         z, s = MOTI["fulcro"]
         a = MOTI["braccio_asta"]

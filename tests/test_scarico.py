@@ -186,3 +186,30 @@ def test_silenziatore_bucato():
     nuovo, bucato = (solidi(S[SIL], v)["guscio"].volume for v in ("nuovo", "bucato"))
     assert 500 < nuovo - bucato < 4000
     assert X.pezzi(SIL)["interno"].volume > 5e4
+
+
+def test_staffa_del_catalizzatore(fermo, motore):
+    """Appoggia sul basamento e sul tubo; le tre viti sono in presa; non tocca il tubo d'uscita, che scotta."""
+    staffa = fermo["staffa_catalizzatore acciaio"]
+    blocco = motore["blocco_motore"]
+    cat = [m for k, m in motore.items() if k.startswith("collettore_scarico")][0]
+    assert tocca(staffa, blocco, 0, 0, 0.15) > 20 and tocca(staffa, cat, 0, -0.15, 0) > 10
+    for k in range(2):
+        vite = fermo[f"vite_staffa_scarico basamento {k} zinco"]
+        assert tocca(vite, blocco, 0, 0, -0.4) > 1 and tocca(vite, staffa, 0, 0, 0.2) > 5
+    vite = fermo["vite_staffa_scarico tubo zinco"]
+    assert tocca(vite, cat, 0, 0.4, 0) > 1 and tocca(vite, staffa, 0, -0.2, 0) > 5
+
+
+def test_paracalore_sotto_il_pavimento(fermo):
+    """Avvitato ai quattro distanziali del pianale, sopra il tubo, con aria da tutte e due le parti."""
+    import scocca as K
+    scudo, piano = fermo["paracalore_pianale alluminio"], K.montati()["pianale"]
+    tubo = fermo[TUBO + " tubo"]
+    assert tocca(scudo, piano, 0, 0, 0) < 0.5 and tocca(scudo, piano, -0.15, 0, 0) > 20
+    for k in range(4):
+        vite = fermo[f"scudo vite {k} zinco"]
+        assert tocca(vite, piano, 0.4, 0, 0) > 0.5 and tocca(vite, scudo, -0.2, 0, 0) > 2
+    assert tocca(scudo, tubo, 25, 0, 0) == 0, "almeno 25 mm d'aria sul tubo"
+    a, b = np.array(scudo.bounding_box()), np.array(tubo.bounding_box())
+    assert a[1] < b[1] and a[4] > b[1] + 2 * 21, "copre tutto il tubo"

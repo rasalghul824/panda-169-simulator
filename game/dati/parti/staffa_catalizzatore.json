@@ -1,0 +1,38 @@
+{
+  "id": "staffa_catalizzatore",
+  "nome": "Staffa del catalizzatore",
+  "gruppo": "scarico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "spessore": {"valore": 4.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "larghezza": {"valore": 56.0, "unita": "mm", "stato": "stimato", "nota": "Altezza della piastra sul basamento. Da misurare."},
+    "diametro_fori": {"valore": 8.6, "unita": "mm", "stato": "stimato", "nota": "Foro liscio per M8."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Intera", "modello": "res://modelli/staffa_catalizzatore_nuova.glb"},
+    "crepata": {"etichetta": "Crepata", "modello": "res://modelli/staffa_catalizzatore_crepata.glb"}
+  },
+  "ispezione": {
+    "invito": "Motore freddo: prendi il catalizzatore e scuotilo piano.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Tiene il catalizzatore fermo rispetto al motore: senza, il peso e le vibrazioni finirebbero tutti sul collettore"},
+    "crepata": {"esito": 2, "testo": "Crepa nella piega: il collettore lavora a sbalzo e prima o poi si crepa anche lui. Si cambia la staffa e si guardano le saldature del collettore"}
+  },
+  "mostra": [
+    ["Spessore", "spessore"]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {}
+}

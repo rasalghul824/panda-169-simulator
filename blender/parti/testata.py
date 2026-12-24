@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
-from motore import ACCIAIO_SCURO, ALTO_TESTA, ASSE_CAMME, AV, BRONZO, CAMME, CANDELA_VERSO, CILINDRI, CIMA_ASP, DADI_COLLETTORE, DX, GETTO, IND, LAVORATO, LineString, P, PORTO, QC, QP, QVA, QVS, RIENTRO, SCARICHI, SEDE_VITE_CAMME, SEDE_VITE_TESTA, SOTTO_TESTA, SU, SUPPORTI_CAMME, SX, VALVOLE, VITI_ASPIRAZIONE, VITI_CARTER, VITI_COPERCHIO, VITI_TESTA, candela, cil, dipingi, filettato, fondi, giro, meno, passante, pezzo, piano, prigioniero, scatola, tubo_cavo, unisci  # noqa: E402
+from motore import ACCIAIO_SCURO, ALTO_TESTA, ASSE_CAMME, AV, BRONZO, CAMME, CANDELA_VERSO, CILINDRI, CIMA_ASP, DADI_COLLETTORE, DX, GETTO, IND, LAVORATO, LineString, P, PORTO, QC, QP, QVA, QVS, RIENTRO, SCARICHI, SEDE_VITE_CAMME, SEDE_VITE_TESTA, SOTTO_TESTA, SU, SUPPORTI_CAMME, SX, VALVOLE, VITI_ASPIRAZIONE, VITI_CARTER, VITI_COPERCHIO, VITI_TESTA, candela, cil, corona_olio, dipingi, filettato, fondi, fora_olio, giro, meno, passante, pezzo, piano, prigioniero, scatola, tubo_cavo, unisci  # noqa: E402
 from minuteria import genera, quote  # noqa: E402
 
 ID = "testata"
@@ -53,6 +53,7 @@ def crea(variante="nuova"):
         for y in CILINDRI[:2]:
             vuoti.append(piano(LineString([(d * 0.9, y + a) for a, d in crepa]).buffer(0.35), S + 5, S + q["profondita_camera"] + 1.4, 0))
     meno(o, vuoti)
+    fora_olio(o, ID, corona_olio(S - 5, S + 50))
     perni = [prigioniero(P(u, y, -73), AV, 4.0, 1.25, 11, 21) for u, y in DADI_COLLETTORE]
     camera = lambda c, n: S + 0.5 < c[0] < S + 11 and abs(c[2]) < 24.3 and min(abs(c[1] - y) for y in CILINDRI) < 35  # noqa: E731
     piani = lambda c, n: c[0] < S + 0.05 or c[0] > ALTO_TESTA - 0.05 or (abs(n[1]) < 0.2 and c[0] > S + 60 and abs(math.hypot(c[0] - ASSE_CAMME, c[2]) - QC["diametro_supporti"] / 2) < 0.1)  # noqa: E731

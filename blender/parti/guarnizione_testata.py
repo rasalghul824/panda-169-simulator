@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
-from motore import CILINDRI, PIANO, Point, Polygon, SOTTO_TESTA, VITI_TESTA, box, dipingi, pezzo, piano, unary_union  # noqa: E402
+from motore import CILINDRI, PIANO, Point, Polygon, R_VITE_OLIO, SOTTO_TESTA, VITE_OLIO, VITI_TESTA, box, dipingi, pezzo, piano, unary_union  # noqa: E402
 from minuteria import genera, quote  # noqa: E402
 
 ID = "guarnizione_testata"
@@ -12,7 +12,7 @@ ID = "guarnizione_testata"
 
 def crea(variante="nuova"):
     q = quote(ID)
-    fori = [Point(0, y).buffer(q["diametro_foro"] / 2, 48) for y in CILINDRI] + [Point(z, y).buffer(5.2, 16) for y, z in VITI_TESTA] + [Point(z, y).buffer(3.6, 12) for y in CILINDRI for z in (-46.0, 46.0)]
+    fori = [Point(0, y).buffer(q["diametro_foro"] / 2, 48) for y in CILINDRI] + [Point(z, y).buffer(R_VITE_OLIO if (y, z) == VITE_OLIO else 5.2, 16) for y, z in VITI_TESTA] + [Point(z, y).buffer(3.6, 12) for y in CILINDRI for z in (-46.0, 46.0)]
     foglio = box(-q["larghezza"] / 2, -q["lunghezza"] / 2, q["larghezza"] / 2, q["lunghezza"] / 2).buffer(-6).buffer(6)
     if variante != "nuova":
         fori.append(Polygon([(-5, 74), (3, 73), (6, 84), (-3, 83)]))

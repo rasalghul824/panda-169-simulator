@@ -1,0 +1,39 @@
+{
+  "id": "molla_scatto",
+  "nome": "Molla di scatto",
+  "gruppo": "cambio",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 3,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "acciaio per molle", "densita_kg_m3": 7850},
+  "quote": {
+    "lunghezza": {"valore": 25.4, "unita": "mm", "stato": "stimato", "nota": "Montata, in folle. Da misurare."},
+    "diametro_esterno": {"valore": 5.2, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_filo": {"valore": 0.8, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "spire": {"valore": 11, "unita": "n", "stato": "stimato", "nota": "Da contare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/molla_scatto_nuova.glb"},
+    "rotta": {"etichetta": "Rotta", "modello": "res://modelli/molla_scatto_rotta.glb"}
+  },
+  "ispezione": {
+    "invito": "Confrontala con le altre due: devono essere lunghe uguali.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Spire uguali e capi dritti. Spinge la sfera contro l'asta: più è dura, più secca è la cambiata"},
+    "rotta": {"esito": 2, "testo": "Spezzata: la leva balla e quella coppia di marce salta fuori sulle buche. Cerca il pezzo che manca prima di richiudere"}
+  },
+  "mostra": [
+    ["Lunghezza montata", "lunghezza"],
+    ["Diametro", "diametro_esterno"],
+    ["Spire", "spire"]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "capo contro il tappo, spire verso -Y",
+    "asse_godot": "+Y"
+  },
+  "fonti": {}
+}

@@ -1,0 +1,39 @@
+{
+  "id": "anello_semiasse",
+  "nome": "Anello elastico della semiasse",
+  "gruppo": "cambio",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "acciaio per molle", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_filo": {"valore": 2.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_esterno": {"valore": 29.6, "unita": "mm", "stato": "stimato", "nota": "Aperto. Più largo del millerighe del planetario, che è 28,2. Da misurare."},
+    "apertura": {"valore": 5.0, "unita": "mm", "stato": "stimato", "nota": "Taglio che gli permette di stringersi. Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/anello_semiasse_nuovo.glb"},
+    "storto": {"etichetta": "Storto", "modello": "res://modelli/anello_semiasse_storto.glb"}
+  },
+  "ispezione": {
+    "invito": "Semiasse sul banco: l'anello deve muoversi libero nella sua gola.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Sta nella gola in punta alla semiasse e si allarga dietro il planetario: lo scatto che senti spingendo è lui. Uno nuovo per ogni smontaggio"},
+    "storto": {"esito": 2, "testo": "Deformato da uno strappo: non si allarga più. La semiasse può sfilarsi in curva e svuotare il cambio dell'olio. Si butta"}
+  },
+  "mostra": [
+    ["Diametro", "diametro_esterno"],
+    ["Filo", "diametro_filo"]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "centro dell'anello, asse della semiasse",
+    "asse_godot": "+Y"
+  },
+  "fonti": {
+    "fiatforum": "https://www.fiatforum.com/threads/driveshaft-circlip.447864"
+  }
+}

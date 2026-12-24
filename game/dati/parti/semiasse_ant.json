@@ -22,6 +22,7 @@
     "denti_cambio": {"valore": 22, "unita": "", "stato": "catalogo", "fonte": "autodoc_504"},
     "lunghezza_codolo_cambio": {"valore": 60.0, "unita": "mm", "stato": "stimato", "nota": "Tratto scanalato dentro il differenziale. Da misurare."},
     "diametro_collo_cambio": {"valore": 36.0, "unita": "mm", "stato": "da_confermare", "fonte": "paraolio", "nota": "Dal paraolio 36x54x10 di 500 e Punto con lo stesso cambio."},
+    "gola_anello": {"valore": 2.9, "unita": "mm", "stato": "stimato", "nota": "Dalla punta lato cambio al centro della gola dell'anello elastico. Da misurare."},
     "lunghezza_cuffia_ruota": {"valore": 95.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
     "centro_giunto_ruota": {"valore": 45.0, "unita": "mm", "stato": "stimato", "nota": "Dallo spallamento al centro delle sfere. Interno dei giunti non modellato."}
   },

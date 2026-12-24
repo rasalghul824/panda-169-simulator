@@ -20,7 +20,7 @@ Q = {i: {k: v["valore"] for k, v in d["quote"].items()} for i, d in S.items()}
 R, T = trimesh.transformations.rotation_matrix, trimesh.transformations.translation_matrix
 MOTORE = P["motore"]
 DONDOLIO = 2.0                      # gradi: quanto il motore gira sui supporti dando gas
-CON_MOTORE = ("guarnizione_scarico", "paracalore_scarico", "vite_paracalore", "dado_scarico flangia")
+CON_MOTORE = ("guarnizione_scarico", "paracalore_scarico", "vite_paracalore", "dado_scarico flangia", "staffa_catalizzatore", "vite_staffa_scarico")
 
 
 def dondola(gradi):

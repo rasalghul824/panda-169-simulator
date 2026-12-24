@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
-from motore import AV, CILINDRI, DX, FILTRO, FILTRO_VERSO, FONDO, GHISA, GIU, IND, INGRESSO_POMPA, K30, K50, LAVORATO, MEZZO_BLOCCO, P, PASSO_CIL, PIANO, Point, Polygon, SEDE_VITE_BANCO, SEDE_VITE_TESTA, SU, SX, TENDITORE, VITI_BANCO, VITI_CAMPANA, VITI_CARTER, VITI_COPPA, VITI_POMPA_ACQUA, VITI_POMPA_OLIO, VITI_SUPPORTO, VITI_TESTA, VITE_TUBO_ACQUA, box, cil, dipingi, fetta, filettato, fondi, foro, giro, meno, parete, passante, pezzo, piano, scatola, sottrai, unary_union, unisci  # noqa: E402
+from motore import AV, CANALE, CILINDRI, DX, FACCIA_STAFFA, FILTRO, FILTRO_VERSO, FONDO, GHISA, GIU, IND, INGRESSO_POMPA, K30, K50, LAVORATO, MEZZO_BLOCCO, P, PASSO_CIL, PIANO, Point, Polygon, SEDE_VITE_BANCO, SEDE_VITE_TESTA, SU, SX, TENDITORE, VITI_BANCO, VITI_CAMPANA, VITI_CARTER, VITI_COPPA, VITI_POMPA_ACQUA, VITI_POMPA_OLIO, VITI_STAFFA_BLOCCO, VITI_SUPPORTO, VITI_TESTA, VITE_TUBO_ACQUA, box, cil, corona_olio, dipingi, fetta, filettato, fondi, fora_olio, foro, giro, meno, parete, passante, pezzo, piano, scatola, sottrai, unary_union, unisci  # noqa: E402
 from minuteria import FASE, filetto, genera, quote  # noqa: E402
 
 ID = "blocco_motore"
@@ -38,6 +38,11 @@ def crea(variante="nuovo"):
     # Borchie dei sensori di pressione olio e detonazione: il muro da solo e' 11 mm, poi c'e' l'acqua.
     for p in (K30, K50):
         fondi(corpo, cil(p, IND, -12, 0, 14.5, 48, 0.6))
+    # Due borchie per la staffa del catalizzatore.
+    for p in VITI_STAFFA_BLOCCO:
+        fondi(corpo, cil(P(-p.x, p.y, FACCIA_STAFFA), IND, 0, 14, 10.5, 32, 0.6))
+    # Condotto dell'olio dalla pompa al filtro: corre in una costola sul davanti.
+    fondi(corpo, fetta(Point(20, -92).buffer(8.5, 24).union(box(11.5, -92, 28.5, -80)), 74, 163, 1.0))
     # Attacco filettato del filtro.
     f = quote("filtro_olio")
     rf, pf = f["diametro_filetto"] / 2, f["passo_filetto"]
@@ -67,13 +72,17 @@ def crea(variante="nuovo"):
     fori += [cil(P(TENDITORE.x * -1, 0, TENDITORE.z), DX, 157, 180, 4.05, 32, 0.1), cil(P(10, -160, -120), IND, 0, 50, 4.6, 24, 0.1)]
     fori += [filettato("vite_campana", P(u, -186, z), SX, 17, 46, 2) for u, z in VITI_CAMPANA]
     fori.append(filettato("vite_tubo_acqua", V + AV * 2.05, AV, 1, 19, 2))
+    fori += [filettato("vite_staffa_scarico", p, AV, 1, 16.5, 2) for p in VITI_STAFFA_BLOCCO]
     fori += [foro(quote("pressostato_olio"), K30, IND, 11.5, 0), foro(quote("sensore_detonazione"), K50, IND, 14.5, 0)]
     meno(corpo, fori)
+    # Passaggi dell'olio: forati per ultimi, cosi' attraversano tutto il getto.
+    fora_olio(corpo, ID, corona_olio(PIANO - 14, PIANO + 4))
     # Tappi della camicia, dietro.
     tappi = []
     for k, y in enumerate((-78.0, 0.0, 78.0)):
         sottrai(corpo, cil(P(145, y, m - 2), IND, 0, 10, 15.05, 48, 0.1))
         tappi.append(giro([(0, 0.05), (15, 0.05), (15, 3), (13, 3), (12, 1.5), (0, 1.5)], P(145, y, m - 2), IND, 48))
+    tappi.append(cil(P(-CANALE.x, 0, CANALE.z), SX, MEZZO_BLOCCO - 6, MEZZO_BLOCCO - 0.5, 4.45, 24, 0.3))      # chiude il canale dell'olio dietro
     canna = lambda c, n: 55 < c[0] < PIANO - 0.01 and abs(n[0]) < 0.3 and min(math.hypot(c[1] - y, c[2]) for y in CILINDRI) < r + 0.05  # noqa: E731
     piani = lambda c, n: c[0] > PIANO - 0.05 or c[0] < FONDO + 0.05 or abs(math.hypot(c[0], c[2]) - rb) < 0.1 or abs(c[1]) > MEZZO_BLOCCO - 0.05  # noqa: E731
     vecchio = variante != "nuovo"

@@ -2,7 +2,7 @@
 import manifold3d
 import numpy as np
 import pytest
-from cambio import (ASTA, DIFF, FOLLI, IDS, MOTI, Q, R, RINVIO, S, SEC, SEDI, VERSO, Stato, T, _manifold, corpi, corsa_frizione, finale, giro_folle, montati, orario,
+from cambio import (ASTA, alzata_sfera, DIFF, FOLLI, IDS, MOTI, Q, R, RINVIO, S, SEC, SEDI, VERSO, Stato, T, _manifold, corpi, corsa_frizione, finale, giro_folle, montati, orario,
                     secondario, solido, urti)
 from misure import insieme, scheda, solidi
 
@@ -26,7 +26,7 @@ def test_solidi_chiusi(id_):
 @pytest.mark.parametrize("id_", [i for i in IDS if len(S[i]["varianti"]) > 1])
 def test_varianti_intere(id_):
     """Un difetto cambia poco la forma: se una variante perde un pezzo, una booleana e' andata male."""
-    a, *altre = [insieme(s, *s) for s in (solidi(S[id_], v) for v in S[id_]["varianti"])]
+    a, *altre = [insieme(s, *s) for s in (solidi(S[id_], v) for v in S[id_]["varianti"] if v not in ("sensore", "rotta", "storto"))]    # questi sono proprio un altro pezzo, o rotti
     for m in altre:
         assert m.volume == pytest.approx(a.volume, rel=0.35) and m.extents == pytest.approx(a.extents, rel=0.07, abs=0.8)
 
@@ -265,6 +265,47 @@ def test_si_apre(fermo):
         # Denti elicoidali: il differenziale esce girando un poco, come una vite.
         gira = orario(MOTI["avvitamento_corona"] * y, *DIFF)[:3]
         assert urti({k: x.transform(gira) for k, x in fuori(("corona_differenziale", "scatola_differenziale", "vite_corona"), y).items()}, resto) == {}, y
+
+
+def test_scatti(fermo):
+    """In folle e in marcia ogni sfera sta in fondo a una gola; a meta' strada sale e la molla si accorcia. Tolte le sfere, l'asta e' libera."""
+    h = MOTI["scatto"]["gola"]
+    assert alzata_sfera(0) == alzata_sfera(MOTI["corsa"]) == alzata_sfera(-MOTI["corsa"]) == pytest.approx(0) and alzata_sfera(4) == h
+    solo = ("sfera", "molla_scatto", "tappo_scatto", "forcella_12", "forcella_34", "asta_5r", "scatola_cambio")
+    for x in np.linspace(0, 1, 17):
+        for k in ("1", "4", "R"):
+            assert urti(montati(Stato(k, x), solo), soglia=0.05) == {}, (k, x)
+    for k, asta in (("12", "forcella_12"), ("34", "forcella_34"), ("5r", "asta_5r")):
+        palla, molla, grano = (fermo[f"{n} {k}"] for n in ("sfera_scatto", "molla_scatto", "tappo_scatto"))
+        for v in (1, -1):       # spostando l'asta senza alzare la sfera si urta: quindi trattiene
+            assert (fermo[asta].translate([0, 0.6 * v, 0]) ^ palla).volume() > 0.1, k
+        assert (palla.translate([0, 0, 0.25]) ^ molla).volume() > 0.01 and (molla.translate([0, 0, 0.25]) ^ grano).volume() > 0.05
+        assert (grano.translate([0, 0, 0.4]) ^ fermo["scatola_cambio"]).volume() > 2, "grano in presa"
+
+
+def test_anelli_delle_semiassi(fermo):
+    """L'anello sta nella gola della semiasse, dietro il planetario: tirandola esce solo se l'anello si stringe."""
+    from sterzo import P
+    vicini = tutto_attorno()
+    for i, (n, v) in enumerate((("semiasse interno", 1), ("semiasse interno sx", -1))):
+        s = vicini[n].translate(list(-P["motore"]))
+        a, p = fermo[f"anello_semiasse {i}"], fermo[f"planetario {i}"]
+        assert (a ^ s).volume() < 0.5 and (a ^ p).volume() < 0.5
+        assert (a.translate([0, 0.4 * v, 0]) ^ p).volume() > 5, "batte sul planetario"
+        assert (s.translate([0, 0.4 * v, 0]) ^ a).volume() > 5, "la semiasse tira l'anello"
+        assert Q["anello_semiasse"]["diametro_esterno"] > 28.2
+
+
+def test_sensore_di_velocita(fermo):
+    """Tappo in presa nella scatola. Il sensore delle auto senza ABS arriva a un millimetro o due dai denti della corona, senza toccarli."""
+    asse = np.array(SEDI["sensore_velocita"]["base"][1])
+    assert (fermo["sensore_velocita"].translate(list(asse * 0.4)) ^ fermo["scatola_cambio"]).volume() > 2
+    s = solidi(S["sensore_velocita"], "sensore")
+    m = solido(insieme(s, *s)).transform(np.array(__import__("motore").sede(SEDI["sensore_velocita"]))[:3])
+    for g in (0.0, 3.0):
+        corona = montati(Stato(sec=g * 3.4375), ("corona_differenziale",))["corona_differenziale"]
+        assert (m ^ corona).volume() == 0 and (m ^ fermo["scatola_cambio"]).volume() < 0.5
+    assert (m.translate(list(-asse * 2.5)) ^ corona).volume() > 1
 
 
 def test_quote_condivise():

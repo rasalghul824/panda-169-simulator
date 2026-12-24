@@ -74,6 +74,23 @@ R_DITO = QC["raggio_dito"]
 FULCRO = (111.0, 329.0)             # (indietro, s) del perno della leva di retro
 QL = quote("leva_retro")
 
+# --- Scatti delle aste ------------------------------------------------------------------------------------------------
+# Tre gole per asta (marcia, folle, marcia), una sfera spinta da una molla, un grano che la carica. Fori da dietro, nella parete di fondo.
+QSF, QMS, QTS = quote("sfera_scatto"), quote("molla_scatto"), quote("tappo_scatto")
+S_SCATTO, GOLA_SCATTO = 454.0, 1.2              # stazione, profondita' delle gole
+R_SFERA = QSF["diametro"] / 2
+Z_SFERA = Z_ASTE + R_ASTA - GOLA_SCATTO + R_SFERA + 0.03
+FACCIA_SCATTO = 193.0                           # faccia dei grani, a filo della scatola
+FONDO_TAPPO = FACCIA_SCATTO - QTS["lunghezza_filetto"]
+FINE_ASTE = S_SCATTO + CORSA + 4.0
+
+# --- Sensore di velocita' ----------------------------------------------------------------------------------------------
+# Dietro il differenziale, davanti ai denti della corona. Con l'ABS c'e' solo un tappo.
+_v = math.radians(110.0)
+VELOCITA_VERSO = P(math.cos(_v), 0, math.sin(_v))
+ANELLO_SEMIASSE = 15.4                          # dal centro del differenziale all'anello elastico, dietro il millerighe del planetario
+VELOCITA_S = (CORONA[0] + CORONA[1]) / 2 + 2.0
+
 # --- Frizione ---------------------------------------------------------------------------------------------------------
 ALBERO_FRIZIONE = (-38.0, 244.0)    # (indietro, s): asse verticale della leva
 PATTINO = 3.4                       # il pattino sta 3,4 mm piu' indietro dell'asse della leva
@@ -320,6 +337,9 @@ def asta(k, fine):
     u = ASTE[k]
     asse = (u, Z_ASTE)
     o = C(asse, INIZIO_ASTE, fine, R_ASTA, 48, 0.8)
+    c = R_ASTA - GOLA_SCATTO + R_SFERA
+    for s in (-CORSA, 0.0, CORSA):
+        sottrai(o, G(asse, [(c + (R_SFERA + 0.03) * math.cos(a), S_SCATTO + s + (R_SFERA + 0.03) * math.sin(a)) for a in (2 * math.pi * i / 24 for i in range(24))], 48))
     zc, sc = COMANDO
     fondi(o, L(box(u - 5.75, Z_ASTE - 6.5, u + 5.75, zc - 13), sc - 12, sc + 12, 0.6))
     sottrai(o, L(box(u - 9, Z_ASTE + 0.7, u + 9, zc + 5), sc - 5.0, sc + 5.0, 0))
@@ -394,6 +414,8 @@ def conico(q, altri, planetario):
     dorso = [(0, alto - 1.5), (rd, alto - 1.5)] + [(rd * (1 - i / 6), math.sqrt(R * R - (rd * (1 - i / 6)) ** 2)) for i in range(7)]
     fondi(o, giro(dorso, (0, 0, 0), DX, 64))
     if planetario:
+        # Battuta per l'anello elastico della semiasse, sul lato interno.
+        sottrai(o, cil((0, 0, 0), DX, 2, ANELLO_SEMIASSE + 1.05, 15.0, 64, 0.1))
         utensile = elicoidale(millerighe(22, 14.0, 12.4, (0, 0), 0.12, 0.5), -60, -5)
     else:
         utensile = cil((0, 0, 0), DX, -5, 60, q["diametro_foro"] / 2, 64, 0.1)
@@ -410,6 +432,7 @@ def linea_diaframma(r):
 
 # --- Involucro --------------------------------------------------------------------------------------------------------
 PARETE = QSC["spessore_parete"]
+VELOCITA = P(DIFF[0], -VELOCITA_S, DIFF[1]) + VELOCITA_VERSO * (R_CAVO + PARETE + 8.0)     # faccia della borchia
 _ingr = unary_union([tondo(PRIMARIO, 42), tondo(SECONDARIO, 64.5), tondo(RINVIO, 31.5), box(38, 8, 69, 95)])
 _leve = box(-13, 92, 80, 189)
 CAVO_INGRANAGGI = unary_union([_ingr, _leve]).buffer(14, 16).buffer(-14, 16).simplify(0.05)
@@ -427,8 +450,8 @@ def lungo_bordo(sagoma, d, n, da=0.0):
 
 VITI_CAMBIO = lungo_bordo(FUORI, 9.3, 10, 0.175)
 TESTA_CAMBIO = PIANO_CAMPANA + 28.0
-COPERCHIO = unary_union([tondo(PRIMARIO, 43.5), tondo(SECONDARIO, 41.5), tondo((ASTE["5r"], Z_ASTE), 13)]).convex_hull
-VITI_COPERCHIO = lungo_bordo(COPERCHIO, 9.0, 8, 0.05)
+COPERCHIO = unary_union([tondo(PRIMARIO, 43.5), tondo(SECONDARIO, 41.5), tondo((ASTE["5r"], Z_ASTE), 13), tondo((ASTE["12"], Z_ASTE), 9)]).convex_hull
+VITI_COPERCHIO = lungo_bordo(COPERCHIO, 9.0, 8, -0.01)       # la vite in alto passa tra due fori degli scatti
 TESTA_COPERCHIO = FONDO_SCATOLA + 2.0
 AVVIAMENTO_NASO = (25.0, 132.0)
 
@@ -482,6 +505,13 @@ def sedi():
         metti(f"vite_supporto_cambio {k}", "vite_supporto_cambio", P(TETTO + 8.0, -s, z), SU)
     for k, (z, s) in enumerate(VITI_STAFFA):
         metti(f"vite_staffa_cavi {k}", "vite_staffa_cavi", P(PIASTRA_CAVI[1], -s, z), SU)
+    for k, u in ASTE.items():
+        metti(f"sfera_scatto {k}", "sfera_scatto", P(u, -S_SCATTO, Z_SFERA), IND)
+        metti(f"molla_scatto {k}", "molla_scatto", P(u, -S_SCATTO, FONDO_TAPPO - 0.05), IND)
+        metti(f"tappo_scatto {k}", "tappo_scatto", P(u, -S_SCATTO, FACCIA_SCATTO), IND)
+    metti("sensore_velocita", "sensore_velocita", VELOCITA, VELOCITA_VERSO)
+    for i, v in enumerate((DX, SX)):
+        metti(f"anello_semiasse {i}", "anello_semiasse", P(DIFF[0], -CENTRO_DIFF, DIFF[1]) + v * ANELLO_SEMIASSE, v)
     for n, (p, v, s) in TAPPI.items():
         metti(f"tappo_cambio {n}", "tappo_cambio", P(p[0], -s, p[1]), v)
     metti("dado_quinta primario", "dado_quinta", P(0, -486.2, 0), DX)
@@ -498,6 +528,7 @@ def moti():
             "piano_folle": ASTE["34"], "comando": list(COMANDO), "raggio_dito": R_DITO, "fulcro": list(FULCRO), "braccio_asta": QL["braccio_asta"],
             "rinvio_selezione": {"perno": list(PERNO_RINVIO), "braccio": QR["braccio_forca"]},
             "bevel": [int(quote("planetario")["denti"]), int(quote("satellite")["denti"])],
+            "scatto": {"sfera": R_SFERA, "gola": GOLA_SCATTO, "molla": QMS["lunghezza"]},
             "frizione": {"albero": list(ALBERO_FRIZIONE), "angolo": QF["angolo"], "braccio": QF["braccio_interno"], "pattino": PATTINO, "fulcro": QG["raggio_fulcro"], "punte": QG["raggio_punte"], "piatto": QG["raggio_piatto"]}}
 
 

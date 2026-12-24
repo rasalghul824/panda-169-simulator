@@ -8,7 +8,7 @@ const SU := Vector3(-1, 0, 0)
 const DX := Vector3(0, 1, 0)
 const DIETRO := Vector3(0, 0, 1)
 const DONDOLIO := 2.0      ## Gradi: quanto il motore gira sui supporti dando gas.
-const CON_MOTORE := ["guarnizione_scarico", "paracalore_scarico", "vite_paracalore", "dado_scarico flangia", "collettore_scarico", "sonda_lambda", "sonda_valle", "dado_collettore", "blocco_motore", "coppa_olio"]
+const CON_MOTORE := ["guarnizione_scarico", "paracalore_scarico", "vite_paracalore", "dado_scarico flangia", "staffa_catalizzatore", "vite_staffa_scarico", "collettore_scarico", "sonda_lambda", "sonda_valle", "dado_collettore", "blocco_motore", "coppa_olio"]
 const DAL_MOTORE := ["collettore_scarico", "sonda_lambda", "sonda_valle", "dado_collettore", "blocco_motore", "coppa_olio"]  ## Presi da motore.json.
 const VELATI := ["silenziatore_post", "tubo_scarico_centrale"]
 ## Per ogni passo: [inizio del nome, "vite" o spostamento in mm, da, a]. Le viti escono verso la testa, i dadi dalla parte opposta.
@@ -21,10 +21,12 @@ const MOSSE := {
 	"gommini_centrali_tolti": [["gommino_scarico tubo", (DIETRO - SU) * 70, 0.0, 1.0]],
 	"tubo_tolto": [["tubo_scarico_centrale", -SU * 330, 0.0, 1.0]],
 	"guarnizione_tolta": [["guarnizione_scarico", -SU * 90, 0.0, 1.0]],
+	"scudo_tolto": [["scudo vite", "vite", 0.0, 0.5], ["paracalore_pianale", -SU * 260, 0.5, 1.0]],
+	"staffa_tolta": [["vite_staffa_scarico", "vite", 0.0, 0.5], ["staffa_catalizzatore", -SU * 170, 0.5, 1.0]],
 	"catalizzatore_tolto": [["sonda_lambda", "vite", 0.0, 0.4], ["sonda_valle", -DX * 110, 0.0, 0.4], ["dado_collettore", "vite", 0.2, 0.7], ["collettore_scarico", -DIETRO * 230, 0.6, 1.0]],
 }
 const PASSI := [
-	["Guarda dentro", "spaccato", 1.0, "Catalizzatore, flessibile, tubo, silenziatore. Arancione: i ganci della scocca. Nel silenziatore tre camere e tre tubi forati, con lana che assorbe il rumore."],
+	["Guarda dentro", "spaccato", 1.0, "Catalizzatore, flessibile, tubo, silenziatore. Arancione: i ganci della scocca. Sopra il tubo, lo scudo che ripara il pavimento. Nel silenziatore tre camere e tre tubi forati, con lana che assorbe il rumore."],
 	["Segui i gas", "gas", 1.0, "Escono dal motore a centinaia di gradi e si raffreddano per strada. Nel silenziatore vanno avanti, tornano indietro e ripartono: ogni giravolta toglie rumore."],
 	["Spegni il motore", "gas", 0.0, "PERICOLO: il monossido di carbonio non ha odore e uccide. Motore acceso solo all'aperto, mai in garage, neanche col portone aperto."],
 	["Richiudi", "spaccato", 0.0, "Adesso guarda che cosa succede quando il motore si muove."],
@@ -38,8 +40,12 @@ const PASSI := [
 	["Sfila i gommini centrali", "gommini_centrali_tolti", 1.0, "Il tubo va tenuto in due punti: il flessibile non deve reggere il peso né piegarsi troppo."],
 	["Togli il tubo centrale", "tubo_tolto", 1.0, "Scende dritto. Appoggialo in piano. Guarda la calza del flessibile e l'interno del capo."],
 	["Togli la guarnizione", "guarnizione_tolta", 1.0, "Striscia nera sulla faccia = da lì soffiava. Spazzola le due flange e controlla con una riga che siano piane."],
+	["Togli lo scudo", "scudo_tolto", 1.0, "Il paracalore sotto il pavimento: quattro viti da 10. Si toglie solo se è strappato o se dietro c'è da lavorare. Guarda il pavimento: vernice bollita = lì il calore passava."],
+	["Togli la staffa", "staffa_tolta", 1.0, "Lega il catalizzatore al basamento: due viti nel motore, una sul tubo. Va tolta PRIMA dei dadi del collettore, altrimenti resta appeso qui e si crepa."],
 	["Togli il catalizzatore", "catalizzatore_tolto", 1.0, "Solo se serve. Dentro ha una ceramica fragile: non batterlo e non farlo cadere. Contiene metalli preziosi: va consegnato, non buttato. Le sonde sono due: segna le spine, non scambiarle."],
 	["Rimetti il catalizzatore", "catalizzatore_tolto", 0.0, "Guarnizione nuova sulla testata, dadi dal centro verso fuori. La sonda va a mano per i primi giri."],
+	["Rimetti la staffa", "staffa_tolta", 0.0, "Collettore già stretto, poi le tre viti a mano e solo alla fine la chiave: 25 Nm, da confermare. Se la staffa va forzata per arrivare ai fori, il collettore è montato storto."],
+	["Rimetti lo scudo", "scudo_tolto", 0.0, "Bordi verso il basso, attorno al tubo. Tra scudo e pavimento deve restare aria: niente stracci, niente antirombo."],
 	["Metti la guarnizione", "guarnizione_tolta", 0.0, "Nuova, asciutta, infilata sui tre prigionieri."],
 	["Rimetti il tubo", "tubo_tolto", 0.0, "Sostenuto, con la flangia sui prigionieri. Il flessibile deve restare dritto: se nasce storto si strappa presto."],
 	["Metti i gommini centrali", "gommini_centrali_tolti", 0.0, "Gommini nuovi, bagnati con acqua e sapone. Mai grasso o olio: rovinano la gomma."],
@@ -60,6 +66,8 @@ const SGUARDI := {
 	"silenziatore_tolto": [Vector3(0.0, -0.62, 2.2), 1.7, Vector2(0.7, 0.3)],
 	"dadi_flangia_tolti": [Vector3(0.0, -0.585, -0.27), 0.6, Vector2(1.9, -0.25)],
 	"guarnizione_tolta": [Vector3(0.0, -0.585, -0.27), 0.6, Vector2(1.9, -0.25)],
+	"scudo_tolto": [Vector3(0.0, -0.6, 0.8), 1.15, Vector2(0.7, -0.35)],
+	"staffa_tolta": [Vector3(-0.1, -0.54, -0.28), 0.55, Vector2(1.55, -0.1)],
 	"catalizzatore_tolto": [Vector3(-0.2, -0.55, -0.3), 1.25, Vector2(2.5, 0.15)],
 }
 

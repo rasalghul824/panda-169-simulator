@@ -11,7 +11,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve
 from raffreddamento import A, AV, DX, FASE, GIU, IND, PIOLI, SU, SX, VASCHETTA, CORPO_Y, QW, SU_FONDO, asta, b, blocco, femmina, finito, fondi, genera, meno, piastra, posa, punto, quote, somma, verso_y  # noqa: E402,F401
 from alimentazione import POMPA_Y, POMPA_Z, VITI_SERBATOIO  # noqa: E402
 from elettrico import BATTERIA, QB  # noqa: E402
-from scarico import APPESI, QM, QN, centro_perno  # noqa: E402
+from scarico import APPESI, QM, QN, SU_SCUDO, VITI_SCUDO, centro_perno  # noqa: E402
 from comune import DATI, lamiera  # noqa: E402,F401
 from auto import PUNTI  # noqa: E402
 from mathutils import Vector  # noqa: E402

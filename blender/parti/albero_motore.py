@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
-from motore import ACCIAIO_SCURO, BANCO, CILINDRI, DX, FACCIA_VOLANO, IND, LAVORATO, MANOVELLA, P, Point, Polygon, SX, VITI_VOLANO, affinity, cil, dipingi, fase_cilindro, fetta, filettato, fondi, giro, meno, pezzo, scatola, unary_union  # noqa: E402
+from motore import ACCIAIO_SCURO, BANCO, CILINDRI, DX, FACCIA_VOLANO, IND, LAVORATO, MANOVELLA, P, Point, Polygon, R_FORI_ALBERO, SX, VITI_VOLANO, affinity, asta, cil, dipingi, fase_cilindro, fetta, filettato, fondi, giro, meno, pezzo, scatola, unary_union  # noqa: E402
 from minuteria import genera, quote  # noqa: E402
 
 ID = "albero_motore"
@@ -38,7 +38,10 @@ def crea(variante="nuovo"):
     fori = [filettato("vite_volano", P(r, FACCIA_VOLANO - 9, s), SX, 7, 22, 1) for r, s in VITI_VOLANO]
     fori += [filettato("vite_ingranaggio", (0, 218, 0), DX, 2, 46, 2), cil((0, 0, 0), SX, 172, 200, 10, 48, 0.1)]
     fori += [scatola(-30, 30, 168.6, 189, s * 19 if s > 0 else -40, 40 if s > 0 else -19, 0) for s in (-1, 1)]
-    fori += [cil(P(math.cos(math.radians(fase_cilindro(i))) * MANOVELLA, y, 0), IND, -30, -8, 2.5, 20, 0.1) for i, y in enumerate(CILINDRI)]
+    fori += [cil(P(math.cos(math.radians(fase_cilindro(i))) * MANOVELLA, y, 0), IND, -30, 1, 2.5, 20, 0.1) for i, y in enumerate(CILINDRI)]
+    # Olio: dal perno di banco, dentro il braccio, fino al perno di biella.
+    fori += [cil(P(0, y, 0), IND, -30, 1 if k < 4 else 30, R_FORI_ALBERO, 20, 0.1) for k, y in enumerate(BANCO)]
+    fori += [asta(P(math.cos(math.radians(fase_cilindro(i))) * MANOVELLA, y, 0), P(0, BANCO[i], 0), R_FORI_ALBERO, 20, 0.1) for i, y in enumerate(CILINDRI)]
     meno(o, fori)
     centri = [(MANOVELLA * math.cos(math.radians(fase_cilindro(i))), y) for i, y in enumerate(CILINDRI)]
     banco = lambda c, n: abs(n[1]) < 0.2 and math.hypot(c[0], c[2]) < rb + 0.03 and math.hypot(c[0], c[2]) > 10  # noqa: E731

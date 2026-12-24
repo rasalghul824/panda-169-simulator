@@ -3,7 +3,7 @@
   "nome": "Vite del paracalore",
   "gruppo": "scarico",
   "veicolo": "Fiat Panda (169) 1.2 8v",
-  "quantita_per_auto": 2,
+  "quantita_per_auto": 6,
   "codici": {"oem": [], "equivalenti": []},
   "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
   "quote": {
@@ -20,7 +20,7 @@
   "ispezione": {
     "invito": "Cotta dal calore: si spezza facilmente.",
     "azione": "Ispeziona",
-    "nuova": {"esito": 0, "testo": "Grasso al rame sul filetto, così la prossima volta viene via"}
+    "nuova": {"esito": 0, "testo": "Due al catalizzatore, quattro sotto il pavimento. Grasso al rame sul filetto, così la prossima volta viene via"}
   },
   "mostra": [["Filetto", "diametro_filetto"], ["Chiave", "chiave"]],
   "serraggi": {},

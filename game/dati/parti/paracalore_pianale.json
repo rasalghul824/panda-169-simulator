@@ -1,0 +1,42 @@
+{
+  "id": "paracalore_pianale",
+  "nome": "Paracalore sotto il pavimento",
+  "gruppo": "scarico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "alluminio", "densita_kg_m3": 2700},
+  "quote": {
+    "lunghezza": {"valore": 620.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "larghezza": {"valore": 190.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "spessore": {"valore": 1.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "distanza_pavimento": {"valore": 10.5, "unita": "mm", "stato": "stimato", "nota": "L'aria tra le due lamiere è ciò che isola. Da misurare."},
+    "diametro_fori": {"valore": 6.6, "unita": "mm", "stato": "stimato", "nota": "Foro liscio per M6."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/paracalore_pianale_nuovo.glb"},
+    "strappato": {"etichetta": "Strappato", "modello": "res://modelli/paracalore_pianale_strappato.glb"}
+  },
+  "ispezione": {
+    "invito": "Auto sui cavalletti, scarico freddo: battilo con le nocche e tira i bordi.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Lucido e fermo. Riflette il calore del tubo: senza, il tappeto dell'abitacolo si scalda e il rivestimento sotto il pavimento si secca"},
+    "strappato": {"esito": 1, "testo": "Un foro si è mangiato attorno alla vite: il bordo pende e vibra contro il tubo. Una rondella larga lo ferma. Se manca un pezzo si cambia"}
+  },
+  "mostra": [
+    ["Lunghezza", "lunghezza"],
+    ["Larghezza", "larghezza"],
+    ["Spessore", "spessore"]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {}
+}

@@ -72,7 +72,10 @@ func _esegui() -> void:
 			["cavo_freno_mano", Vector3.ZERO, 4], ["bottiglia_spurgo", Vector3(64, 129, 64), 3]]:
 		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
 	for m in [["tubo_scarico_centrale", Vector3.ZERO, 3], ["silenziatore_post", Vector3.ZERO, 3], ["guarnizione_scarico", Vector3.ZERO, 1], ["dado_scarico", Vector3(0, 8, 0), 1], ["fascetta_scarico", Vector3.ZERO, 2], ["gommino_scarico", Vector3(54, 24.8, 43), 1],
-			["gancio_scarico", Vector3.ZERO, 1], ["paracalore_scarico", Vector3(108, 0, 0), 1], ["vite_paracalore", Vector3(0, 16, 0), 1]]:
+			["gancio_scarico", Vector3.ZERO, 1], ["paracalore_scarico", Vector3(108, 0, 0), 1], ["vite_paracalore", Vector3(0, 16, 0), 1],
+			["staffa_catalizzatore", Vector3.ZERO, 1], ["vite_staffa_scarico", Vector3(0, 24, 0), 1], ["paracalore_pianale", Vector3(0, 190, 620), 1]]:
+		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
+	for m in [["sfera_scatto", Vector3(6, 0, 6), 1], ["tappo_scatto", Vector3(0, 12, 0), 1], ["sensore_velocita", Vector3.ZERO, 0], ["anello_semiasse", Vector3.ZERO, 1], ["molla_scatto", Vector3.ZERO, 1]]:
 		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
 	for m in [["pedale_frizione", Vector3.ZERO, 4], ["cavo_frizione", Vector3.ZERO, 6], ["registro_frizione", Vector3.ZERO, 2], ["leva_cambio", Vector3.ZERO, 5], ["cavo_innesto", Vector3.ZERO, 8], ["cavo_selezione", Vector3.ZERO, 8],
 			["molletta_cavo", Vector3(26, 1.4, 0), 1], ["staffa_cavi", Vector3.ZERO, 1], ["rinvio_selezione", Vector3.ZERO, 2], ["vite_staffa_cavi", Vector3(0, 25, 0), 1]]:
@@ -182,7 +185,7 @@ func _esegui() -> void:
 			["cilindretto_post", 1, "cuffia", "spurgo"], ["registro_post", 1, "grippato", "pedale"], ["leva_freno_mano_post", 0, "puntone", "ganasce"], ["cavo_freno_mano_post", 0, "strisciano", "scotta"], ["molla_superiore_post", 0, "pistoncini", "snervata"],
 			["molla_inferiore_post", 0, "occhiali", "appoggio"], ["fermo_ganascia_post", 0, "quarto", "piatto"], ["piatto_post", 1, "impuntano", "grasso"], ["mozzo_post", 1, "Ronzio", "intero"], ["dado_mozzo_post", 0, "280 Nm", "manuale"],
 			["coperchietto_post", 0, "acqua", "nuovo"], ["vite_cilindretto_post", 0, "chiave 10", "manuale"], ["fuso_post", 0, "calore", "assale"],
-			["tubo_scarico_centrale", 1, "monossido", "non si viaggia"], ["silenziatore_post", 1, "ruggine", "Si cambia"], ["guarnizione_scarico", 1, "nera", "piane"], ["fascetta_scarico", 1, "seghetto", "si cambia"], ["gommino_scarico", 1, "strappato", "tutti insieme"], ["paracalore_scarico", 1, "vibra", "cavi"],
+			["tubo_scarico_centrale", 1, "monossido", "non si viaggia"], ["silenziatore_post", 1, "ruggine", "Si cambia"], ["guarnizione_scarico", 1, "nera", "piane"], ["fascetta_scarico", 1, "seghetto", "si cambia"], ["gommino_scarico", 1, "strappato", "tutti insieme"], ["paracalore_scarico", 1, "vibra", "cavi"], ["staffa_catalizzatore", 1, "collettore", "saldature"], ["vite_staffa_scarico", 0, "Tre M8", "non tira"], ["paracalore_pianale", 1, "rondella", "vibra"],
 			["assale_post", 1, "crepa", "non si salda"], ["molla_post", 1, "spira bassa", "entrambe"], ["ammortizzatore_post", 1, "saltella", "entrambi"], ["boccola_assale_post", 1, "coppia", "a terra"], ["staffa_assale_post", 0, "segna", "ruote"],
 			["tampone_post", 1, "metallo", "coppia"], ["piattello_molla_post", 0, "scocca", "colpo"], ["vite_ammortizzatore_post", 0, "70 Nm", "manuale"], ["bullone_ammortizzatore_post", 0, "70 Nm", "ruggine"], ["bullone_boccola_post", 0, "auto a terra", "manuale"],
 			["dado_assale_post", 0, "Autobloccante", "nuovo"], ["vite_staffa_assale_post", 0, "Tre per lato", "manuale"], ["scocca_post", 0, "ipotizzata", "carrozziere"],
@@ -191,6 +194,7 @@ func _esegui() -> void:
 			["pedale_freno", 0, "spugnoso", "trafila"], ["servofreno", 1, "duro", "valvola"], ["dado_servofreno", 0, "22 Nm", "pedale"], ["pompa_freni", 1, "scende piano", "spurga"], ["dado_pompa_freni", 0, "pompa", "manuale"], ["serbatoio_freni", 1, "perdita", "spurgo"],
 			["centralina_abs", 1, "sensore", "senza ABS"], ["tubi_freno", 0, "incrociato", "opposta"], ["tubi_freno", 1, "scoppiare", "spurga"], ["tubo_freno_post", 1, "Crepe", "spurgare"], ["tubo_assale_post", 1, "Ruggine", "spurgo"], ["leva_freno_mano", 0, "scatti", "ganasce"],
 			["cavo_freno_mano", 0, "guaina", "sinistro"], ["cavo_freno_mano", 1, "27 mm", "corto"], ["bottiglia_spurgo", 0, "immerso", "vernice"],
+			["sfera_scatto", 1, "salta fuori", "tutte e tre"], ["molla_scatto", 1, "leva balla", "pezzo che manca"], ["tappo_scatto", 0, "Frenafiletti", "molla"], ["sensore_velocita", 0, "sensori ABS", "tappo"], ["sensore_velocita", 1, "Olio", "livello"], ["sensore_velocita", 2, "senza ABS", "scatti"], ["anello_semiasse", 0, "scatto", "planetario"], ["anello_semiasse", 1, "sfilarsi", "Si butta"],
 			["pedale_frizione", 1, "liscio", "cavo"], ["cavo_frizione", 1, "Fili rotti", "avviso"], ["registro_frizione", 0, "un giro", "pedale sale"], ["leva_cambio", 1, "balla", "mollette"], ["cavo_innesto", 1, "teflon", "non si ingrassa"],
 			["cavo_selezione", 1, "sfera", "fascetta"], ["molletta_cavo", 0, "quattro", "guaina"], ["staffa_cavi", 0, "tre guaine", "molletta"], ["rinvio_selezione", 1, "arrugginito", "cavi"], ["vite_staffa_cavi", 0, "25 Nm", "usuale"],
 			["radiatore", 1, "Crosta", "vaschetta"], ["elettroventola", 0, "PERICOLO", "stacca la spina"], ["elettroventola", 1, "resistenza", "fusibile"], ["manicotto_superiore", 1, "scoppiare", "fascette"], ["manicotto_inferiore", 1, "Crepe", "pressione"],
@@ -736,6 +740,11 @@ func _prova_motore() -> void:
 				verifica(restano == ["blocco_motore"], "motore: smontato tutto, resta il basamento nudo %s" % [restano])
 	verifica(Motore.MOSSE.keys().all(func(k): return fatti.count(k) == 2), "motore: ogni passo si smonta e si rimonta una volta")
 	verifica(e.voci.all(func(v): return v.nodo.visible and v.nodo.transform.is_equal_approx(prima[v.nome])), "motore: rimontato, ogni pezzo e' in sede")
+	e.olio = 0.5
+	var gocce: int = e._gocce.multimesh.instance_count
+	verifica(gocce > 200 and absi(e._gocce.multimesh.visible_instance_count * 2 - gocce) <= 1, "motore: a meta' l'olio ha fatto meta' strada")
+	e.olio = 0.0
+	verifica(e._gocce.multimesh.visible_instance_count == 0, "motore: spento, niente olio in pressione")
 	e.spaccato = 1.0
 	verifica(_mesh(e.pezzi["blocco_motore"]).get_surface_override_material(0) != null and _mesh(e.pezzi["albero_motore"]).get_surface_override_material(0) == null, "motore: in trasparenza il basamento, non l'albero")
 	e.spaccato = 0.0
@@ -750,7 +759,24 @@ func alzate(e: Motore, v: Dictionary) -> bool:
 
 
 ## Frizione e cambio: il pedale stacca, ogni marcia ha il suo rapporto, il differenziale divide il moto, tutto si smonta e torna in sede.
+func _prova_scatti() -> void:
+	var c := Cambio.new()
+	root.add_child(c)
+	c.monta(false, false)
+	var sfera: Node3D = c.pezzi["sfera_scatto 12"]
+	var molla: Node3D = c.pezzi["molla_scatto 12"]
+	var z := sfera.position.z
+	c.set("marcia_1", 0.5)
+	verifica(absf((sfera.position.z - z) * 1000.0 - c.moti.scatto.gola) < 0.01 and molla.scale.y < 0.97, "cambio: a meta' innesto la sfera e' salita e la molla e' piu' corta")
+	verifica(is_equal_approx(c.pezzi["sfera_scatto 34"].position.z, z), "cambio: le altre sfere restano in folle")
+	c.set("marcia_1", 1.0)
+	verifica(absf(sfera.position.z - z) < 1e-5 and absf(molla.scale.y - 1.0) < 1e-4, "cambio: in marcia la sfera e' caduta nella gola accanto")
+	c.set("marcia_1", 0.0)
+	c.free()
+
+
 func _prova_cambio() -> void:
+	_prova_scatti()
 	var e := Cambio.new()
 	root.add_child(e)
 	e.monta(false, false)

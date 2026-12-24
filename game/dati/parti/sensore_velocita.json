@@ -1,0 +1,47 @@
+{
+  "id": "sensore_velocita",
+  "nome": "Sede del sensore di velocità",
+  "gruppo": "cambio",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": ["tappo Fiat 55187172 (da un forum)", "sensore FAST FT80509 (Punto e Panda senza ABS)"]
+  },
+  "materiale": {"nome": "plastica e ottone", "densita_kg_m3": 1600},
+  "quote": {
+    "diametro_filetto": {"valore": 18.0, "unita": "mm", "stato": "stimato", "nota": "Il manuale non lo dice. Da misurare."},
+    "passo_filetto": {"valore": 1.5, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "lunghezza_filetto": {"valore": 11.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "chiave": {"valore": 24.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "sporgenza_sensore": {"valore": 17.0, "unita": "mm", "stato": "stimato", "nota": "Dalla faccia della borchia alla punta che guarda i denti della corona. Da misurare."}
+  },
+  "varianti": {
+    "tappo": {"etichetta": "Tappo (con ABS)", "modello": "res://modelli/sensore_velocita_tappo.glb"},
+    "perde": {"etichetta": "Tappo che perde", "modello": "res://modelli/sensore_velocita_perde.glb"},
+    "sensore": {"etichetta": "Sensore (senza ABS)", "modello": "res://modelli/sensore_velocita_sensore.glb"}
+  },
+  "ispezione": {
+    "invito": "Dietro il differenziale, vicino a dove esce la semiasse sinistra. Guarda se c'è un tappo o una spina.",
+    "azione": "Ispeziona",
+    "tappo": {"esito": 0, "testo": "Con l'ABS la velocità arriva dai sensori delle ruote e qui c'è solo un tappo. Quindi: tachimetro fermo = si guardano i sensori ABS, non il cambio"},
+    "perde": {"esito": 1, "testo": "Olio attorno al tappo: guarnizione finita. Si svita da sotto, olio scolato, e si cambia. Poi controlla il livello: il cambio non ha spia"},
+    "sensore": {"esito": 0, "testo": "Sulle auto senza ABS: legge i denti della corona e manda gli impulsi al quadro. Tachimetro che va a scatti = prima la spina, poi il sensore"}
+  },
+  "mostra": [
+    ["Filetto", "diametro_filetto"],
+    ["Chiave", "chiave"]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "fiatforum": "https://www.fiatforum.com/threads/broken-hex-bolt-near-driveshaft-causing-gearbox-oil-leak-fiat-panda-1-2-169.517649",
+    "fiatforum_posto": "https://www.fiatforum.com/threads/speedometer-sensor-location.352444",
+    "ricambio": "https://www.ebay.de/itm/267416391915"
+  }
+}

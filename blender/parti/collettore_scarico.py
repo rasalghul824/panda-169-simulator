@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
-from motore import BORCHIE, CATALIZZATORE, DADI_COLLETTORE, DADO_FLANGIA, FACCIA_BORCHIE, IND, P, PORTO, PRIGIONIERI, Point, SCARICHI, SONDA, SONDA_VALLE, SONDA_VALLE_VERSO, SONDA_VERSO, SU, USCITA_SCARICO, U_BORCHIE, VERSO_SCARICO, cil, dipingi, filettato, flangia, fondi, giro, meno, parete, passante, pezzo, prigioniero, sagoma_flangia, scatola, sottrai, tubo_cavo, unary_union  # noqa: E402
+from motore import BORCHIE, CATALIZZATORE, DADI_COLLETTORE, DADO_FLANGIA, DX, FACCIA_BORCHIE, FIANCO_STAFFA, IND, P, PORTO, PRIGIONIERI, Point, SCARICHI, SONDA, SONDA_VALLE, SONDA_VALLE_VERSO, SONDA_VERSO, SU, USCITA_SCARICO, U_BORCHIE, VERSO_SCARICO, VITE_STAFFA_TUBO, cil, dipingi, filettato, flangia, fondi, giro, meno, parete, passante, pezzo, prigioniero, sagoma_flangia, scatola, sottrai, tubo_cavo, unary_union  # noqa: E402
 from minuteria import genera, quote  # noqa: E402
 
 ID = "collettore_scarico"
@@ -33,8 +33,12 @@ def crea(variante="nuovo"):
     fondi(o, cil(sensore, SONDA_VERSO, -14, 13.95, 13, 32, 0.5))
     fondi(o, cil(SONDA_VALLE, SONDA_VALLE_VERSO, -14, -0.05, 13, 32, 0.5))
     meno(o, [filettato("vite_paracalore", P(U_BORCHIE, C.y, C.z) + v * (FACCIA_BORCHIE + 1.5), v, -1, 10.3, 0) for v in BORCHIE])
+    # Borchia per la staffa, saldata sul fianco del tubo d'uscita.
+    t = VITE_STAFFA_TUBO
+    fondi(o, cil(P(-t.x, FIANCO_STAFFA, t.z), DX, -20, 0, 9.5, 32, 0.4))
     vuoti = [pancia(s), tubo_cavo(uscita, 22 - s), giro([(0, -10), (22.6 - s, -10), (22.6 - s, 6), (0, 6)], uscita[-1], uscita[-2] - uscita[-1], 48)]
     vuoti += [tubo_cavo(linea(k, -50), r - s) for k in range(4)] + [passante(P(u, y, -73), IND, 4.4, -30, 20) for u, y in DADI_COLLETTORE]
+    vuoti.append(filettato("vite_staffa_scarico", t, DX, 1, 15.8, 0.4))
     vuoti.append(filettato("sonda_lambda", SONDA, SONDA_VERSO, -1, 30, 1))
     vuoti.append(filettato("sonda_valle", SONDA_VALLE, SONDA_VALLE_VERSO, -1, 30, 1))
     meno(o, vuoti)

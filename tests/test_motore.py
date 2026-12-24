@@ -71,7 +71,7 @@ def test_fori_e_perni(fermo):
     a = fermo["albero_motore"]
     for y, su, d in ((0, 0, "diametro_banco"), (117, MOTI["manovella"], "diametro_biella"), (39, -MOTI["manovella"], "diametro_biella")):
         r, h = Q["albero_motore"][d] / 2, 18
-        assert tampone(a, [-su, y, 0], [0, 1, 0], r - 0.05, h) == pytest.approx(np.pi * (r - 0.05) ** 2 * h, rel=0.02)
+        assert tampone(a, [-su, y, 0], [0, 1, 0], r - 0.05, h) == pytest.approx(np.pi * (r - 0.05) ** 2 * h, rel=0.05), "pieno, a parte i fori dell'olio"
         assert tampone(a, [-su, y, 0], [0, 1, 0], r + 2, h) < np.pi * r * r * h * 1.001
 
 
@@ -181,6 +181,63 @@ def test_filetti_in_presa(fermo, vite):
     """Tirata di 0,4 mm senza girare, la vite si aggancia alle creste del foro."""
     asse = np.array(SEDI[vite]["base"][1])
     assert (fermo[vite].translate(asse * 0.4) ^ fermo[VITI[vite]]).volume() > 2
+
+
+def _tubo(punti, r):
+    """Tubo a 16 facce lungo una spezzata: cilindri e sfere uniti."""
+    m = manifold3d.Manifold()
+    for a, b in zip(punti, punti[1:]):
+        a, b = np.array(a), np.array(b)
+        n = np.linalg.norm(b - a)
+        c = manifold3d.Manifold.cylinder(n, r, r, 16).transform(trimesh.geometry.align_vectors([0, 0, 1], (b - a) / n)[:3])
+        m = m + c.translate(list(a)) + manifold3d.Manifold.sphere(r, 16).translate(list(b))
+    return m
+
+
+@pytest.mark.parametrize("c", MOTI["condotti_olio"], ids=lambda c: c["nome"])
+def test_condotti_dell_olio(fermo, c):
+    """Ogni condotto e' aperto (ci passa un tondino) e tutto dentro il metallo: attorno resta almeno un millimetro, tranne dove sbocca o ne incontra un altro."""
+    p = np.array(c["punti"])
+    getto = sum((fermo[k] for k in {"blocco_motore", *c["pezzi"]}), manifold3d.Manifold())
+    if c["nome"] == "canale":
+        p[:, 1] += [12, -3]         # il fondo e' chiuso dal suo tappo
+    assert (_tubo(p, c["raggio"] * 0.25) ^ getto).volume() < 0.5, "condotto chiuso"
+    for a, b in zip(p, p[1:]):      # tratti dritti, senza le curve
+        v = (b - a) / np.linalg.norm(b - a) * 5
+        if np.linalg.norm(b - a) > 12:
+            assert (_tubo([a + v, b - v], c["raggio"] * 0.8) ^ getto).volume() < 0.5, "condotto strozzato"
+    guaina = _tubo(p, c["raggio"] + 1.0) - _tubo(p, c["raggio"] + 0.2)
+    pieno = (guaina ^ getto).volume() / guaina.volume()
+    print(c["nome"], round(pieno, 2))
+    assert pieno > {"pompa": 0.65, "dal filtro": 0.62, "pressostato": 0.7}.get(c["nome"], 0.8)
+
+
+def test_olio_fino_ai_perni(fermo):
+    """Foro del semicuscinetto davanti al condotto; dall'albero alla biella; camme cave aperte sui tre supporti."""
+    aperto = lambda a, b, r, *nomi: (_tubo([a, b], r) ^ sum((fermo[n] for n in nomi), manifold3d.Manifold())).volume()  # noqa: E731
+    r, corsa = MOTI["asse_camme"], MOTI["manovella"]
+    banco = [c["punti"][0][1] for c in MOTI["condotti_olio"] if c["nome"].startswith("banco")]
+    for k, y in enumerate(banco):
+        assert aperto([-32, y, -16], [-20.9, y, -10.45], 1.8, "blocco_motore", f"semicuscinetto_banco alto {k}") < 0.5, "il foro del guscio sta sul condotto"
+        assert aperto([0, y, 0], [0, y, -30], 2.0, "albero_motore") < 0.5
+    for i in range(4):
+        su = corsa * np.cos(np.radians(MOTI["fase_cilindri"][i]))
+        a, b = np.array([0, banco[i], 0]), np.array([-su, MOTI["cilindri"][i], 0])
+        assert aperto(a, a + (b - a) * 0.93, 2.0, "albero_motore") < 0.5, "dal banco alla biella"
+    for y in (-156, 0, 156):
+        assert aperto([-r, y, 0], [-r + 16, y, 0], 1.2, "albero_camme") < 0.5
+    assert aperto([-r, -156, 0], [-r, 156, 0], 3.0, "albero_camme") < 0.5
+    # La vite della testata lascia una corona libera: e' da li' che l'olio sale.
+    assert aperto([-189, 0, 37.8], [-226, 0, 37.8], 0.55, "blocco_motore", "testata", "guarnizione_testata", "vite_testata 5") < 0.5
+
+
+def test_acqua_e_olio_separati(fermo):
+    """I condotti dell'olio non sbucano nella camicia d'acqua ne' nei cilindri."""
+    acqua = sum((manifold3d.Manifold.cylinder(98, 51.5, 51.5, 64).transform(np.array([[0, 0, -1, -86.5], [1, 0, 0, 0], [0, -1, 0, 0]], float)).translate([0, y, 0]) for y in MOTI["cilindri"]), manifold3d.Manifold())
+    vuoto = acqua - fermo["blocco_motore"]
+    for c in MOTI["condotti_olio"]:
+        if "blocco_motore" in c["pezzi"]:
+            assert (_tubo(c["punti"], c["raggio"] + 0.8) ^ vuoto).volume() < 0.5, c["nome"]
 
 
 def test_quote_condivise():

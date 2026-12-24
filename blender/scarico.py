@@ -6,7 +6,7 @@ Gli ingombri di tubo e silenziatore sono di catalogo; il percorso e' un'ipotesi:
 import json
 import math
 
-from motore import BORCHIE, CATALIZZATORE, DADO_FLANGIA, FACCIA_BORCHIE, FLANGIA_X, P, PRIGIONIERI, USCITA_SCARICO, U_BORCHIE, VERSO_SCARICO, flangia, prigioniero, sagoma_flangia, verso_y  # noqa: F401
+from motore import BORCHIE, CATALIZZATORE, DADO_FLANGIA, FACCIA_BORCHIE, FACCIA_STAFFA, FIANCO_STAFFA, FLANGIA_X, P, PRIGIONIERI, USCITA_SCARICO, U_BORCHIE, VERSO_SCARICO, VITE_STAFFA_TUBO, VITI_STAFFA_BLOCCO, flangia, prigioniero, sagoma_flangia, verso_y  # noqa: F401
 from auto import GOMMA, asta, b, blocco, finito, giro, lunghezza, meno, morbida, piastra, punto, somma, tubo  # noqa: F401
 from comune import DATI, estruso, fondi, materiale, posa, ruggine, sottrai, uv_cubica  # noqa: F401
 from minuteria import FASE, filetto, genera, quote  # noqa: F401
@@ -63,6 +63,14 @@ def perno(fianco, v, dentro):
     return giro([(0, -dentro), (8, -dentro), (8, 1.5), (r, 3), (r, s - 3), (r + 3, s - 3), (r + 3, s), (r, s), (r, f), (r + 2.5, f), (r + 2.5, f + 1.5), (r - 1.5, f + 7), (0, f + 7)], fianco, DX * v, 24)
 
 
+# --- Paracalore sotto il pavimento --------------------------------------------------------------------------------------
+QPP = quote("paracalore_pianale")
+SU_PAVIMENTO = -centro_perno(*APPESI[0][1:]).x + QM["interasse_fori"] + QN["altezza_gancio"] + 2.5      # come SU_GANCI in blender/scocca.py
+SU_SCUDO = SU_PAVIMENTO - QPP["distanza_pavimento"]         # faccia alta del paracalore, contro i distanziali del pianale
+SCUDO_Z = (500.0, 500.0 + QPP["lunghezza"])
+VITI_SCUDO = [Vector((-(SU_SCUDO - QPP["spessore"] - 0.05), Y + d, z)) for z in (SCUDO_Z[0] + 60, SCUDO_Z[1] - 60) for d in (-60.0, 60.0)]
+
+
 def cavo(linea, r, s, lati=32):
     """Tubo vuoto lungo una linea: (pieno, vuoto). Il vuoto esce dai due capi."""
     dentro = [linea[0] - (linea[1] - linea[0]).normalized() * 4] + list(linea) + [linea[-1] + (linea[-1] - linea[-2]).normalized() * 4]
@@ -86,7 +94,7 @@ def ovale(da, a, stretto=0.0, smusso=0.0, raggio=55.0):
 def sedi():
     """[(nome, id, posizione, base)]. base None = assi dell'auto."""
     zero = Vector((0, 0, 0))
-    out = [(i, i, zero, None) for i in ("tubo_scarico_centrale", "silenziatore_post", "guarnizione_scarico", "paracalore_scarico")]
+    out = [(i, i, zero, None) for i in ("tubo_scarico_centrale", "silenziatore_post", "guarnizione_scarico", "paracalore_scarico", "staffa_catalizzatore", "paracalore_pianale")]
     out.append(("fascetta_scarico", "fascetta_scarico", CENTRO_FASCETTA, None))
     for k, v in enumerate(PRIGIONIERI):
         out.append((f"dado_scarico flangia {k}", "dado_scarico", FLANGIA + v + VERSO_SCARICO * DADO_FLANGIA, verso_y(-VERSO_SCARICO)))
@@ -94,6 +102,11 @@ def sedi():
         out.append((f"dado_scarico fascetta {k}", "dado_scarico", CENTRO_FASCETTA + SU * s * RAGGIO_U + DX * FACCIA_SELLA, verso_y(-DX)))
     for k, v in enumerate(BORCHIE):
         out.append((f"vite_paracalore {k}", "vite_paracalore", MOTORE + P(U_BORCHIE, CATALIZZATORE.y, CATALIZZATORE.z) + v * TESTA_PARACALORE, verso_y(v)))
+    for k, p in enumerate(VITI_STAFFA_BLOCCO):
+        out.append((f"vite_staffa_scarico basamento {k}", "vite_staffa_scarico", MOTORE + p, verso_y(-DIETRO)))
+    out.append(("vite_staffa_scarico tubo", "vite_staffa_scarico", MOTORE + VITE_STAFFA_TUBO, verso_y(DX)))
+    for k, p in enumerate(VITI_SCUDO):      # nome proprio: non sono le viti del paracalore davanti
+        out.append((f"scudo vite {k}", "vite_paracalore", p, verso_y(-SU)))
     for n, f, v in APPESI:
         c = centro_perno(f, v)
         out.append((f"gommino_scarico {n}", "gommino_scarico", c + SU * QM["interasse_fori"] / 2, None))

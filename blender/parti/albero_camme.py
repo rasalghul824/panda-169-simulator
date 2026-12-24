@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
-from motore import ASSE_CAMME, CAMME, DX, GOMMA, LAVORATO, P, Point, Polygon, SENSORE_FASE_Y, VALVOLE, affinity, box, centro_alzata, dipingi, fetta, filettato, fondi, giro, pezzo, profilo_camma, sottrai  # noqa: E402
+from motore import ASSE_CAMME, CAMME, DX, GIU, GOMMA, LAVORATO, P, Point, Polygon, R_CAMME_CAVE, R_FORI_CAMME, SENSORE_FASE_Y, SUPPORTI_CAMME, VALVOLE, affinity, box, centro_alzata, cil, dipingi, fetta, filettato, fondi, giro, pezzo, profilo_camma, sottrai  # noqa: E402
 from minuteria import genera, quote  # noqa: E402
 
 ID = "albero_camme"
@@ -23,6 +23,11 @@ def crea(variante="nuovo"):
     # Mezzo disco: il sensore lo vede una volta ogni due giri di manovella.
     fondi(o, fetta(affinity.translate(Point(0, 0).buffer(22, 48).intersection(box(-30, -30, 30, 0)).union(Point(0, 0).buffer(14, 32)), ASSE_CAMME, 0), SENSORE_FASE_Y - 5, SENSORE_FASE_Y + 5, 0.3))
     sottrai(o, filettato("vite_puleggia_camme", P(ASSE_CAMME, 212, 0), DX, 2, 40, 2))
+    # Albero cavo: l'olio entra dalla gola del supporto centrale e arriva agli altri due.
+    sottrai(o, giro([(r - 0.8, -2.5), (r + 2, -2.5), (r + 2, 2.5), (r - 0.8, 2.5)], CAMME, DX, 64))
+    sottrai(o, cil(CAMME, DX, -160, 163, R_CAMME_CAVE, 32, 0.1))
+    for y in SUPPORTI_CAMME:
+        sottrai(o, cil(P(ASSE_CAMME, y, 0), GIU, 0, r + 1, R_FORI_CAMME, 20, 0.05))
     labbro = giro([(r + 0.02, 171), (19.95, 168.3), (19.95, 174.8), (17.5, 174.8), (16, 172), (r + 0.02, 172)], CAMME, DX, 64)
     lucido = lambda c, n: abs(n[1]) < 0.2 and math.hypot(c[0] - ASSE_CAMME, c[2]) > r - 0.1 and abs(c[1] - SENSORE_FASE_Y) > 6  # noqa: E731
     dipingi(o, "ghisa", ((0.13, 0.13, 0.135), 0.9, 0.55), ("lucido", LAVORATO, lucido))

@@ -3,9 +3,15 @@ import sys
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
-from scocca import A, APPESI, DX, FERITOIA, GIU, IND, LARGO, POMPA_Y, POMPA_Z, RUGGINE, STRETTO, SU, SU_CODA, SU_DAVANTI, SU_GANCI, SU_ORECCHIE, SU_SERBATOIO, VERNICE, VITI_SERBATOIO, Vector, Z_FINE, Z_GRADINO, Z_PARATIA, Z_PARETE, centro_perno, dado_saldato, filettato, finito, fondi, foro, genera, lamiera, meno, piastra, quote, scatola, somma  # noqa: E402
+from scocca import A, APPESI, DX, FASE, FERITOIA, GIOCO, GIU, IND, LARGO, POMPA_Y, POMPA_Z, RUGGINE, STRETTO, SU, SU_CODA, SU_DAVANTI, SU_GANCI, SU_ORECCHIE, SU_SCUDO, SU_SERBATOIO, VERNICE, VITI_SCUDO, VITI_SERBATOIO, Vector, Z_FINE, Z_GRADINO, Z_PARATIA, Z_PARETE, asta, b, centro_perno, dado_saldato, femmina, filettato, finito, fondi, foro, genera, lamiera, meno, piastra, posa, quote, scatola, somma  # noqa: E402
 
 ID = "pianale"
+
+
+def _cieco(p):
+    """Foro filettato che non buca il pavimento."""
+    q = quote("vite_paracalore")
+    return posa(femmina(q["diametro_filetto"] / 2, q["passo_filetto"], -q["lunghezza"] - 0.8, 1.0, -q["lunghezza"] + FASE), b(p), b(GIU).to_track_quat("Z", "Y"))
 
 
 def crea(variante="nuovo"):
@@ -39,10 +45,13 @@ def crea(variante="nuovo"):
     viti = [(p.copy(), GIU, "vite_serbatoio", 10.05 + q["spessore_piedi"]) for p in VITI_SERBATOIO]
     for v in viti:
         fondi(o, dado_saldato(*v))
+    # Quattro distanziali filettati per il paracalore dello scarico.
+    for p in VITI_SCUDO:
+        fondi(o, asta(A(SU_SCUDO + GIOCO, p.y, p.z), A(SU_DAVANTI + 0.8, p.y, p.z), 8, 32, 0.3))
     marcio = variante != "nuovo"
     if marcio:                                      # bucato dalla ruggine vicino al sottoporta
         meno(o, [foro(A(SU_DAVANTI, -62.0 - 8 * (k % 2), 700.0 + 14.3 * k), SU, 13.1 - 1.7 * abs(k - 2), 12 + k) for k in range(5)])
-    meno(o, [filettato(*v[:3]) for v in viti])
+    meno(o, [filettato(*v[:3]) for v in viti] + [_cieco(p) for p in VITI_SCUDO])
     return finito(ID, [(o, "vernice_scocca", VERNICE if not marcio else ((0.33, 0.14, 0.05), 0.1, 0.85))])
 
 

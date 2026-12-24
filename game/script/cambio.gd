@@ -19,7 +19,7 @@ const FOLLI := {"ingranaggio_prima": "1", "ingranaggio_seconda": "2", "ingranagg
 const VERSO := {"1": 1.0, "3": 1.0, "5": 1.0, "2": -1.0, "4": -1.0, "R": -1.0}  ## +1 = asta verso il motore.
 const ASTA := {"1": "12", "2": "12", "3": "34", "4": "34", "5": "5r", "R": "5r"}
 const NOMI := {"": "folle", "1": "prima", "2": "seconda", "3": "terza", "4": "quarta", "5": "quinta", "R": "retromarcia"}
-const VELATI := ["campana_cambio", "scatola_cambio", "scatola_differenziale", "coperchio_quinta", "supporto_cambio", "vite_cambio", "vite_coperchio_quinta", "vite_supporto_cambio", "vite_campana", "tappo_cambio"]
+const VELATI := ["campana_cambio", "scatola_cambio", "scatola_differenziale", "coperchio_quinta", "supporto_cambio", "vite_cambio", "vite_coperchio_quinta", "vite_supporto_cambio", "vite_campana", "tappo_cambio", "tappo_scatto"]
 ## Restano sul motore quando il cambio scende.
 const SUL_MOTORE := ["spingidisco", "vite_spingidisco", "disco_frizione"]
 const PRESA := 0.4  ## Fino a qui l'anello sincronizzatore pareggia i giri, poi il manicotto prende i dentini.
@@ -27,7 +27,7 @@ const PRESA := 0.4  ## Fino a qui l'anello sincronizzatore pareggia i giri, poi 
 ## Per ogni passo: [inizio del nome, "vite" o spostamento in mm, da, a, resta in vista?]. Le viti escono verso la loro testa, i dadi dalla parte opposta.
 const MOSSE := {
 	"olio_scolato": [["tappo_cambio scarico", "vite", 0.0, 1.0]],
-	"semiassi_tolte": [["semiasse destra", DX * 260, 0.4, 1.0], ["semiasse sinistra", -DX * 260, 0.4, 1.0]],
+	"semiassi_tolte": [["semiasse destra", DX * 260, 0.4, 1.0], ["semiasse sinistra", -DX * 260, 0.4, 1.0], ["anello_semiasse 0", DX * 260, 0.4, 1.0], ["anello_semiasse 1", -DX * 260, 0.4, 1.0]],
 	"cambio_svitato": [["vite_supporto_cambio", "vite", 0.0, 0.4], ["supporto_cambio", SU * 130, 0.3, 0.7], ["vite_campana", "vite", 0.5, 1.0]],
 	"spingidisco_tolto": [["vite_spingidisco", "vite", 0.0, 0.5], ["spingidisco", -DX * 170, 0.4, 1.0], ["disco_frizione", -DX * 120, 0.5, 1.0]],
 	"reggispinta_tolto": [["reggispinta", DX * 130, 0.0, 0.5], ["forcella_frizione", SU * 260, 0.4, 0.9], ["forcella_frizione forcella", DX * 140, 0.6, 1.0]],
@@ -39,7 +39,8 @@ const MOSSE := {
 	"differenziale_tolto": [["corona_differenziale", DX * 200, 0.0, 1.0, true], ["scatola_differenziale", DX * 200, 0.0, 1.0, true], ["vite_corona", DX * 200, 0.0, 1.0, true], ["perno_satelliti", DX * 200, 0.0, 1.0, true],
 		["planetario", DX * 200, 0.0, 1.0, true], ["satellite", DX * 200, 0.0, 1.0, true]],
 	"differenziale_aperto": [["vite_corona", "vite", 0.0, 0.3], ["corona_differenziale", -DX * 90, 0.2, 0.5], ["perno_satelliti", SU * 130, 0.4, 0.7], ["satellite", DIETRO * 110, 0.6, 0.85], ["planetario", DIETRO * 110, 0.7, 0.95], ["scatola_differenziale", DX * 110, 0.9, 1.0]],
-	"scatola_tolta": [["vite_telaio_forcelle", "vite", 0.0, 0.3], ["scatola_cambio", -DX * 330, 0.2, 1.0], ["tappo_cambio carico", -DX * 330, 0.2, 1.0], ["paraolio_semiasse 1", -DX * 330, 0.2, 1.0],
+	"scatti_tolti": [["tappo_scatto", "vite", 0.0, 0.4], ["molla_scatto", DIETRO * 130, 0.3, 0.7], ["sfera_scatto", DIETRO * 130, 0.6, 1.0]],
+	"scatola_tolta": [["sensore_velocita", -DX * 330, 0.2, 1.0], ["vite_telaio_forcelle", "vite", 0.0, 0.3], ["scatola_cambio", -DX * 330, 0.2, 1.0], ["tappo_cambio carico", -DX * 330, 0.2, 1.0], ["paraolio_semiasse 1", -DX * 330, 0.2, 1.0],
 		["cuscinetto_primario 1", -DX * 330, 0.2, 1.0], ["cuscinetto_secondario 1", -DX * 330, 0.2, 1.0], ["cuscinetto_differenziale 1", -DX * 330, 0.2, 1.0]],
 	"forcelle_tolte": [["ingranaggio_retro", SU * 130, 0.0, 0.6], ["leva_retro", SU * 160, 0.0, 0.7], ["telaio_forcelle", DIETRO * 170, 0.2, 1.0], ["forcella_12", DIETRO * 170, 0.2, 1.0], ["forcella_34", DIETRO * 170, 0.2, 1.0], ["asta_5r", DIETRO * 170, 0.2, 1.0]],
 	"primario_tolto": [["albero_primario", -DIETRO * 200, 0.0, 1.0]],
@@ -65,10 +66,10 @@ const PASSI := [
 	["Metti la retro", "marcia_R", 1.0, "Un terzo ingranaggio si infila tra i due alberi, coi denti dritti: per questo la retro fischia. Se gratta, aspetta tre secondi a pedale giù."],
 	["Lascia piano", "pedale", 0.0, "Con un ingranaggio in più in mezzo, il secondario gira al contrario."],
 	["Muoviti indietro", "giri", 22.0, "Guarda la corona: verso opposto a prima."],
-	["Torna in folle", "marcia_R", 0.0, "Fine del giro di prova. Adesso si smonta."],
+	["Torna in folle", "marcia_R", 0.0, "Lo scatto che senti è una sfera che cade in una gola dell'asta: tre gole, marcia, folle, marcia. Se la molla è stanca, la marcia salta fuori. Fine del giro di prova: adesso si smonta."],
 	["Richiudi", "spaccato", 0.0, "Per cambiare la frizione il cambio deve scendere: è tutta manodopera, per questo si cambia il kit intero."],
 	["Scola l'olio", "olio_scolato", 1.0, "PRIMA prova che il tappo di carico in alto si sviti: se è bloccato non potresti più riempire. Auto in piano sui cavalletti, batteria staccata. Circa 1,65 litri, da confermare."],
-	["Sfila le semiassi", "semiassi_tolte", 1.0, "Prima via ruote, montanti e avviamento. Leva corta tra giunto e scatola, un colpo secco. Non tirare l'albero: il giunto si apre."],
+	["Sfila le semiassi", "semiassi_tolte", 1.0, "Prima via ruote, montanti e avviamento. Leva corta tra giunto e scatola, un colpo secco: l'anello elastico in punta si stringe e lascia il planetario. Non tirare l'albero: il giunto si apre."],
 	["Svita il cambio", "cambio_svitato", 1.0, "PRIMA sostieni il motore da sopra e il cambio con un cric: tolto il supporto non li regge più niente. Poi i tre cavi (vista Comandi) e le viti della campana."],
 	["Togli il cambio", "cambio_tolto", 1.0, "Pesa 33 kg: in due o col cric da cambi, mai sulle braccia da sdraiato. Dritto indietro finché il primario esce dal disco, poi giù."],
 	["Togli la frizione", "spingidisco_tolto", 1.0, "Sei viti da 10, mezzo giro ciascuna, in croce. Il disco cade: tienilo. Polvere: panno umido, mai aria compressa. Guarda la faccia del volano."],
@@ -79,6 +80,7 @@ const PASSI := [
 	["Togli la campana", "campana_tolta", 1.0, "Dieci viti, poi mazzuolo di gomma. Mai cacciaviti tra i piani: lì tiene solo il sigillante."],
 	["Togli il differenziale", "differenziale_tolto", 1.0, "Esce girando un poco: i denti della corona sono inclinati, come una vite."],
 	["Apri il differenziale", "differenziale_aperto", 1.0, "Corona, perno, due satelliti, due planetari. Se la corona è rovinata si cambia col secondario: sono accoppiati."],
+	["Togli gli scatti", "scatti_tolti", 1.0, "Tre grani dietro, esagono da 4: sotto ognuno una molla e una sfera. Tieni il dito, saltano. Sono loro il «clic» della leva. Se resti senza una sfera, è rimasta nel foro: calamita."],
 	["Togli la scatola", "scatola_tolta", 1.0, "Prima le due viti del telaio delle forcelle, da davanti. Poi gli alberi escono dalla scatola tutti insieme, con le forcelle."],
 	["Togli le forcelle", "forcelle_tolte", 1.0, "Tre aste per cinque marce e la retro. La leva piatta rovescia il movimento: quinta e retro stanno sulla stessa asta."],
 	["Togli il primario", "primario_tolto", 1.0, "I pignoni sono ricavati nell'albero: un dente scheggiato vuol dire albero nuovo."],
@@ -87,6 +89,7 @@ const PASSI := [
 	["Rimetti il primario", "primario_tolto", 0.0, "I due alberi vanno accostati insieme, coi denti in presa."],
 	["Rimetti le forcelle", "forcelle_tolte", 0.0, "Ogni forcella nella sua gola. Tutto in folle."],
 	["Infila nella scatola", "scatola_tolta", 0.0, "Alberi e forcelle in un colpo solo, dritti. Due viti sul telaio, con frenafiletti."],
+	["Rimetti gli scatti", "scatti_tolti", 0.0, "Aste in folle, poi sfera, molla, grano a filo con frenafiletti. Le tre molle devono essere lunghe uguali. Muovi ogni asta: deve scattare in tre posizioni."],
 	["Chiudi il differenziale", "differenziale_aperto", 0.0, "Planetari e satelliti oliati. Viti della corona nuove, con frenafiletti, in croce: 88 Nm è un valore usuale, da confermare."],
 	["Rimetti il differenziale", "differenziale_tolto", 0.0, "Il precarico dei suoi cuscinetti si regola con gli spessori: serve il manuale."],
 	["Rimetti la campana", "campana_tolta", 0.0, "Piani puliti e cordone sottile di sigillante. Viti in croce, 25 Nm da confermare. Gli alberi devono girare a mano."],
@@ -97,7 +100,7 @@ const PASSI := [
 	["Rimonta la frizione", "spingidisco_tolto", 0.0, "Volano e piatto sgrassati. Mozzo sporgente verso il cambio. Senza cuscinetto pilota il disco si centra con l'attrezzo. Viti in croce: 10 Nm, da confermare."],
 	["Rimonta il cambio", "cambio_tolto", 0.0, "Ben dritto. Se non accosta a mano, gira un poco l'albero motore da una vite della puleggia. Non tirarlo con le viti e non farlo pendere dal disco."],
 	["Avvita il cambio", "cambio_svitato", 0.0, "Tre viti qui, sull'auto controlla quante sono: 80 Nm da confermare. Supporto, cavi e regolazione della frizione."],
-	["Rimetti le semiassi", "semiassi_tolte", 0.0, "Paraoli nuovi e unti. Spingi finché l'anello elastico scatta: tirando il giunto non deve uscire."],
+	["Rimetti le semiassi", "semiassi_tolte", 0.0, "Paraoli e anelli elastici nuovi. Spingi finché l'anello elastico scatta: tirando il giunto non deve uscire."],
 	["Riempi d'olio", "olio_scolato", 0.0, "Tappo in basso con la calamita pulita. Riempi dal tappo di carico finché l'olio arriva al bordo. Poi prova ogni marcia a motore spento."],
 ]
 ## Dove guarda la camera: punto nel sistema del motore (mm), distanza, rotazione.
@@ -108,6 +111,7 @@ const VICINO := {
 	"olio_scolato": [Vector3(110, -290, 120), 0.95, Vector2(2.7, -0.25)], "semiassi_tolte": [Vector3(60, -260, 140), 1.9, Vector2(2.75, 0.15)], "cambio_svitato": [Vector3(0, -300, 40), 1.2, Vector2(2.6, 0.45)], "cambio_tolto": [Vector3(0, -260, 40), 1.45, Vector2(2.55, 0.25)],
 	"spingidisco_tolto": [Vector3(0, -240, 0), 1.0, Vector2(2.5, 0.2)], "al_banco": [Vector3(20, -340, 70), 0.77, Vector2(2.6, 0.3)], "reggispinta_tolto": [Vector3(-40, -200, 20), 0.64, Vector2(0.95, 0.3)], "quinta_tolta": [Vector3(0, -440, 60), 0.72, Vector2(2.5, 0.3)],
 	"comando_tolto": [Vector3(-80, -370, 120), 0.61, Vector2(2.6, 0.4)], "campana_tolta": [Vector3(20, -240, 80), 0.90, Vector2(0.8, 0.25)], "differenziale_tolto": [Vector3(30, -230, 100), 0.83, Vector2(0.95, 0.25)], "differenziale_aperto": [Vector3(60, -80, 165), 0.54, Vector2(0.9, 0.25)],
+	"scatti_tolti": [Vector3(-22, -450, 175), 0.5, Vector2(-2.6, 0.4)],
 	"scatola_tolta": [Vector3(0, -390, 70), 0.77, Vector2(2.6, 0.35)], "forcelle_tolte": [Vector3(0, -370, 90), 0.61, Vector2(2.6, 0.45)], "primario_tolto": [Vector3(0, -370, 20), 0.61, Vector2(2.4, 0.45)], "marce_tolte": [Vector3(0, -420, 70), 0.72, Vector2(2.35, 0.35)],
 }
 const DURATE := {"semiassi_tolte": 1.6, "giri": 6.0, "giri_curva": 6.0, "marce_tolte": 2.2, "quinta_tolta": 1.8, "differenziale_aperto": 1.8, "marcia_1": 1.6, "marcia_5": 1.6, "marcia_R": 1.6, "pedale": 1.0, "cambio_tolto": 1.4}
@@ -334,6 +338,15 @@ func corsa_asta(a: String) -> float:
 	return VERSO[marcia] * moti.corsa * innesto if marcia and ASTA[marcia] == a else 0.0
 
 
+## Quanto sale la sfera di scatto: rotola sul bordo della gola, poi sul tondo, poi ricade nella gola accanto.
+func alzata_sfera(corsa: float) -> float:
+	var r: float = moti.scatto.sfera
+	var h: float = moti.scatto.gola
+	var x := absf(corsa - moti.corsa * roundf(corsa / moti.corsa))
+	var bordo := sqrt(r * r - (r - h) ** 2)
+	return h - r + sqrt(r * r - (bordo - x) ** 2) if x < bordo else h
+
+
 ## Altezza del dito del comando: prima si sceglie il piano, poi si innesta.
 func piano() -> float:
 	return lerpf(moti.piano_folle, moti.piani[marcia] if marcia else moti.piano_folle, minf(innesto * 5.0, 1.0))
@@ -408,7 +421,11 @@ func _dove(v: Dictionary) -> Transform3D:
 		"albero_comando":
 			var y := corsa_asta(ASTA[marcia]) if marcia else 0.0
 			return Transform3D(Basis(), Vector3(moti.piano_folle - piano(), 0, 0)) * _attorno(Vector3.RIGHT, asin(y / moti.raggio_dito), Vector3(0, -moti.comando[1], moti.comando[0])) * m
-		"planetario":
+		"sfera_scatto":
+			return Transform3D(Basis(), Vector3(0, 0, alzata_sfera(corsa_asta(v.nome.get_slice(" ", 1))))) * m
+		"molla_scatto":  # si accorcia tra sfera e grano
+			return m * Transform3D(Basis.from_scale(Vector3(1, 1.0 - alzata_sfera(corsa_asta(v.nome.get_slice(" ", 1))) / moti.scatto.molla, 1)), Vector3.ZERO)
+		"planetario", "anello_semiasse":
 			return Motore.orario(ruote[int(v.nome.right(1))], dif[0], dif[1]) * m
 		"satellite":
 			var g := deg_to_rad((ruote[0] - corona) * moti.bevel[0] / moti.bevel[1])

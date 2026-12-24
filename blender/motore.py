@@ -470,6 +470,12 @@ PRIGIONIERI = [(FLANGIA_X * math.cos(a) + FLANGIA_Y * math.sin(a)) * Q_TUBO["cer
 DADO_FLANGIA = quote("guarnizione_scarico")["spessore"] + Q_TUBO["spessore_flangia"] + 0.15   # dalla flangia del catalizzatore alla faccia dei dadi
 BORCHIE = [Vector((0, math.sin(a), -math.cos(a))) for a in (math.radians(-50), math.radians(50))]   # viti del paracalore, a U_BORCHIE sopra l'albero
 U_BORCHIE, FACCIA_BORCHIE = 115.0, quote("paracalore_scarico")["raggio"] - 0.45
+# Staffa tra basamento e tubo d'uscita del catalizzatore, in comune con blender/scarico.py: sotto-testa delle viti.
+FACCIA_STAFFA, FIANCO_STAFFA = -97.0, 8.0                  # piano sul basamento (indietro) e piano della borchia sul tubo (y)
+Q_STAFFA = quote("staffa_catalizzatore")
+VITI_STAFFA_BLOCCO = [P(u, -2.0, FACCIA_STAFFA - Q_STAFFA["spessore"] - 0.05) for u in (-20.0, 14.0)]
+_tubo = min(morbida(USCITA_SCARICO, 30.0, 5.0), key=lambda c: abs(-c.x + 18))
+VITE_STAFFA_TUBO = Vector((_tubo.x, FIANCO_STAFFA + Q_STAFFA["spessore"] + 0.05, _tubo.z))
 FILTRO, FILTRO_VERSO = P(12, 62, -110), P(-0.35, 0, -1).normalized()
 
 # Filtro aria, in comune con blender/aria.py: attacco dei vapori d'olio in cima al coperchio punterie e i due piedi sul collettore che reggono la scatola.
@@ -575,6 +581,83 @@ SENSORE_GIRI, SENSORE_GIRI_VERSO = P(0, 229.0, 76.0 + 26.0), IND
 SENSORE_FASE_Y = -78.0
 
 
+# --- Olio in pressione ------------------------------------------------------------------------------------------------
+# Percorso ipotizzato, ma forato davvero nei getti: (nome, punti, raggio, pezzi forati). Pompa, filtro, canale principale, supporti; poi su nella testata attorno a una vite, e camme cave.
+CANALE = P(52, 0, -76)              # canale principale, lungo il fianco davanti del basamento
+_y = lambda p, y: Vector((p.x, y, p.z))  # noqa: E731
+FILTRO_DENTRO = FILTRO - FILTRO_VERSO * 14
+VITE_OLIO = (0.0, 43.0)             # la vite della testata attorno a cui sale l'olio
+OLIO = [
+    ("pompa", [P(20, 175.0, -20), P(20, 175.0, -49), P(20, 155, -49)], 3.4, ("pompa_olio",)),
+    ("mandata", [P(20, 170, -49), P(20, 157, -49), P(20, 157, -93), P(20, 80, -93), P(20, 80, -93) - FILTRO_VERSO * -30], 4.0, ("blocco_motore",)),
+    ("dal filtro", [FILTRO + FILTRO_VERSO * 18, FILTRO_DENTRO, _y(CANALE, FILTRO.y)], 3.5, ("blocco_motore",)),
+    ("canale", [_y(CANALE, -172), _y(CANALE, 160)], 4.5, ("blocco_motore",)),
+    *[(f"banco {k}", [_y(CANALE, y), P(40, y, -20), P(20, y, -10)], 3.0, ("blocco_motore",)) for k, y in enumerate(BANCO)],
+    ("traversa", [P(40, 0, -20), P(40, 0, 56.5), P(188, 0, 56.5), P(188, *VITE_OLIO)], 2.5, ("blocco_motore",)),
+    ("pressostato", [P(142, 0, 56.5), P(142, 39, 56.5), P(142, 39, 62)], 2.5, ("blocco_motore",)),
+    ("camme", [P(SOTTO_TESTA + 30, *VITE_OLIO), P(SOTTO_TESTA + 30, 0, 38), P(ASSE_CAMME - 11, 0, 0)], 2.0, ("testata",)),
+]
+R_VITE_OLIO = 6.5                   # foro allargato attorno alla vite: la corona libera e' il condotto
+R_CAMME_CAVE, R_FORI_CAMME, R_FORI_ALBERO = 3.5, 1.5, 2.5
+
+
+def fora_olio(ogg, id_pezzo, *altri):
+    """Fora tutti i condotti di un pezzo in un colpo solo. Il risolutore MANIFOLD regge meglio di EXACT i tubi che si incontrano."""
+    utensili = [tubo(morbida(punti, 4.0, 1.5), r, 24) for _, punti, r, pezzi in OLIO if id_pezzo in pezzi] + list(altri)
+    for o, operazione in [(utensili[0], None)] + [(u, "UNION") for u in utensili[1:]] + [(ogg, "DIFFERENCE")]:
+        if operazione:
+            primo, secondo = (ogg, utensili[0]) if operazione == "DIFFERENCE" else (utensili[0], o)
+            m = primo.modifiers.new("olio", "BOOLEAN")
+            m.operation, m.solver, m.object = operazione, "MANIFOLD", secondo
+            bpy.context.view_layer.objects.active = primo
+            bpy.ops.object.modifier_apply(modifier=m.name)
+            assert len(primo.data.polygons), f"{id_pezzo}: getto o condotti non chiusi"
+            bpy.data.objects.remove(secondo, do_unlink=True)
+    return ogg
+
+
+def corona_olio(u0, u1):
+    return cil(P(0, *VITE_OLIO), SU, u0, u1, R_VITE_OLIO, 32, 0.1)
+
+
+def strade_olio():
+    """Linee per il gioco: dal fondo della coppa ai perni, a passi di 12 mm. Ogni ramo dice da che ramo e a che distanza parte."""
+    fondo = FONDO - quote("coppa_olio")["profondita"] + 12
+    d = {n: p for n, p, _, _ in OLIO}
+    su = [P(188, *VITE_OLIO), P(SOTTO_TESTA + 30, *VITE_OLIO)]
+    tronco = [P(fondo, 60, 0), P(-88, 60, 0), P(-88, 120, 0), P(-88, 174.5, 0), P(-26, 174.5, 0), P(-2, 174.5, -29), *d["pompa"][:2], *d["mandata"][1:], FILTRO + DX * 18 + FILTRO_VERSO * 40, FILTRO + FILTRO_VERSO * 60, *d["dal filtro"]]
+    y0 = FILTRO.y
+    rami = [("tronco", None, tronco)]
+    rami += [(f"canale {v}", "tronco", [_y(CANALE, y0), _y(CANALE, y)]) for v, y in (("destro", BANCO[0]), ("sinistro", BANCO[-1]))]
+    for k, y in enumerate(BANCO):
+        m = [_y(CANALE, y), P(40, y, -20), P(0, y, 0)]
+        if k < 4:                   # dal perno di banco a quello di biella, lungo il braccio dell'albero
+            m.append(P(MANOVELLA * math.cos(math.radians(fase_cilindro(k))), CILINDRI[k], 0))
+        rami.append((f"banco {k}", "canale destro" if y > y0 else "canale sinistro", m))
+    rami.append(("testata", "banco 2", [*d["traversa"][:-1], *su, *d["camme"][1:], P(ASSE_CAMME, 0, 0)]))
+    rami += [(f"camme {v}", "testata", [P(ASSE_CAMME, 0, 0), P(ASSE_CAMME, y, 0)]) for v, y in (("destra", 156), ("sinistra", -156))]
+    rami.append(("pressostato", "testata", d["pressostato"][:2]))
+    fatti, arrivo = [], {}
+    for n, da, p in rami:
+        s = 0.0
+        if da:                      # distanza dalla coppa del punto da cui il ramo si stacca
+            linea = arrivo[da]
+            s = min(linea, key=lambda v: (v[1] - p[0]).length)[0]
+        resto = 0.0
+        arrivo[n] = [(s, p[0])]
+        for a, c in zip(p, p[1:]):
+            l = (c - a).length
+            while resto <= l:
+                q = a.lerp(c, resto / l) if l else a
+                arrivo[n].append((s + resto, q))
+                fatti.append([round(s + resto, 1), *[round(x, 2) for x in q]])
+                resto += 12.0
+            s += l
+            resto -= l
+        arrivo[n].append((s, p[-1]))
+    return sorted(fatti)
+
+
 def moti():
     """Numeri che servono a gioco e test per far girare il motore."""
     r = lambda x: round(x, 4)  # noqa: E731
@@ -583,7 +666,8 @@ def moti():
             "valvole": {f"{t}{i}": centro_alzata(i, t) for i, t, _ in VALVOLE},
             "pompa": [95.0, -72.0], "tenditore": [170.0, r(Z_TENDITORE)], "alternatore": [r(-ALTERNATORE.x), r(ALTERNATORE.z)],
             "rapporti": {"camme": Z_ALBERO / Z_CAMME, "pompa": Z_ALBERO / Z_POMPA, "tenditore": -Z_ALBERO * PASSO / (2 * math.pi * R_TENDITORE), "alternatore": QU["diametro"] / QL["diametro_puleggia"]},
-            "passo_cinghia": PASSO, "giro_cinghia": Z_ALBERO * PASSO, "mezzo_cinghia": MEZZO_CINGHIA}
+            "passo_cinghia": PASSO, "giro_cinghia": Z_ALBERO * PASSO, "mezzo_cinghia": MEZZO_CINGHIA,
+            "condotti_olio": [{"nome": n, "raggio": r_, "pezzi": list(z), "punti": [[r(c) for c in q] for q in p]} for n, p, r_, z in OLIO]}
 
 
 if __name__ == "__main__":
@@ -591,6 +675,6 @@ if __name__ == "__main__":
     righe = ",\n  ".join(json.dumps(v) for v in voci)
     linea = [[round(c, 4) for c in q] for q in percorso()]
     testo = '{\n"nota": "Scritto da blender/motore.py: non modificare a mano. mm, assi del motore: x basso, y distribuzione, z indietro.",\n"moti": ' + json.dumps(moti(), indent=1)
-    testo += ',\n"sedi": [\n  ' + righe + '\n],\n"cinghia": ' + json.dumps(linea) + "\n}\n"
+    testo += ',\n"sedi": [\n  ' + righe + '\n],\n"cinghia": ' + json.dumps(linea) + ',\n"olio": ' + json.dumps(strade_olio()) + "\n}\n"
     (DATI.parent / "motore.json").write_text(testo, encoding="utf-8")
     print("creato motore.json:", len(voci), "pezzi")

@@ -1,0 +1,41 @@
+{
+  "id": "vite_staffa_scarico",
+  "nome": "Vite della staffa del catalizzatore",
+  "gruppo": "scarico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 3,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_filetto": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "stimato", "nota": "Passo usuale per questo diametro. Da misurare."},
+    "lunghezza": {"valore": 16.0, "unita": "mm", "stato": "stimato", "nota": "Dallo spessore da stringere. Da misurare."},
+    "altezza_testa": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_flangia": {"valore": 17.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "chiave": {"valore": 13.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/vite_staffa_scarico_nuova.glb"}
+  },
+  "ispezione": {
+    "invito": "Cotta dal calore: sbloccante, poi avanti e indietro.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Tre M8: due nel basamento, una nel catalizzatore. Si accostano tutte a mano e si stringono per ultime, a collettore già fermo: così la staffa non tira"}
+  },
+  "mostra": [
+    ["Filetto", "diametro_filetto"],
+    ["Lunghezza", "lunghezza"],
+    ["Chiave", "chiave"]
+  ],
+  "serraggi": {
+    "staffa": {"valore": 25, "unita": "Nm", "stato": "stimato", "nota": "Valore usuale per M8. Verificare sul manuale."}
+  },
+  "montaggio": {
+    "origine": "sotto la testa",
+    "asse_godot": "gambo verso -Y"
+  },
+  "fonti": {}
+}

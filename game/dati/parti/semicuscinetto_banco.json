@@ -13,7 +13,9 @@
     "diametro_esterno": {"valore": 51.709, "unita": "mm", "stato": "catalogo", "fonte": "fiat_manovellismo", "nota": "Diametro della sede."},
     "spessore": {"valore": 1.84, "unita": "mm", "stato": "stimato", "nota": "Dalla sede e dal perno, con il gioco Fiat di 0,025-0,040 mm."},
     "larghezza": {"valore": 19.0, "unita": "mm", "stato": "stimato", "nota": "Come quello di biella. Da misurare."},
-    "gioco": {"valore": 0.03, "unita": "mm", "stato": "catalogo", "fonte": "fiat_manovellismo", "nota": "0,025-0,040 mm."}
+    "gioco": {"valore": 0.03, "unita": "mm", "stato": "catalogo", "fonte": "fiat_manovellismo", "nota": "0,025-0,040 mm."},
+    "diametro_foro": {"valore": 5.0, "unita": "mm", "stato": "stimato", "nota": "Foro dell'olio, un poco più piccolo del condotto. Da misurare."},
+    "angolo_foro": {"valore": 26.565, "unita": "gradi", "stato": "stimato", "nota": "Dalla verticale verso il canale. Dipende dal percorso ipotizzato."}
   },
   "varianti": {
     "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/semicuscinetto_banco_nuovo.glb"},

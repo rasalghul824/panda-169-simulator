@@ -40,6 +40,8 @@ const MOSSE := {
 const PASSI := [
 	["Guarda dentro", "spaccato", 1.0, "Quattro cilindri, 1242 cm³. Il cilindro 1 è dal lato della distribuzione. Col cursore giri l'albero motore a mano."],
 	["Falli girare", "giri", 2.0, "Due giri = un ciclo: aspirazione, compressione, scoppio, scarico. Ordine degli scoppi 1-3-4-2. Guarda: 1 e 4 salgono insieme, ma uno comprime e l'altro scarica."],
+	["Segui l'olio", "olio", 1.0, "Pescante, pompa, filtro, poi il canale lungo il basamento: da lì ai cinque supporti e, dentro l'albero, alle bielle. Un ramo sale attorno a una vite della testata e riempie l'albero a camme, che è cavo. Percorso ipotizzato."],
+	["Spegni il motore", "olio", 0.0, "Fermo il motore, la pressione sparisce. Spia rossa accesa in marcia = niente olio ai perni: spegni SUBITO, bastano pochi secondi per rovinare l'albero. Prima si guarda l'astina, poi il pressostato."],
 	["Richiudi", "spaccato", 0.0, "L'albero a camme gira a metà velocità: 24 denti sotto, 48 sopra. Ogni valvola si apre una volta ogni due giri."],
 	["Estrai il motore", "estratto", 1.0, "Batteria staccata, liquidi scolati, auto sui cavalletti. Il motore pesa circa un quintale col cambio: serve la gru, mai a braccia. Per molti lavori invece resta al suo posto."],
 	["Togli l'alternatore", "servizi_tolti", 1.0, "Chiave 13. Allenta l'alternatore, la cinghia dei servizi viene via. Segna il verso di rotazione se la rimonti."],
@@ -85,13 +87,14 @@ const PASSI := [
 ## Dove guarda la camera: punto nel sistema del motore (mm), distanza, rotazione. Gli altri passi mostrano tutto il motore.
 const VICINO := {
 	"spaccato": [Vector3(-170, 0, 0), 0.85, Vector2(0.5, 0.15)], "giri": [Vector3(-170, 0, 0), 0.85, Vector2(0.62, 0.12)],
+	"olio": [Vector3(-120, 0, 0), 0.95, Vector2(2.55, 0.12)],
 	"accensione_tolta": [Vector3(-270, 0, -60), 0.81, Vector2(2.5, 0.35)], "aspirazione_tolta": [Vector3(-230, 0, 120), 0.98, Vector2(-0.6, 0.35)], "scarico_tolto": [Vector3(-150, 0, -150), 0.94, Vector2(2.6, 0.15)],
 	"puleggia_tolta": [Vector3(-60, 230, 0), 0.77, Vector2(0.5, 0.15)], "carter_tolto": [Vector3(-170, 220, 0), 0.89, Vector2(0.45, 0.15)], "cinghia_tolta": [Vector3(-180, 210, 0), 0.81, Vector2(0.4, 0.12)], "pompa_tolta": [Vector3(-130, 200, -40), 0.68, Vector2(0.45, 0.12)],
 	"coperchio_tolto": [Vector3(-330, 0, 0), 0.81, Vector2(0.6, 0.75)], "camme_tolte": [Vector3(-330, 20, 0), 0.89, Vector2(0.6, 0.6)], "punterie_tolte": [Vector3(-330, 0, 0), 0.72, Vector2(0.6, 0.8)],
 	"testata_tolta": [Vector3(-330, 0, 0), 1.10, Vector2(0.6, 0.3)], "valvole_tolte": [Vector3(-400, 0, 0), 1.06, Vector2(0.6, 0.15)], "coppa_tolta": [Vector3(20, 0, 0), 1.02, Vector2(0.6, -0.35)],
 	"pistoni_tolti": [Vector3(-200, 0, 0), 1.19, Vector2(0.6, 0.35)], "volano_tolto": [Vector3(0, -160, 30), 0.81, Vector2(-2.2, 0.2)], "pompa_olio_tolta": [Vector3(0, 100, 0), 0.81, Vector2(0.5, 0.1)], "albero_tolto": [Vector3(20, 0, 0), 0.98, Vector2(0.6, -0.45)],
 }
-const DURATE := {"giri": 5.0, "camme_tolte": 1.4, "testata_tolta": 1.2, "valvole_tolte": 1.6, "pistoni_tolti": 1.4}
+const DURATE := {"giri": 5.0, "olio": 3.0, "camme_tolte": 1.4, "testata_tolta": 1.2, "valvole_tolte": 1.6, "pistoni_tolti": 1.4}
 
 var centro := Vector3(-0.27, -0.54, -0.165)
 var SGUARDI := {}
@@ -107,7 +110,14 @@ var _vert := []            ## Per ogni vertice della cinghia: [ascissa, distanza
 var _arrays := []
 var _cinghia_a := INF
 var _veli := {}
+var _gocce: MultiMeshInstance3D
 
+## 0 = motore spento, 1 = l'olio in pressione ha raggiunto tutti i perni.
+var olio := 0.0:
+	set(v):
+		olio = v
+		if _gocce:
+			_gocce.multimesh.visible_instance_count = roundi(v * _gocce.multimesh.instance_count)
 var giri := 0.0:
 	set(v):
 		giri = 0.0 if v >= 6.0 else v
@@ -163,6 +173,7 @@ func monta(usato: bool, con_auto := true) -> void:
 			else:
 				fermo.add_child(parti[n])
 	_prepara_cinghia()
+	_prepara_olio(dati.olio)
 	for k in VICINO:
 		SGUARDI[k] = [(VICINO[k][0] + Punti.punto("motore")) / 1000.0, VICINO[k][1], VICINO[k][2]]
 	if con_auto:
@@ -264,6 +275,34 @@ func _posa() -> void:
 		v.nodo.transform = t
 		v.nodo.visible = visibile
 	_muovi_cinghia()
+
+
+# --- Olio -------------------------------------------------------------------------------------------------------------
+## Una goccia per punto, in ordine di distanza dalla coppa: [distanza, x, y, z]. Si vedono anche dietro i pezzi, che sono pieni.
+func _prepara_olio(punti: Array) -> void:
+	var sfera := SphereMesh.new()
+	sfera.radius = 0.0042
+	sfera.height = 0.0084
+	sfera.radial_segments = 10
+	sfera.rings = 5
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.albedo_color = Color(1.0, 0.66, 0.1)
+	m.no_depth_test = true
+	m.render_priority = 1
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	sfera.material = m
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = sfera
+	mm.instance_count = punti.size()
+	for i in punti.size():
+		mm.set_instance_transform(i, Transform3D(Basis(), Vector3(punti[i][1], punti[i][2], punti[i][3]) / 1000.0))
+	mm.visible_instance_count = 0
+	_gocce = MultiMeshInstance3D.new()
+	_gocce.name = "Olio"
+	_gocce.multimesh = mm
+	gruppo.add_child(_gocce)
 
 
 # --- Cinghia ----------------------------------------------------------------------------------------------------------

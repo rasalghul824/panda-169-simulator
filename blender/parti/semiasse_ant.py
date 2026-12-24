@@ -64,7 +64,9 @@ def crea(variante="nuova", sinistra=False):
     rc, zc = q["diametro_giunto_cambio"] / 2, fondo + q["lunghezza_codolo_cambio"]
     albero = tornito("albero", [(0, zg - 2), (ra, zg - 2), (ra, zc + 82), (0, zc + 82)], 64)
     interno = tornito("interno", [(0, fondo), (11.5, fondo), (12.5, fondo + 1.5), (12.5, zc - 12.4), (rn, zc - 12), (rn, zc), (rc - 6, zc), (rc, zc + 8), (rc, zc + 79), (rc - 2, zc + 81), (0, zc + 81)], 96)
-    fondi(interno, estruso("scanalato", denti(q["denti_cambio"], 14.0, 12.4), fondo + 2, zc - 12))
+    fondi(interno, estruso("scanalato", denti(q["denti_cambio"], 14.0, 12.4), fondo + 0.7, zc - 12))
+    gola = fondo + q["gola_anello"]                 # gola dell'anello elastico che la trattiene nel planetario
+    sottrai(interno, tornito("gola", [(10.3, gola - 1.1), (16, gola - 1.1), (16, gola + 1.1), (10.3, gola + 1.1)], 64))
     cuffia = soffietto(rg, CAMPANA, ra, CAMPANA - q["lunghezza_cuffia_ruota"], 5)
     cuffia_interna = soffietto(rc, zc + 72, ra, zc + 142, 3)
     vecchia = variante == "strappata"

@@ -1,0 +1,34 @@
+{
+  "id": "sfera_scatto",
+  "nome": "Sfera di scatto",
+  "gruppo": "cambio",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 3,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "acciaio temprato", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro": {"valore": 6.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/sfera_scatto_nuova.glb"},
+    "consumata": {"etichetta": "Consumata", "modello": "res://modelli/sfera_scatto_consumata.glb"}
+  },
+  "ispezione": {
+    "invito": "Falla rotolare su un vetro.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Liscia e tonda. È lei il «clic» che senti nella leva: cade nella gola dell'asta e la tiene in marcia o in folle"},
+    "consumata": {"esito": 2, "testo": "Schiacciata da una parte: non cade più a fondo nella gola e la marcia salta fuori in rilascio. Si cambiano tutte e tre, con le molle"}
+  },
+  "mostra": [
+    ["Diametro", "diametro"]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "centro della sfera, in folle",
+    "asse_godot": "+Y"
+  },
+  "fonti": {}
+}

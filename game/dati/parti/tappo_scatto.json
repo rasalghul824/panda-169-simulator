@@ -1,0 +1,36 @@
+{
+  "id": "tappo_scatto",
+  "nome": "Tappo dello scatto",
+  "gruppo": "cambio",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 3,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "acciaio zincato", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_filetto": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "stimato", "nota": "Passo usuale per questo diametro. Da misurare."},
+    "lunghezza_filetto": {"valore": 12.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "chiave": {"valore": 4.0, "unita": "mm", "stato": "stimato", "nota": "Esagono incassato. Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/tappo_scatto_nuovo.glb"}
+  },
+  "ispezione": {
+    "invito": "Tieni un dito davanti mentre lo sviti: la molla spinge.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Un grano senza testa che chiude il foro e carica la molla. Frenafiletti medio: se si allenta, la marcia salta e da lì esce olio"}
+  },
+  "mostra": [
+    ["Filetto", "diametro_filetto"],
+    ["Esagono", "chiave"]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "faccia esterna, filetto verso -Y",
+    "asse_godot": "+Y"
+  },
+  "fonti": {}
+}
