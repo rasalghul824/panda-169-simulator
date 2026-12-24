@@ -1,0 +1,84 @@
+{
+  "id": "cerniera_cofano",
+  "nome": "Cerniera del cofano",
+  "gruppo": "carrozzeria",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "lato": "destro; il sinistro e' lo specchio",
+  "codici": {
+    "oem": [],
+    "equivalenti": [
+      "Prasco FT1223703 (dx)",
+      "Prasco FT1223704 (sx)"
+    ]
+  },
+  "materiale": {
+    "nome": "lamiera d'acciaio",
+    "densita_kg_m3": 7850
+  },
+  "quote": {
+    "spessore": {
+      "valore": 3.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "diametro_perno": {
+      "valore": 8.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "nuova": {
+      "etichetta": "Libera",
+      "modello": "res://modelli/cerniera_cofano_nuova.glb"
+    },
+    "arrugginita": {
+      "etichetta": "Arrugginita",
+      "modello": "res://modelli/cerniera_cofano_arrugginita.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Muovi il braccio: deve girare senza gioco.",
+    "azione": "Ispeziona",
+    "nuova": {
+      "esito": 0,
+      "testo": "I fori sono larghi apposta: allentando le viti il cofano si sposta e si mette in luce"
+    },
+    "arrugginita": {
+      "esito": 1,
+      "testo": "Dura e arrugginita: a forza di spingere piega il cofano. Sbloccante, poi grasso sul perno"
+    }
+  },
+  "mostra": [
+    [
+      "Spessore",
+      "spessore"
+    ],
+    [
+      "Perno",
+      "diametro_perno"
+    ]
+  ],
+  "serraggi": {
+    "lato_scocca": {
+      "valore": 24,
+      "unita": "Nm",
+      "stato": "catalogo",
+      "fonte": "elearn",
+      "nota": "M8, solo le viti sulla scocca. Per il lato cofano il manuale non dà un valore."
+    }
+  },
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "elearn": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753134/",
+    "prasco": "https://www.autoparti.it/fiat/panda-169/30755/11754/cofano-motore-componenti-insonorizzazione"
+  }
+}

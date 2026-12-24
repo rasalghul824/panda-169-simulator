@@ -1,0 +1,89 @@
+{
+  "id": "vite_autofilettante",
+  "nome": "Vite autofilettante",
+  "gruppo": "carrozzeria",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 14,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "acciaio zincato",
+    "densita_kg_m3": 7850
+  },
+  "quote": {
+    "diametro_filetto": {
+      "valore": 4.8,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "passo_filetto": {
+      "valore": 1.6,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Usuale per questo diametro. Da misurare."
+    },
+    "lunghezza": {
+      "valore": 16.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "chiave": {
+      "valore": 8.0,
+      "unita": "mm",
+      "stato": "da_confermare",
+      "nota": "Vedi fonti."
+    },
+    "altezza_testa": {
+      "valore": 4.5,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "diametro_flangia": {
+      "valore": 12.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "nuova": {
+      "etichetta": "Nuova",
+      "modello": "res://modelli/vite_autofilettante_nuova.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Guarda filetto e ruggine.",
+    "azione": "Ispeziona",
+    "nuova": {
+      "esito": 0,
+      "testo": "Quattordici: cinque per passaruota, quattro per la griglia. Poca coppia: prende nella plastica o nella lamiera"
+    }
+  },
+  "mostra": [
+    [
+      "Filetto",
+      "diametro_filetto"
+    ],
+    [
+      "Lunghezza",
+      "lunghezza"
+    ],
+    [
+      "Chiave",
+      "chiave"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "sotto la testa",
+    "asse_godot": "gambo verso -Y"
+  },
+  "fonti": {
+    "autodoc": "https://club.autodoc.co.uk/pdf-manuals/club/ii-169/hatchback/headlights/pdf/EN-how-to-change-headlights-on-fiat-panda-169-replacement-guide.pdf"
+  }
+}

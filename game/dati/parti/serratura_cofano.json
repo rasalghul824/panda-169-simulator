@@ -1,0 +1,79 @@
+{
+  "id": "serratura_cofano",
+  "nome": "Serratura del cofano",
+  "gruppo": "carrozzeria",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": [
+      "Miraglio 37/221"
+    ]
+  },
+  "materiale": {
+    "nome": "lamiera d'acciaio",
+    "densita_kg_m3": 7850
+  },
+  "quote": {
+    "spessore": {
+      "valore": 2.5,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "interasse_viti": {
+      "valore": 112,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Due viti in asole, dal disegno Fiat. Da misurare."
+    },
+    "corsa_asola": {
+      "valore": 8,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Regolazione in altezza. Da misurare."
+    }
+  },
+  "varianti": {
+    "nuova": {
+      "etichetta": "Pulita e ingrassata",
+      "modello": "res://modelli/serratura_cofano_nuova.glb"
+    },
+    "secca": {
+      "etichetta": "Secca",
+      "modello": "res://modelli/serratura_cofano_secca.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Chiudila con un cacciavite a cofano APERTO, poi tira la leva: deve scattare.",
+    "azione": "Ispeziona",
+    "nuova": {
+      "esito": 0,
+      "testo": "Due ganci: la forchetta tiene chiuso, la leva nera è la sicura e si sposta con la mano. Le asole servono a centrarla"
+    },
+    "secca": {
+      "esito": 1,
+      "testo": "Secca e arrugginita: la forchetta non torna. Pulisci, sbloccante, poi grasso. Mai chiudere il cofano finché non scatta bene a mano"
+    }
+  },
+  "mostra": [
+    [
+      "Lamiera",
+      "spessore"
+    ],
+    [
+      "Interasse viti",
+      "interasse_viti"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "elearn": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753138/"
+  }
+}

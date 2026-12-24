@@ -1,0 +1,75 @@
+{
+  "id": "cavo_cofano",
+  "nome": "Cavo di apertura",
+  "gruppo": "carrozzeria",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": [
+      "Cofle 1606.50"
+    ]
+  },
+  "materiale": {
+    "nome": "acciaio e plastica",
+    "densita_kg_m3": 2500
+  },
+  "quote": {
+    "lunghezza_guaina": {
+      "valore": 1675,
+      "unita": "mm",
+      "stato": "da_confermare",
+      "nota": "Cofle 1606.50: 1850/1675. Attribuito: totale/guaina. Un altro cavo in catalogo e' 1505/1375.",
+      "fonte": "cofle"
+    },
+    "diametro_guaina": {
+      "valore": 6.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "nuovo": {
+      "etichetta": "Scorrevole",
+      "modello": "res://modelli/cavo_cofano_nuovo.glb"
+    },
+    "sfilacciato": {
+      "etichetta": "Sfilacciato",
+      "modello": "res://modelli/cavo_cofano_sfilacciato.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Tira la leva a sinistra, sotto la plancia: dura o molle?",
+    "azione": "Ispeziona",
+    "nuovo": {
+      "esito": 0,
+      "testo": "Va dalla serratura alla leva lato guida. Curve larghe: se la guaina si piega, il cavo si blocca"
+    },
+    "sfilacciato": {
+      "esito": 1,
+      "testo": "Fili rotti vicino alla serratura. Si cambia SUBITO: se si spezza a cofano chiuso, aprirlo diventa un lavoro lungo"
+    }
+  },
+  "mostra": [
+    [
+      "Guaina",
+      "lunghezza_guaina"
+    ],
+    [
+      "Diametro",
+      "diametro_guaina"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "elearn": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753138/",
+    "cofle": "https://www.espertoautoricambi.it/ricambi-online/cofano-motore/fiat-panda/panda-169"
+  }
+}

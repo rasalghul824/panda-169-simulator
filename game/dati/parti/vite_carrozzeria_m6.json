@@ -1,0 +1,99 @@
+{
+  "id": "vite_carrozzeria_m6",
+  "nome": "Vite M6 della carrozzeria",
+  "gruppo": "carrozzeria",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 16,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "acciaio zincato",
+    "densita_kg_m3": 7850
+  },
+  "quote": {
+    "diametro_filetto": {
+      "valore": 6.0,
+      "unita": "mm",
+      "stato": "catalogo",
+      "nota": "Dal manuale Fiat.",
+      "fonte": "elearn"
+    },
+    "passo_filetto": {
+      "valore": 1.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Usuale per questo diametro. Da misurare."
+    },
+    "lunghezza": {
+      "valore": 16.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "chiave": {
+      "valore": 10.0,
+      "unita": "mm",
+      "stato": "da_confermare",
+      "nota": "Vedi fonti."
+    },
+    "altezza_testa": {
+      "valore": 6.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "diametro_flangia": {
+      "valore": 14.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "nuova": {
+      "etichetta": "Nuova",
+      "modello": "res://modelli/vite_carrozzeria_m6_nuova.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Guarda filetto e ruggine.",
+    "azione": "Ispeziona",
+    "nuova": {
+      "esito": 0,
+      "testo": "Sedici: sette per parafango, due per la serratura. Quella tra parafango e paraurti si blocca spesso: sbloccante la sera prima"
+    }
+  },
+  "mostra": [
+    [
+      "Filetto",
+      "diametro_filetto"
+    ],
+    [
+      "Lunghezza",
+      "lunghezza"
+    ],
+    [
+      "Chiave",
+      "chiave"
+    ]
+  ],
+  "serraggi": {
+    "parafango": {
+      "valore": 8,
+      "unita": "Nm",
+      "stato": "catalogo",
+      "fonte": "elearn",
+      "nota": "M6, parafango su scocca. Per la serratura il manuale non dà un valore."
+    }
+  },
+  "montaggio": {
+    "origine": "sotto la testa",
+    "asse_godot": "gambo verso -Y"
+  },
+  "fonti": {
+    "elearn": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753354",
+    "chiave": "https://www.pressreader.com/uk/car-mechanics-uk/20200801/284597424964241"
+  }
+}

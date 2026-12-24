@@ -89,6 +89,11 @@ func _esegui() -> void:
 	for m in [["longherone_ant", Vector3.ZERO, 1], ["traversa_rinforzo_ant", Vector3.ZERO, 1], ["traversa_superiore_ant", Vector3.ZERO, 1], ["staffa_radiatore", Vector3.ZERO, 1], ["staffa_vaschetta", Vector3.ZERO, 1], ["supporto_batteria", Vector3.ZERO, 1],
 			["staffa_batteria", Vector3(0, 28, 0), 1], ["pianale", Vector3(0, 1300, 2260), 1], ["vite_scocca_m6", Vector3(0, 22, 0), 1], ["vite_scocca_m8", Vector3(0, 28, 0), 1], ["vite_scocca_m10", Vector3(0, 35, 0), 1]]:
 		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
+	for m in [["parafango_ant", Vector3.ZERO, 1], ["ossatura_parafango", Vector3.ZERO, 1], ["passaruota_ant", Vector3.ZERO, 1], ["cofano_ant", Vector3(0, 1290, 0), 1], ["cerniera_cofano", Vector3.ZERO, 2], ["asta_cofano", Vector3.ZERO, 1],
+			["tampone_cofano", Vector3(0, 18, 18), 1], ["serratura_cofano", Vector3.ZERO, 3], ["cavo_cofano", Vector3.ZERO, 3], ["griglia_ant", Vector3.ZERO, 1], ["paraurti_ant", Vector3.ZERO, 1],
+			["vite_carrozzeria_m6", Vector3(0, 22, 0), 1], ["vite_cerniera_m8", Vector3(0, 28, 0), 1], ["vite_paraurti", Vector3(0, 23, 0), 1], ["vite_autofilettante", Vector3(0, 20.5, 0), 1]]:
+		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
+	_prova_carrozzeria()
 	_prova_scocca()
 	_prova_alimentazione()
 	_prova_raffreddamento()
@@ -187,6 +192,10 @@ func _esegui() -> void:
 			["tubo_vapori_aspirazione", 1, "farfalla", "minimo"], ["interruttore_inerziale", 1, "asciutto", "premilo"],
 			["longherone_ant", 0, "colpo", "banco di riscontro"], ["traversa_rinforzo_ant", 1, "acqua", "radiatore"], ["traversa_superiore_ant", 1, "cofano", "serratura"], ["staffa_radiatore", 0, "gola", "ipotesi"], ["staffa_vaschetta", 0, "balla", "radiatore"],
 			["supporto_batteria", 1, "bicarbonato", "cambio"], ["staffa_batteria", 0, "Chiave da 13", "cassa"], ["staffa_batteria", 1, "urto", "poli"], ["pianale", 0, "quattro dadi", "quattro ganci"], ["pianale", 1, "carrozziere", "revisione"],
+			["parafango_ant", 0, "8 Nm", "sigillante"], ["parafango_ant", 1, "vernice", "ruggine"], ["ossatura_parafango", 0, "cerniera", "luce"], ["passaruota_ant", 1, "gomma", "faro"], ["cofano_ant", 0, "DUE", "quattro viti"], ["cofano_ant", 1, "scontrino", "parabrezza"],
+			["cerniera_cofano", 1, "Sbloccante", "grasso"], ["asta_cofano", 0, "vento", "asola"], ["tampone_cofano", 1, "balla", "Svitalo"], ["serratura_cofano", 0, "sicura", "asole"], ["serratura_cofano", 1, "grasso", "Mai chiudere"],
+			["cavo_cofano", 1, "Fili rotti", "SUBITO"], ["griglia_ant", 1, "linguetta", "vibra"], ["paraurti_ant", 0, "sei sotto", "in avanti"], ["paraurti_ant", 1, "salda", "traversa"], ["vite_carrozzeria_m6", 0, "Sedici", "sbloccante"],
+			["vite_cerniera_m8", 0, "Otto", "pennarello"], ["vite_paraurti", 0, "T30", "Dieci"], ["vite_autofilettante", 0, "Quattordici", "Poca coppia"],
 			["vite_scocca_m6", 0, "Sei", "dado saldato"], ["vite_scocca_m8", 0, "Sette", "fascia"], ["vite_scocca_m10", 0, "Quattro", "puntoni"],
 			["vite_spina_disco_ant", 0, "guida", "allineati"], ["vite_disco_ant", 0, "bulloni", "Poca coppia"], ["raccordo_tubo_freno_ant", 1, "chiave per raccordi", "Sbloccante"]]:
 		_premi_vista(visore, caso[0])
@@ -216,7 +225,7 @@ func _esegui() -> void:
 	verifica("2,4 mm" in visore.esito.text and not visore.contenuto.ruota.visible, "tolta la ruota mostra la sporgenza del pistoncino")
 
 	# Viste di tutta l'auto: ogni passo porta la sua proprieta' al valore giusto e la camera torna indietro.
-	for v in ["sterzo", "impianto_freni", "comandi", "alimentazione", "scarico", "scocca", "raffreddamento"]:
+	for v in ["sterzo", "impianto_freni", "comandi", "alimentazione", "scarico", "scocca", "carrozzeria", "raffreddamento"]:
 		_premi_vista(visore, v)
 		verifica(not visore.lati.visible and visore.cursore.visible == (v in ["sterzo", "raffreddamento", "alimentazione"]), v + ": nessun lato da scegliere")
 		for p in visore._passi():
@@ -926,6 +935,47 @@ func _prova_raffreddamento() -> void:
 	e._posa()
 	verifica(e.voci.all(func(v): return v.nodo.visible and v.nodo.transform.is_equal_approx(prima[v.nome])), "raffreddamento: rimontato, ogni pezzo e' in sede")
 	verifica(e.temperatura == 20.0 and e.ventola == 0 and e.spurgo_aperto == 0.0, "raffreddamento: alla fine e' tutto freddo e chiuso")
+	e.free()
+
+
+## Carrozzeria: serratura, sicura, asta, smontaggio e ritorno. Stessi numeri di tests/test_carrozzeria.py.
+func _prova_carrozzeria() -> void:
+	var e := Carrozzeria.new()
+	root.add_child(e)
+	e.monta(false)
+	var prima := {}
+	for v in e.voci:
+		prima[v.nome] = v.nodo.transform
+		verifica(v.nodo.transform.origin.distance_to(v.sede.origin / 1000.0) < 1e-5 and v.nodo.visible, "carrozzeria: %s in sede" % v.nome)
+	verifica(e.pezzi["parafango_ant sinistro carrozzeria"].transform.basis.determinant() < 0.0, "carrozzeria: il parafango sinistro e' specchiato")
+	verifica(e.pezzi["ruota sinistra pneumatico_ant fianco"].transform.basis.determinant() > 0.0, "carrozzeria: la gomma sinistra non e' specchiata")
+	verifica(e.giro_scrocco() == 0.0, "carrozzeria: a cofano chiuso la forchetta e' chiusa")
+	e.leva_tirata = 1.0
+	verifica(is_equal_approx(e.alzato(), 0.015) and absf(e.giro_scrocco() + 28.1) < 0.1, "carrozzeria: leva tirata, forchetta a %.1f gradi" % e.giro_scrocco())
+	e.cofano_aperto = 0.2
+	verifica(is_equal_approx(e.alzato(), 0.015), "carrozzeria: prima si sposta la sicura, poi si alza")
+	e.cofano_aperto = 0.7
+	verifica(is_equal_approx(e.alzato(), e.moti.oltre), "carrozzeria: per infilare l'asta si alza un po' oltre")
+	e.cofano_aperto = 1.0
+	verifica(is_equal_approx(e.alzato(), 1.0) and e.giro_scrocco() == -45.0, "carrozzeria: cofano appoggiato all'asta")
+	# La punta dell'asta e' nell'asola del cofano.
+	var lungo := Vector3(-0.21, 0, 1).normalized() * float(e.moti.lunghezza_asta)
+	var punta: Vector3 = e._moto("asta_cofano") * (e._v(e.moti.perno_asta) + lungo)
+	verifica(punta.distance_to(e._moto("cofano_ant") * e._v(e.moti.asola)) < 0.05, "carrozzeria: la punta dell'asta e' nell'asola")
+	e.cofano_aperto = 0.0
+	e.leva_tirata = 0.0
+	var fatti := []
+	for p in Carrozzeria.PASSI:
+		e.set(p[1], p[2])
+		fatti.append(p[1])
+		if p[1] == "cofano_tolto" and p[2] == 1.0:
+			var restano: Array = ["longherone_ant", "ossatura_parafango", "cerniera_cofano", "asta_cofano", "cavo_cofano", "vite_cerniera_m8"]
+			for file in Carrozzeria.ATTORNO:
+				restano += Carrozzeria.ATTORNO[file]
+			for v in e.voci:
+				verifica(v.nodo.visible == (v.id in restano and not v.nome.begins_with("vite_cerniera_m8 cofano")), "carrozzeria: smontata, %s" % v.nome)
+	verifica(Carrozzeria.PASSI.all(func(p): return fatti.count(p[1]) == 2) and fatti.size() == 18, "carrozzeria: ogni passo si fa e si disfa una volta")
+	verifica(e.voci.all(func(v): return v.nodo.visible and v.nodo.transform.is_equal_approx(prima[v.nome])), "carrozzeria: rimontata, ogni pezzo e' in sede")
 	e.free()
 
 

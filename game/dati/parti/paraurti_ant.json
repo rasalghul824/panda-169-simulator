@@ -1,0 +1,86 @@
+{
+  "id": "paraurti_ant",
+  "nome": "Paraurti anteriore",
+  "gruppo": "carrozzeria",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": [
+      "Prasco FT1231011"
+    ]
+  },
+  "materiale": {
+    "nome": "polipropilene",
+    "densita_kg_m3": 920
+  },
+  "quote": {
+    "peso": {
+      "valore": 4.0,
+      "unita": "kg",
+      "stato": "catalogo",
+      "nota": "Prasco FT1231011; altre schede dicono 4,2 e 3,14.",
+      "fonte": "prasco"
+    },
+    "spessore": {
+      "valore": 3.2,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Con questo il peso e' 3,2 kg: tra i 3,14 e i 4,0 delle schede. Da misurare."
+    },
+    "sbalzo": {
+      "valore": 700,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Dal centro ruota al punto piu' avanti. Lunghezza 3538 meno passo 2299 = 1239 in tutto, davanti e dietro. Da misurare."
+    }
+  },
+  "varianti": {
+    "nuovo": {
+      "etichetta": "Intero",
+      "modello": "res://modelli/paraurti_ant_nuovo.glb"
+    },
+    "crepato": {
+      "etichetta": "Crepato",
+      "modello": "res://modelli/paraurti_ant_crepato.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Guarda gli attacchi, non solo la vernice.",
+    "azione": "Ispeziona",
+    "nuovo": {
+      "esito": 0,
+      "testo": "Quattro viti in alto, sei sotto, una per lato nel parafango. Poi si sfila in avanti, meglio in due"
+    },
+    "crepato": {
+      "esito": 1,
+      "testo": "Crepa in basso. La plastica si salda a caldo dal retro; dopo un urto guarda anche la traversa che sta dietro"
+    }
+  },
+  "mostra": [
+    [
+      "Spessore",
+      "spessore"
+    ],
+    [
+      "Sbalzo",
+      "sbalzo"
+    ],
+    [
+      "Peso",
+      "peso"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "elearn": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753353",
+    "prasco": "https://www.espertoautoricambi.it/ricambi-online/paraurti/fiat-panda/panda-169",
+    "misure": "https://cararac.com/spec/fiat/panda/hatchback-2004/"
+  }
+}

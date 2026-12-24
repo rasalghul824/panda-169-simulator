@@ -1,0 +1,73 @@
+{
+  "id": "passaruota_ant",
+  "nome": "Passaruota",
+  "gruppo": "carrozzeria",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "lato": "destro; il sinistro e' lo specchio",
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "polipropilene",
+    "densita_kg_m3": 920
+  },
+  "quote": {
+    "raggio": {
+      "valore": 338,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Deve lasciar girare la gomma sterzata. Da misurare."
+    },
+    "spessore": {
+      "valore": 2.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "nuovo": {
+      "etichetta": "Intero",
+      "modello": "res://modelli/passaruota_ant_nuovo.glb"
+    },
+    "strappato": {
+      "etichetta": "Strappato",
+      "modello": "res://modelli/passaruota_ant_strappato.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Guarda i fori delle viti e la parte bassa.",
+    "azione": "Ispeziona",
+    "nuovo": {
+      "esito": 0,
+      "testo": "Riparo di plastica: tiene acqua e sassi lontani da fari, cavi e lamiera. Prima si toglie la ruota"
+    },
+    "strappato": {
+      "esito": 1,
+      "testo": "Strappato vicino alle viti: può toccare la gomma. L'acqua arriva alla spina del faro: si cambia"
+    }
+  },
+  "mostra": [
+    [
+      "Raggio",
+      "raggio"
+    ],
+    [
+      "Spessore",
+      "spessore"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "elearn": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753310/",
+    "forum": "https://www.fiatforum.com/threads/headlamp-removal.503754/"
+  }
+}

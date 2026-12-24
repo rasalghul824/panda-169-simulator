@@ -1,0 +1,54 @@
+{
+  "id": "ossatura_parafango",
+  "nome": "Longherina e montante",
+  "gruppo": "carrozzeria",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "lato": "destro; il sinistro e' lo specchio",
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "lamiera d'acciaio",
+    "densita_kg_m3": 7850
+  },
+  "quote": {
+    "spessore": {
+      "valore": 1.2,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Lamiera saldata: misurarla su un bordo libero."
+    }
+  },
+  "varianti": {
+    "nuova": {
+      "etichetta": "Saldata alla scocca",
+      "modello": "res://modelli/ossatura_parafango_nuova.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Guarda i punti di saldatura e il piede del montante.",
+    "azione": "Ispeziona",
+    "nuova": {
+      "esito": 0,
+      "testo": "Parte della scocca: porta parafango, cerniera e asta. Se è piegata, cofano e porta non tornano più in luce"
+    }
+  },
+  "mostra": [
+    [
+      "Spessore",
+      "spessore"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "elearn": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753354"
+  }
+}

@@ -1,4 +1,4 @@
-"""Traversa superiore: chiude in alto il vano radiatore, avvitata alle due colonne. In sede. Sagoma ipotizzata."""
+"""Traversa superiore: chiude in alto il vano radiatore, avvitata alle due colonne; il telaio alto porta serratura, griglia e paraurti. In sede. Sagoma ipotizzata."""
 import sys
 from pathlib import Path
 
@@ -17,7 +17,21 @@ def crea(variante="nuova"):
     meno(corpo, [scatola(su0 + s, su1 - s, a + s, c - s, z0 + s, z1 - s, 1.5)])
     for y0, y1 in ((c - 3, MONTANTE[1]), (altro_lato(MONTANTE[1]), a + 3)):
         fondi(corpo, scatola(su0, su0 + t, y0, y1, z0, z1, 0.4))
-    viti = [(p, IND, "vite_scocca_m6", QSR["spessore"] + s + 2 * GIOCO) for p in VITI_STAFFE]
+    # Telaio alto: tubo sotto il bordo del cofano, due gambe, lamiera della serratura. Usa posizioni di carrozzeria.py, importate qui per non creare un giro.
+    from carrozzeria import GAMBE, LASTRA_S, M, QB_, QG, SU, TELAIO, TELAIO_Y, VITI_G, VITI_PA, VITI_S, QS, AV
+    t0, t1, f0, f1 = TELAIO
+    tubo = scatola(t0, t1, M - TELAIO_Y, M + TELAIO_Y, f0, f1, 1.5)
+    meno(tubo, [scatola(t0 + s, t1 - s, M - TELAIO_Y + s, M + TELAIO_Y - s, f0 + s, f1 - s, 0.8)])
+    for y0, y1, a0, a1 in ((M - GAMBE - 14, M - GAMBE + 14, f0 + 1, f1 - 1.7), (M + GAMBE - 14, M + GAMBE + 14, f0 + 1, f1 - 1.7), (M - 78, M + 78, *LASTRA_S)):
+        if a0 == LASTRA_S[0]:                       # la lamiera si appoggia davanti ai due tubi, le gambe stanno in mezzo
+            fondi(tubo, scatola(su1 - 14, t0 + 14, y0, y1, a0, a1, 0.4))
+        else:
+            fondi(tubo, scatola(su1 - 0.6, t0 + 0.6, y0, y1, a0, a1, 0.4))
+    fondi(corpo, tubo)
+    fronte = [(p, AV, "vite_carrozzeria_m6", QS["spessore"] + LASTRA_S[1] - LASTRA_S[0] + 2 * GIOCO) for p in VITI_S]
+    fronte += [(p, SU, "vite_paraurti", QB_["spessore"] + s + 2 * GIOCO) for p, _ in VITI_PA]
+    fronte += [(p, SU, "vite_autofilettante", QG["spessore"] + s + 2 * GIOCO) for p in VITI_G]
+    viti = [(p, IND, "vite_scocca_m6", QSR["spessore"] + s + 2 * GIOCO) for p in VITI_STAFFE] + fronte
     for v in viti:
         fondi(corpo, dado_saldato(*v))
     vuoti = [filettato(*v[:3]) for v in viti] + [foro(p, SU, quote("vite_scocca_m8")["diametro_filetto"] / 2 + 0.6, 8) for p in VITI_TRAVERSA]

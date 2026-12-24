@@ -23,6 +23,7 @@ I pezzi nascono da script Blender in misure reali. Il gioco è in Godot 4.6.
 ![Impianto di scarico](docs/img/scarico_insieme.png)
 ![Silenziatore in trasparenza](docs/img/scarico_gas.png)
 ![Scocca anteriore e pianale](docs/img/scocca_batteria.png)
+![Carrozzeria anteriore](docs/img/carrozzeria_aperta.png)
 
 ## Provare il gioco
 

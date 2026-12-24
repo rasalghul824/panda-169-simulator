@@ -185,7 +185,20 @@ Scheda unica: `docs/parti/elettrico.md`. In tutto 98 quote da verificare. Pompa,
 | Vista "Scocca" | Fatto: pianale in trasparenza, 24 passi |
 
 Scheda unica: `docs/parti/scocca.md`. In tutto 28 quote da verificare, e tutte le sagome sono ipotesi.
-**Prossimo: carrozzeria anteriore** (parafanghi, passaruota, cofano con serratura, paraurti e griglia), oppure filtro aria e riscaldamento, che mancano ancora nel vano motore.
+
+## Gruppo 15: carrozzeria anteriore
+
+| Componente | Stato |
+|---|---|
+| Cofano, cerniere, asta, tamponi | Fatto: 4 schede |
+| Serratura con sicura, cavo di apertura | Fatto: 2 schede |
+| Parafanghi, longherine saldate, passaruota | Fatto: 3 schede |
+| Paraurti e griglia | Fatto: 2 schede |
+| Viti M6, M8, T30, autofilettanti | Fatto: 4 schede |
+| Vista "Carrozz." | Fatto: serratura, sicura e asta funzionano; 18 passi |
+
+Scheda unica: `docs/parti/carrozzeria.md`. In tutto 48 quote da verificare. Numero e posto delle viti dai disegni Fiat, pesi dai cataloghi, superfici ipotizzate.
+**Prossimo: filtro aria e riscaldamento**, che mancano ancora nel vano motore.
 
 ## Lato
 
@@ -205,10 +218,11 @@ Impianti, carrozzeria e interni, diagnosi completa.
 - **Scarico e serbatoio**: lo scarico passa sotto e risale in un incavo del serbatoio, a 12 mm. Spostando uno va controllato l'altro (`test_scarico` in `tests/test_alimentazione.py`).
 - **Cavi del freno a mano**: passano sotto il serbatoio, a 4 mm. Se sull'auto passano di lato, rifare `cavo` in `blender/freni.py`.
 - Coppie di serbatoio (35 Nm) e ghiera (60 Nm): sono della 500L.
-- **Batteria: risolto**, sta a sinistra, lato guidatore (visto sull'auto). E' modellata sopra il cambio. Il libretto la dava a destra. **Fusibili davanti alla batteria: visto sull'auto**, come nel modello. Da guardare ancora: da che parte sono i poli (nel modello guardano avanti, col piu' verso il lato guida), dove passano i due tubi freno tra pompa e ABS (ora le girano attorno).
+- **Batteria: risolto**, sta a sinistra, lato guidatore (visto sull'auto). E' modellata sopra il cambio. Il libretto la dava a destra. **Fusibili davanti alla batteria: visto sull'auto**, come nel modello. **Da guardare ancora** (chiesto il 24 dicembre, risposta non ancora arrivata; online nessuna foto che lo dica per la 1.2): da che parte sono i poli (nel modello guardano avanti, col piu' verso il lato guida), dove passano i due tubi freno tra pompa e ABS (ora le girano attorno).
 - **Sonda lambda a valle**: messa sul tubo d'uscita del catalizzatore, prima della flangia. Il manuale Fiat la chiama "sul catalizzatore - 2" e non la nomina smontando il tubo centrale. Punto, inclinazione e posto della spina sono stimati. Cavo di catalogo da 210 mm, ma altri ricambi vanno da 200 a 480.
-- **Flangia del catalizzatore**: la pagina Fiat 2752513 parla di un dado M10x1,25 a 40 Nm; qui ci sono tre M8 a 25 Nm. Riletta: nomina un dado solo. Guardare quanti sono e che chiave prendono, poi correggere.
-- **Vaschetta**: qui e' separata, ma molte 1.2 l'hanno attaccata al radiatore. Guardare per prima cosa. Posizioni, soglie della ventola e tubo di ferro sono stimati: elenco in `docs/parti/raffreddamento.md`.
+- **Flangia del catalizzatore**: la pagina Fiat 2752513 parla di un dado M10x1,25 a 40 Nm; qui ci sono tre M8 a 25 Nm. Riletta due volte: nomina un dado solo. Chiesto all'utente il 24 dicembre, risposta non ancora arrivata: il modello non e' stato cambiato. Guardare quanti sono e che chiave prendono, poi correggere.
+- **Vaschetta**: qui e' separata, ma molte 1.2 l'hanno attaccata al radiatore. Guardare per prima cosa: chiesto il 24 dicembre, risposta non ancora arrivata. Un proprietario di una 169 su FiatForum la mostra di fianco al radiatore (https://www.fiatforum.com/threads/oil-cap.489678/post-4614278). Posizioni, soglie della ventola e tubo di ferro sono stimati: elenco in `docs/parti/raffreddamento.md`.
+- **Carrozzeria**: superfici ipotizzate; servono foto di fronte e di fianco. Viti del paraurti in alto (3 o 4), viti e dadi del passaruota, lato dell'asta, sbalzo anteriore (700). I fari sono ancora squadrati e lasciano un vuoto sopra: rifarli con le foto. Elenco in `docs/parti/carrozzeria.md`.
 - **Scocca**: sagome di traverse, puntoni, supporto batteria e pianale tutte ipotizzate. Coppia delle M8 della traversa superiore: 24 o 40 Nm secondo la pagina del manuale Fiat. Elenco in `docs/parti/scocca.md`.
 - **Litri dell'impianto di raffreddamento**: qui 4,5 (forum), il manuale Fiat (2752378) dice 6,5. Controllare a quale versione si riferisce, poi correggere `liquido_impianto`.
 - **Scarico**: percorso, forma del silenziatore, numero dei prigionieri, lato e posizione dei gommini sono ipotesi. La traversa ha ora un arco per farlo passare. Staffa del catalizzatore non modellata. Elenco in `docs/parti/scarico.md`.
@@ -294,6 +308,14 @@ Il freno posteriore e' a tamburo.
 - Prove veloci: `pytest tests/test_scocca.py` (15 secondi) e `solo_scocca.gd` (mezzo minuto).
 - `foto.sh`: `--vista` va messa prima di `--salta`, altrimenti i passi non vengono fatti.
 - Pagine 7210A18 e 7210A02 del manuale su `4cardata.info`: indirizzi in fondo a `docs/parti/scocca.md`.
+
+## Come e' fatta la carrozzeria
+
+- Coordinate dell'auto. `blender/carrozzeria.py` scrive `game/dati/carrozzeria.json` (sedi e moti); `Carrozzeria` (carrozzeria.gd) e `tests/carrozzeria.py`: stessi conti, cambiarli insieme.
+- `traversa_superiore_ant` e `traversa_rinforzo_ant` usano posizioni di `carrozzeria.py`: rigenerarle se cambiano serratura, griglia o viti del paraurti.
+- Fa parte di `vicini()` in `tests/elettrico.py`, a cofano chiuso.
+- Il manuale su `4cardata.info` ha dati anche nei disegni, che WebFetch non legge: aprire la pagina nel browser e guardarla.
+- Prove veloci: `pytest tests/test_carrozzeria.py` (mezzo minuto) e `solo_carrozzeria.gd` (20 secondi).
 
 ## Come sono fatti i comandi
 

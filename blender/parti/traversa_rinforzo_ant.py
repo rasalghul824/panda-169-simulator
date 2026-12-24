@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
-from scocca import A, BARRA, FACCIA_BARRA, MEZZERIA, NERO_LAMIERA, PIOLI, P_Y0, P_Y1, RUGGINE, R_GOMMINO, SPESSORE_FLANGIA, SU, VITI_M10, Z_PIOLI, altro_lato, asta, finito, fondi, foro, genera, meno, nella_gola, quote, scatola, somma  # noqa: E402
+from scocca import A, BARRA, FACCIA_BARRA, GIOCO, MEZZERIA, NERO_LAMIERA, PIOLI, P_Y0, P_Y1, RUGGINE, R_GOMMINO, SPESSORE_FLANGIA, SU, VITI_M10, Z_PIOLI, altro_lato, asta, dado_saldato, filettato, finito, fondi, foro, genera, meno, nella_gola, quote, scatola, somma  # noqa: E402
 from raffreddamento import AV  # noqa: E402
 
 ID = "traversa_rinforzo_ant"
@@ -27,6 +27,16 @@ def crea(variante="nuova"):
     vuoti.append(scatola(BASSO[0] + s, BASSO[1] - s, yc[0] - 30, yc[1] + 70, z0 + s, z1 - s, 2))
     corpo = somma(pieni)
     meno(corpo, vuoti)
+    # Barretta bassa: ci si avvita da sotto il paraurti. Posizioni di carrozzeria.py, importate qui per non creare un giro.
+    from carrozzeria import QB_, SOSTEGNO, VITI_PB
+    b0, b1, c0, c1, mezza = SOSTEGNO
+    barra = scatola(b0, b1, MEZZERIA - mezza, MEZZERIA + mezza, c0, c1 + 1, 1.5)
+    meno(barra, [scatola(b0 + s, b1 - s, MEZZERIA - mezza + s, MEZZERIA + mezza - s, c0 + s, c1 + 1 - s, 0.8)])
+    fondi(corpo, barra)
+    basse = [(p, v, "vite_paraurti", QB_["spessore"] + s + 2 * GIOCO) for p, v in VITI_PB]
+    for v in basse:
+        fondi(corpo, dado_saldato(*v))
+    meno(corpo, [filettato(*v[:3]) for v in basse])
     # Mensola con i fori dei gommini, piegata sul traversino.
     a, c = nella_gola(2)
     fondi(corpo, scatola(a, c, yc[0] + 30, yc[1] + 58, z1 - 1.0, Z_PIOLI + 26, 0.3))

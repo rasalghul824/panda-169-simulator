@@ -1,0 +1,63 @@
+{
+  "id": "asta_cofano",
+  "nome": "Asta del cofano",
+  "gruppo": "carrozzeria",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "acciaio",
+    "densita_kg_m3": 7850
+  },
+  "quote": {
+    "diametro": {
+      "valore": 7.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "apertura": {
+      "valore": 50,
+      "unita": "gradi",
+      "stato": "stimato",
+      "nota": "Angolo del cofano aperto. Da misurare."
+    }
+  },
+  "varianti": {
+    "nuova": {
+      "etichetta": "Dritta",
+      "modello": "res://modelli/asta_cofano_nuova.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Guarda la punta e il gommino del perno.",
+    "azione": "Ispeziona",
+    "nuova": {
+      "esito": 0,
+      "testo": "Va infilata a fondo nell'asola. Col vento il cofano può alzarsi e sfilarla: un occhio sempre lì"
+    }
+  },
+  "mostra": [
+    [
+      "Diametro",
+      "diametro"
+    ],
+    [
+      "Apertura",
+      "apertura"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "elearn": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753134/"
+  }
+}

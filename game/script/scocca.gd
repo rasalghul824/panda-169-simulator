@@ -36,7 +36,7 @@ const PASSI := [
 	["Togli la vaschetta", "vaschetta_tolta", 1.0, "Motore FREDDO e impianto scolato (vista 'Raffredd.'). Due viti nelle orecchie. Se la tua vaschetta è attaccata al radiatore, questo passo non c'è."],
 	["Togli la sua staffa", "staffa_vaschetta_tolta", 1.0, "Due viti sul puntone sinistro."],
 	["Togli le staffe del radiatore", "staffe_tolte", 1.0, "Due, dietro la traversa. I gommini restano infilati nella lamiera: segna destra e sinistra."],
-	["Togli la traversa superiore", "traversa_tolta", 1.0, "Sull'auto prima via paraurti, griglia, passaruota, fari e serratura del cofano: qui non sono disegnati. Quattro viti M8."],
+	["Togli la traversa superiore", "traversa_tolta", 1.0, "Sull'auto prima via griglia, serratura, passaruota e paraurti (vista 'Carrozz.'), poi i fari. Quattro viti M8."],
 	["Togli radiatore e ventola", "radiatore_tolto", 1.0, "Ora la strada verso l'alto è libera. Il manuale Fiat toglie invece tutto insieme: traversa, radiatore e ventola."],
 	["Togli la traversa di rinforzo", "rinforzo_tolto", 1.0, "Quattro viti M10 sui puntoni. Se una non viene: sbloccante e pazienza, il dado saldato dentro il puntone non si raggiunge."],
 	["Cala lo scarico", "scarico_tolto", 1.0, "Auto sui cavalletti, scarico freddo e sostenuto. Quattro gommini, quattro ganci saldati al pianale. I passi veri sono nella vista 'Scarico'."],

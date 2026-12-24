@@ -1,0 +1,117 @@
+{
+  "id": "parafango_ant",
+  "nome": "Parafango anteriore",
+  "gruppo": "carrozzeria",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "lato": "destro; il sinistro e' lo specchio",
+  "codici": {
+    "oem": [
+      "46827087"
+    ],
+    "equivalenti": [
+      "Prasco FT1223013"
+    ]
+  },
+  "materiale": {
+    "nome": "lamiera d'acciaio",
+    "densita_kg_m3": 7850
+  },
+  "quote": {
+    "lunghezza": {
+      "valore": 900,
+      "unita": "mm",
+      "stato": "catalogo",
+      "nota": "Prasco FT1223013: 'larghezza 900'.",
+      "fonte": "prasco"
+    },
+    "peso": {
+      "valore": 3.6,
+      "unita": "kg",
+      "stato": "catalogo",
+      "nota": "Prasco FT1223013.",
+      "fonte": "prasco"
+    },
+    "spessore": {
+      "valore": 0.8,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Scelto per tornare col peso di catalogo. Da misurare su un bordo."
+    },
+    "larghezza_auto": {
+      "valore": 1578,
+      "unita": "mm",
+      "stato": "catalogo",
+      "nota": "Larghezza dell'auto senza specchi: il parafango e' uno dei punti piu' larghi.",
+      "fonte": "misure"
+    },
+    "raggio_arco": {
+      "valore": 318,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Bordo del passaruota. Da misurare dal centro del mozzo."
+    },
+    "fine": {
+      "valore": 400,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Dal centro ruota alla porta. Da misurare."
+    }
+  },
+  "varianti": {
+    "nuovo": {
+      "etichetta": "Buono",
+      "modello": "res://modelli/parafango_ant_nuovo.glb"
+    },
+    "ammaccato": {
+      "etichetta": "Ammaccato",
+      "modello": "res://modelli/parafango_ant_ammaccato.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Guarda la luce con la porta e col cofano, poi il bordo dell'arco.",
+    "azione": "Ispeziona",
+    "nuovo": {
+      "esito": 0,
+      "testo": "Sette fissaggi M6 a 8 Nm, più il sigillante in basso. Si toglie intero: non è saldato"
+    },
+    "ammaccato": {
+      "esito": 1,
+      "testo": "Colpo sulla fiancata. Se la vernice è intera si tira dal retro senza verniciare; se è crepata entra la ruggine"
+    }
+  },
+  "mostra": [
+    [
+      "Lunghezza",
+      "lunghezza"
+    ],
+    [
+      "Lamiera",
+      "spessore"
+    ],
+    [
+      "Raggio arco",
+      "raggio_arco"
+    ]
+  ],
+  "serraggi": {
+    "viti": {
+      "valore": 8,
+      "unita": "Nm",
+      "stato": "catalogo",
+      "fonte": "elearn",
+      "nota": "M6, parafango su scocca."
+    }
+  },
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "elearn": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753354",
+    "prasco": "https://www.ebay.it/p/26017003678",
+    "misure": "https://cararac.com/spec/fiat/panda/hatchback-2004/"
+  }
+}

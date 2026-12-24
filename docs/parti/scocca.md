@@ -29,6 +29,7 @@ In tutto 28 quote da verificare. **Le sagome non sono nelle quote: sono tutte ip
 - **Manuale Fiat (eLearn 169, copia)**, 7210A18 e 7210A02: traversa sui puntoni della scocca, viti alte M8, viti basse M10. Prima si tolgono batteria (negativo), manicotto dell'aria, passaruota, griglia, paraurti; per il gruppo frontale completo anche fari e serratura del cofano. Traversa, radiatore e ventola escono insieme.
 - **Coppie**: M10 a 40 Nm in tutte e due le pagine. M8: 24 Nm nel gruppo frontale, 40 nella sola traversa. Nel gioco 24, da confermare.
 - C'e' anche una staffa di rinforzo centrale, con un dado: non modellata, manca la forma.
+- Telaio alto della traversa superiore e barretta bassa di quella di rinforzo: aggiunti col gruppo Carrozzeria, vedi `carrozzeria.md`.
 - **Batteria**: un video sulla 169 mostra una fascia fermata da una vite o un dado; Haynes 2004-2012 indica la chiave da 13. Forma, aggancio dietro e vite davanti sono ipotesi.
 - **Poli**: il catalogo dà il positivo a destra guardando la batteria dal lato dei poli, per la 1.4 Natural Power. Nel modello i poli guardano avanti, quindi il piu' sta verso il lato guida: coerente col catalogo, ma il verso in cui e' girata la batteria va visto.
 - **Fusibili davanti alla batteria**: visto sull'auto. Era gia' cosi' nel modello.
@@ -77,7 +78,7 @@ Solidi chiusi e in un pezzo solo, filetti in presa, ogni gommino trattenuto nei 
 
 ## Non modellati
 
-Parafanghi, passaruota, paraurti, griglia, cofano e serratura, paratia, sottoporta, tunnel, rinforzo centrale della traversa, attacchi di ABS, centraline, clacson e fari, coperchio della pompa, supporto motore sul longherone.
+Paratia, sottoporta, tunnel, rinforzo centrale della traversa, attacchi di ABS, centraline, clacson e fari, coperchio della pompa, supporto motore sul longherone.
 
 ## Fonti
 

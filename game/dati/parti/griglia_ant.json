@@ -1,0 +1,72 @@
+{
+  "id": "griglia_ant",
+  "nome": "Griglia",
+  "gruppo": "carrozzeria",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "ABS",
+    "densita_kg_m3": 1050
+  },
+  "quote": {
+    "spessore": {
+      "valore": 2.5,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "larghezza": {
+      "valore": 922,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Tra i due fari. Da misurare."
+    }
+  },
+  "varianti": {
+    "nuova": {
+      "etichetta": "Intera",
+      "modello": "res://modelli/griglia_ant_nuova.glb"
+    },
+    "rotta": {
+      "etichetta": "Attacco rotto",
+      "modello": "res://modelli/griglia_ant_rotta.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Guarda le quattro linguette in alto.",
+    "azione": "Ispeziona",
+    "nuova": {
+      "esito": 0,
+      "testo": "Quattro viti in alto, a cofano aperto. È la prima cosa da togliere per arrivare alla serratura"
+    },
+    "rotta": {
+      "esito": 1,
+      "testo": "Una linguetta rotta: la griglia vibra. Si incolla o si cambia; con una vite sola in più si spacca anche il resto"
+    }
+  },
+  "mostra": [
+    [
+      "Larghezza",
+      "larghezza"
+    ],
+    [
+      "Spessore",
+      "spessore"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "elearn": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753303/",
+    "forum": "https://www.fiatforum.com/threads/panda-grill-bumper-removal.458783/"
+  }
+}

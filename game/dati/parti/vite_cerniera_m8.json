@@ -1,0 +1,98 @@
+{
+  "id": "vite_cerniera_m8",
+  "nome": "Vite M8 delle cerniere",
+  "gruppo": "carrozzeria",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 8,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "acciaio zincato",
+    "densita_kg_m3": 7850
+  },
+  "quote": {
+    "diametro_filetto": {
+      "valore": 8.0,
+      "unita": "mm",
+      "stato": "catalogo",
+      "nota": "Dal manuale Fiat.",
+      "fonte": "elearn"
+    },
+    "passo_filetto": {
+      "valore": 1.25,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Usuale per questo diametro. Da misurare."
+    },
+    "lunghezza": {
+      "valore": 20.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "chiave": {
+      "valore": 13.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Usuale per questo diametro. Da misurare."
+    },
+    "altezza_testa": {
+      "valore": 8.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "diametro_flangia": {
+      "valore": 17.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "nuova": {
+      "etichetta": "Nuova",
+      "modello": "res://modelli/vite_cerniera_m8_nuova.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Guarda filetto e ruggine.",
+    "azione": "Ispeziona",
+    "nuova": {
+      "esito": 0,
+      "testo": "Otto: due per cerniera sulla scocca, due sul cofano. Prima di allentarle segna il contorno con un pennarello"
+    }
+  },
+  "mostra": [
+    [
+      "Filetto",
+      "diametro_filetto"
+    ],
+    [
+      "Lunghezza",
+      "lunghezza"
+    ],
+    [
+      "Chiave",
+      "chiave"
+    ]
+  ],
+  "serraggi": {
+    "lato_scocca": {
+      "valore": 24,
+      "unita": "Nm",
+      "stato": "catalogo",
+      "fonte": "elearn",
+      "nota": "M8 lato scocca."
+    }
+  },
+  "montaggio": {
+    "origine": "sotto la testa",
+    "asse_godot": "gambo verso -Y"
+  },
+  "fonti": {
+    "elearn": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753134/"
+  }
+}
