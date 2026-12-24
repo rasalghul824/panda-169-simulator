@@ -1,0 +1,27 @@
+{
+  "id": "interruttore_freno_mano",
+  "nome": "Interruttore del freno a mano",
+  "gruppo": "elettrico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "plastica", "densita_kg_m3": 1300},
+  "quote": {
+    "diametro": {"valore": 9, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "corsa": {"valore": 5, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/interruttore_freno_mano_nuovo.glb"},
+    "ossidato": {"etichetta": "Ossidato", "modello": "res://modelli/interruttore_freno_mano_ossidato.glb"}
+  },
+  "ispezione": {
+    "invito": "Tira la leva di uno scatto e guarda la spia.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "La leva abbassata lo tiene premuto; tirandola si chiude a massa e accende la spia"},
+    "ossidato": {"esito": 1, "testo": "Spia che lampeggia sulle buche o resta accesa a leva giù: pulire e regolare la staffetta"}
+  },
+  "mostra": [["Diametro", "diametro"], ["Corsa", "corsa"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {}
+}

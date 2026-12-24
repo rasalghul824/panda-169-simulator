@@ -1,0 +1,28 @@
+{
+  "id": "fusibile",
+  "nome": "Fusibile a lama mini",
+  "gruppo": "elettrico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 30,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "plastica", "densita_kg_m3": 1300},
+  "quote": {
+    "larghezza": {"valore": 10.9, "unita": "mm", "stato": "stimato", "nota": "Formato mini unificato."},
+    "altezza": {"valore": 16.3, "unita": "mm", "stato": "stimato", "nota": "Formato mini unificato, con le lame."},
+    "spessore": {"valore": 3.6, "unita": "mm", "stato": "stimato", "nota": "Formato mini unificato."}
+  },
+  "varianti": {
+    "buono": {"etichetta": "Buono", "modello": "res://modelli/fusibile_buono.glb"},
+    "bruciato": {"etichetta": "Bruciato", "modello": "res://modelli/fusibile_bruciato.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda il filo in controluce, oppure misura i due contatti in cima.",
+    "azione": "Ispeziona",
+    "buono": {"esito": 0, "testo": "Filo intero. Il colore dice gli ampere: 5 beige, 7,5 marrone, 10 rosso, 15 azzurro, 20 giallo, 30 verde"},
+    "bruciato": {"esito": 2, "testo": "Filo interrotto. Mai metterne uno più grosso: il fusibile protegge il cavo. Se brucia ancora, c'è un corto da cercare"}
+  },
+  "mostra": [["Larghezza", "larghezza"], ["Altezza", "altezza"], ["Spessore", "spessore"]],
+  "serraggi": {},
+  "montaggio": {"origine": "faccia d'appoggio, dove entra nella sede", "asse_godot": "fuori dalla sede verso +Y"},
+  "fonti": {"elearn_fusibili": "https://4cardata.info/elearn/169/2/2009000/2000900/2001390/2750957"}
+}

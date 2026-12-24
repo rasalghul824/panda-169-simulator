@@ -1,0 +1,27 @@
+{
+  "id": "cavo_alternatore",
+  "nome": "Cavo dell'alternatore",
+  "gruppo": "elettrico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "rame e gomma", "densita_kg_m3": 4500},
+  "quote": {
+    "sezione": {"valore": 16, "unita": "mm²", "stato": "stimato", "nota": "Per 70 A. Leggerla sul cavo."},
+    "diametro": {"valore": 9, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/cavo_alternatore_nuovo.glb"},
+    "allentato": {"etichetta": "Dado lento", "modello": "res://modelli/cavo_alternatore_allentato.glb"}
+  },
+  "ispezione": {
+    "invito": "Batteria staccata: prova a muovere il capocorda.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Dal morsetto B+ dell'alternatore al motorino: la ricarica arriva alla batteria passando da lì, come dice il manuale Fiat"},
+    "allentato": {"esito": 2, "testo": "Capocorda annerito: il dado era lento e ha scaldato. Pulire, stringere, controllare la ricarica"}
+  },
+  "mostra": [["Sezione", "sezione"], ["Diametro", "diametro"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {"elearn_e5010": "http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753536"}
+}

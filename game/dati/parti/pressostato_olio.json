@@ -1,0 +1,27 @@
+{
+  "id": "pressostato_olio",
+  "nome": "Interruttore di pressione olio",
+  "gruppo": "elettrico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "plastica", "densita_kg_m3": 1300},
+  "quote": {
+    "diametro_filetto": {"valore": 14, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "chiave": {"valore": 24, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/pressostato_olio_nuovo.glb"},
+    "perde": {"etichetta": "Perde olio", "modello": "res://modelli/pressostato_olio_perde.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda la spia rossa: accesa in MAR, spenta appena parte.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Codice K28. A motore fermo è chiuso e la spia è accesa; con la pressione si apre e la spia si spegne"},
+    "perde": {"esito": 2, "testo": "Olio sul connettore: si cambia, costa poco. Se la spia si accende in marcia FERMATI: prima il livello, poi un manometro vero"}
+  },
+  "mostra": [["Filetto", "diametro_filetto"], ["Chiave", "chiave"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {"elearn_e5030": "https://4cardata.info/elearn/169/2/2009000/2000901/2001393/169002432"}
+}

@@ -1,0 +1,28 @@
+{
+  "id": "rele",
+  "nome": "Relè",
+  "gruppo": "elettrico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 8,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "plastica", "densita_kg_m3": 1700},
+  "quote": {
+    "larghezza": {"valore": 23, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "spessore": {"valore": 15.5, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "altezza": {"valore": 25, "unita": "mm", "stato": "stimato", "nota": "Senza le lame."}
+  },
+  "varianti": {
+    "buono": {"etichetta": "Buono", "modello": "res://modelli/rele_buono.glb"},
+    "incollato": {"etichetta": "Contatti bruciati", "modello": "res://modelli/rele_incollato.glb"}
+  },
+  "ispezione": {
+    "invito": "Senti il clic con un dito mentre un aiutante aziona il comando.",
+    "azione": "Ispeziona",
+    "buono": {"esito": 0, "testo": "Una corrente piccola nella bobina chiude un contatto grande. Dando 12 volt alla bobina deve fare clic"},
+    "incollato": {"esito": 2, "testo": "Fa clic ma non passa corrente, oppure resta sempre chiuso. Prova: scambialo con uno uguale di un altro circuito"}
+  },
+  "mostra": [["Larghezza", "larghezza"], ["Spessore", "spessore"], ["Altezza", "altezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "faccia d'appoggio, dove entra nella sede", "asse_godot": "fuori dalla sede verso +Y"},
+  "fonti": {"elearn_fusibili": "https://4cardata.info/elearn/169/2/2009000/2000900/2001390/2750957"}
+}

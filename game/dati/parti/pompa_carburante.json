@@ -1,0 +1,28 @@
+{
+  "id": "pompa_carburante",
+  "nome": "Pompa e indicatore benzina",
+  "gruppo": "elettrico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "plastica", "densita_kg_m3": 1300},
+  "quote": {
+    "diametro_flangia": {"valore": 120, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "altezza": {"valore": 190, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "assorbimento": {"valore": 6, "unita": "A", "stato": "stimato", "nota": "Tipico di una pompa immersa: da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/pompa_carburante_nuovo.glb"},
+    "guasta": {"etichetta": "Guasta", "modello": "res://modelli/pompa_carburante_guasta.glb"}
+  },
+  "ispezione": {
+    "invito": "Gira la chiave su MAR e ascolta dietro.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Codice N40, dentro il serbatoio. A chiave girata ronza due secondi, poi aspetta che il motore giri. Fusibile F22, massa attraverso l'inerziale I50"},
+    "guasta": {"esito": 2, "testo": "Nessun ronzio: prima F22, relè T09 e interruttore inerziale, solo dopo la pompa. PERICOLO benzina: niente fiamme, aria aperta"}
+  },
+  "mostra": [["Flangia", "diametro_flangia"], ["Altezza", "altezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {"elearn_e5030": "https://4cardata.info/elearn/169/2/2009000/2000901/2001393/169002432", "ypsilon": "https://portal-diagnostov.com/en/2022/01/13/7507059-lancia-ypsilon-1-2-8v-petrol-engine-electronic-management-wiring-diagr/"}
+}

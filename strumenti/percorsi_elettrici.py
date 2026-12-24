@@ -1,0 +1,247 @@
+"""Trova i percorsi dei cavi elettrici: python3 strumenti/percorsi_elettrici.py  (circa 2 minuti)
+
+Legge i modelli di tutta l'auto e le porte di game/dati/elettrico.json, poi stende ogni cablaggio come un albero: ogni ramo parte dalla sua spina e
+raggiunge il punto piu' vicino del fascio gia' steso, restando accosto ai pezzi senza toccarli. Scrive game/dati/percorsi_elettrici.json.
+Va rilanciato quando si sposta o si aggiunge un pezzo vicino ai cavi; poi si rigenerano cablaggio_* e cavo_*.
+"""
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import trimesh
+from scipy.ndimage import distance_transform_edt, map_coordinates
+from skimage.graph import MCP_Geometric
+
+RADICE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RADICE / "tests"))
+import elettrico as E  # noqa: E402
+
+H = 10.0
+INIZIO, FINE = np.array([-1000.0, -1560.0, -760.0]), np.array([330.0, 200.0, 2960.0])
+FORMA = np.ceil((FINE - INIZIO) / H).astype(int)
+PARATIA, PASSAGGI = 310.0, [(-330.0, -1190.0), (-300.0, -640.0)]   # fori nella paratia: x, y
+GRAFFA = 45.0           # oltre questa distanza dai pezzi il cavo non ha dove fissarsi: costa di piu'
+VUOTO = {"collettore_scarico": 55.0, "sonda_lambda": 0.0, "cinghia": 25.0, "puleggia": 22.0, "gomma": 40.0, "cerchio": 40.0, "semiasse": 25.0, "volante": 25.0, "pedale": 20.0, "pedale_frizione": 20.0}
+# Spazi lasciati liberi per i gruppi che arrivano (radiatore, scarico) e zone dove un cavo non deve passare. min, max.
+RISERVATE = {
+    "radiatore": ((-500, -1000, -640), (90, -300, -490)),
+    "scarico": ((10, -800, -250), (330, -560, 2960)),
+    "fuori sotto": ((95, -1560, -760), (330, 200, 2960)),
+    "ruota ant dx": ((-300, -150, -310), (330, 200, 310)), "ruota ant sx": ((-300, -1560, -310), (330, -1206, 310)),
+    "ruota post dx": ((-290, -20, 1990), (330, 200, 2610)), "ruota post sx": ((-290, -1560, 1990), (330, -1336, 2610)),
+}
+
+# Cavo -> rami (porta, fili), dal primo (la sorgente) in poi. "massa X" = occhiello, "+"/"-" = polo, gli altri sono i capicorda di blender/elettrico.py.
+CABLAGGI = {
+    "cavo_positivo": (5.5, ["+", ("contatto", 1), ("B1 +", 1)]),
+    "cavo_alternatore": (4.5, ["contatto alternatore", ("B+", 1)]),
+    "cavo_massa": (5.5, ["-", ("massa C3", 1), ("massa C2", 1)]),
+    "cablaggio_motore": (None, ["M10 B", ("A30", 3), ("N70 4", 2), ("N70 3", 2), ("N70 2", 2), ("N70 1", 2), ("K46", 2), ("K47", 3), ("K36", 2), ("K43", 4), ("K56", 3), ("N74", 4), ("K50", 2), ("K30", 1), ("K17", 4), ("K18", 4), ("L10", 2)]),
+    "cablaggio_anteriore": (None, ["B1 X", ("M10 A", 14), ("massa C60", 3), ("M50", 14), ("F11 a", 3), ("F11 b", 2), ("N52", 2), ("F10 a", 3), ("F10 b", 2), ("N30", 2), ("N12", 3), ("K70 dx", 2), ("K70 sx", 2), ("A20 50", 1), ("A10 D", 1), ("I20", 2), ("N50", 4)]),
+    "cablaggio_plancia": (None, ["M1 A", ("B1 Y", 16), ("H1", 5), ("H5", 10), ("E50", 8), ("I30", 2), ("M86", 6), ("massa C15", 3)]),
+    "cablaggio_posteriore": (None, ["M1 C", ("I50", 3), ("I40", 1), ("N40", 4), ("massa C30", 2), ("K72 dx", 2), ("K72 sx", 2), ("F31", 6), ("F30", 6)]),
+}
+
+
+def raggio(fili):
+    """Un fascio si allarga con la radice del numero di fili."""
+    return round(max(2.2, 1.25 * np.sqrt(fili) + 0.6), 2)
+
+
+def cella(p):
+    return np.clip(((np.asarray(p, float) - INIZIO) / H).astype(int), 0, FORMA - 1)
+
+
+def centro(c):
+    return INIZIO + (np.asarray(c) + 0.5) * H
+
+
+def segna(griglia, m):
+    v, f = np.asarray(m.vert_properties)[:, :3], np.asarray(m.tri_verts)
+    t = trimesh.Trimesh(v, f, process=False)
+    p = np.vstack([trimesh.sample.sample_surface(t, int(t.area / 14) + 100, seed=1)[0], v])
+    p = p[((p > INIZIO) & (p < FINE)).all(1)]
+    griglia[tuple(cella(p).T)] = True
+
+
+class Spazio:
+    def __init__(self):
+        pieni = {**E.vicini(), **E.montati(senza=E.CABLAGGI), **E.in_moto()}
+        base, gruppi = np.zeros(FORMA, bool), {}
+        for k, m in pieni.items():
+            mesh = m.to_mesh()
+            segna(base, mesh)
+            for n, d in VUOTO.items():
+                if d and k.replace("motore ", "").replace("dietro ", "").startswith(n):
+                    segna(gruppi.setdefault(d, np.zeros(FORMA, bool)), mesh)
+        passo = np.linspace(0, 1, 9)
+        for d in E.PORTE.values():                                       # le spine volanti occupano posto
+            a = np.array(d["spina"], float)
+            for i in passo:
+                for j in passo:
+                    for k in passo:
+                        base[tuple(cella(a[0] + (a[4] - a[0]) * i + (a[2] - a[0]) * j + (a[1] - a[0]) * k))] = True
+        self.pieno, self.vietato = base, np.zeros(FORMA, bool)
+        for d, g in gruppi.items():
+            self.vietato |= distance_transform_edt(~g) * H < d
+        for a, b in RISERVATE.values():
+            i, j = cella(a), cella(b)
+            self.vietato[i[0]:j[0], i[1]:j[1], i[2]:j[2]] = True
+        muro = np.zeros(FORMA, bool)
+        z = cella((0, 0, PARATIA))[2]
+        muro[:, :, z - 1:z + 1] = True
+        for x, y in PASSAGGI:
+            i = cella((x, y, 0))
+            muro[i[0] - 2:i[0] + 3, i[1] - 2:i[1] + 3] = False
+        muro[cella((60, 0, 0))[0], :, z:] = True                       # pavimento
+        for y in (-1290.0, -66.0):                                       # fori per i sensori ABS posteriori
+            i = cella((60, y, 2180))
+            muro[i[0], i[1] - 3:i[1] + 4, i[2] - 3:i[2] + 4] = False
+        self.vietato |= muro
+        self.misura()
+
+    def misura(self):
+        self.dist = distance_transform_edt(~self.pieno) * H
+
+    def aggiungi(self, punti):
+        self.pieno[tuple(cella(punti).T)] = True
+        self.misura()
+
+    def lontano(self, p):
+        return map_coordinates(self.dist, ((np.asarray(p) - INIZIO) / H - 0.5).T, order=1, mode="nearest")
+
+    def permesso(self, p):
+        return ~self.vietato[tuple(cella(p).T)]
+
+    def percorso(self, da, verso, luce):
+        """Dal punto `da` alla cella piu' comoda tra quelle di `verso`."""
+        costo = np.where((self.dist >= luce) & ~self.vietato, 1.0 + 1.5 * np.clip((self.dist - luce) / GRAFFA, 0, 1.5), np.inf)
+        for q in [da, *verso]:
+            i = cella(q)
+            zona = tuple(slice(max(a - 1, 0), a + 2) for a in i)
+            costo[zona] = np.minimum(costo[zona], 8.0)
+        m = MCP_Geometric(costo)
+        fini = [tuple(cella(q)) for q in verso]
+        spesa, _ = m.find_costs([tuple(cella(da))], fini, find_all_ends=False)
+        k = int(np.argmin([spesa[f] for f in fini]))
+        if not np.isfinite(spesa[fini[k]]):
+            return None, None
+        return np.array([centro(c) for c in m.traceback(fini[k])]), k
+
+    def liscia(self, p, luce, giri=150):
+        """Ammorbidisce senza avvicinarsi ai pezzi piu' di `luce` e senza entrare nelle zone vietate. I due capi (3 punti) stanno fermi."""
+        p = ricampiona(p)
+        for _ in range(giri):
+            q = p.copy()
+            q[2:-1] = p[2:-1] * 0.4 + (p[1:-2] + p[3:]) * 0.3 if len(p) > 4 else p[2:-1]
+            buono = (self.lontano(q) >= np.minimum(luce, self.lontano(p))) & (self.permesso(q) | ~self.permesso(p))
+            buono[:2] = buono[-1:] = False
+            p = np.where(buono[:, None], q, p)
+        return p
+
+
+def ricampiona(p, passo=9.0):
+    p = np.asarray(p, float)
+    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]
+    t = np.linspace(0, s[-1], max(3, int(s[-1] / passo) + 1))
+    return np.stack([np.interp(t, s, p[:, i]) for i in range(3)], 1)
+
+
+def estremo(nome):
+    """Punto e verso di uscita di un capo."""
+    if nome in E.PORTE:
+        return [np.array(c, float) for c in E.PORTE[nome]["cavo"]]
+    if nome.startswith("massa "):
+        return [np.array(c, float) for c in E.MASSE[nome[6:]]["cavo"]]
+    return [np.array(c, float) for c in E.DATI["capi"][nome]]
+
+
+def stendi(spazio, nome, r_fisso, capi):
+    """Albero: linee = [(punti dalla sorgente in la')]. Ogni ramo si attacca a un punto del fascio gia' steso."""
+    inizio, verso = estremo(capi[0])
+    radice = np.array([inizio, inizio + verso * 12, inizio + verso * 24])
+    rami = []                            # (capo, fili, punti dal capo al fascio)
+    fascio = [radice[-1]]
+    tutti = sum(f for _, f in capi[1:])
+    for capo, fili in capi[1:]:
+        r = r_fisso or raggio(fili if rami else tutti)
+        p, v = estremo(capo)
+        testa = np.array([p, p + v * 10, p + v * 20])
+        via = None
+        for l in (r + 9, r + 7, r + 5, r + 3.5):
+            via, k = spazio.percorso(testa[-1], fascio, l)
+            if via is not None:
+                break
+        if via is None:
+            raise RuntimeError(f"{nome}: nessuna strada per {capo}")
+        linea = np.vstack([testa, via[1:-1], [fascio[k]]])
+        linea = spazio.liscia(linea, l)
+        linea[0], linea[-1] = p, fascio[k]
+        rami.append((capo, fili, linea))
+        fascio += [q for q in linea[2:-1]]
+    return radice, rami
+
+
+def taglia(radice, rami):
+    """Divide i rami nei punti di innesto e conta i fili di ogni tratto."""
+    figli = {i: [] for i in range(-1, len(rami))}
+    attacco = []
+    for i, (_, _, l) in enumerate(rami):
+        fine, dove = l[-1], (-1, len(radice) - 1)
+        for j in range(i):
+            d = np.linalg.norm(rami[j][2] - fine, axis=1)
+            if d.min() < 1e-6:
+                dove = (j, int(d.argmin()))
+                break
+        attacco.append(dove)
+        figli[dove[0]].append((dove[1], i))
+    totale = {}
+
+    def fili(i):
+        if i not in totale:
+            totale[i] = rami[i][1] + sum(fili(k) for _, k in figli[i])
+        return totale[i]
+
+    tratti, di_chi = [], {}
+    for i, (capo, n, l) in enumerate(rami):
+        tagli = sorted({0, len(l) - 1} | {k for k, _ in figli[i]})
+        for a, b in zip(tagli, tagli[1:]):
+            passano = n + sum(fili(k) for q, k in figli[i] if q <= a)
+            di_chi[i, a] = len(tratti)
+            tratti.append({"nome": f"tratto_{len(tratti)}", "fili": int(passano), "punti": l[a:b + 1]})
+    di_chi["radice"] = len(tratti)
+    tratti.append({"nome": f"tratto_{len(tratti)}", "fili": int(sum(fili(i) for _, i in figli[-1])), "punti": radice})
+    strade = {}
+    for i, (capo, _, _) in enumerate(rami):
+        strada, j, da = [], i, 0
+        while j != -1:
+            strada += [t for k, t in di_chi.items() if k != "radice" and k[0] == j and k[1] >= da]
+            j, da = attacco[j]
+        strade[capo] = sorted(strada + [di_chi["radice"]])
+    return tratti, strade
+
+
+def main():
+    s, out = Spazio(), {}
+    for nome, (r, capi) in CABLAGGI.items():
+        radice, rami = stendi(s, nome, r, capi)
+        tratti, strade = taglia(radice, rami)
+        for t in tratti:
+            t["raggio"] = r or raggio(t["fili"])
+            c = ricampiona(t["punti"], 4.0)
+            for d in np.vstack([np.eye(3), -np.eye(3)]) * t["raggio"]:     # anche la pelle del fascio, non solo l'asse
+                s.pieno[tuple(cella(c + d).T)] = True
+        s.misura()
+        lung = sum(np.linalg.norm(np.diff(t["punti"], axis=0), axis=1).sum() for t in tratti)
+        tutti = [capi[0]] + [c for c, _ in capi[1:]]
+        out[nome] = {"sorgente": capi[0], "porte": [c for c in tutti if c in E.PORTE], "masse": [c[6:] for c in tutti if c.startswith("massa ")], "lunghezza": round(float(lung), 1),
+                     "strade": strade, "tratti": [{"nome": t["nome"], "fili": t["fili"], "raggio": t["raggio"], "punti": [[round(float(c), 2) for c in p] for p in t["punti"]]} for t in tratti]}
+        print(f"{nome}: {len(tratti)} tratti, {lung / 1000:.2f} m, raggio massimo {max(t['raggio'] for t in tratti)} mm")
+    testo = '{\n"nota": "Scritto da strumenti/percorsi_elettrici.py: non modificare a mano. mm, coordinate dell\'auto.",\n"cablaggi": {\n'
+    testo += ",\n".join(f'{json.dumps(k)}: {json.dumps(v)}' for k, v in out.items()) + "\n}\n}\n"
+    (E.GAME / "dati/percorsi_elettrici.json").write_text(testo, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

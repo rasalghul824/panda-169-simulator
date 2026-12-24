@@ -1,0 +1,28 @@
+{
+  "id": "quadro_strumenti",
+  "nome": "Quadro strumenti",
+  "gruppo": "elettrico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "plastica", "densita_kg_m3": 1200},
+  "quote": {
+    "larghezza": {"valore": 300, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "altezza": {"valore": 130, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "spessore": {"valore": 55, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/quadro_strumenti_nuovo.glb"},
+    "spento": {"etichetta": "Spento", "modello": "res://modelli/quadro_strumenti_spento.glb"}
+  },
+  "ispezione": {
+    "invito": "Gira la chiave su MAR e guarda le spie.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Girando la chiave le spie si accendono tutte e poi si spengono: è l'autodiagnosi. Riceve i dati dalla rete CAN"},
+    "spento": {"esito": 2, "testo": "Tutto spento: F51 e F39 prima di smontarlo"}
+  },
+  "mostra": [["Larghezza", "larghezza"], ["Altezza", "altezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {"elearn_fusibili": "https://4cardata.info/elearn/169/2/2009000/2000900/2001390/2750957"}
+}

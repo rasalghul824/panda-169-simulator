@@ -125,6 +125,20 @@ Scheda unica: `docs/parti/cambio.md`. Cambio C514, rapporti della 1.2 8v (finale
 Scheda unica: `docs/parti/comandi.md`. In tutto 44 quote da verificare.
 **Prossimo: raffreddamento** (radiatore, ventola, manicotti, vaschetta), poi scarico e scocca anteriore.
 
+## Impianto elettrico
+
+| Componente | Stato |
+|---|---|
+| Batteria, morsetti, cavi grossi, centralina fusibili, 35 fusibili e 8 relè | Fatto: 11 schede |
+| Centraline, quadro, chiave, devioguida, luci, clacson, tergi, pompe | Fatto: 13 schede |
+| Sensori e interruttori | Fatto: 11 schede |
+| Quattro cablaggi con 48 connettori | Fatto: 4 schede, percorsi calcolati senza contatti |
+| Vista "Elettrico" | Fatto: sei circuiti da seguire, smontaggio, 22 passi |
+| Vista "Schema" | Fatto: schema calcolato, tester, 15 guasti da trovare |
+
+Scheda unica: `docs/parti/elettrico.md`. In tutto 95 quote da verificare. Sviluppato in parallelo a raffreddamento e scarico, sul ramo `impianto-elettrico`.
+**Dopo aver unito raffreddamento e scarico**: `python3 strumenti/percorsi_elettrici.py`, rigenerare `cablaggio_*` e `cavo_*`, collegare elettroventola (`N12`) e seconda lambda (`K18`), aprire i fori dei sensori nei getti.
+
 ## Lato
 
 Il gruppo modellato e' il DESTRO: pinza davanti all'asse, guida in alto, testina dietro. Le schede ora lo dicono, con i codici OEM giusti.
@@ -138,6 +152,7 @@ Impianti, carrozzeria e interni, diagnosi completa.
 
 ## Questioni aperte
 
+- **Batteria**: il libretto Fiat la mette a destra, coi fusibili accanto, e lì è modellata; la vista Comandi dice sopra il cambio, a sinistra. Aprire il cofano e guardare. Il resto in `docs/parti/elettrico.md`.
 - **Comandi**: la leva della frizione sul cambio ora guarda a sinistra (in avanti il cavo di catalogo non arrivava): controllare sull'auto. Quale dei due cavi marce sia il lungo e' un'ipotesi. Corsa del pedale 140 o 115 mm. Elenco in `docs/parti/comandi.md`.
 - **Paratia**: sta a z = 310 per ipotesi. Il pedale della frizione a fondo corsa ci arriva vicino.
 - **Cambio**: denti dedotti dai rapporti, disposizione interna, interassi e forma dei getti stimati. Elenco in `docs/parti/cambio.md`.
@@ -216,6 +231,14 @@ Il freno posteriore e' a tamburo.
 - `Comandi` contiene un `Cambio` senza motore. Pedale e marce si comandano come in `Cambio`; gli angoli di pedale e leva si ricavano dalla lunghezza dei cavi.
 - Spostando un pezzo vicino alle guaine rilanciare `pytest tests/test_comandi.py` (12 secondi).
 - `GODOT` va passato a ogni comando, oppure mettere `godot` nel PATH: se manca, `foto.sh` non avverte e restano le foto vecchie.
+
+## Come e' fatto l'impianto elettrico
+
+- Coordinate dell'auto. `blender/elettrico.py` scrive `game/dati/elettrico.json` (sedi e connettori); `strumenti/percorsi_elettrici.py` legge tutta l'auto e scrive `percorsi_elettrici.json`. Spostando un pezzo vicino ai cavi rilanciarlo.
+- `Circuito` (circuito.gd) e `tests/circuito.py`: stessi conti, cambiarli insieme. Lo schema e' `game/dati/schema_elettrico.json`, scritto a mano.
+- Prove veloci: `pytest tests/test_elettrico.py tests/test_circuito.py` (15 secondi) e `solo_elettrico.gd` (un minuto).
+- `foto.sh` nella vista Schema accetta `--guasto=massa_fanale` e `--comando=freno,1`.
+- Il manuale eLearn della 169 si legge su `4cardata.info/elearn/169/2/2009000/2000901`: usarlo anche per coppie e altri gruppi.
 
 ## Come e' fatta la gamba nel gioco
 

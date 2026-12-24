@@ -75,6 +75,7 @@ func _esegui() -> void:
 			["molletta_cavo", Vector3(26, 1.4, 0), 1], ["staffa_cavi", Vector3.ZERO, 1], ["rinvio_selezione", Vector3.ZERO, 2], ["vite_staffa_cavi", Vector3(0, 25, 0), 1]]:
 		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
 	_prova_comandi()
+	load("res://test/prova_elettrico.gd").new().esegui(self)
 	_prova_sterzo()
 	_prova_impianto_freni()
 	_prova_motore()

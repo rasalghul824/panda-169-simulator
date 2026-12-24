@@ -1,0 +1,27 @@
+{
+  "id": "interruttore_stop",
+  "nome": "Interruttore delle luci di stop",
+  "gruppo": "elettrico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "plastica", "densita_kg_m3": 1300},
+  "quote": {
+    "corsa": {"valore": 8, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "larghezza": {"valore": 24, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/interruttore_stop_nuovo.glb"},
+    "rotto": {"etichetta": "Rotto", "modello": "res://modelli/interruttore_stop_rotto.glb"}
+  },
+  "ispezione": {
+    "invito": "Un aiutante preme il pedale: guarda gli stop.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Codice I30. A pedale su è premuto e aperto; appena il pedale si muove si chiude. Lo alimenta F37"},
+    "rotto": {"esito": 2, "testo": "Stop sempre spenti: chi segue non ti vede frenare. Prima F37, poi questo, poi le lampadine: tre bruciate insieme è raro"}
+  },
+  "mostra": [["Corsa", "corsa"], ["Larghezza", "larghezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {"elearn_fusibili": "https://4cardata.info/elearn/169/2/2009000/2000900/2001390/2750957", "libretto": "https://aftersales.fiat.com/eLumData/IT/00/169_PANDA/00_169_PANDA_603.81.222_IT_01_07.07_L_LG/00_169_PANDA_603.81.222_IT_01_07.07_L_LG.pdf"}
+}

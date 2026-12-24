@@ -1,0 +1,28 @@
+{
+  "id": "sensore_abs_post",
+  "nome": "Sensore ABS posteriore",
+  "gruppo": "elettrico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "lato": "destro; il sinistro e' lo specchio",
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "plastica", "densita_kg_m3": 1300},
+  "quote": {
+    "diametro_sonda": {"valore": 16, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "sporgenza": {"valore": 22, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/sensore_abs_post_nuovo.glb"},
+    "rotto": {"etichetta": "Cavo rotto", "modello": "res://modelli/sensore_abs_post_rotto.glb"}
+  },
+  "ispezione": {
+    "invito": "Leggi le quattro velocità con lo strumento di diagnosi.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Conta i passaggi dell'anello magnetico del mozzo. Quattro sensori, uno per ruota"},
+    "rotto": {"esito": 2, "testo": "Spia ABS accesa: quasi sempre è il cavo che si piega con l'assale o il connettore ossidato"}
+  },
+  "mostra": [["Sonda", "diametro_sonda"], ["Sporgenza", "sporgenza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {}
+}
