@@ -8,3 +8,6 @@ rtree
 pytest
 manifold3d
 scikit-image
+opencv-python-headless
+requests
+pillow

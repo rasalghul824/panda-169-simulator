@@ -18,6 +18,7 @@ python3 blender/cellula.py | grep creato
 python3 blender/porte.py | grep creato
 python3 blender/interni.py | grep creato
 for f in blender/parti/*.py; do python3 "$f" | grep creato; done
+python3 strumenti/campi.py | grep attenzione || true  # sporco e smussi dipendono dalla forma dei pezzi
 # Un processo per file: tutti insieme superano 8 GB di memoria.
 for f in tests/test_*.py; do echo "$f"; python3 -m pytest -q "$f"; done
 "$GODOT" --headless --path game --import >/dev/null 2>&1

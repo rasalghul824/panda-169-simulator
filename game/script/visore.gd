@@ -642,6 +642,14 @@ var passo := 0
 var gruppi: GridContainer
 var lati: HBoxContainer
 var cursore: HSlider  ## Il volante, nella vista Sterzo.
+var menu: VBoxContainer  ## Scelta del pezzo: aperta copre il resto, cosi' il testo ha sempre posto.
+var resto: VBoxContainer
+var _attesa_fps := 0.0
+var fotogrammi := 16  ## Quanti ne somma una foto. Le prove veloci ne usano meno.
+var scegli: Button
+var grafica: Button
+var officina: Officina  ## Ambiente realistico: solo per i pezzi in LibreriaMateriali.
+var _ambiente_grigio: Environment
 var sinistra := false  ## Mostra il lato sinistro: stesso gruppo, specchiato.
 
 @onready var perno: Node3D = $Perno
@@ -650,22 +658,29 @@ var sinistra := false  ## Mostra il lato sinistro: stesso gruppo, specchiato.
 
 
 func _ready() -> void:
+	officina = Officina.new()
+	add_child(officina)
+	_ambiente_grigio = $Ambiente.environment
+	_prepara_pannello()
 	gruppi = GridContainer.new()
-	gruppi.columns = 11
-	gruppi.add_theme_constant_override("h_separation", 1)
-	%Viste.get_parent().add_child(gruppi)
-	%Viste.get_parent().move_child(gruppi, 0)
+	gruppi.columns = 4
+	gruppi.add_theme_constant_override("h_separation", 2)
+	gruppi.add_theme_constant_override("v_separation", 2)
+	menu.add_child(gruppi)
+	menu.move_child(gruppi, 0)
 	for g in GRUPPI:
 		var b := _pulsante(g)
-		b.add_theme_font_size_override("font_size", 10)
+		b.add_theme_font_size_override("font_size", 13)
 		b.set_meta("gruppo", g)
 		b.pressed.connect(_mostra_gruppo.bind(g))
 		gruppi.add_child(b)
 	for id in PEZZI:
 		var b := _pulsante(PEZZI[id][0])
 		b.custom_minimum_size.x = 80
+		b.add_theme_font_size_override("font_size", 13)
 		b.set_meta("vista", id)
 		b.pressed.connect(apri.bind(id))
+		b.pressed.connect(_apri_menu.bind(false))
 		%Viste.add_child(b)
 	lati = HBoxContainer.new()
 	%Titolo.get_parent().add_child(lati)
@@ -688,6 +703,86 @@ func _ready() -> void:
 	_foto_da_riga_di_comando()
 
 
+## Divide il pannello in due: la scelta del pezzo e il pezzo scelto. Se ne vede uno alla volta.
+func _prepara_pannello() -> void:
+	var colonna := %Titolo.get_parent()
+	var testa := HBoxContainer.new()
+	menu = VBoxContainer.new()
+	resto = VBoxContainer.new()
+	resto.add_theme_constant_override("separation", 6)
+	for n in [testa, menu, resto]:
+		colonna.add_child(n)  # prima nell'albero: reparent tiene il proprietario, e con lui i nomi %
+	for n in [%Titolo, %Info, %Varianti, %Azione, %Esito]:
+		n.reparent(resto, false)
+	%Viste.reparent(menu, false)
+	scegli = _pulsante("Cambia pezzo")
+	scegli.toggled.connect(_apri_menu)
+	grafica = _pulsante("")
+	grafica.tooltip_text = "Tocca per cambiare: grafica alta o leggera"
+	grafica.toggled.connect(_scegli_grafica)
+	testa.add_child(scegli)
+	testa.add_child(grafica)
+	grafica.set_pressed_no_signal(Officina.scelta_salvata())
+	officina.leggera = grafica.button_pressed
+	_scrivi_grafica()
+	_apri_menu(false)
+
+
+func _apri_menu(aperto: bool) -> void:
+	menu.visible = aperto
+	resto.visible = not aperto
+	scegli.set_pressed_no_signal(aperto)
+
+
+func _scrivi_grafica() -> void:
+	grafica.text = "%s  %d fps" % ["Leggera" if grafica.button_pressed else "Alta", Engine.get_frames_per_second()]
+
+
+func _scegli_grafica(leggera: bool) -> void:
+	_scrivi_grafica()
+	officina.leggera = leggera
+	officina.salva()
+	_ambienta()
+
+
+## Vero se la vista ha gia' i materiali realistici.
+func _realistica() -> bool:
+	return vista == "montati" or LibreriaMateriali.conosce(vista)
+
+
+## Sceglie ambiente e materiali. Le viste non ancora rifatte restano con la luce di prima.
+func _ambienta() -> void:
+	var si := _realistica()
+	officina.visible = si
+	$Luce.visible = not si
+	$LuceBassa.visible = not si
+	$Ambiente.environment = officina.ambiente if si else _ambiente_grigio
+	if si:
+		officina.applica(get_viewport(), officina.leggera)
+		LibreriaMateriali.vesti(contenuto, officina.leggera, vista == "montati" and variante == "usurati")
+		officina.posa(_suolo())
+		if contenuto is FrenoAnteriore:
+			contenuto.terra.layers = 0  # al suo posto c'e' il pavimento dell'officina
+	else:
+		officina.spegni(get_viewport())
+
+
+## Altezza del pavimento: sotto la gomma con l'auto a terra, piu' giu' quando e' alzata.
+func _suolo() -> float:
+	if contenuto is FrenoAnteriore:
+		return (contenuto.transform * Vector3(contenuto.terra.position.x - 0.01, 0, 0)).y
+	return -0.6
+
+
+func _process(delta: float) -> void:
+	_attesa_fps -= delta
+	if _attesa_fps < 0.0:
+		_attesa_fps = 0.5
+		_scrivi_grafica()
+	if officina.visible and contenuto is FrenoAnteriore:
+		officina.posa(_suolo())
+
+
 func scegli_lato(s: bool) -> void:
 	sinistra = s
 	var prima := variante
@@ -696,7 +791,7 @@ func scegli_lato(s: bool) -> void:
 
 
 func _mostra_gruppo(g: String) -> void:
-	%Viste.columns = 5 if GRUPPI[g].size() > 16 else 4  # i gruppi lunghi non devono spingere il testo fuori dallo schermo
+	%Viste.columns = 4
 	for b in gruppi.get_children():
 		b.button_pressed = b.get_meta("gruppo") == g
 	for b in %Viste.get_children():
@@ -859,6 +954,7 @@ func mostra(nome: String) -> void:
 	$Supporto.add_child(contenuto)
 	_solidi_chiusi()
 	_centra()
+	_ambienta()
 	if _passi():
 		_mostra_passo()
 
@@ -1065,12 +1161,35 @@ func _foto_da_riga_di_comando() -> void:
 			var g := a.trim_prefix("--angolo=").split_floats(",")
 			rotazione = Vector2(g[0], g[1])
 			_aggiorna_camera()
+		elif a.begins_with("--mira="):  # punto guardato, in metri: x,y,z,distanza
+			var m := a.trim_prefix("--mira=").split_floats(",")
+			perno.position = Vector3(m[0], m[1], m[2])
+			distanza = m[3]
+			_aggiorna_camera()
+		elif a.begins_with("--grafica="):  # alta o leggera, solo per questa foto
+			officina.leggera = a.ends_with("leggera")
+			grafica.set_pressed_no_signal(officina.leggera)
+			_scrivi_grafica()
+			_ambienta()
+		elif a.begins_with("--scatta="):  # foto intermedia: in un solo lancio se ne fanno molte
+			await _scatta(a.trim_prefix("--scatta="))
+		elif a.begins_with("--fotogrammi="):
+			fotogrammi = int(a.trim_prefix("--fotogrammi="))
+		elif a == "--menu":
+			_apri_menu(true)
+		elif a == "--solo_pezzo":
+			$UI.visible = false
 		elif a == "--sinistra":
 			scegli_lato(true)
 		elif a.begins_with("--passi="):  # avanza di piu' passi
 			for i in int(a.trim_prefix("--passi=")):
 				_azione()
 				await get_tree().create_timer(1.1 if not vista in ["motore", "cambio"] else _durata(_passi()[posmod(passo - 1, _passi().size())][1]) + 0.2).timeout
+		elif a.begins_with("--salta=") and vista == "montati":  # niente animazioni: la camera va messa con --mira
+			for i in int(a.trim_prefix("--salta=")):
+				contenuto.set(_passi()[passo][1], _passi()[passo][2])
+				passo = (passo + 1) % _passi().size()
+			_mostra_passo()
 		elif a.begins_with("--salta=") and vista in AUTO:  # come --passi, ma senza animazioni: molto piu' veloce
 			for i in int(a.trim_prefix("--salta=")):
 				var p: Array = _passi()[passo]
@@ -1098,7 +1217,12 @@ func _foto_da_riga_di_comando() -> void:
 		elif a.begins_with("--cursore="):  # volante o albero motore
 			cursore.value = float(a.trim_prefix("--cursore="))
 	if file:
-		await get_tree().create_timer(1.0).timeout
-		await RenderingServer.frame_post_draw
-		get_viewport().get_texture().get_image().save_png(file)
+		await _scatta(file)
 		get_tree().quit()
+
+
+func _scatta(file: String) -> void:
+	await get_tree().create_timer(1.0).timeout
+	for i in fotogrammi if officina.visible and not officina.leggera else 2:  # l'antialiasing somma piu' fotogrammi
+		await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(file)

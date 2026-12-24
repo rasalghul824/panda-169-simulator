@@ -2,6 +2,10 @@
 
 Aggiornato: 24 dicembre 2026
 
+## Grafica realistica (ramo `grafica-realistica`, IN ATTESA DI APPROVAZIONE)
+
+Prova fatta solo su freno anteriore e ruota (vista "Davanti" e pezzi singoli del gruppo). Gli altri gruppi hanno i materiali di prima. Tutto in `docs/GRAFICA.md`: com'e' fatta, difetti rimasti, piano per il resto dell'auto, foto da chiedere all'utente. **Non estenderla finche' l'utente non approva.**
+
 ## Decisioni prese
 
 - Auto: Fiat Panda (169) 1.2 8v. Gioco autonomo in Godot, non una mod di Wrench o CMS.

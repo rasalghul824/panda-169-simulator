@@ -38,6 +38,7 @@ Simulatore didattico di una sola auto: Fiat Panda (169) 1.2 8v. L'utente impara 
 - Filtro aria e riscaldamento: come sopra, con `blender/aria.py` e `game/dati/aria.json`.
 - Plancia, condotti e traversa: come sopra, con `blender/plancia.py` e `game/dati/plancia.json`. Il pezzo si chiama `rivestimento_plancia`.
 - Scocca dell'abitacolo, porte e interni: come sopra, con `blender/cellula.py`, `porte.py`, `interni.py` e i loro json; superfici comuni in `blender/superfici.py`. Pannelli di lamiera con `scatolato`.
+- Materiali realistici: `game/script/libreria_materiali.gd` sceglie texture e usura dal nome del materiale nel GLB. Mai mettere texture nuove nei GLB. Cambiata la forma di un pezzo gia' rifatto, rilanciare `strumenti/campi.py <id>`. Regole in `docs/GRAFICA.md`.
 - Importare `bpy` prima di `bmesh`.
 - Assegnare i materiali con `comune.vesti` dopo le booleane, che lasciano slot vuoti.
 - `tests/misure.py` separa i solidi per materiale. Ogni nuovo pezzo ha anche test di accoppiamento coi vicini.
@@ -52,3 +53,4 @@ Simulatore didattico di una sola auto: Fiat Panda (169) 1.2 8v. L'utente impara 
 
 Le viste sono in `PEZZI` (`game/script/visore.gd`). In `montati`, ogni `--azione` avanza di un passo dello smontaggio; `--passi=N` ne fa N, `--sinistra` mostra l'altro lato. Nelle viste di tutta l'auto `--salta=N` fa N passi senza animazioni: molto piu' veloce.
 Lanciare prima `strumenti/test.sh`, che importa i modelli nuovi.
+Senza scheda grafica serve `mesa-vulkan-drivers`. Opzioni utili: `--mira=x,y,z,distanza`, `--scatta=/percorso.png` (piu' foto in un lancio), `--fotogrammi=5` (prove veloci), `--grafica=leggera`, `--solo_pezzo`.
