@@ -5,13 +5,14 @@
   "veicolo": "Fiat Panda (169) 1.2 8v",
   "quantita_per_auto": 1,
   "codici": {
-    "oem": [],
+    "oem": ["7589135"],
     "equivalenti": []
   },
   "materiale": {"nome": "alluminio", "densita_kg_m3": 2700},
   "quote": {
-    "diametro_bocchettone": {"valore": 32.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
-    "temperatura": {"valore": 87.0, "unita": "gradi", "stato": "stimato", "nota": "Apertura usuale. Da confermare."}
+    "diametro_bocchettone": {"valore": 28.0, "unita": "mm", "stato": "stimato", "nota": "Ricavato dal manicotto superiore, che da quel lato ha 26 o 28 di interno. Da misurare."},
+    "temperatura": {"valore": 87.0, "unita": "gradi", "stato": "catalogo", "fonte": "termostato"},
+    "tutto_aperto": {"valore": 102.0, "unita": "gradi", "stato": "stimato", "nota": "Di solito 15 gradi sopra l'apertura. Da confermare."}
   },
   "varianti": {
     "nuovo": {"etichetta": "Buono", "modello": "res://modelli/termostato_nuovo.glb"},
@@ -23,8 +24,10 @@
     "nuovo": {"esito": 0, "testo": "A freddo è chiuso: l'acqua gira solo nel motore, che si scalda presto. Poi apre verso il radiatore"},
     "bloccato": {"esito": 2, "testo": "Aperto: motore sempre freddo e consumi alti. Chiuso: bolle. Tocca il manicotto del radiatore: deve scaldarsi di colpo"}
   },
-  "mostra": [["Bocchettone", "diametro_bocchettone"]],
+  "mostra": [["Bocchettone", "diametro_bocchettone"], ["Apre a", "temperatura"]],
   "serraggi": {},
   "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
-  "fonti": {}
+  "fonti": {
+    "termostato": "https://www.autoparti.it/fiat/panda-169/17628/10195/termostato"
+  }
 }

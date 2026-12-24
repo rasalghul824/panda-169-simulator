@@ -1,0 +1,28 @@
+{
+  "id": "gommino_radiatore",
+  "nome": "Gommino del radiatore",
+  "gruppo": "raffreddamento",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 4,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "gomma", "densita_kg_m3": 1200},
+  "quote": {
+    "diametro_foro": {"valore": 12.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_esterno": {"valore": 26.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "altezza": {"valore": 14.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/gommino_radiatore_nuovo.glb"},
+    "schiacciato": {"etichetta": "Schiacciato", "modello": "res://modelli/gommino_radiatore_schiacciato.glb"}
+  },
+  "ispezione": {
+    "invito": "Muovi il radiatore con la mano.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Morbido: il radiatore galleggia e non sente le vibrazioni"},
+    "schiacciato": {"esito": 1, "testo": "Schiacciato: il radiatore balla e a lungo andare si crepa agli attacchi. Si cambiano tutti e quattro"}
+  },
+  "mostra": [["Foro", "diametro_foro"], ["Esterno", "diametro_esterno"], ["Altezza", "altezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "centro del pezzo", "asse_godot": "asse del foro lungo Y"},
+  "fonti": {}
+}

@@ -6,6 +6,7 @@ GODOT="${GODOT:-godot}"
 python3 blender/motore.py | grep creato
 python3 blender/cambio.py | grep creato
 python3 blender/comandi.py | grep creato
+python3 blender/raffreddamento.py | grep creato
 python3 blender/scarico.py | grep creato
 for f in blender/parti/*.py; do python3 "$f" | grep creato; done
 # Un processo per file: tutti insieme superano 8 GB di memoria.

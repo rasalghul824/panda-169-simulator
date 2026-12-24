@@ -1,0 +1,31 @@
+{
+  "id": "vite_spurgo_radiatore",
+  "nome": "Vite di spurgo del radiatore",
+  "gruppo": "raffreddamento",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "plastica", "densita_kg_m3": 1400},
+  "quote": {
+    "diametro_filetto": {"valore": 10.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "passo_filetto": {"valore": 1.5, "unita": "mm", "stato": "stimato", "nota": "Passo usuale per questo diametro. Da misurare."},
+    "lunghezza": {"valore": 14.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "chiave": {"valore": 13.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "altezza_testa": {"valore": 7.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_flangia": {"valore": 17.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/vite_spurgo_radiatore_nuova.glb"}
+  },
+  "ispezione": {
+    "invito": "Aprila solo a motore freddo.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Sta nel punto alto del radiatore e fa uscire l'aria mentre riempi. Chiudila quando esce liquido senza bolle. Ce n'è un'altra sul tubo del riscaldamento"}
+  },
+  "mostra": [["Filetto", "diametro_filetto"], ["Lunghezza", "lunghezza"], ["Chiave", "chiave"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sotto la testa", "asse_godot": "gambo verso -Y"},
+  "fonti": {
+    "spurgo": "https://4cardata.info/elearn/169/2/2009000/2000902/2001394/2752378/"
+  }
+}

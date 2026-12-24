@@ -112,6 +112,15 @@ def test_motore_che_dondola(gradi, motore, auto):
     assert urti(m, {k: x.transform(giro) for k, x in motore.items() if k.startswith(("collettore_scarico", "coppa_olio", "blocco", "tappo_coppa", "alternatore", "sonda", "filtro"))} | fermi) == {}
 
 
+@pytest.mark.parametrize("variante", (0, 1))
+def test_accanto_al_raffreddamento(variante):
+    """Radiatore, ventola e manicotti stanno davanti al catalizzatore: liberi anche col motore che dondola."""
+    import raffreddamento as W
+    vicini = W.montati(variante)
+    for g in (0, DONDOLIO, -DONDOLIO):
+        assert urti(montati(g, variante), vicini) == {}, g
+
+
 def test_escursione_dell_assale(fermo):
     """Il tubo passa sopra la traversa dell'assale: da tutto giu' fino a piatto della molla contro il tampone (15 gradi)."""
     from freni import dietro

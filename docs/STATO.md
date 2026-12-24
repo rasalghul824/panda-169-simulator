@@ -124,7 +124,19 @@ Scheda unica: `docs/parti/cambio.md`. Cambio C514, rapporti della 1.2 8v (finale
 
 Scheda unica: `docs/parti/comandi.md`. In tutto 44 quote da verificare.
 
-## Gruppo 10: scarico
+## Gruppo 10: raffreddamento
+
+| Componente | Stato |
+|---|---|
+| Radiatore, vite di spurgo, gommini | Fatto: 3 schede |
+| Elettroventola e viti | Fatto: 2 schede |
+| Manicotti, tubo di ferro, fascette | Fatto: 7 schede |
+| Vaschetta, tappo, tubetti | Fatto: 4 schede |
+| Vista "Raffredd." | Fatto: il cursore e' la temperatura e comanda termostato, ventola e livello; 28 passi |
+
+Scheda unica: `docs/parti/raffreddamento.md`. In tutto 54 quote da verificare. Versione senza clima, vaschetta separata.
+
+## Gruppo 11: scarico
 
 | Componente | Stato |
 |---|---|
@@ -134,7 +146,7 @@ Scheda unica: `docs/parti/comandi.md`. In tutto 44 quote da verificare.
 | Vista "Scarico" | Fatto: gas in trasparenza, flessibile che si piega; 25 passi |
 
 Scheda unica: `docs/parti/scarico.md`. In tutto 35 quote da verificare.
-**Prossimo: raffreddamento** (radiatore, ventola, manicotti, vaschetta), poi scocca anteriore.
+**Prossimo: scocca anteriore**, con traversa e staffe di radiatore e vaschetta, e gli attacchi dei ganci di scarico.
 
 ## Lato
 
@@ -149,6 +161,7 @@ Impianti, carrozzeria e interni, diagnosi completa.
 
 ## Questioni aperte
 
+- **Vaschetta**: qui e' separata, ma molte 1.2 l'hanno attaccata al radiatore. Guardare per prima cosa. Posizioni, soglie della ventola e tubo di ferro sono stimati: elenco in `docs/parti/raffreddamento.md`.
 - **Scarico**: percorso, forma del silenziatore, numero dei prigionieri, lato e posizione dei gommini sono ipotesi. La traversa ha ora un arco per farlo passare. Seconda sonda lambda e staffa del catalizzatore non modellate. Elenco in `docs/parti/scarico.md`.
 - **Comandi**: la leva della frizione sul cambio ora guarda a sinistra (in avanti il cavo di catalogo non arrivava): controllare sull'auto. Quale dei due cavi marce sia il lungo e' un'ipotesi. Corsa del pedale 140 o 115 mm. Elenco in `docs/parti/comandi.md`.
 - **Paratia**: sta a z = 310 per ipotesi. Il pedale della frizione a fondo corsa ci arriva vicino.
@@ -230,6 +243,13 @@ Il freno posteriore e' a tamburo.
 - `Comandi` contiene un `Cambio` senza motore. Pedale e marce si comandano come in `Cambio`; gli angoli di pedale e leva si ricavano dalla lunghezza dei cavi.
 - Spostando un pezzo vicino alle guaine rilanciare `pytest tests/test_comandi.py` (12 secondi).
 - `GODOT` va passato a ogni comando, oppure mettere `godot` nel PATH: se manca, `foto.sh` non avverte e restano le foto vecchie.
+
+## Come e' fatto il raffreddamento
+
+- Coordinate dell'auto. `blender/raffreddamento.py` scrive `game/dati/raffreddamento.json`; `Raffreddamento` (raffreddamento.gd) e `tests/raffreddamento.py`: stessi conti, cambiarli insieme.
+- Contiene un `Motore`. Tutto dipende da `temperatura` (20-110); la ventola ha l'isteresi, quindi conta anche da dove si arriva.
+- Gli attacchi sul motore (`BOCCA_CALDA`, `INGRESSO_POMPA`) stanno in `blender/motore.py`: spostandoli i manicotti si rifanno da soli, ma la lunghezza e' fissa e possono non arrivare.
+- Solo il raffreddamento: `pytest tests/test_raffreddamento.py`, 10 secondi.
 
 ## Come e' fatto lo scarico
 

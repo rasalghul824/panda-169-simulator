@@ -106,6 +106,15 @@ def morbida(punti, raggio=25.0, passo=6.0):
     return fitta
 
 
+def bocchettone(d, n):
+    """Profilo (r, z) di un bocchettone per manicotto: diametro d, lungo n, col bordino che trattiene la fascetta."""
+    r = d / 2
+    return [(0, 0), (r, 0), (r, n - 8), (r + BORDINO, n - 7), (r + BORDINO, n - 4.5), (r - 0.8, n), (0, n)]
+
+
+BORDINO = 1.2
+
+
 def lunghezza(punti):
     return sum((Vector(q) - Vector(p)).length for p, q in zip(punti, punti[1:]))
 

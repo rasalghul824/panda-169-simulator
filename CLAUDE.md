@@ -29,6 +29,7 @@ Simulatore didattico di una sola auto: Fiat Panda (169) 1.2 8v. L'utente impara 
 - Pezzi del motore: posizioni e moti in `blender/motore.py`, che scrive `game/dati/motore.json` (non modificarlo a mano).
 - Pezzi di frizione e cambio: come sopra, con `blender/cambio.py` e `game/dati/cambio.json`.
 - Pedale, leva e cavi: come sopra, con `blender/comandi.py` e `game/dati/comandi.json`. Un cavo non si allunga: la lunghezza e' di catalogo.
+- Radiatore, manicotti e vaschetta: come sopra, con `blender/raffreddamento.py` e `game/dati/raffreddamento.json`. Anche i manicotti hanno lunghezza di catalogo.
 - Impianto di scarico: come sopra, con `blender/scarico.py` e `game/dati/scarico.json`.
 - Importare `bpy` prima di `bmesh`.
 - Assegnare i materiali con `comune.vesti` dopo le booleane, che lasciano slot vuoti.

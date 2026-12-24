@@ -1,0 +1,36 @@
+{
+  "id": "elettroventola",
+  "nome": "Elettroventola con telaio",
+  "gruppo": "raffreddamento",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": ["46799410"], "equivalenti": ["Prasco FT122F001"]},
+  "materiale": {"nome": "plastica", "densita_kg_m3": 1100},
+  "quote": {
+    "diametro_ventola": {"valore": 292.0, "unita": "mm", "stato": "catalogo", "fonte": "ventola", "nota": "Versione senza climatizzatore. Altri ricambi: 290 o 300."},
+    "potenza": {"valore": 85.0, "unita": "W", "stato": "catalogo", "fonte": "ventola", "nota": "Un altro ricambio dice 100. Con il clima 234-235."},
+    "pale": {"valore": 7, "unita": "n", "stato": "stimato", "nota": "Contarle sul pezzo."},
+    "diametro_motore": {"valore": 84.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "profondita_telaio": {"valore": 50.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "accensione": {"valore": 97.0, "unita": "gradi", "stato": "stimato", "nota": "Prima velocità. Valore usuale: la soglia vera è nella centralina motore. Da confermare."},
+    "seconda_velocita": {"valore": 102.0, "unita": "gradi", "stato": "stimato", "nota": "Come sopra. Da confermare."},
+    "spegnimento": {"valore": 92.0, "unita": "gradi", "stato": "stimato", "nota": "Come sopra. Da confermare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Buona", "modello": "res://modelli/elettroventola_nuova.glb"},
+    "bruciata": {"etichetta": "Bruciata", "modello": "res://modelli/elettroventola_bruciata.glb"}
+  },
+  "ispezione": {
+    "invito": "Motore spento, spina staccata: girala con un dito.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Gira libera e senza gioco. PERICOLO: a motore caldo può partire da sola, anche a chiave tolta. Prima di metterci le mani stacca la spina"},
+    "bruciata": {"esito": 2, "testo": "Dura da girare e odore di bruciato. Prima di cambiarla prova fusibile, relè e resistenza della prima velocità: spesso il guasto è lì"}
+  },
+  "mostra": [["Ventola", "diametro_ventola"], ["Potenza", "potenza"], ["Parte a", "accensione"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {
+    "ventola": "https://www.auto-doc.it/pezzi-di-ricambio/ventola-10437/fiat/panda/panda-169/18093-1-2-4x4-169-axb2a",
+    "resistenza": "https://www.fiatforum.com/threads/panda-169-1-2-radiator-fan.501709/"
+  }
+}
