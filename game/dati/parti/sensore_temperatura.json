@@ -9,7 +9,9 @@
   "quote": {
     "diametro_filetto": {"valore": 12.0, "unita": "mm", "stato": "catalogo", "fonte": "sensore_t", "nota": "M12x1,5 in un catalogo; altri ricambi per la stessa auto hanno due fori di fissaggio."},
     "chiave": {"valore": 19, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
-    "resistenza_20": {"valore": 2500, "unita": "ohm", "stato": "stimato", "nota": "Tipica di un sensore NTC a 20 gradi: da confermare."}
+    "resistenza_20": {"valore": 2500, "unita": "ohm", "stato": "stimato", "nota": "Tipica di un sensore NTC a 20 gradi: da confermare."},
+    "passo_filetto": {"valore": 1.5, "unita": "mm", "stato": "catalogo", "fonte": "sensore_t"},
+    "lunghezza_filetto": {"valore": 9, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
   },
   "varianti": {
     "nuovo": {"etichetta": "Buono", "modello": "res://modelli/sensore_temperatura_nuovo.glb"},

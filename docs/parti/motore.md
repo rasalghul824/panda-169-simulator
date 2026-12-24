@@ -88,7 +88,8 @@ Gruppi **Blocco**, **Testata**, **Distrib.** e **Accessori**; vista **Insieme > 
 | Rampa con iniettori | nessuna | 2 su 2 |
 | Collettore di scarico con catalizzatore | nessuna | 3 su 3 |
 | Dado del collettore di scarico | nessuna | 4 su 4 |
-| Sonda lambda | nessuna | 4 su 4 |
+| Sonda lambda (a monte) | filetto M18x1,5 | 2 su 4 |
+| Sonda lambda a valle | filetto M18x1,5, cavo 210, 4 vie | 2 su 6 |
 | Alternatore | diametro puleggia 54, corrente 70 | 2 su 4 |
 | Cinghia dell'alternatore | lunghezza 668, nervature 4, larghezza 14.24 | 1 su 4 |
 | Motorino di avviamento | denti 9, diametro centraggio 63 | 2 su 4 |
@@ -116,7 +117,7 @@ Gruppi **Blocco**, **Testata**, **Distrib.** e **Accessori**; vista **Insieme > 
 
 ## Cosa provano i test
 
-Solidi chiusi, quote, cilindrata e compressione, **nessun contatto tra i 212 pezzi ogni 45 gradi per due giri**, denti in presa, gioco valvole, ordine di scoppio, filetti in presa, biella che esce dal cilindro, motore che non tocca semiassi, sterzo, barra, freni e tubi. Nel gioco: smontaggio fino al basamento nudo e ritorno in sede.
+Solidi chiusi, quote, cilindrata e compressione, **nessun contatto tra i 213 pezzi ogni 45 gradi per due giri**, denti in presa, gioco valvole, ordine di scoppio, filetti in presa, biella che esce dal cilindro, motore che non tocca semiassi, sterzo, barra, freni e tubi. Nel gioco: smontaggio fino al basamento nudo e ritorno in sede.
 
 ## Quote corrette provando il motore nell'auto
 

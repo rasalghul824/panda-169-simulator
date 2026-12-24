@@ -1,0 +1,31 @@
+{
+  "id": "sonda_valle",
+  "nome": "Sonda lambda a valle",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": ["Ridex 3922L0371"]},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_filetto": {"valore": 18.0, "unita": "mm", "stato": "catalogo", "fonte": "ricambi"},
+    "passo_filetto": {"valore": 1.5, "unita": "mm", "stato": "catalogo", "fonte": "ricambi"},
+    "chiave": {"valore": 22.0, "unita": "mm", "stato": "stimato", "nota": "Come la sonda a monte. Da misurare."},
+    "lunghezza": {"valore": 66.0, "unita": "mm", "stato": "stimato", "nota": "Come la sonda a monte. Da misurare."},
+    "lunghezza_cavo": {"valore": 210.0, "unita": "mm", "stato": "catalogo", "fonte": "ricambi", "nota": "Sonda di diagnosi per 188A4.000. Altri ricambi: 200, 380, 450, 480 mm. Misurare la vecchia prima di comprare."},
+    "contatti": {"valore": 4, "unita": "vie", "stato": "catalogo", "fonte": "ricambi"}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Buona", "modello": "res://modelli/sonda_valle_nuova.glb"},
+    "avvelenata": {"etichetta": "Avvelenata", "modello": "res://modelli/sonda_valle_avvelenata.glb"}
+  },
+  "ispezione": {
+    "invito": "Confronta il suo segnale con quello della sonda a monte.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Codice K18. Segnale quasi fermo mentre quella a monte oscilla: il catalizzatore lavora. Se oscillano uguali è il catalizzatore a essere finito, non la sonda"},
+    "avvelenata": {"esito": 2, "testo": "Punta bianca e segnale bloccato: la centralina non riesce più a giudicare il catalizzatore e accende la spia motore. Prima controlla spina, fusibile F11 e perdite dello scarico"}
+  },
+  "mostra": [["Filetto", "diametro_filetto"], ["Chiave", "chiave"], ["Cavo", "lunghezza_cavo"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
+  "fonti": {"ricambi": "https://www.pezzidiricambio24.it/fiat-ricambio/panda-169/18093/10148/sonda-lambda", "elearn_e5030": "https://4cardata.info/elearn/169/2/2009000/2000901/2001393/169002432"}
+}

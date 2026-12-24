@@ -9,7 +9,7 @@ const CON_CAMME := ["albero_camme", "puleggia_camme", "vite_puleggia_camme"]
 ## Materiali che si muovono rispetto al resto del pezzo.
 const MOBILI := {"pompa_acqua": ["puleggia", "girante"], "tenditore": ["rullo"], "alternatore": ["puleggia", "tacca"], "pompa_olio": ["rotore_interno", "rotore_esterno"], "biella": ["cappello"]}
 const ECCENTRICITA_POMPA := -2.6
-const VELATI := ["sonda_lambda", "blocco_motore", "testata", "coperchio_punterie", "coppa_olio", "carter_distribuzione", "collettore_aspirazione", "collettore_scarico", "corpo_farfallato", "rampa_iniettori",
+const VELATI := ["sonda_lambda", "sonda_valle", "blocco_motore", "testata", "coperchio_punterie", "coppa_olio", "carter_distribuzione", "collettore_aspirazione", "collettore_scarico", "corpo_farfallato", "rampa_iniettori",
 	"bobina_accensione", "alternatore", "motorino_avviamento", "supporto_motore", "termostato", "astina_olio", "filtro_olio", "pompa_olio", "flangia_paraolio", "vite_accessori", "vite_coppa", "vite_pompa_olio"]
 const FASI := ["scoppio", "scarico", "aspirazione", "compressione"]
 const SU := Vector3(-1, 0, 0)
@@ -21,7 +21,7 @@ const MOSSE := {
 	"servizi_tolti": [["vite_accessori alternatore", "vite", 0.0, 0.4], ["cinghia_servizi", DX * 160, 0.3, 0.7], ["alternatore", -DIETRO * 220, 0.5, 1.0]],
 	"accensione_tolta": [["bobina_accensione", (SU - DIETRO) * 170, 0.0, 0.5], ["candela", "vite", 0.4, 1.0]],
 	"aspirazione_tolta": [["rampa_iniettori", SU * 170, 0.0, 0.4], ["corpo_farfallato", -DX * 150, 0.1, 0.5], ["vite_accessori aspirazione", "vite", 0.3, 0.7], ["collettore_aspirazione", DIETRO * 230, 0.6, 1.0]],
-	"scarico_tolto": [["sonda_lambda", "vite", 0.0, 0.4], ["dado_collettore", "vite", 0.2, 0.7], ["collettore_scarico", -DIETRO * 230, 0.6, 1.0]],
+	"scarico_tolto": [["sonda_lambda", "vite", 0.0, 0.4], ["sonda_valle", -DX * 110, 0.0, 0.4], ["dado_collettore", "vite", 0.2, 0.7], ["collettore_scarico", -DIETRO * 230, 0.6, 1.0]],
 	"puleggia_tolta": [["sensore_giri", DIETRO * 90, 0.0, 0.3], ["vite_puleggia ", "vite", 0.2, 0.6], ["puleggia_albero_motore", DX * 180, 0.5, 1.0]],
 	"carter_tolto": [["vite_accessori supporto", "vite", 0.0, 0.4], ["supporto_motore", (DX + DIETRO) * 130, 0.3, 0.7], ["vite_carter", "vite", 0.3, 0.7], ["carter_distribuzione", DX * 180, 0.6, 1.0]],
 	"cinghia_tolta": [["dado_tenditore", "vite", 0.0, 0.4], ["cinghia_distribuzione", DX * 160, 0.3, 0.8], ["tenditore", DX * 150, 0.5, 1.0]],
@@ -45,7 +45,7 @@ const PASSI := [
 	["Togli l'alternatore", "servizi_tolti", 1.0, "Chiave 13. Allenta l'alternatore, la cinghia dei servizi viene via. Segna il verso di rotazione se la rimonti."],
 	["Togli le candele", "accensione_tolta", 1.0, "Tira i cappucci, non i cavi. Soffia via lo sporco prima di svitare, o finisce nei cilindri. Chiave 16, sempre a motore freddo."],
 	["Togli l'aspirazione", "aspirazione_tolta", 1.0, "Prima scarica la pressione della benzina e tieni lontane le fiamme. Poi rampa, corpo farfallato e collettore. Tappa i condotti con stracci puliti."],
-	["Togli lo scarico", "scarico_tolto", 1.0, "Sbloccante la sera prima. La sonda lambda va svitata con la sua chiave a cava, senza torcere il cavo."],
+	["Togli lo scarico", "scarico_tolto", 1.0, "Sbloccante la sera prima. Le due sonde lambda, prima e dopo il catalizzatore, vanno svitate con la chiave a cava, senza torcere il cavo."],
 	["Porta al PMS", "giri", 4.0, "Gira con la chiave sulla vite dell'albero motore, mai su quella delle camme. Le tacche bianche in alto: cilindro 1 al punto morto superiore, tutte e due le valvole chiuse."],
 	["Togli la puleggia", "puleggia_tolta", 1.0, "Tre viti da 13. Il sensore di giri legge i denti di questa puleggia: mettilo da parte senza batterlo."],
 	["Togli il carter", "carter_tolto", 1.0, "Sull'auto il motore va prima sostenuto con un cric e un legno sotto la coppa: qui si toglie anche il supporto destro."],

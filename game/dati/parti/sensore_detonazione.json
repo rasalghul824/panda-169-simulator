@@ -9,7 +9,9 @@
   "quote": {
     "diametro": {"valore": 28, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
     "altezza": {"valore": 18, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
-    "filetto_vite": {"valore": 8, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+    "diametro_filetto": {"valore": 8, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "stimato", "nota": "Passo usuale per M8. Da misurare."},
+    "lunghezza_filetto": {"valore": 14, "unita": "mm", "stato": "stimato", "nota": "Tratto di vite dentro il basamento. Da misurare."}
   },
   "varianti": {
     "nuovo": {"etichetta": "Buono", "modello": "res://modelli/sensore_detonazione_nuovo.glb"},

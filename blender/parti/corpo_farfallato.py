@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
-from motore import DX, GETTO, LAVORATO, P, POLMONE, SU, Vector, cil, dipingi, fondi, giro, meno, pezzo, scatola  # noqa: E402
+from motore import DX, GETTO, IND, LAVORATO, N74, P, POLMONE, SU, Vector, cil, dipingi, fondi, giro, meno, pezzo, scatola  # noqa: E402
 from minuteria import genera, quote  # noqa: E402
 
 ID = "corpo_farfallato"
@@ -17,6 +17,9 @@ def crea(variante="nuovo"):
     corpo = scatola(-POLMONE.x + r + 2, -POLMONE.x + r + 32, -150, -124, POLMONE.z - 24, POLMONE.z + 28, 3)
     fondi(o, corpo)
     meno(o, [cil(POLMONE, DX, -200, -100, r, 64, 0.1), cil(P(-POLMONE.x - 26, -136, POLMONE.z), SU, 0, 52, 4.03, 24, 0.1)])
+    # Camera del minimo: l'aria gira attorno alla farfalla per due canali, la punta dell'attuatore li strozza.
+    fondo = -POLMONE.x + 5
+    meno(o, [cil(N74, IND, -17, 3, 6.25, 40, 0.1)] + [cil(P(fondo, N74.y + d, N74.z - 14), SU, 0, -N74.x - fondo, 2.5, 24, 0.1) for d in (-5.5, 5.5)])
     # Farfalla inclinata di 8 gradi attorno al suo alberino verticale.
     a = math.radians(8)
     d = Vector((0, math.cos(a), math.sin(a)))

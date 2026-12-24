@@ -86,6 +86,7 @@
   {"nome": "corpo_farfallato", "id": "corpo_farfallato", "p": [0.0, 0.0, 0.0]},
   {"nome": "rampa_iniettori", "id": "rampa_iniettori", "p": [0.0, 0.0, 0.0]},
   {"nome": "collettore_scarico", "id": "collettore_scarico", "p": [0.0, 0.0, 0.0]},
+  {"nome": "sonda_valle", "id": "sonda_valle", "p": [0.0, 0.0, 0.0]},
   {"nome": "termostato", "id": "termostato", "p": [0.0, 0.0, 0.0]},
   {"nome": "bobina_accensione", "id": "bobina_accensione", "p": [0.0, 0.0, 0.0]},
   {"nome": "astina_olio", "id": "astina_olio", "p": [0.0, 0.0, 0.0]},

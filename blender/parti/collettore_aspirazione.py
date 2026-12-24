@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
-from motore import ASPIRAZIONI, ATTACCO_VAPORI, DX, IND, P, PLASTICA, POLMONE, PORTO, SOTTO_TESTA, SU, VITI_ASPIRAZIONE, box, cil, fondi, giro, meno, parete, passante, pezzo, scatola, sottrai, tubo_cavo  # noqa: E402
+from motore import ASPIRAZIONI, ATTACCO_VAPORI, DX, IND, K43, P, PLASTICA, POLMONE, PORTO, SOTTO_TESTA, SU, VITE_K43, VITI_ASPIRAZIONE, box, cil, fondi, foro, giro, meno, parete, passante, pezzo, scatola, sottrai, tubo_cavo  # noqa: E402
 from auto import bocchettone  # noqa: E402
 from minuteria import genera, quote  # noqa: E402
 
@@ -25,11 +25,17 @@ def crea(variante="nuovo"):
     # Attacco rapido per i vapori della benzina.
     fondi(o, giro([(0, -4), (8, -4), (7, 2), (0, 2)], ATTACCO_VAPORI, SU, 32))
     fondi(o, giro(bocchettone(8.0, 22.0), ATTACCO_VAPORI, SU, 32))
+    # Piano d'appoggio del sensore di pressione.
+    fondi(o, scatola(-K43.x - 9, -K43.x, K43.y - 22.4, K43.y + 22.4, K43.z - 13, K43.z + 13, 0.8))
     vuoti = [giro([(0, -130), (21, -130), (21, -106), (rp - 3, -100), (rp - 3, 103), (rp - 15, 110), (0, 110)], POLMONE, DX, 64)]
     vuoti += [tubo_cavo(linea(y, 55), r) for y in ASPIRAZIONI] + [cil(P(PORTO + 6, y, 84), SU, 0, 40, 6.6, 32, 0.1) for y in ASPIRAZIONI]
     vuoti += [passante(P(u, y, 75), IND, 4.3, -10, 30) for u, y in VITI_ASPIRAZIONE]
     vuoti.append(cil(ATTACCO_VAPORI, SU, -8, 25, 2.5, 24, 0.1))
     meno(o, vuoti)
+    p = K43 + DX * -VITE_K43
+    fondi(o, cil(p, SU, -11.5, -1.5, 5, 32, 0.4))
+    q43 = quote("sensore_pressione")
+    meno(o, [foro(q43, p, SU, 8.5), cil(K43, SU, -20, 3, q43["diametro_becco"] / 2 + 0.15, 40, 0.1)])
     if variante != "nuovo":
         sottrai(o, scatola(S + 132, S + 150, -22, 13, 137.4, 138.4, 0))
     return pezzo(ID, [(o, "plastica", PLASTICA)])

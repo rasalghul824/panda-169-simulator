@@ -50,8 +50,10 @@
   "M10i": {"nome": "Centralina motore: iniettori", "tipo": "pilotato", "pezzo": "centralina_motore", "se": [["m18", "31E", 6], ["m16", "31E", 6]], "gira": true},
   "A30": {"nome": "Bobina di accensione", "tipo": "carico", "pezzo": "bobina_accensione", "watt": 45},
   "M10c": {"nome": "Centralina motore: bobina", "tipo": "pilotato", "pezzo": "centralina_motore", "se": [["m18", "31E", 6], ["m16", "31E", 6]], "gira": true},
-  "K17": {"nome": "Riscaldatore della sonda lambda", "tipo": "carico", "pezzo": "sonda_lambda", "watt": 12},
+  "K17": {"nome": "Riscaldatore della sonda lambda a monte", "tipo": "carico", "pezzo": "sonda_lambda", "watt": 12},
   "M10l": {"nome": "Centralina motore: sonda", "tipo": "pilotato", "pezzo": "centralina_motore", "se": [["m18", "31E", 6], ["m16", "31E", 6]], "gira": true},
+  "K18": {"nome": "Riscaldatore della sonda lambda a valle", "tipo": "carico", "pezzo": "sonda_valle", "watt": 12},
+  "M10w": {"nome": "Centralina motore: sonda a valle", "tipo": "pilotato", "pezzo": "centralina_motore", "se": [["m18", "31E", 6], ["m16", "31E", 6]], "gira": true},
   "L10": {"nome": "Elettrovalvola vapori", "tipo": "carico", "pezzo": "valvola_vapori", "watt": 6},
   "M10v": {"nome": "Centralina motore: vapori", "tipo": "pilotato", "pezzo": "centralina_motore", "se": [["m18", "31E", 6], ["m16", "31E", 6]], "acceso": true},
   "N40": {"nome": "Pompa benzina", "tipo": "carico", "pezzo": "pompa_benzina", "watt": 75},
@@ -122,7 +124,7 @@
     "e1 E50 31",
     "31M CC 31"
    ]},
-  {"id": "iniezione", "codice": "E5030", "nome": "Iniezione e accensione", "breve": "Iniezione", "testo": "La centralina motore vive con F18 e si sveglia con F16. Allora chiude il relè T09, che alimenta tutto: iniettori e bobina, sonda, pompa. La pompa torna a massa attraverso l'inerziale. Qui la pompa resta accesa per poterla misurare: sull'auto si ferma dopo due secondi se il motore non gira.",
+  {"id": "iniezione", "codice": "E5030", "nome": "Iniezione e accensione", "breve": "Iniezione", "testo": "La centralina motore vive con F18 e si sveglia con F16. Allora chiude il relè T09, che alimenta tutto: iniettori e bobina, le due sonde, pompa. La pompa torna a massa attraverso l'inerziale. Qui la pompa resta accesa per poterla misurare: sull'auto si ferma dopo due secondi se il motore non gira.",
    "cablaggi": {"cablaggio_motore": "tutti", "cablaggio_anteriore": ["M10 A", "massa C60"], "cablaggio_posteriore": ["I50", "N40", "massa C30"]},
    "segnali": ["K46"],
    "rami": [
@@ -133,6 +135,7 @@
     "87 F17 j1 N70 j2 M10i 31E",
     "j1 A30 j3 M10c 31E",
     "87 F11 k1 K17 k2 M10l 31E",
+    "k1 K18 k4 M10w 31E",
     "k1 L10 k3 M10v 31E",
     "87 F22 p1 N40 p2 I50 31R C30 31",
     "31E C60 31"

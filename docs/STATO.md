@@ -96,7 +96,7 @@ Scheda unica: `docs/parti/impianto_freni.md`. Freni, sospensioni e sterzo sono c
 | Basamento e manovellismo | Fatto: 21 schede, 74 quote da verificare |
 | Testata | Fatto: 14 schede, 47 quote da verificare |
 | Distribuzione | Fatto: 13 schede, 43 quote da verificare |
-| Accessori | Fatto: 16 schede, 38 quote da verificare |
+| Accessori | Fatto: 17 schede, 38 quote da verificare. Due sonde lambda; fori filettati per i sensori |
 | Vista "Motore" | Fatto: gira davvero (cursore), trasparenza, 43 passi |
 
 Scheda unica: `docs/parti/motore.md`. Versione: 188A4.000 dal motore 2533529 (valvole con gambo da 5, cinghia larga 22), senza clima.
@@ -161,19 +161,18 @@ Scheda unica: `docs/parti/scarico.md`. In tutto 35 quote da verificare.
 Scheda unica: `docs/parti/alimentazione.md`. In tutto 61 quote da verificare.
 **Prossimo: scocca anteriore**, con traversa e staffe di radiatore e vaschetta, gli attacchi dei ganci di scarico e il pianale che regge il serbatoio.
 
-## Impianto elettrico
+## Gruppo 13: impianto elettrico
 
 | Componente | Stato |
 |---|---|
 | Batteria, morsetti, cavi grossi, centralina fusibili, 35 fusibili e 8 relè | Fatto: 11 schede |
-| Centraline, quadro, chiave, devioguida, luci, clacson, tergi, pompe | Fatto: 13 schede |
-| Sensori e interruttori | Fatto: 11 schede |
+| Centraline, quadro, chiave, devioguida, luci, clacson, tergi, lavavetri | Fatto: 11 schede |
+| Sensori e interruttori | Fatto: 10 schede, avvitati in fori veri |
 | Quattro cablaggi con 48 connettori | Fatto: 4 schede, percorsi calcolati senza contatti |
 | Vista "Elettrico" | Fatto: sei circuiti da seguire, smontaggio, 22 passi |
 | Vista "Schema" | Fatto: schema calcolato, tester, 15 guasti da trovare |
 
-Scheda unica: `docs/parti/elettrico.md`. In tutto 95 quote da verificare. Sviluppato in parallelo sul ramo `impianto-elettrico`, che contiene gia' raffreddamento e scarico.
-**Restano**: seconda lambda (il manuale della 169 la elenca, la spina `K18` la aspetta) e fori dei sensori nei getti.
+Scheda unica: `docs/parti/elettrico.md`. In tutto 98 quote da verificare. Pompa, valvola dei vapori e interruttore inerziale sono quelli del gruppo Benzina: i cavi arrivano li'.
 
 ## Lato
 
@@ -193,9 +192,11 @@ Impianti, carrozzeria e interni, diagnosi completa.
 - **Scarico e serbatoio**: lo scarico passa sotto e risale in un incavo del serbatoio, a 12 mm. Spostando uno va controllato l'altro (`test_scarico` in `tests/test_alimentazione.py`).
 - **Cavi del freno a mano**: passano sotto il serbatoio, a 4 mm. Se sull'auto passano di lato, rifare `cavo` in `blender/freni.py`.
 - Coppie di serbatoio (35 Nm) e ghiera (60 Nm): sono della 500L.
-- **Batteria**: il libretto Fiat la mette a destra, coi fusibili accanto, e lì è modellata; la vista Comandi dice sopra il cambio, a sinistra. Aprire il cofano e guardare. Il resto in `docs/parti/elettrico.md`.
+- **Batteria: risolto**, sta a sinistra, lato guidatore (visto sull'auto). E' modellata sopra il cambio. Il libretto la dava a destra. Da guardare ancora: se i fusibili le stanno davanti, da che parte sono i poli, dove passano i due tubi freno tra pompa e ABS (ora le girano attorno).
+- **Sonda lambda a valle**: messa sul tubo d'uscita del catalizzatore, prima della flangia. Il manuale Fiat la chiama "sul catalizzatore - 2" e non la nomina smontando il tubo centrale. Punto, inclinazione e posto della spina sono stimati. Cavo di catalogo da 210 mm, ma altri ricambi vanno da 200 a 480.
+- **Flangia del catalizzatore**: la pagina Fiat 2752513 parla di un dado M10x1,25 a 40 Nm; qui ci sono tre M8 a 25 Nm. Guardare e poi correggere.
 - **Vaschetta**: qui e' separata, ma molte 1.2 l'hanno attaccata al radiatore. Guardare per prima cosa. Posizioni, soglie della ventola e tubo di ferro sono stimati: elenco in `docs/parti/raffreddamento.md`.
-- **Scarico**: percorso, forma del silenziatore, numero dei prigionieri, lato e posizione dei gommini sono ipotesi. La traversa ha ora un arco per farlo passare. Seconda sonda lambda e staffa del catalizzatore non modellate. Elenco in `docs/parti/scarico.md`.
+- **Scarico**: percorso, forma del silenziatore, numero dei prigionieri, lato e posizione dei gommini sono ipotesi. La traversa ha ora un arco per farlo passare. Staffa del catalizzatore non modellata. Elenco in `docs/parti/scarico.md`.
 - **Comandi**: la leva della frizione sul cambio ora guarda a sinistra (in avanti il cavo di catalogo non arrivava): controllare sull'auto. Quale dei due cavi marce sia il lungo e' un'ipotesi. Corsa del pedale 140 o 115 mm. Elenco in `docs/parti/comandi.md`.
 - **Paratia**: sta a z = 310 per ipotesi. Il pedale della frizione a fondo corsa ci arriva vicino.
 - **Cambio**: denti dedotti dai rapporti, disposizione interna, interassi e forma dei getti stimati. Elenco in `docs/parti/cambio.md`.
@@ -245,7 +246,7 @@ Il freno posteriore e' a tamburo.
 
 `aftersales.fiat.com/elearnsections/...`: contiene procedure e coppie della 169. Le pagine non si aprono da qui (errore del server), ma la ricerca web ne mostra dei brani: cosi' sono stati trovati circuito incrociato, servofreno da 9 pollici, ABS Bosch 8, raccordi 16 Nm e dadi del servofreno 22 Nm. Cercare "aftersales.fiat.com elearn 169 Panda" piu' il nome del pezzo; se si aprono dal browser, usarle per confermare tutte le coppie.
 
-**Copia leggibile**: `http://4cardata.info/elearn/169/2/2009000/2000901/2001394` (1.2 8V, procedure, in inglese). Da qui le pagine si aprono con WebFetch: indice, ordine dei lavori e, in alcune, coppie. Provare prima questa. Non ancora lette per lo scarico: 2752512 (silenziatore), 2752513 (tubo centrale), stesso indirizzo piu' il numero.
+**Copia leggibile**: `http://4cardata.info/elearn/169/2/2009000/2000901/2001394` (1.2 8V, procedure, in inglese). Da qui le pagine si aprono con WebFetch: indice, ordine dei lavori e, in alcune, coppie. Provare prima questa. Letta 2752513 (tubo centrale). Non ancora letta: 2752512 (silenziatore), stesso indirizzo piu' il numero.
 
 ## Come sono fatti sterzo e impianto freni
 
@@ -280,6 +281,7 @@ Il freno posteriore e' a tamburo.
 ## Come e' fatto l'impianto elettrico
 
 - Coordinate dell'auto. `blender/elettrico.py` scrive `game/dati/elettrico.json` (sedi e connettori); `strumenti/percorsi_elettrici.py` legge tutta l'auto e scrive `percorsi_elettrici.json`. Spostando un pezzo vicino ai cavi rilanciarlo.
+- I sensori avvitati nei getti hanno la posizione in `blender/motore.py` (`K36`, `K43`, `K30`, `K50`, `N74`) e `blender/cambio.py` (`I20`): foro e sensore nascono dagli stessi numeri, con `motore.foro` e `minuteria.gambo`.
 - `Circuito` (circuito.gd) e `tests/circuito.py`: stessi conti, cambiarli insieme. Lo schema e' `game/dati/schema_elettrico.json`, scritto a mano.
 - Prove veloci: `pytest tests/test_elettrico.py tests/test_circuito.py` (15 secondi) e `solo_elettrico.gd` (un minuto).
 - `foto.sh` nella vista Schema accetta `--guasto=massa_fanale` e `--comando=freno,1`.

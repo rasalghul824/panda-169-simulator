@@ -160,6 +160,11 @@ def prigioniero(p, fuori, r, passo, sporge, dentro):
     return _in_vite(tornito("prigioniero", profilo, 48), p, -Vector(fuori))
 
 
+def foro(q, p, asse, a, fondo=1.0):
+    """Utensile: foro per un pezzo avvitato fatto con `minuteria.gambo`. q = quote con diametro, passo e lunghezza del filetto; p = faccia d'appoggio; a = profondita'."""
+    return _in_vite(femmina(q["diametro_filetto"] / 2, q["passo_filetto"], -a - fondo, 1.0, -q["lunghezza_filetto"] + FASE), p, asse)
+
+
 def tubo_cavo(punti, r):
     return tubo(morbida(punti, 30.0, 5.0), r, 24)
 
@@ -460,7 +465,7 @@ def sedi():
     for id_ in ("blocco_motore", "albero_motore", "pompa_olio", "pescante_olio", "coppa_olio", "flangia_paraolio", "volano", "guarnizione_testata", "testata",
                 "albero_camme", "coperchio_punterie", "puleggia_camme", "ingranaggio_albero_motore", "cinghia_distribuzione", "tenditore", "pompa_acqua", "carter_distribuzione",
                 "puleggia_albero_motore", "cinghia_servizi", "alternatore", "motorino_avviamento", "collettore_aspirazione", "corpo_farfallato", "rampa_iniettori",
-                "collettore_scarico", "termostato", "bobina_accensione", "astina_olio", "supporto_motore"):
+                "collettore_scarico", "sonda_valle", "termostato", "bobina_accensione", "astina_olio", "supporto_motore"):
         metti(id_, id_)
     for k, y in enumerate(BANCO):
         metti(f"cappello_banco {k}", "cappello_banco", (0, y, 0))
@@ -529,6 +534,16 @@ CIMA_ASP = RIENTRO + QVA["lunghezza"]
 QUOTE_VALVOLA = {"paraolio_valvola": 74.0, "molla_valvola": 66.0, "piattello_valvola": CIMA_ASP - 4.0,
                  "punteria": QT["altezza_asse_camme"] - QC["diametro_base"] / 2 - QP["gioco"]}
 SONDA, SONDA_VERSO = P(196, -15, -205), P(0.5, 0, -1).normalized()
+# Seconda sonda, sul tubo che esce dal catalizzatore: guarda il cambio, un poco verso l'alto perche' l'acqua non ristagni.
+SONDA_VALLE_VERSO = P(0.2, -1, 0).normalized()
+SONDA_VALLE = min(morbida(USCITA_SCARICO, 30.0, 5.0), key=lambda c: abs(-c.x - 8)) + SONDA_VALLE_VERSO * 30
+SPINA_VALLE, SPINA_VALLE_VERSO = P(120, -195, -200), SU             # dove finisce il cavo della sonda, e verso della spina (K18)
+# Sensori avvitati nei getti, in comune con blender/elettrico.py: faccia della borchia e verso in cui sporge il sensore.
+K36, K36_VERSO = Vector((-251.6, -191.0, 38.0)) + Vector((-0.94, 0, 0.34)).normalized() * 7.0, Vector((-0.94, 0, 0.34)).normalized()      # temperatura, sul termostato
+K43 = POLMONE + SU * 37.5 + DX * -50                # pressione aria, sul polmone
+K30, K50 = P(142, 39, 71), P(142, -122, 71)         # pressione olio e detonazione, dietro il basamento
+N74 = P(337, -137, 166)                             # minimo, sul corpo farfallato
+VITE_K43 = 18.0                                     # dal becco alla vite, verso il cambio
 SENSORE_GIRI, SENSORE_GIRI_VERSO = P(0, 229.0, 76.0 + 26.0), IND
 SENSORE_FASE_Y = -78.0
 

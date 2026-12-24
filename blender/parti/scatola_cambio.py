@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
-from cambio import ASTE, C, CAVO_CORONA, CAVO_INGRANAGGI, COMANDO, COPERCHIO, DIFF, DX, FONDO_SCATOLA, FUORI_CORONA, FUORI_INGRANAGGI, FUORI, G, GETTO, L, LAVORATO, P, PIANO_CAMPANA, PIASTRA_CAVI, PRIMARIO, SECONDARIO, SU, SX, TAPPI, TESTA_CAMBIO, TESTA_COPERCHIO, TETTO, VITI_CAMBIO, VITI_COPERCHIO, VITI_STAFFA, VITI_SUPPORTO, VITI_TELAIO, Z_ASTE, cil, dipingi, filettato, fondi, genera, meno, passante, pezzo, quote, scatola, tondo, unary_union  # noqa: E402
+from cambio import ASTE, C, CAVO_CORONA, CAVO_INGRANAGGI, COMANDO, COPERCHIO, DIFF, DX, FONDO_SCATOLA, FUORI_CORONA, FUORI_INGRANAGGI, FUORI, G, GETTO, I20, I20_VERSO, L, LAVORATO, P, PIANO_CAMPANA, PIASTRA_CAVI, PRIMARIO, SECONDARIO, SU, SX, TAPPI, TESTA_CAMBIO, TESTA_COPERCHIO, TETTO, VITI_CAMBIO, VITI_COPERCHIO, VITI_STAFFA, VITI_SUPPORTO, VITI_TELAIO, Z_ASTE, cil, dipingi, filettato, fondi, genera, meno, passante, pezzo, foro, quote, scatola, tondo, unary_union  # noqa: E402
 
 ID = "scatola_cambio"
 
@@ -22,6 +22,7 @@ def crea(variante="nuova"):
     fondi(o, scatola(48, TETTO, -452, -383, 12, 72, 1.0))
     for (u, z), v, s in TAPPI.values():
         fondi(o, cil(P(u, -s, z), v, -14, 0, 17, 48, 0.8))
+    fondi(o, cil(I20, I20_VERSO, -11, 0, 14, 48, 0.6))      # borchia dell'interruttore della retromarcia
     meno(o, [L(CAVO_INGRANAGGI, c - 10, 447, 0), L(CAVO_CORONA, c - 10, 294, 0)])
     # Colonnine per il telaio delle forcelle.
     for u, z in VITI_TELAIO:
@@ -38,6 +39,7 @@ def crea(variante="nuova"):
     utensili += [filettato("vite_staffa_cavi", P(PIASTRA_CAVI[1], -s, z), SU, 3, 17, 1.0) for z, s in VITI_STAFFA]
     utensili += [cil(P(u, -s, z), v, -1.6, 3, 11.1, 48, 0.1) for (u, z), v, s in TAPPI.values()]
     utensili += [filettato("tappo_cambio", P(u, -s, z), v, -2, 13, 6) for (u, z), v, s in TAPPI.values()]
+    utensili.append(foro(quote("interruttore_retromarcia"), I20, I20_VERSO, 14))
     if variante != "nuova":   # crepa che parte dalla sede del differenziale
         from cambio import LineString
         utensili.append(L(LineString([(DIFF[0] - 36, DIFF[1] - 20), (DIFF[0] - 52, DIFF[1] - 24), (DIFF[0] - 58, DIFF[1] - 38), (DIFF[0] - 78, DIFF[1] - 44)]).buffer(0.5), 285, 330, 0))

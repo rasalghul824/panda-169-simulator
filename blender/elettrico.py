@@ -13,6 +13,8 @@ from auto import ACCIAIO, ALLUMINIO, GOMMA, NERO, PLASTICA, PUNTI, asta, b, bloc
 from comune import DATI, curva, fondi, posa, sottrai, unisci  # noqa: E402,F401
 from minuteria import ZINCO, esagono, genera, quote  # noqa: E402,F401
 from mathutils import Matrix, Vector  # noqa: E402,F401
+import cambio as C  # noqa: E402
+import motore as M  # noqa: E402
 from alimentazione import INERZIALE, POMPA_Y, POMPA_Z, SPORGE_CONNETTORI, SU_FLANGIA, VALVOLA  # noqa: E402
 
 V = Vector
@@ -121,10 +123,10 @@ def uscita_cavo(porta):
 
 # --- Dove stanno i pezzi ----------------------------------------------------------------------------------------------
 QB = quote("batteria")
-BATTERIA = Terna(V((-306.0, -165.0, -362.0)), DX, DIETRO)      # w = giu'; origine al centro del fondo
+BATTERIA = Terna(V((-305.0, -891.5, -49.0)), SX, AVANTI)       # w = giu'; origine al centro del fondo. A sinistra, sopra il cambio
 POLO_P = BATTERIA.p(QB["lunghezza"] / 2 - 24, QB["larghezza"] / 2 - 30, -QB["altezza"] + 18)
 POLO_N = BATTERIA.p(-QB["lunghezza"] / 2 + 24, QB["larghezza"] / 2 - 30, -QB["altezza"] + 18)
-B1 = Terna(V((-405.0, -165.0, -205.0)), DX, AVANTI)            # w = su; scatola fusibili dietro la batteria
+B1 = Terna(V((-405.0, -855.0, -257.0)), DX, AVANTI)            # w = su; scatola fusibili davanti alla batteria
 M10 = Terna(V((-400.0, -455.0, 262.0)), SX, SU)                # w = avanti (contro la paratia)
 M1 = Terna(V((-400.0, -1250.0, 400.0)), SX, SU)                # w = avanti
 E50 = Terna(V((-770.0, -988.0, 560.0)), SX, SU)                # w = avanti
@@ -140,14 +142,14 @@ def dal_motore(u, y, z):
     return V((-u, y, z)) + MOTORE
 
 
-K36 = Terna(V((-359.6, -731.0, -127.0)), DX, DIETRO)           # base sul termostato
-K36_VERSO = V((-0.94, 0, 0.34)).normalized()
-K43 = Terna(V((-446.6, -590.0, -27.0)), DX, AVANTI)            # w = su, sopra il polmone
+K36 = Terna(M.K36 + MOTORE, DX, DIETRO)                         # base sulla borchia del termostato
+K36_VERSO = M.K36_VERSO
+K43 = Terna(M.K43 + MOTORE, DX, AVANTI)                         # w = su, sopra il polmone
 K56 = Terna(V((-460.1, -676.0, -25.0)), DX, AVANTI)            # w = su, sull'alberino della farfalla
-N74 = Terna(V((-445.0, -677.0, 1.0)), DX, SU)                 # w = indietro
-K30 = Terna(V((-250.0, -501.0, -102.0)), DX, SU)
-K50 = Terna(V((-250.0, -662.0, -102.0)), DX, SU)
-I20 = Terna(V((-104.0, -978.0, -211.0)), SX, SU)               # w = avanti
+N74 = Terna(M.N74 + MOTORE, DX, SU)                             # w = indietro
+K30 = Terna(M.K30 + MOTORE, DX, SU)
+K50 = Terna(M.K50 + MOTORE, DX, SU)
+I20 = Terna(C.I20 + MOTORE, SX, SU)                             # w = avanti
 I30 = Terna(V((-500.0, -895.0, 438.0)), DX, SU)                # w = indietro, dal braccio del pedale
 I40 = Terna(V((-12.0, -698.0, 1230.0)), DX, DIETRO)
 K72 = Terna(V((-60.0, -16.0, 2250.0)), SU, DIETRO)
@@ -156,7 +158,7 @@ F31 = Terna(V((-790.0, 20.0, 2740.0)), DX, SU)                 # w = indietro; i
 N30 = Terna(V((-240.0, -1130.0, -520.0)), SX, SU)
 N50 = Terna(V((-700.0, -560.0, 250.0)), SX, SU)
 N52 = Terna(V((-90.0, 5.0, -500.0)), DX, DIETRO)
-MASSE = {"C3": (V((-250.0, -40.0, -420.0)), SU), "C2": (V((-262.0, -985.0, 60.0)), SU), "C60": (V((-470.0, -330.0, 300.0)), AVANTI),
+MASSE = {"C3": (V((-250.0, 2 * MEZZERIA + 40.0, -420.0)), SU), "C2": (V((-262.0, -985.0, 60.0)), SU), "C60": (V((-470.0, -330.0, 300.0)), AVANTI),
          "C15": (V((-330.0, -1370.0, 420.0)), DIETRO), "C30": (V((-20.0, -1330.0, 1900.0)), SU)}
 
 # punto della faccia, verso, vie, lato lungo, verso del cavo (None = dritto)
@@ -205,8 +207,7 @@ PORTE = {
     "N52": (V((-122.2, 5.0, -500.0)), SU, 2, DX, None),
     "F31": (F31.p(0, -30, -40.2), AVANTI, 6, SU, None),
     "N12": (V((-245.0, -523.0, -484.0)), DIETRO, 4, DX, None),      # blocchetto sul telaio dell'elettroventola
-    # Seconda lambda: il manuale della 169 la nomina, il modello dello scarico non ce l'ha ancora.
-    "K18": (V((-120.0, -700.0, 215.0)), DIETRO, 4, DX, None),
+    "K18": (M.SPINA_VALLE + MOTORE, M.SPINA_VALLE_VERSO, 4, DX, None),      # sonda a valle, in fondo al suo cavo
 }
 for _n in ("F11 a", "F11 b", "F31"):   # il lato sinistro e' lo specchio
     _p, _v, _k, _l, _e = PORTE[_n]

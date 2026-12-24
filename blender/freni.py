@@ -42,8 +42,9 @@ def linee():
     a0, a1, f0, f1, d0, d1 = porta_abs(0, False), porta_abs(1, False), porta_abs(0, True), porta_abs(2, True), porta_abs(1, True), porta_abs(2, False)
     u0, u1 = USCITE_POMPA
     out = {}
-    out["mandata_a"] = (esce(u1, DX, 32) + [(-450, -836, -20), (-440, -930, -205), (-415, -1010, -215), (-415, a1.y, a1.z)] + esce(a1, SU, 32)[::-1], [(u1, DX), (a1, SU)])
-    out["mandata_b"] = (esce(u0, DX, 44) + [(-462, -824, 0), (-500, -930, -90), (-460, a0.y, a0.z)] + esce(a0, SU, 32)[::-1], [(u0, DX), (a0, SU)])
+    # Girano attorno alla batteria, che sta sopra il cambio: di fianco a destra, poi davanti, fino al gruppo ABS.
+    out["mandata_a"] = (esce(u1, DX, 32) + [(-438, -776, 80), (-438, -776, -176), (-415, -1010, -200), (-415, a1.y, a1.z)] + esce(a1, SU, 32)[::-1], [(u1, DX), (a1, SU)])
+    out["mandata_b"] = (esce(u0, DX, 44) + [(-456, -776, 95), (-456, -776, -176), (-460, -1010, -190), (-460, a0.y, a0.z)] + esce(a0, SU, 32)[::-1], [(u0, DX), (a0, SU)])
     q = lungo(ANT_SX, V_ANT_SX, SPEZZONE)
     out["ant_sx"] = (esce(f0, SU, 40) + [(-425, -1085, -40), (-425, -1085, 105), lungo(q, V_ANT_SX, 40), q], [(f0, SU)])
     q = lungo(ANT_DX, V_ANT_DX, SPEZZONE)

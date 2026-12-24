@@ -61,7 +61,7 @@ func _impianto() -> void:
 					var cavo: Array = e.voci.filter(func(v: Dictionary) -> bool: return v.id == "cavo_massa" and v.nodo.mesh != e._pieghe[v.nodo].maglia)
 					_ok(not cavo.is_empty(), "il cavo segue il morsetto")
 				if p[1] == "sensori_staccati" and p[2] == 1.0:
-					var restano: Array = e.voci.filter(func(v: Dictionary) -> bool: return v.nodo.visible and v.id in ["batteria", "sensore_giri", "sensore_temperatura"])
+					var restano: Array = e.voci.filter(func(v: Dictionary) -> bool: return v.nodo.visible and v.id in ["batteria", "sensore_giri", "sensore_temperatura", "sonda_lambda", "sonda_valle"])
 					_ok(restano.is_empty() and e.voci.any(func(v: Dictionary) -> bool: return v.id == "cablaggio_motore" and v.nodo.visible), "smontato, restano i cavi")
 		_ok(ImpiantoElettrico.MOSSE.keys().all(func(k: String) -> bool: return fatti.count(k) == 2), "ogni passo si smonta e si rimonta una volta")
 		_ok(e.voci.all(func(v: Dictionary) -> bool: return v.nodo.visible and v.nodo.transform.is_equal_approx(prima[v.nome])), "rimontato, ogni pezzo e' in sede")

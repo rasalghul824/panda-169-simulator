@@ -158,6 +158,7 @@ const PEZZI := {
 	"collettore_scarico": ["Scarico", 0.86, Vector2(2.5, 0.35)],
 	"dado_collettore": ["Dado scar.", 0.07, Vector2(0.6, 0.35)],
 	"sonda_lambda": ["Lambda", 0.21, Vector2(0.6, 0.35)],
+	"sonda_valle": ["Lambda 2", 0.3, Vector2(2.6, 0.35)],
 	"alternatore": ["Alternatore", 0.43, Vector2(0.6, 0.35)],
 	"cinghia_servizi": ["Cinghia alt.", 0.55, Vector2(0.6, 0.35)],
 	"motorino_avviamento": ["Avviamento", 0.44, Vector2(-0.8, 0.4)],
@@ -351,7 +352,7 @@ const GRUPPI := {
 	"Differenz.": ["corona_differenziale", "scatola_differenziale", "planetario", "satellite", "perno_satelliti", "vite_corona", "cuscinetto_differenziale", "paraolio_semiasse"],
 	"Batteria": ["batteria", "vaschetta_batteria", "morsetto_positivo", "morsetto_negativo", "cavo_positivo", "cavo_massa", "cavo_alternatore", "centralina_vano_motore", "fusibile", "maxifusibile", "rele", "cablaggio_motore", "cablaggio_anteriore", "cablaggio_plancia", "cablaggio_posteriore"],
 	"Elettrico": ["centralina_motore", "body_computer", "quadro_strumenti", "blocchetto_accensione", "devioguida", "faro_ant", "lampada_h4", "fanale_post", "clacson", "motorino_tergicristallo", "pompa_lavavetri"],
-	"Sensori": ["sensore_temperatura", "sensore_pressione", "pressostato_olio", "sensore_detonazione", "sensore_farfalla", "attuatore_minimo", "interruttore_retromarcia", "interruttore_stop", "interruttore_freno_mano", "sensore_abs_post"],
+	"Sensori": ["sensore_temperatura", "sensore_pressione", "pressostato_olio", "sensore_detonazione", "sensore_farfalla", "attuatore_minimo", "interruttore_retromarcia", "interruttore_stop", "interruttore_freno_mano", "sensore_abs_post", "sonda_valle"],
 	"Raffredd.": ["radiatore", "elettroventola", "vite_ventola", "vite_spurgo_radiatore", "gommino_radiatore", "manicotto_superiore", "manicotto_inferiore", "tubo_acqua", "vite_tubo_acqua",
 		"vaschetta_acqua", "tappo_vaschetta", "tubo_vaschetta", "tubo_sfiato", "fascetta_grande", "fascetta_media", "fascetta_piccola"],
 	"Benzina": ["serbatoio_benzina", "pompa_benzina", "guarnizione_pompa", "ghiera_pompa", "vite_serbatoio", "bocchettone_benzina", "tappo_benzina", "manicotto_benzina", "fascetta_benzina", "tubo_mandata",
@@ -526,7 +527,7 @@ var sinistra := false  ## Mostra il lato sinistro: stesso gruppo, specchiato.
 
 func _ready() -> void:
 	gruppi = GridContainer.new()
-	gruppi.columns = 8
+	gruppi.columns = 9
 	gruppi.add_theme_constant_override("h_separation", 1)
 	%Viste.get_parent().add_child(gruppi)
 	%Viste.get_parent().move_child(gruppi, 0)

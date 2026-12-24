@@ -8,8 +8,8 @@ const SU := Vector3(-1, 0, 0)
 const DX := Vector3(0, 1, 0)
 const DIETRO := Vector3(0, 0, 1)
 const DONDOLIO := 2.0      ## Gradi: quanto il motore gira sui supporti dando gas.
-const CON_MOTORE := ["guarnizione_scarico", "paracalore_scarico", "vite_paracalore", "dado_scarico flangia", "collettore_scarico", "sonda_lambda", "dado_collettore", "blocco_motore", "coppa_olio"]
-const DAL_MOTORE := ["collettore_scarico", "sonda_lambda", "dado_collettore", "blocco_motore", "coppa_olio"]  ## Presi da motore.json.
+const CON_MOTORE := ["guarnizione_scarico", "paracalore_scarico", "vite_paracalore", "dado_scarico flangia", "collettore_scarico", "sonda_lambda", "sonda_valle", "dado_collettore", "blocco_motore", "coppa_olio"]
+const DAL_MOTORE := ["collettore_scarico", "sonda_lambda", "sonda_valle", "dado_collettore", "blocco_motore", "coppa_olio"]  ## Presi da motore.json.
 const VELATI := ["silenziatore_post", "tubo_scarico_centrale"]
 ## Per ogni passo: [inizio del nome, "vite" o spostamento in mm, da, a]. Le viti escono verso la testa, i dadi dalla parte opposta.
 const MOSSE := {
@@ -21,7 +21,7 @@ const MOSSE := {
 	"gommini_centrali_tolti": [["gommino_scarico tubo", (DIETRO - SU) * 70, 0.0, 1.0]],
 	"tubo_tolto": [["tubo_scarico_centrale", -SU * 330, 0.0, 1.0]],
 	"guarnizione_tolta": [["guarnizione_scarico", -SU * 90, 0.0, 1.0]],
-	"catalizzatore_tolto": [["sonda_lambda", "vite", 0.0, 0.4], ["dado_collettore", "vite", 0.2, 0.7], ["collettore_scarico", -DIETRO * 230, 0.6, 1.0]],
+	"catalizzatore_tolto": [["sonda_lambda", "vite", 0.0, 0.4], ["sonda_valle", -DX * 110, 0.0, 0.4], ["dado_collettore", "vite", 0.2, 0.7], ["collettore_scarico", -DIETRO * 230, 0.6, 1.0]],
 }
 const PASSI := [
 	["Guarda dentro", "spaccato", 1.0, "Catalizzatore, flessibile, tubo, silenziatore. Arancione: i ganci della scocca. Nel silenziatore tre camere e tre tubi forati, con lana che assorbe il rumore."],
@@ -38,7 +38,7 @@ const PASSI := [
 	["Sfila i gommini centrali", "gommini_centrali_tolti", 1.0, "Il tubo va tenuto in due punti: il flessibile non deve reggere il peso né piegarsi troppo."],
 	["Togli il tubo centrale", "tubo_tolto", 1.0, "Scende dritto. Appoggialo in piano. Guarda la calza del flessibile e l'interno del capo."],
 	["Togli la guarnizione", "guarnizione_tolta", 1.0, "Striscia nera sulla faccia = da lì soffiava. Spazzola le due flange e controlla con una riga che siano piane."],
-	["Togli il catalizzatore", "catalizzatore_tolto", 1.0, "Solo se serve. Dentro ha una ceramica fragile: non batterlo e non farlo cadere. Contiene metalli preziosi: va consegnato, non buttato."],
+	["Togli il catalizzatore", "catalizzatore_tolto", 1.0, "Solo se serve. Dentro ha una ceramica fragile: non batterlo e non farlo cadere. Contiene metalli preziosi: va consegnato, non buttato. Le sonde sono due: segna le spine, non scambiarle."],
 	["Rimetti il catalizzatore", "catalizzatore_tolto", 0.0, "Guarnizione nuova sulla testata, dadi dal centro verso fuori. La sonda va a mano per i primi giri."],
 	["Metti la guarnizione", "guarnizione_tolta", 0.0, "Nuova, asciutta, infilata sui tre prigionieri."],
 	["Rimetti il tubo", "tubo_tolto", 0.0, "Sostenuto, con la flangia sui prigionieri. Il flessibile deve restare dritto: se nasce storto si strappa presto."],

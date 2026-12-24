@@ -1,6 +1,8 @@
 # Impianto elettrico
 
-Gruppi **Batteria**, **Elettrico**, **Sensori**; viste **Insieme > Elettrico** (tutta l'auto, 22 passi) e **Insieme > Schema** (schema calcolato, tester, 15 guasti da trovare). In tutto 39 schede, 21 metri di fasci, 48 connettori.
+Gruppi **Batteria**, **Elettrico**, **Sensori**; viste **Insieme > Elettrico** (tutta l'auto, 22 passi) e **Insieme > Schema** (schema calcolato, tester, 15 guasti da trovare). In tutto 36 schede, 19 metri di fasci e cavi, 48 connettori.
+
+Pompa benzina (N40), elettrovalvola dei vapori (L10) e interruttore inerziale (I50) sono nel gruppo Benzina; le sonde lambda (K17, K18) nel gruppo Motore.
 
 ![Tutti i cavi](../img/elettrico_auto.png)
 ![Il circuito dell'iniezione](../img/elettrico_iniezione.png)
@@ -46,23 +48,20 @@ Gruppi **Batteria**, **Elettrico**, **Sensori**; viste **Insieme > Elettrico** (
 | Clacson | nessuna | 2 su 2 |
 | Motorino del tergicristallo | nessuna | 2 su 2 |
 | Pompa lavavetri | nessuna | 2 su 2 |
-| Pompa e indicatore benzina | nessuna | 3 su 3 |
-| Elettrovalvola vapori benzina | nessuna | 2 su 2 |
 
 **Sensori**
 
 | Pezzo | Quote da catalogo | Da verificare |
 |---|---|---|
-| Sensore di temperatura motore | diametro filetto 12.0 | 2 su 3 |
-| Sensore di pressione e temperatura aria | nessuna | 2 su 2 |
-| Interruttore di pressione olio | nessuna | 2 su 2 |
-| Sensore di detonazione | nessuna | 3 su 3 |
+| Sensore di temperatura motore | filetto M12x1,5 | 3 su 5 |
+| Sensore di pressione e temperatura aria | nessuna | 5 su 5 |
+| Interruttore di pressione olio | nessuna | 4 su 4 |
+| Sensore di detonazione | nessuna | 5 su 5 |
 | Sensore posizione farfalla | nessuna | 2 su 2 |
 | Motorino del minimo | nessuna | 2 su 2 |
-| Interruttore della retromarcia | nessuna | 2 su 2 |
+| Interruttore della retromarcia | nessuna | 4 su 4 |
 | Interruttore delle luci di stop | nessuna | 2 su 2 |
 | Interruttore del freno a mano | nessuna | 2 su 2 |
-| Interruttore inerziale | nessuna | 2 su 2 |
 | Sensore ABS posteriore | nessuna | 2 su 2 |
 
 ## Dalle fonti
@@ -71,7 +70,8 @@ Gruppi **Batteria**, **Elettrico**, **Sensori**; viste **Insieme > Elettrico** (
 - **Avviamento e ricarica (169)**: F23 alimenta il blocchetto H1; in AVV il pin 3 comanda il motorino; l'alternatore ricarica passando dal motorino; il morsetto D+ dà massa al body computer quando non carica.
 - **Iniezione**: elenco dei componenti dal manuale della 169; alimentazioni F16, F18, T09 con F17, F11 e F22, pompa a massa attraverso l'inerziale: dal manuale della Lancia Ypsilon 1.2 8v, simile ma da confermare sulla Panda.
 - **Lampade**: H4 60/55 W, P21/5W, P21W, W5W, dal libretto.
-- **Batteria a destra**, accanto ai fusibili: lo scrive il libretto. L'elenco delle masse dell'iniezione nomina C11, anteriore destra: un indizio in più, non una prova. La vista Comandi invece dice che sta sopra il cambio: vedi sotto.
+- **Batteria a sinistra**, lato guidatore: visto sull'auto. Il libretto la mette a destra coi fusibili accanto: qui i fusibili l'hanno seguita, davanti alla batteria. Il lato dei fusibili e' un'ipotesi.
+- **Sonda a valle**: il manuale elenca K17 "sul catalizzatore" e K18 "sul catalizzatore - 2", senza dire quale sia a monte. Qui K17 e' a monte. Nello schema il suo riscaldatore sta sotto F11 come l'altra: da confermare.
 - Le fonti non concordano su: F12 e F13 (10 A nel manuale, 7,5 nel libretto 2007), F23 (blocchetto nel manuale, ABS nel libretto), F42 e F44 (F87 e F85 nel libretto). **I numeri sono cambiati negli anni: vale la legenda sul coperchio della tua auto.**
 
 ## Come funziona lo schema
@@ -87,16 +87,29 @@ Gruppi **Batteria**, **Elettrico**, **Sensori**; viste **Insieme > Elettrico** (
 - `blender/elettrico.py`: posizioni dei pezzi e dei connettori (`PORTE`), scrive `game/dati/elettrico.json`.
 - `strumenti/percorsi_elettrici.py` legge **tutta l'auto** e trova da solo i percorsi: ogni ramo parte dalla spina e raggiunge il fascio, sta accosto ai pezzi, lontano da scarico, cinghie e ruote, passa la paratia nei fori. Conta i fili e da lì ricava la grossezza. Scrive `percorsi_elettrici.json`. Un minuto e mezzo.
 - Raffreddamento e scarico sono già compresi: i cavi girano attorno a radiatore e manicotti, stanno a 60 mm dallo scarico, e la spina `N12` è sull'elettroventola. **Spostando un pezzo vicino**: rilanciarlo, poi rigenerare `cablaggio_*` e `cavo_*`.
-- La spina `K18` aspetta la seconda lambda: il manuale Fiat della 169 la elenca (codici K17 e K18), ma nel modello dello scarico non c'è ancora.
+- La spina `K18` sta in fondo al cavo della sonda a valle, lungo 210 mm come il ricambio.
 - I colori dei cavi nel gioco servono a seguirli: sull'auto sono neri, e i colori dei singoli fili non sono stati trovati.
+
+## Fori dei sensori nei getti
+
+| Sensore | Getto | Foro |
+|---|---|---|
+| Temperatura (K36) | termostato | borchia, M12x1,5 passante: il bulbo sta nell'acqua |
+| Pressione aria (K43) | collettore di aspirazione | piano d'appoggio, foro liscio per il becco, M5 cieco per la vite |
+| Pressione olio (K30) | basamento | borchia da 8 mm, M14x1,5 cieco |
+| Detonazione (K50) | basamento | borchia da 8 mm, M8 cieco |
+| Retromarcia (I20) | scatola del cambio | borchia, M14x1,5 passante: la pallina sporge dentro |
+| Minimo (N74) | corpo farfallato | camera e due canali che girano attorno alla farfalla |
+
+Le borchie servono: il muro del basamento e' 11 mm, poi c'e' la camicia d'acqua. Misure stimate, salvo l'M12. Il foro dell'olio e' cieco perche' i condotti dell'olio non sono modellati.
 
 ## Cosa provano i test
 
-Solidi chiusi, quote, quantità; **nessun contatto tra cavi, pezzi nuovi e tutto il resto**, anche con pedali a fondo, sei marce, freno a mano tirato e sterzo ai due lati; ogni spina al suo posto; ogni cavo continuo fino alla sorgente; fusibili uguali in schema e centralina; leggi di Kirchhoff; ogni comando accende il suo; tutto acceso non brucia niente; ogni guasto dà il suo sintomo e le misure giuste.
+Solidi chiusi, quote, quantità; **nessun contatto tra cavi, pezzi nuovi e tutto il resto**, anche con pedali a fondo, sei marce, freno a mano tirato e sterzo ai due lati; ogni spina al suo posto; ogni sensore avvitato si aggancia al suo foro; aria del minimo che passa a farfalla chiusa; ogni cavo continuo fino alla sorgente; fusibili uguali in schema e centralina; leggi di Kirchhoff; ogni comando accende il suo; tutto acceso non brucia niente; ogni guasto dà il suo sintomo e le misure giuste.
 
 ## Da verificare sull'auto
 
-- **Da che lato sta la batteria**, e di conseguenza dove sono i fusibili. È la prima cosa da guardare: basta aprire il cofano.
+- Dove sono i fusibili rispetto alla batteria e da che parte guardano i poli.
 - Legenda dei fusibili sul coperchio.
 - Posizione di centralina motore, body computer, inerziale, clacson, motorino tergi, fari e fanali: tutte stimate, manca la carrozzeria.
 - Dove sono avvitati pressione olio, detonazione, temperatura e retromarcia.
@@ -105,7 +118,7 @@ Solidi chiusi, quote, quantità; **nessun contatto tra cavi, pezzi nuovi e tutto
 
 ## Non modellati
 
-Staffa della batteria, frecce laterali, luci targa, fendinebbia, alzacristalli, chiusura centralizzata, lunotto, motorino del tergilunotto, ventola abitacolo, radio, airbag, presa diagnosi, serbatoio (la pompa è sospesa), fermagli dei cavi, molletta e cappuccio della H4. I fori filettati per i sensori **non sono ancora aperti** nei getti di basamento, cambio, termostato e collettore: sono modelli di altri gruppi, su cui si lavorava in parallelo.
+Staffa della batteria, frecce laterali, luci targa, fendinebbia, alzacristalli, chiusura centralizzata, lunotto, motorino del tergilunotto, ventola abitacolo, radio, airbag, presa diagnosi, fermagli dei cavi, molletta e cappuccio della H4.
 
 ## Fonti
 

@@ -12,7 +12,7 @@ const COLORI_FUSIBILI := {5.0: Color("d9b98a"), 7.5: Color("8a4b22"), 10.0: Colo
 const SFONDO_MOTORE := ["blocco_motore", "testata", "coperchio_punterie", "coppa_olio", "collettore_aspirazione", "corpo_farfallato", "collettore_scarico", "termostato", "scatola_cambio", "campana_cambio"]
 const SFONDO_AUTO := ["volante", "servofreno", "pedale_freno", "leva_freno_mano", "radiatore", "manicotto_superiore", "manicotto_inferiore", "vaschetta_acqua", "serbatoio_benzina", "tubo_scarico_centrale", "silenziatore_post"]
 ## Pezzi elettrici gia' modellati con altri gruppi.
-const DEL_MOTORE := ["alternatore", "motorino_avviamento", "bobina_accensione", "rampa_iniettori", "sensore_giri", "sensore_fase", "sonda_lambda", "candela"]
+const DEL_MOTORE := ["alternatore", "motorino_avviamento", "bobina_accensione", "rampa_iniettori", "sensore_giri", "sensore_fase", "sonda_lambda", "sonda_valle", "candela"]
 const DELL_AUTO := ["centralina_abs", "piantone_sterzo", "elettroventola", "pompa_benzina", "valvola_vapori", "interruttore_inerziale"]
 const TINTA_CAVI := {"cablaggio_motore": Color("2f9e6e"), "cablaggio_anteriore": Color("2b6fb5"), "cablaggio_plancia": Color("8a5bc4"), "cablaggio_posteriore": Color("c2507c")}
 const USATI := ["fusibile F22", "rele T09"]  ## Nello stato usurato tra tanti fusibili se ne brucia uno.
@@ -26,7 +26,7 @@ const MOSSE := {
 	"fusibili_tolti": [["fusibile F", "estrai", 0.0, 0.7, true], ["rele ", "estrai", 0.3, 1.0, true]],
 	"lampade_tolte": [["lampada_h4", DIETRO * 120, 0.0, 1.0, true]],
 	"sensori_staccati": [["sensore_temperatura", SU * 90, 0.0, 1.0], ["sensore_pressione", SU * 90, 0.0, 1.0], ["sensore_farfalla", SU * 90, 0.1, 1.0], ["attuatore_minimo", DIETRO * 90, 0.1, 1.0], ["pressostato_olio", DIETRO * 90, 0.2, 1.0], ["sensore_detonazione", DIETRO * 90, 0.2, 1.0],
-		["sensore_giri", DIETRO * 90, 0.0, 1.0], ["sensore_fase", SU * 90, 0.0, 1.0], ["sonda_lambda", SU * 90, 0.2, 1.0]],
+		["sensore_giri", DIETRO * 90, 0.0, 1.0], ["sensore_fase", SU * 90, 0.0, 1.0], ["sonda_lambda", SU * 90, 0.2, 1.0], ["sonda_valle", -DX * 90, 0.2, 1.0]],
 }
 const PASSI := [
 	["Segui l'avviamento", "circuito", 1.0, "Quattro cablaggi di colori diversi, più i cavi grossi della batteria. Sull'auto sono tutti neri: qui i colori servono a seguirli. Il resto dell'auto è in trasparenza."],
@@ -57,11 +57,11 @@ const SGUARDI := {
 	"circuito 2": [Vector3(-0.33, -0.5, 0.0), 1.75, Vector2(0.55, 0.75)],
 	"circuito 3": [Vector3(-0.35, -0.68, -0.3), 2.6, Vector2(2.5, 0.45)],
 	"circuito 5": [Vector3(-0.4, -0.75, 0.0), 2.4, Vector2(2.2, 0.5)],
-	"negativo_staccato": [Vector3(-0.44, -0.18, -0.32), 0.75, Vector2(2.55, 0.6)],
-	"positivo_staccato": [Vector3(-0.44, -0.18, -0.32), 0.75, Vector2(2.55, 0.6)],
-	"batteria_tolta": [Vector3(-0.48, -0.18, -0.3), 1.2, Vector2(2.55, 0.45)],
-	"centralina_aperta": [Vector3(-0.44, -0.17, -0.2), 0.5, Vector2(2.3, 0.95)],
-	"fusibili_tolti": [Vector3(-0.44, -0.17, -0.2), 0.5, Vector2(2.3, 0.95)],
+	"negativo_staccato": [Vector3(-0.44, -0.89, -0.12), 0.75, Vector2(2.55, 0.6)],
+	"positivo_staccato": [Vector3(-0.44, -0.89, -0.12), 0.75, Vector2(2.55, 0.6)],
+	"batteria_tolta": [Vector3(-0.48, -0.89, -0.1), 1.2, Vector2(2.55, 0.45)],
+	"centralina_aperta": [Vector3(-0.44, -0.855, -0.257), 0.5, Vector2(2.3, 0.95)],
+	"fusibili_tolti": [Vector3(-0.44, -0.855, -0.257), 0.5, Vector2(2.3, 0.95)],
 	"lampade_tolte": [Vector3(-0.42, -0.2, -0.5), 1.1, Vector2(0.9, 0.5)],
 	"sensori_staccati": [Vector3(-0.38, -0.56, -0.05), 1.0, Vector2(0.35, 0.7)],
 }

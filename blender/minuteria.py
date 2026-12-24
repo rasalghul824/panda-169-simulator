@@ -33,6 +33,13 @@ def femmina(raggio, passo, z0, z1, cresta, segmenti=48):
     return maschio(raggio - 0.62 * passo + 0.03, passo, inizio, z1, segmenti)
 
 
+def gambo(raggio, passo, lungo):
+    """Punti (r, z) di un gambo filettato, dalla punta (-lungo) alla faccia d'appoggio (0). Il foro si apre con `motore.foro` e gli stessi numeri."""
+    stretto = raggio - 0.62 * passo
+    f = filetto(raggio, passo, -lungo + FASE - passo / 2, -0.8, -lungo + FASE)
+    return [(stretto - 0.3, -lungo), *f[1:], (stretto, 0.05)]
+
+
 def bullone(nome, q, liscio, colore=ZINCO):
     """z=0 = sotto la testa, gambo verso -Z. Le creste stanno a -lunghezza + FASE + k * passo."""
     r, p, n, h, rf = q["diametro_filetto"] / 2, q["passo_filetto"], q["lunghezza"], q["altezza_testa"], q["diametro_flangia"] / 2

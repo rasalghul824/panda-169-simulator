@@ -8,7 +8,10 @@
   "materiale": {"nome": "plastica", "densita_kg_m3": 1300},
   "quote": {
     "diametro_becco": {"valore": 11, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
-    "larghezza": {"valore": 44, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+    "larghezza": {"valore": 44, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_filetto": {"valore": 5, "unita": "mm", "stato": "stimato", "nota": "Vite di fissaggio. Da misurare."},
+    "passo_filetto": {"valore": 0.8, "unita": "mm", "stato": "stimato", "nota": "Passo usuale per M5. Da misurare."},
+    "lunghezza_filetto": {"valore": 7, "unita": "mm", "stato": "stimato", "nota": "Tratto di vite dentro il collettore. Da misurare."}
   },
   "varianti": {
     "nuovo": {"etichetta": "Buono", "modello": "res://modelli/sensore_pressione_nuovo.glb"},

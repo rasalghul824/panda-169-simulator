@@ -1,6 +1,7 @@
 """Impianto elettrico: solidi, quote, nessun contatto con tutta l'auto (anche in movimento), cablaggi continui, schema coerente coi pezzi."""
 import json
 
+import manifold3d
 import numpy as np
 import pytest
 import trimesh
@@ -9,16 +10,16 @@ from circuito import DATI as SCHEMA
 from elettrico import CABLAGGI, IDS, MASSE, PORTE, SEDI, corpi, montati, vicini
 from misure import GAME, scheda, solidi
 from motore import urti
-from sterzo import specchia
+from sterzo import P, specchia
 
 S = {i: scheda(i) for i in IDS}
 Q = {i: {k: v["valore"] for k, v in d["quote"].items()} for i, d in S.items()}
 CAVI = json.loads((GAME / "dati/percorsi_elettrici.json").read_text(encoding="utf-8"))["cablaggi"]
 # Materiali che raccolgono piu' pezzetti uguali.
 A_PARTI = {"viti", "lame", "spine", "prese", "segni", "lancette", "spie", "leve", "ossido", "occhielli"}
-# Entrano nel pezzo che li porta: nei getti i fori filettati non sono ancora aperti. mm3 al massimo.
-AVVITATI = {("sensore_temperatura ottone", "motore termostato"): 700, ("sensore_pressione becco", "motore collettore_aspirazione"): 600,
-            ("pressostato_olio acciaio", "motore blocco_motore"): 1900, ("sensore_detonazione vite", "motore blocco_motore"): 800, ("attuatore_minimo punta", "motore corpo_farfallato"): 1500, ("interruttore_retromarcia ottone", "cambio scatola_cambio"): 1300}
+# Pezzo filettato -> getto che lo porta, verso in cui si sfila (coordinate dell'auto).
+AVVITATI = {"sensore_temperatura ottone": ("motore termostato", (-0.94, 0, 0.34)), "sensore_pressione vite": ("motore collettore_aspirazione", (-1, 0, 0)), "pressostato_olio acciaio": ("motore blocco_motore", (0, 0, 1)),
+            "sensore_detonazione vite": ("motore blocco_motore", (0, 0, 1)), "interruttore_retromarcia ottone": ("cambio scatola_cambio", (0, 0, -1))}
 
 
 def e_cavo(nome):
@@ -74,21 +75,18 @@ def test_quote():
 def test_nessun_contatto(tutto):
     diversi = lambda u: {k: v for k, v in u.items() if k[0].split()[0] != k[1].split()[0] or not e_cavo(k[0])}  # noqa: E731
     assert diversi(urti(tutto)) == {}, "tra loro"
-    coi = urti(tutto, vicini())
-    assert set(coi) == set(AVVITATI)
-    for k, v in coi.items():
-        assert 5 < v < AVVITATI[k], k
+    assert urti(tutto, vicini()) == {}
 
 
 def test_varianti_senza_contatti():
     m = montati(1, senza=CABLAGGI)
-    assert urti(m) == {} and set(urti(m, vicini())) <= set(AVVITATI)
+    assert urti(m) == {} and urti(m, vicini()) == {}
 
 
 def test_spine_infilate(cavi):
     """Ogni spina tocca il suo pezzo se la si spinge di 3 mm."""
     fermi = montati(senza=CABLAGGI) | vicini()
-    aspettano = {"K18", "K70 dx", "K70 sx"}     # la seconda lambda non e' modellata; i cavi ABS davanti li stende il gioco
+    aspettano = {"K70 dx", "K70 sx"}            # i cavi ABS davanti li stende il gioco
     for n, p in PORTE.items():
         if n in aspettano:
             continue
@@ -96,9 +94,76 @@ def test_spine_infilate(cavi):
         assert any((spinta ^ m).volume() > 0.05 for m in fermi.values()), n
 
 
+# --- Sensori nei getti ------------------------------------------------------------------------------------------------
+@pytest.mark.parametrize("pezzo", AVVITATI)
+def test_filetti_in_presa(tutto, pezzo):
+    """Tirato di 0,4 mm senza girare, il filetto si aggancia alle creste del foro."""
+    getto, v = AVVITATI[pezzo]
+    assert (tutto[pezzo].translate([0.4 * c for c in v]) ^ vicini()[getto]).volume() > 2
+
+
+def cilindro(p, v, da, a, r):
+    t = trimesh.geometry.align_vectors([0, 0, 1], v)
+    t[:3, 3] = np.array(p) + np.array(v) * da
+    return manifold3d.Manifold.cylinder(a - da, r, r, 48).transform(t[:3])
+
+
+def auto(u, y, z):
+    """Dal sistema del motore (altezza, y, indietro) a quello dell'auto."""
+    return np.array([-u, y, z]) + P["motore"]
+
+
+def test_fori_aperti_dove_serve():
+    """Acqua, aria e pallina passano; olio e detonazione sono fori ciechi, e dietro resta ghisa prima della camicia d'acqua."""
+    v = np.array([-0.94, 0, 0.34]) / np.hypot(0.94, 0.34)
+    k36 = np.array([-251.6, -191.0, 38.0]) + P["motore"] + v * 7
+    assert (cilindro(k36, v, -20, 1, 4.1) ^ vicini()["motore termostato"]).volume() < 0.5, "il bulbo arriva nell'acqua"
+    k43 = np.array(auto(338.59, -50, 138))
+    assert (cilindro(k43, [-1, 0, 0], -30, 1, 5.5) ^ vicini()["motore collettore_aspirazione"]).volume() < 0.5, "il becco arriva nel polmone"
+    i20 = np.array([4.0, -438.0, -54.0]) + P["motore"]
+    assert (cilindro(i20, [0, 0, -1], -15, 1, 4) ^ vicini()["cambio scatola_cambio"]).volume() < 0.5, "la pallina sporge nel cambio"
+    for y, fondo in ((39, 12.6), (-122, 15.3)):
+        muro = cilindro(auto(142, y, 71), [0, 0, 1], -fondo - 3.5, -fondo, 6)
+        assert (muro ^ vicini()["motore blocco_motore"]).volume() == pytest.approx(muro.volume(), rel=0.01), "restano almeno 3,5 mm di ghisa"
+
+
+def test_aria_del_minimo(tutto):
+    """A farfalla chiusa l'aria ha un'altra strada: dal condotto alla camera dell'attuatore e di nuovo nel condotto."""
+    corpo = vicini()["motore corpo_farfallato"]
+    canali = [cilindro(auto(304, -137 + d, 152), [-1, 0, 0], 0, 33, 2.2) for d in (-5.5, 5.5)]
+    camera = cilindro(auto(337, -137, 166), [0, 0, 1], -16.8, -14.2, 6.0)
+    for m in [*canali, camera]:
+        assert (m ^ corpo).volume() < 0.5
+    for m in canali:
+        assert (m ^ camera).volume() > 5, "il canale sbocca nella camera"
+    assert (tutto["attuatore_minimo punta"] ^ camera.translate([0, 0, 3])).volume() > 20, "la punta sta nella camera"
+
+
+def test_sonda_a_valle():
+    """Avvitata nel tubo dopo il catalizzatore, con la punta nei gas e il cavo lungo quanto dice il catalogo."""
+    from motore import SEDI as DEL_MOTORE
+    assert "sonda_valle" in DEL_MOTORE
+    s, q = solidi(scheda("sonda_valle"), "nuova"), scheda("sonda_valle")["quote"]
+    scarico = vicini()["motore collettore_scarico"]
+    corpo = E.manifold(s["acciaio"]).translate(list(P["motore"]))
+    v = np.array([-0.2, -1, 0]) / np.hypot(0.2, 1)
+    assert (corpo ^ scarico).volume() < 0.5 and (corpo.translate(list(v * 0.4)) ^ scarico).volume() > 2, "filetto in presa"
+    punta = s["punta"].vertices
+    assert np.ptp(punta @ v) > 8 and punta[:, 0].max() < 0, "punta sopra la flangia, nel tubo d'uscita"
+    lungo = s["cavo"].volume / (16 / 2 * np.sin(2 * np.pi / 16) * 2.8 ** 2) + 14
+    assert lungo == pytest.approx(q["lunghezza_cavo"]["valore"], abs=2)
+
+
+def test_batteria_a_sinistra(tutto):
+    """Lato guidatore, sopra il cambio, coi fusibili accanto (visto sull'auto dell'utente)."""
+    b, f = tutto["batteria cassa"].bounding_box(), tutto["centralina_vano_motore scatola"].bounding_box()
+    assert b[4] < -678 and f[4] < -678
+    assert 0 < b[2] - f[5] < 80
+
+
 def test_in_moto(tutto):
     """Pedali a fondo, tutte le marce, freno a mano tirato."""
-    assert urti(E.in_moto(), {k: m for k, m in tutto.items() if not k.startswith("interruttore_retromarcia")}) == {}
+    assert urti(E.in_moto(), tutto) == {}
 
 
 @pytest.mark.parametrize("corsa", (-60.0, 60.0))

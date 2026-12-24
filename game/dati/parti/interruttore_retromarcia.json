@@ -8,7 +8,9 @@
   "materiale": {"nome": "plastica", "densita_kg_m3": 1300},
   "quote": {
     "diametro_filetto": {"valore": 14, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
-    "chiave": {"valore": 22, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+    "chiave": {"valore": 22, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "passo_filetto": {"valore": 1.5, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "lunghezza_filetto": {"valore": 11, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
   },
   "varianti": {
     "nuovo": {"etichetta": "Buono", "modello": "res://modelli/interruttore_retromarcia_nuovo.glb"},

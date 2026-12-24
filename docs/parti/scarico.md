@@ -4,6 +4,7 @@ Dal catalizzatore alla coda, per la 1.2 8v 188A4.000 a due ruote motrici, Euro 3
 Collettore, catalizzatore e sonda lambda sono nel gruppo Motore: `docs/parti/motore.md`.
 
 ![Insieme](../img/scarico_insieme.png)
+![Le due sonde lambda](../img/scarico_sonde.png)
 ![I gas nel silenziatore](../img/scarico_gas.png)
 
 ## Pezzi
@@ -59,13 +60,14 @@ Solidi chiusi, ingombri e diametri di catalogo, masse, **nessun contatto con tut
 - Se la traversa ha davvero un arco, o se il tubo ci passa sotto.
 - Quanti gommini, quali e dove. Alcuni kit ne danno di due tipi per il solo silenziatore.
 - Forma e dimensioni del corpo del silenziatore.
-- **Seconda sonda lambda** dopo il catalizzatore: non modellata, guardare se c'e'.
+- **Seconda sonda lambda**: ora modellata sul tubo d'uscita del catalizzatore (`sonda_valle`). Controllare punto e lunghezza del cavo.
 - Staffa rigida tra catalizzatore e motore: citata in un forum, non modellata.
+- **Dadi della flangia**: il manuale Fiat parla di un dado M10x1,25 a 40 Nm (pagina 2752513), qui sono tre M8.
 - Coppie: 25 Nm alla flangia e 20 Nm alla fascetta sono solo un ordine di grandezza.
 
 ## Non modellati
 
-Paracalore sotto il pavimento, staffa del catalizzatore, sonda a valle. Nel gioco il silenziatore si toglie scendendo e attraversa l'assale: sull'auto va ruotato per sfilarlo.
+Paracalore sotto il pavimento, staffa del catalizzatore. Nel gioco il silenziatore si toglie scendendo e attraversa l'assale: sull'auto va ruotato per sfilarlo.
 
 ## Fonti
 

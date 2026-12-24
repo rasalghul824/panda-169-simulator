@@ -9,7 +9,7 @@ import math
 
 from motore import (  # noqa: F401
     ACCIAIO_SCURO, BRONZO, DATI, DX, GETTO, GHISA, GIU, GOMMA, IND, LAMIERA, LAVORATO, MM, NERO, P, RAME, SU, SX, VITI_CAMPANA, VITI_SPINGIDISCO, LineString, Point, Polygon, Vector,
-    affinity, b, bmesh, box, bpy, chiudi, cil, dipingi, fetta, filettato, fondi, giro, meno, parete, passante, pezzo, piano, scatola, somma, sottrai, unary_union, unisci, verso_y)
+    affinity, b, bmesh, box, bpy, chiudi, cil, dipingi, fetta, filettato, foro, fondi, giro, meno, parete, passante, pezzo, piano, scatola, somma, sottrai, unary_union, unisci, verso_y)
 from minuteria import FASE, bullone, filetto, genera, quote  # noqa: F401
 
 TEMPRATO = ((0.50, 0.50, 0.51), 1.0, 0.28)
@@ -111,6 +111,7 @@ VITI_TELAIO = [(62.0, 177.0), (-3.0, 177.0)]
 VITI_SUPPORTO = [(395.0, 24.0), (395.0, 60.0), (440.0, 42.0)]    # (s, indietro)
 R_CAVO = 91.0                       # vano della corona, che arriva a 87
 TETTO = 86.0                        # piano d'appoggio del supporto sopra la scatola
+I20, I20_VERSO = Vector((4.0, -438.0, -54.0)), Vector((0, 0, -1))     # interruttore della retromarcia: faccia della borchia
 TAPPI = {"carico": ((-14.0, -53.0), Vector((0, 0, -1)), 390.0), "scarico": ((DIFF[0] - R_CAVO - 9, DIFF[1]), GIU, 280.0)}   # (su, indietro), verso, s
 
 
