@@ -1,6 +1,6 @@
 # Stato del progetto
 
-Aggiornato: 23 dicembre 2026
+Aggiornato: 24 dicembre 2026
 
 ## Decisioni prese
 
@@ -123,7 +123,18 @@ Scheda unica: `docs/parti/cambio.md`. Cambio C514, rapporti della 1.2 8v (finale
 | Vista "Comandi" | Fatto: pedale e leva muovono il cambio attraverso i cavi, registro; 29 passi |
 
 Scheda unica: `docs/parti/comandi.md`. In tutto 44 quote da verificare.
-**Prossimo: raffreddamento** (radiatore, ventola, manicotti, vaschetta), poi scarico e scocca anteriore.
+
+## Gruppo 10: scarico
+
+| Componente | Stato |
+|---|---|
+| Tubo centrale con flessibile, silenziatore | Fatto: 2 schede |
+| Flangia, fascetta, gommini, ganci, dadi | Fatto: 5 schede |
+| Paracalore e viti | Fatto: 2 schede |
+| Vista "Scarico" | Fatto: gas in trasparenza, flessibile che si piega; 25 passi |
+
+Scheda unica: `docs/parti/scarico.md`. In tutto 35 quote da verificare.
+**Prossimo: raffreddamento** (radiatore, ventola, manicotti, vaschetta), poi scocca anteriore.
 
 ## Lato
 
@@ -138,6 +149,7 @@ Impianti, carrozzeria e interni, diagnosi completa.
 
 ## Questioni aperte
 
+- **Scarico**: percorso, forma del silenziatore, numero dei prigionieri, lato e posizione dei gommini sono ipotesi. La traversa ha ora un arco per farlo passare. Seconda sonda lambda e staffa del catalizzatore non modellate. Elenco in `docs/parti/scarico.md`.
 - **Comandi**: la leva della frizione sul cambio ora guarda a sinistra (in avanti il cavo di catalogo non arrivava): controllare sull'auto. Quale dei due cavi marce sia il lungo e' un'ipotesi. Corsa del pedale 140 o 115 mm. Elenco in `docs/parti/comandi.md`.
 - **Paratia**: sta a z = 310 per ipotesi. Il pedale della frizione a fondo corsa ci arriva vicino.
 - **Cambio**: denti dedotti dai rapporti, disposizione interna, interassi e forma dei getti stimati. Elenco in `docs/parti/cambio.md`.
@@ -187,6 +199,8 @@ Il freno posteriore e' a tamburo.
 
 `aftersales.fiat.com/elearnsections/...`: contiene procedure e coppie della 169. Le pagine non si aprono da qui (errore del server), ma la ricerca web ne mostra dei brani: cosi' sono stati trovati circuito incrociato, servofreno da 9 pollici, ABS Bosch 8, raccordi 16 Nm e dadi del servofreno 22 Nm. Cercare "aftersales.fiat.com elearn 169 Panda" piu' il nome del pezzo; se si aprono dal browser, usarle per confermare tutte le coppie.
 
+**Copia leggibile**: `http://4cardata.info/elearn/169/2/2009000/2000901/2001394` (1.2 8V, procedure, in inglese). Da qui le pagine si aprono con WebFetch: indice, ordine dei lavori e, in alcune, coppie. Provare prima questa. Non ancora lette per lo scarico: 2752512 (silenziatore), 2752513 (tubo centrale), stesso indirizzo piu' il numero.
+
 ## Come sono fatti sterzo e impianto freni
 
 - I pezzi nascono in sede, in coordinate dell'auto: `blender/auto.py` (origine sulla ruota anteriore destra). I punti comuni sono in `game/dati/impianto.json`, unica copia per Blender, test e gioco.
@@ -216,6 +230,13 @@ Il freno posteriore e' a tamburo.
 - `Comandi` contiene un `Cambio` senza motore. Pedale e marce si comandano come in `Cambio`; gli angoli di pedale e leva si ricavano dalla lunghezza dei cavi.
 - Spostando un pezzo vicino alle guaine rilanciare `pytest tests/test_comandi.py` (12 secondi).
 - `GODOT` va passato a ogni comando, oppure mettere `godot` nel PATH: se manca, `foto.sh` non avverte e restano le foto vecchie.
+
+## Come e' fatto lo scarico
+
+- Coordinate dell'auto. `blender/scarico.py` scrive `game/dati/scarico.json`; `Scarico` (scarico.gd) e `tests/scarico.py`: stessi conti, cambiarli insieme.
+- Flangia, prigionieri e borchie del paracalore stanno in `blender/motore.py`, perche' servono anche al collettore.
+- `Scarico` prende collettore, sonda, basamento e coppa da `motore.json`, senza montare un `Motore` intero: e' una vista leggera.
+- Spostando un pezzo sotto l'auto rilanciare `pytest tests/test_scarico.py` (12 secondi).
 
 ## Come e' fatta la gamba nel gioco
 

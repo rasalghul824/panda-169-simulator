@@ -1,0 +1,29 @@
+{
+  "id": "vite_paracalore",
+  "nome": "Vite del paracalore",
+  "gruppo": "scarico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_filetto": {"valore": 6.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "passo_filetto": {"valore": 1.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "lunghezza": {"valore": 10.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "altezza_testa": {"valore": 6.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_flangia": {"valore": 13.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "chiave": {"valore": 10.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/vite_paracalore_nuova.glb"}
+  },
+  "ispezione": {
+    "invito": "Cotta dal calore: si spezza facilmente.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Grasso al rame sul filetto, così la prossima volta viene via"}
+  },
+  "mostra": [["Filetto", "diametro_filetto"], ["Chiave", "chiave"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sotto la testa", "asse_godot": "gambo verso -Y"},
+  "fonti": {}
+}

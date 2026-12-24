@@ -10,6 +10,9 @@
     "larghezza": {"valore": 145.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
     "altezza": {"valore": 40.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
     "spessore": {"valore": 3.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "basso_arco": {"valore": 90.0, "unita": "mm", "stato": "stimato", "nota": "Centro dell'arco sotto cui passa lo scarico: un arco qui da' piu' luce da terra. Ipotesi, da guardare sull'auto."},
+    "destra_arco": {"valore": 78.0, "unita": "mm", "stato": "stimato", "nota": "Dalla mezzeria dell'auto verso la ruota destra. Ipotesi."},
+    "raggio_arco": {"valore": 30.0, "unita": "mm", "stato": "stimato", "nota": "9 mm di aria attorno al tubo da 42."},
     "distanza_fori": {"valore": 339.0, "unita": "mm", "stato": "catalogo", "fonte": "tuttoautoricambi", "nota": "Come i fissaggi della scatola."}
   },
   "varianti": {

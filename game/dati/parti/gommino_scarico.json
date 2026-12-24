@@ -1,0 +1,32 @@
+{
+  "id": "gommino_scarico",
+  "nome": "Gommino dello scarico",
+  "gruppo": "scarico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 4,
+  "codici": {"oem": [], "equivalenti": ["Walker 80211"]},
+  "materiale": {"nome": "gomma EPDM", "densita_kg_m3": 1150},
+  "quote": {
+    "altezza": {"valore": 54.0, "unita": "mm", "stato": "catalogo", "fonte": "gommini", "nota": "Walker 80211, dato per tubo 07648 e silenziatore 22693."},
+    "larghezza": {"valore": 43.0, "unita": "mm", "stato": "catalogo", "fonte": "gommini"},
+    "spessore": {"valore": 24.8, "unita": "mm", "stato": "catalogo", "fonte": "gommini"},
+    "diametro_foro": {"valore": 10.0, "unita": "mm", "stato": "stimato", "nota": "Come il Vegaz FTG-111, altro ricambio della 169. Da misurare."},
+    "interasse_fori": {"valore": 30.0, "unita": "mm", "stato": "stimato", "nota": "Come il Vegaz FTG-111. Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/gommino_scarico_nuovo.glb"},
+    "strappato": {"etichetta": "Strappato", "modello": "res://modelli/gommino_scarico_strappato.glb"}
+  },
+  "ispezione": {
+    "invito": "Tira il tubo di lato e guarda i fori.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Elastico. Regge il peso e non passa le vibrazioni alla scocca"},
+    "strappato": {"esito": 2, "testo": "Foro strappato: lo scarico pende, batte e carica gli altri gommini. Si cambiano tutti insieme"}
+  },
+  "mostra": [["Altezza", "altezza"], ["Larghezza", "larghezza"], ["Spessore", "spessore"]],
+  "serraggi": {},
+  "montaggio": {"origine": "centro del gommino", "alto_godot": "-X", "asse_godot": "fori lungo Y"},
+  "fonti": {
+    "gommini": "https://www.autodoc.parts/car-parts/holder-exhaust-system-10427/fiat/panda/panda-169/17628-1-2-169-axb11-169-axb1a"
+  }
+}

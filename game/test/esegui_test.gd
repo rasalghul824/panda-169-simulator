@@ -71,6 +71,9 @@ func _esegui() -> void:
 			["dado_pompa_freni", Vector3(0, 8, 0), 1], ["serbatoio_freni", Vector3(0, 0, 108), 5], ["centralina_abs", Vector3.ZERO, 4], ["tubi_freno", Vector3.ZERO, 8], ["tubo_freno_post", Vector3(0, 188, 0), 2], ["tubo_assale_post", Vector3.ZERO, 2], ["leva_freno_mano", Vector3.ZERO, 11],
 			["cavo_freno_mano", Vector3.ZERO, 4], ["bottiglia_spurgo", Vector3(64, 129, 64), 3]]:
 		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
+	for m in [["tubo_scarico_centrale", Vector3.ZERO, 3], ["silenziatore_post", Vector3.ZERO, 3], ["guarnizione_scarico", Vector3.ZERO, 1], ["dado_scarico", Vector3(0, 8, 0), 1], ["fascetta_scarico", Vector3.ZERO, 2], ["gommino_scarico", Vector3(54, 24.8, 43), 1],
+			["gancio_scarico", Vector3.ZERO, 1], ["paracalore_scarico", Vector3(108, 0, 0), 1], ["vite_paracalore", Vector3(0, 16, 0), 1]]:
+		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
 	for m in [["pedale_frizione", Vector3.ZERO, 4], ["cavo_frizione", Vector3.ZERO, 6], ["registro_frizione", Vector3.ZERO, 2], ["leva_cambio", Vector3.ZERO, 5], ["cavo_innesto", Vector3.ZERO, 8], ["cavo_selezione", Vector3.ZERO, 8],
 			["molletta_cavo", Vector3(26, 1.4, 0), 1], ["staffa_cavi", Vector3.ZERO, 1], ["rinvio_selezione", Vector3.ZERO, 2], ["vite_staffa_cavi", Vector3(0, 25, 0), 1]]:
 		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
@@ -78,6 +81,7 @@ func _esegui() -> void:
 	_prova_sterzo()
 	_prova_impianto_freni()
 	_prova_motore()
+	_prova_scarico()
 	_prova_cambio()
 	_prova_posteriore()
 	_prova_sospensione_posteriore()
@@ -145,6 +149,7 @@ func _esegui() -> void:
 			["cilindretto_post", 1, "cuffia", "spurgo"], ["registro_post", 1, "grippato", "pedale"], ["leva_freno_mano_post", 0, "puntone", "ganasce"], ["cavo_freno_mano_post", 0, "strisciano", "scotta"], ["molla_superiore_post", 0, "pistoncini", "snervata"],
 			["molla_inferiore_post", 0, "occhiali", "appoggio"], ["fermo_ganascia_post", 0, "quarto", "piatto"], ["piatto_post", 1, "impuntano", "grasso"], ["mozzo_post", 1, "Ronzio", "intero"], ["dado_mozzo_post", 0, "280 Nm", "manuale"],
 			["coperchietto_post", 0, "acqua", "nuovo"], ["vite_cilindretto_post", 0, "chiave 10", "manuale"], ["fuso_post", 0, "calore", "assale"],
+			["tubo_scarico_centrale", 1, "monossido", "non si viaggia"], ["silenziatore_post", 1, "ruggine", "Si cambia"], ["guarnizione_scarico", 1, "nera", "piane"], ["fascetta_scarico", 1, "seghetto", "si cambia"], ["gommino_scarico", 1, "strappato", "tutti insieme"], ["paracalore_scarico", 1, "vibra", "cavi"],
 			["assale_post", 1, "crepa", "non si salda"], ["molla_post", 1, "spira bassa", "entrambe"], ["ammortizzatore_post", 1, "saltella", "entrambi"], ["boccola_assale_post", 1, "coppia", "a terra"], ["staffa_assale_post", 0, "segna", "ruote"],
 			["tampone_post", 1, "metallo", "coppia"], ["piattello_molla_post", 0, "scocca", "colpo"], ["vite_ammortizzatore_post", 0, "70 Nm", "manuale"], ["bullone_ammortizzatore_post", 0, "70 Nm", "ruggine"], ["bullone_boccola_post", 0, "auto a terra", "manuale"],
 			["dado_assale_post", 0, "Autobloccante", "nuovo"], ["vite_staffa_assale_post", 0, "Tre per lato", "manuale"], ["scocca_post", 0, "ipotizzata", "carrozziere"],
@@ -183,7 +188,7 @@ func _esegui() -> void:
 	verifica("2,4 mm" in visore.esito.text and not visore.contenuto.ruota.visible, "tolta la ruota mostra la sporgenza del pistoncino")
 
 	# Viste di tutta l'auto: ogni passo porta la sua proprieta' al valore giusto e la camera torna indietro.
-	for v in ["sterzo", "impianto_freni", "comandi"]:
+	for v in ["sterzo", "impianto_freni", "comandi", "scarico"]:
 		_premi_vista(visore, v)
 		verifica(not visore.lati.visible and visore.cursore.visible == (v == "sterzo"), v + ": nessun lato da scegliere")
 		for p in visore._passi():
@@ -764,6 +769,54 @@ func _prova_cambio() -> void:
 		verifica(vicina > 9.0 and vicina < 15.0, "cambio: %s infilata nel planetario, a %.1f mm dal centro" % [s, vicina])
 	verifica(c.motore.visible and c.motore.pezzi.has("volano"), "cambio: il motore e' al suo posto")
 	c.free()
+
+
+## Scarico: gas, flessibile che segue il motore senza staccarsi, smontaggio e ritorno in sede.
+func _prova_scarico() -> void:
+	var e := Scarico.new()
+	root.add_child(e)
+	e.monta(false)
+	var prima := {}
+	for v in e.voci:
+		prima[v.nome] = v.nodo.transform
+		verifica(v.nodo.transform.origin.distance_to(v.sede.origin / 1000.0) < 1e-5 and v.nodo.visible, "scarico: %s in sede" % v.nome)
+	var fermo: AABB = e._flessibile.mesh.get_aabb()
+	var dritti: PackedVector3Array = e._flessibile.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	e.dondolo = 1.0
+	var giro: Transform3D = e.dondola(Scarico.DONDOLIO)
+	var piegati: PackedVector3Array = e._flessibile.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	var ok := true
+	for i in dritti.size():
+		var p := dritti[i] * 1000.0
+		if p.z < e.moti.flessibile[0] + 17.0:
+			ok = ok and (giro * p).distance_to(piegati[i] * 1000.0) < 0.01
+		elif p.z > e.moti.flessibile[1] - 17.0:
+			ok = ok and p.distance_to(piegati[i] * 1000.0) < 0.01
+	verifica(ok, "scarico: il flessibile resta attaccato al motore davanti e al tubo dietro")
+	var via: float = (giro * Vector3(-22, -585, -289)).distance_to(Vector3(-22, -585, -289))
+	verifica(via > 4.0 and via < 7.0, "scarico: dando gas la flangia si sposta di %.1f mm" % via)
+	verifica(e.pezzi["tubo_scarico_centrale tubo"].transform == prima["tubo_scarico_centrale tubo"], "scarico: il tubo dietro sta fermo")
+	e.dondolo = 0.0
+	verifica(e._flessibile.mesh.get_aabb().is_equal_approx(fermo), "scarico: il flessibile torna dritto")
+	e.gas = 0.5
+	var accese: int = e._bolle.filter(func(b): return b.visible).size()
+	verifica(absi(accese * 2 - e._bolle.size()) <= 1, "scarico: a meta' i gas sono a meta' strada")
+	e.gas = 0.0
+	verifica(e._bolle.all(func(b): return not b.visible), "scarico: motore spento, niente gas")
+	e.spaccato = 1.0
+	verifica(e.pezzi["silenziatore_post guscio"].material_override != null and e.pezzi["silenziatore_post interno"].material_override == null, "scarico: in trasparenza si vede l'interno")
+	e.spaccato = 0.0
+	verifica(e.pezzi["silenziatore_post guscio"].material_override == null, "scarico: richiuso")
+	var fatti := []
+	for p in Scarico.PASSI:
+		if Scarico.MOSSE.has(p[1]):
+			e.set(p[1], p[2])
+			fatti.append(p[1])
+			if p[1] == "catalizzatore_tolto" and p[2] == 1.0:
+				verifica(e.voci.all(func(v): return v.nodo.visible == (v.id in ["gancio_scarico", "blocco_motore", "coppa_olio"])), "scarico: smontato tutto, restano ganci e motore")
+	verifica(Scarico.MOSSE.keys().all(func(k): return fatti.count(k) == 2), "scarico: ogni passo si smonta e si rimonta una volta")
+	verifica(e.voci.all(func(v): return v.nodo.visible and v.nodo.transform.is_equal_approx(prima[v.nome])), "scarico: rimontato, ogni pezzo e' in sede")
+	e.free()
 
 
 ## Pedale, leva e cavi: gli angoli escono dalle lunghezze dei cavi, gli stessi numeri di tests/comandi.py.

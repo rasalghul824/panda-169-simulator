@@ -1,0 +1,31 @@
+{
+  "id": "paracalore_scarico",
+  "nome": "Paracalore del catalizzatore",
+  "gruppo": "scarico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "alluminio", "densita_kg_m3": 2700},
+  "quote": {
+    "raggio": {"valore": 62.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "altezza": {"valore": 108.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "spessore": {"valore": 1.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_fori": {"valore": 6.6, "unita": "mm", "stato": "stimato", "nota": "Foro liscio per M6."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/paracalore_scarico_nuovo.glb"},
+    "crepato": {"etichetta": "Crepato", "modello": "res://modelli/paracalore_scarico_crepato.glb"}
+  },
+  "ispezione": {
+    "invito": "A motore freddo dagli un colpetto con le nocche.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Fermo e silenzioso. Tiene il calore lontano da cavi, tubi e mani"},
+    "crepato": {"esito": 1, "testo": "Crepa attorno alla vite: vibra e suona come una latta a certi giri. Non è pericoloso, ma se si stacca il calore arriva ai cavi"}
+  },
+  "mostra": [["Raggio", "raggio"], ["Spessore", "spessore"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {
+    "elearn_paracalore": "https://aftersales.fiat.com/elearnsections/frmMainPage.aspx?nodeID=2752508&languageID=2&markID=1&modelID=2000044&valID=2000900&prodID=169000000&modelName=Fiat+-+169+-+Panda&langDesc=English&sectionName=Procedure&validityName=1.1"
+  }
+}
