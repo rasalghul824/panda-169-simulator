@@ -1,0 +1,93 @@
+class_name Interni
+extends GruppoAuto
+## Sedili, cinture, mobiletto, cielo e mensola. Tetto e fiancata destra non ci sono: si guarda dentro. Posizioni e moti da res://dati/interni.json (blender/interni.py).
+
+const ATTORNO := {
+	"cellula": ["tunnel_pianale", "sottoporta", "fiancata", "passaruota_post", "pannello_coda"],
+	"scocca": ["pianale"],
+	"plancia": ["rivestimento_plancia", "cornice_quadro", "cassetto_plancia", "vano_plancia", "bocchetta_plancia"],
+	"comandi": ["leva_cambio", "pedale_frizione"],
+	"alimentazione": ["ghiera_pompa", "pompa_benzina", "interruttore_inerziale"],
+}
+const MOSSE := {
+	"viti_davanti_tolte": [["vite_sedile davanti", "vite", 0.0, 1.0]],
+	"viti_dietro_tolte": [["vite_sedile dietro", "vite", 0.0, 1.0]],
+	"sedili_tolti": [["sedile_ant destro", SU * 620 - DX * 62, 0.0, 1.0], ["poggiatesta davanti destro", SU * 620 - DX * 62, 0.0, 1.0], ["guida_sedile destro", SU * 620 - DX * 62, 0.0, 1.0],
+		["sedile_ant sinistro", SU * 620 + DX * 62, 0.0, 1.0], ["poggiatesta davanti sinistro", SU * 620 + DX * 62, 0.0, 1.0], ["guida_sedile sinistro", SU * 620 + DX * 62, 0.0, 1.0]],
+	"poggiatesta_tolti": [["poggiatesta dietro", SU * 320, 0.0, 1.0]],
+	"seduta_tolta": [["sedile_post", SU * 420, 0.0, 1.0]],
+	"cinture_tolte": [["vite_cintura", "vite", 0.0, 0.4], ["vite_sedile cintura", "vite", 0.0, 0.4], ["cintura_ant destro", -DX * 320, 0.4, 1.0], ["cintura_ant sinistro", DX * 320, 0.4, 1.0]],
+	"mobiletto_tolto": [["mobiletto", SU * 320, 0.0, 1.0]],
+	"cielo_tolto": [["cielo_tetto", -SU * 90, 0.0, 0.4], ["cielo_tetto", DIETRO * 700, 0.2, 1.0]],
+	"mensola_tolta": [["mensola_bagagli", DIETRO * 420, 0.0, 1.0]],
+}
+const PASSI := [
+	["Sfila la mensola", "mensola_tolta", 1.0, "Stacca i due cordini e tira indietro. È la via per far uscire i pezzi lunghi."],
+	["Togli il cielo", "cielo_tolto", 1.0, "Prima alette, maniglie, plafoniera e guarnizioni delle porte. Esce dal portellone, in due, senza piegarlo."],
+	["Sedili tutti indietro", "sedili", 1.0, "Così il manuale Fiat fa arrivare alle viti davanti. BATTERIA STACCATA da dieci minuti: sotto e nelle cinture ci sono cariche esplosive."],
+	["Togli le viti davanti", "viti_davanti_tolte", 1.0, "Due M8 per sedile, chiave 13. Il pianale ha il dado saldato: se gira a vuoto, fermati."],
+	["Sedili tutti avanti", "sedili", -1.0, "Ora si vedono le viti dietro."],
+	["Togli le viti dietro", "viti_dietro_tolte", 1.0, "Altre due per sedile. Prima di alzare guarda sotto: spine da staccare."],
+	["Togli i sedili", "sedili_tolti", 1.0, "Pesano e hanno spigoli: coperta sul sottoporta e passa dalla porta, schienale abbassato."],
+	["Sfila i poggiatesta dietro", "poggiatesta_tolti", 1.0, "Premi il fermo alla base. Senza toglierli lo schienale non si ribalta fino in fondo."],
+	["Togli la seduta dietro", "seduta_tolta", 1.0, "Sotto, a destra, la ghiera della pompa della benzina: è da qui che ci si arriva. Niente scintille."],
+	["Ribalta lo schienale", "schienale_giu", 1.0, "In avanti, sul pianale. Bagagliaio da 206 a 775 litri."],
+	["Togli il mobiletto", "mobiletto_tolto", 1.0, "Prima la cuffia della leva. Sotto: leva, cavi e mollette del cambio, vista 'Comandi'."],
+	["Togli le cinture", "cinture_tolte", 1.0, "PERICOLO: il pretensionatore è una carica. Mai colpirlo, mai il tester sulle sue spine. Due viti 7/16 e una M8 per lato."],
+	["Rimetti le cinture", "cinture_tolte", 0.0, "7/16 a 40 Nm, M8 in basso a 20 Nm, dal manuale Fiat. Nastro senza torsioni: tiralo tutto e dai uno strappo, deve bloccarsi."],
+	["Rimetti il mobiletto", "mobiletto_tolto", 0.0, "Prova tutte le marce prima di chiudere."],
+	["Rialza lo schienale", "schienale_giu", 0.0, "Tira forte: deve essere agganciato ai due lati."],
+	["Rimetti la seduta", "seduta_tolta", 0.0, "Fibbie delle cinture fuori, non sotto."],
+	["Rimetti i poggiatesta", "poggiatesta_tolti", 0.0, "Fino allo scatto."],
+	["Appoggia i sedili", "sedili_tolti", 0.0, "Guide pulite e spine attaccate PRIMA di avvitare. Controlla che nessun filo resti sotto."],
+	["Avvita dietro", "viti_dietro_tolte", 0.0, "Il manuale comincia da queste: M8 a 24 Nm."],
+	["Sedili tutti indietro", "sedili", 1.0, "Per arrivare alle viti davanti."],
+	["Avvita davanti", "viti_davanti_tolte", 0.0, "24 Nm. Poi lascia la leva e spingi avanti e indietro: bloccato."],
+	["Sedili al centro", "sedili", 0.0, "Il sedile si regola solo da fermi."],
+	["Rimetti il cielo", "cielo_tolto", 0.0, "Mani pulite: le ditate non vengono più via."],
+	["Rimetti la mensola", "mensola_tolta", 0.0, "Ricollega la batteria e guarda la spia dell'airbag: deve spegnersi dopo qualche secondo. Se resta accesa serve la diagnosi."],
+]
+const DAVANTI := [Vector3(-0.4, -0.68, 1.15), 3.2, Vector2(0.4, 0.3)]
+const SOTTO := [Vector3(-0.2, -0.4, 1.1), 2.2, Vector2(0.3, 0.18)]
+const PANCA := [Vector3(-0.5, -0.68, 1.85), 2.9, Vector2(0.55, 0.4)]
+const SGUARDI := {
+	"mensola_tolta": [Vector3(-0.7, -0.68, 2.4), 3.4, Vector2(-0.7, 0.3)], "cielo_tolto": [Vector3(-0.8, -0.68, 1.9), 4.4, Vector2(0.2, 0.3)],
+	"sedili": SOTTO, "viti_davanti_tolte": SOTTO, "viti_dietro_tolte": SOTTO, "sedili_tolti": DAVANTI,
+	"poggiatesta_tolti": PANCA, "seduta_tolta": PANCA, "schienale_giu": PANCA,
+	"mobiletto_tolto": [Vector3(-0.25, -0.69, 0.75), 1.7, Vector2(-0.6, 0.45)], "cinture_tolte": [Vector3(-0.5, -1.2, 1.35), 2.4, Vector2(0.15, 0.2)],
+}
+
+var centro := Vector3(-0.5, -0.68, 1.45)
+## -1 tutti avanti, 0 dove si guida, 1 tutti indietro.
+var sedili := 0.0:
+	set(v):
+		sedili = v
+		_posa()
+var schienale_giu := 0.0:
+	set(v):
+		schienale_giu = v
+		_posa()
+
+
+func file() -> String:
+	return "interni"
+
+
+func mosse() -> Dictionary:
+	return MOSSE
+
+
+func attorno() -> Dictionary:
+	return ATTORNO
+
+
+func esclusi() -> Array:
+	return ["fiancata destro", "pannello_porta"]
+
+
+func moto(nome: String) -> Transform3D:
+	if nome.begins_with("sedile_ant") or nome.begins_with("poggiatesta davanti"):
+		return Transform3D(Basis(), DIETRO * sedili * moti.corsa_sedile[1 if sedili > 0.0 else 0])
+	if nome.begins_with("schienale_post") or nome.begins_with("poggiatesta dietro"):
+		return giro(moti.perno_schienale, DX, -moti.ribalta * schienale_giu)
+	return Transform3D()

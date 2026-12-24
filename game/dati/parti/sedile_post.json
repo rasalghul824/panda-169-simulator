@@ -1,0 +1,73 @@
+{
+  "id": "sedile_post",
+  "nome": "Seduta posteriore",
+  "gruppo": "interni",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "imbottitura e tessuto",
+    "densita_kg_m3": 55
+  },
+  "quote": {
+    "larghezza": {
+      "valore": 1090.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "spessore": {
+      "valore": 125.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "altezza_schienale": {
+      "valore": 530.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "reclinazione": {
+      "valore": 12.0,
+      "unita": "gradi",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "buono": {
+      "etichetta": "Buona",
+      "modello": "res://modelli/sedile_post_buono.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Tira in alto il bordo davanti.",
+    "azione": "Ispeziona",
+    "buono": {
+      "esito": 0,
+      "testo": "Si alza tutta: sotto c'è il coperchio della pompa della benzina, qui non modellato"
+    }
+  },
+  "mostra": [
+    [
+      "Larghezza",
+      "larghezza"
+    ],
+    [
+      "Spessore",
+      "spessore"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {}
+}

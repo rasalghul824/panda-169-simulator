@@ -1,0 +1,52 @@
+{
+  "id": "vetro_porta_ant",
+  "nome": "Vetro anteriore",
+  "gruppo": "porte",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "lato": "destro; il sinistro e' lo specchio",
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "vetro",
+    "densita_kg_m3": 2500
+  },
+  "quote": {
+    "spessore": {
+      "valore": 3.2,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Si legge sul marchio del vetro o si misura sul bordo."
+    }
+  },
+  "varianti": {
+    "buono": {
+      "etichetta": "Buono",
+      "modello": "res://modelli/vetro_porta_ant_buono.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Fallo scendere: deve andare liscio, senza inclinarsi.",
+    "azione": "Ispeziona",
+    "buono": {
+      "esito": 0,
+      "testo": "Temperato: se si rompe va in cubetti, non si ripara. Scende su un arco, dentro due guide di gomma"
+    }
+  },
+  "mostra": [
+    [
+      "Spessore",
+      "spessore"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {}
+}

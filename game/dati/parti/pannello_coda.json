@@ -1,0 +1,59 @@
+{
+  "id": "pannello_coda",
+  "nome": "Coda",
+  "gruppo": "cellula",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "lamiera d'acciaio",
+    "densita_kg_m3": 7850
+  },
+  "quote": {
+    "spessore": {
+      "valore": 1.2,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Lamiera: misurarla col calibro su un bordo libero."
+    }
+  },
+  "varianti": {
+    "nuovo": {
+      "etichetta": "Sana",
+      "modello": "res://modelli/pannello_coda_nuovo.glb"
+    },
+    "marcio": {
+      "etichetta": "Marcia",
+      "modello": "res://modelli/pannello_coda_marcio.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Alza il tappeto del bagagliaio.",
+    "azione": "Ispeziona",
+    "nuovo": {
+      "esito": 0,
+      "testo": "Piano del bagagliaio e parete sotto il portellone. Quattro dadi saldati e due alette tengono il paraurti"
+    },
+    "marcio": {
+      "esito": 2,
+      "testo": "Bucata nel fondo: acqua entrata dai fanali o dalla guarnizione del portellone. Prima si trova da dove entra, poi si salda"
+    }
+  },
+  "mostra": [
+    [
+      "Spessore",
+      "spessore"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {}
+}

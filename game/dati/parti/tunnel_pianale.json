@@ -1,0 +1,51 @@
+{
+  "id": "tunnel_pianale",
+  "nome": "Dorso del pianale",
+  "gruppo": "cellula",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "lamiera d'acciaio",
+    "densita_kg_m3": 7850
+  },
+  "quote": {
+    "spessore": {
+      "valore": 1.2,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Lamiera: misurarla col calibro su un bordo libero."
+    }
+  },
+  "varianti": {
+    "unica": {
+      "etichetta": "Sano",
+      "modello": "res://modelli/tunnel_pianale_unica.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Guarda le saldature ai bordi.",
+    "azione": "Ispeziona",
+    "unica": {
+      "esito": 0,
+      "testo": "Un dorso saldato al centro: irrigidisce il pianale sotto la leva del cambio. Lo scarico gli passa sotto"
+    }
+  },
+  "mostra": [
+    [
+      "Spessore",
+      "spessore"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {}
+}

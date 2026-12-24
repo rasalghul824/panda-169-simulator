@@ -122,6 +122,8 @@ VITI_P += [(A(330.0, 74.0, Z_UNIONE + SPESSO + GIOCO), IND)]                    
 LONGHERINA = (-485.0, -80.0, -25.0, 38.0)           # inizio, y0, y1, altezza
 MONTANTE_Z = (352.0, F_Z1 - SPESSO - GIOCO)
 MONTANTE_Y = (20.0, 97.0)
+FACCIA_PORTA = MONTANTE_Z[1] + GIOCO                # ci si appoggiano le cerniere della porta (blender/porte.py)
+VITI_CERNIERE = [A(su + d, 47.0, FACCIA_PORTA + quote("cerniera_porta")["spessore"] + GIOCO) for su in (160.0, 470.0) for d in (-16.0, 16.0)]
 
 # --- Passaruota -------------------------------------------------------------------------------------------------------
 LINER_R = QL["raggio"]

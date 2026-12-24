@@ -118,6 +118,14 @@ FERITOIA = (-766.0, -630.0, 1166.0, 1414.0)        # leva e tiranti del freno a 
 SU_ORECCHIE = -VITI_SERBATOIO[0].x + 10.0 + GIOCO
 
 
+# Sedili anteriori: ogni guida ha due piedi, avvitati nei dadi saldati sotto il piano (blender/interni.py).
+SU_PIEDE = SU_DAVANTI + 5.3                         # sopra le nervature
+PIEDI_SEDILE = [MEZZERIA + 340.0 + v * 200.0 for v in (-1, 1)]      # y delle due guide di destra
+Z_PIEDI = (890.0, 1320.0)
+S_PIEDE = quote("guida_sedile")["spessore"]
+VITI_SEDILE = [A(SU_PIEDE + S_PIEDE + GIOCO, y, z) for y in PIEDI_SEDILE for z in Z_PIEDI]
+
+
 def viti_serbatoio():
     return [p.copy() for p in VITI_SERBATOIO]
 

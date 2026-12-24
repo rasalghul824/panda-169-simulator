@@ -1,0 +1,60 @@
+{
+  "id": "sottoporta",
+  "nome": "Sottoporta",
+  "gruppo": "cellula",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "lato": "destro; il sinistro e' lo specchio",
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "lamiera d'acciaio",
+    "densita_kg_m3": 7850
+  },
+  "quote": {
+    "spessore": {
+      "valore": 1.5,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Lamiera: misurarla col calibro su un bordo libero."
+    }
+  },
+  "varianti": {
+    "sano": {
+      "etichetta": "Sano",
+      "modello": "res://modelli/sottoporta_sano.glb"
+    },
+    "marcio": {
+      "etichetta": "Marcio",
+      "modello": "res://modelli/sottoporta_marcio.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Batti piano con il manico del cacciavite: la lamiera sana suona, quella marcia no.",
+    "azione": "Ispeziona",
+    "sano": {
+      "esito": 0,
+      "testo": "Scatolato, con i fori di scolo sotto: tienili aperti. Il ponte si appoggia solo nei punti indicati dal libretto"
+    },
+    "marcio": {
+      "esito": 2,
+      "testo": "Bucato dalla ruggine: è un pezzo che regge l'auto. Non si passa la revisione e non si mette il ponte lì: carrozziere, lamiera nuova saldata"
+    }
+  },
+  "mostra": [
+    [
+      "Spessore",
+      "spessore"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {}
+}

@@ -223,7 +223,39 @@ Scheda unica: `docs/parti/aria.md`. In tutto 57 quote da verificare. Filtro e ra
 | Vista "Plancia" | Fatto: aria in trasparenza, cassetto, bocchette; 33 passi |
 
 Scheda unica: `docs/parti/plancia.md`. In tutto 42 quote, tutte da verificare: online nessuna misura.
-**Prossimo**: sedili e resto degli interni.
+
+## Gruppo 18: scocca dell'abitacolo
+
+| Componente | Stato |
+|---|---|
+| Paratia, dorso del pianale, sottoporta, coda, passaruota posteriori | Fatto: 5 schede |
+| Fiancate coi montanti, tetto | Fatto: 2 schede |
+| Vista "Cellula" | Fatto: trasparenza e disegno esploso, 14 passi |
+
+Scheda unica: `docs/parti/cellula.md`. 8 quote da verificare, tutte le sagome sono ipotesi.
+
+## Gruppo 19: porte e carrozzeria posteriore
+
+| Componente | Stato |
+|---|---|
+| Quattro porte con vetri, cerniere, maniglie, specchi | Fatto: 7 schede |
+| Portellone, lunotto, parabrezza, vetrini, coperchio alla base del vetro | Fatto: 5 schede |
+| Paraurti posteriore, sportello benzina, viti | Fatto: 4 schede |
+| Vista "Porte" | Fatto: auto intera, porte, vetri e portellone si muovono; 20 passi |
+
+Scheda unica: `docs/parti/porte.md`. 28 quote da verificare. Cerniere e paraurti dal manuale Fiat.
+
+## Gruppo 20: interni
+
+| Componente | Stato |
+|---|---|
+| Sedili, guide, poggiatesta, schienale ribaltabile | Fatto: 5 schede |
+| Cinture davanti, pannelli porta, mobiletto, cielo, mensola | Fatto: 6 schede |
+| Viti di sedili e cinture | Fatto: 2 schede |
+| Vista "Interni" | Fatto: 24 passi, si arriva alla pompa della benzina |
+
+Scheda unica: `docs/parti/interni.md`. 34 quote da verificare. Coppie dal manuale Fiat.
+**Prossimo**: serrature e alzacristalli coi loro circuiti.
 
 ## Lato
 
@@ -234,7 +266,7 @@ Codice pinza: Febi, Brembo e quasi tutti i rivenditori danno 77364842 a destra; 
 
 ## Gruppi successivi
 
-Interni, resto della carrozzeria, diagnosi completa.
+Serrature e alzacristalli con i loro circuiti, airbag, radio, tappeto, cinture dietro, molle del portellone, tergilunotto, diagnosi completa.
 
 ## Questioni aperte
 
@@ -272,12 +304,12 @@ Interni, resto della carrozzeria, diagnosi completa.
 - **Posizioni di sterzo e freni** (`game/dati/impianto.json`): volante, piantone, pedale, servofreno, ABS, leva, percorsi dei tubi. Tutte stimate finche' non ci sono motore e scocca.
 - Coppie senza fonte: viti della scatola, snodi interni, giunto, volante, dadi della pompa.
 - Ordine di spurgo da confermare.
-- Non modellati: sensore ABS posteriore, tubo di depressione, fascette dei tubi, interno del servofreno.
+- Non modellati: tubo di depressione, fascette dei tubi, interno del servofreno.
 
 - **Assale posteriore**: sagoma da foto, in proporzione al tamburo. Coppie di boccola e staffa non trovate: manuale d'officina.
 - Corsa posteriore a terra (molla 267 mm) calcolata da rigidita' e peso: misurarla.
 - **Freno posteriore**: scelto l'impianto Bosch; il Lockheed ha pezzi diversi. Guardare quale monta l'auto.
-- Non modellati dietro: interno del cuscinetto, sensore ABS posteriore.
+- Non modellato dietro: interno del cuscinetto.
 - Dado del mozzo posteriore: filetto M22x1,5 stimato, 280 Nm da confermare sul manuale.
 - Registro "bloccato" e ganasce usurate: nel gioco la leva del freno a mano si muove come da nuova, la corsa piu' lunga non e' simulata.
 - **Parapolvere del disco**: nelle foto della guida Autodoc del braccio (passo 7) il lato interno del disco e' scoperto, la guida del cuscinetto non lo nomina e nei cataloghi non c'e' un ricambio per la 169. Guardare sull'auto vera: se c'e', va modellato.
@@ -365,6 +397,15 @@ Il freno posteriore e' a tamburo.
 - Proprieta': `velocita` 0-4, `direzione` 0 bocchette, 1 piedi, 2 parabrezza, `cassetto_aperto`, `bocchette_girate`.
 - Fa parte di `vicini()` in `tests/elettrico.py`.
 - Prove veloci: `pytest tests/test_plancia.py` (15 secondi) e `solo_plancia.gd` (40 secondi).
+
+## Come sono fatti cellula, porte e interni
+
+- Superfici comuni in `blender/superfici.py`; `cellula.py`, `porte.py` e `interni.py` scrivono i loro json. Cambiando una superficie rigenerare i pezzi di tutti e tre.
+- Nel gioco ereditano da `GruppoAuto` (gruppo_auto.gd); i conti in Python sono in `tests/abitacolo.py`: cambiarli insieme.
+- Non fanno parte di `vicini()` in `tests/elettrico.py`: e' `test_abitacolo.py` che li prova contro tutta l'auto. Prima di ristendere i cavi vanno aggiunti a `strumenti/percorsi_elettrici.py`.
+- Il parabrezza parte da z 222: piu' avanti lo tocca il cofano che si apre. Verso l'abitacolo ci sono pochi millimetri dalla plancia: e' lo stesso dubbio della profondita' della plancia.
+- `sinistra` conta solo per la fiancata: a destra c'e' il vano della benzina (`modello_sx`).
+- Prove veloci: `pytest tests/test_abitacolo.py` (un minuto e mezzo) e `solo_abitacolo.gd` (un minuto).
 
 ## Come sono fatti i comandi
 

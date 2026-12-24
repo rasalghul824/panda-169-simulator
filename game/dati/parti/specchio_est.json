@@ -1,0 +1,76 @@
+{
+  "id": "specchio_est",
+  "nome": "Specchio esterno",
+  "gruppo": "porte",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "lato": "destro; il sinistro e' lo specchio",
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "plastica",
+    "densita_kg_m3": 1050
+  },
+  "quote": {
+    "larghezza": {
+      "valore": 165.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "altezza": {
+      "valore": 118.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "profondita": {
+      "valore": 72.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "buono": {
+      "etichetta": "Buono",
+      "modello": "res://modelli/specchio_est_buono.glb"
+    },
+    "rotto": {
+      "etichetta": "Vetro perso",
+      "modello": "res://modelli/specchio_est_rotto.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Muovilo: deve restare dove lo metti.",
+    "azione": "Ispeziona",
+    "buono": {
+      "esito": 0,
+      "testo": "Fissato sul triangolo della porta, si toglie da dentro. Il vetro si cambia da solo, a scatto"
+    },
+    "rotto": {
+      "esito": 2,
+      "testo": "Manca lo specchio: non si circola così. Si compra il solo vetro, codice diverso a destra e a sinistra"
+    }
+  },
+  "mostra": [
+    [
+      "Larghezza",
+      "larghezza"
+    ],
+    [
+      "Altezza",
+      "altezza"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {}
+}

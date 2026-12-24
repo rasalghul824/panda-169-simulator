@@ -1,0 +1,69 @@
+{
+  "id": "poggiatesta",
+  "nome": "Poggiatesta",
+  "gruppo": "interni",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 4,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "imbottitura e tessuto",
+    "densita_kg_m3": 55
+  },
+  "quote": {
+    "larghezza": {
+      "valore": 250.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "altezza": {
+      "valore": 150.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "profondita": {
+      "valore": 82.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "interasse_aste": {
+      "valore": 130.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "buono": {
+      "etichetta": "Buono",
+      "modello": "res://modelli/poggiatesta_buono.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Alzalo: deve fermarsi a ogni tacca.",
+    "azione": "Ispeziona",
+    "buono": {
+      "esito": 0,
+      "testo": "Il centro va all'altezza degli occhi: così ferma la testa in un tamponamento. Si sfila premendo il fermo alla base"
+    }
+  },
+  "mostra": [
+    [
+      "Interasse aste",
+      "interasse_aste"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "in mezzo alle aste, cima dello schienale",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {}
+}

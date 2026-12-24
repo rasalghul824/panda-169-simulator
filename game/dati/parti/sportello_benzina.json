@@ -1,0 +1,57 @@
+{
+  "id": "sportello_benzina",
+  "nome": "Sportello della benzina",
+  "gruppo": "porte",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "lamiera d'acciaio",
+    "densita_kg_m3": 7850
+  },
+  "quote": {
+    "diametro": {
+      "valore": 124.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "spessore": {
+      "valore": 1.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "buono": {
+      "etichetta": "Buono",
+      "modello": "res://modelli/sportello_benzina_buono.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Aprilo e guarda lo scolo.",
+    "azione": "Ispeziona",
+    "buono": {
+      "esito": 0,
+      "testo": "Solo a destra. Dietro ci sono il tappo e lo scolo: se lo scolo è tappato la benzina versata resta lì"
+    }
+  },
+  "mostra": [
+    [
+      "Diametro",
+      "diametro"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {}
+}

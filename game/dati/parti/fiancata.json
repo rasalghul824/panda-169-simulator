@@ -1,0 +1,72 @@
+{
+  "id": "fiancata",
+  "nome": "Fiancata",
+  "gruppo": "cellula",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "lato": "destro; il sinistro e' lo specchio",
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "lamiera d'acciaio",
+    "densita_kg_m3": 7850
+  },
+  "quote": {
+    "spessore": {
+      "valore": 0.8,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Lamiera: misurarla col calibro su un bordo libero."
+    },
+    "raggio_arco": {
+      "valore": 325.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Bordo dell'arco posteriore. Da misurare dal centro del mozzo."
+    }
+  },
+  "varianti": {
+    "sana": {
+      "etichetta": "Sana",
+      "modello": "res://modelli/fiancata_sana.glb",
+      "modello_sx": "res://modelli/fiancata_sana_sx.glb"
+    },
+    "arrugginita": {
+      "etichetta": "Arco arrugginito",
+      "modello": "res://modelli/fiancata_arrugginita.glb",
+      "modello_sx": "res://modelli/fiancata_arrugginita_sx.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Passa un dito dietro l'orlo dell'arco: deve essere liscio e asciutto.",
+    "azione": "Ispeziona",
+    "sana": {
+      "esito": 0,
+      "testo": "Montanti, giro delle porte e parafango posteriore: tutto un pezzo, saldato. Sul montante centrale si avvitano cerniere e cintura"
+    },
+    "arrugginita": {
+      "esito": 1,
+      "testo": "Buchi sull'arco della ruota: fango e sale fermi nell'orlo. Preso presto si taglia e si salda; va pulito anche da dentro"
+    }
+  },
+  "mostra": [
+    [
+      "Spessore",
+      "spessore"
+    ],
+    [
+      "Raggio arco",
+      "raggio_arco"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {}
+}

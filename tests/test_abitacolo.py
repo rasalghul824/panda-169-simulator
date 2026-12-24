@@ -1,0 +1,192 @@
+"""Cellula, porte e interni: solidi chiusi, ingombri del libretto, viti in presa, nessun contatto con tutta l'auto ferma e in moto, porte, vetri, portellone e sedili che si muovono, smontaggio nell'ordine del gioco."""
+import numpy as np
+import pytest
+import abitacolo as B
+import elettrico as E
+from cambio import solido
+from carrozzeria import montati as carrozzeria
+from misure import GAME, scheda, solidi
+from motore import urti
+
+
+@pytest.fixture(scope="module")
+def fermo():
+    return B.montati()
+
+
+@pytest.fixture(scope="module")
+def auto():
+    return E.vicini() | E.montati()
+
+
+def tocca(a, b, *v):
+    return (a.translate([float(c) for c in v]) ^ b).volume()
+
+
+def libero(auto, via=(), **stato):
+    """Contatti tra loro e di cio' che si muove con tutta l'auto."""
+    m = {k: x for k, x in B.montati(**stato).items() if not k.startswith(tuple(via) or "#")}
+    mossi = {k: x for k, x in m.items() if not np.allclose(B.moto(k, **stato), np.eye(4))}
+    assert mossi
+    return urti(m) | urti(mossi, auto)
+
+
+@pytest.mark.parametrize("id_", B.TUTTI)
+def test_solidi_chiusi(id_):
+    for k, v in enumerate(B.S[id_]["varianti"].values()):
+        for sinistra in ((False, True) if "modello_sx" in v else (False,)):
+            for nome, m in B.mesh(id_, k, sinistra).items():
+                assert m.is_watertight and m.volume > 0, nome
+                assert len([p for p in m.split(only_watertight=False) if p.volume > 0]) == 1, nome
+                assert solido(m).volume() == pytest.approx(m.volume, rel=1e-3), nome
+
+
+@pytest.mark.parametrize("gruppo", B.GRUPPI)
+def test_quantita(gruppo):
+    tutte = {f.stem for f in (GAME / "dati/parti").glob("*.json") if scheda(f.stem)["gruppo"] == gruppo}
+    assert tutte == set(B.IDS[gruppo])
+    for i in tutte:
+        assert sum(v["id"] == i for v in B.SEDI[gruppo].values()) == B.S[i]["quantita_per_auto"], i
+
+
+def test_pesi_plausibili():
+    """Nessun catalogo da' i pesi: qui si controlla solo che le lamiere siano vuote dentro."""
+    peso = lambda i: sum(m.volume for m in B.mesh(i).values()) * 1e-9 * B.S[i]["materiale"]["densita_kg_m3"]  # noqa: E731
+    for i, a, c in (("tetto", 8, 18), ("porta_ant", 7, 14), ("porta_post", 6, 12), ("portellone", 5, 11), ("fiancata", 12, 24), ("parabrezza", 9, 15), ("paraurti_post", 2.4, 4.5)):
+        assert a < peso(i) < c, (i, peso(i))
+
+
+def test_ingombri_del_libretto(fermo):
+    """Larghezza 1578, altezza 1540 (terra a -236: gomma da 275 e scocca abbassata di 39), lunghezza 3538 con 700 mm di sbalzo davanti."""
+    s = [np.array(m.bounding_box()) for k, m in fermo.items() if k.startswith(("fiancata", "tetto", "porta_", "paraurti", "portellone"))]
+    a, c = np.min([b[:3] for b in s], 0), np.max([b[3:] for b in s], 0)
+    assert 1570 < c[1] - a[1] <= 1578 and (c[1] + a[1]) / 2 == pytest.approx(-678, abs=0.1)
+    assert -a[0] + 236 == pytest.approx(B.Q["tetto"]["altezza_auto"], abs=2)
+    assert c[2] + 700 == pytest.approx(B.Q["paraurti_post"]["lunghezza_auto"], abs=2)
+
+
+@pytest.mark.parametrize("variante", (0, 1))
+def test_nessun_contatto(variante, auto):
+    m = B.montati(variante=variante)
+    assert urti(m) == {} and urti(m, auto) == {}
+
+
+def test_pedali_e_leve(fermo):
+    assert urti(E.in_moto(), fermo) == {}
+
+
+@pytest.mark.parametrize("a", (0.1, 0.4, 0.7, 1.0, 1.12))
+def test_il_cofano_si_apre(fermo, a):
+    """Col parabrezza e i montanti al loro posto."""
+    assert urti({k: x for k, x in carrozzeria(alzato=a, sicura=1).items() if k.startswith("cofano")}, fermo) == {}
+
+
+@pytest.mark.parametrize("alza", (0, 39, 60))
+def test_ruote_dietro(fermo, alza):
+    """Sollevata, a terra e su una buca. Il cerchio e la gomma stanno come in game/script/gruppo_auto.gd."""
+    for m in solidi(scheda("pneumatico_ant"), "nuovo").values():
+        g = m.convex_hull
+        g.apply_translation([-10.7 - alza, 42.5, 2299])
+        assert urti({"gomma": solido(g)}, fermo) == {}
+
+
+@pytest.mark.parametrize("a", (0.01, 0.03, 0.06, 0.1, 0.2, 0.4, 0.7, 1.0))
+def test_porte(auto, a):
+    assert libero(auto, porte=a) == {}
+
+
+@pytest.mark.parametrize("a", (0.01, 0.05, 0.1, 0.3, 0.6, 1.0))
+def test_portellone(auto, a):
+    assert libero(auto, portellone=a) == {}
+
+
+@pytest.mark.parametrize("a", (0.05, 0.3, 0.6, 1.0))
+def test_vetri(auto, a):
+    assert libero(auto, vetri=a) == {}
+    assert libero(auto, vetri=a, porte=1.0) == {}
+
+
+def test_vetri_nelle_guide():
+    """Alzato il vetro sta nella fessura del telaio; abbassato lascia libera quasi tutta la finestra."""
+    su, giu = B.montati(("porte",)), B.montati(("porte",), vetri=1.0)
+    for p in ("ant", "post"):
+        for l in ("destra", "sinistra"):
+            v, t = f"vetro_porta_{p} {l} vetro", su[f"porta_{p} {l} carrozzeria"]
+            assert tocca(su[v], t, 0, 2.5, 0) > 20 and tocca(su[v], t, 0, -2.5, 0) > 20, (p, l)
+            assert -giu[v].bounding_box()[0] < -su[v].bounding_box()[0] - 290
+
+
+@pytest.mark.parametrize("a", (-1.0, -0.5, 0.5, 1.0))
+def test_sedili(auto, a):
+    assert libero(auto, sedili=a) == {}
+
+
+@pytest.mark.parametrize("a", (0.1, 0.4, 0.7, 1.0))
+def test_schienale(auto, a):
+    assert libero(auto, ("sedile_post", "poggiatesta dietro"), ribaltato=a, sedili=-1.0) == {}
+    assert libero(auto, ("sedile_ant", "guida", "poggiatesta", "sedile_post", "vite_sedile d", "mobiletto"), ribaltato=a) == {}, "coi sedili gia' tolti, come nel gioco"
+
+
+# Vite, dove si avvita, che cosa stringe.
+VITI = [("vite_cerniera_porta scocca ant", "carrozzeria ossatura_parafango", "cerniera_porta ant"), ("vite_cerniera_porta scocca post", "fiancata", "cerniera_porta post"),
+        ("vite_cerniera_porta porta ant", "porta_ant", "cerniera_porta ant"), ("vite_cerniera_porta porta post", "porta_post", "cerniera_porta post"),
+        ("vite_paraurti_post sopra", "pannello_coda", "paraurti_post"), ("vite_paraurti_post sotto", "pannello_coda", "paraurti_post"), ("vite_paraurti_post lato", "paraurti_post", "pannello_coda"),
+        ("vite_sedile davanti", "scocca pianale", "guida_sedile"), ("vite_sedile dietro", "scocca pianale", "guida_sedile"), ("vite_sedile cintura", "fiancata", "cintura_ant"), ("vite_cintura", "fiancata", "cintura_ant")]
+
+
+@pytest.mark.parametrize("vite,femmina,stretto", VITI)
+def test_viti(fermo, auto, vite, femmina, stretto):
+    tutti = fermo | auto
+    viti = [k for k in fermo if k.startswith(vite)]
+    assert viti
+    for k in viti:
+        n = k.rsplit(" ", 1)[0]
+        v = next(s[n] for s in B.SEDI.values() if n in s)
+        asse = np.array(v["base"][1])
+        assert sum(tocca(fermo[k], m, *(asse * 0.4)) for q, m in tutti.items() if q.startswith(femmina)) > 1.0, k
+        assert sum(tocca(fermo[k], m, *(-asse * 0.5)) for q, m in tutti.items() if q.startswith(stretto)) > 1.0, k
+
+
+def test_poggiatesta(fermo):
+    """Le aste arrivano alla cima dello schienale."""
+    for dove, chi in (("davanti", "sedile_ant {}"), ("dietro", "schienale_post")):
+        for l in ("destro", "sinistro"):
+            assert fermo[f"poggiatesta {dove} {l} aste"].min_gap(fermo[chi.format(l) + " tessuto"], 30.0) < 12
+
+
+def test_pompa_raggiungibile(auto):
+    """Tolta la seduta, sopra la ghiera della pompa non c'e' altro."""
+    m = B.montati(("cellula", "interni"))
+    g = auto["benzina ghiera_pompa plastica"]
+    for d in (20, 100, 250):
+        assert urti({"ghiera": g.translate([-d, 0, 0])}, {k: x for k, x in m.items() if not k.startswith("sedile_post")}) == {}
+    assert tocca(g, m["sedile_post tessuto"], -150, 0, 0) > 100
+
+
+def test_smontaggio():
+    """Come nel gioco: ogni pezzo esce senza toccare cio' che resta. Porte aperte."""
+    m = B.montati(porte=1.0, portellone=1.0)
+
+    def esce(nomi, passi, via=()):
+        nonlocal m
+        fuori = {k: x for k, x in m.items() if k.startswith(tuple(nomi))}
+        m = {k: x for k, x in m.items() if k not in fuori and not k.startswith(tuple(via) or "#")}
+        assert fuori
+        for p in passi:
+            assert urti({k: x.translate([float(c) for c in p]) for k, x in fuori.items()}, m) == {}, (nomi, p)
+
+    esce(["mensola"], [(0, 0, d) for d in (5, 60, 420)])
+    esce(["cielo"], [(3, 0, 0), (40, 0, 0), (40, 0, 60), (70, 0, 300), (90, 0, 700)])
+    m = {k: x for k, x in m.items() if not k.startswith(("tetto", "vite_sedile davanti", "vite_sedile dietro"))}     # il sedile sull'auto esce dalla porta: nel gioco il tetto non c'e'
+    for l, s in (("destro", -1), ("sinistro", 1)):
+        esce([f"sedile_ant {l}", f"guida_sedile {l}", f"poggiatesta davanti {l}"], [(-d, s * d / 10, 0) for d in (3, 40, 200, 620)])
+    esce(["poggiatesta dietro"], [(-d, 0, 0) for d in (3, 40, 320)])
+    esce(["sedile_post"], [(-3, 0, 0), (-30, 0, -30), (-120, 0, -120), (-420, 0, -200)])
+    esce(["mobiletto"], [(-d, 0, 0) for d in (3, 40, 320)])
+    m = {k: x for k, x in m.items() if not k.startswith(("vite_cintura", "vite_sedile cintura", "vite_paraurti", "vite_cerniera_porta porta"))}
+    esce(["cintura_ant destro"], [(0, -d, 0) for d in (2, 20, 200)])
+    esce(["cintura_ant sinistro"], [(0, d, 0) for d in (2, 20, 200)])
+    esce(["paraurti_post"], [(0, 0, d) for d in (2, 20, 100, 400)])
+    esce(["griglia_parabrezza"], [(-d, 0, -d / 4) for d in (1, 10, 100)])
+    for l, s in (("destra", 1), ("sinistra", -1)):
+        esce([f"specchio_est {l}"], [(0, s * d, 0) for d in (1, 30, 200)])

@@ -1,0 +1,98 @@
+{
+  "id": "vite_cintura",
+  "nome": "Vite 7/16 della cintura",
+  "gruppo": "interni",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 4,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "acciaio zincato",
+    "densita_kg_m3": 7850
+  },
+  "quote": {
+    "diametro_filetto": {
+      "valore": 11.11,
+      "unita": "mm",
+      "stato": "catalogo",
+      "fonte": "cinture",
+      "nota": "Manuale Fiat: 7/16 di pollice, l'unica vite in pollici dell'abitacolo."
+    },
+    "passo_filetto": {
+      "valore": 1.27,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "20 filetti per pollice, usuale per le cinture. Da misurare."
+    },
+    "lunghezza": {
+      "valore": 24.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "chiave": {
+      "valore": 17.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "altezza_testa": {
+      "valore": 8.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "diametro_flangia": {
+      "valore": 24.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "nuova": {
+      "etichetta": "Nuova",
+      "modello": "res://modelli/vite_cintura_nuova.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Guarda filetto e segni di torsione.",
+    "azione": "Ispeziona",
+    "nuova": {
+      "esito": 0,
+      "testo": "Quattro: arrotolatore e rinvio alto, due per lato. Filetto in pollici: una M11 o M12 rovina il dado, mai sostituirla"
+    }
+  },
+  "mostra": [
+    [
+      "Filetto",
+      "diametro_filetto"
+    ],
+    [
+      "Lunghezza",
+      "lunghezza"
+    ],
+    [
+      "Chiave",
+      "chiave"
+    ]
+  ],
+  "serraggi": {
+    "cintura": {
+      "valore": 40,
+      "unita": "Nm",
+      "stato": "catalogo",
+      "fonte": "cinture",
+      "nota": "Arrotolatore e rinvio alto."
+    }
+  },
+  "montaggio": {
+    "origine": "sotto la testa",
+    "asse_godot": "gambo verso -Y"
+  },
+  "fonti": {
+    "cinture": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753313"
+  }
+}
