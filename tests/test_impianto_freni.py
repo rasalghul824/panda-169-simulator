@@ -2,7 +2,7 @@
 import numpy as np
 import pytest
 import avantreno as A
-from freni import CENTRALI, IDS, POMPA, POST, QI, S, SERVO, bezier, davanti, dietro, freno_a_mano, pezzi, raggio_minimo
+from freni import servo_premuto, CENTRALI, IDS, POMPA, POST, QI, S, SERVO, bezier, davanti, dietro, freno_a_mano, pezzi, raggio_minimo
 from misure import compenetrazione, scheda, solidi
 from sterzo import P, centrali, lato, specchia
 from test_avantreno import urti
@@ -145,3 +145,40 @@ def test_quote_condivise():
     assert SERVO[2] == P["servofreno"][2] and set(CENTRALI) <= set(IDS)
     q = scheda("cilindretto_post")["quote"]
     assert QI["tubo_freno_post"]["diametro_filetto"] == q["diametro_filetto_tubo"]["valore"] == QI["tubi_freno"]["diametro_filetto"] == QI["pompa_freni"]["diametro_filetto"]
+
+
+@pytest.mark.parametrize("corsa", [0.0, 6.0, 12.0, 26.0])
+def test_interno_del_servofreno(corsa):
+    """Le due camere restano divise e niente si tocca, dal pedale su fino a un circuito rotto (26 mm)."""
+    from cambio import solido
+    from motore import urti as contatti
+    m = {k: solido(x) for k, x in servo_premuto(corsa).items()}
+    assert contatti(m) == {}
+    assert corsa <= QI["servofreno"]["corsa_massima"]
+    tocca = lambda a, b, dz: (m[a].translate([0, 0, dz]) ^ m[b]).volume()  # noqa: E731
+    assert tocca("asta", "disco", -4.0) > 5 and tocca("disco", "puntale", -0.3) > 5, "l'asta spinge il disco, il disco il puntalino"
+    assert tocca("molla", "piatto", 0.4) > 1 and tocca("molla", "guscio", -0.4) > 1, "la molla riporta indietro il piatto"
+    assert tocca("membrana", "guscio", -2.5) > 5, "il bordo della membrana e' trattenuto"
+
+
+def test_membrana_strappata():
+    a, b = (pezzi("servofreno", n)["membrana"].volume for n in (0, 1))
+    assert 100 < a - b < 4000
+
+
+def test_tubo_di_depressione(imp):
+    """Dal polmone alla valvola: gommino a cavallo della lamiera, tubo vuoto da un capo all'altro, curve larghe."""
+    from cambio import solido
+    from motore import montati as motore, urti as contatti
+    mot = {k: m.translate(list(P["motore"])) for k, m in motore(0.0, ("collettore_aspirazione", "corpo_farfallato", "rampa_iniettori", "testata", "coperchio_punterie", "sensore_pressione")).items()}
+    t = {k: solido(m) for k, m in imp.items() if k.startswith("tubo ")}
+    assert len(t) == 4 and contatti(t, mot) == {}
+    polmone = mot["collettore_aspirazione"]
+    v = np.array([1, 0, -1]) / np.sqrt(2)
+    assert (t["tubo attacco"].translate(list(v * 3.0)) ^ polmone).volume() > 5, "l'attacco abbraccia il bocchettone"
+    guscio = solido(imp["servofreno guscio"])
+    n = np.array([0, 0, 1.0])
+    assert (t["tubo gommino"].translate(list(-n * 1.5)) ^ guscio).volume() > 5 and (t["tubo gommino"].translate(list(n * 3.0)) ^ guscio).volume() > 5
+    q, g = QI["tubo_depressione"], imp["tubo gomma"]
+    area = np.pi / 4 * (q["diametro_esterno"] ** 2 - q["diametro_interno"] ** 2)
+    assert g.volume / area == pytest.approx(q["lunghezza"], rel=0.06)

@@ -6,6 +6,8 @@ extends Montaggio
 const FLANGIA_POMPA := 106.0   ## Dalla paratia.
 const FACCIA_DADO_SERVO := 6.05
 const FACCIA_DADO_POMPA := 10.05
+const COL_PEDALE := ["asta", "puntale", "piatto", "corpo_valvola", "filtro", "piattello", "disco"]  ## Pezzi del servofreno che avanzano col pedale.
+const MOLLA_SERVO := Vector2(15.8, 104.35)  ## Dalla paratia: appoggio della molla sul piatto e sul guscio davanti.
 const LUCE_PISTONI := 14.0     ## Tra il pistone di dietro e quello davanti, a riposo.
 const CIRCUITI := {"a": ["mandata_a", "ant_dx", "post_sx"], "b": ["mandata_b", "ant_sx", "post_dx"]}
 const TINTE := {"a": Color(1.0, 0.72, 0.1), "b": Color(0.15, 0.6, 1.0)}
@@ -17,6 +19,10 @@ const RUOTE := ["posteriore destra", "anteriore sinistra", "posteriore sinistra"
 const PASSI := [
 	["Premi il pedale", "pedale", 1.0, "Il servofreno aiuta il piede e la pompa mette in pressione due circuiti separati e incrociati: giallo anteriore destra e posteriore sinistra, azzurro gli altri due."],
 	["Rilascia il pedale", "pedale", 0.0, "I pistoni della pompa tornano indietro e scoprono i fori del serbatoio: la pressione si scarica tutta."],
+	["Guarda nel servofreno", "servo_aperto", 1.0, "Un barattolo diviso in due da una membrana di gomma. Il tubo porta la depressione del motore: a riposo è uguale dalle due parti e la molla tiene tutto indietro."],
+	["Premi e guarda", "pedale_da_vicino", 1.0, "L'asta apre la valvola al centro: l'aria (azzurra) entra dietro la membrana, davanti resta il vuoto. La differenza spinge avanti il piatto insieme al tuo piede. A motore spento bastano 2-3 frenate per finire la riserva."],
+	["Rilascia e guarda", "pedale_da_vicino", 0.0, "La valvola richiude l'aria e rimette in contatto le due camere; la molla riporta indietro. Se la membrana si strappa: pedale duro e motore che balla."],
+	["Richiudi il servofreno", "servo_aperto", 0.0, "La valvolina nera sul tubo fa passare l'aria solo verso il motore: così la riserva resta anche a motore spento. È lei che si prova per prima."],
 	["Simula una perdita", "guasto", 1.0, "Il circuito azzurro è rotto: il pedale scende molto di più, ma il giallo frena ancora una ruota davanti e quella dietro opposta. Fermarsi subito."],
 	["Ripara la perdita", "guasto", 0.0, "Tubo nuovo e spurgo. Le prove su pedale e tubi si fanno sempre prima di muovere l'auto."],
 	["Tira il freno a mano", "leva_tirata", 1.0, "La leva tira il bilanciere, che divide la forza sui due cavi. Dietro, le leve allargano le ganasce: niente liquido, è un impianto meccanico."],
@@ -25,8 +31,10 @@ const PASSI := [
 	["Stacca i tubi dalla pompa", "tubi_pompa_staccati", 1.0, "Chiave per raccordi da 11, mai quella a forchetta. Tappa subito tubi e fori: nel gruppo ABS non deve entrare aria né sporco."],
 	["Togli la pompa", "pompa_tolta", 1.0, "Due dadi, poi esce in avanti col serbatoio. Non piegare i tubi rigidi."],
 	["Sgancia il pedale", "pedale_sganciato", 1.0, "In abitacolo: via lo spinotto tra pedale e asta, poi i quattro dadi della pedaliera."],
-	["Togli il servofreno", "servofreno_tolto", 1.0, "Stacca il tubo di depressione ed estrai il servofreno in avanti, dritto, con la sua asta."],
+	["Stacca il tubo", "tubo_staccato", 1.0, "Il tubo di depressione è tutt'uno con la valvola: si fa leva piano sul gommino, senza spezzare il becco di plastica. Tappa il polmone."],
+	["Togli il servofreno", "servofreno_tolto", 1.0, "Estrai il servofreno in avanti, dritto, con la sua asta."],
 	["Rimetti il servofreno", "servofreno_tolto", 0.0, "Guarnizione sulla paratia in ordine. L'asta deve finire nella forcella del pedale."],
+	["Riattacca il tubo", "tubo_staccato", 0.0, "Gommino bagnato con acqua, valvola spinta finché è a filo. Prova a soffiare prima di montarla: deve passare in un verso solo."],
 	["Aggancia il pedale", "pedale_sganciato", 0.0, "Quattro dadi M8 a 22 Nm, dal manuale Fiat. Spinotto e fermo: senza il fermo il pedale può staccarsi."],
 	["Rimetti la pompa", "pompa_tolta", 0.0, "Se è nuova, riempila e pompa a mano sul banco finché non fa più bolle: lo spurgo sarà molto più breve."],
 	["Avvita i tubi", "tubi_pompa_staccati", 0.0, "Imbocca i raccordi con le dita per non rovinare il filetto, poi 16 Nm, dal manuale Fiat."],
@@ -45,6 +53,9 @@ const SGUARDI := {
 	"tubi_pompa_staccati": [Vector3(-0.46, -0.88, 0.13), 0.75, Vector2(0.9, 0.45)],
 	"pompa_tolta": [Vector3(-0.46, -0.88, 0.13), 0.85, Vector2(0.9, 0.45)],
 	"pedale_sganciato": [Vector3(-0.42, -0.9, 0.38), 0.85, Vector2(-0.9, 0.3)],
+	"servo_aperto": [Vector3(-0.45, -0.88, 0.24), 0.58, Vector2(0.25, 0.12)],
+	"pedale_da_vicino": [Vector3(-0.45, -0.88, 0.24), 0.58, Vector2(0.25, 0.12)],
+	"tubo_staccato": [Vector3(-0.45, -0.75, 0.1), 0.95, Vector2(0.9, 0.55)],
 	"servofreno_tolto": [Vector3(-0.42, -0.9, 0.25), 1.1, Vector2(0.9, 0.35)],
 	"spurgo 1": [Vector3(0.05, -0.12, 2.38), 1.0, Vector2(-2.2, 0.25)],
 	"spurgo 2": [Vector3(0.0, -1.3, -0.03), 0.95, Vector2(0.75, 0.3)],
@@ -62,10 +73,31 @@ var bottiglia: Node3D
 var _tubetto: MeshInstance3D
 var _luci := {}
 var _q := {}
+var _velo: StandardMaterial3D
+var _membrana: MeshInstance3D
+var _arrays := []
+var _membrana_a := INF
+var _aria: MultiMeshInstance3D
 
 var pedale := 0.0:
 	set(v):
 		pedale = v
+		_posa()
+## Lo stesso pedale, ma con lo sguardo dentro il servofreno.
+var pedale_da_vicino: float:
+	set(v):
+		pedale = v
+	get:
+		return pedale
+## 1 = guscio del servofreno in trasparenza.
+var servo_aperto := 0.0:
+	set(v):
+		servo_aperto = v
+		_vela_servo()
+		_posa()
+var tubo_staccato := 0.0:
+	set(v):
+		tubo_staccato = v
 		_posa()
 ## 1 = circuito azzurro rotto, col pedale premuto.
 var guasto := 0.0:
@@ -111,10 +143,14 @@ func _quota(id: String, nome: String) -> float:
 
 
 func monta(usato: bool) -> void:
-	for p in [["pedale", "pedale_freno"], ["servo", "servofreno"], ["pompa", "pompa_freni"], ["serbatoio", "serbatoio_freni"], ["abs", "centralina_abs"], ["tubi", "tubi_freno"], ["leva", "leva_freno_mano"]]:
+	for p in [["pedale", "pedale_freno"], ["servo", "servofreno"], ["pompa", "pompa_freni"], ["serbatoio", "serbatoio_freni"], ["abs", "centralina_abs"], ["tubi", "tubi_freno"], ["tubo", "tubo_depressione"], ["leva", "leva_freno_mano"]]:
 		_parti(p[0], p[1], _stato(p[1], usato))
 	for l in ["destro", "sinistro"]:
 		_parti("cavo " + l, "cavo_freno_mano", l)
+	_aggiungi("Collettore", "collettore_aspirazione", usato, Transform3D(Basis(), Punti.punto("motore")))
+	_membrana = pezzi["servo membrana"]
+	_arrays = _membrana.mesh.surface_get_arrays(0)
+	_prepara_aria()
 	var servo := Punti.punto("servofreno")
 	var i := _quota("servofreno", "interasse_prigionieri") / 2.0
 	var k := 0
@@ -220,11 +256,26 @@ func _posa() -> void:
 	for n in 2:
 		pezzi["Dado pompa %d" % n].transform = _sede[pezzi["Dado pompa %d" % n]] * _svitato(clampf(pompa_tolta * 2.0, 0.0, 1.0), 12.0)
 		_nascondi("Dado pompa %d" % n, clampf(pompa_tolta * 2.0, 0.0, 1.0))
-	for n in ["servo guscio", "servo asta", "servo puntale", "servo valvola"]:
-		_sposta(n, via_servo)
-		_nascondi(n, servofreno_tolto)
-	for n in ["servo asta", "servo puntale"]:
-		pezzi[n].position.z -= avanzamento[0] / 1000.0
+	for n in pezzi:
+		if n.begins_with("servo "):
+			_sposta(n, via_servo)
+			_nascondi(n, servofreno_tolto)
+		elif n.begins_with("tubo "):
+			_sposta(n, Vector3(-0.16, 0, -0.03) * tubo_staccato)
+			_nascondi(n, tubo_staccato)
+	for n in COL_PEDALE:
+		pezzi["servo " + n].position.z -= avanzamento[0] / 1000.0
+	# Molla di ritorno: ferma davanti, dietro segue il piatto.
+	var molla: Node3D = pezzi["servo molla"]
+	var fermo := (Punti.punto("servofreno").z - MOLLA_SERVO.y) / 1000.0
+	var corta: float = 1.0 - avanzamento[0] / (MOLLA_SERVO.y - MOLLA_SERVO.x)
+	molla.scale = Vector3(1, 1, corta)
+	molla.position.z += fermo * (1.0 - corta)
+	_gonfia_membrana()
+	for j in _aria.multimesh.instance_count:
+		var q: Vector3 = _aria.get_meta("punti")[j]
+		_aria.multimesh.set_instance_transform(j, Transform3D(Basis(), Vector3(q.x, q.y, q.z - avanzamento[0] * 0.45) / 1000.0))
+	_aria.multimesh.visible_instance_count = roundi(minf(avanzamento[0] / 12.0, 1.0) * _aria.multimesh.instance_count) if servo_aperto > 0.5 else 0
 	# Pedale: ruota attorno al perno quanto basta per spingere l'asta.
 	var perno := Punti.punto("pedale_perno")
 	var giro := _attorno(perno, asin(avanzamento[0] / _quota("pedale_freno", "braccio_corto")))
@@ -241,6 +292,68 @@ func _posa() -> void:
 	for n in ["raccordi_pompa", "mandata_a", "mandata_b"]:
 		_sposta("tubi " + n, Vector3(0, 0.03, 0) * tubi_pompa_staccati)
 	_freno_a_mano()
+
+
+## Il centro della membrana va col piatto, il bordo resta stretto tra i gusci. Stessi conti di tests/freni.py.
+func _gonfia_membrana() -> void:
+	if is_equal_approx(_membrana_a, avanzamento[0]):
+		return
+	_membrana_a = avanzamento[0]
+	var asse := Punti.punto("servofreno")
+	var punti := PackedVector3Array()
+	for p: Vector3 in _arrays[Mesh.ARRAY_VERTEX]:
+		var t := clampf((Vector2(p.x * 1000.0 - asse.x, p.y * 1000.0 - asse.y).length() - 88.0) / 24.0, 0.0, 1.0)
+		punti.append(p - Vector3(0, 0, avanzamento[0] * (1.0 - t * t * (3.0 - 2.0 * t)) / 1000.0))
+	var nuovi := _arrays.duplicate()
+	nuovi[Mesh.ARRAY_VERTEX] = punti
+	var m := ArrayMesh.new()
+	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, nuovi)
+	m.surface_set_material(0, _membrana.mesh.surface_get_material(0))
+	_membrana.mesh = m
+
+
+## Palline azzurre: l'aria che entra dietro la membrana.
+func _prepara_aria() -> void:
+	var sfera := SphereMesh.new()
+	sfera.radius = 0.003
+	sfera.height = 0.006
+	sfera.radial_segments = 10
+	sfera.rings = 5
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.albedo_color = Color(0.45, 0.8, 1.0)
+	m.no_depth_test = true
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.render_priority = 1
+	sfera.material = m
+	var asse := Punti.punto("servofreno")
+	var punti := []
+	for g in [[30.0, 8], [48.0, 12], [66.0, 16], [82.0, 22]]:
+		for k in g[1]:
+			var a: float = TAU * (k + g[0] * 0.1) / g[1]
+			punti.append(asse + Vector3(cos(a) * g[0], sin(a) * g[0], -8.0))
+	punti.shuffle()
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = sfera
+	mm.instance_count = punti.size()
+	mm.visible_instance_count = 0
+	_aria = MultiMeshInstance3D.new()
+	_aria.name = "Aria"
+	_aria.multimesh = mm
+	_aria.set_meta("punti", punti)
+	add_child(_aria)
+
+
+func _vela_servo() -> void:
+	if _velo == null:
+		_velo = StandardMaterial3D.new()
+		_velo.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		_velo.roughness = 0.4
+	_velo.albedo_color = Color(0.55, 0.65, 0.75, lerpf(1.0, 0.13, servo_aperto))
+	var g: MeshInstance3D = pezzi["servo guscio"]
+	g.material_override = null if servo_aperto == 0.0 else _velo
+	g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if servo_aperto > 0.0 else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 
 
 ## Un dado che si allontana dalla faccia d'appoggio girando in senso antiorario, visto da chi lo svita.

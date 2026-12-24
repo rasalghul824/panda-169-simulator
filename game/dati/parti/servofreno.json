@@ -9,7 +9,10 @@
   "quote": {
     "diametro_nominale": {"valore": 228.6, "unita": "mm", "stato": "catalogo", "fonte": "fiat_novita", "nota": "9 pollici, Bosch. Dal manuale elettronico Fiat."},
     "diametro_esterno": {"valore": 238.0, "unita": "mm", "stato": "stimato", "nota": "Il guscio e' poco piu' largo della membrana da 9 pollici."},
-    "interasse_prigionieri": {"valore": 80.0, "unita": "mm", "stato": "stimato", "nota": "Quadrato dei quattro prigionieri sulla paratia."}
+    "interasse_prigionieri": {"valore": 80.0, "unita": "mm", "stato": "stimato", "nota": "Quadrato dei quattro prigionieri sulla paratia."},
+    "spessore_guscio": {"valore": 1.6, "unita": "mm", "stato": "stimato", "nota": "Lamiera stampata. Da misurare su un pezzo aperto."},
+    "corsa_massima": {"valore": 30.0, "unita": "mm", "stato": "stimato", "nota": "Spazio della membrana prima che la molla vada a pacco. Deve bastare anche con un circuito rotto."},
+    "diametro_filo_molla": {"valore": 3.2, "unita": "mm", "stato": "stimato", "nota": "Molla di ritorno. Da misurare."}
   },
   "varianti": {
     "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/servofreno_nuovo.glb"},
@@ -19,7 +22,7 @@
     "invito": "Motore spento da qualche minuto: premi il pedale e ascolta.",
     "azione": "Ispeziona",
     "nuovo": {"esito": 0, "testo": "Le prime due o tre frenate sono ancora leggere: la valvola trattiene la depressione"},
-    "guasto": {"esito": 2, "testo": "Pedale subito duro e soffio d'aria: membrana o valvola perde. Controlla prima il tubo dal collettore, poi sostituisci il servofreno"}
+    "guasto": {"esito": 2, "testo": "Pedale subito duro e soffio d'aria: membrana strappata: le due camere si parlano e il motore respira da lì. Controlla prima il tubo dal collettore e la sua valvola, poi sostituisci il servofreno"}
   },
   "mostra": [["Membrana", "diametro_nominale"], ["Guscio", "diametro_esterno"]],
   "serraggi": {},

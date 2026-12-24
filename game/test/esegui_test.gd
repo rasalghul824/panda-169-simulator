@@ -67,7 +67,7 @@ func _esegui() -> void:
 		if m[0] != "molla_post":  # la mesh con forma chiave ha un ingombro che comprende anche la forma compressa
 			_prova_modelli(Parte.carica(m[0]), m[1], m[2])
 	for m in [["scatola_sterzo_ant", Vector3.ZERO, 4], ["cuffia_sterzo_ant", Vector3(0, 200, 0), 3], ["traversa_ant", Vector3.ZERO, 1], ["vite_scatola_sterzo", Vector3(0, 55, 0), 1], ["albero_sterzo", Vector3.ZERO, 5], ["bullone_snodo_sterzo", Vector3(0, 38, 0), 1],
-			["piantone_sterzo", Vector3.ZERO, 6], ["volante", Vector3.ZERO, 3], ["vite_volante", Vector3(0, 38, 0), 1], ["pedale_freno", Vector3.ZERO, 5], ["servofreno", Vector3(0, 244, 0), 4], ["dado_servofreno", Vector3(0, 8, 0), 1], ["pompa_freni", Vector3(0, 0, 150), 3],
+			["piantone_sterzo", Vector3.ZERO, 6], ["volante", Vector3.ZERO, 3], ["vite_volante", Vector3(0, 38, 0), 1], ["pedale_freno", Vector3.ZERO, 5], ["servofreno", Vector3(0, 244, 0), 10], ["tubo_depressione", Vector3.ZERO, 4], ["dado_servofreno", Vector3(0, 8, 0), 1], ["pompa_freni", Vector3(0, 0, 150), 3],
 			["dado_pompa_freni", Vector3(0, 8, 0), 1], ["serbatoio_freni", Vector3(0, 0, 108), 5], ["centralina_abs", Vector3.ZERO, 4], ["tubi_freno", Vector3.ZERO, 8], ["tubo_freno_post", Vector3(0, 188, 0), 2], ["tubo_assale_post", Vector3.ZERO, 2], ["leva_freno_mano", Vector3.ZERO, 11],
 			["cavo_freno_mano", Vector3.ZERO, 4], ["bottiglia_spurgo", Vector3(64, 129, 64), 3]]:
 		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
@@ -191,7 +191,7 @@ func _esegui() -> void:
 			["dado_assale_post", 0, "Autobloccante", "nuovo"], ["vite_staffa_assale_post", 0, "Tre per lato", "manuale"], ["scocca_post", 0, "ipotizzata", "carrozziere"],
 			["scatola_sterzo_ant", 0, "152 mm", "pignone"], ["scatola_sterzo_ant", 1, "gioco", "convergenza"], ["cuffia_sterzo_ant", 1, "sabbia", "snodo"], ["vite_scatola_sterzo", 0, "batte", "manuale"], ["traversa_ant", 0, "ipotizzata", "scatola"],
 			["albero_sterzo", 0, "Due giunti", "strappi"], ["bullone_snodo_sterzo", 0, "PERICOLO", "gola"], ["piantone_sterzo", 1, "Spia", "sensore di coppia"], ["volante", 0, "airbag", "batteria"], ["vite_volante", 0, "segna", "manuale"],
-			["pedale_freno", 0, "spugnoso", "trafila"], ["servofreno", 1, "duro", "valvola"], ["dado_servofreno", 0, "22 Nm", "pedale"], ["pompa_freni", 1, "scende piano", "spurga"], ["dado_pompa_freni", 0, "pompa", "manuale"], ["serbatoio_freni", 1, "perdita", "spurgo"],
+			["pedale_freno", 0, "spugnoso", "trafila"], ["servofreno", 1, "duro", "valvola"], ["tubo_depressione", 0, "valvola", "soffia"], ["tubo_depressione", 1, "minimo irregolare", "un pezzo solo"], ["dado_servofreno", 0, "22 Nm", "pedale"], ["pompa_freni", 1, "scende piano", "spurga"], ["dado_pompa_freni", 0, "pompa", "manuale"], ["serbatoio_freni", 1, "perdita", "spurgo"],
 			["centralina_abs", 1, "sensore", "senza ABS"], ["tubi_freno", 0, "incrociato", "opposta"], ["tubi_freno", 1, "scoppiare", "spurga"], ["tubo_freno_post", 1, "Crepe", "spurgare"], ["tubo_assale_post", 1, "Ruggine", "spurgo"], ["leva_freno_mano", 0, "scatti", "ganasce"],
 			["cavo_freno_mano", 0, "guaina", "sinistro"], ["cavo_freno_mano", 1, "27 mm", "corto"], ["bottiglia_spurgo", 0, "immerso", "vernice"],
 			["sfera_scatto", 1, "salta fuori", "tutte e tre"], ["molla_scatto", 1, "leva balla", "pezzo che manca"], ["tappo_scatto", 0, "Frenafiletti", "molla"], ["sensore_velocita", 0, "sensori ABS", "tappo"], ["sensore_velocita", 1, "Olio", "livello"], ["sensore_velocita", 2, "senza ABS", "scatti"], ["anello_semiasse", 0, "scatto", "planetario"], ["anello_semiasse", 1, "sfilarsi", "Si butta"],
@@ -656,6 +656,22 @@ func _prova_impianto_freni() -> void:
 	verifica(f.corsa_pedale() > 100.0 and f.pressione.a == 1.0 and f.pressione.b == 0.0, "freni: circuito rotto, pedale lungo %.0f mm ma l'altro frena" % f.corsa_pedale())
 	f.guasto = 0.0
 	verifica(f.dietro.all(func(d): return d.freno.freno_a_mano_rilasciato == 1.0), "freni: leva giu', ganasce libere")
+	f.servo_aperto = 1.0
+	f.pedale_da_vicino = 1.0
+	var bordo := func(vicino: bool) -> float:   # quanto si e' mossa la membrana al centro o al bordo
+		var su := 0.0
+		var punti: PackedVector3Array = f._membrana.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+		var asse := Punti.punto("servofreno")
+		for i in punti.size():
+			var raggio := Vector2(punti[i].x * 1000.0 - asse.x, punti[i].y * 1000.0 - asse.y).length()
+			if (raggio < 80.0) if vicino else (raggio > 113.0):
+				su = maxf(su, (f._arrays[Mesh.ARRAY_VERTEX][i].z - punti[i].z) * 1000.0)
+		return su
+	verifica(absf(bordo.call(true) - 12.0) < 0.01 and bordo.call(false) < 0.01, "freni: membrana avanti di 12 mm al centro, ferma al bordo")
+	verifica(absf(f.pezzi["servo piatto"].position.z + 0.012) < 1e-5 and f.pezzi["servo molla"].scale.z < 0.9 and f._aria.multimesh.visible_instance_count > 50, "freni: il piatto segue, la molla si accorcia, entra aria")
+	f.pedale_da_vicino = 0.0
+	f.servo_aperto = 0.0
+	verifica(f._aria.multimesh.visible_instance_count == 0 and f.pezzi["servo guscio"].material_override == null, "freni: servofreno richiuso")
 	f.leva_tirata = 1.0
 	verifica(f.dietro.all(func(d): return absf(d.freno.angolo_leva()) > 0.05) and f.pezzi["leva bilanciere"].position.z < -0.01, "freni: leva su, il bilanciere tira e le ganasce si allargano")
 	f.leva_tirata = 0.0
@@ -667,7 +683,7 @@ func _prova_impianto_freni() -> void:
 		verifica(f.bottiglia.visible and (dove.y < -0.678) == (i in [2, 3]) and (dove.z > 1.0) == (i in [1, 3]), "freni: bottiglia alla ruota " + f.RUOTE[i - 1])
 	f.spurgo = 5.0
 	verifica(not f.bottiglia.visible and f.spurgo == 0.0 and f.pedale == 0.0, "freni: spurgo finito")
-	var passi := ["serbatoio_svuotato", "tubi_pompa_staccati", "pompa_tolta", "pedale_sganciato", "servofreno_tolto"]
+	var passi := ["serbatoio_svuotato", "tubi_pompa_staccati", "pompa_tolta", "pedale_sganciato", "tubo_staccato", "servofreno_tolto"]
 	for p in passi:
 		f.set(p, 1.0)
 	verifica(not f.pezzi["pompa alluminio"].visible and not f.pezzi["servo guscio"].visible and f.pezzi["abs alluminio"].visible, "freni: pompa e servofreno tolti, l'ABS resta")

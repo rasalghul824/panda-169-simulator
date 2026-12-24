@@ -4,7 +4,7 @@ import trimesh
 from misure import scheda, solidi
 from sterzo import MEZZO, P, R, T, base, specchia, unit
 
-CENTRALI = ["pedale_freno", "servofreno", "pompa_freni", "serbatoio_freni", "centralina_abs", "tubi_freno", "leva_freno_mano"]
+CENTRALI = ["pedale_freno", "servofreno", "pompa_freni", "serbatoio_freni", "centralina_abs", "tubi_freno", "tubo_depressione", "leva_freno_mano"]
 IDS = CENTRALI + ["cavo_freno_mano", "tubo_freno_post", "tubo_assale_post", "bottiglia_spurgo", "dado_servofreno", "dado_pompa_freni"]
 S = {i: scheda(i) for i in IDS}
 QI = {i: {k: v["valore"] for k, v in d["quote"].items()} for i, d in S.items()}
@@ -16,6 +16,29 @@ POST = P["posteriore"]
 def pezzi(id_, n=0):
     v = list(S[id_]["varianti"])
     return solidi(S[id_], v[min(n, len(v) - 1)])
+
+
+COL_PEDALE = ("asta", "puntale", "piatto", "corpo_valvola", "filtro", "piattello", "disco")
+MOLLA_SERVO = (15.8, 104.35)        # dalla paratia: appoggio sul piatto e sul guscio davanti
+
+
+def servo_premuto(corsa, n=0):
+    """Interno del servofreno col pedale premuto: il centro avanza, il bordo della membrana resta fermo, la molla si accorcia. Come ImpiantoFreni."""
+    out = {}
+    for k, m in pezzi("servofreno", n).items():
+        m = m.copy()
+        v = m.vertices.copy()
+        if k in COL_PEDALE:
+            v[:, 2] -= corsa
+        elif k == "membrana":
+            t = np.clip((np.hypot(v[:, 0] - SERVO[0], v[:, 1] - SERVO[1]) - 88) / (112 - 88), 0, 1)
+            v[:, 2] -= corsa * (1 - t * t * (3 - 2 * t))
+        elif k == "molla":
+            fermo = SERVO[2] - MOLLA_SERVO[1]
+            v[:, 2] = fermo + (v[:, 2] - fermo) * (1 - corsa / (MOLLA_SERVO[1] - MOLLA_SERVO[0]))
+        m.vertices = v
+        out[k] = m
+    return out
 
 
 def dadi():

@@ -449,6 +449,9 @@ def raddrizza_pezzo(o):
 # Attacchi rapidi dell'alimentazione, in comune con blender/alimentazione.py: base, il bocchettone da 22 mm guarda in alto.
 ATTACCO_RAMPA = RAMPA + DX * -168 + SU * 28
 ATTACCO_VAPORI = POLMONE + SU * 35.5 + DX * 40
+# Presa del servofreno sul polmone, in comune con blender/freni.py: in alto e all'indietro.
+VERSO_DEPRESSIONE = (SU + IND).normalized()
+ATTACCO_DEPRESSIONE = POLMONE + VERSO_DEPRESSIONE * 35.5
 CATALIZZATORE = P(0, -15, -150)
 AVVIAMENTO = P(25, 0, 132)
 VITI_POMPA_ACQUA = [(95 + 38.0 * math.cos(math.radians(a)), -72 + 38.0 * math.sin(math.radians(a))) for a in (-75, 45, 180)]

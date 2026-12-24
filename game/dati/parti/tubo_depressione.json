@@ -1,0 +1,44 @@
+{
+  "id": "tubo_depressione",
+  "nome": "Tubo di depressione con valvola",
+  "gruppo": "impianto_freni",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {"nome": "gomma", "densita_kg_m3": 1200},
+  "quote": {
+    "diametro_interno": {"valore": 12.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_esterno": {"valore": 18.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_valvola": {"valore": 20.0, "unita": "mm", "stato": "stimato", "nota": "Corpo della valvola di ritegno. Da misurare."},
+    "lunghezza": {"valore": 370.0, "unita": "mm", "stato": "stimato", "nota": "Dal polmone di aspirazione al servofreno, per il percorso ipotizzato. Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/tubo_depressione_nuovo.glb"},
+    "crepato": {"etichetta": "Crepato", "modello": "res://modelli/tubo_depressione_crepato.glb"}
+  },
+  "ispezione": {
+    "invito": "Motore spento: premi 3 volte il pedale, tienilo giù e avvia. Deve scendere un poco.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Morbido e senza crepe. La valvola lascia uscire l'aria verso il motore e non la lascia tornare: soffia dal lato del servofreno passa, dall'altro no"},
+    "crepato": {"esito": 2, "testo": "Crepa vicino al raccordo: motore che sfischia, minimo irregolare e pedale duro. Tubo e valvola sono un pezzo solo e si cambiano insieme. Prima di condannare il servofreno si guarda qui"}
+  },
+  "mostra": [
+    ["Diametro interno", "diametro_interno"],
+    ["Diametro esterno", "diametro_esterno"],
+    ["Lunghezza", "lunghezza"]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "elearn": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752742",
+    "valvola": "https://www.mecatechnic.com/it-IT/b-volkswagen/m-passat-b3/c-2238-valvola-di-non-ritorno"
+  }
+}

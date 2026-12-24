@@ -10,6 +10,23 @@ USCITE_POMPA = [POMPA + AVANTI * u + DX * 27.0 for u in (52.0, 104.0)]
 ABS = punto("abs")
 MEZZI_ABS = (38.0, 48.0, 24.0)
 MEZZERIA = PUNTI["mezzeria"]
+
+# --- Depressione ------------------------------------------------------------------------------------------------------
+# Valvola di ritegno sulla faccia davanti del servofreno, in alto a destra; il tubo passa sopra il cambio e arriva al polmone.
+_fuori = SU * 0.5 + DX * 0.866
+SEDE_VALVOLA = SERVO + _fuori * 74.0 + AVANTI * 101.1       # sulla lamiera
+ASSE_VALVOLA = (_fuori * 12 + AVANTI * 39).normalized()     # perpendicolare alla lamiera
+BECCO_VALVOLA = (_fuori + AVANTI).normalized()
+FORO_VALVOLA = 10.5
+
+
+def linea_depressione():
+    """Asse del tubo, dal becco della valvola al polmone. Percorso trovato con strumenti/percorsi_elettrici.py: 20 mm liberi attorno."""
+    from motore import ATTACCO_DEPRESSIONE, POSTO, VERSO_DEPRESSIONE as v
+    a, c = SEDE_VALVOLA + ASSE_VALVOLA * 9, POSTO + ATTACCO_DEPRESSIONE
+    return morbida([a + BECCO_VALVOLA * 18, a + BECCO_VALVOLA * 62, (-485, -793, 116), (-470, -735, 86), (-468, -612, 58), c + v * 62, c + v * 22.5], 32.0, 5.0)
+
+
 POST = punto("posteriore")
 
 
