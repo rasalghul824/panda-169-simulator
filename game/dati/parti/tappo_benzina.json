@@ -1,0 +1,29 @@
+{
+  "id": "tappo_benzina",
+  "nome": "Tappo del serbatoio",
+  "gruppo": "alimentazione",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "plastica", "densita_kg_m3": 1200},
+  "quote": {
+    "diametro": {"valore": 70.0, "unita": "mm", "stato": "catalogo", "fonte": "tappo"},
+    "altezza": {"valore": 46.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/tappo_benzina_nuovo.glb"},
+    "crepato": {"etichetta": "Guarnizione rotta", "modello": "res://modelli/tappo_benzina_crepato.glb"}
+  },
+  "ispezione": {
+    "invito": "Svitalo piano e guarda la guarnizione.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Un soffio quando lo apri è normale: lo dice il libretto. Chiude a tenuta, così i vapori vanno nel filtro a carboni e non nell'aria"},
+    "crepato": {"esito": 1, "testo": "Guarnizione tagliata: odore di benzina e può accendersi la spia motore. Costa poco, ma deve essere quello giusto, con le sue valvole"}
+  },
+  "mostra": [["Diametro", "diametro"], ["Altezza", "altezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "centro del pezzo", "asse_godot": "asse del foro lungo Y"},
+  "fonti": {
+    "tappo": "https://www.auto-doc.it/pezzi-di-ricambio/tappo-serbatoio-74803/fiat/panda/panda-169/17628-1-2-169-axb11-169-axb1a"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "tubo_vapori_motore",
+  "nome": "Tubo vapori verso il motore",
+  "gruppo": "alimentazione",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "poliammide", "densita_kg_m3": 1040},
+  "quote": {
+    "diametro_attacco": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_esterno": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "spessore": {"valore": 1.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/tubo_vapori_motore_nuovo.glb"},
+    "crepato": {"etichetta": "Crepato", "modello": "res://modelli/tubo_vapori_motore_crepato.glb"}
+  },
+  "ispezione": {
+    "invito": "Segui il tubo sotto il pianale.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Dal filtro a carboni al vano motore, accanto alla mandata. Qui non c'è pressione, solo l'aspirazione del motore"},
+    "crepato": {"esito": 1, "testo": "Crepato: il motore aspira aria non misurata, minimo irregolare. Si cambia"}
+  },
+  "mostra": [["Attacco", "diametro_attacco"], ["Esterno", "diametro_esterno"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {}
+}

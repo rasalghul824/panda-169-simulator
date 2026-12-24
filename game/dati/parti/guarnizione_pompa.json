@@ -1,0 +1,30 @@
+{
+  "id": "guarnizione_pompa",
+  "nome": "Guarnizione della pompa",
+  "gruppo": "alimentazione",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": ["46523406"], "equivalenti": ["Ridex 143G0010"]},
+  "materiale": {"nome": "gomma", "densita_kg_m3": 1250},
+  "quote": {
+    "diametro_interno": {"valore": 125.0, "unita": "mm", "stato": "catalogo", "fonte": "guarnizione"},
+    "altezza": {"valore": 6.0, "unita": "mm", "stato": "catalogo", "fonte": "guarnizione"},
+    "diametro_esterno": {"valore": 133.0, "unita": "mm", "stato": "stimato", "nota": "Deve stare sotto la flangia da 135,2. Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/guarnizione_pompa_nuova.glb"},
+    "gonfia": {"etichetta": "Gonfia", "modello": "res://modelli/guarnizione_pompa_gonfia.glb"}
+  },
+  "ispezione": {
+    "invito": "Stendila su un piano.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Liscia, tonda, senza tagli. Si monta asciutta sul collo pulito"},
+    "gonfia": {"esito": 2, "testo": "La benzina l'ha gonfiata: tolta una volta non rientra più. Va sempre nuova, altrimenti sul pieno senti odore in abitacolo"}
+  },
+  "mostra": [["Interno", "diametro_interno"], ["Altezza", "altezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "centro del pezzo", "asse_godot": "asse del foro lungo Y"},
+  "fonti": {
+    "guarnizione": "https://www.topautoricambi.it/pezzi-di-ricambio/pompa-carburante/10817/fiat-panda-169/17628-1-2-169-axb11-169-axb1a"
+  }
+}

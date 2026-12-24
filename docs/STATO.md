@@ -135,7 +135,20 @@ Scheda unica: `docs/parti/comandi.md`. In tutto 44 quote da verificare.
 | Vista "Raffredd." | Fatto: il cursore e' la temperatura e comanda termostato, ventola e livello; 28 passi |
 
 Scheda unica: `docs/parti/raffreddamento.md`. In tutto 54 quote da verificare. Versione senza clima, vaschetta separata.
-**Prossimo: scarico** (dal catalizzatore al terminale), poi scocca anteriore con traversa e staffe di radiatore e vaschetta.
+
+## Gruppo 11: alimentazione benzina
+
+| Componente | Stato |
+|---|---|
+| Serbatoio e viti | Fatto: 2 schede |
+| Pompa con indicatore, guarnizione, ghiera | Fatto: 3 schede |
+| Bocchettone, tappo, manicotto, fascette, sfiato | Fatto: 5 schede |
+| Tubo di mandata, interruttore inerziale | Fatto: 2 schede |
+| Recupero vapori: filtro a carboni e vite, elettrovalvola, tre tubi | Fatto: 6 schede |
+| Vista "Benzina" | Fatto: il cursore sono i litri e muove livello, galleggiante e spia; 36 passi |
+
+Scheda unica: `docs/parti/alimentazione.md`. In tutto 61 quote da verificare.
+**Prossimo: scarico** (dal catalizzatore al terminale), poi scocca anteriore con traversa e staffe di radiatore e vaschetta. Lo scarico ora deve passare a sinistra del serbatoio (y sotto -1015, dove ci sono gia' i tubi freno) o sotto: controllare per prima cosa da che lato passa sull'auto.
 
 ## Lato
 
@@ -150,6 +163,10 @@ Impianti, carrozzeria e interni, diagnosi completa.
 
 ## Questioni aperte
 
+- **Serbatoio**: forma e misure ricavate da capacita', altezza della pompa e spazio libero, nessuna misura di catalogo. Fotografarlo da sotto. Percorsi, bocchettone e filtro a carboni stimati: elenco in `docs/parti/alimentazione.md`.
+- **Tubo freno posteriore destro**: spostato davanti al serbatoio, prima lo attraversava. Percorso da controllare.
+- **Cavi del freno a mano**: passano sotto il serbatoio, a 4 mm. Se sull'auto passano di lato, rifare `cavo` in `blender/freni.py`.
+- Coppie di serbatoio (35 Nm) e ghiera (60 Nm): sono della 500L.
 - **Vaschetta**: qui e' separata, ma molte 1.2 l'hanno attaccata al radiatore. Guardare per prima cosa. Posizioni, soglie della ventola e tubo di ferro sono stimati: elenco in `docs/parti/raffreddamento.md`.
 - **Comandi**: la leva della frizione sul cambio ora guarda a sinistra (in avanti il cavo di catalogo non arrivava): controllare sull'auto. Quale dei due cavi marce sia il lungo e' un'ipotesi. Corsa del pedale 140 o 115 mm. Elenco in `docs/parti/comandi.md`.
 - **Paratia**: sta a z = 310 per ipotesi. Il pedale della frizione a fondo corsa ci arriva vicino.
@@ -236,6 +253,14 @@ Il freno posteriore e' a tamburo.
 - Contiene un `Motore`. Tutto dipende da `temperatura` (20-110); la ventola ha l'isteresi, quindi conta anche da dove si arriva.
 - Gli attacchi sul motore (`BOCCA_CALDA`, `INGRESSO_POMPA`) stanno in `blender/motore.py`: spostandoli i manicotti si rifanno da soli, ma la lunghezza e' fissa e possono non arrivare.
 - Solo il raffreddamento: `pytest tests/test_raffreddamento.py`, 10 secondi.
+
+## Come e' fatta l'alimentazione
+
+- Coordinate dell'auto. `blender/alimentazione.py` scrive `game/dati/alimentazione.json`; `Alimentazione` (alimentazione.gd) e `tests/alimentazione.py`: stessi conti, cambiarli insieme.
+- Il serbatoio e' una pila di contorni (`_strati`): cambiando misure o capacita' livello, galleggiante e benzina si rifanno da soli.
+- Contiene un `Motore` senza avantreno, piu' assale, scocca, cavi e tubi freno. `litri` da 0 a 35; `quadro` 0 spento, 1 chiave su MAR, 2 in moto.
+- Gli attacchi sul motore (`ATTACCO_RAMPA`, `ATTACCO_VAPORI`) stanno in `blender/motore.py`.
+- Solo l'alimentazione: `pytest tests/test_alimentazione.py`, 12 secondi.
 
 ## Come e' fatta la gamba nel gioco
 

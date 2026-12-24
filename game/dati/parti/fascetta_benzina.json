@@ -1,0 +1,25 @@
+{
+  "id": "fascetta_benzina",
+  "nome": "Fascetta del manicotto",
+  "gruppo": "alimentazione",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio inox", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro": {"valore": 48.2, "unita": "mm", "stato": "stimato", "nota": "Stretta: esterno del manicotto calzato. Da misurare."},
+    "larghezza": {"valore": 9.0, "unita": "mm", "stato": "stimato", "nota": "Il manuale parla di fascette, senza dire il tipo."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/fascetta_benzina_nuova.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda vite e bordo.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Una sul serbatoio, una sul bocchettone. Dietro il bordino, mai sopra. Dopo il pieno passaci un dito: deve restare asciutto"}
+  },
+  "mostra": [["Diametro stretta", "diametro"], ["Larghezza", "larghezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "centro del pezzo", "asse_godot": "asse del foro lungo Y"},
+  "fonti": {}
+}

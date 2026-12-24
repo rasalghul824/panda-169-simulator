@@ -48,6 +48,7 @@ Solidi chiusi, quote, lunghezza dei cavi, nessun contatto con sterzo, avantreno 
 
 ## Da verificare sull'auto
 
+- Il tubo posteriore destro ora passa davanti al serbatoio della benzina (vedi `alimentazione.md`).
 - Percorso dei tubi, posizione di ABS, servofreno, pedale e leva: **stimati**. Mancano motore e scocca per controllarli.
 - Con l'assale tutto abbassato il cavo del freno a mano tocca il tubo sull'assale: nella realta' il cavo si piega, qui e' rigido.
 - Ordine dello spurgo: da confermare sul manuale.

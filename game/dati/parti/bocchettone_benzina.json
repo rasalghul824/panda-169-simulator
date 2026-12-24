@@ -1,0 +1,31 @@
+{
+  "id": "bocchettone_benzina",
+  "nome": "Bocchettone di rifornimento",
+  "gruppo": "alimentazione",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro": {"valore": 40.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "spessore": {"valore": 1.2, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_bocca": {"valore": 58.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "foro_verde": {"valore": 23.0, "unita": "mm", "stato": "stimato", "nota": "Restringimento per la pistola della benzina senza piombo, che è più sottile di quella del gasolio. Da misurare."},
+    "diametro_filetto_tappo": {"valore": 48.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "passo_filetto_tappo": {"valore": 4.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/bocchettone_benzina_nuovo.glb"},
+    "arrugginito": {"etichetta": "Arrugginito", "modello": "res://modelli/bocchettone_benzina_arrugginito.glb"}
+  },
+  "ispezione": {
+    "invito": "Togli il riparo del passaruota e guarda dietro.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Vernice intera. Scende sempre: se avesse una conca la pistola scatterebbe di continuo. Dentro la bocca il foro stretto lascia passare solo la pistola della benzina"},
+    "arrugginito": {"esito": 2, "testo": "Ruggine passante: fango e sale restano dietro il riparo. Perde quando fai il pieno, e la ruggine finisce nella pompa. Si cambia"}
+  },
+  "mostra": [["Diametro", "diametro"], ["Bocca", "diametro_bocca"], ["Foro pistola", "foro_verde"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {}
+}

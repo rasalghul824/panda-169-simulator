@@ -3,7 +3,8 @@ import sys
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
-from motore import ACCIAIO_SCURO, ASPIRAZIONI, DX, P, RAMPA, SOTTO_TESTA, SU, cil, fondi, giro, pezzo, scatola, sottrai, tubo_cavo, unisci  # noqa: E402
+from motore import ACCIAIO_SCURO, ASPIRAZIONI, ATTACCO_RAMPA, DX, P, RAMPA, SOTTO_TESTA, SU, cil, fondi, giro, pezzo, scatola, sottrai, tubo_cavo, unisci  # noqa: E402
+from auto import bocchettone  # noqa: E402
 from minuteria import genera, quote  # noqa: E402
 
 ID = "rampa_iniettori"
@@ -16,7 +17,13 @@ def crea(variante="nuova"):
     for y in ASPIRAZIONI:
         fondi(rampa, cil(P(S + 74, y, 84), SU, 0, 20, 9, 32, 0.6))
         sottrai(rampa, cil(P(S + 70, y, 84), SU, 0, 16, ri + 0.05, 32, 0.1))
-    fondi(rampa, tubo_cavo([RAMPA + DX * -122, RAMPA + DX * -150, RAMPA + DX * -168 + SU * 26, RAMPA + DX * -168 + SU * 50], 4))
+    fondi(rampa, tubo_cavo([RAMPA + DX * -122, RAMPA + DX * -150, RAMPA + DX * -168 + SU * 26, ATTACCO_RAMPA + SU * 14], 3.9))
+    fondi(rampa, giro(bocchettone(8.0, 22.0), ATTACCO_RAMPA, SU, 32))     # attacco rapido per il tubo di mandata
+    # Cava davvero: dall'attacco, lungo la rampa, fino alla sede di ogni iniettore.
+    sottrai(rampa, tubo_cavo([RAMPA + DX * -118, RAMPA + DX * -150, RAMPA + DX * -168 + SU * 26, ATTACCO_RAMPA + SU * 26], 2.4))
+    sottrai(rampa, cil(RAMPA, DX, -121, 114, r - 2, 32, 1.0))
+    for y in ASPIRAZIONI:
+        sottrai(rampa, cil(P(S + 84, y, 84), SU, 0, 9, 3.5, 24, 0.1))
     iniettori, spine = [], []
     for y in ASPIRAZIONI:
         iniettori.append(giro([(0, 44), (3, 44), (3, 50), (ri, 51), (ri, 56), (ri - 1, 57), (ri - 1, 68), (ri, 69), (ri, 85.5), (0, 85.5)], P(S, y, 84), SU, 32))

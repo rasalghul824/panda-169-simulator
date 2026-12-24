@@ -1,0 +1,31 @@
+{
+  "id": "valvola_vapori",
+  "nome": "Elettrovalvola dei vapori",
+  "gruppo": "alimentazione",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": ["77363464", "71718105"], "equivalenti": ["Bosch F 01C 600 075", "Meat & Doria 9306"]},
+  "materiale": {"nome": "plastica", "densita_kg_m3": 1400},
+  "quote": {
+    "lunghezza": {"valore": 80.0, "unita": "mm", "stato": "catalogo", "fonte": "valvola", "nota": "Attacchi compresi. Il catalogo dice Panda, senza la serie."},
+    "larghezza": {"valore": 50.0, "unita": "mm", "stato": "catalogo", "fonte": "valvola"},
+    "altezza": {"valore": 50.0, "unita": "mm", "stato": "catalogo", "fonte": "valvola"},
+    "diametro_attacco": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Buona", "modello": "res://modelli/valvola_vapori_nuova.glb"},
+    "aperta": {"etichetta": "Bloccata aperta", "modello": "res://modelli/valvola_vapori_aperta.glb"}
+  },
+  "ispezione": {
+    "invito": "Staccala e soffiaci dentro.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Senza corrente non passa aria: è chiusa. Col motore caldo la centralina la apre a colpetti: il ticchettio è normale"},
+    "aperta": {"esito": 2, "testo": "Passa aria anche da spenta: il motore aspira vapori sempre. Minimo irregolare e avviamento difficile dopo il pieno"}
+  },
+  "mostra": [["Lunghezza", "lunghezza"], ["Larghezza", "larghezza"], ["Attacchi", "diametro_attacco"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {
+    "valvola": "https://www.auto-doc.it/pezzi-di-ricambio/valvola-ventilazione-sfiato-serbatoio-carburante-15015/fiat/panda"
+  }
+}

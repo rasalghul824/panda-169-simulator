@@ -1,0 +1,36 @@
+{
+  "id": "pompa_benzina",
+  "nome": "Pompa benzina con indicatore",
+  "gruppo": "alimentazione",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": ["Ridex 1382F0361"]},
+  "materiale": {"nome": "plastica e acciaio", "densita_kg_m3": 1400},
+  "quote": {
+    "diametro_flangia": {"valore": 135.2, "unita": "mm", "stato": "catalogo", "fonte": "pompa", "nota": "Altri ricambi: 135."},
+    "altezza": {"valore": 245.0, "unita": "mm", "stato": "catalogo", "fonte": "pompa", "nota": "Presa dal fondo del cestello alla cima dei connettori. Altri ricambi: 230, 255 o 259."},
+    "pressione": {"valore": 3.5, "unita": "bar", "stato": "catalogo", "fonte": "pompa", "nota": "Il manuale Fiat dice lo stesso per la 169."},
+    "portata": {"valore": 105.0, "unita": "l/h", "stato": "catalogo", "fonte": "portata"},
+    "corrente": {"valore": 5.5, "unita": "A", "stato": "catalogo", "fonte": "pompa", "nota": "Massima."},
+    "diametro_cestello": {"valore": 104.0, "unita": "mm", "stato": "stimato", "nota": "Deve passare dal collo. Un ricambio ha 115 mm di ingombro."},
+    "braccio_galleggiante": {"valore": 125.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_mandata": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Attacco rapido usuale. Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Buona", "modello": "res://modelli/pompa_benzina_nuova.glb"},
+    "debole": {"etichetta": "Debole", "modello": "res://modelli/pompa_benzina_debole.glb"}
+  },
+  "ispezione": {
+    "invito": "Gira la chiave su MAR e ascolta dal sedile posteriore.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Ronza un paio di secondi e tace: ha messo il tubo a 3,5 bar. Dentro ci sono anche filtro, regolatore di pressione e galleggiante: è un pezzo solo"},
+    "debole": {"esito": 2, "testo": "Ronza ma non arriva a 3,5 bar: strappa in salita. Se è muta, prima fusibile e interruttore inerziale. Sempre in riserva si scalda e si consuma"}
+  },
+  "mostra": [["Pressione", "pressione"], ["Portata", "portata"], ["Flangia", "diametro_flangia"], ["Altezza", "altezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {
+    "pompa": "https://www.autoparti.it/fiat/panda-169/18093/10817/pompa-carburante",
+    "portata": "https://www.autoparti.it/fiat/panda-169/26621/10817/pompa-carburante"
+  }
+}

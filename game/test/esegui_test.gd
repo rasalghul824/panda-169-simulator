@@ -78,6 +78,12 @@ func _esegui() -> void:
 			["vite_ventola", Vector3(0, 22, 0), 1], ["vite_spurgo_radiatore", Vector3(0, 21, 0), 1], ["gommino_radiatore", Vector3.ZERO, 1], ["vaschetta_acqua", Vector3(135, 186, 146), 2], ["tappo_vaschetta", Vector3(0, 39, 50), 3],
 			["tubo_vaschetta", Vector3.ZERO, 1], ["tubo_sfiato", Vector3.ZERO, 1], ["fascetta_grande", Vector3.ZERO, 1], ["fascetta_media", Vector3.ZERO, 1], ["fascetta_piccola", Vector3.ZERO, 1]]:
 		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
+	for m in [["serbatoio_benzina", Vector3.ZERO, 0], ["pompa_benzina", Vector3(245, 0, 0), 9], ["guarnizione_pompa", Vector3(0, 6, 0), 1], ["ghiera_pompa", Vector3(155, 30, 155), 1], ["vite_serbatoio", Vector3(0, 33, 0), 1],
+			["bocchettone_benzina", Vector3.ZERO, 2], ["tappo_benzina", Vector3(70, 46, 70), 2], ["manicotto_benzina", Vector3.ZERO, 1], ["fascetta_benzina", Vector3.ZERO, 1], ["tubo_mandata", Vector3.ZERO, 2], ["tubo_sfiato_serbatoio", Vector3.ZERO, 2],
+			["canister", Vector3.ZERO, 0], ["vite_canister", Vector3(0, 22, 0), 1], ["tubo_vapori_serbatoio", Vector3.ZERO, 2], ["tubo_vapori_motore", Vector3.ZERO, 2], ["valvola_vapori", Vector3(0, 80, 0), 0], ["tubo_vapori_aspirazione", Vector3.ZERO, 2],
+			["interruttore_inerziale", Vector3.ZERO, 2]]:
+		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
+	_prova_alimentazione()
 	_prova_raffreddamento()
 	_prova_comandi()
 	_prova_sterzo()
@@ -164,6 +170,11 @@ func _esegui() -> void:
 			["tubo_acqua", 1, "sfoglia", "distribuzione"], ["vite_tubo_acqua", 0, "10 Nm", "guarnizione"], ["vite_ventola", 0, "plastica", "a mano"], ["vite_spurgo_radiatore", 0, "bolle", "riscaldamento"], ["gommino_radiatore", 1, "balla", "tutti e quattro"],
 			["vaschetta_acqua", 1, "crepa", "testata"], ["tappo_vaschetta", 0, "1,4 bar", "PERICOLO"], ["tappo_vaschetta", 1, "screpolata", "bolle"], ["tubo_vaschetta", 1, "Duro", "svuotamento"], ["tubo_sfiato", 1, "calcare", "antigelo"],
 			["fascetta_grande", 0, "bordino", "troppo stretta"], ["fascetta_media", 0, "termostato", "gomma"], ["fascetta_piccola", 0, "vaschetta", "gomma"],
+			["serbatoio_benzina", 1, "PERICOLO", "sostituisce"], ["pompa_benzina", 0, "3,5 bar", "galleggiante"], ["pompa_benzina", 1, "fusibile", "riserva"], ["guarnizione_pompa", 1, "gonfiata", "nuova"], ["ghiera_pompa", 0, "1.870.736.000", "scintille"],
+			["vite_serbatoio", 0, "30 kg", "35 Nm"], ["bocchettone_benzina", 1, "passante", "pompa"], ["tappo_benzina", 0, "libretto", "carboni"], ["tappo_benzina", 1, "spia motore", "giusto"], ["manicotto_benzina", 1, "pieno", "fascette nuove"],
+			["fascetta_benzina", 0, "bordino", "asciutto"], ["tubo_mandata", 0, "PERICOLO", "senza ritorno"], ["tubo_mandata", 1, "Non avviare", "anello"], ["tubo_sfiato_serbatoio", 1, "pistola", "Raddrizzalo"], ["canister", 1, "rabbocchi", "si cambia"],
+			["vite_canister", 0, "fango", "grasso"], ["tubo_vapori_serbatoio", 1, "odore", "sole"], ["tubo_vapori_motore", 1, "minimo", "aria"], ["valvola_vapori", 0, "chiusa", "ticchettio"], ["valvola_vapori", 1, "spenta", "pieno"],
+			["tubo_vapori_aspirazione", 1, "farfalla", "minimo"], ["interruttore_inerziale", 1, "asciutto", "premilo"],
 			["vite_spina_disco_ant", 0, "guida", "allineati"], ["vite_disco_ant", 0, "bulloni", "Poca coppia"], ["raccordo_tubo_freno_ant", 1, "chiave per raccordi", "Sbloccante"]]:
 		_premi_vista(visore, caso[0])
 		visore.get_node("%Varianti").get_child(caso[1]).pressed.emit()
@@ -192,18 +203,24 @@ func _esegui() -> void:
 	verifica("2,4 mm" in visore.esito.text and not visore.contenuto.ruota.visible, "tolta la ruota mostra la sporgenza del pistoncino")
 
 	# Viste di tutta l'auto: ogni passo porta la sua proprieta' al valore giusto e la camera torna indietro.
-	for v in ["sterzo", "impianto_freni", "comandi", "raffreddamento"]:
+	for v in ["sterzo", "impianto_freni", "comandi", "alimentazione", "raffreddamento"]:
 		_premi_vista(visore, v)
-		verifica(not visore.lati.visible and visore.cursore.visible == (v in ["sterzo", "raffreddamento"]), v + ": nessun lato da scegliere")
+		verifica(not visore.lati.visible and visore.cursore.visible == (v in ["sterzo", "raffreddamento", "alimentazione"]), v + ": nessun lato da scegliere")
 		for p in visore._passi():
 			visore.get_node("%Azione").pressed.emit()
 			await create_timer(1.1).timeout
-			verifica(is_equal_approx(visore.contenuto.get(p[1]), 0.0 if p[2] == 5.0 else p[2]), "%s: %s = %s" % [v, p[1], p[2]])
+			verifica(is_equal_approx(visore.contenuto.get(p[1]), 0.0 if p[1] == "spurgo" and p[2] == 5.0 else p[2]), "%s: %s = %s" % [v, p[1], p[2]])
 		verifica(visore.passo == 0 and visore.perno.position.length() < 0.001 and is_equal_approx(visore.distanza, visore.PEZZI[v][1]), v + ": a fine giro la camera e' tornata")
 	visore.cursore.value = 100.0
 	verifica(visore.contenuto.ventola == 1 and "prima velocità" in visore.esito.text, "cursore a 100 gradi: ventola alla prima velocita'")
 	visore.cursore.value = 110.0
 	verifica("bollire" in visore.esito.text, "cursore a 110 gradi: avviso")
+	_premi_vista(visore, "alimentazione")
+	verifica(is_equal_approx(visore.cursore.value, 20.0) and visore.cursore.max_value == 35.0, "benzina: il cursore parte da 20 litri")
+	visore.cursore.value = 4.0
+	verifica("riserva" in visore.esito.text and is_equal_approx(visore.contenuto.litri, 4.0), "cursore a 4 litri: spia della riserva")
+	visore.cursore.value = 35.0
+	verifica("primo scatto" in visore.esito.text and not "riserva" in visore.esito.text, "cursore a 35 litri: pieno")
 	_premi_vista(visore, "sterzo")
 	visore.cursore.value = 1.0
 	verifica(is_equal_approx(visore.contenuto.volante_giro, -1.0) and "76 mm" in visore.esito.text, "cursore a destra: volante a destra, 76 mm")
@@ -777,6 +794,69 @@ func _prova_cambio() -> void:
 		verifica(vicina > 9.0 and vicina < 15.0, "cambio: %s infilata nel planetario, a %.1f mm dal centro" % [s, vicina])
 	verifica(c.motore.visible and c.motore.pezzi.has("volano"), "cambio: il motore e' al suo posto")
 	c.free()
+
+
+## Benzina: i litri muovono livello, galleggiante e spia; chiave, urto e scarico comandano la pompa; tutto si smonta e torna in sede.
+func _prova_alimentazione() -> void:
+	var e := Alimentazione.new()
+	root.add_child(e)
+	e.monta(false)
+	var prima := {}
+	for v in e.voci:
+		prima[v.nome] = v.nodo.transform
+		verifica(v.nodo.transform.origin.distance_to(v.sede.origin / 1000.0) < 1e-5 and (not v.mosse.is_empty() or v.id == "interruttore_inerziale"), "benzina: %s in sede, col suo passo di smontaggio" % v.nome)
+	var gall: MeshInstance3D = e.pezzi["pompa_benzina galleggiante"]
+	var mezzo: Vector3 = gall.mesh.get_aabb().get_center()
+	for l in [1.0, 5.0, 12.0, 20.0, 28.0, 35.0]:
+		e.litri = l
+		var misurati := _litri_mesh(e._benzina.mesh)
+		# Disegnata 0,3 mm staccata dalle pareti: su tutta la superficie sono fino a 0,17 litri in meno.
+		verifica(misurati < l + 0.02 and misurati > l - 0.2, "benzina: %.0f litri, la forma disegnata ne contiene %.2f" % [l, misurati])
+		var su: float = -(gall.transform * mezzo).x * 1000.0
+		verifica(absf(su - maxf(e.livello(l), 15.0)) < 0.6, "benzina: %.0f litri, galleggiante a pelo (%.0f mm)" % [l, su])
+		verifica(absf(e.indicati(l) - l) < 0.05 or l < 4.0, "benzina: %.0f litri, lo strumento ne segna %.1f" % [l, e.indicati(l)])
+		verifica(e.in_riserva() == (l <= 5.0), "benzina: %.0f litri, spia %s" % [l, "accesa" if l <= 5.0 else "spenta"])
+	e.litri = 20.0
+	e.spaccato = 1.0
+	verifica(e.attivi().is_empty() and is_equal_approx(e.pressione(), 3.5), "benzina: a chiave tolta il tubo resta a 3,5 bar")
+	e.quadro = 2.0
+	e.lavaggio = 1.0
+	verifica(e.attivi() == ["mandata", "lavaggio"], "benzina: motore caldo in moto, mandata e lavaggio del filtro")
+	e._process(0.1)
+	verifica(e.bolle.mandata.all(func(b): return b.visible) and e.bolle.vapori.all(func(b): return not b.visible), "benzina: si muovono solo i percorsi vivi")
+	e.urto = 1.0
+	verifica(e.attivi().is_empty() and e.pezzi["interruttore_inerziale pulsante"].position.x < -0.007, "benzina: un urto alza il pulsante e ferma la pompa")
+	e.urto = 0.0
+	e.vapori = 1.0
+	verifica(e.attivi() == ["vapori"] and e.quadro == 0.0, "benzina: motore spento al sole, i vapori vanno al filtro")
+	e.vapori = 0.0
+	verifica(e.linee.mandata[0].distance_to(e.linee.mandata[-1]) > 1500.0 and e.linee.vapori[-1].distance_to(e.linee.lavaggio[1]) < 0.1, "benzina: la mandata va dal serbatoio agli iniettori, i vapori finiscono dove comincia il lavaggio")
+	e.spaccato = 0.0
+	var fatti := []
+	for p in Alimentazione.PASSI:
+		if p[1] == "mandata_staccata" and p[2] == 1.0:
+			verifica(e.pressione() == 0.0 and e.litri <= 1.0, "benzina: prima di smontare, tubo scarico e serbatoio vuoto")
+		e.set(p[1], p[2])
+		if Alimentazione.MOSSE.has(p[1]):
+			fatti.append(p[1])
+		if p[1] == "serbatoio_calato" and p[2] == 1.0:
+			verifica(e.pezzi["serbatoio_benzina plastica"].visible and absf(e.pezzi["serbatoio_benzina plastica"].position.x - 0.33) < 1e-4 and not e.pezzi["vite_serbatoio 0 zinco"].visible, "benzina: il serbatoio scende di 33 cm e resta in vista")
+		if p[1] == "valvola_tolta" and p[2] == 1.0:
+			var restano := e.voci.filter(func(v): return v.nodo.visible and v.id != "interruttore_inerziale").map(func(v): return v.id)
+			verifica(restano.all(func(i): return i == "serbatoio_benzina"), "benzina: smontato tutto, a terra resta solo il serbatoio")
+	verifica(Alimentazione.MOSSE.keys().all(func(k): return fatti.count(k) == 2), "benzina: ogni passo si smonta e si rimonta una volta")
+	verifica(e.voci.all(func(v): return v.nodo.visible and v.nodo.transform.is_equal_approx(prima[v.nome])), "benzina: rimontato, ogni pezzo e' in sede")
+	verifica(e.litri == 20.0 and e.quadro == 0.0 and e.urto == 0.0 and e.lavaggio == 0.0 and e.vapori == 0.0, "benzina: alla fine e' tutto spento, con 20 litri")
+	e.free()
+
+
+## Litri dentro una mesh chiusa con le facce verso fuori (in Godot: orarie viste da fuori).
+func _litri_mesh(m: Mesh) -> float:
+	var f := m.get_faces()
+	var v := 0.0
+	for i in range(0, f.size(), 3):
+		v -= f[i].dot(f[i + 1].cross(f[i + 2])) / 6.0
+	return v * 1000.0
 
 
 ## Raffreddamento: la temperatura muove termostato, ventola e livello; tutto si smonta e torna in sede.

@@ -1,0 +1,28 @@
+{
+  "id": "tubo_vapori_serbatoio",
+  "nome": "Tubo vapori dal serbatoio",
+  "gruppo": "alimentazione",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "poliammide", "densita_kg_m3": 1040},
+  "quote": {
+    "diametro_attacco": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_esterno": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "spessore": {"valore": 1.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/tubo_vapori_serbatoio_nuovo.glb"},
+    "crepato": {"etichetta": "Crepato", "modello": "res://modelli/tubo_vapori_serbatoio_crepato.glb"}
+  },
+  "ispezione": {
+    "invito": "Segui il tubo dalla valvola al filtro a carboni.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Porta solo vapori, mai liquido: nasce dalla valvola sul punto più alto del serbatoio"},
+    "crepato": {"esito": 2, "testo": "Crepa all'attacco: odore di benzina al sole. Si cambia"}
+  },
+  "mostra": [["Attacco", "diametro_attacco"], ["Esterno", "diametro_esterno"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {}
+}

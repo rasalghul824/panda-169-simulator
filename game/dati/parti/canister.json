@@ -1,0 +1,30 @@
+{
+  "id": "canister",
+  "nome": "Filtro a carboni attivi",
+  "gruppo": "alimentazione",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": ["46801183", "51864589"], "equivalenti": []},
+  "materiale": {"nome": "plastica", "densita_kg_m3": 1100},
+  "quote": {
+    "larghezza": {"valore": 130.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "profondita": {"valore": 140.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "altezza": {"valore": 165.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_attacco": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_aria": {"valore": 14.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/canister_nuovo.glb"},
+    "bagnato": {"etichetta": "Bagnato", "modello": "res://modelli/canister_bagnato.glb"}
+  },
+  "ispezione": {
+    "invito": "Dietro il riparo del passaruota destro: annusa e pesa.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Leggero e asciutto. I carboni trattengono i vapori del serbatoio; col motore caldo l'aria li strappa via e si bruciano"},
+    "bagnato": {"esito": 2, "testo": "Pesante, gocciola benzina: è entrato liquido, quasi sempre per i rabbocchi dopo lo scatto della pistola. I carboni sono rovinati, si cambia"}
+  },
+  "mostra": [["Larghezza", "larghezza"], ["Altezza", "altezza"], ["Attacchi", "diametro_attacco"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {}
+}

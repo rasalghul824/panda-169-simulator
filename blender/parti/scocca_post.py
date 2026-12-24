@@ -40,6 +40,13 @@ def crea(variante="nuovo"):
     r, p = qv["diametro_filetto"] / 2, qv["passo_filetto"]
     for y, z in punti:
         sottrai(ogg, posa(femmina(r, p, -40, 2, -qv["lunghezza"] + FASE), (x0 + 0.05 + qs["spessore"], y, z), Euler((0, math.radians(90), 0))))
+    # Due fori M6 per il filtro a carboni attivi, solo a destra: a sinistra restano liberi.
+    from alimentazione import VITI_CANISTER
+    from auto import punto
+    qc = quote("vite_canister")
+    for p in VITI_CANISTER:
+        d = p - punto("posteriore")
+        sottrai(ogg, posa(femmina(qc["diametro_filetto"] / 2, qc["passo_filetto"], -qc["lunghezza"] - 4, 0.0, -qc["lunghezza"] + FASE), (d.x, -d.z, d.y)))
     return finisci(ogg, ((0.62, 0.20, 0.03), 0.0, 0.35), "vernice_scocca")
 
 

@@ -1,0 +1,28 @@
+{
+  "id": "tubo_sfiato_serbatoio",
+  "nome": "Tubo di sfiato",
+  "gruppo": "alimentazione",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "poliammide", "densita_kg_m3": 1040},
+  "quote": {
+    "diametro_attacco": {"valore": 14.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_esterno": {"valore": 14.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "spessore": {"valore": 1.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/tubo_sfiato_serbatoio_nuovo.glb"},
+    "ostruito": {"etichetta": "Ostruito", "modello": "res://modelli/tubo_sfiato_serbatoio_ostruito.glb"}
+  },
+  "ispezione": {
+    "invito": "La pistola scatta subito?",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Libero. Mentre fai il pieno l'aria del serbatoio esce da qui e torna alla bocca"},
+    "ostruito": {"esito": 1, "testo": "Schiacciato: l'aria non esce, la benzina risale e la pistola scatta di continuo. Raddrizzalo o cambialo"}
+  },
+  "mostra": [["Attacco", "diametro_attacco"], ["Esterno", "diametro_esterno"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {}
+}

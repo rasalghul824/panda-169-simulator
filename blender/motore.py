@@ -407,6 +407,9 @@ VITI_SUPPORTO = [(125.0, 156.0), (162.0, 156.0), (125.0, 100.0)]                
 VITI_ASPIRAZIONE = [(SOTTO_TESTA + 13.0, y) for y in (-125.0, 0.0, 125.0)] + [(SOTTO_TESTA + 50.0, y) for y in (-78.0, 78.0)]
 POLMONE = P(SOTTO_TESTA + 104, 0, 138)                # asse del polmone di aspirazione
 RAMPA = P(SOTTO_TESTA + 94, 0, 84)
+# Attacchi rapidi dell'alimentazione, in comune con blender/alimentazione.py: base, il bocchettone da 22 mm guarda in alto.
+ATTACCO_RAMPA = RAMPA + DX * -168 + SU * 28
+ATTACCO_VAPORI = POLMONE + SU * 35.5 + DX * 40
 CATALIZZATORE = P(0, -15, -150)
 AVVIAMENTO = P(25, 0, 132)
 VITI_POMPA_ACQUA = [(95 + 38.0 * math.cos(math.radians(a)), -72 + 38.0 * math.sin(math.radians(a))) for a in (-75, 45, 180)]

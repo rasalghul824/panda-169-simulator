@@ -1,0 +1,40 @@
+{
+  "id": "serbatoio_benzina",
+  "nome": "Serbatoio benzina",
+  "gruppo": "alimentazione",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "polietilene", "densita_kg_m3": 950},
+  "quote": {
+    "capacita": {"valore": 35.0, "unita": "l", "stato": "catalogo", "fonte": "libretto_2006", "nota": "Come 1.1 e 1.3 Multijet."},
+    "riserva": {"valore": 5.0, "unita": "l", "stato": "catalogo", "fonte": "libretto", "nota": "Litri circa quando si accende la spia."},
+    "aria": {"valore": 6.0, "unita": "l", "stato": "da_confermare", "fonte": "posto_canister", "nota": "Un utente di forum parla di 5-7 litri d'aria sopra il pieno, per la dilatazione."},
+    "spessore": {"valore": 4.0, "unita": "mm", "stato": "stimato", "nota": "Usuale per un serbatoio soffiato. Da misurare."},
+    "lunghezza": {"valore": 680.0, "unita": "mm", "stato": "stimato", "nota": "Di traverso all'auto: lo spazio tra tubi freno e longherone. Da misurare."},
+    "larghezza": {"valore": 410.0, "unita": "mm", "stato": "stimato", "nota": "Lo spazio davanti alla traversa dell'assale. Da misurare."},
+    "diametro_bocchettone": {"valore": 40.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_sfiato": {"valore": 14.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_vapori": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_collo": {"valore": 139.0, "unita": "mm", "stato": "stimato", "nota": "Filetto della ghiera, che ha 136 mm di interno. Da misurare."},
+    "passo_collo": {"valore": 5.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/serbatoio_benzina_nuovo.glb"},
+    "perde": {"etichetta": "Perde", "modello": "res://modelli/serbatoio_benzina_perde.glb"}
+  },
+  "ispezione": {
+    "invito": "Annusa vicino alla ruota posteriore destra e guarda sotto.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Plastica asciutta, nessun odore. Sta sotto il sedile posteriore, davanti all'assale: in un urto è il posto più protetto"},
+    "perde": {"esito": 2, "testo": "Alone umido e odore di benzina: crepa sul fondo. PERICOLO: niente fiamme, scintille o lampade a filo. Si sostituisce, la plastica non si salda"}
+  },
+  "mostra": [["Capacità", "capacita"], ["Riserva", "riserva"], ["Lunghezza", "lunghezza"], ["Spessore", "spessore"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {
+    "libretto": "https://aftersales.fiat.com/eLumData/IT/00/169_PANDA/00_169_PANDA_603.81.222_IT_01_07.07_L_LG/00_169_PANDA_603.81.222_IT_01_07.07_L_LG.pdf",
+    "libretto_2006": "https://it.scribd.com/document/406201544/00-169-PANDA-603-81-058-IT-01-03-06-L-LG-pdf",
+    "posto_canister": "https://www.fiatforum.com/threads/fuel-leak-from-rear-arch-from-this-black-box.497361/"
+  }
+}

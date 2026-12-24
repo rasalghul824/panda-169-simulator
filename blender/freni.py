@@ -50,7 +50,8 @@ def linee():
     out["ant_dx"] = (esce(d1, SU, 60) + [(-622, d1.y, d1.z), (-622, -1030, 180), (-622, -1030, 285), (-622, -330, 285), (-420, -270, 200), lungo(q, V_ANT_DX, 40), q], [(d1, SU)])
     giu, z0, z1 = 25.0, 285.0, 1770.0
     out["post_sx"] = (esce(d0, SU, 70) + [(-455, -1060, 60), (-455, -1099, z0), (giu, -1099, z0), (giu, -1099, z1), (-150, POST_SX.y + 72, z1 + 40), (-150, POST_SX.y + 72, z1 + 215)] + esce(POST_SX, V_POST_SX, 34)[::-1], [(d0, SU), (POST_SX, V_POST_SX)])
-    out["post_dx"] = (esce(f1, SU, 82) + [(-470, -1045, 60), (-470, -1085, z0 + 14), (giu, -1085, z0 + 14), (giu, -1085, z1 - 40), (-150, -1040, z1), (-150, POST_DX.y - 72, z1), (-150, POST_DX.y - 72, z1 + 215)] + esce(POST_DX, V_POST_DX, 34)[::-1], [(f1, SU), (POST_DX, V_POST_DX)])
+    # Il destro attraversa davanti al serbatoio della benzina e gli passa di fianco, sotto il bocchettone.
+    out["post_dx"] = (esce(f1, SU, 82) + [(-470, -1045, 60), (-470, -1085, z0 + 14), (giu, -1085, z0 + 14), (giu, -1085, 1545), (-40, -1040, 1572), (-40, POST_DX.y - 72, 1572), (-40, POST_DX.y - 72, 1880), (-150, POST_DX.y - 72, 1965), (-150, POST_DX.y - 72, z1 + 215)] + esce(POST_DX, V_POST_DX, 34)[::-1], [(f1, SU), (POST_DX, V_POST_DX)])
     return {k: (morbida(p, 22.0), b) for k, (p, b) in out.items()}
 
 

@@ -1,0 +1,28 @@
+{
+  "id": "interruttore_inerziale",
+  "nome": "Interruttore inerziale",
+  "gruppo": "alimentazione",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "plastica", "densita_kg_m3": 1200},
+  "quote": {
+    "larghezza": {"valore": 36.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "altezza": {"valore": 52.0, "unita": "mm", "stato": "stimato", "nota": "Senza pulsante. Da misurare."},
+    "diametro_pulsante": {"valore": 16.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Armato", "modello": "res://modelli/interruttore_inerziale_nuovo.glb"},
+    "scattato": {"etichetta": "Scattato", "modello": "res://modelli/interruttore_inerziale_scattato.glb"}
+  },
+  "ispezione": {
+    "invito": "Sotto il sedile di guida: guarda il pulsante.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Pulsante giù: la pompa riceve corrente. In un urto scatta, ferma la pompa e sblocca le porte"},
+    "scattato": {"esito": 1, "testo": "Pulsante su: la pompa è spenta e il motore non parte. Prima cerca odore o macchie di benzina sotto l'auto; solo se è tutto asciutto premilo"}
+  },
+  "mostra": [["Larghezza", "larghezza"], ["Altezza", "altezza"], ["Pulsante", "diametro_pulsante"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {}
+}

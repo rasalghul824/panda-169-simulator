@@ -1,0 +1,32 @@
+{
+  "id": "ghiera_pompa",
+  "nome": "Ghiera della pompa",
+  "gruppo": "alimentazione",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": ["46523405"], "equivalenti": ["Meat & Doria GSK08"]},
+  "materiale": {"nome": "plastica", "densita_kg_m3": 1400},
+  "quote": {
+    "diametro_esterno": {"valore": 155.0, "unita": "mm", "stato": "catalogo", "fonte": "ghiera", "nota": "Un altro ricambio: 150."},
+    "diametro_interno": {"valore": 136.0, "unita": "mm", "stato": "catalogo", "fonte": "ghiera_interno"},
+    "altezza": {"valore": 30.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/ghiera_pompa_nuova.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda le tacche e il filetto.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Si svita con la chiave Fiat 1.870.736.000 o una universale a bracci. Dopo anni la plastica del serbatoio si gonfia e la blocca: niente martello e cacciavite, fanno scintille"}
+  },
+  "mostra": [["Esterno", "diametro_esterno"], ["Interno", "diametro_interno"]],
+  "serraggi": {
+    "ghiera": {"valore": 60, "unita": "Nm", "stato": "da_confermare", "fonte": "coppie_500l", "nota": "54-66 Nm sulla Fiat 500L: cercare il valore della 169."}
+  },
+  "montaggio": {"origine": "centro del pezzo", "asse_godot": "asse del foro lungo Y"},
+  "fonti": {
+    "coppie_500l": "https://it.scribd.com/document/759061647/Fiat-500L",
+    "ghiera": "https://drricambi.it/shop/46523405-ghiera-serbatoio-carburante-fiat-500-mito-panda-punto-lancia-y-fiat-46523405-8597",
+    "ghiera_interno": "https://autopulsanti.com/prodotto/anello-e-guarnizione-pompa-serbatoio-carburante-con-codici-46523406-1531-38-per-alfa-romeo-fiat-citroen-e-peugeot/"
+  }
+}
