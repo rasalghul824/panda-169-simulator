@@ -10,7 +10,7 @@
     "diametro_filetto": {"valore": 4.8, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
     "passo_filetto": {"valore": 1.6, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
     "lunghezza": {"valore": 14.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
-    "chiave": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Quelle del riparo tubi: 10, secondo un forum. Da misurare."},
+    "chiave": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
     "altezza_testa": {"valore": 4.5, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
     "diametro_flangia": {"valore": 11.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
   },
@@ -26,7 +26,6 @@
   "serraggi": {},
   "montaggio": {"origine": "sotto la testa", "asse_godot": "gambo verso -Y"},
   "fonti": {
-    "elearn_scatola": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752865",
-    "forum_radiatore": "https://www.fiatforum.com/threads/replacing-heater-matrix-without-removing-dashboard.416331/"
+    "elearn_scatola": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752865"
   }
 }

@@ -1,0 +1,27 @@
+{
+  "id": "condotto_laterale",
+  "nome": "Condotto laterale",
+  "gruppo": "plancia",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "polipropilene", "densita_kg_m3": 910},
+  "quote": {
+    "spessore": {"valore": 2.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "lunghezza": {"valore": 530.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "buono": {"etichetta": "Buono", "modello": "res://modelli/condotto_laterale_buono.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda l'innesto.",
+    "azione": "Ispeziona",
+    "buono": {"esito": 0, "testo": "Porta aria alla bocchetta laterale e al diffusore fisso, che tiene pulito il vetro della porta: lì guardi lo specchietto"}
+  },
+  "mostra": [["Lunghezza", "lunghezza"], ["Parete", "spessore"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {
+    "libretto": "https://aftersales.fiat.com/eLumData/IT/00/169_PANDA/00_169_PANDA_603.81.058_IT_01_03.06_L_LG/00_169_PANDA_603.81.058_IT_01_03.06_L_LG.pdf"
+  }
+}

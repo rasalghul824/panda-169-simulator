@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
-from aria import A, CURSORE, DX, IND, MANOPOLE, PANNELLO, SU, SU_MANOPOLE, asta, blocco, finito, fondi, genera, giro, meno, piastra, quote, scatola  # noqa: E402
+from aria import A, CURSORE, DX, IND, MANOPOLE, PANNELLO, SELETTORE, SU, SU_MANOPOLE, asta, blocco, finito, fondi, genera, giro, meno, piastra, quote, scatola  # noqa: E402
 
 ID = "comandi_riscaldatore"
 
@@ -17,6 +17,7 @@ def crea(variante="buoni"):
     for c in centri.values():
         fondi(pannello, asta(c + IND * (z0 - 14), c + IND * z0 + IND, 15.0, 40, 0.5))
     fondi(pannello, scatola(CURSORE[0] - 5, CURSORE[0] + 5, CURSORE[1] - 8, CURSORE[1] + CURSORE[2] + 8, z0 - 6, z0 + 1, 0.5))
+    fondi(pannello, scatola(SELETTORE[0], SELETTORE[0] + 14.0, SELETTORE[1] - 17, SELETTORE[1] + 17, z0 - 18, z0 + 1, 0.5))      # selettore della ventola: la spina H80 entra da sotto
     vuoti = [asta(c + IND * (z0 - 20), c + IND * (z1 + 5), 4.3, 32, 0.1) for c in centri.values()]
     vuoti += [scatola(CURSORE[0] - 2, CURSORE[0] + 2, CURSORE[1] - 5, CURSORE[1] + CURSORE[2] + 5, z0 - 20, z1 + 5, 0)]
     # Tacche delle quattro velocita', dello zero e dei due estremi della temperatura.

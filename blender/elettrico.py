@@ -159,7 +159,7 @@ N30 = Terna(V((-240.0, -1130.0, -520.0)), SX, SU)
 N50 = Terna(V((-700.0, -560.0, 250.0)), SX, SU)
 N52 = Terna(V((-90.0, 5.0, -500.0)), DX, DIETRO)
 MASSE = {"C3": (V((-250.0, 2 * MEZZERIA + 40.0, -420.0)), SU), "C2": (V((-262.0, -985.0, 60.0)), SU), "C60": (V((-470.0, -330.0, 300.0)), AVANTI),
-         "C15": (V((-330.0, -1370.0, 420.0)), DIETRO), "C30": (V((-20.0, -1330.0, 1900.0)), SU)}
+         "C15": (V((-330.0, -1370.0, 420.0)), DIETRO), "C16": (V((-470.0, -300.0, 320.0)), DIETRO), "C30": (V((-20.0, -1330.0, 1900.0)), SU)}
 
 # punto della faccia, verso, vie, lato lungo, verso del cavo (None = dritto)
 PORTE = {
@@ -207,6 +207,10 @@ PORTE = {
     "N52": (V((-122.2, 5.0, -500.0)), SU, 2, DX, None),
     "F31": (F31.p(0, -30, -40.2), AVANTI, 6, SU, None),
     "N12": (V((-245.0, -523.0, -484.0)), DIETRO, 4, DX, None),      # blocchetto sul telaio dell'elettroventola
+    # Ventola dell'abitacolo, sua resistenza e selettore sui comandi (blender/aria.py).
+    "N85": (V((-646.0, -388.95, 445.0)), DX, 2, DIETRO, None),
+    "O30": (V((-432.0, -392.95, 398.0)), DX, 4, SU, None),
+    "H80": (V((-511.8, -608.0, 592.0)), GIU, 5, DX, None),
     "K18": (M.SPINA_VALLE + MOTORE, M.SPINA_VALLE_VERSO, 4, DX, None),      # sonda a valle, in fondo al suo cavo
 }
 for _n in ("F11 a", "F11 b", "F31"):   # il lato sinistro e' lo specchio

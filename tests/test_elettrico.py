@@ -228,7 +228,7 @@ def test_grossezza(nome):
 # --- Schema -----------------------------------------------------------------------------------------------------------
 def test_schema_e_pezzi():
     """Ogni simbolo che nomina un pezzo lo nomina giusto, i fusibili hanno gli stessi ampere, le tavole accendono rami veri."""
-    altri = {v["nome"] for v in json.loads((GAME / "dati/motore.json").read_text(encoding="utf-8"))["sedi"]} | {"centralina_abs", "piantone_sterzo", "elettroventola", "pompa_benzina", "valvola_vapori", "interruttore_inerziale"}
+    altri = {v["nome"] for v in json.loads((GAME / "dati/motore.json").read_text(encoding="utf-8"))["sedi"]} | {"centralina_abs", "piantone_sterzo", "elettroventola", "pompa_benzina", "valvola_vapori", "interruttore_inerziale", "ventola_abitacolo", "resistenza_ventola", "comandi_riscaldatore"}
     for i, d in SCHEMA["elementi"].items():
         assert "pezzo" not in d or d["pezzo"] in set(SEDI) | altri, i
         if d["tipo"] == "fusibile":

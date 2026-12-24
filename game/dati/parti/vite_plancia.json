@@ -1,0 +1,31 @@
+{
+  "id": "vite_plancia",
+  "nome": "Vite della plancia",
+  "gruppo": "plancia",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 8,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio zincato", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_filetto": {"valore": 4.8, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "passo_filetto": {"valore": 1.6, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "lunghezza": {"valore": 16.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "chiave": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "altezza_testa": {"valore": 4.5, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_flangia": {"valore": 12.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/vite_plancia_nuova.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda il filetto.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Otto: quattro per la plancia, due per il riscaldatore, due per il body computer. Numero ipotizzato: sulla tua auto contale e segnale su un cartone"}
+  },
+  "mostra": [["Filetto", "diametro_filetto"], ["Lunghezza", "lunghezza"], ["Chiave", "chiave"]],
+  "serraggi": {},
+  "montaggio": {"origine": "sotto la testa", "asse_godot": "gambo verso -Y"},
+  "fonti": {
+    "elearn_plancia": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753179"
+  }
+}

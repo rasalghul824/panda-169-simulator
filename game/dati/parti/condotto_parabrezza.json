@@ -1,0 +1,27 @@
+{
+  "id": "condotto_parabrezza",
+  "nome": "Condotto del parabrezza",
+  "gruppo": "plancia",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "polipropilene", "densita_kg_m3": 910},
+  "quote": {
+    "spessore": {"valore": 2.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "larghezza_fessura": {"valore": 652.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "buono": {"etichetta": "Buono", "modello": "res://modelli/condotto_parabrezza_buono.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda dentro con una torcia.",
+    "azione": "Ispeziona",
+    "buono": {"esito": 0, "testo": "Si allarga a ventaglio fino alla base del vetro. Se si appanna solo da un lato, guarda se è entrato qualcosa dalla fessura: penne e biglietti finiscono qui"}
+  },
+  "mostra": [["Fessura", "larghezza_fessura"], ["Parete", "spessore"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {
+    "libretto": "https://aftersales.fiat.com/eLumData/IT/00/169_PANDA/00_169_PANDA_603.81.058_IT_01_03.06_L_LG/00_169_PANDA_603.81.058_IT_01_03.06_L_LG.pdf"
+  }
+}

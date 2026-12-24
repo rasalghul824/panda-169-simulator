@@ -1,0 +1,29 @@
+{
+  "id": "cassetto_plancia",
+  "nome": "Cassetto",
+  "gruppo": "plancia",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "polipropilene", "densita_kg_m3": 910},
+  "quote": {
+    "larghezza": {"valore": 324.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "profondita": {"valore": 104.0, "unita": "mm", "stato": "stimato", "nota": "Quanto lascia la ventola che ci sta dietro."}
+  },
+  "varianti": {
+    "buono": {"etichetta": "Buono", "modello": "res://modelli/cassetto_plancia_buono.glb"},
+    "rotto": {"etichetta": "Maniglia rotta", "modello": "res://modelli/cassetto_plancia_rotto.glb"}
+  },
+  "ispezione": {
+    "invito": "Aprilo e chiudilo.",
+    "azione": "Ispeziona",
+    "buono": {"esito": 0, "testo": "Dietro ci sono ventola e resistenza. Il manuale lo toglie intero prima della plancia"},
+    "rotto": {"esito": 1, "testo": "Il gancio non tiene e lo sportello balla. La maniglia si cambia da sola: il manuale la tratta a parte"}
+  },
+  "mostra": [["Larghezza", "larghezza"], ["Profondità", "profondita"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {
+    "elearn_plancia": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753179"
+  }
+}

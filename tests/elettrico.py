@@ -67,7 +67,7 @@ def in_moto():
 
 @lru_cache(None)
 def vicini():
-    """Tutto il resto dell'auto: motore, cambio, comandi, raffreddamento, scarico, benzina, scocca, carrozzeria a cofano chiuso, filtro aria e riscaldamento, sterzo, freni, sospensioni, quattro ruote."""
+    """Tutto il resto dell'auto: motore, cambio, comandi, raffreddamento, scarico, benzina, scocca, carrozzeria a cofano chiuso, filtro aria e riscaldamento, plancia, sterzo, freni, sospensioni, quattro ruote."""
     import freni as F
     from alimentazione import montati as alimentazione
     from aria import montati as aria
@@ -76,6 +76,7 @@ def vicini():
     from comandi import montati as comandi
     import cambio as C
     from motore import montati as motore
+    from plancia import montati as plancia
     from raffreddamento import montati as raffreddamento
     from scarico import montati as scarico
     from scocca import montati as scocca
@@ -85,5 +86,5 @@ def vicini():
     m |= {"motore " + k: x.translate(list(P["motore"])) for k, x in motore(0.0).items()}
     m |= {"acqua " + k: x for k, x in raffreddamento().items()} | {"scarico " + k: x for k, x in scarico().items()} | {"benzina " + k: x for k, x in alimentazione().items()} | {"scocca " + k: x for k, x in scocca().items()}
     m |= {"cambio " + k: x for k, x in cambio_nell_auto(c.st).items()} | {"comandi " + k: x for k, x in comandi(c).items()}
-    m |= {"carrozzeria " + k: x for k, x in carrozzeria().items()} | {"aria " + k: x for k, x in aria().items()}
+    m |= {"carrozzeria " + k: x for k, x in carrozzeria().items()} | {"aria " + k: x for k, x in aria().items()} | {"plancia " + k: x for k, x in plancia().items()}
     return m | {"dietro " + k: manifold(x) for k, x in (F.dietro(0.0) | F.freno_a_mano()).items()}

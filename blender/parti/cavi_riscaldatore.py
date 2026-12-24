@@ -16,7 +16,7 @@ def crea(variante="buoni"):
     strade = {
         "miscela": ([A(SU_MANOPOLE, MANOPOLE["manopola_temperatura"] - 8, z), A(SU_MANOPOLE + 4, -752, z - 6), A(582, y - 3, 520), A(582, y, PERNO_M[1] + 24)], ((0.10, 0.40, 0.75), 0.0, 0.5)),
         "direzione": ([A(SU_MANOPOLE, MANOPOLE["manopola_aria"] - 8, z), A(SU_MANOPOLE + 24, -640, z + 2), A(610, -752, z + 8), A(664, y, z + 12), A(664, y, PERNO_ALTO[1] + 24)], ((0.80, 0.62, 0.10), 0.0, 0.5)),
-        "ricircolo": ([A(CURSORE[0], CURSORE[1], z + 6), A(CURSORE[0] + 2, -725, z - 4), A(716, -725, 574), A(718, -545, 470), A(696, CHIOCCIOLA[1] + 12, 392), A(696, CHIOCCIOLA[1] + 12, PERNO_R[1] + 22)], ((0.12, 0.50, 0.22), 0.0, 0.5)),
+        "ricircolo": ([A(CURSORE[0], CURSORE[1], z + 6), A(CURSORE[0], CURSORE[1] + 12, z + 16), A(606, -640, z + 16), A(610, -545, z + 14), A(700, -545, 562), A(714, -540, 470), A(696, CHIOCCIOLA[1] + 12, 392), A(696, CHIOCCIOLA[1] + 12, PERNO_R[1] + 22)], ((0.12, 0.50, 0.22), 0.0, 0.5)),
     }
     voci = []
     for k, (n, (p, colore)) in enumerate(strade.items()):

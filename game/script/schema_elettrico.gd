@@ -8,7 +8,7 @@ const FILO := Color("6b7785")
 const PIENO := Color("ffb340")     ## Filo in tensione.
 const MASSA := Color("4fa3ff")
 const SCELTO := Color("6fcf97")
-const MOTORI := ["A20m", "N40", "N50a", "N50b", "N52", "N12a", "N12b", "M86s"]
+const MOTORI := ["A20m", "N40", "N50a", "N50b", "N52", "N12a", "N12b", "M86s", "N85"]
 const PASSI := [
 	["Gira la chiave su MAR", "chiave", 1.0, "Leggi dall'alto in basso: batteria in alto, massa in basso. Arancione = tensione, azzurro = massa. In MAR si accende la linea 15, quella sotto chiave."],
 	["Avvia il motore", "chiave", 2.0, "Guarda la spia E50s e la linea 30. In AVV la corrente piccola del pin 3 chiude il contatto grande del motorino."],
@@ -22,7 +22,11 @@ const PASSI := [
 	["Spegni le luci", "luci", 0.0, "Regola del tester: su un ramo sano la tensione cade tutta sull'utilizzatore. Se cade altrove, il difetto è lì."],
 	["Vai ai servizi", "tavola", 4.0, "Prova da solo: suona, aziona i tergi, misura prima e dopo ogni pezzo."],
 	["Vai ai grandi consumi", "tavola", 5.0, "Clacson e tergi: i circuiti più semplici per fare pratica."],
-	["Torna all'avviamento", "tavola", 0.0, "Ventola, ABS, servosterzo. Il servosterzo sotto sforzo chiede decine di ampere."],
+	["Vai alla ventola interna", "tavola", 6.0, "Ventola del radiatore, ABS, servosterzo. Il servosterzo sotto sforzo chiede decine di ampere."],
+	["Ventola alla 1", "ventola", 1.0, "Qui il positivo c'è sempre e si comanda la massa. T08 è chiuso perché la chiave è su MAR."],
+	["Ventola alla 4", "ventola", 4.0, "Alla 1 la corrente attraversa tutta la resistenza O30, che scalda: per questo sta nel flusso d'aria. Tocca N85 e guarda gli ampere."],
+	["Spegni la ventola", "ventola", 0.0, "Alla 4 la massa è diretta. Se una ventola va SOLO alla 4, è aperto il termofusibile O30t. Se non va mai: F08, T08, spina, massa C16."],
+	["Torna all'avviamento", "tavola", 0.0, "Tre prove col tester: positivo prima e dopo T08, volt ai capi della ventola, volt tra 31C e scocca."],
 	["Spegni il motore", "chiave", 0.0, "Ora premi 'Trova il guasto' qui sopra: sintomo, comandi e tester, come con un cliente vero."],
 ]
 

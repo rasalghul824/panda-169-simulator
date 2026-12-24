@@ -1,7 +1,7 @@
 """Scatola del riscaldatore intera, da tagliare in due: camera del radiatore, presa d'aria, chiocciola della ventola. Sagome ipotizzate, disposizione dai disegni Fiat."""
 import math
 
-from aria import A, ASSE_V, AV, BOCCA_ALTA, BOCCA_CENTRO, BOCCA_PIEDI, CASSA, CHIOCCIOLA, CONDOTTO, DENTRO, DX, FUORI, GIOCO, LINGUETTE, PERNO_ALTO, PERNO_M, PERNO_PIEDI, PERNO_R, PRESA_AB, RESISTENZA, SOGLIA, SPACCO, SX, T, VANO, VITI_RESISTENZA, VITI_RIPARO, VITI_SCATOLA, VITI_VENTOLA, Y_LEVE, asta, filettato, fondi, foro, meno, quote, scatola
+from aria import A, ASSE_V, ATTACCHI, AV, BOCCA_ALTA, BOCCA_CENTRO, BOCCA_PIEDI, CASSA, CHIOCCIOLA, CONDOTTO, DENTRO, DX, FUORI, GIOCO, LINGUETTE, PERNO_ALTO, PERNO_M, PERNO_PIEDI, PERNO_R, PRESA_AB, RESISTENZA, SOGLIA, SPACCO, SU, SU_ATTACCHI, SX, T, VANO, VITI_RESISTENZA, VITI_RIPARO, VITI_SCATOLA, VITI_VENTOLA, Y_LEVE, asta, filettato, fondi, foro, meno, quote, scatola
 
 PERNO = 3.0         # raggio dei perni degli sportelli
 
@@ -46,6 +46,9 @@ def meta(destra):
         meno(corpo, [scatola(456.0, 500.0, -710.0, -647.0, 548.0, z1 + 12, 0)])
         for p, v in VITI_RIPARO:
             fondi(corpo, asta(p - SX * 2.65, p - SX * 14.0, 5.2, 24, 0.3))
+        # Borchie dove la traversa della plancia regge la scatola.
+        for y, z in ATTACCHI:
+            fondi(corpo, asta(A(s1 - 1.0, y, z), A(SU_ATTACCHI, y, z), 7.5, 32, 0.3))
     # Finestre: parabrezza sopra, bocchette e piedi dietro. Un collarino attorno a ognuna.
     a0, a1, b0, b1 = BOCCA_ALTA
     finestre = [scatola(s1 - 8, s1 + 10, a0, a1, b0, b1, 0)]
@@ -75,7 +78,7 @@ def meta(destra):
         meno(corpo, [filettato(p, v, "vite_riscaldatore") for p, v in VITI_SCATOLA + VITI_VENTOLA + VITI_RESISTENZA])
     else:
         meno(corpo, [scatola(200, 900, SPACCO - GIOCO, -300, 200, 700, 0)])
-        meno(corpo, [foro(p, v, quote("vite_riscaldatore")["diametro_filetto"] / 2 + 0.4, 8) for p, v in VITI_SCATOLA] + [filettato(p, v, "vite_riscaldatore") for p, v in VITI_RIPARO])
+        meno(corpo, [foro(p, v, quote("vite_riscaldatore")["diametro_filetto"] / 2 + 0.4, 8) for p, v in VITI_SCATOLA] + [filettato(p, v, "vite_riscaldatore") for p, v in VITI_RIPARO] + [filettato(A(SU_ATTACCHI + 2.6, y, z), SU, "vite_plancia") for y, z in ATTACCHI])
     return corpo
 
 

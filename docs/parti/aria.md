@@ -48,7 +48,7 @@ In tutto 57 quote da verificare. **Sagome delle scatole, percorsi e posizioni so
 - **Scatola del filtro** (manuale Fiat 1048A10): due viti dietro, presa d'aria sulla traversa davanti, tubo dei vapori d'olio, un gancio davanti a destra. La guida Autodoc fa coprire la farfalla dopo aver tolto il filtro: quindi la farfalla sta li' sotto.
 - **Radiatore**: massa 180 x 158 x 42 (altri 157, 159 o 160), tubi da 18 (altre marche 23 o 24), OE 77362540.
 - **Scatola del riscaldatore** (5020A24): radiatore che si sfila di lato coi due tubi in un pezzo solo, riparo con tre viti, spugna sulla paratia, sportello di miscela, due sportelli di distribuzione, ricircolo, tre cavi.
-- **Smontaggio** (5020A10): airbag, volante, plancia, traversa e porte anteriori. Un forum descrive il cambio del solo radiatore senza togliere tutta la plancia; viti del riparo da 10.
+- **Smontaggio** (5020A10): airbag, volante, plancia, traversa e porte anteriori. Su un forum della Panda c'e' chi cambia il solo radiatore allentando la plancia senza toglierla. **Corretto**: la discussione citata prima (viti del riparo da 10) riguarda la Fiat Marea, non la Panda; il dato e' stato tolto.
 - **Resistenza** (5020A44): connettore O30. **Manopole** (5020B22): ventola da 0 a 4.
 - **Ventola**: 122 mm e 180 W sono di un ricambio per 500 e Panda senza clima, ma la scheda cita la Panda 3: da confermare.
 - **Spurgo**: sul tubo vicino alla paratia, di plastica (FiatForum).
@@ -102,7 +102,7 @@ Solidi chiusi, misure e peso del filtro, massa del radiatore. **Nessun contatto 
 
 ## Non modellati
 
-Plancia e sua traversa, bocchette, condotti dei piedi, ingranaggio di distribuzione, griglia alla base del parabrezza, filtro abitacolo (non trovato per la versione senza clima), fissaggi della scatola, circuito elettrico della ventola nella vista Schema.
+Ingranaggio di distribuzione, griglia alla base del parabrezza, filtro abitacolo (non trovato per la versione senza clima). Plancia, condotti e circuito della ventola: `plancia.md`.
 
 ## Fonti
 
@@ -114,6 +114,5 @@ Plancia e sua traversa, bocchette, condotti dei piedi, ingranaggio di distribuzi
 - https://www.auto-doc.it/abakus/22306438
 - https://www.auto-doc.it/swag/10130524
 - https://www.auto-doc.it/birth/22292349
-- https://www.fiatforum.com/threads/replacing-heater-matrix-without-removing-dashboard.416331/
 - https://www.fiatforum.com/threads/cannot-bleed-coolant.486739/
 - https://fiatforum.com/threads/manual.482896

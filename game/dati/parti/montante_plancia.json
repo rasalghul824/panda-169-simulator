@@ -1,0 +1,27 @@
+{
+  "id": "montante_plancia",
+  "nome": "Montante, attacco della traversa",
+  "gruppo": "plancia",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "lamiera d'acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "larghezza": {"valore": 108.0, "unita": "mm", "stato": "stimato", "nota": "Solo un tratto: il montante vero continua."},
+    "altezza": {"valore": 320.0, "unita": "mm", "stato": "stimato", "nota": "Solo un tratto: il montante vero continua."}
+  },
+  "varianti": {
+    "sano": {"etichetta": "Sano", "modello": "res://modelli/montante_plancia_sano.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda i due dadi saldati.",
+    "azione": "Ispeziona",
+    "sano": {"esito": 0, "testo": "Tratto di scocca con due dadi saldati, solo ipotizzato. Se un dado gira a vuoto lo risalda un carrozziere"}
+  },
+  "mostra": [["Larghezza", "larghezza"], ["Altezza", "altezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {
+    "elearn_traversa": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753192"
+  }
+}

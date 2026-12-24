@@ -99,7 +99,12 @@ func _esegui() -> void:
 			["resistenza_ventola", Vector3.ZERO, 1], ["comandi_riscaldatore", Vector3.ZERO, 5], ["cavi_riscaldatore", Vector3.ZERO, 3], ["manicotto_riscaldamento", Vector3.ZERO, 1], ["manicotto_ritorno", Vector3.ZERO, 1],
 			["fascetta_riscaldamento", Vector3.ZERO, 1], ["vite_riscaldatore", Vector3(0, 18.5, 0), 1], ["vite_spurgo_riscaldamento", Vector3.ZERO, 1]]:
 		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
+	for m in [["rivestimento_plancia", Vector3(0, 1360, 0), 1], ["cornice_quadro", Vector3.ZERO, 1], ["cassetto_plancia", Vector3.ZERO, 2], ["vano_plancia", Vector3(0, 316, 0), 1], ["bocchetta_plancia", Vector3(90, 18, 90), 2], ["condotto_centrale", Vector3.ZERO, 1],
+			["condotto_laterale", Vector3.ZERO, 1], ["condotto_parabrezza", Vector3(0, 652, 0), 1], ["condotto_piedi", Vector3(0, 342, 0), 1], ["traversa_plancia", Vector3(0, 1450, 0), 1], ["montante_plancia", Vector3.ZERO, 1],
+			["vite_traversa_plancia", Vector3(0, 28, 0), 1], ["dado_piantone", Vector3(0, 8, 0), 1], ["vite_plancia", Vector3(0, 20.5, 0), 1]]:
+		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
 	_prova_aria()
+	_prova_plancia()
 	_prova_carrozzeria()
 	_prova_scocca()
 	_prova_alimentazione()
@@ -204,6 +209,7 @@ func _esegui() -> void:
 			["cavo_cofano", 1, "Fili rotti", "SUBITO"], ["griglia_ant", 1, "linguetta", "vibra"], ["paraurti_ant", 0, "sei sotto", "in avanti"], ["paraurti_ant", 1, "salda", "traversa"], ["vite_carrozzeria_m6", 0, "Sedici", "sbloccante"],
 			["vite_cerniera_m8", 0, "Otto", "pennarello"], ["vite_paraurti", 0, "T30", "Dieci"], ["vite_autofilettante", 0, "Quattordici", "Poca coppia"],
 			["filtro_aria", 0, "282 x 123", "sigla del motore"], ["filtro_aria", 1, "non si soffia", "fiacco"], ["scatola_filtro", 1, "polvere", "nastro"], ["coperchio_filtro", 1, "linguetta", "indietro"], ["gancio_filtro", 0, "due", "leva"], ["guarnizione_farfalla", 1, "polvere", "minimo"], ["vite_filtro_aria", 0, "Tre", "plastica"], ["manicotto_aria", 1, "calda", "potenza"], ["presa_aria", 0, "guadi", "foglie"], ["tubo_vapori_olio", 1, "paraoli", "condensa"], ["radiatore_riscaldamento", 1, "vetri unti", "tappeto"], ["tubi_riscaldamento", 1, "fare leva", "lungo"], ["riparo_tubi", 0, "tre viti", "radiatore"], ["guarnizione_paratia", 1, "acqua", "nuova"], ["mezza_scatola_dx", 0, "passeggero", "sportelli"], ["mezza_scatola_sx", 0, "guidatore", "plancia"], ["sportello_miscela", 1, "a vuoto", "cavo"], ["sportelli_aria", 0, "appannano", "ricircolo"], ["ventola_abitacolo", 1, "fusibile", "resistenza"], ["resistenza_ventola", 1, "SOLO alla velocità 4", "spina"], ["comandi_riscaldatore", 1, "a vuoto", "cavo"], ["cavi_riscaldatore", 1, "fermaglio", "sportello"], ["vite_riscaldatore", 0, "Dodici", "plastica"], ["manicotto_riscaldamento", 1, "scoppiare", "fascette"], ["manicotto_ritorno", 0, "intasato", "tiepido"], ["manicotto_ritorno", 1, "scarico", "Cambialo"], ["fascetta_riscaldamento", 0, "orecchio", "bordino"], ["vite_spurgo_riscaldamento", 0, "FREDDO", "bolle"], ["vite_spurgo_riscaldamento", 1, "spezza", "pinza"],
+			["traversa_plancia", 1, "Ruggine", "perdita"], ["rivestimento_plancia", 1, "Crepa", "vite"], ["bocchetta_plancia", 1, "difetto tipico", "bocchetta"], ["cassetto_plancia", 1, "maniglia", "gancio"], ["dado_piantone", 0, "Due", "sterzo"], ["vite_plancia", 0, "Otto", "contale"],
 			["vite_scocca_m6", 0, "Sei", "dado saldato"], ["vite_scocca_m8", 0, "Sette", "fascia"], ["vite_scocca_m10", 0, "Quattro", "puntoni"],
 			["vite_spina_disco_ant", 0, "guida", "allineati"], ["vite_disco_ant", 0, "bulloni", "Poca coppia"], ["raccordo_tubo_freno_ant", 1, "chiave per raccordi", "Sbloccante"]]:
 		_premi_vista(visore, caso[0])
@@ -233,7 +239,7 @@ func _esegui() -> void:
 	verifica("2,4 mm" in visore.esito.text and not visore.contenuto.ruota.visible, "tolta la ruota mostra la sporgenza del pistoncino")
 
 	# Viste di tutta l'auto: ogni passo porta la sua proprieta' al valore giusto e la camera torna indietro.
-	for v in ["sterzo", "impianto_freni", "comandi", "alimentazione", "scarico", "scocca", "carrozzeria", "aria", "raffreddamento"]:
+	for v in ["sterzo", "impianto_freni", "comandi", "alimentazione", "scarico", "scocca", "carrozzeria", "aria", "plancia", "raffreddamento"]:
 		_premi_vista(visore, v)
 		verifica(not visore.lati.visible and visore.cursore.visible == (v in ["sterzo", "raffreddamento", "alimentazione", "aria"]), v + ": nessun lato da scegliere")
 		for p in visore._passi():
@@ -997,6 +1003,46 @@ func _prova_aria() -> void:
 	verifica(Aria.PASSI.all(func(p): return fatti.count(p[1]) == 2) and fatti.size() == 32, "aria: ogni passo si fa e si disfa una volta")
 	verifica(e.voci.all(func(v): return v.nodo.visible and v.nodo.transform.is_equal_approx(prima[v.nome])), "aria: rimontata, ogni pezzo e' in sede")
 	e.free()
+
+
+## Plancia: aria a ogni uscita, cassetto e bocchette, smontaggio e ritorno. Stessi numeri di tests/plancia.py.
+func _prova_plancia() -> void:
+	for usato in [false, true]:
+		var e := Plancia.new()
+		root.add_child(e)
+		e.monta(usato)
+		e.set_process(false)
+		var prima := {}
+		for v in e.voci:
+			prima[v.nome] = v.nodo.transform
+			verifica(v.nodo.transform.origin.distance_to(v.sede.origin / 1000.0) < 1e-5 and v.nodo.visible, "plancia: %s in sede" % v.nome)
+		verifica(e.pezzi["condotto_laterale sinistro plastica"].transform.basis.determinant() < 0.0, "plancia: il condotto sinistro e' specchiato")
+		var arrivi := func() -> int:
+			var fini := {}
+			for i in 12:
+				fini[e.strada(i)[-1]] = true
+			return fini.size()
+		verifica(e.uscita() == "bocchette" and arrivi.call() == 6, "plancia: aria a quattro bocchette e due diffusori")
+		e.direzione = 1.0
+		verifica(e.uscita() == "piedi" and arrivi.call() == 2, "plancia: aria ai due lati della leva")
+		e.direzione = 2.0
+		verifica(e.uscita() == "parabrezza" and arrivi.call() == 5, "plancia: aria lungo tutta la fessura")
+		e.direzione = 0.0
+		var bordo := Vector3(-636.0, -200.0, 626.0)
+		e.cassetto_aperto = 1.0
+		var aperto: Vector3 = e.moto("cassetto_plancia sportello", Transform3D()) * bordo
+		verifica(absf(aperto.z - 735.3) < 1.0 and aperto.x > -536.0, "plancia: cassetto aperto, il bordo arriva a z %.1f, su %.1f" % [aperto.z, -aperto.x])
+		e.cassetto_aperto = 0.0
+		var fatti := []
+		for p in Plancia.PASSI:
+			if Plancia.MOSSE.has(p[1]):
+				e.set(p[1], p[2])
+				fatti.append(p[1])
+				if p[1] == "traversa_tolta" and p[2] == 1.0:
+					verifica(e.voci.all(func(v): return v.nodo.visible == (v.id in ["montante_plancia", "mezza_scatola_dx", "mezza_scatola_sx", "tubi_riscaldamento", "riparo_tubi", "ventola_abitacolo", "resistenza_ventola"])), "plancia: smontata, restano montanti e riscaldatore")
+		verifica(Plancia.MOSSE.keys().all(func(k): return fatti.count(k) == 2), "plancia: ogni passo si smonta e si rimonta una volta")
+		verifica(e.voci.all(func(v): return v.nodo.visible and v.nodo.transform.is_equal_approx(prima[v.nome])), "plancia: rimontata, ogni pezzo e' in sede")
+		e.free()
 
 
 ## Carrozzeria: serratura, sicura, asta, smontaggio e ritorno. Stessi numeri di tests/test_carrozzeria.py.

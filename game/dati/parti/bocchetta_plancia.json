@@ -1,0 +1,31 @@
+{
+  "id": "bocchetta_plancia",
+  "nome": "Bocchetta dell'aria",
+  "gruppo": "plancia",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 4,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "polipropilene", "densita_kg_m3": 910},
+  "quote": {
+    "diametro": {"valore": 90.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "rotazione": {"valore": 360.0, "unita": "gradi", "stato": "da_confermare", "nota": "Un ricambio stampato in 3D per la 169 gira di 360 gradi; l'originale e' da provare."}
+  },
+  "varianti": {
+    "buona": {"etichetta": "Buona", "modello": "res://modelli/bocchetta_plancia_buona.glb"},
+    "rotta": {"etichetta": "Alette rotte", "modello": "res://modelli/bocchetta_plancia_rotta.glb"}
+  },
+  "ispezione": {
+    "invito": "Girala con un dito.",
+    "azione": "Ispeziona",
+    "buona": {"esito": 0, "testo": "Due al centro e due ai lati, uguali: un ricambista vende lo stesso pezzo per tutte e quattro. Gira tutta e orienta l'aria. Esce verso di te con una spatola di plastica"},
+    "rotta": {"esito": 1, "testo": "Alette spezzate: è il difetto tipico. L'aria esce ma non si orienta. Si cambia la bocchetta, non la plancia"}
+  },
+  "mostra": [["Diametro", "diametro"], ["Rotazione", "rotazione"]],
+  "serraggi": {},
+  "montaggio": {"origine": "faccia della plancia, asse della bocchetta", "asse_godot": "+Y verso chi guida"},
+  "fonti": {
+    "bocchette_tonde": "https://www.thingiverse.com/thing:5674115",
+    "bocchette_uguali": "https://picclick.it/Bocchette-bocchetta-aria-centrale-laterale-FIAT-Panda-169-395838302981.html",
+    "libretto": "https://aftersales.fiat.com/eLumData/IT/00/169_PANDA/00_169_PANDA_603.81.058_IT_01_03.06_L_LG/00_169_PANDA_603.81.058_IT_01_03.06_L_LG.pdf"
+  }
+}

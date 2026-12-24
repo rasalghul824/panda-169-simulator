@@ -1,0 +1,29 @@
+{
+  "id": "dado_piantone",
+  "nome": "Dado del piantone",
+  "gruppo": "plancia",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio zincato", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_filetto": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "stimato", "nota": "Passo usuale per questo diametro. Da misurare."},
+    "altezza": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "chiave": {"valore": 13.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/dado_piantone_nuovo.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda filetto e spigoli.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Due, davanti, sui prigionieri della traversa: allentati reggono ancora il piantone mentre togli le viti dietro. Coppia dal manuale d'officina: qui c'è lo sterzo"}
+  },
+  "mostra": [["Filetto", "diametro_filetto"], ["Altezza", "altezza"], ["Chiave", "chiave"]],
+  "serraggi": {},
+  "montaggio": {"origine": "faccia d'appoggio", "asse_godot": "dado verso -Y"},
+  "fonti": {
+    "elearn_traversa_bis": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753193"
+  }
+}

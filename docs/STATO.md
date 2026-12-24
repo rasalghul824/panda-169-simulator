@@ -167,9 +167,9 @@ Scheda unica: `docs/parti/alimentazione.md`. In tutto 61 quote da verificare.
 | Batteria, morsetti, cavi grossi, centralina fusibili, 35 fusibili e 8 relè | Fatto: 11 schede |
 | Centraline, quadro, chiave, devioguida, luci, clacson, tergi, lavavetri | Fatto: 11 schede |
 | Sensori e interruttori | Fatto: 10 schede, avvitati in fori veri |
-| Quattro cablaggi con 48 connettori | Fatto: 4 schede, percorsi calcolati senza contatti |
-| Vista "Elettrico" | Fatto: sei circuiti da seguire, smontaggio, 22 passi |
-| Vista "Schema" | Fatto: schema calcolato, tester, 15 guasti da trovare |
+| Quattro cablaggi con 51 connettori | Fatto: 4 schede, percorsi calcolati senza contatti |
+| Vista "Elettrico" | Fatto: sette circuiti da seguire, smontaggio, 23 passi |
+| Vista "Schema" | Fatto: schema calcolato, tester, sette tavole (anche la ventola dell'abitacolo), 19 guasti da trovare |
 
 Scheda unica: `docs/parti/elettrico.md`. In tutto 98 quote da verificare. Pompa, valvola dei vapori e interruttore inerziale sono quelli del gruppo Benzina: i cavi arrivano li'.
 
@@ -210,7 +210,20 @@ Scheda unica: `docs/parti/carrozzeria.md`. In tutto 48 quote da verificare. Nume
 
 Scheda unica: `docs/parti/aria.md`. In tutto 57 quote da verificare. Filtro e radiatore di catalogo, disposizione dai disegni Fiat, sagome ipotizzate.
 **Corpo farfallato raddrizzato**: ora sta in piedi sul polmone, sotto la scatola del filtro. Cavi elettrici ristesi.
-**Prossimo: plancia** (traversa, bocchette, condotti) e circuito della ventola nella vista Schema.
+
+## Gruppo 17: plancia
+
+| Componente | Stato |
+|---|---|
+| Rivestimento, cornice del quadro, cassetto, vano centrale | Fatto: 4 schede |
+| Quattro bocchette, condotti di parabrezza, centro, lati e piedi | Fatto: 5 schede |
+| Traversa con le staffe di piantone, riscaldatore e body computer; attacchi ai montanti | Fatto: 2 schede |
+| Viti e dadi | Fatto: 3 schede |
+| Circuito della ventola nella vista "Schema" | Fatto: F08, T08, ventola, resistenza, selettore, massa; 4 guasti |
+| Vista "Plancia" | Fatto: aria in trasparenza, cassetto, bocchette; 33 passi |
+
+Scheda unica: `docs/parti/plancia.md`. In tutto 42 quote, tutte da verificare: online nessuna misura.
+**Prossimo**: rifare `tubo_acqua` e `manicotto_ritorno` (vedi Ritorno del riscaldamento), poi sedili e resto degli interni.
 
 ## Lato
 
@@ -225,17 +238,23 @@ Interni, resto della carrozzeria, diagnosi completa.
 
 ## Questioni aperte
 
-- **Risposte dell'utente**: il 24 dicembre e' arrivato un messaggio con i campi lasciati vuoti ("___"): poli della batteria, dadi della flangia di scarico, vaschetta, viti del paraurti in alto. Restano tutte da chiedere.
-- **Ritorno del riscaldamento**: 1,04 m sopra lo scarico, quasi certamente sbagliato: il ricambio pesa 70 g, poco piu' di 20 cm. Il tubo di ferro vero probabilmente prosegue verso il cambio. Guardare dove va il secondo tubo della paratia, poi rifare `tubo_acqua` e `manicotto_ritorno`.
+- **Le cinque domande sull'auto**: il 24 dicembre l'utente ha chiesto di cercare online invece di chiedere a lui. Non chiederle piu'; ecco cosa si e' trovato. Nessun modello e' stato cambiato.
+  - **Poli della batteria**: le batterie in vendita per la 1.2 60 CV hanno tutte il piu' a destra guardandola coi poli verso di se' (baterias.com). Il modello e' cosi'. Verso che lato dell'auto guardino i poli: non trovato.
+  - **Vaschetta**: esistono tutte e due, anche con lo stesso motore 188A4.000: attaccata al radiatore oppure separata, accanto al duomo dell'ammortizzatore lato passeggero (ilpuntomanutenzione.it, discussione 9201, letta solo in anteprima). Qui e' separata ma a SINISTRA: se e' separata, il posto giusto sembra a destra.
+  - **Dadi della flangia di scarico**: M10 anche su un forum, ma per la 100 HP; il manuale della 1.2 dice M10x1,25 a 40 Nm. Quindi M8 del modello e' probabilmente sbagliato. Quanti sono e che chiave: non trovato.
+  - **Viti del paraurti in alto**: 3, sotto la griglia, secondo una guida per la 2003-2012 (remont-bampera.com); anche nel disegno Fiat se ne vedono 3. Nel modello sono 4. La stessa guida ne conta 4 sotto, il disegno Fiat 6.
+  - **Secondo tubo della paratia**: a un tubo di ferro che passa dietro il collettore di scarico e si infila dietro la pompa dell'acqua (fiatforum.com, discussione 441740: Panda successiva e 1.1, motore della stessa famiglia). Due viti da 10.
+- **Ritorno del riscaldamento**: 1,04 m di gomma sopra lo scarico, quasi certamente sbagliato: il ricambio pesa 70 g, poco piu' di 20 cm. La fonte qui sopra lo conferma: quasi tutta la strada la fa il tubo di ferro. Da rifare `tubo_acqua` e `manicotto_ritorno`: percorso esatto e lunghezza ancora da trovare.
+- **Profondita' della plancia**: dietro i comandi ci sono 5 cm, una radio ne chiede 16. Riscaldatore troppo indietro o plancia troppo avanti: misurare la distanza tra paratia e faccia della plancia.
 - **Serbatoio**: forma e misure ricavate da capacita', altezza della pompa e spazio libero, nessuna misura di catalogo. Fotografarlo da sotto. Percorsi, bocchettone e filtro a carboni stimati: elenco in `docs/parti/alimentazione.md`.
 - **Tubo freno posteriore destro**: spostato davanti al serbatoio, prima lo attraversava. Percorso da controllare.
 - **Scarico e serbatoio**: lo scarico passa sotto e risale in un incavo del serbatoio, a 12 mm. Spostando uno va controllato l'altro (`test_scarico` in `tests/test_alimentazione.py`).
 - **Cavi del freno a mano**: passano sotto il serbatoio, a 4 mm. Se sull'auto passano di lato, rifare `cavo` in `blender/freni.py`.
 - Coppie di serbatoio (35 Nm) e ghiera (60 Nm): sono della 500L.
-- **Batteria: risolto**, sta a sinistra, lato guidatore (visto sull'auto). E' modellata sopra il cambio. Il libretto la dava a destra. **Fusibili davanti alla batteria: visto sull'auto**, come nel modello. **Da guardare ancora** (chiesto il 24 dicembre, risposta non ancora arrivata; online nessuna foto che lo dica per la 1.2): da che parte sono i poli (nel modello guardano avanti, col piu' verso il lato guida), dove passano i due tubi freno tra pompa e ABS (ora le girano attorno). Indizio nel disegno Fiat 1048A10: un morsetto coi cavi nell'angolo verso motore e paratia; non si legge quale.
+- **Batteria: risolto**, sta a sinistra, lato guidatore (visto sull'auto). E' modellata sopra il cambio. Il libretto la dava a destra. **Fusibili davanti alla batteria: visto sull'auto**, come nel modello. **Da guardare ancora** (vedi 'Le cinque domande'; online nessuna foto che lo dica per la 1.2): da che parte sono i poli (nel modello guardano avanti, col piu' verso il lato guida), dove passano i due tubi freno tra pompa e ABS (ora le girano attorno). Indizio nel disegno Fiat 1048A10: un morsetto coi cavi nell'angolo verso motore e paratia; non si legge quale.
 - **Sonda lambda a valle**: messa sul tubo d'uscita del catalizzatore, prima della flangia. Il manuale Fiat la chiama "sul catalizzatore - 2" e non la nomina smontando il tubo centrale. Punto, inclinazione e posto della spina sono stimati. Cavo di catalogo da 210 mm, ma altri ricambi vanno da 200 a 480.
-- **Flangia del catalizzatore**: la pagina Fiat 2752513 parla di un dado M10x1,25 a 40 Nm; qui ci sono tre M8 a 25 Nm. Riletta due volte: nomina un dado solo. Chiesto all'utente il 24 dicembre, risposta non ancora arrivata: il modello non e' stato cambiato. Guardare quanti sono e che chiave prendono, poi correggere.
-- **Vaschetta**: qui e' separata, ma molte 1.2 l'hanno attaccata al radiatore. Guardare per prima cosa: chiesto il 24 dicembre, risposta non ancora arrivata. Indizio: nel disegno Fiat 1048A10 si vede un tappo rotondo davanti a destra, accanto alla traversa. Un proprietario di una 169 su FiatForum la mostra di fianco al radiatore (https://www.fiatforum.com/threads/oil-cap.489678/post-4614278). Posizioni, soglie della ventola e tubo di ferro sono stimati: elenco in `docs/parti/raffreddamento.md`.
+- **Flangia del catalizzatore**: la pagina Fiat 2752513 parla di un dado M10x1,25 a 40 Nm; qui ci sono tre M8 a 25 Nm. Riletta due volte: nomina un dado solo. vedi 'Le cinque domande': il modello non e' stato cambiato. Guardare quanti sono e che chiave prendono, poi correggere.
+- **Vaschetta**: qui e' separata, ma molte 1.2 l'hanno attaccata al radiatore. Guardare per prima cosa: vedi 'Le cinque domande'. Indizio: nel disegno Fiat 1048A10 si vede un tappo rotondo davanti a destra, accanto alla traversa. Un proprietario di una 169 su FiatForum la mostra di fianco al radiatore (https://www.fiatforum.com/threads/oil-cap.489678/post-4614278). Posizioni, soglie della ventola e tubo di ferro sono stimati: elenco in `docs/parti/raffreddamento.md`.
 - **Carrozzeria**: superfici ipotizzate; servono foto di fronte e di fianco. Viti del paraurti in alto (3 o 4), viti e dadi del passaruota, lato dell'asta, sbalzo anteriore (700). I fari sono ancora squadrati e lasciano un vuoto sopra: rifarli con le foto. Elenco in `docs/parti/carrozzeria.md`.
 - **Scocca**: sagome di traverse, puntoni, supporto batteria e pianale tutte ipotizzate. Coppia delle M8 della traversa superiore: 24 o 40 Nm secondo la pagina del manuale Fiat. Elenco in `docs/parti/scocca.md`.
 - **Litri dell'impianto di raffreddamento**: qui 4,5 (forum), il manuale Fiat (2752378) dice 6,5. Controllare a quale versione si riferisce, poi correggere `liquido_impianto`.
@@ -338,6 +357,14 @@ Il freno posteriore e' a tamburo.
 - Proprieta': `miscela` 0-1, `direzione` 0 bocchette, 1 piedi, 2 parabrezza, `velocita` 0-4, `ricircolo` 0-1.
 - Fa parte di `vicini()` in `tests/elettrico.py`. Dopo aver cambiato `motore.py` rigenerare ANCHE `corpo_farfallato`, i sensori e `elettrico.json`.
 - Prove veloci: `pytest tests/test_aria.py` (20 secondi) e `solo_aria.gd` (un minuto).
+
+## Come e' fatta la plancia
+
+- Coordinate dell'auto. `blender/plancia.py` scrive `game/dati/plancia.json`; `Plancia` (plancia.gd) e `tests/plancia.py`: stessi conti, cambiarli insieme.
+- Dipende da `aria.py` (bocche della scatola, `ATTACCHI`), dal piantone e dal body computer: spostandoli rigenerare anche `traversa_plancia` e i condotti.
+- Proprieta': `velocita` 0-4, `direzione` 0 bocchette, 1 piedi, 2 parabrezza, `cassetto_aperto`, `bocchette_girate`.
+- Fa parte di `vicini()` in `tests/elettrico.py`.
+- Prove veloci: `pytest tests/test_plancia.py` (15 secondi) e `solo_plancia.gd` (40 secondi).
 
 ## Come sono fatti i comandi
 

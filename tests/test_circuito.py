@@ -31,7 +31,7 @@ def test_avviamento_e_ricarica():
 
 def test_ogni_comando_accende_il_suo():
     for comando, valore, elemento in (("luci", 2, "LDa"), ("luci", 3, "LDb"), ("luci", 1, "PD"), ("freno", 1, "SD"), ("retro", 1, "RD"), ("clacson", 1, "N30"), ("tergi", 1, "N50a"), ("tergi", 2, "N50b"), ("lava", 1, "N52"),
-                                      ("lunotto", 1, "O30"), ("motore_caldo", 1, "N12a"), ("motore_caldo", 2, "N12b"), ("sterzo", 1, "M86s")):
+                                      ("lunotto", 1, "LUN"), ("motore_caldo", 1, "N12a"), ("motore_caldo", 2, "N12b"), ("sterzo", 1, "M86s"), ("ventola", 1, "N85"), ("ventola", 4, "N85")):
         c = motore_acceso()
         prima = c.corrente(elemento)
         assert abs(prima) < 0.05 and c.comanda(**{comando: valore}).corrente(elemento) > 0.3, elemento
@@ -39,7 +39,7 @@ def test_ogni_comando_accende_il_suo():
 
 
 def test_tutto_acceso_non_brucia_niente():
-    c = motore_acceso().comanda(luci=3, freno=1, retro=1, clacson=1, tergi=2, lava=1, lunotto=1, motore_caldo=2, sterzo=1)
+    c = motore_acceso().comanda(luci=3, freno=1, retro=1, clacson=1, tergi=2, lava=1, lunotto=1, motore_caldo=2, sterzo=1, ventola=4)
     assert c.bruciati == set() and c.v("30", "31") > 12
     for i, d in c.e.items():
         if d["tipo"] == "fusibile":
@@ -88,7 +88,7 @@ def test_massa_del_fanale():
     assert sano.luce("PD") < 1e-3 and sano.v("rd", "31") < 0.1
 
 
-@pytest.mark.parametrize("g,comando,f", [("corto_clacson", {"clacson": 1}, "F10"), ("tergi_bloccato", {"tergi": 1}, "F43")])
+@pytest.mark.parametrize("g,comando,f", [("corto_clacson", {"clacson": 1}, "F10"), ("tergi_bloccato", {"tergi": 1}, "F43"), ("ventola_bloccata", {"ventola": 4}, "F08")])
 def test_il_fusibile_ribrucia(g, comando, f):
     c = Circuito(g).comanda(chiave=1)
     assert c.bruciati == set()
@@ -96,6 +96,22 @@ def test_il_fusibile_ribrucia(g, comando, f):
     assert c.bruciati == {f}
     c.cambia_fusibili()
     assert c.bruciati == {f}, "la causa c'e' ancora"
+
+
+def test_ventola_abitacolo():
+    """Quattro velocita' crescenti, ferma in AVV e a chiave tolta; ogni guasto si riconosce col tester."""
+    c = motore_acceso()
+    a = [c.comanda(ventola=k).corrente("N85") for k in range(5)]
+    assert abs(a[0]) < 0.01 and all(q > p + 2 for p, q in zip(a, a[1:])) and 12 < a[4] < 20
+    assert abs(c.corrente("O30t")) < 0.01, "alla 4 la resistenza non lavora"
+    assert abs(c.comanda(chiave=0).corrente("N85")) < 0.01
+    assert abs(Circuito("fusibile_pompa").comanda(ventola=4, chiave=2).corrente("N85")) < 0.01, "in AVV T08 si apre"
+    c = Circuito("termofusibile").comanda(chiave=1, ventola=1)
+    assert abs(c.corrente("N85")) < 0.01 and c.v("q3", "31") > 12 and c.v("q4", "31") < 0.1 and c.comanda(ventola=4).corrente("N85") > 12
+    c = Circuito("massa_ventola").comanda(chiave=1, ventola=4)
+    assert c.v("31C", "31") > 5 and 5 < c.corrente("N85") < 9 and c.v("q2", "31") > 11.5
+    c = Circuito("rele_ventola").comanda(chiave=1, ventola=4)
+    assert c.v("q1", "31") > 12 and c.v("q2", "31") < 0.1 and c.v("q8", "31") > 12
 
 
 def test_testi():

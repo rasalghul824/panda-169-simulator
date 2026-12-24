@@ -113,6 +113,8 @@ FUORI = (-533.0, -493.0, 600.0, 676.0)                  # y, su: finestra verso 
 DENTRO = (-533.0, -493.0, 342.0, 418.0)                 # y, z: finestra del ricircolo
 Y_VENTOLA = (-481.0, -481.0 + QV["altezza"])
 Y_FLANGIA_V = CHIOCCIOLA[2] + GIOCO
+ATTACCHI = [(-700.0, 474.0), (-630.0, 474.0)]             # y, z delle due borchie per la traversa della plancia (blender/plancia.py)
+SU_ATTACCHI = 714.0                                     # loro faccia alta
 RESISTENZA = A(432.0, CHIOCCIOLA[2], 398.0)
 _lunga = quote("vite_riscaldatore")["lunghezza"]
 LINGUETTE = [(697.0, 385.0), (697.0, 492.0), (358.0, 385.0), (358.0, 530.0), (592.0, 567.0)]       # (su, z) sul bordo dello spacco
@@ -125,6 +127,7 @@ PANNELLO = (512.0, 588.0, -768.0, -588.0, 600.0, 605.0)
 SU_MANOPOLE = 543.0
 MANOPOLE = {"manopola_temperatura": -738.0, "manopola_ventola": M, "manopola_aria": -618.0}
 GIRO_MANOPOLE = {"manopola_temperatura": 240.0, "manopola_ventola": 180.0, "manopola_aria": 180.0}
+SELETTORE = (512.0, -608.0)                             # su della faccia bassa, y: spina H80
 CURSORE = (577.0, -700.0, 34.0)                         # su, y iniziale, corsa
 
 

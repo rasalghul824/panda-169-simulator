@@ -1,0 +1,27 @@
+{
+  "id": "vano_plancia",
+  "nome": "Vano centrale superiore",
+  "gruppo": "plancia",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "polipropilene", "densita_kg_m3": 910},
+  "quote": {
+    "larghezza": {"valore": 316.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "altezza": {"valore": 24.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "buono": {"etichetta": "Buono", "modello": "res://modelli/vano_plancia_buono.glb"}
+  },
+  "ispezione": {
+    "invito": "Prova a sollevarlo.",
+    "azione": "Ispeziona",
+    "buono": {"esito": 0, "testo": "Il portaoggetti in cima alla plancia. Si solleva: sotto, in questo modello, ci sono due viti. Se la plancia non viene, una vite è rimasta"}
+  },
+  "mostra": [["Larghezza", "larghezza"], ["Altezza", "altezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {
+    "elearn_plancia": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753179"
+  }
+}

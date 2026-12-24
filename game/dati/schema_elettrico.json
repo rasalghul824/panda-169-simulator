@@ -1,7 +1,7 @@
 {
-"nota": "Schema elettrico calcolabile, scritto a mano. Un ramo e' una fila: nodo, elemento, nodo, elemento... Nodi: 0 = polo negativo, 30 = batteria, 15 = sotto chiave, 31 = scocca, 31M = motore, 31E = massa centralina motore, 31R = massa dietro, 30P = plancia. Lo risolvono game/script/circuito.gd e tests/circuito.py.",
+"nota": "Schema elettrico calcolabile, scritto a mano. Un ramo e' una fila: nodo, elemento, nodo, elemento... Nodi: 0 = polo negativo, 30 = batteria, 15 = sotto chiave, 31 = scocca, 31M = motore, 31E = massa centralina motore, 31R = massa dietro, 30P = plancia, 31C = massa del riscaldamento. Lo risolvono game/script/circuito.gd e tests/circuito.py.",
 "attendibilita": "Codici, fusibili, rele' e percorsi principali: manuale Fiat e libretto; iniezione anche dalla Lancia Ypsilon con lo stesso motore. Resistenze e potenze non delle lampade: stimate. Le masse di fari e fanali e i comandi del body computer sono semplificati.",
-"fonti": {"elearn_e5010": "http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753536", "elearn_e5030": "https://4cardata.info/elearn/169/2/2009000/2000901/2001393/169002432", "elearn_fusibili": "https://4cardata.info/elearn/169/2/2009000/2000900/2001390/2750957", "ypsilon": "https://portal-diagnostov.com/en/2022/01/13/7507059-lancia-ypsilon-1-2-8v-petrol-engine-electronic-management-wiring-diagr/"},
+"fonti": {"elearn_e5010": "http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753536", "elearn_e5030": "https://4cardata.info/elearn/169/2/2009000/2000901/2001393/169002432", "elearn_fusibili": "https://4cardata.info/elearn/169/2/2009000/2000900/2001390/2750957", "ventola_abitacolo": "https://portal-diagnostov.com/7475363-fiat-panda-1-2-8v-heater-wiring-diagram-location-components-operationa", "ventola_resistenza": "https://www.fiatforum.com/threads/how-to-change-heater-control-resistor.504216", "ypsilon": "https://portal-diagnostov.com/en/2022/01/13/7507059-lancia-ypsilon-1-2-8v-petrol-engine-electronic-management-wiring-diagr/"},
 "elementi": {
   "A1": {"nome": "Batteria", "tipo": "batteria", "pezzo": "batteria", "volt": 12.65, "r": 0.008, "r_carica": 0.07},
   "MP": {"nome": "Morsetto positivo", "tipo": "filo", "pezzo": "morsetto_positivo", "r": 0.0003},
@@ -14,6 +14,7 @@
   "F05": {"nome": "Fusibile F05: servosterzo", "tipo": "fusibile", "pezzo": "fusibile F05", "ampere": 60},
   "F06": {"nome": "Fusibile F06: ventola radiatore, lenta", "tipo": "fusibile", "pezzo": "fusibile F06", "ampere": 30},
   "F07": {"nome": "Fusibile F07: ventola radiatore, veloce", "tipo": "fusibile", "pezzo": "fusibile F07", "ampere": 40},
+  "F08": {"nome": "Fusibile F08: ventola abitacolo", "tipo": "fusibile", "pezzo": "fusibile F08", "ampere": 30},
   "F10": {"nome": "Fusibile F10: clacson", "tipo": "fusibile", "pezzo": "fusibile F10", "ampere": 15},
   "F11": {"nome": "Fusibile F11: lambda e vapori", "tipo": "fusibile", "pezzo": "fusibile F11", "ampere": 15},
   "F12": {"nome": "Fusibile F12: anabbagliante destro", "tipo": "fusibile", "pezzo": "fusibile F12", "ampere": 10},
@@ -95,7 +96,7 @@
   "M1la": {"nome": "Body computer: lavavetri", "tipo": "pilotato", "pezzo": "body_computer", "se": [["e1", "31", 6]], "quando": {"lava": [1]}},
   "N52": {"nome": "Pompa lavavetri", "tipo": "carico", "pezzo": "pompa_lavavetri", "watt": 30},
   "M1lu": {"nome": "Body computer: lunotto termico", "tipo": "pilotato", "pezzo": "body_computer", "se": [["e1", "31", 6]], "quando": {"lunotto": [1]}},
-  "O30": {"nome": "Lunotto termico", "tipo": "carico", "watt": 150},
+  "LUN": {"nome": "Lunotto termico", "tipo": "carico", "watt": 150},
   "T06b": {"nome": "Relè T06, bobina", "tipo": "carico", "pezzo": "rele T06", "ohm": 90},
   "T06": {"nome": "Relè T06: ventola lenta, contatto", "tipo": "rele", "pezzo": "rele T06", "bobina": "T06b", "r": 0.003},
   "M10f": {"nome": "Centralina motore: comando di T06", "tipo": "pilotato", "pezzo": "centralina_motore", "se": [["m18", "31E", 6], ["m16", "31E", 6]], "quando": {"motore_caldo": [1]}},
@@ -107,7 +108,20 @@
   "M50": {"nome": "Centralina ABS", "tipo": "carico", "pezzo": "centralina_abs", "watt": 10},
   "M86": {"nome": "Servosterzo a riposo", "tipo": "carico", "pezzo": "piantone_sterzo", "watt": 15},
   "M86s": {"nome": "Servosterzo sotto sforzo", "tipo": "carico", "pezzo": "piantone_sterzo", "watt": 420},
-  "M86c": {"nome": "Servosterzo: comando", "tipo": "pilotato", "pezzo": "piantone_sterzo", "acceso": true, "quando": {"sterzo": [1]}}
+  "M86c": {"nome": "Servosterzo: comando", "tipo": "pilotato", "pezzo": "piantone_sterzo", "acceso": true, "quando": {"sterzo": [1]}},
+  "M1ve": {"nome": "Body computer: comando di T08, spento in AVV", "tipo": "pilotato", "pezzo": "body_computer", "se": [["e1", "31", 6]], "quando": {"chiave": [1]}},
+  "T08b": {"nome": "Relè T08, bobina", "tipo": "carico", "pezzo": "rele T08", "ohm": 90},
+  "T08": {"nome": "Relè T08: ventola abitacolo, contatto", "tipo": "rele", "pezzo": "rele T08", "bobina": "T08b", "r": 0.003},
+  "N85": {"nome": "Ventola dell'abitacolo", "tipo": "carico", "pezzo": "ventola_abitacolo", "ohm": 0.8},
+  "O30t": {"nome": "Resistenza della ventola: termofusibile", "tipo": "filo", "pezzo": "resistenza_ventola", "r": 0.01},
+  "O30a": {"nome": "Resistenza della ventola, primo tratto", "tipo": "carico", "pezzo": "resistenza_ventola", "ohm": 0.45},
+  "O30b": {"nome": "Resistenza della ventola, secondo tratto", "tipo": "carico", "pezzo": "resistenza_ventola", "ohm": 0.75},
+  "O30c": {"nome": "Resistenza della ventola, terzo tratto", "tipo": "carico", "pezzo": "resistenza_ventola", "ohm": 1.5},
+  "H80q": {"nome": "Manopola della ventola, velocità 4: massa diretta", "tipo": "interruttore", "pezzo": "comandi_riscaldatore", "quando": {"ventola": [4]}},
+  "H80t": {"nome": "Manopola della ventola, velocità 3", "tipo": "interruttore", "pezzo": "comandi_riscaldatore", "quando": {"ventola": [3]}},
+  "H80d": {"nome": "Manopola della ventola, velocità 2", "tipo": "interruttore", "pezzo": "comandi_riscaldatore", "quando": {"ventola": [2]}},
+  "H80u": {"nome": "Manopola della ventola, velocità 1", "tipo": "interruttore", "pezzo": "comandi_riscaldatore", "quando": {"ventola": [1]}},
+  "C16": {"nome": "Massa del riscaldamento (C16)", "tipo": "filo", "pezzo": "cablaggio_plancia", "r": 0.004}
 },
 "tavole": [
   {"id": "avviamento", "codice": "E5010", "nome": "Avviamento e ricarica", "breve": "Avviamento", "testo": "La chiave manda corrente piccola all'elettromagnete, che chiude il contatto grande: quasi 200 ampere dalla batteria al motorino. A motore acceso la corrente fa la strada al contrario, dall'alternatore alla batteria, passando dal motorino.",
@@ -170,7 +184,7 @@
     "30P F43 w0 M1t1 w1 N50a 31",
     "w0 M1t2 w2 N50b 31",
     "30P F53 w5 M1la w6 N52 31",
-    "30P F40 u1 M1lu u2 O30 31"
+    "30P F40 u1 M1lu u2 LUN 31"
    ]},
   {"id": "grandi", "codice": "E5020", "nome": "Ventola, ABS e servosterzo", "breve": "Grandi consumi", "testo": "I grandi consumatori hanno il loro fusibile maxi. Il servosterzo da solo può chiedere più corrente di tutti i fari insieme: con la batteria debole è il primo a dare spie.",
    "cablaggi": {"cablaggio_anteriore": ["N12", "M50", "K70 dx", "K70 sx"], "cablaggio_plancia": ["M86"], "cablaggio_posteriore": ["K72 dx", "K72 sx"]},
@@ -182,6 +196,15 @@
     "30 F04 a4 M50 31",
     "30 F05 a5 M86 31",
     "a5 M86s a6 M86c 31"
+   ]},
+  {"id": "ventola", "codice": "", "nome": "Ventola dell'abitacolo", "breve": "Ventola int.", "testo": "Il positivo arriva sempre: la manopola comanda la MASSA. Alla 4 la massa è diretta, alla 1, 2 e 3 passa dalla resistenza e dal suo termofusibile. T08 è chiuso in MAR e si apre in AVV, per lasciare tutta la corrente al motorino.",
+   "cablaggi": {"cablaggio_plancia": ["N85", "O30", "H80", "massa C16", "B1 Y"]},
+   "rami": [
+    "30 F08 q1 T08 q2 N85 q3 H80q 31C C16 31",
+    "q3 O30t q4 O30a q5 H80t 31C",
+    "q5 O30b q6 H80d 31C",
+    "q6 O30c q7 H80u 31C",
+    "15 M1ve q8 T08b 31"
    ]}
 ],
 "comandi": [
@@ -194,7 +217,8 @@
   {"id": "lava", "nome": "Lavavetri", "valori": ["no", "acceso"]},
   {"id": "lunotto", "nome": "Lunotto", "valori": ["spento", "acceso"]},
   {"id": "motore_caldo", "nome": "Temperatura motore", "valori": ["normale", "alta", "molto alta"]},
-  {"id": "sterzo", "nome": "Volante", "valori": ["fermo", "in manovra"]}
+  {"id": "sterzo", "nome": "Volante", "valori": ["fermo", "in manovra"]},
+  {"id": "ventola", "nome": "Ventola abitacolo", "valori": ["0", "1", "2", "3", "4"]}
 ],
 "guasti": [
   {"id": "batteria_scarica", "colpevole": "A1", "effetto": {"volt": 11.4, "r": 0.07, "r_carica": 0.07}, "sintomo": "Giro la chiave: clic, spie fioche, il motorino non gira.", "spiegazione": "Batteria scarica: a riposo sotto i 12 volt, e in AVV crolla ancora. Ricaricala, poi cerca perché si è scaricata."},
@@ -211,6 +235,10 @@
   {"id": "massa_fanale", "colpevole": "GRD", "effetto": {"r": 1000000000.0}, "sintomo": "Freno, e dietro a destra le luci si accendono fioche e tutte sbagliate.", "spiegazione": "Massa del fanale destro ossidata. Lo stop cerca un'altra strada attraverso la lampada di posizione: tra il fanale e la scocca misuri volt che non dovrebbero esserci."},
   {"id": "rele_clacson", "colpevole": "T03", "effetto": {"r": 1000000000.0}, "sintomo": "Clacson muto, ma dal cofano si sente un clic.", "spiegazione": "T03 non passa corrente: la bobina lavora, il contatto no."},
   {"id": "corto_clacson", "colpevole": "F10", "effetto": {"corto": ["c2", "31"]}, "sintomo": "Clacson muto. Ho cambiato il fusibile e al primo colpo è saltato di nuovo.", "spiegazione": "Filo del clacson a massa: il fusibile fa il suo dovere. Va trovato il punto spelato, mai montare un fusibile più grosso."},
-  {"id": "tergi_bloccato", "colpevole": "F43", "effetto": {"cambia": ["N50a", "N50b"], "ohm": 0.25}, "sintomo": "I tergicristalli ronzano un attimo, poi più niente.", "spiegazione": "Motorino bloccato: assorbe troppo e F43 salta. Il fusibile è l'effetto, la causa sono i tiranti grippati."}
+  {"id": "tergi_bloccato", "colpevole": "F43", "effetto": {"cambia": ["N50a", "N50b"], "ohm": 0.25}, "sintomo": "I tergicristalli ronzano un attimo, poi più niente.", "spiegazione": "Motorino bloccato: assorbe troppo e F43 salta. Il fusibile è l'effetto, la causa sono i tiranti grippati."},
+  {"id": "termofusibile", "colpevole": "O30t", "effetto": {"r": 1000000000.0}, "sintomo": "La ventola dell'abitacolo va solo alla 4. Alla 1, 2 e 3 è morta.", "spiegazione": "Termofusibile della resistenza aperto: alla 4 la massa è diretta, alle altre passa di lì. Alla 1 misuri 12 volt prima e zero dopo. Cambia la resistenza, poi controlla che la ventola giri libera: se è dura, ribrucia."},
+  {"id": "massa_ventola", "colpevole": "C16", "effetto": {"r": 0.9}, "sintomo": "La ventola soffia piano anche alla 4, e i vetri restano appannati.", "spiegazione": "Massa C16 ossidata. Il positivo era buono: i volt persi si vedono misurando tra il punto 31C e la scocca, con la ventola alla 4."},
+  {"id": "rele_ventola", "colpevole": "T08", "effetto": {"r": 1000000000.0}, "sintomo": "Ventola dell'abitacolo ferma a tutte le velocità. Il fusibile è buono.", "spiegazione": "T08 col contatto bruciato: la bobina è alimentata, 12 volt entrano e non escono. Scambialo con uno uguale per la prova."},
+  {"id": "ventola_bloccata", "colpevole": "F08", "effetto": {"cambia": ["N85"], "ohm": 0.12}, "sintomo": "Alla 4 la ventola dell'abitacolo fa un ronzio, poi più niente a nessuna velocità.", "spiegazione": "Ventola bloccata: assorbe troppo e F08 salta. Il fusibile è l'effetto: smonta la ventola e cerca foglie, o boccole grippate."}
 ]
 }

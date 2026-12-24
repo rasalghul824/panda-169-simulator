@@ -28,7 +28,7 @@ def crea(variante="nuova"):
     for p, v in VITI_VENTOLA:
         fondi(corpo, asta(p - DX * (4 + GIOCO), p - DX * GIOCO, 9.0, 32, 0.3))
         meno(corpo, [foro(p, v, quote("vite_riscaldatore")["diametro_filetto"] / 2 + 0.4, 8)])
-    fondi(corpo, scatola(ASSE_V[0] + 24, ASSE_V[0] + 44, f + 1, f + 24, ASSE_V[1] - 14, ASSE_V[1] + 14, 1.0))      # presa della spina
+    fondi(corpo, scatola(ASSE_V[0] + 46, ASSE_V[0] + 66, f + 1, f + 24, ASSE_V[1] - 14, ASSE_V[1] + 14, 1.0))      # presa della spina
     meno(corpo, [asta(c + DX * (f - 5), c + DX * (f + 60), rm - 2.6, 64, 0.1)])
     motore = giro([(0, y1 - 22), (4, y1 - 22), (4, f - 4), (9, f - 3.5), (9, f), (rm - 3.2, f), (rm - 3.2, f + 58), (rm - 7, f + 62), (10, f + 62), (10, f + 66), (0, f + 66)], c, DX, 64)
     vecchia = variante != "nuova"

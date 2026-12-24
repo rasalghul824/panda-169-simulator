@@ -13,7 +13,7 @@ const SFONDO_MOTORE := ["blocco_motore", "testata", "coperchio_punterie", "coppa
 const SFONDO_AUTO := ["volante", "servofreno", "pedale_freno", "leva_freno_mano", "radiatore", "manicotto_superiore", "manicotto_inferiore", "vaschetta_acqua", "serbatoio_benzina", "tubo_scarico_centrale", "silenziatore_post"]
 ## Pezzi elettrici gia' modellati con altri gruppi.
 const DEL_MOTORE := ["alternatore", "motorino_avviamento", "bobina_accensione", "rampa_iniettori", "sensore_giri", "sensore_fase", "sonda_lambda", "sonda_valle", "candela"]
-const DELL_AUTO := ["centralina_abs", "piantone_sterzo", "elettroventola", "pompa_benzina", "valvola_vapori", "interruttore_inerziale"]
+const DELL_AUTO := ["centralina_abs", "piantone_sterzo", "elettroventola", "pompa_benzina", "valvola_vapori", "interruttore_inerziale", "ventola_abitacolo", "resistenza_ventola", "comandi_riscaldatore"]
 const TINTA_CAVI := {"cablaggio_motore": Color("2f9e6e"), "cablaggio_anteriore": Color("2b6fb5"), "cablaggio_plancia": Color("8a5bc4"), "cablaggio_posteriore": Color("c2507c")}
 const USATI := ["fusibile F22", "rele T09"]  ## Nello stato usurato tra tanti fusibili se ne brucia uno.
 const PIEGA := 190.0  ## mm di cavo che si piegano alzando un morsetto.
@@ -35,7 +35,8 @@ const PASSI := [
 	["Segui gli stop", "circuito", 4.0, "Fari: un ramo per lato. Quello sinistro attraversa tutto il vano motore."],
 	["Segui clacson e tergi", "circuito", 5.0, "Dal pedale al body computer, poi sul pavimento a sinistra fino ai fanali."],
 	["Segui ABS e servosterzo", "circuito", 6.0, "Clacson in basso a sinistra: prende acqua e sale, è tra i primi a guastarsi."],
-	["Rivedi tutto", "circuito", 0.0, "Quattro sensori ruota arrivano al gruppo ABS. Il servosterzo ha una linea sua, protetta da F05."],
+	["Segui la ventola interna", "circuito", 7.0, "Quattro sensori ruota arrivano al gruppo ABS. Il servosterzo ha una linea sua, protetta da F05."],
+	["Rivedi tutto", "circuito", 0.0, "Ventola dell'abitacolo: il positivo arriva da F08 e T08, la manopola comanda la massa. Se va solo alla 4, è la resistenza O30."],
 	["Stacca il negativo", "negativo_staccato", 1.0, "Quadro spento, chiave in tasca, aspetta qualche minuto che le centraline si addormentino. SEMPRE prima il meno: se la chiave da 10 tocca la scocca non succede nulla."],
 	["Stacca il positivo", "positivo_staccato", 1.0, "Allarga il morsetto e sfilalo dritto, senza fare leva sul polo. Ora il positivo. Per l'airbag aspetta il tempo scritto sul manuale."],
 	["Togli la batteria", "batteria_tolta", 1.0, "Prima la fascia che la ferma: una vite da 13, vista 'Scocca'. Pesa una dozzina di chili e contiene acido: dritta, con guanti e occhiali."],
@@ -57,6 +58,7 @@ const SGUARDI := {
 	"circuito 2": [Vector3(-0.33, -0.5, 0.0), 1.75, Vector2(0.55, 0.75)],
 	"circuito 3": [Vector3(-0.35, -0.68, -0.3), 2.6, Vector2(2.5, 0.45)],
 	"circuito 5": [Vector3(-0.4, -0.75, 0.0), 2.4, Vector2(2.2, 0.5)],
+	"circuito 7": [Vector3(-0.5, -0.65, 0.3), 1.6, Vector2(-0.7, 0.35)],
 	"negativo_staccato": [Vector3(-0.44, -0.89, -0.12), 0.75, Vector2(2.55, 0.6)],
 	"positivo_staccato": [Vector3(-0.44, -0.89, -0.12), 0.75, Vector2(2.55, 0.6)],
 	"batteria_tolta": [Vector3(-0.48, -0.89, -0.1), 1.2, Vector2(2.55, 0.45)],
