@@ -156,11 +156,39 @@ def test_accoppiamenti(fermo, nel_motore):
         assert tocca(fermo[f"vite_ventola {k} zinco"], vaschette, 0, 0, 0.4) > 1, "vite in presa nella plastica"
         assert tocca(fermo[f"vite_ventola {k} zinco"], fermo["elettroventola telaio"], 0, 0, -0.4) > 5, "la testa tiene il telaio"
         assert tocca(fermo[f"gommino_radiatore {k} gomma"], vaschette, 0, 0, 0.4) > 1, "gommino sul suo piolo"
-    # La bocca del tubo arriva nella camera della pompa: un'asta passa dal tubo alla girante.
-    import manifold3d
-    p = P["motore"] + np.array([-86, 146 + 6, -120 + 30])
-    sonda = manifold3d.Manifold.cylinder(24, 3).translate([p[0], p[1], p[2] - 12])
-    assert (sonda ^ blocco).volume() < 0.01
+
+
+def palline(punti, r):
+    import trimesh
+    punti = np.asarray(punti, float)
+    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(punti, axis=0), axis=1))]
+    d = np.arange(0, s[-1], 6.0)
+    return [C.solido(trimesh.creation.icosphere(1, r).apply_translation([np.interp(x, s, punti[:, k]) for k in range(3)])) for x in d]
+
+
+def test_tubo_di_ferro(fermo, nel_motore):
+    """Acqua del radiatore e del riscaldamento arrivano tutte e due nella camera della pompa; il ramo sottile passa dietro lo scarico e arriva al cambio."""
+    from aria import DATI
+    ferro, blocco = fermo["tubo_acqua ferro"], nel_motore["motore blocco_motore"]
+    fredda = LINEE["fredda"]
+    bocca = fredda[-1]
+    n = next(i for i, p in enumerate(fredda) if np.linalg.norm(p - fredda[-1]) < 260 and abs(p[1] - bocca[1]) < 60)
+    for p in palline([*fredda[n:], bocca + [0, 12, 0]], 6.0):
+        assert (p ^ ferro).volume() < 0.01 and (p ^ blocco).volume() < 0.01
+    # Ramo sottile: l'ultimo tratto della strada del riscaldamento, disegnata fino alla pompa.
+    acqua = np.array(DATI["linee"]["acqua"])
+    ultimo = acqua[[np.linalg.norm(p - bocca) < 340 and p[2] < -200 for p in acqua]]
+    for p in palline(ultimo, 5.0):
+        assert (p ^ ferro).volume() < 0.01
+    assert np.linalg.norm(acqua[-1] - bocca) < 0.1, "finisce nella pompa"
+    a = np.array(ferro.bounding_box())[:3]
+    q = Q["tubo_acqua"]
+    assert bocca[1] - a[1] == pytest.approx(14 + q["larghezza"] + 34, abs=1.0), "dalla bocca nella pompa al capo verso il cambio"
+    assert a[1] < P["motore"][1] - 168, "supera il basamento verso il cambio"
+    collettore = nel_motore["motore collettore_scarico"]
+    assert collettore.min_gap(ferro, 60.0) > 5
+    dietro = ferro.trim_by_plane([0, -1, 0], -(P["motore"][1] + 20.0)).trim_by_plane([0, 1, 0], P["motore"][1] - 40.0)
+    assert dietro.volume() > 100 and dietro.bounding_box()[2] > collettore.bounding_box()[2] + 60, "passa tra collettore e basamento"
 
 
 def test_vaschetta_in_alto(fermo):

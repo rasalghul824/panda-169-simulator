@@ -13,7 +13,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve
 import motore as MO  # noqa: E402
 from scocca import A, AV, DX, GIOCO, GIU, IND, MEZZERIA, SU, SX, TRAVE, asta, b, blocco, dado_saldato, filettato, finito, fondi, foro, genera, meno, piastra, quote, scatola, somma, verso_y  # noqa: E402,F401
 from auto import BORDINO, GOMMA, bocchettone, giro, lunghezza, morbida, tubo  # noqa: E402,F401
-from raffreddamento import ARIA, FERRO, GOMITO, INNESTO, MOTORE, condotto, _hermite, dal_motore, punti_a  # noqa: E402,F401
+from raffreddamento import ARIA, D_RITORNO, FERRO, INNESTO, MOTORE, RITORNO, RITORNO_LUNGO, condotto, _hermite, dal_motore, punti_a, ramo_sottile  # noqa: E402,F401
 from comune import DATI, lamiera, unisci  # noqa: E402,F401
 from mathutils import Matrix, Vector  # noqa: E402
 
@@ -138,13 +138,13 @@ def in_su(p, su):
 # --- Manicotti dell'acqua -----------------------------------------------------------------------------------------------
 CALDA = dal_motore(MO.P(MO.SOTTO_TESTA + 32, -200, 30))         # bocchettone del termostato verso l'abitacolo, all'indietro
 CALZA_R = 28.0
-RITORNO, RITORNO_VERSO, RITORNO_LUNGO = A(INNESTO.x * -1 + 13.0, INNESTO.y, INNESTO.z - 40.0), SU, 34.0       # stacco sul tubo di ferro
+RITORNO_VERSO = SX                                      # capo del tubo di ferro, davanti alla campana (blender/raffreddamento.py)
 CAPI = {
     "manicotto_riscaldamento": ((CALDA + IND * (62.0 - CALZA_R), IND, quote("termostato")["diametro_bocchettone"]), (A(SU_TUBI[0], Y_TUBI, FINE_TUBI + CALZA_R), AV, D_TUBO)),
-    "manicotto_ritorno": ((RITORNO + RITORNO_VERSO * (RITORNO_LUNGO - CALZA_R), RITORNO_VERSO, D_TUBO), (A(SU_TUBI[1], Y_TUBI, FINE_TUBI + CALZA_R), AV, D_TUBO)),
+    "manicotto_ritorno": ((RITORNO + RITORNO_VERSO * (RITORNO_LUNGO - CALZA_R), RITORNO_VERSO, D_RITORNO), (A(SU_TUBI[1], Y_TUBI, FINE_TUBI + CALZA_R), AV, D_TUBO)),
 }
-# Trovata cercando il passaggio piu' corto ad almeno 40 mm dal collettore di scarico: e' un'ipotesi.
-STRADA_RITORNO = [A(285, -394, -327), A(355, -480, -384), A(405, -530, -384), A(505, -660, -245), A(500, -738, -155), A(528, -771, -50), A(528, -771, 100), A(480, -753, 180)]
+# Dal capo del tubo di ferro sale davanti al cambio e lo scavalca. E' il passaggio piu' corto trovato ad almeno 9 mm da tutto, a comandi mossi: e' un'ipotesi.
+STRADA_RITORNO = [A(261, -788, -250), A(275, -786, -234), A(281, -781, -215), A(286, -726, -86), A(328, -697, -23), A(413, -709, 83), A(462, -730, 149)]
 
 
 def linea_acqua(nome):
@@ -154,7 +154,7 @@ def linea_acqua(nome):
     if nome == "manicotto_riscaldamento":
         mezzo = _hermite(a + u * h, u, c + v * h, v, 110.0, 3.0)
     else:
-        mezzo = morbida([a + u * h, *STRADA_RITORNO, c + v * h], 50.0, 6.0)
+        mezzo = morbida([a + u * h, *STRADA_RITORNO, c + v * h], 45.0, 5.0)
     return capo(a, u) + mezzo + capo(c, v)[::-1]
 
 
@@ -214,7 +214,7 @@ def linee():
     entra = [A(638, -513, 250), A(638, -513, 345), A(600, -513, 420), A(ASSE_V[0], -470, ASSE_V[1]), A(540, -452, 372), A(436, -452, 398), A(436, -560, 398)]
     return {"aria motore": prima + dopo, "ingresso": entra, "caldo": [A(436, ym, 400), A(RSU, ym, 430), A(RSU, ym, 520)], "freddo": [A(470, ym, 385), A(600, ym, 420), A(600, ym, 500)],
             "parabrezza": [A(640, ym, 528), A(690, ym, 528), A(760, ym, 515)], "bocchette": [A(650, ym, 530), A(658, ym, 565), A(660, ym, 650)], "piedi": [A(430, ym, 530), A(414, ym, 565), A(330, ym, 600)],
-            "acqua": linea_acqua("manicotto_riscaldamento") + [A(SU_TUBI[0], Y_TUBI, 445), A(SU_TUBI[0], Y_TUBI, RZ), A(SU_TUBI[0], RY[1] - 10, RZ), A(SU_TUBI[1], RY[1] - 10, RZ), A(SU_TUBI[1], Y_TUBI, RZ), A(SU_TUBI[1], Y_TUBI, 445)] + linea_acqua("manicotto_ritorno")[::-1]}
+            "acqua": linea_acqua("manicotto_riscaldamento") + [A(SU_TUBI[0], Y_TUBI, 445), A(SU_TUBI[0], Y_TUBI, RZ), A(SU_TUBI[0], RY[1] - 10, RZ), A(SU_TUBI[1], RY[1] - 10, RZ), A(SU_TUBI[1], Y_TUBI, RZ), A(SU_TUBI[1], Y_TUBI, 445)] + linea_acqua("manicotto_ritorno")[::-1] + ramo_sottile()[::-1] + [INNESTO, INNESTO + DX * 14.0]}
 
 
 if __name__ == "__main__":

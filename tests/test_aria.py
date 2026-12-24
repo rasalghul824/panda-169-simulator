@@ -198,7 +198,7 @@ def test_acqua_passa(fermo, auto):
             b, c = np.array(m.bounding_box()), np.array(x.bounding_box())
             assert (np.minimum(b[3:], c[3:]) - np.maximum(b[:3], c[:3]) > 8).all(), "calzato"
     l = DATI["linee"]["acqua"]
-    solidi_ = [t, *[fermo[f"manicotto_{n} gomma"] for n in ("riscaldamento", "ritorno")], *[x for k, x in auto.items() if k.startswith("motore termostato")]]
+    solidi_ = [t, *[fermo[f"manicotto_{n} gomma"] for n in ("riscaldamento", "ritorno")], *[x for k, x in auto.items() if k.startswith(("motore termostato", "acqua tubo_acqua ferro"))]]
     n = next(i for i, p in enumerate(l) if p[2] >= 445) - 1
     for p in fila(l[:n], 4.0):
         assert all((p ^ x).volume() < 0.5 for x in solidi_)
@@ -210,6 +210,14 @@ def test_spurgo_in_alto():
     """La vite di spurgo sta piu' in alto dei tubi del riscaldamento a cui e' attaccata, e si raggiunge dal vano motore."""
     p = SEDI["vite_spurgo_riscaldamento"]["p"]
     assert -p[0] > -min(q[0] for q in mesh("tubi_riscaldamento")["plastica"].vertices) - 1 and p[2] < 310
+
+
+def test_ritorno_corto(fermo):
+    """Dietro lo scarico passa il ferro: la gomma sta tutta dal lato del cambio e dietro la campana, meno di 750 mm."""
+    m = fermo["manicotto_ritorno gomma"]
+    s, d = Q["manicotto_ritorno"]["spessore"], Q["tubi_riscaldamento"]["diametro"]
+    assert 700 < m.volume() / (np.pi * s * (d + 0.2 + s)) < 750
+    assert m.bounding_box()[4] < -540 - 140
 
 
 def test_ritorno_lontano_dallo_scarico(fermo, auto):

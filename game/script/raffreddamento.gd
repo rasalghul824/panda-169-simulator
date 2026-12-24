@@ -25,7 +25,7 @@ const MOSSE := {
 	"tubetti_tolti": [["fascetta_piccola", -DX * 120, 0.0, 0.5], ["tubo_vaschetta", -DX * 260, 0.4, 1.0], ["tubo_sfiato", SU * 160, 0.2, 0.8]],
 	"radiatore_tolto": [["vite_spurgo_radiatore", "vite", 0.0, 0.3], ["gommino_radiatore 0", SU * 120, 0.2, 0.5], ["gommino_radiatore 1", SU * 120, 0.2, 0.5], ["radiatore", SU * 480, 0.4, 0.9], ["gommino_radiatore 2", -SU * 80, 0.7, 1.0], ["gommino_radiatore 3", -SU * 80, 0.7, 1.0]],
 	"vaschetta_tolta": [["vaschetta_acqua", SU * 260, 0.0, 1.0]],
-	"tubo_acqua_tolto": [["vite_tubo_acqua", "vite", 0.0, 0.4], ["tubo_acqua", -DIETRO * 160, 0.4, 1.0]],
+	"tubo_acqua_tolto": [["vite_tubo_acqua", "vite", 0.0, 0.4], ["tubo_acqua", -DX * 16, 0.4, 0.6], ["tubo_acqua", SU * 55, 0.6, 1.0]],
 }
 const PASSI := [
 	["Guarda dentro", "spaccato", 1.0, "Motore freddo, 20 gradi. La pompa gira ma il termostato è chiuso: l'acqua resta nel motore, così si scalda presto."],
@@ -44,8 +44,8 @@ const PASSI := [
 	["Stacca i tubetti", "tubetti_tolti", 1.0, "Quello grosso va alla vaschetta, quello sottile è lo sfiato. Segna dove passano."],
 	["Togli il radiatore", "radiatore_tolto", 1.0, "Sta appoggiato su gommini. Copri le alette con un cartone: si piegano con niente. Sull'auto prima vanno tolte staffe e traversa superiore: vista 'Scocca'."],
 	["Togli la vaschetta", "vaschetta_tolta", 1.0, "Lavala con acqua calda. Se è gialla e opaca non leggi più il livello: cambiala."],
-	["Togli il tubo di ferro", "tubo_acqua_tolto", 1.0, "Solo se è arrugginito o perde. Una vite da 10, poi si sfila dal basamento: la guarnizione si butta."],
-	["Rimetti il tubo di ferro", "tubo_acqua_tolto", 0.0, "Guarnizione nuova, un velo d'acqua saponata, sede pulita. Mai olio minerale sulla gomma."],
+	["Togli il tubo di ferro", "tubo_acqua_tolto", 1.0, "Solo se è arrugginito o perde. Motore FREDDO: passa dietro lo scarico. Via il paracalore e il manicotto del riscaldamento, poi la vite da 10: se è dura si spezza. Tira verso il cambio finché esce dalla pompa, poi giralo e sfilalo."],
+	["Rimetti il tubo di ferro", "tubo_acqua_tolto", 0.0, "Togli la guarnizione vecchia se è rimasta nella sede. Quella nuova con un velo d'acqua saponata, mai olio minerale. Spingi il tubo verso la distribuzione finché la staffa combacia col suo foro."],
 	["Rimetti la vaschetta", "vaschetta_tolta", 0.0, "Tubi rivolti dalla parte giusta prima di fissarla."],
 	["Rimetti il radiatore", "radiatore_tolto", 0.0, "Gommini morbidi e al loro posto, sotto e sopra: deve muoversi appena, non ballare."],
 	["Attacca i tubetti", "tubetti_tolti", 0.0, "Lontano dalla ventola e dallo scarico."],
@@ -67,7 +67,7 @@ const SGUARDI := {
 	"tubetti_tolti": [Vector3(-0.22, -1.02, -0.42), 0.95, Vector2(-2.7, 0.3)],
 	"radiatore_tolto": [Vector3(-0.3, -0.66, -0.48), 1.6, Vector2(2.3, 0.3)],
 	"vaschetta_tolta": [Vector3(-0.38, -1.0, -0.36), 1.0, Vector2(2.6, 0.45)],
-	"tubo_acqua_tolto": [Vector3(-0.16, -0.42, -0.36), 0.75, Vector2(0.3, 0.2)],
+	"tubo_acqua_tolto": [Vector3(-0.2, -0.6, -0.3), 1.0, Vector2(1.45, 0.12)],
 }
 
 var centro := Vector3(-0.2, -0.68, -0.36)

@@ -25,13 +25,15 @@ def crea(variante="nuovo"):
     # Nervature sui supporti, sedi di pompa acqua, filtro e alternatore.
     costola = [(178, 60), (174, 67), (72, 94), (-41, 94.6)]
     for y in (-78.0, 0.0, 78.0):
-        fondi(corpo, fetta(Polygon(costola + [(u, -z) for u, z in reversed(costola)]), y - 5, y + 5, 1.5))
+        # Davanti si ferma piu' in basso: sopra passa il tubo di ferro dell'acqua.
+        fondi(corpo, fetta(Polygon(costola + [(-41, -94.6), (72, -94), (90, -89), (96, -60)]), y - 5, y + 5, 1.5))
     fondi(corpo, fetta(Point(95, -72).buffer(45, 48).union(box(60, -72, 140, -20)).convex_hull, 140.3, MEZZO_BLOCCO, 1.0))
     fondi(corpo, cil(FILTRO, FILTRO_VERSO, -62, 0, 34, 64, 1.0))
     fondi(corpo, fetta(Polygon([(56, -108), (44, -120), (32, -108), (28, -80), (66, -72)]).buffer(1), 128.2, 149.95, 1.0))
-    # Ingresso dell'acqua: borchia col foro del tubo rigido e della sua vite.
+    # Ingresso dell'acqua: borchia rivolta verso il cambio, col foro del tubo rigido. In fondo al basamento la borchia della sua vite.
     I, V = INGRESSO_POMPA, VITE_TUBO_ACQUA
-    fondi(corpo, parete(unary_union([Point(I.y, -I.x).buffer(19, 32), Point(V.y, -V.x).buffer(9, 24)]).convex_hull, I.z, -55, 0.8))
+    fondi(corpo, fetta(unary_union([Point(-I.x, I.z).buffer(18, 48), box(-I.x - 18, -60, -I.x + 18, -50)]).convex_hull, I.y, 146, 0.8))
+    fondi(corpo, cil(V, IND, 0, 45, 9, 48, 0.6))
     # Orecchie dove si avvita il cambio.
     for (u, z), spalla in zip(VITI_CAMPANA, (box(88, 50, 138, 60), box(110, -58, 165, -48), box(-46, -90, -20, -80))):
         fondi(corpo, fetta(Point(u, z).buffer(13, 32).union(spalla).convex_hull, -MEZZO_BLOCCO + 0.05, -136, 0.8))
@@ -54,7 +56,7 @@ def crea(variante="nuovo"):
     vuoti += [piano(g, 86, 186, 0) for g in (giu.geoms if hasattr(giu, "geoms") else [giu]) if g.area > 50]
     vuoti += [cil(P(180, y, z), SU, 0, 30, 3.5, 24, 0.1) for y in CILINDRI for z in (-46.0, 46.0)]
     vuoti += [cil(P(95, 0, -72), DX, 148, 180, 32.5, 64, 0.1)]
-    vuoti.append(cil(I, AV, -34, 5, quote("tubo_acqua")["diametro_innesto"] / 2 + 0.3, 48, 0.1))
+    vuoti.append(cil(I, DX, -5, 30, quote("tubo_acqua")["diametro_innesto"] / 2 + 0.3, 48, 0.1))
     meno(corpo, vuoti)
     # Filetti.
     fori = [filettato("vite_testata", P(SEDE_VITE_TESTA, y, z), SU, 54, 97, 3) for y, z in VITI_TESTA]

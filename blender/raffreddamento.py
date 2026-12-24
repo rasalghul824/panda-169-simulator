@@ -9,8 +9,8 @@ import sys
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parent / "parti")]
-from motore import ACCIAIO_SCURO, AV, BOCCA_CALDA, BOCCA_CALDA_LUNGA, BOCCA_CALDA_VERSO, DX, FASE, GETTO, GIU, IND, INGRESSO_POMPA, MM, SU, SX, VITE_TUBO_ACQUA, cil, dipingi, femmina, fondi, giro, meno, pezzo, posa, scatola, somma, sottrai, verso_y  # noqa: E402,F401
-from auto import BORDINO, GOMMA, PLASTICA, asta, b, blocco, bocchettone, finito, lunghezza, morbida, piastra, punto  # noqa: E402,F401
+from motore import ACCIAIO_SCURO, AV, BOCCA_CALDA, BOCCA_CALDA_LUNGA, BOCCA_CALDA_VERSO, DX, FASE, GETTO, GIU, IND, INGRESSO_POMPA, MM, P as MO_P, SU, SX, VITE_TUBO_ACQUA, cil, dipingi, femmina, fondi, giro, meno, pezzo, posa, scatola, somma, sottrai, verso_y  # noqa: E402,F401
+from auto import BORDINO, GOMMA, PLASTICA, asta, b, blocco, bocchettone, finito, lunghezza, morbida, piastra, punto, tubo  # noqa: E402,F401
 from comune import DATI, chiudi, tornito, vesti  # noqa: E402,F401
 from minuteria import ZINCO, esagono, filetto, genera, quote  # noqa: E402,F401
 import bmesh  # noqa: E402
@@ -87,19 +87,33 @@ def dal_motore(p):
     return Vector(p) + MOTORE
 
 
-# Tubo rigido: esce dal basamento sopra l'alternatore e gli scende davanti.
+# Tubo rigido: esce dal basamento verso il cambio, accanto alla pompa. Un ramo grosso va al manicotto inferiore; il ramo sottile attraversa il fronte
+# del basamento dietro il collettore di scarico e finisce davanti alla campana, dove calza il ritorno del riscaldamento. Forma da foto.
 INNESTO = dal_motore(INGRESSO_POMPA)
 VITE_TUBO = dal_motore(VITE_TUBO_ACQUA) + AV * 2.05
-GOMITO = INNESTO + AV * QT["sporgenza"]
-FINE_TUBO = GOMITO + GIU * 80.0 + SX * 40.0
+DRITTO = 58.0                       # tratto grosso in asse con l'innesto, poi si stringe
+INCROCIO = INNESTO + SX * 30.0      # da qui parte il ramo del radiatore
+FINE_TUBO = dal_motore(MO_P(6.0, 106.0, -250.0))
+VERSO_TUBO = (GIU * 80.0 + SX * 40.0).normalized()
 RAGGIO_TUBO = 36.0
+D_RITORNO, RITORNO_LUNGO = QT["diametro_ritorno"], 34.0
+RITORNO = dal_motore(MO_P(66.0, INGRESSO_POMPA.y - QT["larghezza"], -140.0))       # base del bocchettone: davanti all'astina e alla campana
+
+
+def ramo_grosso():
+    return morbida([INCROCIO, INCROCIO + AV * 62.0, FINE_TUBO - VERSO_TUBO * 92.0, FINE_TUBO], RAGGIO_TUBO, 3.0)
+
+
+def ramo_sottile():
+    a = INNESTO + SX * DRITTO
+    return morbida([a, a + SX * 106.0, RITORNO + DX * 82.0, RITORNO], 40.0, 3.0)
 
 
 def tubo_rigido():
-    return morbida([INNESTO + IND * 14.0, GOMITO, FINE_TUBO], RAGGIO_TUBO, 3.0)
+    """Strada dell'acqua del radiatore: dall'innesto al manicotto inferiore."""
+    return morbida([INNESTO + DX * 14.0, INCROCIO, INCROCIO + AV * 62.0, FINE_TUBO - VERSO_TUBO * 92.0, FINE_TUBO], 20.0, 3.0)
 
 
-VERSO_TUBO = (FINE_TUBO - GOMITO).normalized()
 VERSO_CALDO = Vector(BOCCA_CALDA_VERSO)
 # nome: (base e verso del primo bocchettone, sua lunghezza, diametro), (idem il secondo)
 _LINEE = {

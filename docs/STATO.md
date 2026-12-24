@@ -134,7 +134,7 @@ Scheda unica: `docs/parti/comandi.md`. In tutto 44 quote da verificare.
 | Vaschetta, tappo, tubetti | Fatto: 4 schede |
 | Vista "Raffredd." | Fatto: il cursore e' la temperatura e comanda termostato, ventola e livello; 28 passi |
 
-Scheda unica: `docs/parti/raffreddamento.md`. In tutto 54 quote da verificare. Versione senza clima, vaschetta separata.
+Scheda unica: `docs/parti/raffreddamento.md`. In tutto 55 quote da verificare. Versione senza clima, vaschetta separata.
 
 ## Gruppo 11: scarico
 
@@ -223,7 +223,7 @@ Scheda unica: `docs/parti/aria.md`. In tutto 57 quote da verificare. Filtro e ra
 | Vista "Plancia" | Fatto: aria in trasparenza, cassetto, bocchette; 33 passi |
 
 Scheda unica: `docs/parti/plancia.md`. In tutto 42 quote, tutte da verificare: online nessuna misura.
-**Prossimo**: rifare `tubo_acqua` e `manicotto_ritorno` (vedi Ritorno del riscaldamento), poi sedili e resto degli interni.
+**Prossimo**: sedili e resto degli interni.
 
 ## Lato
 
@@ -243,8 +243,8 @@ Interni, resto della carrozzeria, diagnosi completa.
   - **Vaschetta**: esistono tutte e due, anche con lo stesso motore 188A4.000: attaccata al radiatore oppure separata, accanto al duomo dell'ammortizzatore lato passeggero (ilpuntomanutenzione.it, discussione 9201, letta solo in anteprima). Qui e' separata ma a SINISTRA: se e' separata, il posto giusto sembra a destra.
   - **Dadi della flangia di scarico**: M10 anche su un forum, ma per la 100 HP; il manuale della 1.2 dice M10x1,25 a 40 Nm. Quindi M8 del modello e' probabilmente sbagliato. Quanti sono e che chiave: non trovato.
   - **Viti del paraurti in alto**: 3, sotto la griglia, secondo una guida per la 2003-2012 (remont-bampera.com); anche nel disegno Fiat se ne vedono 3. Nel modello sono 4. La stessa guida ne conta 4 sotto, il disegno Fiat 6.
-  - **Secondo tubo della paratia**: a un tubo di ferro che passa dietro il collettore di scarico e si infila dietro la pompa dell'acqua (fiatforum.com, discussione 441740: Panda successiva e 1.1, motore della stessa famiglia). Due viti da 10.
-- **Ritorno del riscaldamento**: 1,04 m di gomma sopra lo scarico, quasi certamente sbagliato: il ricambio pesa 70 g, poco piu' di 20 cm. La fonte qui sopra lo conferma: quasi tutta la strada la fa il tubo di ferro. Da rifare `tubo_acqua` e `manicotto_ritorno`: percorso esatto e lunghezza ancora da trovare.
+  - **Secondo tubo della paratia**: va a un tubo di ferro che passa dietro il collettore di scarico e si infila accanto alla pompa dell'acqua (fiatforum.com, discussioni 441740 e 511132). **Una** vite da 10, non due: "10" era la chiave. Modellato cosi'.
+- **Ritorno del riscaldamento: rifatto a meta'**. Il tubo di ferro ha la forma vista in foto (pompa, ramo del radiatore, ramo sottile dietro lo scarico fino al cambio) e pesa 359 g contro 360. La gomma e' scesa da 1036 a 735 mm: e' la piu' corta possibile con paratia e tubi dove sono ora. Il ricambio 46806285 e' lungo 265 mm (catalogo): o i tubi del riscaldamento entrano molto di piu' nel vano, o quel pezzo e' un altro tratto. Da misurare: lunghezza dei due manicotti alla paratia e distanza tra paratia e motore. Elenco in `docs/parti/aria.md`.
 - **Profondita' della plancia**: dietro i comandi ci sono 5 cm, una radio ne chiede 16. Riscaldatore troppo indietro o plancia troppo avanti: misurare la distanza tra paratia e faccia della plancia.
 - **Serbatoio**: forma e misure ricavate da capacita', altezza della pompa e spazio libero, nessuna misura di catalogo. Fotografarlo da sotto. Percorsi, bocchettone e filtro a carboni stimati: elenco in `docs/parti/alimentazione.md`.
 - **Tubo freno posteriore destro**: spostato davanti al serbatoio, prima lo attraversava. Percorso da controllare.
@@ -254,7 +254,7 @@ Interni, resto della carrozzeria, diagnosi completa.
 - **Batteria: risolto**, sta a sinistra, lato guidatore (visto sull'auto). E' modellata sopra il cambio. Il libretto la dava a destra. **Fusibili davanti alla batteria: visto sull'auto**, come nel modello. **Da guardare ancora** (vedi 'Le cinque domande'; online nessuna foto che lo dica per la 1.2): da che parte sono i poli (nel modello guardano avanti, col piu' verso il lato guida), dove passano i due tubi freno tra pompa e ABS (ora le girano attorno). Indizio nel disegno Fiat 1048A10: un morsetto coi cavi nell'angolo verso motore e paratia; non si legge quale.
 - **Sonda lambda a valle**: messa sul tubo d'uscita del catalizzatore, prima della flangia. Il manuale Fiat la chiama "sul catalizzatore - 2" e non la nomina smontando il tubo centrale. Punto, inclinazione e posto della spina sono stimati. Cavo di catalogo da 210 mm, ma altri ricambi vanno da 200 a 480.
 - **Flangia del catalizzatore**: la pagina Fiat 2752513 parla di un dado M10x1,25 a 40 Nm; qui ci sono tre M8 a 25 Nm. Riletta due volte: nomina un dado solo. vedi 'Le cinque domande': il modello non e' stato cambiato. Guardare quanti sono e che chiave prendono, poi correggere.
-- **Vaschetta**: qui e' separata, ma molte 1.2 l'hanno attaccata al radiatore. Guardare per prima cosa: vedi 'Le cinque domande'. Indizio: nel disegno Fiat 1048A10 si vede un tappo rotondo davanti a destra, accanto alla traversa. Un proprietario di una 169 su FiatForum la mostra di fianco al radiatore (https://www.fiatforum.com/threads/oil-cap.489678/post-4614278). Posizioni, soglie della ventola e tubo di ferro sono stimati: elenco in `docs/parti/raffreddamento.md`.
+- **Vaschetta**: qui e' separata, ma molte 1.2 l'hanno attaccata al radiatore. Guardare per prima cosa: vedi 'Le cinque domande'. Indizio: nel disegno Fiat 1048A10 si vede un tappo rotondo davanti a destra, accanto alla traversa. Un proprietario di una 169 su FiatForum la mostra di fianco al radiatore (https://www.fiatforum.com/threads/oil-cap.489678/post-4614278). Posizioni e soglie della ventola sono stimate, il tubo di ferro viene da una foto: elenco in `docs/parti/raffreddamento.md`.
 - **Carrozzeria**: superfici ipotizzate; servono foto di fronte e di fianco. Viti del paraurti in alto (3 o 4), viti e dadi del passaruota, lato dell'asta, sbalzo anteriore (700). I fari sono ancora squadrati e lasciano un vuoto sopra: rifarli con le foto. Elenco in `docs/parti/carrozzeria.md`.
 - **Scocca**: sagome di traverse, puntoni, supporto batteria e pianale tutte ipotizzate. Coppia delle M8 della traversa superiore: 24 o 40 Nm secondo la pagina del manuale Fiat. Elenco in `docs/parti/scocca.md`.
 - **Litri dell'impianto di raffreddamento**: qui 4,5 (forum), il manuale Fiat (2752378) dice 6,5. Controllare a quale versione si riferisce, poi correggere `liquido_impianto`.
@@ -353,7 +353,7 @@ Il freno posteriore e' a tamburo.
 ## Come e' fatta l'aria
 
 - Coordinate dell'auto. `blender/aria.py` scrive `game/dati/aria.json`; `Aria` (aria.gd) e `tests/aria.py`: stessi conti, cambiarli insieme.
-- `tubo_acqua` e `traversa_superiore_ant` usano posizioni di `aria.py`; piedi della scatola e attacco dei vapori stanno in `motore.py` (`PIEDI_FILTRO`, `VAPORI_OLIO`), la farfalla in `FARFALLA` e `raddrizza`.
+- `traversa_superiore_ant` usa posizioni di `aria.py`; il capo del ritorno (`RITORNO`) sta invece in `raffreddamento.py`, insieme al tubo di ferro. Piedi della scatola e attacco dei vapori stanno in `motore.py` (`PIEDI_FILTRO`, `VAPORI_OLIO`), la farfalla in `FARFALLA` e `raddrizza`.
 - Proprieta': `miscela` 0-1, `direzione` 0 bocchette, 1 piedi, 2 parabrezza, `velocita` 0-4, `ricircolo` 0-1.
 - Fa parte di `vicini()` in `tests/elettrico.py`. Dopo aver cambiato `motore.py` rigenerare ANCHE `corpo_farfallato`, i sensori e `elettrico.json`.
 - Prove veloci: `pytest tests/test_aria.py` (20 secondi) e `solo_aria.gd` (un minuto).

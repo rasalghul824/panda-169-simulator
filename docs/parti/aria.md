@@ -4,6 +4,7 @@ Gruppi **Aria** e **Riscald.**; vista **Insieme > Aria**: 26 schede, 43 pezzi mo
 
 ![Tutto insieme](../img/aria_chiusa.png)
 ![Dentro, manopola sul caldo](../img/aria_dentro.png)
+![I due manicotti alla paratia](../img/aria_ritorno.png)
 ![Coperchio e filtro tolti](../img/aria_filtro.png)
 ![Scatola aperta: gli sportelli](../img/aria_sportelli.png)
 
@@ -68,7 +69,7 @@ In tutto 57 quote da verificare. **Sagome delle scatole, percorsi e posizioni so
 | Sensore farfalla e motorino del minimo | Girati col corpo: spina in basso e verso il cambio | Come sopra |
 | Collettore di aspirazione | Bocca in alto e due piedi per la scatola | Come sopra. I piedi sono un'ipotesi |
 | Coperchio punterie | Attacco dei vapori d'olio | Il manuale nomina il tubo; il punto e' ipotizzato |
-| Tubo di ferro della pompa | Stacco da 18 per il ritorno | Birth 56323 va "da radiatore riscaldamento a tubo acqua"; il punto e' ipotizzato |
+| Tubo di ferro della pompa | Ramo da 18 che passa dietro lo scarico e finisce davanti alla campana | Foto del motore e disegno esploso: vedi `raffreddamento.md` |
 | Traversa superiore | Foro per la presa d'aria | Ipotesi |
 | Tubi benzina e vapori | Piu' bassi vicino alla farfalla | Per far posto alla scatola |
 
@@ -88,7 +89,7 @@ Solidi chiusi, misure e peso del filtro, massa del radiatore. **Nessun contatto 
 
 ## Da verificare sull'auto
 
-- **Manicotto di ritorno**: 1,04 m e passa sopra lo scarico. Un ricambio pesa solo 70 g, poco piu' di 20 cm: quasi certamente il tubo di ferro vero prosegue verso il cambio, e la gomma e' corta. Guardare dove va il secondo tubo della paratia.
+- **Manicotto di ritorno**: ora 735 mm (prima 1036), dal capo del tubo di ferro, davanti alla campana, sopra il cambio fino alla paratia. Quattro cataloghi danno 265 mm e 70-88 g al ricambio 46806285, "da radiatore riscaldamento a tubo acqua": tra i due capi del modello ci sono circa 640 mm in linea d'aria, quindi non ci arriva. O i tubi del riscaldamento sporgono molto di piu' nel vano, o il 265 e' un altro tratto (la mandata qui e' 387 mm). Guardare i due tubi alla paratia e misurarli.
 - Dove finisce il soffietto dell'aria e com'e' la presa.
 - Quanti ganci ha il coperchio del filtro (qui 2).
 - Diametro dei due tubi alla paratia: 18 o 23.

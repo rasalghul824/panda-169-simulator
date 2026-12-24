@@ -7,7 +7,7 @@
   "codici": {"oem": ["46806285", "46832882"], "equivalenti": ["Birth 56323"]},
   "materiale": {"nome": "EPDM", "densita_kg_m3": 1200},
   "quote": {
-    "spessore": {"valore": 4.0, "unita": "mm", "stato": "stimato", "nota": "Un ricambio pesa 70 g (Birth 56323, dal radiatore al tubo dell'acqua): sarebbe lungo poco più di 200 mm, quindi sull'auto il tubo di ferro è probabilmente più lungo."}
+    "spessore": {"valore": 4.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare. Lunghezza qui 735 mm, la più corta che trova posto tra il capo del tubo di ferro e la paratia. Il catalogo dà 265 mm e 70-88 g per 46806285, 'da radiatore riscaldamento a tubo acqua': con queste posizioni non arriva. Da chiarire sull'auto."}
   },
   "varianti": {
     "nuovo": {"etichetta": "Buono", "modello": "res://modelli/manicotto_ritorno_nuovo.glb"},
@@ -17,12 +17,13 @@
     "invito": "A motore freddo piegalo.",
     "azione": "Ispeziona",
     "nuovo": {"esito": 0, "testo": "Riporta l'acqua al tubo di ferro della pompa. A caldo toccali tutti e due: se la mandata scotta e il ritorno è tiepido, il radiatore è intasato"},
-    "crepato": {"esito": 2, "testo": "Crepe vicino allo scarico, dove prende più calore. Perde poco e a caldo: macchie rosa o verdi. Cambialo"}
+    "crepato": {"esito": 2, "testo": "Crepe al capo basso, sul tubo di ferro: lì arriva il calore dello scarico. Perde poco e a caldo: macchie rosa o verdi. Cambialo"}
   },
   "mostra": [["Spessore", "spessore"]],
   "serraggi": {},
   "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
   "fonti": {
-    "manicotto": "https://www.auto-doc.it/birth/22292349"
+    "manicotto": "https://www.auto-doc.it/birth/22292349",
+    "lunghezza": "https://www.pezzidiricambio24.it/fiat-ricambio/panda-169/26621/10204/radiatore-riscaldamento"
   }
 }
