@@ -1,0 +1,26 @@
+{
+  "id": "staffa_radiatore",
+  "nome": "Staffa alta del radiatore",
+  "gruppo": "scocca",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "lamiera d'acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "spessore": {"valore": 2.0, "unita": "mm", "stato": "stimato", "nota": "Entra nella gola del gommino. Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Buona", "modello": "res://modelli/staffa_radiatore_nuova.glb"}
+  },
+  "ispezione": {
+    "invito": "Muovi il radiatore in alto e in basso.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Il gommino sta nella gola della lamiera: il radiatore si muove appena. Forma e numero delle staffe sono ipotesi"}
+  },
+  "mostra": [["Spessore", "spessore"]],
+  "serraggi": {
+    "vite": {"valore": 8, "unita": "Nm", "stato": "da_confermare", "nota": "Usuale per M6 nella lamiera: cercarlo sul manuale."}
+  },
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {}
+}

@@ -1,0 +1,31 @@
+{
+  "id": "traversa_rinforzo_ant",
+  "nome": "Traversa di rinforzo",
+  "gruppo": "scocca",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "lamiera d'acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "spessore": {"valore": 1.2, "unita": "mm", "stato": "stimato", "nota": "Lamiera: misurarla col calibro su un bordo libero."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Buona", "modello": "res://modelli/traversa_rinforzo_ant_nuova.glb"},
+    "arrugginita": {"etichetta": "Arrugginita", "modello": "res://modelli/traversa_rinforzo_ant_arrugginita.glb"}
+  },
+  "ispezione": {
+    "invito": "Dal basso, batti piano col manico del cacciavite.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Suona piena. Regge il radiatore da sotto e prende il primo urto dietro il paraurti"},
+    "arrugginita": {"esito": 1, "testo": "Ruggine: l'acqua ristagna nel traversino basso. Se il cacciavite passa, si cambia: il radiatore ci sta appoggiato sopra"}
+  },
+  "mostra": [["Spessore", "spessore"]],
+  "serraggi": {
+    "viti": {"valore": 40, "unita": "Nm", "stato": "da_confermare", "fonte": "elearn_traversa", "nota": "M10 sui puntoni, dal manuale Fiat (copia); quantità non indicata."}
+  },
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {
+    "elearn_traversa": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/169001940",
+    "elearn_frontale": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/169001929"
+  }
+}

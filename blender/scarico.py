@@ -49,7 +49,7 @@ CENTRO_FASCETTA = Vector((CORRE, Y, FINE_TUBO - 22.0))
 STACCO = 11.5                                               # dal fianco allo spallamento del perno
 MEZZO_GOMMINO = QM["spessore"] / 2
 _r, _l = QT["diametro_tubo"] / 2, QS["larghezza_corpo"] / 2
-APPESI = [("tubo 0", Vector((CORRE, Y - _r, 460)), -1), ("tubo 1", Vector((CORRE, Y + _r, 1560)), 1),
+APPESI = [("tubo 0", Vector((CORRE, Y - _r, 460)), -1), ("tubo 1", Vector((CORRE, Y + _r, 1460)), 1),
           ("silenziatore 0", Vector((CORPO.x, CORPO.y + _l, 2275)), 1), ("silenziatore 1", Vector((CORPO.x, CORPO.y - _l, 2495)), -1)]
 
 

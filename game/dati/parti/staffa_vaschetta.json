@@ -1,0 +1,26 @@
+{
+  "id": "staffa_vaschetta",
+  "nome": "Staffa della vaschetta",
+  "gruppo": "scocca",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "lamiera d'acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "spessore": {"valore": 2.0, "unita": "mm", "stato": "stimato", "nota": "Lamiera: misurarla col calibro su un bordo libero."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Buona", "modello": "res://modelli/staffa_vaschetta_nuova.glb"}
+  },
+  "ispezione": {
+    "invito": "Scuoti la vaschetta con la mano, a motore freddo.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Ferma. Se balla, il tubo sotto lavora e si crepa all'attacco. Se la tua vaschetta è attaccata al radiatore, questa staffa non c'è"}
+  },
+  "mostra": [["Spessore", "spessore"]],
+  "serraggi": {
+    "vite": {"valore": 8, "unita": "Nm", "stato": "da_confermare", "nota": "Usuale per M6 nella lamiera: cercarlo sul manuale."}
+  },
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {}
+}

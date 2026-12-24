@@ -38,7 +38,7 @@ const PASSI := [
 	["Rivedi tutto", "circuito", 0.0, "Quattro sensori ruota arrivano al gruppo ABS. Il servosterzo ha una linea sua, protetta da F05."],
 	["Stacca il negativo", "negativo_staccato", 1.0, "Quadro spento, chiave in tasca, aspetta qualche minuto che le centraline si addormentino. SEMPRE prima il meno: se la chiave da 10 tocca la scocca non succede nulla."],
 	["Stacca il positivo", "positivo_staccato", 1.0, "Allarga il morsetto e sfilalo dritto, senza fare leva sul polo. Ora il positivo. Per l'airbag aspetta il tempo scritto sul manuale."],
-	["Togli la batteria", "batteria_tolta", 1.0, "Libera la staffa al piede. Pesa una dozzina di chili e contiene acido: dritta, con guanti e occhiali."],
+	["Togli la batteria", "batteria_tolta", 1.0, "Prima la fascia che la ferma: una vite da 13, vista 'Scocca'. Pesa una dozzina di chili e contiene acido: dritta, con guanti e occhiali."],
 	["Apri la centralina", "centralina_aperta", 1.0, "Sgancia la molletta e le linguette: coperchio via. Sotto c'è la legenda, tienila davanti."],
 	["Estrai fusibili e relè", "fusibili_tolti", 1.0, "Con la pinzetta di plastica, uno alla volta. Fotografa prima. Il colore dice gli ampere: 5 beige, 7,5 marrone, 10 rosso, 15 azzurro, 20 giallo, 30 verde."],
 	["Togli le lampade", "lampade_tolte", 1.0, "Spina, cappuccio, molletta: la H4 esce all'indietro. Non toccare il vetro con le dita."],

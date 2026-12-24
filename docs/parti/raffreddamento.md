@@ -99,7 +99,7 @@ Solidi chiusi, misure e pesi di catalogo, 30 tubi e 7 pale contati, ventola che 
 
 ## Non modellati
 
-Tubi e radiatore del riscaldamento con il loro spurgo, sensore di temperatura, connettori, traversa e staffe che reggono radiatore e vaschetta (arrivano con la scocca anteriore), interno delle vaschette laterali.
+Tubi e radiatore del riscaldamento con il loro spurgo, sensore di temperatura, connettori, interno delle vaschette laterali.
 
 ## Fonti
 

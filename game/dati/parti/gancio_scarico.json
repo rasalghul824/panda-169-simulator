@@ -8,7 +8,7 @@
   "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
   "quote": {
     "diametro_perno": {"valore": 9.9, "unita": "mm", "stato": "stimato", "nota": "Entra appena nel foro del gommino."},
-    "altezza_gancio": {"valore": 45.0, "unita": "mm", "stato": "stimato", "nota": "Dal perno al fondo della scocca: ipotesi, la scocca non c'e' ancora."}
+    "altezza_gancio": {"valore": 45.0, "unita": "mm", "stato": "stimato", "nota": "Dal perno al fondo della scocca: ipotesi, da qui dipende l'altezza del pianale."}
   },
   "varianti": {
     "nuovo": {"etichetta": "Buono", "modello": "res://modelli/gancio_scarico_nuovo.glb"}

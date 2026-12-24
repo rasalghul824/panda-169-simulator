@@ -1,0 +1,32 @@
+{
+  "id": "staffa_batteria",
+  "nome": "Fascia della batteria",
+  "gruppo": "scocca",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "polipropilene", "densita_kg_m3": 950},
+  "quote": {
+    "larghezza": {"valore": 28.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "spessore": {"valore": 2.5, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Buona", "modello": "res://modelli/staffa_batteria_nuova.glb"},
+    "strappata": {"etichetta": "Strappata", "modello": "res://modelli/staffa_batteria_strappata.glb"}
+  },
+  "ispezione": {
+    "invito": "Prova a muovere la batteria con le mani.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Tiene ferma la batteria. Chiave da 13, senza esagerare: troppo stretta rovina la cassa"},
+    "strappata": {"esito": 2, "testo": "Quasi strappata: in un urto la batteria parte e i poli toccano la lamiera. Da cambiare prima di viaggiare"}
+  },
+  "mostra": [["Larghezza", "larghezza"], ["Spessore", "spessore"]],
+  "serraggi": {
+    "vite": {"valore": 10, "unita": "Nm", "stato": "da_confermare", "nota": "Senza fonte. Stringere finché la batteria non si muove a mano."}
+  },
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {
+    "video_batteria": "https://www.scegliauto.com/en/video/fiat/tutorial/114470/",
+    "haynes": "https://us.haynes.com/blogs/step-by-step-guides/battery-check-fiat-panda-2004-2012"
+  }
+}

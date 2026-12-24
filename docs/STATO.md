@@ -159,7 +159,6 @@ Scheda unica: `docs/parti/scarico.md`. In tutto 35 quote da verificare.
 | Vista "Benzina" | Fatto: il cursore sono i litri e muove livello, galleggiante e spia; 36 passi |
 
 Scheda unica: `docs/parti/alimentazione.md`. In tutto 61 quote da verificare.
-**Prossimo: scocca anteriore**, con traversa e staffe di radiatore e vaschetta, gli attacchi dei ganci di scarico e il pianale che regge il serbatoio.
 
 ## Gruppo 13: impianto elettrico
 
@@ -173,6 +172,20 @@ Scheda unica: `docs/parti/alimentazione.md`. In tutto 61 quote da verificare.
 | Vista "Schema" | Fatto: schema calcolato, tester, 15 guasti da trovare |
 
 Scheda unica: `docs/parti/elettrico.md`. In tutto 98 quote da verificare. Pompa, valvola dei vapori e interruttore inerziale sono quelli del gruppo Benzina: i cavi arrivano li'.
+
+## Gruppo 14: scocca anteriore e pianale
+
+| Componente | Stato |
+|---|---|
+| Puntoni, traversa superiore e di rinforzo | Fatto: 3 schede |
+| Staffe di radiatore e vaschetta | Fatto: 2 schede |
+| Supporto e fascia della batteria | Fatto: 2 schede |
+| Pianale con dadi del serbatoio e appoggi dei ganci | Fatto: 1 scheda |
+| Viti M6, M8, M10 | Fatto: 3 schede |
+| Vista "Scocca" | Fatto: pianale in trasparenza, 24 passi |
+
+Scheda unica: `docs/parti/scocca.md`. In tutto 28 quote da verificare, e tutte le sagome sono ipotesi.
+**Prossimo: carrozzeria anteriore** (parafanghi, passaruota, cofano con serratura, paraurti e griglia), oppure filtro aria e riscaldamento, che mancano ancora nel vano motore.
 
 ## Lato
 
@@ -192,10 +205,12 @@ Impianti, carrozzeria e interni, diagnosi completa.
 - **Scarico e serbatoio**: lo scarico passa sotto e risale in un incavo del serbatoio, a 12 mm. Spostando uno va controllato l'altro (`test_scarico` in `tests/test_alimentazione.py`).
 - **Cavi del freno a mano**: passano sotto il serbatoio, a 4 mm. Se sull'auto passano di lato, rifare `cavo` in `blender/freni.py`.
 - Coppie di serbatoio (35 Nm) e ghiera (60 Nm): sono della 500L.
-- **Batteria: risolto**, sta a sinistra, lato guidatore (visto sull'auto). E' modellata sopra il cambio. Il libretto la dava a destra. Da guardare ancora: se i fusibili le stanno davanti, da che parte sono i poli, dove passano i due tubi freno tra pompa e ABS (ora le girano attorno).
+- **Batteria: risolto**, sta a sinistra, lato guidatore (visto sull'auto). E' modellata sopra il cambio. Il libretto la dava a destra. **Fusibili davanti alla batteria: visto sull'auto**, come nel modello. Da guardare ancora: da che parte sono i poli (nel modello guardano avanti, col piu' verso il lato guida), dove passano i due tubi freno tra pompa e ABS (ora le girano attorno).
 - **Sonda lambda a valle**: messa sul tubo d'uscita del catalizzatore, prima della flangia. Il manuale Fiat la chiama "sul catalizzatore - 2" e non la nomina smontando il tubo centrale. Punto, inclinazione e posto della spina sono stimati. Cavo di catalogo da 210 mm, ma altri ricambi vanno da 200 a 480.
-- **Flangia del catalizzatore**: la pagina Fiat 2752513 parla di un dado M10x1,25 a 40 Nm; qui ci sono tre M8 a 25 Nm. Guardare e poi correggere.
+- **Flangia del catalizzatore**: la pagina Fiat 2752513 parla di un dado M10x1,25 a 40 Nm; qui ci sono tre M8 a 25 Nm. Riletta: nomina un dado solo. Guardare quanti sono e che chiave prendono, poi correggere.
 - **Vaschetta**: qui e' separata, ma molte 1.2 l'hanno attaccata al radiatore. Guardare per prima cosa. Posizioni, soglie della ventola e tubo di ferro sono stimati: elenco in `docs/parti/raffreddamento.md`.
+- **Scocca**: sagome di traverse, puntoni, supporto batteria e pianale tutte ipotizzate. Coppia delle M8 della traversa superiore: 24 o 40 Nm secondo la pagina del manuale Fiat. Elenco in `docs/parti/scocca.md`.
+- **Litri dell'impianto di raffreddamento**: qui 4,5 (forum), il manuale Fiat (2752378) dice 6,5. Controllare a quale versione si riferisce, poi correggere `liquido_impianto`.
 - **Scarico**: percorso, forma del silenziatore, numero dei prigionieri, lato e posizione dei gommini sono ipotesi. La traversa ha ora un arco per farlo passare. Staffa del catalizzatore non modellata. Elenco in `docs/parti/scarico.md`.
 - **Comandi**: la leva della frizione sul cambio ora guarda a sinistra (in avanti il cavo di catalogo non arrivava): controllare sull'auto. Quale dei due cavi marce sia il lungo e' un'ipotesi. Corsa del pedale 140 o 115 mm. Elenco in `docs/parti/comandi.md`.
 - **Paratia**: sta a z = 310 per ipotesi. Il pedale della frizione a fondo corsa ci arriva vicino.
@@ -270,6 +285,15 @@ Il freno posteriore e' a tamburo.
 - La vista contiene un `Motore` intero, che contiene uno `Sterzo`: e' la piu' pesante.
 - `foto.sh` accetta `--salta=N` nelle viste di tutta l'auto: fa N passi senza animazioni, circa 15 secondi. Per il motore e il cambio usare questo, non `--passi`.
 - Solo il cambio: `pytest tests/test_cambio.py`, circa un minuto e mezzo.
+
+## Come e' fatta la scocca
+
+- Coordinate dell'auto. `blender/scocca.py` scrive `game/dati/scocca.json`; `Scocca` (scocca.gd) e `tests/scocca.py` leggono solo posizioni.
+- La vista mostra anche radiatore, vaschetta, batteria, serbatoio e scarico, presi dai loro json.
+- Fa parte di `vicini()` in `tests/elettrico.py`: i cavi le girano attorno. Cambiando la scocca rilanciare `strumenti/percorsi_elettrici.py` e rigenerare `cablaggio_*` e `cavo_*`.
+- Prove veloci: `pytest tests/test_scocca.py` (15 secondi) e `solo_scocca.gd` (mezzo minuto).
+- `foto.sh`: `--vista` va messa prima di `--salta`, altrimenti i passi non vengono fatti.
+- Pagine 7210A18 e 7210A02 del manuale su `4cardata.info`: indirizzi in fondo a `docs/parti/scocca.md`.
 
 ## Come sono fatti i comandi
 

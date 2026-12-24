@@ -42,7 +42,7 @@ const PASSI := [
 	["Togli il manicotto alto", "manicotto_alto_tolto", 1.0, "Allenta le fascette e falle scorrere. Se la gomma è incollata ruotala, non fare leva: il bocchettone di plastica si spezza."],
 	["Togli la ventola", "ventola_tolta", 1.0, "Quattro viti nella plastica. Sfila il telaio verso l'alto senza strisciare sulle alette."],
 	["Stacca i tubetti", "tubetti_tolti", 1.0, "Quello grosso va alla vaschetta, quello sottile è lo sfiato. Segna dove passano."],
-	["Togli il radiatore", "radiatore_tolto", 1.0, "Sta appoggiato su gommini. Copri le alette con un cartone: si piegano con niente. Sull'auto prima va tolta la traversa davanti, che qui manca."],
+	["Togli il radiatore", "radiatore_tolto", 1.0, "Sta appoggiato su gommini. Copri le alette con un cartone: si piegano con niente. Sull'auto prima vanno tolte staffe e traversa superiore: vista 'Scocca'."],
 	["Togli la vaschetta", "vaschetta_tolta", 1.0, "Lavala con acqua calda. Se è gialla e opaca non leggi più il livello: cambiala."],
 	["Togli il tubo di ferro", "tubo_acqua_tolto", 1.0, "Solo se è arrugginito o perde. Una vite da 10, poi si sfila dal basamento: la guarnizione si butta."],
 	["Rimetti il tubo di ferro", "tubo_acqua_tolto", 0.0, "Guarnizione nuova, un velo d'acqua saponata, sede pulita. Mai olio minerale sulla gomma."],

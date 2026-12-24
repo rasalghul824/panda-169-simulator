@@ -86,6 +86,10 @@ func _esegui() -> void:
 			["canister", Vector3.ZERO, 0], ["vite_canister", Vector3(0, 22, 0), 1], ["tubo_vapori_serbatoio", Vector3.ZERO, 2], ["tubo_vapori_motore", Vector3.ZERO, 2], ["valvola_vapori", Vector3(0, 80, 0), 0], ["tubo_vapori_aspirazione", Vector3.ZERO, 2],
 			["interruttore_inerziale", Vector3.ZERO, 2]]:
 		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
+	for m in [["longherone_ant", Vector3.ZERO, 1], ["traversa_rinforzo_ant", Vector3.ZERO, 1], ["traversa_superiore_ant", Vector3.ZERO, 1], ["staffa_radiatore", Vector3.ZERO, 1], ["staffa_vaschetta", Vector3.ZERO, 1], ["supporto_batteria", Vector3.ZERO, 1],
+			["staffa_batteria", Vector3(0, 28, 0), 1], ["pianale", Vector3(0, 1300, 2260), 1], ["vite_scocca_m6", Vector3(0, 22, 0), 1], ["vite_scocca_m8", Vector3(0, 28, 0), 1], ["vite_scocca_m10", Vector3(0, 35, 0), 1]]:
+		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
+	_prova_scocca()
 	_prova_alimentazione()
 	_prova_raffreddamento()
 	_prova_comandi()
@@ -181,6 +185,9 @@ func _esegui() -> void:
 			["fascetta_benzina", 0, "bordino", "asciutto"], ["tubo_mandata", 0, "PERICOLO", "senza ritorno"], ["tubo_mandata", 1, "Non avviare", "anello"], ["tubo_sfiato_serbatoio", 1, "pistola", "Raddrizzalo"], ["canister", 1, "rabbocchi", "si cambia"],
 			["vite_canister", 0, "fango", "grasso"], ["tubo_vapori_serbatoio", 1, "odore", "sole"], ["tubo_vapori_motore", 1, "minimo", "aria"], ["valvola_vapori", 0, "chiusa", "ticchettio"], ["valvola_vapori", 1, "spenta", "pieno"],
 			["tubo_vapori_aspirazione", 1, "farfalla", "minimo"], ["interruttore_inerziale", 1, "asciutto", "premilo"],
+			["longherone_ant", 0, "colpo", "banco di riscontro"], ["traversa_rinforzo_ant", 1, "acqua", "radiatore"], ["traversa_superiore_ant", 1, "cofano", "serratura"], ["staffa_radiatore", 0, "gola", "ipotesi"], ["staffa_vaschetta", 0, "balla", "radiatore"],
+			["supporto_batteria", 1, "bicarbonato", "cambio"], ["staffa_batteria", 0, "Chiave da 13", "cassa"], ["staffa_batteria", 1, "urto", "poli"], ["pianale", 0, "quattro dadi", "quattro ganci"], ["pianale", 1, "carrozziere", "revisione"],
+			["vite_scocca_m6", 0, "Sei", "dado saldato"], ["vite_scocca_m8", 0, "Sette", "fascia"], ["vite_scocca_m10", 0, "Quattro", "puntoni"],
 			["vite_spina_disco_ant", 0, "guida", "allineati"], ["vite_disco_ant", 0, "bulloni", "Poca coppia"], ["raccordo_tubo_freno_ant", 1, "chiave per raccordi", "Sbloccante"]]:
 		_premi_vista(visore, caso[0])
 		visore.get_node("%Varianti").get_child(caso[1]).pressed.emit()
@@ -209,7 +216,7 @@ func _esegui() -> void:
 	verifica("2,4 mm" in visore.esito.text and not visore.contenuto.ruota.visible, "tolta la ruota mostra la sporgenza del pistoncino")
 
 	# Viste di tutta l'auto: ogni passo porta la sua proprieta' al valore giusto e la camera torna indietro.
-	for v in ["sterzo", "impianto_freni", "comandi", "alimentazione", "scarico", "raffreddamento"]:
+	for v in ["sterzo", "impianto_freni", "comandi", "alimentazione", "scarico", "scocca", "raffreddamento"]:
 		_premi_vista(visore, v)
 		verifica(not visore.lati.visible and visore.cursore.visible == (v in ["sterzo", "raffreddamento", "alimentazione"]), v + ": nessun lato da scegliere")
 		for p in visore._passi():
@@ -919,6 +926,35 @@ func _prova_raffreddamento() -> void:
 	e._posa()
 	verifica(e.voci.all(func(v): return v.nodo.visible and v.nodo.transform.is_equal_approx(prima[v.nome])), "raffreddamento: rimontato, ogni pezzo e' in sede")
 	verifica(e.temperatura == 20.0 and e.ventola == 0 and e.spurgo_aperto == 0.0, "raffreddamento: alla fine e' tutto freddo e chiuso")
+	e.free()
+
+
+## Scocca: ogni pezzo in sede, smontaggio e ritorno; il lato sinistro e' specchiato e piu' lungo.
+func _prova_scocca() -> void:
+	var e := Scocca.new()
+	root.add_child(e)
+	e.monta(false)
+	var prima := {}
+	for v in e.voci:
+		prima[v.nome] = v.nodo.transform
+		verifica(v.nodo.transform.origin.distance_to(v.sede.origin / 1000.0) < 1e-5 and v.nodo.visible, "scocca: %s in sede" % v.nome)
+	var destro: MeshInstance3D = e.pezzi["longherone_ant destro vernice_scocca"]
+	var sinistro: MeshInstance3D = e.pezzi["longherone_ant sinistro vernice_scocca"]
+	verifica(sinistro.transform.basis.determinant() < 0.0 and destro.transform.basis.determinant() > 0.0, "scocca: il puntone sinistro e' specchiato")
+	verifica(sinistro.mesh.get_aabb().size.z > destro.mesh.get_aabb().size.z + 0.3, "scocca: il sinistro prosegue sotto la batteria")
+	e.spaccato = 1.0
+	verifica(e.pezzi["pianale vernice_scocca"].material_override != null, "scocca: pianale in trasparenza")
+	e.spaccato = 0.0
+	verifica(e.pezzi["pianale vernice_scocca"].material_override == null, "scocca: pianale richiuso")
+	var fatti := []
+	for p in Scocca.PASSI:
+		if Scocca.MOSSE.has(p[1]):
+			e.set(p[1], p[2])
+			fatti.append(p[1])
+			if p[1] == "serbatoio_tolto" and p[2] == 1.0:
+				verifica(e.voci.all(func(v): return v.nodo.visible == (v.id in ["longherone_ant", "pianale", "gancio_scarico", "centralina_vano_motore"])), "scocca: smontato tutto, resta cio' che e' saldato")
+	verifica(Scocca.MOSSE.keys().all(func(k): return fatti.count(k) == 2), "scocca: ogni passo si smonta e si rimonta una volta")
+	verifica(e.voci.all(func(v): return v.nodo.visible and v.nodo.transform.is_equal_approx(prima[v.nome])), "scocca: rimontato, ogni pezzo e' in sede")
 	e.free()
 
 

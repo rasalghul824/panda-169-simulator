@@ -70,7 +70,7 @@ Pompa benzina (N40), elettrovalvola dei vapori (L10) e interruttore inerziale (I
 - **Avviamento e ricarica (169)**: F23 alimenta il blocchetto H1; in AVV il pin 3 comanda il motorino; l'alternatore ricarica passando dal motorino; il morsetto D+ dà massa al body computer quando non carica.
 - **Iniezione**: elenco dei componenti dal manuale della 169; alimentazioni F16, F18, T09 con F17, F11 e F22, pompa a massa attraverso l'inerziale: dal manuale della Lancia Ypsilon 1.2 8v, simile ma da confermare sulla Panda.
 - **Lampade**: H4 60/55 W, P21/5W, P21W, W5W, dal libretto.
-- **Batteria a sinistra**, lato guidatore: visto sull'auto. Il libretto la mette a destra coi fusibili accanto: qui i fusibili l'hanno seguita, davanti alla batteria. Il lato dei fusibili e' un'ipotesi.
+- **Batteria a sinistra**, lato guidatore: visto sull'auto. Il libretto la mette a destra coi fusibili accanto: qui i fusibili l'hanno seguita, davanti alla batteria: visto anche questo sull'auto.
 - **Sonda a valle**: il manuale elenca K17 "sul catalizzatore" e K18 "sul catalizzatore - 2", senza dire quale sia a monte. Qui K17 e' a monte. Nello schema il suo riscaldatore sta sotto F11 come l'altra: da confermare.
 - Le fonti non concordano su: F12 e F13 (10 A nel manuale, 7,5 nel libretto 2007), F23 (blocchetto nel manuale, ABS nel libretto), F42 e F44 (F87 e F85 nel libretto). **I numeri sono cambiati negli anni: vale la legenda sul coperchio della tua auto.**
 
@@ -109,7 +109,7 @@ Solidi chiusi, quote, quantità; **nessun contatto tra cavi, pezzi nuovi e tutto
 
 ## Da verificare sull'auto
 
-- Dove sono i fusibili rispetto alla batteria e da che parte guardano i poli.
+- Da che parte guardano i poli.
 - Legenda dei fusibili sul coperchio.
 - Posizione di centralina motore, body computer, inerziale, clacson, motorino tergi, fari e fanali: tutte stimate, manca la carrozzeria.
 - Dove sono avvitati pressione olio, detonazione, temperatura e retromarcia.
@@ -118,7 +118,7 @@ Solidi chiusi, quote, quantità; **nessun contatto tra cavi, pezzi nuovi e tutto
 
 ## Non modellati
 
-Staffa della batteria, frecce laterali, luci targa, fendinebbia, alzacristalli, chiusura centralizzata, lunotto, motorino del tergilunotto, ventola abitacolo, radio, airbag, presa diagnosi, fermagli dei cavi, molletta e cappuccio della H4.
+Frecce laterali, luci targa, fendinebbia, alzacristalli, chiusura centralizzata, lunotto, motorino del tergilunotto, ventola abitacolo, radio, airbag, presa diagnosi, fermagli dei cavi, molletta e cappuccio della H4.
 
 ## Fonti
 

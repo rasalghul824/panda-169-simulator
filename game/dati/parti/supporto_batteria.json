@@ -1,0 +1,28 @@
+{
+  "id": "supporto_batteria",
+  "nome": "Supporto della batteria",
+  "gruppo": "scocca",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "lamiera d'acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "spessore": {"valore": 2.5, "unita": "mm", "stato": "stimato", "nota": "Lamiera: misurarla col calibro su un bordo libero."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/supporto_batteria_nuovo.glb"},
+    "corroso": {"etichetta": "Corroso", "modello": "res://modelli/supporto_batteria_corroso.glb"}
+  },
+  "ispezione": {
+    "invito": "Batteria tolta: guarda sotto la vaschetta.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Vernice intera. Regge una dozzina di chili che sobbalzano a ogni buca"},
+    "corroso": {"esito": 2, "testo": "L'acido ha mangiato la lamiera. Neutralizza con acqua e bicarbonato: se è assottigliata si cambia, altrimenti la batteria finisce sul cambio"}
+  },
+  "mostra": [["Spessore", "spessore"]],
+  "serraggi": {
+    "viti": {"valore": 24, "unita": "Nm", "stato": "da_confermare", "nota": "Usuale per M8: cercarlo sul manuale."}
+  },
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {}
+}

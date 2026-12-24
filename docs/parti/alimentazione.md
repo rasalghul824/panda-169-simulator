@@ -99,7 +99,7 @@ Solidi chiusi, 5, 20 e 35 litri misurati sul vuoto del modello, spazio per l'ari
 
 ## Non modellati
 
-Coperchio sotto il sedile, paracalore tra scarico e serbatoio, riparo del passaruota, sportello, viti della bocca, pianale e dadi delle viti del serbatoio, mollette dei tubi, connettori elettrici, laccio del tappo, valvole dentro il tappo.
+Coperchio sotto il sedile, paracalore tra scarico e serbatoio, riparo del passaruota, sportello, viti della bocca, mollette dei tubi, connettori elettrici, laccio del tappo, valvole dentro il tappo.
 
 ## Fonti
 

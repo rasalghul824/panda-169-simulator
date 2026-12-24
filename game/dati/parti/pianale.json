@@ -1,0 +1,28 @@
+{
+  "id": "pianale",
+  "nome": "Pianale",
+  "gruppo": "scocca",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "lamiera d'acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "spessore": {"valore": 1.2, "unita": "mm", "stato": "stimato", "nota": "Lamiera: misurarla col calibro su un bordo libero."},
+    "spessore_piedi": {"valore": 3.0, "unita": "mm", "stato": "stimato", "nota": "Lamiera più dado saldato. Da misurare."},
+    "foro_pompa": {"valore": 176.0, "unita": "mm", "stato": "stimato", "nota": "Deve lasciar passare la ghiera da 155 mm. Da misurare sotto il sedile posteriore."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Sano", "modello": "res://modelli/pianale_nuovo.glb"},
+    "marcio": {"etichetta": "Bucato", "modello": "res://modelli/pianale_marcio.glb"}
+  },
+  "ispezione": {
+    "invito": "Da sotto, con la luce radente: cerca bolle nella vernice.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Sano. Regge il serbatoio con quattro dadi saldati e lo scarico con quattro ganci"},
+    "marcio": {"esito": 2, "testo": "Passante vicino al sottoporta. È struttura: lo ripara il carrozziere saldando lamiera nuova, col serbatoio smontato. Alla revisione non passa"}
+  },
+  "mostra": [["Spessore", "spessore"], ["Foro pompa", "foro_pompa"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {}
+}

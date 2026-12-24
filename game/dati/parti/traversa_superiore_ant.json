@@ -1,0 +1,32 @@
+{
+  "id": "traversa_superiore_ant",
+  "nome": "Traversa superiore",
+  "gruppo": "scocca",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "lamiera d'acciaio", "densita_kg_m3": 7850},
+  "quote": {
+    "spessore": {"valore": 1.2, "unita": "mm", "stato": "stimato", "nota": "Lamiera: misurarla col calibro su un bordo libero."},
+    "spessore_attacco": {"valore": 2.5, "unita": "mm", "stato": "stimato", "nota": "Linguetta sotto le viti. Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Dritta", "modello": "res://modelli/traversa_superiore_ant_nuova.glb"},
+    "piegata": {"etichetta": "Ammaccata", "modello": "res://modelli/traversa_superiore_ant_piegata.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda se il cofano chiude con la luce uguale dai due lati.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Dritta. Tolta questa, il radiatore esce verso l'alto"},
+    "piegata": {"esito": 1, "testo": "Ammaccata davanti. Se la luce del cofano non è uguale, la serratura lavora storta: si raddrizza o si cambia"}
+  },
+  "mostra": [["Spessore", "spessore"], ["Attacco", "spessore_attacco"]],
+  "serraggi": {
+    "viti": {"valore": 24, "unita": "Nm", "stato": "da_confermare", "fonte": "elearn_frontale", "nota": "M8. La stessa copia del manuale dà 24 Nm nel gruppo frontale completo e 40 Nm nella sola traversa: scelto il più basso, usuale per M8."}
+  },
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {
+    "elearn_frontale": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/169001929",
+    "elearn_traversa": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/169001940"
+  }
+}

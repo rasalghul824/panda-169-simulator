@@ -67,7 +67,7 @@ def in_moto():
 
 @lru_cache(None)
 def vicini():
-    """Tutto il resto dell'auto: motore, cambio, comandi, raffreddamento, scarico, benzina, sterzo, freni, sospensioni, quattro ruote."""
+    """Tutto il resto dell'auto: motore, cambio, comandi, raffreddamento, scarico, benzina, scocca, sterzo, freni, sospensioni, quattro ruote."""
     import freni as F
     from alimentazione import montati as alimentazione
     from comandi import Comandi, cambio_nell_auto
@@ -76,10 +76,11 @@ def vicini():
     from motore import montati as motore
     from raffreddamento import montati as raffreddamento
     from scarico import montati as scarico
+    from scocca import montati as scocca
     from test_cambio import tutto_attorno
     c = Comandi(C.Stato())
     m = dict(tutto_attorno())
     m |= {"motore " + k: x.translate(list(P["motore"])) for k, x in motore(0.0).items()}
-    m |= {"acqua " + k: x for k, x in raffreddamento().items()} | {"scarico " + k: x for k, x in scarico().items()} | {"benzina " + k: x for k, x in alimentazione().items()}
+    m |= {"acqua " + k: x for k, x in raffreddamento().items()} | {"scarico " + k: x for k, x in scarico().items()} | {"benzina " + k: x for k, x in alimentazione().items()} | {"scocca " + k: x for k, x in scocca().items()}
     m |= {"cambio " + k: x for k, x in cambio_nell_auto(c.st).items()} | {"comandi " + k: x for k, x in comandi(c).items()}
     return m | {"dietro " + k: manifold(x) for k, x in (F.dietro(0.0) | F.freno_a_mano()).items()}

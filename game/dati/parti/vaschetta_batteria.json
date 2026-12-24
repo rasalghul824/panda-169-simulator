@@ -17,7 +17,7 @@
   "ispezione": {
     "invito": "Prova a muovere la batteria con le mani.",
     "azione": "Ispeziona",
-    "nuova": {"esito": 0, "testo": "La staffa blocca la batteria sul piede: non deve muoversi con le mani"},
+    "nuova": {"esito": 0, "testo": "La fascia blocca la batteria: non deve muoversi con le mani"},
     "corrosa": {"esito": 1, "testo": "Polvere bianca e ruggine: è uscito acido. Neutralizza con acqua e bicarbonato, sciacqua, poi vernice"}
   },
   "mostra": [["Spessore", "spessore"], ["Bordo", "altezza_bordo"]],

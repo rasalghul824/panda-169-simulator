@@ -22,6 +22,7 @@ I pezzi nascono da script Blender in misure reali. Il gioco è in Godot 4.6.
 ![Alimentazione benzina](docs/img/benzina_moto.png)
 ![Impianto di scarico](docs/img/scarico_insieme.png)
 ![Silenziatore in trasparenza](docs/img/scarico_gas.png)
+![Scocca anteriore e pianale](docs/img/scocca_batteria.png)
 
 ## Provare il gioco
 
