@@ -18,6 +18,7 @@ I pezzi nascono da script Blender in misure reali. Il gioco è in Godot 4.6.
 ![Comandi del cambio](docs/img/comandi_insieme.png)
 ![Impianto elettrico](docs/img/elettrico_auto.png)
 ![Schema elettrico calcolato](docs/img/schema_fanali.png)
+![Raffreddamento a motore caldo](docs/img/raffreddamento_caldo.png)
 
 ## Provare il gioco
 

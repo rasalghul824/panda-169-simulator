@@ -1,6 +1,6 @@
 # Stato del progetto
 
-Aggiornato: 23 dicembre 2026
+Aggiornato: 24 dicembre 2026
 
 ## Decisioni prese
 
@@ -123,7 +123,19 @@ Scheda unica: `docs/parti/cambio.md`. Cambio C514, rapporti della 1.2 8v (finale
 | Vista "Comandi" | Fatto: pedale e leva muovono il cambio attraverso i cavi, registro; 29 passi |
 
 Scheda unica: `docs/parti/comandi.md`. In tutto 44 quote da verificare.
-**Prossimo: raffreddamento** (radiatore, ventola, manicotti, vaschetta), poi scarico e scocca anteriore.
+
+## Gruppo 10: raffreddamento
+
+| Componente | Stato |
+|---|---|
+| Radiatore, vite di spurgo, gommini | Fatto: 3 schede |
+| Elettroventola e viti | Fatto: 2 schede |
+| Manicotti, tubo di ferro, fascette | Fatto: 7 schede |
+| Vaschetta, tappo, tubetti | Fatto: 4 schede |
+| Vista "Raffredd." | Fatto: il cursore e' la temperatura e comanda termostato, ventola e livello; 28 passi |
+
+Scheda unica: `docs/parti/raffreddamento.md`. In tutto 54 quote da verificare. Versione senza clima, vaschetta separata.
+**Prossimo: scarico** (dal catalizzatore al terminale), poi scocca anteriore con traversa e staffe di radiatore e vaschetta.
 
 ## Impianto elettrico
 
@@ -136,8 +148,8 @@ Scheda unica: `docs/parti/comandi.md`. In tutto 44 quote da verificare.
 | Vista "Elettrico" | Fatto: sei circuiti da seguire, smontaggio, 22 passi |
 | Vista "Schema" | Fatto: schema calcolato, tester, 15 guasti da trovare |
 
-Scheda unica: `docs/parti/elettrico.md`. In tutto 95 quote da verificare. Sviluppato in parallelo a raffreddamento e scarico, sul ramo `impianto-elettrico`.
-**Dopo aver unito raffreddamento e scarico**: `python3 strumenti/percorsi_elettrici.py`, rigenerare `cablaggio_*` e `cavo_*`, collegare elettroventola (`N12`) e seconda lambda (`K18`), aprire i fori dei sensori nei getti.
+Scheda unica: `docs/parti/elettrico.md`. In tutto 95 quote da verificare. Sviluppato in parallelo sul ramo `impianto-elettrico`, che contiene gia' il raffreddamento.
+**Dopo aver unito lo scarico**: `python3 strumenti/percorsi_elettrici.py`, rigenerare `cablaggio_*` e `cavo_*`, collegare la seconda lambda (`K18`), aprire i fori dei sensori nei getti.
 
 ## Lato
 
@@ -153,6 +165,7 @@ Impianti, carrozzeria e interni, diagnosi completa.
 ## Questioni aperte
 
 - **Batteria**: il libretto Fiat la mette a destra, coi fusibili accanto, e lì è modellata; la vista Comandi dice sopra il cambio, a sinistra. Aprire il cofano e guardare. Il resto in `docs/parti/elettrico.md`.
+- **Vaschetta**: qui e' separata, ma molte 1.2 l'hanno attaccata al radiatore. Guardare per prima cosa. Posizioni, soglie della ventola e tubo di ferro sono stimati: elenco in `docs/parti/raffreddamento.md`.
 - **Comandi**: la leva della frizione sul cambio ora guarda a sinistra (in avanti il cavo di catalogo non arrivava): controllare sull'auto. Quale dei due cavi marce sia il lungo e' un'ipotesi. Corsa del pedale 140 o 115 mm. Elenco in `docs/parti/comandi.md`.
 - **Paratia**: sta a z = 310 per ipotesi. Il pedale della frizione a fondo corsa ci arriva vicino.
 - **Cambio**: denti dedotti dai rapporti, disposizione interna, interassi e forma dei getti stimati. Elenco in `docs/parti/cambio.md`.
@@ -239,6 +252,13 @@ Il freno posteriore e' a tamburo.
 - Prove veloci: `pytest tests/test_elettrico.py tests/test_circuito.py` (15 secondi) e `solo_elettrico.gd` (un minuto).
 - `foto.sh` nella vista Schema accetta `--guasto=massa_fanale` e `--comando=freno,1`.
 - Il manuale eLearn della 169 si legge su `4cardata.info/elearn/169/2/2009000/2000901`: usarlo anche per coppie e altri gruppi.
+
+## Come e' fatto il raffreddamento
+
+- Coordinate dell'auto. `blender/raffreddamento.py` scrive `game/dati/raffreddamento.json`; `Raffreddamento` (raffreddamento.gd) e `tests/raffreddamento.py`: stessi conti, cambiarli insieme.
+- Contiene un `Motore`. Tutto dipende da `temperatura` (20-110); la ventola ha l'isteresi, quindi conta anche da dove si arriva.
+- Gli attacchi sul motore (`BOCCA_CALDA`, `INGRESSO_POMPA`) stanno in `blender/motore.py`: spostandoli i manicotti si rifanno da soli, ma la lunghezza e' fissa e possono non arrivare.
+- Solo il raffreddamento: `pytest tests/test_raffreddamento.py`, 10 secondi.
 
 ## Come e' fatta la gamba nel gioco
 

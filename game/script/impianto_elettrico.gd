@@ -10,10 +10,10 @@ const DX := Vector3(0, 1, 0)
 const COLORI_FUSIBILI := {5.0: Color("d9b98a"), 7.5: Color("8a4b22"), 10.0: Color("d92b2b"), 15.0: Color("3fa7e0"), 20.0: Color("f2d13a"), 30.0: Color("3bb559"), 40.0: Color("f08a24"), 60.0: Color("2b5fd9"), 70.0: Color("a8794a")}
 ## Il resto dell'auto, in trasparenza. Pezzi che nascono in sede: nelle coordinate del motore e in quelle dell'auto.
 const SFONDO_MOTORE := ["blocco_motore", "testata", "coperchio_punterie", "coppa_olio", "collettore_aspirazione", "corpo_farfallato", "collettore_scarico", "termostato", "scatola_cambio", "campana_cambio"]
-const SFONDO_AUTO := ["volante", "servofreno", "pedale_freno", "leva_freno_mano"]
+const SFONDO_AUTO := ["volante", "servofreno", "pedale_freno", "leva_freno_mano", "radiatore", "manicotto_superiore", "manicotto_inferiore", "vaschetta_acqua"]
 ## Pezzi elettrici gia' modellati con altri gruppi.
 const DEL_MOTORE := ["alternatore", "motorino_avviamento", "bobina_accensione", "rampa_iniettori", "sensore_giri", "sensore_fase", "sonda_lambda", "candela"]
-const DELL_AUTO := ["centralina_abs", "piantone_sterzo"]
+const DELL_AUTO := ["centralina_abs", "piantone_sterzo", "elettroventola"]
 const TINTA_CAVI := {"cablaggio_motore": Color("2f9e6e"), "cablaggio_anteriore": Color("2b6fb5"), "cablaggio_plancia": Color("8a5bc4"), "cablaggio_posteriore": Color("c2507c")}
 const USATI := ["fusibile F22", "rele T09"]  ## Nello stato usurato tra tanti fusibili se ne brucia uno.
 const PIEGA := 190.0  ## mm di cavo che si piegano alzando un morsetto.
@@ -32,7 +32,7 @@ const PASSI := [
 	["Segui l'avviamento", "circuito", 1.0, "Quattro cablaggi di colori diversi, più i cavi grossi della batteria. Sull'auto sono tutti neri: qui i colori servono a seguirli. Il resto dell'auto è in trasparenza."],
 	["Segui l'iniezione", "circuito", 2.0, "Avviamento: dal polo positivo al motorino il cavo non ha fusibile. L'alternatore ricarica passando dallo stesso perno, come scrive il manuale Fiat."],
 	["Segui i fari", "circuito", 3.0, "Iniezione: ogni sensore ha il suo ramo fino alla centralina motore. Dietro, l'inerziale e la pompa benzina."],
-	["Segui gli stop", "circuito", 4.0, "Fari: un ramo per lato. Quello sinistro attraversa tutto il frontale."],
+	["Segui gli stop", "circuito", 4.0, "Fari: un ramo per lato. Quello sinistro attraversa tutto il vano motore."],
 	["Segui clacson e tergi", "circuito", 5.0, "Dal pedale al body computer, poi sul pavimento a sinistra fino ai fanali."],
 	["Segui ABS e servosterzo", "circuito", 6.0, "Clacson in basso a sinistra: prende acqua e sale, è tra i primi a guastarsi."],
 	["Rivedi tutto", "circuito", 0.0, "Quattro sensori ruota arrivano al gruppo ABS. Il servosterzo ha una linea sua, protetta da F05."],

@@ -88,7 +88,7 @@ def test_varianti_senza_contatti():
 def test_spine_infilate(cavi):
     """Ogni spina tocca il suo pezzo se la si spinge di 3 mm."""
     fermi = montati(senza=CABLAGGI) | vicini()
-    aspettano = {"N12", "K18", "K70 dx", "K70 sx"}     # radiatore e scarico non ci sono ancora; i cavi ABS davanti li stende il gioco
+    aspettano = {"K18", "K70 dx", "K70 sx"}     # lo scarico non c'e' ancora; i cavi ABS davanti li stende il gioco
     for n, p in PORTE.items():
         if n in aspettano:
             continue
@@ -156,7 +156,7 @@ def test_grossezza(nome):
 # --- Schema -----------------------------------------------------------------------------------------------------------
 def test_schema_e_pezzi():
     """Ogni simbolo che nomina un pezzo lo nomina giusto, i fusibili hanno gli stessi ampere, le tavole accendono rami veri."""
-    altri = {v["nome"] for v in json.loads((GAME / "dati/motore.json").read_text(encoding="utf-8"))["sedi"]} | {"centralina_abs", "piantone_sterzo"}
+    altri = {v["nome"] for v in json.loads((GAME / "dati/motore.json").read_text(encoding="utf-8"))["sedi"]} | {"centralina_abs", "piantone_sterzo", "elettroventola"}
     for i, d in SCHEMA["elementi"].items():
         assert "pezzo" not in d or d["pezzo"] in set(SEDI) | altri, i
         if d["tipo"] == "fusibile":

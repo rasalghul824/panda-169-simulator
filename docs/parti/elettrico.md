@@ -4,6 +4,7 @@ Gruppi **Batteria**, **Elettrico**, **Sensori**, **Cablaggi**; viste **Insieme >
 
 ![Tutti i cavi](../img/elettrico_auto.png)
 ![Il circuito dell'iniezione](../img/elettrico_iniezione.png)
+![I fari](../img/elettrico_fari.png)
 ![Batteria staccata](../img/elettrico_batteria.png)
 ![Fusibili](../img/elettrico_fusibili.png)
 ![Schema: avviamento](../img/schema_avviamento.png)
@@ -15,7 +16,7 @@ Gruppi **Batteria**, **Elettrico**, **Sensori**, **Cablaggi**; viste **Insieme >
 | Pezzo | Quote da catalogo | Da verificare |
 |---|---|---|
 | Batteria | lunghezza 207, larghezza 175, altezza 190, tensione 12 | 3 su 7 |
-| Vaschetta e staffa della batteria | nessuna | 2 su 2 |
+| Vaschetta della batteria | nessuna | 2 su 2 |
 | Morsetto positivo | nessuna | 4 su 4 |
 | Morsetto negativo | nessuna | 4 su 4 |
 | Cavo positivo | nessuna | 2 su 2 |
@@ -90,7 +91,8 @@ Gruppi **Batteria**, **Elettrico**, **Sensori**, **Cablaggi**; viste **Insieme >
 
 - `blender/elettrico.py`: posizioni dei pezzi e dei connettori (`PORTE`), scrive `game/dati/elettrico.json`.
 - `strumenti/percorsi_elettrici.py` legge **tutta l'auto** e trova da solo i percorsi: ogni ramo parte dalla spina e raggiunge il fascio, sta accosto ai pezzi, lontano da scarico, cinghie e ruote, passa la paratia nei fori. Conta i fili e da lì ricava la grossezza. Scrive `percorsi_elettrici.json`. Un minuto e mezzo.
-- **Quando arrivano raffreddamento e scarico**: rilanciarlo, poi rigenerare `cablaggio_*` e `cavo_*`. Le loro zone sono già lasciate libere (`RISERVATE`). Due spine aspettano lì: `N12` elettroventola, `K18` seconda lambda.
+- **Raffreddamento già unito**: i cavi girano attorno a radiatore, vaschetta e manicotti, e la spina `N12` è sull'elettroventola.
+- **Quando arriva lo scarico**: rilanciarlo, poi rigenerare `cablaggio_*` e `cavo_*`. La sua zona è già lasciata libera (`RISERVATE`), e lì aspetta la spina `K18` della seconda lambda.
 - I colori dei cavi nel gioco servono a seguirli: sull'auto sono neri, e i colori dei singoli fili non sono stati trovati.
 
 ## Cosa provano i test
@@ -108,7 +110,7 @@ Solidi chiusi, quote, quantità; **nessun contatto tra cavi, pezzi nuovi e tutto
 
 ## Non modellati
 
-Frecce laterali, luci targa, fendinebbia, alzacristalli, chiusura centralizzata, lunotto, motorino del tergilunotto, ventola abitacolo, radio, airbag, presa diagnosi, serbatoio (la pompa è sospesa), fermagli dei cavi, molletta e cappuccio della H4. I fori filettati per i sensori **non sono ancora aperti** nei getti di basamento, cambio, termostato e collettore: aspettano che gli altri gruppi siano fusi nel ramo principale, per non toccare gli stessi file.
+Staffa della batteria, frecce laterali, luci targa, fendinebbia, alzacristalli, chiusura centralizzata, lunotto, motorino del tergilunotto, ventola abitacolo, radio, airbag, presa diagnosi, serbatoio (la pompa è sospesa), fermagli dei cavi, molletta e cappuccio della H4. I fori filettati per i sensori **non sono ancora aperti** nei getti di basamento, cambio, termostato e collettore: sono i modelli su cui si lavora in parallelo, si aprono dopo aver unito i rami.
 
 ## Fonti
 

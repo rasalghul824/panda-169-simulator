@@ -92,7 +92,7 @@ Gruppi **Blocco**, **Testata**, **Distrib.** e **Accessori**; vista **Insieme > 
 | Alternatore | diametro puleggia 54, corrente 70 | 2 su 4 |
 | Cinghia dell'alternatore | lunghezza 668, nervature 4, larghezza 14.24 | 1 su 4 |
 | Motorino di avviamento | denti 9, diametro centraggio 63 | 2 su 4 |
-| Termostato con il suo corpo | nessuna | 2 su 2 |
+| Termostato con il suo corpo | temperatura 87 | 2 su 3 |
 | Sensore di giri | resistenza 1260 | 3 su 4 |
 | Sensore di fase | profondita 28 | 1 su 2 |
 | Supporto motore destro | nessuna | 2 su 2 |
@@ -141,7 +141,7 @@ Solidi chiusi, quote, cilindrata e compressione, **nessun contatto tra i 212 pez
 
 ## Non modellati
 
-Passaggi dell'olio, manicotti e radiatore, filtro aria, cablaggi, scarico dopo il catalizzatore, dime di fasatura, supporto sul cambio, fissaggi di bobina, avviamento e termostato, chiavetta dell'ingranaggio.
+Passaggi dell'olio, filtro aria, cablaggi, scarico dopo il catalizzatore, dime di fasatura, supporto sul cambio, fissaggi di bobina, avviamento e termostato, chiavetta dell'ingranaggio.
 
 ## Fonti
 

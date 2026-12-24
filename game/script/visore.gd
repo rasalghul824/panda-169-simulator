@@ -267,6 +267,23 @@ const PEZZI := {
 	"cablaggio_posteriore": ["Posteriore", 3.2, Vector2(0.7, 0.6)],
 	"impianto_elettrico": ["Elettrico", 4.0, Vector2(0.85, 0.62)],
 	"schema_elettrico": ["Schema", 1.0, Vector2(0.0, 0.0)],
+	"radiatore": ["Radiatore", 0.95, Vector2(-0.6, 0.3)],
+	"elettroventola": ["Ventola", 0.85, Vector2(-0.6, 0.3)],
+	"manicotto_superiore": ["Man. alto", 0.55, Vector2(-1.2, 0.4)],
+	"manicotto_inferiore": ["Man. basso", 0.38, Vector2(0.9, 0.3)],
+	"tubo_acqua": ["Tubo ferro", 0.38, Vector2(0.9, 0.3)],
+	"vite_tubo_acqua": ["Vite tubo", 0.07, Vector2(0.6, 0.35)],
+	"vite_ventola": ["Vite ventola", 0.07, Vector2(0.6, 0.35)],
+	"vite_spurgo_radiatore": ["Vite spurgo", 0.07, Vector2(0.6, 0.35)],
+	"gommino_radiatore": ["Gommino", 0.09, Vector2(0.6, 0.5)],
+	"vaschetta_acqua": ["Vaschetta", 0.42, Vector2(2.6, 0.35)],
+	"tappo_vaschetta": ["Tappo", 0.15, Vector2(0.6, -0.3)],
+	"tubo_vaschetta": ["Tubo vasch.", 0.7, Vector2(-2.4, 0.3)],
+	"tubo_sfiato": ["Sfiato", 0.4, Vector2(-2.4, 0.4)],
+	"fascetta_grande": ["Fasc. grande", 0.13, Vector2(0.6, 0.6)],
+	"fascetta_media": ["Fasc. media", 0.12, Vector2(0.6, 0.6)],
+	"fascetta_piccola": ["Fasc. piccola", 0.1, Vector2(0.6, 0.6)],
+	"raffreddamento": ["Raffredd.", 1.55, Vector2(2.45, 0.35)],
 	"comandi": ["Comandi", 1.35, Vector2(-0.95, 0.4)],
 	"cambio": ["Cambio", 1.5, Vector2(2.6, 0.3)],
 	"motore": ["Motore", 1.75, Vector2(0.62, 0.28)],
@@ -310,7 +327,9 @@ const GRUPPI := {
 	"Elettrico": ["centralina_motore", "body_computer", "quadro_strumenti", "blocchetto_accensione", "devioguida", "faro_ant", "lampada_h4", "fanale_post", "clacson", "motorino_tergicristallo", "pompa_lavavetri", "pompa_carburante", "elettrovalvola_vapori"],
 	"Sensori": ["sensore_temperatura", "sensore_pressione", "pressostato_olio", "sensore_detonazione", "sensore_farfalla", "attuatore_minimo", "interruttore_retromarcia", "interruttore_stop", "interruttore_freno_mano", "interruttore_inerziale", "sensore_abs_post"],
 	"Cablaggi": ["cablaggio_motore", "cablaggio_anteriore", "cablaggio_plancia", "cablaggio_posteriore"],
-	"Insieme": ["motore", "cambio", "comandi", "impianto_elettrico", "schema_elettrico", "montati", "posteriore", "sospensione_post", "banco", "sterzo", "impianto_freni"],
+	"Raffredd.": ["radiatore", "elettroventola", "vite_ventola", "vite_spurgo_radiatore", "gommino_radiatore", "manicotto_superiore", "manicotto_inferiore", "tubo_acqua", "vite_tubo_acqua",
+		"vaschetta_acqua", "tappo_vaschetta", "tubo_vaschetta", "tubo_sfiato", "fascetta_grande", "fascetta_media", "fascetta_piccola"],
+	"Insieme": ["motore", "cambio", "comandi", "raffreddamento", "impianto_elettrico", "schema_elettrico", "montati", "posteriore", "sospensione_post", "banco", "sterzo", "impianto_freni"],
 }
 ## Sequenza di smontaggio: testo del pulsante, proprieta' animata, valore finale, spiegazione.
 const PASSI := [
@@ -451,6 +470,7 @@ const AUTO := {
 	"comandi": ["Comandi del cambio", "Pedale e leva, tre cavi, cambio. Ogni cavo ha la sua lunghezza vera: quello che entra da un lato esce dall'altro.\n\nArancione: frizione. Giallo: innesto. Azzurro: selezione. Sull'auto sono neri.\n\nMotore non disegnato. Posizioni e percorso delle guaine sono stimati."],
 	"impianto_elettrico": ["Impianto elettrico", "Batteria, fusibili, centraline, sensori e tutti i cavi. Ogni fascio è più grosso dove passano più fili.\n\nVerde: motore. Azzurro: anteriore. Viola: plancia. Rosa: posteriore.\n\nFusibili e codici sono del manuale Fiat; posizioni e percorsi sono stimati."],
 	"schema_elettrico": ["Schema elettrico", "Tocca un filo per misurarlo, un simbolo per sapere cos'è. Nero e rosso sono i puntali del tester.\n\nPercorsi principali e fusibili dal manuale Fiat; schema semplificato, resistenze stimate."],
+	"raffreddamento": ["Raffreddamento", "Trascina il cursore: è la temperatura del motore, da 20 a 110 gradi. Termostato, ventola e livello rispondono da soli.\n\nPalline rosse: acqua calda. Azzurre: raffreddata.\n\nVersione senza clima, con vaschetta separata. Posizioni e soglie della ventola sono stimate."],
 }
 ## Con la ruota montata, o con il duomo in vista, la camera arretra.
 const LONTANO := 1.95
@@ -529,7 +549,7 @@ func _mostra_gruppo(g: String) -> void:
 
 ## I passi da fare nelle viste con piu' pezzi; vuoto per i pezzi singoli.
 func _passi() -> Array:
-	return {"montati": PASSI, "posteriore": PASSI_POSTERIORE, "sospensione_post": PASSI_ASSALE, "banco": PASSI_BANCO, "sterzo": Sterzo.PASSI, "impianto_freni": ImpiantoFreni.PASSI, "motore": Motore.PASSI, "cambio": Cambio.PASSI, "comandi": Comandi.PASSI, "impianto_elettrico": ImpiantoElettrico.PASSI, "schema_elettrico": contenuto.passi if contenuto is SchemaElettrico else SchemaElettrico.PASSI}.get(vista, [])
+	return {"montati": PASSI, "posteriore": PASSI_POSTERIORE, "sospensione_post": PASSI_ASSALE, "banco": PASSI_BANCO, "sterzo": Sterzo.PASSI, "impianto_freni": ImpiantoFreni.PASSI, "motore": Motore.PASSI, "cambio": Cambio.PASSI, "comandi": Comandi.PASSI, "raffreddamento": Raffreddamento.PASSI, "impianto_elettrico": ImpiantoElettrico.PASSI, "schema_elettrico": contenuto.passi if contenuto is SchemaElettrico else SchemaElettrico.PASSI}.get(vista, [])
 
 
 func apri(nome: String) -> void:
@@ -544,9 +564,14 @@ func apri(nome: String) -> void:
 		b.button_pressed = b.get_meta("vista") == nome
 	for b in lati.get_children():
 		b.button_pressed = b.get_meta("sinistra") == sinistra
-	cursore.visible = nome in ["sterzo", "motore", "cambio"]
-	cursore.min_value = 0.0 if nome in ["motore", "cambio"] else -1.0
-	cursore.max_value = 1.995 if nome in ["motore", "cambio"] else 1.0
+	cursore.visible = nome in ["sterzo", "motore", "cambio", "raffreddamento"]
+	var limiti: Vector2 = {"motore": Vector2(0.0, 1.995), "cambio": Vector2(0.0, 1.995), "raffreddamento": Vector2(20.0, 110.0)}.get(nome, Vector2(-1.0, 1.0))
+	cursore.set_block_signals(true)
+	cursore.max_value = maxf(limiti.y, cursore.min_value)
+	cursore.min_value = limiti.x
+	cursore.max_value = limiti.y
+	cursore.step = 0.5 if nome == "raffreddamento" else 0.005
+	cursore.set_block_signals(false)
 	if nome in AUTO:
 		parte = null
 		lati.visible = false
@@ -651,7 +676,7 @@ func mostra(nome: String) -> void:
 		contenuto = assale
 		passo = 0
 	elif vista in AUTO:
-		contenuto = {"sterzo": Sterzo, "impianto_freni": ImpiantoFreni, "motore": Motore, "cambio": Cambio, "comandi": Comandi, "impianto_elettrico": ImpiantoElettrico, "schema_elettrico": SchemaElettrico}[vista].new()
+		contenuto = {"sterzo": Sterzo, "impianto_freni": ImpiantoFreni, "motore": Motore, "cambio": Cambio, "comandi": Comandi, "raffreddamento": Raffreddamento, "impianto_elettrico": ImpiantoElettrico, "schema_elettrico": SchemaElettrico}[vista].new()
 		contenuto.monta(nome == "usurati")
 		contenuto.basis = Basis(Vector3.DOWN, Vector3.BACK, Vector3.LEFT)
 		cursore.set_value_no_signal(0.0)
@@ -669,7 +694,7 @@ func mostra(nome: String) -> void:
 		contenuto = parte.modello(nome, sinistra and parte.ha_lato())
 		if sinistra and parte.ha_lato():
 			contenuto.scale.z *= -1.0
-		if parte.dati.gruppo in ["motore", "cambio", "frizione", "comandi", "elettrico"] and parte.dati.montaggio.has("alto_godot"):
+		if parte.dati.gruppo in ["motore", "cambio", "frizione", "comandi", "raffreddamento", "elettrico"] and parte.dati.montaggio.has("alto_godot"):
 			contenuto.basis = Basis(Vector3.DOWN, Vector3.BACK, Vector3.LEFT)  # in piedi, come sull'auto
 		var prova: Dictionary = parte.dati.get("ispezione", parte.dati.get("controllo"))
 		%Azione.text = prova.get("azione", "Misura con il %s" % prova.get("strumento", ""))
@@ -734,6 +759,8 @@ func _azione() -> void:
 			create_tween().set_trans(Tween.TRANS_CUBIC).tween_method(cursore.set_value_no_signal, cursore.value, -p[2], 0.9)
 		if vista == "cambio" and p[1] in ["giri", "giri_curva"]:
 			create_tween().set_trans(Tween.TRANS_CUBIC).tween_method(func(g: float) -> void: cursore.set_value_no_signal(fposmod(g, 2.0)), contenuto.giri, p[2], Cambio.DURATE.giri)
+		if p[1] == "temperatura":
+			create_tween().set_trans(Tween.TRANS_CUBIC).tween_method(cursore.set_value_no_signal, contenuto.temperatura, p[2], 0.9)
 		if vista == "motore" and p[1] == "giri":
 			create_tween().set_trans(Tween.TRANS_CUBIC).tween_method(func(g: float) -> void: cursore.set_value_no_signal(fposmod(g, 2.0)), contenuto.giri, p[2], Motore.DURATE.giri)
 		passo = (passo + 1) % _passi().size()
@@ -765,6 +792,10 @@ func _guarda(meta: Array) -> void:
 
 ## Il cursore va da destra a sinistra come il volante. A sterzo smontato non fa nulla.
 func _gira_volante(v: float) -> void:
+	if contenuto is Raffreddamento:
+		contenuto.temperatura = v
+		esito.text = "Acqua a %.0f°. Termostato %s, ventola %s.\n%s" % [v, "chiuso" if contenuto.apertura() == 0.0 else "aperto al %.0f%%" % (contenuto.apertura() * 100.0), ["ferma", "alla prima velocità", "alla seconda velocità"][contenuto.ventola],
+			"Fermati e spegni: sta per bollire." if v > 105.0 else "Livello salito di %s mm." % italiano("%.0f", contenuto.salita())]
 	if contenuto is Motore:
 		contenuto.giri = v
 		var fasi := range(4).map(func(c: int) -> String: return "%d %s" % [c + 1, Motore.FASI[contenuto.fase(c)]])
@@ -812,7 +843,7 @@ func italiano(formato: String, valore: float) -> String:
 
 ## Mette il centro dell'ingombro nel punto osservato.
 func _centra() -> void:
-	if contenuto is SospensionePosteriore or contenuto is Sterzo or contenuto is ImpiantoFreni or contenuto is Motore or contenuto is Cambio or contenuto is Comandi or contenuto is ImpiantoElettrico or contenuto is SchemaElettrico:
+	if contenuto is SospensionePosteriore or contenuto is Sterzo or contenuto is ImpiantoFreni or contenuto is Motore or contenuto is Cambio or contenuto is Comandi or contenuto is Raffreddamento or contenuto is ImpiantoElettrico or contenuto is SchemaElettrico:
 		contenuto.position = -(contenuto.basis * contenuto.centro)
 		return
 	var tutto := AABB()
@@ -878,6 +909,8 @@ func _foto_da_riga_di_comando() -> void:
 			for i in int(a.trim_prefix("--salta=")):
 				var p: Array = _passi()[passo]
 				contenuto.set(p[1], p[2])
+				if p[1] == "temperatura":
+					cursore.set_value_no_signal(p[2])
 				passo = (passo + 1) % _passi().size()
 				var meta: Array = contenuto.SGUARDI.get("%s %d" % [p[1], p[2]] if p[1] == "circuito" else p[1], [contenuto.centro, PEZZI[vista][1], PEZZI[vista][2]])
 				perno.position = contenuto.basis * (meta[0] - contenuto.centro)

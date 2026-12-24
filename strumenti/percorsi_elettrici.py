@@ -22,10 +22,10 @@ INIZIO, FINE = np.array([-1000.0, -1560.0, -760.0]), np.array([330.0, 200.0, 296
 FORMA = np.ceil((FINE - INIZIO) / H).astype(int)
 PARATIA, PASSAGGI = 310.0, [(-330.0, -1190.0), (-300.0, -640.0)]   # fori nella paratia: x, y
 GRAFFA = 45.0           # oltre questa distanza dai pezzi il cavo non ha dove fissarsi: costa di piu'
-VUOTO = {"collettore_scarico": 55.0, "sonda_lambda": 0.0, "cinghia": 25.0, "puleggia": 22.0, "gomma": 40.0, "cerchio": 40.0, "semiasse": 25.0, "volante": 25.0, "pedale": 20.0, "pedale_frizione": 20.0}
-# Spazi lasciati liberi per i gruppi che arrivano (radiatore, scarico) e zone dove un cavo non deve passare. min, max.
+VUOTO = {"collettore_scarico": 55.0, "sonda_lambda": 0.0, "cinghia": 25.0, "elettroventola": 14.0, "radiatore": 12.0, "manicotto": 12.0, "tubo_acqua": 12.0, "puleggia": 22.0, "gomma": 40.0, "cerchio": 40.0, "semiasse": 25.0, "volante": 25.0, "pedale": 20.0, "pedale_frizione": 20.0}
+# Spazi lasciati liberi per i gruppi che arrivano (scarico) e zone dove un cavo non deve passare. min, max.
 RISERVATE = {
-    "radiatore": ((-500, -1000, -640), (90, -300, -490)),
+    "davanti al radiatore": ((-345, -960, -760), (90, -320, -545)),
     "scarico": ((10, -800, -250), (330, -560, 2960)),
     "fuori sotto": ((95, -1560, -760), (330, 200, 2960)),
     "ruota ant dx": ((-300, -150, -310), (330, 200, 310)), "ruota ant sx": ((-300, -1560, -310), (330, -1206, 310)),
@@ -73,7 +73,7 @@ class Spazio:
             mesh = m.to_mesh()
             segna(base, mesh)
             for n, d in VUOTO.items():
-                if d and k.replace("motore ", "").replace("dietro ", "").startswith(n):
+                if d and k.replace("motore ", "").replace("dietro ", "").replace("acqua ", "").startswith(n):
                     segna(gruppi.setdefault(d, np.zeros(FORMA, bool)), mesh)
         passo = np.linspace(0, 1, 9)
         for d in E.PORTE.values():                                       # le spine volanti occupano posto

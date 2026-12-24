@@ -1,4 +1,4 @@
-"""Vaschetta sotto la batteria e staffa che ne blocca il piede. In sede."""
+"""Vaschetta sotto la batteria; la staffa non e' modellata. In sede."""
 import sys
 from pathlib import Path
 

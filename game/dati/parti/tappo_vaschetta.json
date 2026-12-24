@@ -1,0 +1,30 @@
+{
+  "id": "tappo_vaschetta",
+  "nome": "Tappo della vaschetta",
+  "gruppo": "raffreddamento",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": ["46799364"], "equivalenti": []},
+  "materiale": {"nome": "plastica", "densita_kg_m3": 1200},
+  "quote": {
+    "pressione": {"valore": 1.4, "unita": "bar", "stato": "catalogo", "fonte": "tappo"},
+    "diametro": {"valore": 50.0, "unita": "mm", "stato": "catalogo", "fonte": "tappo", "nota": "Un altro ricambio: 50,5."},
+    "altezza": {"valore": 39.0, "unita": "mm", "stato": "catalogo", "fonte": "tappo"}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/tappo_vaschetta_nuovo.glb"},
+    "secco": {"etichetta": "Guarnizione secca", "modello": "res://modelli/tappo_vaschetta_secco.glb"}
+  },
+  "ispezione": {
+    "invito": "Solo a motore freddo: svitalo e guarda la guarnizione.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "È anche una valvola: tiene 1,4 bar, così l'acqua bolle ben oltre i 100 gradi. PERICOLO: aperto a caldo schizza liquido bollente"},
+    "secco": {"esito": 2, "testo": "Guarnizione dura e screpolata: non tiene la pressione. L'acqua bolle prima e il livello cala piano. Costa pochi euro: si cambia per primo"}
+  },
+  "mostra": [["Pressione", "pressione"], ["Diametro", "diametro"], ["Altezza", "altezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "centro del pezzo", "asse_godot": "asse del foro lungo Y"},
+  "fonti": {
+    "tappo": "https://www.autoparti.it/fiat/panda-169/504/15068/tappo-vaschetta-radiatore"
+  }
+}
