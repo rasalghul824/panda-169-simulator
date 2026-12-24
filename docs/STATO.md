@@ -136,7 +136,18 @@ Scheda unica: `docs/parti/comandi.md`. In tutto 44 quote da verificare.
 
 Scheda unica: `docs/parti/raffreddamento.md`. In tutto 54 quote da verificare. Versione senza clima, vaschetta separata.
 
-## Gruppo 11: alimentazione benzina
+## Gruppo 11: scarico
+
+| Componente | Stato |
+|---|---|
+| Tubo centrale con flessibile, silenziatore | Fatto: 2 schede |
+| Flangia, fascetta, gommini, ganci, dadi | Fatto: 5 schede |
+| Paracalore e viti | Fatto: 2 schede |
+| Vista "Scarico" | Fatto: gas in trasparenza, flessibile che si piega; 25 passi |
+
+Scheda unica: `docs/parti/scarico.md`. In tutto 35 quote da verificare.
+
+## Gruppo 12: alimentazione benzina
 
 | Componente | Stato |
 |---|---|
@@ -148,7 +159,7 @@ Scheda unica: `docs/parti/raffreddamento.md`. In tutto 54 quote da verificare. V
 | Vista "Benzina" | Fatto: il cursore sono i litri e muove livello, galleggiante e spia; 36 passi |
 
 Scheda unica: `docs/parti/alimentazione.md`. In tutto 61 quote da verificare.
-**Prossimo: scarico** (dal catalizzatore al terminale), poi scocca anteriore con traversa e staffe di radiatore e vaschetta. Lo scarico ora deve passare a sinistra del serbatoio (y sotto -1015, dove ci sono gia' i tubi freno) o sotto: controllare per prima cosa da che lato passa sull'auto.
+**Prossimo: scocca anteriore**, con traversa e staffe di radiatore e vaschetta, gli attacchi dei ganci di scarico e il pianale che regge il serbatoio.
 
 ## Lato
 
@@ -165,9 +176,11 @@ Impianti, carrozzeria e interni, diagnosi completa.
 
 - **Serbatoio**: forma e misure ricavate da capacita', altezza della pompa e spazio libero, nessuna misura di catalogo. Fotografarlo da sotto. Percorsi, bocchettone e filtro a carboni stimati: elenco in `docs/parti/alimentazione.md`.
 - **Tubo freno posteriore destro**: spostato davanti al serbatoio, prima lo attraversava. Percorso da controllare.
+- **Scarico e serbatoio**: lo scarico passa sotto e risale in un incavo del serbatoio, a 12 mm. Spostando uno va controllato l'altro (`test_scarico` in `tests/test_alimentazione.py`).
 - **Cavi del freno a mano**: passano sotto il serbatoio, a 4 mm. Se sull'auto passano di lato, rifare `cavo` in `blender/freni.py`.
 - Coppie di serbatoio (35 Nm) e ghiera (60 Nm): sono della 500L.
 - **Vaschetta**: qui e' separata, ma molte 1.2 l'hanno attaccata al radiatore. Guardare per prima cosa. Posizioni, soglie della ventola e tubo di ferro sono stimati: elenco in `docs/parti/raffreddamento.md`.
+- **Scarico**: percorso, forma del silenziatore, numero dei prigionieri, lato e posizione dei gommini sono ipotesi. La traversa ha ora un arco per farlo passare. Seconda sonda lambda e staffa del catalizzatore non modellate. Elenco in `docs/parti/scarico.md`.
 - **Comandi**: la leva della frizione sul cambio ora guarda a sinistra (in avanti il cavo di catalogo non arrivava): controllare sull'auto. Quale dei due cavi marce sia il lungo e' un'ipotesi. Corsa del pedale 140 o 115 mm. Elenco in `docs/parti/comandi.md`.
 - **Paratia**: sta a z = 310 per ipotesi. Il pedale della frizione a fondo corsa ci arriva vicino.
 - **Cambio**: denti dedotti dai rapporti, disposizione interna, interassi e forma dei getti stimati. Elenco in `docs/parti/cambio.md`.
@@ -217,6 +230,8 @@ Il freno posteriore e' a tamburo.
 
 `aftersales.fiat.com/elearnsections/...`: contiene procedure e coppie della 169. Le pagine non si aprono da qui (errore del server), ma la ricerca web ne mostra dei brani: cosi' sono stati trovati circuito incrociato, servofreno da 9 pollici, ABS Bosch 8, raccordi 16 Nm e dadi del servofreno 22 Nm. Cercare "aftersales.fiat.com elearn 169 Panda" piu' il nome del pezzo; se si aprono dal browser, usarle per confermare tutte le coppie.
 
+**Copia leggibile**: `http://4cardata.info/elearn/169/2/2009000/2000901/2001394` (1.2 8V, procedure, in inglese). Da qui le pagine si aprono con WebFetch: indice, ordine dei lavori e, in alcune, coppie. Provare prima questa. Non ancora lette per lo scarico: 2752512 (silenziatore), 2752513 (tubo centrale), stesso indirizzo piu' il numero.
+
 ## Come sono fatti sterzo e impianto freni
 
 - I pezzi nascono in sede, in coordinate dell'auto: `blender/auto.py` (origine sulla ruota anteriore destra). I punti comuni sono in `game/dati/impianto.json`, unica copia per Blender, test e gioco.
@@ -261,6 +276,13 @@ Il freno posteriore e' a tamburo.
 - Contiene un `Motore` senza avantreno, piu' assale, scocca, cavi e tubi freno. `litri` da 0 a 35; `quadro` 0 spento, 1 chiave su MAR, 2 in moto.
 - Gli attacchi sul motore (`ATTACCO_RAMPA`, `ATTACCO_VAPORI`) stanno in `blender/motore.py`.
 - Solo l'alimentazione: `pytest tests/test_alimentazione.py`, 12 secondi.
+
+## Come e' fatto lo scarico
+
+- Coordinate dell'auto. `blender/scarico.py` scrive `game/dati/scarico.json`; `Scarico` (scarico.gd) e `tests/scarico.py`: stessi conti, cambiarli insieme.
+- Flangia, prigionieri e borchie del paracalore stanno in `blender/motore.py`, perche' servono anche al collettore.
+- `Scarico` prende collettore, sonda, basamento e coppa da `motore.json`, senza montare un `Motore` intero: e' una vista leggera.
+- Spostando un pezzo sotto l'auto rilanciare `pytest tests/test_scarico.py` (12 secondi).
 
 ## Come e' fatta la gamba nel gioco
 

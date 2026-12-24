@@ -18,7 +18,7 @@ const VELATI := ["serbatoio_benzina plastica", "serbatoio_benzina alone", "serba
 ## Per ogni passo: [inizio del nome, "vite" o spostamento in mm, da, a].
 const MOSSE := {
 	"mandata_staccata": [["tubo_mandata", SU * 190, 0.0, 1.0]],
-	"cavi_sganciati": [["cavo", -SU * 110, 0.0, 1.0]],
+	"cavi_sganciati": [["scarico", -SU * 200, 0.0, 0.8], ["cavo", -SU * 110, 0.2, 1.0]],
 	"vapori_staccati": [["tubo_vapori_serbatoio", SU * 170, 0.0, 0.6], ["tubo_vapori_motore", -SU * 150, 0.3, 1.0]],
 	"canister_tolto": [["vite_canister", "vite", 0.0, 0.5], ["canister", DX * 260, 0.4, 1.0]],
 	"manicotto_tolto": [["fascetta_benzina", -DIETRO * 90, 0.0, 0.5], ["tubo_sfiato_serbatoio", -DIETRO * 160, 0.1, 0.7], ["manicotto_benzina", SU * 120, 0.4, 1.0]],
@@ -42,7 +42,7 @@ const PASSI := [
 	["Svuota il serbatoio", "litri", 1.0, "All'aperto, estintore vicino, niente fiamme, telefoni o lampade a filo. Serve un aspiratore antiscintilla e una tanica omologata. Sotto ci resta sempre un litro: conta come pieno, i vapori scoppiano."],
 	["Richiudi", "spaccato", 0.0, "Adesso si smonta. Solo per la pompa basta alzare il sedile dietro e il coperchio sotto: il serbatoio può restare al suo posto."],
 	["Stacca la mandata", "mandata_staccata", 1.0, "Straccio attorno, occhiali, premi le due linguette e sfila. Stacca anche la spina della pompa. Tappa i due capi."],
-	["Libera i cavi", "cavi_sganciati", 1.0, "Freno a mano giù e registro lento. In questo modello i cavi passano sotto il serbatoio: vanno spostati. Sull'auto vera guarda il percorso."],
+	["Libera sotto", "cavi_sganciati", 1.0, "Sotto il serbatoio passano lo scarico e, in questo modello, i cavi del freno a mano. Scarico freddo: si toglie come nella vista Scarico. Freno a mano giù e registro lento, poi sposta i cavi."],
 	["Stacca i tubi dei vapori", "vapori_staccati", 1.0, "Ruota posteriore destra e riparo del passaruota già tolti: lo chiede anche il manuale Fiat. Segna quale va al serbatoio e quale al motore."],
 	["Togli il filtro a carboni", "canister_tolto", 1.0, "Due viti da 10. Pesalo in mano: se è pesante o gocciola è pieno di benzina."],
 	["Stacca il manicotto", "manicotto_tolto", 1.0, "Allenta le fascette, sfila manicotto e sfiato. Esce sempre qualche goccia: vaschetta sotto e guanti."],
@@ -59,7 +59,7 @@ const PASSI := [
 	["Attacca il manicotto", "manicotto_tolto", 0.0, "Oltre il bordino, fascette nuove dietro il bordino. Lo sfiato senza pieghe, altrimenti la pistola scatta di continuo."],
 	["Rimetti il filtro a carboni", "canister_tolto", 0.0, "La presa d'aria sotto deve essere libera."],
 	["Attacca i tubi dei vapori", "vapori_staccati", 0.0, "Spingi finché scattano, poi tira: non devono uscire."],
-	["Rimetti i cavi", "cavi_sganciati", 0.0, "Nelle loro mollette, poi regola il freno a mano."],
+	["Rimetti cavi e scarico", "cavi_sganciati", 0.0, "Cavi nelle loro mollette, poi regola il freno a mano. Lo scarico non deve toccare il serbatoio: scotta."],
 	["Attacca la mandata", "mandata_staccata", 0.0, "Un velo di benzina sull'anello, spingi fino allo scatto e tira per prova. Riattacca spina e fusibile."],
 	["Metti 10 litri", "litri", 10.0, "Prima di avviare guarda sotto: manicotto, sfiato e attacchi asciutti."],
 	["Prova la tenuta", "quadro", 1.0, "Batteria, chiave su MAR tre o quattro volte senza avviare: il tubo si riempie. Controlla ogni attacco con la torcia."],
@@ -216,6 +216,8 @@ func _contorno_auto(usato: bool) -> void:
 	attorno.add_child(Parte.carica("tubi_freno").modello(_stato("tubi_freno", usato)))
 	for l in ["destro", "sinistro"]:
 		_voce("cavo " + l, "cavo_freno_mano", l, Transform3D(), attorno)
+	for id in ["tubo_scarico_centrale", "silenziatore_post"]:
+		_voce("scarico " + id, id, _stato(id, usato), Transform3D(), attorno)
 
 
 func _prepara_bolle(k: String) -> void:
@@ -326,11 +328,15 @@ func _forma_benzina(su: float) -> ArrayMesh:
 			for t in [[0, 1, 2], [0, 2, 3]]:
 				_triangolo(s, q[t[0]], q[t[1]], q[t[2]])
 	for capo in [[giri[0], true], [giri[-1], false]]:
-		for k in range(1, n - 1):
-			var a: Vector3 = p.call(capo[0], 0)
-			var b: Vector3 = p.call(capo[0], k)
-			var c: Vector3 = p.call(capo[0], k + 1)
-			_triangolo(s, a, c, b) if capo[1] else _triangolo(s, a, b, c)
+		# Il contorno ha l'incavo per lo scarico: non e' convesso.
+		var t := Geometry2D.triangulate_polygon(capo[0][1])
+		for k in range(0, t.size(), 3):
+			var a: Vector3 = p.call(capo[0], t[k])
+			var b: Vector3 = p.call(capo[0], t[k + 1])
+			var c: Vector3 = p.call(capo[0], t[k + 2])
+			# Verso scelto dalla faccia: il fondo guarda in basso, il pelo in alto.
+			var giu: bool = (b - a).cross(c - a).x > 0.0
+			_triangolo(s, a, b, c) if giu != capo[1] else _triangolo(s, a, c, b)
 	return s.commit()
 
 

@@ -1,0 +1,27 @@
+{
+  "id": "guarnizione_scarico",
+  "nome": "Guarnizione della flangia di scarico",
+  "gruppo": "scarico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio e grafite", "densita_kg_m3": 4500},
+  "quote": {
+    "spessore": {"valore": 1.5, "unita": "mm", "stato": "stimato", "nota": "A flangia stretta. Da misurare."},
+    "diametro_foro": {"valore": 43.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/guarnizione_scarico_nuova.glb"},
+    "bruciata": {"etichetta": "Bruciata", "modello": "res://modelli/guarnizione_scarico_bruciata.glb"}
+  },
+  "ispezione": {
+    "invito": "Si guarda solo a flangia aperta.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Sempre nuova a ogni smontaggio"},
+    "bruciata": {"esito": 2, "testo": "Striscia nera dal foro al bordo: da lì soffiava il gas. Controlla anche che le due flange siano piane"}
+  },
+  "mostra": [["Spessore", "spessore"], ["Foro", "diametro_foro"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {}
+}

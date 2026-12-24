@@ -38,7 +38,7 @@ In tutto 61 quote da verificare.
 
 ## Come funziona nel modello
 
-- **I litri sono veri**: il serbatoio e' una pila di contorni, il livello esce dal volume. 35 litri arrivano a 132 mm, 5 litri a 20 mm. Il volume occupato dalla pompa non e' tolto.
+- **I litri sono veri**: il serbatoio e' una pila di contorni, il livello esce dal volume. 35 litri arrivano a 137 mm, 5 litri a 21 mm. Il volume occupato dalla pompa non e' tolto.
 - Il galleggiante sta mezzo immerso e muove la lancetta. Sotto circa 4 litri e' gia' appoggiato: lo strumento non scende piu'.
 - **Senza ritorno**: pompa, filtro e regolatore sono un pezzo solo nel serbatoio. Un tubo a 3,5 bar va alla rampa. La pressione resta a chiave tolta finche' non la si scarica.
 - **Vapori, due momenti**: a motore spento vanno dal serbatoio ai carboni; a motore caldo l'elettrovalvola apre e l'aria li porta all'aspirazione.
@@ -69,6 +69,7 @@ In tutto 61 quote da verificare.
 - `blender/alimentazione.py`: posizioni, contorni, percorsi. Scrive `game/dati/alimentazione.json`: **non modificarlo a mano**. Coordinate dell'auto.
 - `tests/alimentazione.py` e `game/script/alimentazione.gd` fanno gli stessi conti: cambiarli insieme.
 - L'altezza del corpo la decide la capacita' di catalogo; la cupola la decide la pompa, che e' alta 245 mm.
+- **Incavo dietro per lo scarico** (`_incavo`): il tubo di `blender/scarico.py` passa sotto a y = -600 e risale sopra l'assale proprio li'. Restano almeno 12 mm: sull'auto vera c'e' anche un paracalore, qui non disegnato. Spostando lo scarico va spostato `INCAVO_Y`.
 - Il gioco ridisegna la benzina a ogni livello, 0,3 mm staccata dalle pareti.
 - `tubo_rapido` fa un tubo cavo coi due raccordi; la gola del raccordo prende il bordino dell'attacco.
 
@@ -83,21 +84,22 @@ In tutto 61 quote da verificare.
 
 ## Cosa provano i test
 
-Solidi chiusi, 5, 20 e 35 litri misurati sul vuoto del modello, spazio per l'aria, spessore della parete, pompa che passa dal collo, galleggiante libero e mezzo immerso, filetto della ghiera in presa, bocchettone sempre in discesa, foro che lascia passare la pistola della benzina e non quella del gasolio, attacchi trattenuti e forati, **nessun contatto con tutta l'auto** (assale abbassato, sollevato e a terra), ruota libera, serbatoio che si cala dritto.
+Solidi chiusi, 5, 20 e 35 litri misurati sul vuoto del modello, spazio per l'aria, spessore della parete, pompa che passa dal collo, galleggiante libero e mezzo immerso, filetto della ghiera in presa, bocchettone sempre in discesa, foro che lascia passare la pistola della benzina e non quella del gasolio, attacchi trattenuti e forati, **nessun contatto con tutta l'auto**, scarico compreso anche col motore che dondola (assale abbassato, sollevato e a terra), ruota libera, serbatoio che si cala dritto.
 
 ## Da verificare sull'auto
 
 - **Forma e misure del serbatoio**: qui nascono da capacita', altezza della pompa e spazio libero. E' la prima cosa da guardare da sotto.
 - Quante viti lo tengono, o se ha delle fasce.
-- Percorso dei cavi del freno a mano: qui passano sotto il serbatoio e vanno spostati per calarlo.
+- Percorso dei cavi del freno a mano: qui passano sotto il serbatoio e vanno spostati per calarlo, insieme allo scarico.
 - Posizione dello sportello e percorso del bocchettone.
 - Posizione del filtro a carboni e da che lato ha gli attacchi. Il forum lo mette nel passaruota posteriore su una Panda piu' recente, il manuale 169 lo fa togliere dopo la ruota destra.
+- Se lo scarico passa davvero sotto il serbatoio o di fianco.
 - Percorso dei tubi sotto il pianale; posizione dell'elettrovalvola e del suo attacco.
 - Diametri degli attacchi: 8 mm e' la misura usuale.
 
 ## Non modellati
 
-Coperchio sotto il sedile, riparo del passaruota, sportello, viti della bocca, pianale e dadi delle viti del serbatoio, mollette dei tubi, connettori elettrici, laccio del tappo, valvole dentro il tappo.
+Coperchio sotto il sedile, paracalore tra scarico e serbatoio, riparo del passaruota, sportello, viti della bocca, pianale e dadi delle viti del serbatoio, mollette dei tubi, connettori elettrici, laccio del tappo, valvole dentro il tappo.
 
 ## Fonti
 

@@ -25,11 +25,11 @@ def crea(variante="nuova"):
     # Cestello: fa da riserva per la pompa in curva. Pompa e filtro dentro, colonne scorrevoli: le molle lo tengono sul fondo.
     ce = giro([(0, 0.3), (rc - 2, 0.3), (rc, 2.3), (rc, 104), (rc - 2.5, 104), (rc - 2.5, 5), (0, 5)], asse, SU, 72)
     fondi(ce, giro([(23, 98), (rc - 1, 98), (rc - 1, 102), (23, 102)], asse, SU, 72))
-    for v in _colonne():
-        fondi(ce, asta(s(84) + v, s(116) + v, 6.0, 32, 0.4))
-    fondi(ce, blocco((PERNO_G.x, PERNO_G.y + 6.0, PERNO_G.z), (9, 8.5, 9), 1.0))
-    meno(ce, [asta(s(80) + v, s(130) + v, 3.05, 24, 0.1) for v in _colonne()])
-    meno(ce, [blocco((PERNO_G.x + 0.3, PERNO_G.y - 1.3, PERNO_G.z + 0.1), (13, 6.0, 2.7), 0.2)])
+    meno(ce, [asta(s(90) + v, s(110) + v, 4.5, 30, 0.1) for v in _colonne()])
+    for v in _colonne():            # canne gia' forate: le colonne ci scorrono dentro
+        fondi(ce, giro([(3.05, 84), (6.2, 84), (6.2, 116), (3.05, 116)], asse + v, SU, 36))
+    for v in (-1, 1):               # forcella: due guance, il braccio ci gira in mezzo
+        fondi(ce, blocco((PERNO_G.x, PERNO_G.y + 6.0, PERNO_G.z + v * 5.9), (9.0, 8.5, 3.1), 0.8))
     meno(ce, [asta((PERNO_G.x, PERNO_G.y, PERNO_G.z - 20), (PERNO_G.x, PERNO_G.y, PERNO_G.z + 20), 1.6, 24, 0.1)])
     meno(ce, [asta(s(11) + Vector((0, rc - 8, 0)), s(11) + Vector((0, rc + 6, 0)), 4.0, 24, 0.1)])      # valvola di fondo: la benzina entra
     colonne = [asta(s(90) + v, s(h - 2.1) + v, 3.0, 24, 0.3) for v in _colonne()]

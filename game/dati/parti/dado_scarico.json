@@ -1,0 +1,31 @@
+{
+  "id": "dado_scarico",
+  "nome": "Dado dello scarico",
+  "gruppo": "scarico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 5,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio ramato", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro_filetto": {"valore": 8.0, "unita": "mm", "stato": "catalogo", "fonte": "fascetta", "nota": "M8 per la fascetta. Per la flangia e' un'ipotesi."},
+    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "stimato", "nota": "Passo usuale per M8."},
+    "altezza": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "chiave": {"valore": 13.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/dado_scarico_nuovo.glb"},
+    "arrugginito": {"etichetta": "Arrugginito", "modello": "res://modelli/dado_scarico_arrugginito.glb"}
+  },
+  "ispezione": {
+    "invito": "Prova la chiave: calza bene sull'esagono?",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Ramato: resiste al calore e non si incolla al filetto"},
+    "arrugginito": {"esito": 1, "testo": "Spigoli mangiati. Sbloccante la sera prima, chiave a bussola a sei lati. Se gira a vuoto si taglia e si mette nuovo"}
+  },
+  "mostra": [["Filetto", "diametro_filetto"], ["Chiave", "chiave"]],
+  "serraggi": {},
+  "montaggio": {"origine": "faccia d'appoggio", "asse_godot": "dado verso -Y"},
+  "fonti": {
+    "fascetta": "https://www.autoparti.it/fiat/panda-169/18093/10414/marmitta"
+  }
+}

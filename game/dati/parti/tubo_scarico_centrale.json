@@ -1,0 +1,43 @@
+{
+  "id": "tubo_scarico_centrale",
+  "nome": "Tubo di scarico centrale con flessibile",
+  "gruppo": "scarico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": ["46817651"], "equivalenti": ["Walker 07648", "MTS 01.42750", "Ridex 17E0011"]},
+  "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+  "massa_catalogo_kg": [3.1, 3.5],
+  "quote": {
+    "lunghezza": {"valore": 2130.0, "unita": "mm", "stato": "catalogo", "fonte": "tubi", "nota": "Walker 07648: ingombro da un capo all'altro. Altri ricambi per la 1.2 8v: 2140 mm. Euro 5: 2110 mm, pezzo diverso."},
+    "diametro_tubo": {"valore": 42.0, "unita": "mm", "stato": "catalogo", "fonte": "tubi", "nota": "I cataloghi danno 47 e 42 mm: 42 e' preso come tubo, 47 come capo allargato."},
+    "diametro_capo": {"valore": 47.0, "unita": "mm", "stato": "catalogo", "fonte": "tubi", "nota": "Capo allargato che riceve il silenziatore."},
+    "spessore": {"valore": 1.4, "unita": "mm", "stato": "stimato", "nota": "Scelto perche' il peso torni e il tubo da 44 del silenziatore entri nel capo da 47."},
+    "lunghezza_capo": {"valore": 55.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "innesto": {"valore": 50.0, "unita": "mm", "stato": "stimato", "nota": "Quanto il silenziatore entra nel capo. Da misurare."},
+    "diametro_flessibile": {"valore": 58.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "lunghezza_flessibile": {"valore": 130.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "spessore_flangia": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "cerchio_prigionieri": {"valore": 72.0, "unita": "mm", "stato": "stimato", "nota": "Diametro del cerchio dei tre prigionieri. Da misurare."},
+    "numero_prigionieri": {"valore": 3, "unita": "n", "stato": "stimato", "nota": "Tre per ipotesi: potrebbero essere due. Guardare sotto l'auto."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/tubo_scarico_centrale_nuovo.glb"},
+    "strappato": {"etichetta": "Flessibile strappato", "modello": "res://modelli/tubo_scarico_centrale_strappato.glb"}
+  },
+  "ispezione": {
+    "invito": "Motore freddo: muovi il tubo a mano e guarda la calza del flessibile.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Calza intera. Il flessibile lascia dondolare il motore senza tirare il resto dello scarico"},
+    "strappato": {"esito": 2, "testo": "Calza aperta: rumore forte sotto i piedi e gas che possono entrare in abitacolo. Il monossido non ha odore: non si viaggia così"}
+  },
+  "mostra": [["Lunghezza", "lunghezza"], ["Tubo", "diametro_tubo"], ["Capo", "diametro_capo"]],
+  "serraggi": {
+    "dadi_flangia": {"valore": 25, "unita": "Nm", "stato": "da_confermare", "nota": "Nessuna coppia trovata per la 169: ordine di grandezza per un M8. Serve il manuale d'officina."}
+  },
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {
+    "elearn_scarico": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752511",
+    "tubi": "https://www.auto-doc.ie/car-parts/exhaust-pipes-10415/fiat/panda/panda-169/17628-1-2-169-axb11-169-axb1a",
+    "tubo_oem": "https://www.ebay.co.uk/b/bn_1284799"
+  }
+}

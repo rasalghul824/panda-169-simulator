@@ -31,7 +31,7 @@ SP = QS["spessore"]
 SU_FONDO = -SP                      # il fondo interno sta a 0: i cavi del freno a mano passano sotto, a -12
 CORPO = (-1015.0, -1015.0 + QS["lunghezza"], 1595.0, 1595.0 + QS["larghezza"], 60.0)    # y0, y1, z0, z1, raggio
 CUPOLA = (-702.0, -345.0, 1655.0, 1950.0, 45.0)
-POMPA_Y, POMPA_Z = -480.0, 1800.0
+POMPA_Y, POMPA_Z = -480.0, 1770.0
 SPORGE_CONNETTORI = 18.0
 COLLO = QP["altezza"] + 0.3 - SPORGE_CONNETTORI - 4.0 - QG["altezza"]        # bordo del collo: sopra ci stanno guarnizione, flangia e connettori
 CIELO = COLLO - 22.0                # tetto della cupola
@@ -43,20 +43,37 @@ def _strati(tetto):
             (tetto + 0.5, -8.0, 1, 0), (tetto + 12, 0.0, 1, 0), (CIELO - 14, 0.0, 1, 0), (CIELO - 4, 4.0, 1, 0), (CIELO, 14.0, 1, 0)]
 
 
-def _contorno(r, rientro, n=8):
-    """Rettangolo raccordato (y, z), sempre con gli stessi punti."""
+# Incavo dietro: il tubo di scarico risale sopra l'assale proprio qui (blender/scarico.py).
+INCAVO_Y, INCAVO_MEZZO = -600.0, 42.0
+INCAVO_BASSO, INCAVO_ALTO = 1846.0, 1992.0       # quota z del fondo dell'incavo in basso e a su = 140
+
+
+def _incavo(su, z1, rientro):
+    """Punti (y, z) dell'incavo sul lato dietro, da destra a sinistra."""
+    z = INCAVO_BASSO + (INCAVO_ALTO - INCAVO_BASSO) * (su - SU_FONDO) / (140.0 - SU_FONDO) - rientro * 1.42     # la parete e' inclinata a 45 gradi
+    m, f = INCAVO_MEZZO + rientro, 8.0
+    z = min(z, z1 - 2 * f)
+    meta = [(m + f, z1), (m + 0.3 * f, z1 - 0.3 * f), (m, z1 - f), (m, z + f), (m - 0.3 * f, z + 0.3 * f), (m - f, z)]
+    return [(INCAVO_Y + y, q) for y, q in meta] + [(INCAVO_Y - y, q) for y, q in reversed(meta)]
+
+
+def _contorno(r, rientro, su=None, n=8):
+    """Rettangolo raccordato (y, z), sempre con gli stessi punti. su = altezza dello strato del corpo, che ha l'incavo; None = cupola, lato dritto."""
     y0, y1, z0, z1, raggio = r
     y0, y1, z0, z1 = y0 + rientro, y1 - rientro, z0 + rientro, z1 - rientro
     k = max(raggio - rientro, 12.0)
     out = []
     for cy, cz, a in ((y1 - k, z1 - k, 0), (y0 + k, z1 - k, 90), (y0 + k, z0 + k, 180), (y1 - k, z0 + k, 270)):
         out += [(cy + k * math.cos(math.radians(a + 90 * i / n)), cz + k * math.sin(math.radians(a + 90 * i / n))) for i in range(n + 1)]
+        if a == 0:
+            fine, inizio = y1 - k, y0 + k
+            out += _incavo(su, z1, rientro) if su is not None else [(fine + (inizio - fine) * i / 13, z1) for i in range(1, 13)]
     return out
 
 
 def strati(tetto, dentro=0.0):
     """[(altezza, contorno)] della pelle esterna, o di quella `dentro` mm piu' interna."""
-    return [(su + (dentro if fondo else -dentro), _contorno(CUPOLA if cupola else CORPO, r + dentro)) for su, r, cupola, fondo in _strati(tetto)]
+    return [(su + (dentro if fondo else -dentro), _contorno(CUPOLA if cupola else CORPO, r + dentro, None if cupola else su + (dentro if fondo else -dentro))) for su, r, cupola, fondo in _strati(tetto)]
 
 
 def sezione(pila, su):
@@ -141,7 +158,7 @@ def benzina(litri):
     return [s for s in p if s[0] < su - 0.2] + [(su, sezione(p, su))]
 
 
-BOCCA_S = A(164.0, CUPOLA[1] - 1.0, POMPA_Z - 10.0)          # bocchettone del serbatoio, base sulla parete della cupola
+BOCCA_S = A(171.0, CUPOLA[1] - 1.0, 1790.0)          # bocchettone del serbatoio, base sulla parete della cupola
 SFIATO_S = A(166.0, CUPOLA[1] - 1.0, 1730.0)
 PLURI = A(CIELO, -385.0, 1690.0)                            # valvola plurifunzioni, sul punto piu' alto
 SU_PLURI = 11.0
@@ -167,8 +184,8 @@ def angolo_galleggiante(su):
 D_B = QB["diametro"]
 H_B = 34.0                          # bocchettoni del manicotto
 CALZA_B = 27.0
-_giu = Vector(A(172.0, -262.0, 1790.0))
-ASSE_B = morbida([_giu, A(180.0, -175.0, 1790.0), A(245.0, -92.0, 1800.0), A(410.0, -92.0, 1862.0), A(530.0, -20.0, 2010.0), A(650.0, 78.0, 2130.0)], 70.0, 3.0)
+_giu = Vector(A(178.0, -262.0, 1790.0))
+ASSE_B = morbida([_giu, A(187.0, -175.0, 1790.0), A(245.0, -92.0, 1800.0), A(410.0, -92.0, 1862.0), A(530.0, -20.0, 2010.0), A(650.0, 78.0, 2130.0)], 70.0, 3.0)
 VERSO_BOCCA = (ASSE_B[-1] - ASSE_B[-2]).normalized()
 BOCCA = ASSE_B[-1]
 VERSO_FONDO_B = (ASSE_B[0] - ASSE_B[1]).normalized()        # verso il serbatoio
@@ -180,7 +197,7 @@ FIANCO_SCOCCA = punto("posteriore").y - 195.5               # faccia del longher
 CANISTER = A(165.0 + QC["altezza"] / 2, FIANCO_SCOCCA + 3.0 + QC["larghezza"] / 2, 1950.0)
 DAVANTI_C = CANISTER.z - QC["profondita"] / 2
 DAL_SERBATOIO = A(300.0, CANISTER.y - 35.0, DAVANTI_C)
-AL_MOTORE = A(250.0, CANISTER.y - 35.0, DAVANTI_C)
+AL_MOTORE = A(262.0, CANISTER.y - 35.0, DAVANTI_C)
 VITI_CANISTER = [A(280.0, FIANCO_SCOCCA + 3.05, CANISTER.z + v * (QC["profondita"] / 2 + 13.0)) for v in (-1, 1)]     # sotto-testa
 
 # --- Elettrovalvola ---------------------------------------------------------------------------------------------------
@@ -196,7 +213,7 @@ INERZIALE = A(30.0, -1010.0, 950.0)     # base, sotto il sedile di guida
 _TUBI = {
     "tubo_mandata": ((MANDATA + AV * (MANDATA_LUNGA - ATTACCO), AV), [A(MANDATA.x * -1, POMPA_Y, 1590.0), A(200.0, -440.0, 1552.0), A(-20.0, -400.0, 1552.0), A(-20.0, -400.0, 288.0), A(480.0, -400.0, 288.0), A(486.0, -560.0, 130.0), A(525.0, -708.0, 10.0), A(525.0, dal_motore(ATTACCO_RAMPA).y, dal_motore(ATTACCO_RAMPA).z)], (dal_motore(ATTACCO_RAMPA), SU)),
     "tubo_vapori_serbatoio": ((PLURI + SU * SU_PLURI + DX * 15.0, DX), [A(CIELO + SU_PLURI, -255.0, 1690.0), A(300.0, DAL_SERBATOIO.y, 1755.0)], (DAL_SERBATOIO, AV)),
-    "tubo_vapori_motore": ((AL_MOTORE, AV), [A(250.0, AL_MOTORE.y, 1725.0), A(-20.0, -200.0, 1610.0), A(-20.0, -200.0, 1480.0), A(-20.0, -384.0, 1330.0), A(-20.0, -384.0, 288.0), A(480.0, -384.0, 288.0), A(505.0, -335.0, 170.0), A(505.0, -335.0, 60.0)], (VALVOLA + DX * (MEZZA_V - ATTACCO), DX)),
+    "tubo_vapori_motore": ((AL_MOTORE, AV), [A(262.0, AL_MOTORE.y, 1725.0), A(-20.0, -200.0, 1610.0), A(-20.0, -200.0, 1480.0), A(-20.0, -384.0, 1330.0), A(-20.0, -384.0, 288.0), A(480.0, -384.0, 288.0), A(505.0, -335.0, 170.0), A(505.0, -335.0, 60.0)], (VALVOLA + DX * (MEZZA_V - ATTACCO), DX)),
     "tubo_vapori_aspirazione": ((VALVOLA + SX * (MEZZA_V - ATTACCO), SX), [A(505.0, -530.0, 60.0), A(520.0, -530.0, 0.0), A(520.0, dal_motore(ATTACCO_VAPORI).y, dal_motore(ATTACCO_VAPORI).z)], (dal_motore(ATTACCO_VAPORI), SU)),
     "tubo_sfiato_serbatoio": ((SFIATO_S + DX, DX), [A(166.0, -190.0, 1730.0), A(215.0, -60.0, 1745.0), A(410.0, -50.0, 1795.0), A(-SFIATO_B.x, SFIATO_B.y, SFIATO_B.z - 95.0)], (SFIATO_B + AV * (D_B / 2 + 11), AV)),
 }

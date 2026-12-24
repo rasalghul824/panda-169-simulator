@@ -22,7 +22,7 @@ def crea(variante="nuovo"):
         fondi(o, giro(bocchettone(d, n), p, DX, 48))
     # Orecchie delle viti: linguette spesse sui bordi davanti e dietro.
     for p in VITI_SERBATOIO:
-        v = -1 if p.z < POMPA_Z else 1
+        v = -1 if p.z < 1800.0 else 1
         fondi(o, blocco((p.x - 5.05, p.y, p.z - v * 6.0), (5.0, 19.0, 20.0), 2.0))
     vuoti = [pila(DENTRO), asta(asse + GIU * (h + 9), asse + SU * 5, 60.0, 96, 0.1)]
     vuoti += [asta(p - DX * 9.0, p + DX * (n + 5), d / 2 - t, 40, 0.1) for p, d, n, t in porte]

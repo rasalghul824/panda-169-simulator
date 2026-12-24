@@ -283,5 +283,17 @@ def test_serbatoio_si_cala(fermo, coda):
         assert urti({k: m.translate([giu, 0, 0]) for k, m in parti.items()}, altri) == {}, giu
 
 
+@pytest.mark.parametrize("gradi", [-2.0, 0.0, 2.0])
+def test_scarico(fermo, gradi):
+    """Il tubo caldo passa nell'incavo senza toccare niente, col motore fermo e mentre dondola; attorno al serbatoio restano almeno 12 mm."""
+    import scarico
+    m = scarico.montati(gradi)
+    assert urti(fermo, m) == {}
+    serbatoio = fermo["serbatoio_benzina plastica"]
+    for n in ("tubo_scarico_centrale", "silenziatore_post"):
+        vicino = min(serbatoio.min_gap(x, 60.0) for k, x in m.items() if k.startswith(n))
+        assert vicino > 12, (n, vicino)
+
+
 def test_varianti_senza_contatti():
     assert urti(montati(1)) == {}
