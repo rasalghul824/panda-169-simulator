@@ -1,0 +1,72 @@
+{
+  "id": "tetto",
+  "nome": "Tetto",
+  "gruppo": "cellula",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "lamiera d'acciaio",
+    "densita_kg_m3": 7850
+  },
+  "quote": {
+    "spessore": {
+      "valore": 0.75,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Lamiera: misurarla col calibro su un bordo libero."
+    },
+    "altezza_auto": {
+      "valore": 1540.0,
+      "unita": "mm",
+      "stato": "catalogo",
+      "fonte": "misure",
+      "nota": "Altezza dell'auto da terra: da qui la quota del tetto."
+    }
+  },
+  "varianti": {
+    "nuovo": {
+      "etichetta": "Sano",
+      "modello": "res://modelli/tetto_nuovo.glb"
+    },
+    "ammaccato": {
+      "etichetta": "Ammaccato",
+      "modello": "res://modelli/tetto_ammaccato.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Guardalo di taglio, controluce.",
+    "azione": "Ispeziona",
+    "nuovo": {
+      "esito": 0,
+      "testo": "Pelle sottile su tre centine. La portata sul tetto è nel libretto: conta anche il peso delle barre"
+    },
+    "ammaccato": {
+      "esito": 1,
+      "testo": "Botta tra due centine: vernice intera, si tira da dentro tolto il cielo. Se la vernice è crepata si rifà"
+    }
+  },
+  "mostra": [
+    [
+      "Spessore",
+      "spessore"
+    ],
+    [
+      "Altezza auto",
+      "altezza_auto"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "misure": "https://cararac.com/spec/fiat/panda/hatchback-2004/"
+  }
+}

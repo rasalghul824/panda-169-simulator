@@ -1,0 +1,59 @@
+{
+  "id": "guida_sedile",
+  "nome": "Guida del sedile",
+  "gruppo": "interni",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 4,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "lamiera d'acciaio",
+    "densita_kg_m3": 7850
+  },
+  "quote": {
+    "spessore": {
+      "valore": 3.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Piede avvitato al pianale. Da misurare."
+    }
+  },
+  "varianti": {
+    "buona": {
+      "etichetta": "Buona",
+      "modello": "res://modelli/guida_sedile_buona.glb"
+    },
+    "arrugginita": {
+      "etichetta": "Arrugginita",
+      "modello": "res://modelli/guida_sedile_arrugginita.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Prova la leva in tre posizioni.",
+    "azione": "Ispeziona",
+    "buona": {
+      "esito": 0,
+      "testo": "Canale fisso col sedile che ci scorre dentro. Pulita e con poco grasso"
+    },
+    "arrugginita": {
+      "esito": 1,
+      "testo": "Ruggine e briciole: il sedile si impunta. Se la leva scatta ma il sedile si muove ancora, non si guida"
+    }
+  },
+  "mostra": [
+    [
+      "Spessore piede",
+      "spessore"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {}
+}

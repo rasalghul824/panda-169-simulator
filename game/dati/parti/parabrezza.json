@@ -1,0 +1,59 @@
+{
+  "id": "parabrezza",
+  "nome": "Parabrezza",
+  "gruppo": "porte",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "vetro",
+    "densita_kg_m3": 2500
+  },
+  "quote": {
+    "spessore": {
+      "valore": 5.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Stratificato: due vetri e una pellicola."
+    }
+  },
+  "varianti": {
+    "buono": {
+      "etichetta": "Buono",
+      "modello": "res://modelli/parabrezza_buono.glb"
+    },
+    "scheggiato": {
+      "etichetta": "Scheggiato",
+      "modello": "res://modelli/parabrezza_scheggiato.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Guardalo controluce, dalla parte di chi guida.",
+    "azione": "Ispeziona",
+    "buono": {
+      "esito": 0,
+      "testo": "Incollato: contribuisce alla rigidità della scocca. Lo monta chi ha colla e attrezzi giusti, e poi l'auto resta ferma qualche ora"
+    },
+    "scheggiato": {
+      "esito": 2,
+      "testo": "Scheggia davanti agli occhi di chi guida: qui non si ripara, si cambia. Altrove, se è piccola, si riempie di resina: subito, prima che si allunghi"
+    }
+  },
+  "mostra": [
+    [
+      "Spessore",
+      "spessore"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {}
+}

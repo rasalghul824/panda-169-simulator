@@ -6,6 +6,7 @@ Gruppo **Raffredd.**; vista **Insieme > Raffredd.**: 16 schede, 25 pezzi montati
 ![Motore caldo, in trasparenza](../img/raffreddamento_caldo.png)
 ![Manicotto alto e ventola](../img/raffreddamento_ventola.png)
 ![Manicotto basso e tubo di ferro](../img/raffreddamento_basso.png)
+![Tubo di ferro dietro lo scarico](../img/raffreddamento_ferro.png)
 ![Ventola e tubi tolti](../img/raffreddamento_smontato.png)
 
 | Pezzo | Quote da catalogo | Da verificare |
@@ -17,7 +18,7 @@ Gruppo **Raffredd.**; vista **Insieme > Raffredd.**: 16 schede, 25 pezzi montati
 | Gommino del radiatore | nessuna | 3 su 3 |
 | Manicotto superiore | lunghezza 370, diametro radiatore 33, diametro motore 26, massa 210 | 1 su 5 |
 | Manicotto inferiore | lunghezza 250, diametro radiatore 34, diametro tubo 28 | 1 su 4 |
-| Tubo rigido della pompa acqua | massa 360 | 4 su 5 |
+| Tubo rigido della pompa acqua | massa 360 | 5 su 6 |
 | Vite del tubo acqua | nessuna | 6 su 6 |
 | Vaschetta di espansione | lunghezza 186, larghezza 146, altezza 135, capacita 0.92 | 4 su 8 |
 | Tappo della vaschetta | pressione 1.4, diametro 50, altezza 39 | 0 su 3 |
@@ -50,7 +51,7 @@ Gruppo **Raffredd.**; vista **Insieme > Raffredd.**: 16 schede, 25 pezzi montati
 - Ventola da 292 mm e 85 W senza clima. Due velocita': rele' nel libretto Fiat, resistenza in un forum.
 - Manicotto superiore 370 mm, interno 33 e 26, 210 g, "sinistra, superiore, da motore a radiatore".
 - Manicotto inferiore "destra in basso", 250 mm; i diametri 34 e 28 vengono da un altro ricambio dello stesso catalogo.
-- Tubo di ferro: 360 g, OE 55185422 e 55245750. Nessuna foto o misura trovata.
+- Tubo di ferro: 360 g, OE 55185422 e 55245750. Forma da un disegno esploso e da una foto del motore 1.2 (FiatForum, discussione 511132): si infila di lato accanto alla pompa, manda un ramo grosso al radiatore e uno sottile, dietro il collettore di scarico, fino al lato cambio. **Una** vite, con chiave da 10 (discussione 472243).
 - Vaschetta 186 x 146 x 135 mm; 0,92 litri viene da un altro ricambio per la stessa auto.
 - Tappo da 1,4 bar, OE 46799364.
 - Procedura Fiat (eLearn 0010T20): si scola dal manicotto basso; due spurghi, sul radiatore e sul tubo del riscaldamento.
@@ -65,7 +66,7 @@ Il peso di catalogo controlla le quote stimate:
 |---|---|---|---|
 | Manicotto superiore | 210 g | 211 g | Lo spessore di 4,4 mm torna |
 | Tubo della vaschetta | 190 g | 191 g | Con lo stesso spessore deve essere lungo circa 500 mm |
-| Tubo di ferro | 360 g | 350 g | Torna solo con parete da 2,5 mm: probabilmente quello vero e' **piu' lungo e sottile** |
+| Tubo di ferro | 360 g | 359 g | Con i due rami torna con parete da 1 mm. Prima, senza il ramo sottile, ne servivano 2,5 |
 
 ## Scelte di modellazione
 
@@ -81,7 +82,7 @@ Il peso di catalogo controlla le quote stimate:
 |---|---|---|---|
 | Bocchettoni del termostato | 32 mm | 28 mm | Il manicotto da quel lato ha 26 o 28 di interno |
 | Bocchettone verso il radiatore | in basso e avanti | quasi dritto avanti | Con 370 mm il manicotto non arrivava |
-| Basamento | senza ingresso acqua | borchia con foro e vite M6 | Per il tubo di ferro, che porta alla pompa |
+| Basamento | ingresso acqua rivolto in avanti, vite accanto | ingresso rivolto verso il cambio, vite in fondo; nervature davanti piu' basse | Come nella foto; il ramo sottile passa tra muro e catalizzatore |
 
 ## Cosa provano i test
 
@@ -91,7 +92,7 @@ Solidi chiusi, misure e pesi di catalogo, 30 tubi e 7 pale contati, ventola che 
 
 - **Vaschetta separata o attaccata al radiatore.**
 - Posizione di radiatore (qui 53 mm a destra della mezzeria), vaschetta e ventola: ipotesi, scelte perche' i manicotti di catalogo arrivino.
-- Percorso e lunghezza del tubo di ferro; dove entra nel basamento.
+- Diametri del tubo di ferro (28 e 18 qui), altezza a cui passa e punto della staffa.
 - Numero di pale, forma del telaio, viti o incastri.
 - Soglie della ventola e litri dell'impianto.
 - Dove si attacca il tubo della vaschetta: radiatore o ritorno alla pompa.
@@ -115,6 +116,9 @@ Sensore di temperatura, connettori, interno delle vaschette laterali.
 - https://www.autoparti.it/fiat/panda-169/17628/10195/termostato
 - https://www.autoricambicimino.it/tubi-acqua-ferro/10489-tubo-acqua-in-ferro-500-panda-169.html
 - https://4cardata.info/elearn/169/2/2009000/2000902/2001394/2752378/
+- https://www.fiatforum.com/threads/loosing-coolant.511132/ (forma del tubo di ferro)
+- https://www.fiatforum.com/threads/identifying-rusty-pipe.472243/ (vite del tubo)
+- https://fiatforum.com/threads/coolant-pipe-help.431583 (due diametri d'innesto)
 - https://www.fiatforum.com/threads/coolant-loss-on-1-2-panda.496545/page-2
 - https://www.fiatforum.com/threads/panda-169-1-2-radiator-fan.501709/
 - https://www.fiatforum.com/threads/panda-169-overheating.502425/

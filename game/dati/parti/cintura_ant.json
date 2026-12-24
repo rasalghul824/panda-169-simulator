@@ -1,0 +1,90 @@
+{
+  "id": "cintura_ant",
+  "nome": "Cintura anteriore",
+  "gruppo": "interni",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "lato": "destro; il sinistro e' lo specchio",
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "acciaio, plastica e nastro",
+    "densita_kg_m3": 2500
+  },
+  "quote": {
+    "larghezza_nastro": {
+      "valore": 46.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Misura usuale. Da misurare."
+    },
+    "spessore_nastro": {
+      "valore": 1.2,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "buona": {
+      "etichetta": "Buona",
+      "modello": "res://modelli/cintura_ant_buona.glb"
+    },
+    "sfilacciata": {
+      "etichetta": "Sfilacciata",
+      "modello": "res://modelli/cintura_ant_sfilacciata.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Estrai tutto il nastro, guarda i bordi, poi dai uno strappo: deve bloccarsi.",
+    "azione": "Ispeziona",
+    "buona": {
+      "esito": 0,
+      "testo": "PERICOLO: l'arrotolatore ha il pretensionatore, una carica che scoppia. Batteria staccata, dieci minuti di attesa, mai il tester sulle spine"
+    },
+    "sfilacciata": {
+      "esito": 2,
+      "testo": "Bordo tagliato: può cedere proprio quando serve. Si cambia intera, e si cambia sempre dopo un urto forte"
+    }
+  },
+  "mostra": [
+    [
+      "Larghezza nastro",
+      "larghezza_nastro"
+    ]
+  ],
+  "serraggi": {
+    "arrotolatore": {
+      "valore": 40,
+      "unita": "Nm",
+      "stato": "catalogo",
+      "fonte": "cinture",
+      "nota": "Vite 7/16 del pretensionatore."
+    },
+    "rinvio_alto": {
+      "valore": 40,
+      "unita": "Nm",
+      "stato": "catalogo",
+      "fonte": "cinture",
+      "nota": "Vite 7/16."
+    },
+    "attacco_basso": {
+      "valore": 20,
+      "unita": "Nm",
+      "stato": "catalogo",
+      "fonte": "cinture",
+      "nota": "Vite M8."
+    }
+  },
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "cinture": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753313"
+  }
+}

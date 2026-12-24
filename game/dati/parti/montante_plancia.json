@@ -8,7 +8,7 @@
   "materiale": {"nome": "lamiera d'acciaio", "densita_kg_m3": 7850},
   "quote": {
     "larghezza": {"valore": 108.0, "unita": "mm", "stato": "stimato", "nota": "Solo un tratto: il montante vero continua."},
-    "altezza": {"valore": 320.0, "unita": "mm", "stato": "stimato", "nota": "Solo un tratto: il montante vero continua."}
+    "altezza": {"valore": 290.0, "unita": "mm", "stato": "stimato", "nota": "Solo un tratto: il montante vero continua."}
   },
   "varianti": {
     "sano": {"etichetta": "Sano", "modello": "res://modelli/montante_plancia_sano.glb"}

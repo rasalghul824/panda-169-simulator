@@ -1,0 +1,73 @@
+{
+  "id": "paraurti_post",
+  "nome": "Paraurti posteriore",
+  "gruppo": "porte",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "plastica",
+    "densita_kg_m3": 1050
+  },
+  "quote": {
+    "spessore": {
+      "valore": 2.6,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "lunghezza_auto": {
+      "valore": 3538.0,
+      "unita": "mm",
+      "stato": "catalogo",
+      "fonte": "misure",
+      "nota": "Lunghezza dell'auto: da qui il punto più indietro."
+    }
+  },
+  "varianti": {
+    "buono": {
+      "etichetta": "Buono",
+      "modello": "res://modelli/paraurti_post_buono.glb"
+    },
+    "rotto": {
+      "etichetta": "Crepato",
+      "modello": "res://modelli/paraurti_post_rotto.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Premi sugli angoli: non deve muoversi.",
+    "azione": "Ispeziona",
+    "buono": {
+      "esito": 0,
+      "testo": "Tre viti per lato dal manuale Fiat: sotto, di lato, sopra. Le due di lato si raggiungono dal vano ruota"
+    },
+    "rotto": {
+      "esito": 1,
+      "testo": "Crepa nell'angolo: la plastica si salda o si incolla da dietro. Prima controlla che la lamiera della coda sia dritta"
+    }
+  },
+  "mostra": [
+    [
+      "Spessore",
+      "spessore"
+    ],
+    [
+      "Lunghezza auto",
+      "lunghezza_auto"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "misure": "https://cararac.com/spec/fiat/panda/hatchback-2004/",
+    "paraurti": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753364"
+  }
+}

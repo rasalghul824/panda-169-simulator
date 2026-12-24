@@ -1,0 +1,98 @@
+{
+  "id": "vite_cerniera_porta",
+  "nome": "Vite M8 delle cerniere delle porte",
+  "gruppo": "porte",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 24,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "acciaio zincato",
+    "densita_kg_m3": 7850
+  },
+  "quote": {
+    "diametro_filetto": {
+      "valore": 8.0,
+      "unita": "mm",
+      "stato": "catalogo",
+      "fonte": "cerniere",
+      "nota": "Manuale Fiat: bulloni M8."
+    },
+    "passo_filetto": {
+      "valore": 1.25,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Passo usuale per M8. Da misurare."
+    },
+    "lunghezza": {
+      "valore": 20.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "chiave": {
+      "valore": 13.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Usuale per M8. Da misurare."
+    },
+    "altezza_testa": {
+      "valore": 8.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "diametro_flangia": {
+      "valore": 18.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "nuova": {
+      "etichetta": "Nuova",
+      "modello": "res://modelli/vite_cerniera_porta_nuova.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Guarda filetto e segni di vernice: se sono rotti, la porta è già stata tolta.",
+    "azione": "Ispeziona",
+    "nuova": {
+      "esito": 0,
+      "testo": "Ventiquattro: tre per cerniera, due sulla scocca e una sulla porta. Segna la posizione prima di allentarle"
+    }
+  },
+  "mostra": [
+    [
+      "Filetto",
+      "diametro_filetto"
+    ],
+    [
+      "Lunghezza",
+      "lunghezza"
+    ],
+    [
+      "Chiave",
+      "chiave"
+    ]
+  ],
+  "serraggi": {
+    "scocca": {
+      "valore": 32,
+      "unita": "Nm",
+      "stato": "catalogo",
+      "fonte": "cerniere",
+      "nota": "Cerniera fissa su scocca. Quella sulla porta non ha valore nel manuale."
+    }
+  },
+  "montaggio": {
+    "origine": "sotto la testa",
+    "asse_godot": "gambo verso -Y"
+  },
+  "fonti": {
+    "cerniere": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753031"
+  }
+}

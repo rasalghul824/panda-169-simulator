@@ -8,10 +8,11 @@
   "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
   "quote": {
     "massa": {"valore": 360.0, "unita": "g", "stato": "catalogo", "fonte": "tubo"},
-    "diametro": {"valore": 28.0, "unita": "mm", "stato": "stimato", "nota": "Ricavato dal manicotto che ci calza sopra. Da misurare."},
-    "spessore": {"valore": 2.5, "unita": "mm", "stato": "stimato", "nota": "Ricavato dal peso: se il tubo vero e' piu' lungo, e' piu' sottile. Da misurare."},
-    "diametro_innesto": {"valore": 25.0, "unita": "mm", "stato": "stimato", "nota": "Parte con la guarnizione, dentro il basamento. Da misurare."},
-    "sporgenza": {"valore": 130.0, "unita": "mm", "stato": "stimato", "nota": "Quanto esce in avanti dal basamento prima di scendere. Forma non trovata: da vedere sull'auto."}
+    "diametro": {"valore": 28.0, "unita": "mm", "stato": "stimato", "nota": "Innesto e ramo del radiatore. Ricavato dal manicotto che ci calza sopra. Da misurare."},
+    "diametro_ritorno": {"valore": 18.0, "unita": "mm", "stato": "stimato", "nota": "Ramo sottile. Uguale ai tubi del radiatore del riscaldamento; i manicotti di catalogo hanno anche 15 e 16. Da misurare."},
+    "spessore": {"valore": 1.0, "unita": "mm", "stato": "stimato", "nota": "Ricavato dal peso di catalogo con questa forma. Da misurare."},
+    "diametro_innesto": {"valore": 25.0, "unita": "mm", "stato": "stimato", "nota": "Parte con la guarnizione, dentro la sede della pompa. Un proprietario di una 1.1 misura 30 e 35 su due versioni: da misurare."},
+    "larghezza": {"valore": 318.0, "unita": "mm", "stato": "da_foto", "fonte": "forma", "nota": "Dall'innesto alla base del bocchettone verso il cambio, in linea retta. Da una foto del motore, in proporzione ai condotti di scarico: circa 15 mm di incertezza."}
   },
   "varianti": {
     "nuovo": {"etichetta": "Buono", "modello": "res://modelli/tubo_acqua_nuovo.glb"},
@@ -20,13 +21,16 @@
   "ispezione": {
     "invito": "Passaci un dito sotto, dove non si vede.",
     "azione": "Ispeziona",
-    "nuovo": {"esito": 0, "testo": "Porta l'acqua dal manicotto inferiore alla pompa. Ha una guarnizione sua: se lo togli, si mette nuova"},
-    "arrugginito": {"esito": 2, "testo": "Ruggine che sfoglia: è ferro sottile, si buca da un giorno all'altro. Costa poco: conviene cambiarlo quando si fa la distribuzione"}
+    "nuovo": {"esito": 0, "testo": "Raccoglie l'acqua del radiatore e quella del riscaldamento e la porta alla pompa. Passa dietro lo scarico. Ha una guarnizione sua: se lo togli, si mette nuova"},
+    "arrugginito": {"esito": 2, "testo": "Ruggine che sfoglia: è ferro sottile, si buca da un giorno all'altro, spesso vicino alla staffa. È la perdita classica di questo motore. Costa poco: conviene cambiarlo quando si fa la distribuzione"}
   },
   "mostra": [["Peso", "massa"], ["Diametro", "diametro"]],
   "serraggi": {},
   "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
   "fonti": {
-    "tubo": "https://www.autoricambicimino.it/tubi-acqua-ferro/10489-tubo-acqua-in-ferro-500-panda-169.html"
+    "tubo": "https://www.autoricambicimino.it/tubi-acqua-ferro/10489-tubo-acqua-in-ferro-500-panda-169.html",
+    "forma": "https://www.fiatforum.com/threads/loosing-coolant.511132/",
+    "vite": "https://www.fiatforum.com/threads/identifying-rusty-pipe.472243/",
+    "innesto": "https://fiatforum.com/threads/coolant-pipe-help.431583"
   }
 }

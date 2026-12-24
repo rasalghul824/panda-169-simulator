@@ -1,0 +1,16 @@
+{
+"nota": "Scritto da blender/cellula.py: non modificare a mano. mm e gradi, coordinate dell'auto: x basso, y verso la ruota destra, z indietro.",
+"moti": {},
+"sedi": [
+  {"nome": "paratia", "id": "paratia", "p": [0.0, 0.0, 0.0]},
+  {"nome": "tunnel_pianale", "id": "tunnel_pianale", "p": [0.0, 0.0, 0.0]},
+  {"nome": "tetto", "id": "tetto", "p": [0.0, 0.0, 0.0]},
+  {"nome": "pannello_coda", "id": "pannello_coda", "p": [0.0, 0.0, 0.0]},
+  {"nome": "sottoporta destro", "id": "sottoporta", "p": [0.0, 0.0, 0.0]},
+  {"nome": "sottoporta sinistro", "id": "sottoporta", "p": [0.0, 0.0, 0.0], "specchio": true},
+  {"nome": "fiancata destro", "id": "fiancata", "p": [0.0, 0.0, 0.0]},
+  {"nome": "fiancata sinistro", "id": "fiancata", "p": [0.0, 0.0, 0.0], "specchio": true},
+  {"nome": "passaruota_post destro", "id": "passaruota_post", "p": [0.0, 0.0, 0.0]},
+  {"nome": "passaruota_post sinistro", "id": "passaruota_post", "p": [0.0, 0.0, 0.0], "specchio": true}
+]
+}

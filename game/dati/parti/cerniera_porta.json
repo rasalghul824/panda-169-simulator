@@ -1,0 +1,70 @@
+{
+  "id": "cerniera_porta",
+  "nome": "Cerniera della porta",
+  "gruppo": "porte",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 8,
+  "lato": "destro; il sinistro e' lo specchio",
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "lamiera d'acciaio",
+    "densita_kg_m3": 7850
+  },
+  "quote": {
+    "spessore": {
+      "valore": 4.5,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "buona": {
+      "etichetta": "Buona",
+      "modello": "res://modelli/cerniera_porta_buona.glb"
+    },
+    "consumata": {
+      "etichetta": "Consumata",
+      "modello": "res://modelli/cerniera_porta_consumata.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Porta socchiusa: alzala e abbassala piano.",
+    "azione": "Ispeziona",
+    "buona": {
+      "esito": 0,
+      "testo": "Due viti M8 sul montante, 32 Nm dal manuale Fiat, e una sulla porta. Un velo di grasso sul perno ogni tanto"
+    },
+    "consumata": {
+      "esito": 1,
+      "testo": "Gioco sul perno: aprendo, la porta scende e poi striscia sulla serratura. Alzala con la mano per sentirlo"
+    }
+  },
+  "mostra": [
+    [
+      "Spessore ala",
+      "spessore"
+    ]
+  ],
+  "serraggi": {
+    "scocca": {
+      "valore": 32,
+      "unita": "Nm",
+      "stato": "catalogo",
+      "fonte": "cerniere",
+      "nota": "M8, cerniera fissa su scocca, lato interno ed esterno."
+    }
+  },
+  "montaggio": {
+    "origine": "altezza del perno; y e z dell'auto, porta davanti",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "cerniere": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753031"
+  }
+}

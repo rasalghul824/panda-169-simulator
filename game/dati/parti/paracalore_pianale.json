@@ -10,7 +10,7 @@
   },
   "materiale": {"nome": "alluminio", "densita_kg_m3": 2700},
   "quote": {
-    "lunghezza": {"valore": 620.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "lunghezza": {"valore": 355.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare. Si ferma prima della vite del sedile destro, che sporge sotto il pavimento."},
     "larghezza": {"valore": 190.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
     "spessore": {"valore": 1.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
     "distanza_pavimento": {"valore": 10.5, "unita": "mm", "stato": "stimato", "nota": "L'aria tra le due lamiere è ciò che isola. Da misurare."},

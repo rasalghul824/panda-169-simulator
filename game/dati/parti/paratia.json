@@ -1,0 +1,61 @@
+{
+  "id": "paratia",
+  "nome": "Paratia",
+  "gruppo": "cellula",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "lamiera d'acciaio",
+    "densita_kg_m3": 7850
+  },
+  "quote": {
+    "spessore": {
+      "valore": 1.6,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Compreso il pannello antirumore: lo spazio tra servofreno e pedaliera è di 2 mm."
+    }
+  },
+  "varianti": {
+    "nuova": {
+      "etichetta": "Sana",
+      "modello": "res://modelli/paratia_nuova.glb"
+    },
+    "marcia": {
+      "etichetta": "Marcia",
+      "modello": "res://modelli/paratia_marcia.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Cerca ruggine e gommini mancanti, da sotto la plancia con una torcia.",
+    "azione": "Ispeziona",
+    "nuova": {
+      "esito": 0,
+      "testo": "Divide motore e abitacolo. Ogni foro ha il suo gommino: se ne manca uno entrano acqua, rumore e odore di benzina"
+    },
+    "marcia": {
+      "esito": 2,
+      "testo": "Bucata sotto il parabrezza, dove le foglie fermano l'acqua: tappeti bagnati. La ripara un carrozziere, poi si puliscono gli scarichi"
+    }
+  },
+  "mostra": [
+    [
+      "Spessore",
+      "spessore"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "base_vetro": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753352"
+  }
+}

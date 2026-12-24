@@ -1,0 +1,92 @@
+{
+  "id": "sedile_ant",
+  "nome": "Sedile anteriore",
+  "gruppo": "interni",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "lato": "destro; il sinistro e' lo specchio",
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "imbottitura e tessuto",
+    "densita_kg_m3": 55
+  },
+  "quote": {
+    "larghezza": {
+      "valore": 500.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "altezza_schienale": {
+      "valore": 600.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "reclinazione": {
+      "valore": 20.0,
+      "unita": "gradi",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "corsa": {
+      "valore": 155.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Tutta la corsa, da avanti a indietro. Da misurare."
+    }
+  },
+  "varianti": {
+    "buono": {
+      "etichetta": "Buono",
+      "modello": "res://modelli/sedile_ant_buono.glb"
+    },
+    "consumato": {
+      "etichetta": "Consumato",
+      "modello": "res://modelli/sedile_ant_consumato.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Muovilo avanti e indietro: dopo ogni scatto deve restare bloccato.",
+    "azione": "Ispeziona",
+    "buono": {
+      "esito": 0,
+      "testo": "Quattro viti M8 nel pavimento. Prima stacca la batteria e aspetta dieci minuti: sotto possono esserci spine dell'airbag"
+    },
+    "consumato": {
+      "esito": 1,
+      "testo": "Fianco schiacciato da chi sale: si cambia la fodera o si cuce. Se c'è un airbag nel fianco niente foderine chiuse"
+    }
+  },
+  "mostra": [
+    [
+      "Larghezza",
+      "larghezza"
+    ],
+    [
+      "Corsa",
+      "corsa"
+    ]
+  ],
+  "serraggi": {
+    "viti": {
+      "valore": 24,
+      "unita": "Nm",
+      "stato": "catalogo",
+      "fonte": "sedile",
+      "nota": "M8, sedile su pianale, davanti e dietro."
+    }
+  },
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "sedile": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753222"
+  }
+}

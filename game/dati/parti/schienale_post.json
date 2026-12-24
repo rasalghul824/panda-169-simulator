@@ -1,0 +1,61 @@
+{
+  "id": "schienale_post",
+  "nome": "Schienale posteriore",
+  "gruppo": "interni",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "imbottitura e tessuto",
+    "densita_kg_m3": 55
+  },
+  "quote": {
+    "larghezza": {
+      "valore": 1120.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "spessore": {
+      "valore": 95.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "buono": {
+      "etichetta": "Buono",
+      "modello": "res://modelli/schienale_post_buono.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Rialzalo e tiralo forte.",
+    "azione": "Ispeziona",
+    "buono": {
+      "esito": 0,
+      "testo": "Si ribalta in avanti per caricare. Dopo averlo rialzato tiralo: deve essere agganciato, altrimenti il carico arriva addosso"
+    }
+  },
+  "mostra": [
+    [
+      "Larghezza",
+      "larghezza"
+    ],
+    [
+      "Spessore",
+      "spessore"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {}
+}

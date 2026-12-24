@@ -1,0 +1,67 @@
+{
+  "id": "mensola_bagagli",
+  "nome": "Mensola del bagagliaio",
+  "gruppo": "interni",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "pannello di fibra",
+    "densita_kg_m3": 350
+  },
+  "quote": {
+    "larghezza": {
+      "valore": 1080.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "profondita": {
+      "valore": 440.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "spessore": {
+      "valore": 14.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "buona": {
+      "etichetta": "Buona",
+      "modello": "res://modelli/mensola_bagagli_buona.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Controlla i due cordini.",
+    "azione": "Ispeziona",
+    "buona": {
+      "esito": 0,
+      "testo": "Si sfila per i carichi alti. Niente di pesante sopra: in frenata vola"
+    }
+  },
+  "mostra": [
+    [
+      "Larghezza",
+      "larghezza"
+    ],
+    [
+      "Profondità",
+      "profondita"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {}
+}

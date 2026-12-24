@@ -73,7 +73,7 @@ func _esegui() -> void:
 		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
 	for m in [["tubo_scarico_centrale", Vector3.ZERO, 3], ["silenziatore_post", Vector3.ZERO, 3], ["guarnizione_scarico", Vector3.ZERO, 1], ["dado_scarico", Vector3(0, 8, 0), 1], ["fascetta_scarico", Vector3.ZERO, 2], ["gommino_scarico", Vector3(54, 24.8, 43), 1],
 			["gancio_scarico", Vector3.ZERO, 1], ["paracalore_scarico", Vector3(108, 0, 0), 1], ["vite_paracalore", Vector3(0, 16, 0), 1],
-			["staffa_catalizzatore", Vector3.ZERO, 1], ["vite_staffa_scarico", Vector3(0, 24, 0), 1], ["paracalore_pianale", Vector3(0, 190, 620), 1]]:
+			["staffa_catalizzatore", Vector3.ZERO, 1], ["vite_staffa_scarico", Vector3(0, 24, 0), 1], ["paracalore_pianale", Vector3(0, 190, 355), 1]]:
 		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
 	for m in [["sfera_scatto", Vector3(6, 0, 6), 1], ["tappo_scatto", Vector3(0, 12, 0), 1], ["sensore_velocita", Vector3.ZERO, 0], ["anello_semiasse", Vector3.ZERO, 1], ["molla_scatto", Vector3.ZERO, 1]]:
 		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
@@ -106,6 +106,13 @@ func _esegui() -> void:
 			["condotto_laterale", Vector3.ZERO, 1], ["condotto_parabrezza", Vector3(0, 652, 0), 1], ["condotto_piedi", Vector3(0, 342, 0), 1], ["traversa_plancia", Vector3(0, 1450, 0), 1], ["montante_plancia", Vector3.ZERO, 1],
 			["vite_traversa_plancia", Vector3(0, 28, 0), 1], ["dado_piantone", Vector3(0, 8, 0), 1], ["vite_plancia", Vector3(0, 20.5, 0), 1]]:
 		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
+	for m in [["fiancata", Vector3.ZERO, 1], ["pannello_coda", Vector3.ZERO, 1], ["paratia", Vector3.ZERO, 1], ["passaruota_post", Vector3.ZERO, 1], ["sottoporta", Vector3.ZERO, 1], ["tetto", Vector3.ZERO, 1], ["tunnel_pianale", Vector3.ZERO, 1]]:
+		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
+	for m in [["cerniera_porta", Vector3.ZERO, 2], ["griglia_parabrezza", Vector3.ZERO, 1], ["lunotto", Vector3.ZERO, 2], ["maniglia_porta", Vector3.ZERO, 1], ["parabrezza", Vector3.ZERO, 1], ["paraurti_post", Vector3.ZERO, 1], ["porta_ant", Vector3.ZERO, 1], ["porta_post", Vector3.ZERO, 1], ["portellone", Vector3.ZERO, 1], ["specchio_est", Vector3.ZERO, 0], ["sportello_benzina", Vector3.ZERO, 1], ["vetro_laterale", Vector3.ZERO, 1], ["vetro_porta_ant", Vector3.ZERO, 1], ["vetro_porta_post", Vector3.ZERO, 1], ["vite_cerniera_porta", Vector3(0, 28, 0), 1], ["vite_paraurti_post", Vector3(0, 24, 0), 1]]:
+		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
+	for m in [["cielo_tetto", Vector3.ZERO, 1], ["cintura_ant", Vector3.ZERO, 4], ["guida_sedile", Vector3.ZERO, 1], ["mensola_bagagli", Vector3.ZERO, 1], ["mobiletto", Vector3.ZERO, 1], ["pannello_porta_ant", Vector3.ZERO, 1], ["pannello_porta_post", Vector3.ZERO, 1], ["poggiatesta", Vector3.ZERO, 2], ["schienale_post", Vector3.ZERO, 1], ["sedile_ant", Vector3.ZERO, 2], ["sedile_post", Vector3.ZERO, 1], ["vite_cintura", Vector3(0, 32, 0), 1], ["vite_sedile", Vector3(0, 30, 0), 1]]:
+		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
+	_prova_abitacolo()
 	_prova_aria()
 	_prova_plancia()
 	_prova_carrozzeria()
@@ -214,6 +221,11 @@ func _esegui() -> void:
 			["vite_cerniera_m8", 0, "Otto", "pennarello"], ["vite_paraurti", 0, "T30", "Dieci"], ["vite_autofilettante", 0, "Ventisei", "Poca coppia"], ["fendinebbia", 0, "F15", "F16"], ["fendinebbia", 1, "acqua", "faretto intero"], ["cornice_fendinebbia", 0, "Tre viti", "senza togliere il paraurti"], ["portatarga_ant", 1, "Crepa", "perdersi"], ["targa_ant", 0, "360 x 110", "inventata"], ["targa_ant", 1, "denuncia", "reimmatricolazione"],
 			["filtro_aria", 0, "282 x 123", "sigla del motore"], ["filtro_aria", 1, "non si soffia", "fiacco"], ["scatola_filtro", 1, "polvere", "nastro"], ["coperchio_filtro", 1, "linguetta", "indietro"], ["gancio_filtro", 0, "due", "leva"], ["guarnizione_farfalla", 1, "polvere", "minimo"], ["vite_filtro_aria", 0, "Tre", "plastica"], ["manicotto_aria", 1, "calda", "potenza"], ["presa_aria", 0, "guadi", "foglie"], ["tubo_vapori_olio", 1, "paraoli", "condensa"], ["radiatore_riscaldamento", 1, "vetri unti", "tappeto"], ["tubi_riscaldamento", 1, "fare leva", "lungo"], ["riparo_tubi", 0, "tre viti", "radiatore"], ["guarnizione_paratia", 1, "acqua", "nuova"], ["mezza_scatola_dx", 0, "passeggero", "sportelli"], ["mezza_scatola_sx", 0, "guidatore", "plancia"], ["sportello_miscela", 1, "a vuoto", "cavo"], ["sportelli_aria", 0, "appannano", "ricircolo"], ["ventola_abitacolo", 1, "fusibile", "resistenza"], ["resistenza_ventola", 1, "SOLO alla velocità 4", "spina"], ["comandi_riscaldatore", 1, "a vuoto", "cavo"], ["cavi_riscaldatore", 1, "fermaglio", "sportello"], ["vite_riscaldatore", 0, "Dodici", "plastica"], ["manicotto_riscaldamento", 1, "scoppiare", "fascette"], ["manicotto_ritorno", 0, "intasato", "tiepido"], ["manicotto_ritorno", 1, "scarico", "Cambialo"], ["fascetta_riscaldamento", 0, "orecchio", "bordino"], ["vite_spurgo_riscaldamento", 0, "FREDDO", "bolle"], ["vite_spurgo_riscaldamento", 1, "spezza", "pinza"],
 			["traversa_plancia", 1, "Ruggine", "perdita"], ["rivestimento_plancia", 1, "Crepa", "vite"], ["bocchetta_plancia", 1, "difetto tipico", "bocchetta"], ["cassetto_plancia", 1, "maniglia", "gancio"], ["dado_piantone", 0, "Due", "sterzo"], ["vite_plancia", 0, "Otto", "contale"],
+			["paratia", 0, "gommino", "benzina"], ["paratia", 1, "tappeti", "carrozziere"], ["tunnel_pianale", 0, "irrigidisce", "scarico"], ["sottoporta", 0, "scolo", "libretto"], ["sottoporta", 1, "revisione", "carrozziere"], ["fiancata", 1, "arco", "salda"], ["tetto", 1, "centine", "cielo"],
+			["passaruota_post", 0, "gommino", "bagagliaio"], ["pannello_coda", 1, "acqua", "salda"], ["porta_ant", 0, "due", "cerniere"], ["porta_ant", 1, "scolo", "Aprili"], ["porta_post", 0, "sicura", "bambini"], ["vetro_porta_ant", 0, "arco", "gomma"], ["pannello_porta_ant", 0, "viti", "telo"],
+			["cerniera_porta", 0, "32 Nm", "grasso"], ["cerniera_porta", 1, "scende", "serratura"], ["specchio_est", 1, "vetro", "codice"], ["lunotto", 1, "tester", "vernice conduttiva"], ["parabrezza", 0, "Incollato", "colla"], ["parabrezza", 1, "si cambia", "resina"], ["griglia_parabrezza", 0, "foglie", "tergicristallo"],
+			["paraurti_post", 0, "Tre viti per lato", "vano ruota"], ["vite_cerniera_porta", 0, "Ventiquattro", "Segna"], ["vite_paraurti_post", 0, "Sei", "ipotesi"], ["sedile_ant", 0, "dieci minuti", "airbag"], ["guida_sedile", 1, "non si guida", "leva"], ["cintura_ant", 0, "PERICOLO", "pretensionatore"], ["cintura_ant", 1, "urto", "intera"],
+			["sedile_post", 0, "pompa", "Si alza"], ["mobiletto", 0, "cavi", "cambio"], ["cielo_tetto", 1, "spugna", "pannello"], ["vite_sedile", 0, "Dieci", "sicurezza"], ["vite_cintura", 0, "pollici", "rovina il dado"],
 			["vite_scocca_m6", 0, "Sei", "dado saldato"], ["vite_scocca_m8", 0, "Sette", "fascia"], ["vite_scocca_m10", 0, "Quattro", "puntoni"],
 			["vite_spina_disco_ant", 0, "guida", "allineati"], ["vite_disco_ant", 0, "bulloni", "Poca coppia"], ["raccordo_tubo_freno_ant", 1, "chiave per raccordi", "Sbloccante"]]:
 		_premi_vista(visore, caso[0])
@@ -243,7 +255,7 @@ func _esegui() -> void:
 	verifica("2,4 mm" in visore.esito.text and not visore.contenuto.ruota.visible, "tolta la ruota mostra la sporgenza del pistoncino")
 
 	# Viste di tutta l'auto: ogni passo porta la sua proprieta' al valore giusto e la camera torna indietro.
-	for v in ["sterzo", "impianto_freni", "comandi", "alimentazione", "scarico", "scocca", "carrozzeria", "aria", "plancia", "raffreddamento"]:
+	for v in ["sterzo", "impianto_freni", "comandi", "alimentazione", "scarico", "scocca", "cellula", "porte", "interni", "carrozzeria", "aria", "plancia", "raffreddamento"]:
 		_premi_vista(visore, v)
 		verifica(not visore.lati.visible and visore.cursore.visible == (v in ["sterzo", "raffreddamento", "alimentazione", "aria"]), v + ": nessun lato da scegliere")
 		for p in visore._passi():
@@ -1084,6 +1096,54 @@ func _prova_plancia() -> void:
 					verifica(e.voci.all(func(v): return v.nodo.visible == (v.id in ["montante_plancia", "mezza_scatola_dx", "mezza_scatola_sx", "tubi_riscaldamento", "riparo_tubi", "ventola_abitacolo", "resistenza_ventola"])), "plancia: smontata, restano montanti e riscaldatore")
 		verifica(Plancia.MOSSE.keys().all(func(k): return fatti.count(k) == 2), "plancia: ogni passo si smonta e si rimonta una volta")
 		verifica(e.voci.all(func(v): return v.nodo.visible and v.nodo.transform.is_equal_approx(prima[v.nome])), "plancia: rimontata, ogni pezzo e' in sede")
+		e.free()
+
+
+## Cellula, porte e interni: ogni pezzo in sede, moti, smontaggio e ritorno. Stessi numeri di tests/abitacolo.py.
+func _prova_abitacolo() -> void:
+	for e: GruppoAuto in [Cellula.new(), Porte.new(), Interni.new()]:
+		var chi: String = e.file()
+		root.add_child(e)
+		e.monta(false)
+		var prima := {}
+		for v in e.voci:
+			prima[v.nome] = v.nodo.transform
+			verifica(v.nodo.transform.origin.distance_to(v.sede.origin / 1000.0) < 1e-5 and v.nodo.visible, "%s: %s in sede" % [chi, v.nome])
+		for passo in e.mosse():
+			for x in e.mosse()[passo]:
+				verifica(e.voci.any(func(v): return v.nome.begins_with(x[0])), "%s: %s muove %s" % [chi, passo, x[0]])
+		if e is Porte:
+			# Bordo dietro della porta: 921 mm dall'asse della cerniera, aperta di 60 gradi.
+			e.porte_aperte = 1.0
+			for l in [["destra", 1.0], ["sinistra", -1.0]]:
+				var p := Vector3(-300, -678.0 + l[1] * 774.0, 1330)
+				var q: Vector3 = e.moto("porta_ant %s carrozzeria" % l[0]) * p
+				verifica(absf((q.y + 678.0) * l[1] - 774.0 - 910.0 * sin(deg_to_rad(60.0))) < 0.1 and absf(q.z - 420.0 - 455.0) < 0.1, "porte: la porta %s si apre in fuori" % l[0])
+			verifica(e.moto("cerniera_porta ant destra 0 fissa").is_equal_approx(Transform3D()) and not e.moto("cerniera_porta ant destra 0 mobile").is_equal_approx(Transform3D()), "porte: meta' cerniera resta sulla scocca")
+			e.porte_aperte = 0.0
+			e.vetri_giu = 1.0
+			var cima: Vector3 = e.moto("vetro_porta_ant destra vetro") * Vector3(-1180, 0, 900)
+			verifica(cima.x > -1180.0 + 280.0, "porte: il vetro scende di %.0f mm" % (cima.x + 1180.0))
+			e.vetri_giu = 0.0
+			e.portellone_aperto = 1.0
+			var basso: Vector3 = e.moto("portellone carrozzeria") * Vector3(-600, -678, 2812)
+			verifica(basso.x < -1200.0 and basso.z > 3200.0, "porte: il portellone si alza sopra la testa")
+			e.portellone_aperto = 0.0
+		if e is Interni:
+			e.sedili = -1.0
+			verifica(is_equal_approx(e.moto("sedile_ant destro tessuto").origin.z, -110.0), "interni: sedili avanti di 110 mm")
+			e.sedili = 1.0
+			verifica(is_equal_approx(e.moto("sedile_ant destro tessuto").origin.z, 45.0), "interni: sedili indietro di 45 mm")
+			e.sedili = 0.0
+		var fatti := []
+		for p in e.PASSI:
+			e.set(p[1], p[2])
+			fatti.append(p[1])
+			for v in e.voci:
+				if v.mosse.any(func(m): return e.get(m[0]) == 1.0 and m[4] == 1.0):
+					verifica(v.nodo.visible == (e is Cellula), "%s: dopo %s, %s" % [chi, p[1], v.nome])
+		verifica(e.mosse().keys().all(func(k): return fatti.count(k) == 2), "%s: ogni passo si fa e si disfa una volta" % chi)
+		verifica(e.voci.all(func(v): return v.nodo.visible and v.nodo.transform.is_equal_approx(prima[v.nome])), "%s: a fine giro ogni pezzo e' in sede" % chi)
 		e.free()
 
 

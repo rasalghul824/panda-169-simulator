@@ -1,0 +1,59 @@
+{
+  "id": "mobiletto",
+  "nome": "Mobiletto centrale",
+  "gruppo": "interni",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "plastica",
+    "densita_kg_m3": 1050
+  },
+  "quote": {
+    "spessore": {
+      "valore": 2.5,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "buono": {
+      "etichetta": "Buono",
+      "modello": "res://modelli/mobiletto_buono.glb"
+    },
+    "rotto": {
+      "etichetta": "Rotto",
+      "modello": "res://modelli/mobiletto_rotto.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Premi sui fianchi mentre muovi la leva.",
+    "azione": "Ispeziona",
+    "buono": {
+      "esito": 0,
+      "testo": "Copre leva e cavi del cambio. Per arrivare ai cavi si toglie questo, non la plancia"
+    },
+    "rotto": {
+      "esito": 1,
+      "testo": "Fianco crepato: se vibra dà un rumore che sembra venire dal cambio"
+    }
+  },
+  "mostra": [
+    [
+      "Spessore",
+      "spessore"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {}
+}

@@ -1,0 +1,84 @@
+"""Cellula, porte e interni montati e in moto: posizioni da game/dati/{cellula,porte,interni}.json. Coordinate dell'auto, mm. Stessi conti di game/script/gruppo_auto.gd e dei tre gruppi: cambiarli insieme."""
+import json
+from functools import lru_cache
+
+import numpy as np
+import trimesh
+from elettrico import SPECCHIO, manifold
+from misure import GAME, scheda, solidi
+
+GRUPPI = ("cellula", "porte", "interni")
+DATI = {g: json.loads((GAME / f"dati/{g}.json").read_text(encoding="utf-8")) for g in GRUPPI}
+SEDI = {g: {v["nome"]: v for v in d["sedi"]} for g, d in DATI.items()}
+IDS = {g: sorted({v["id"] for v in s.values()}) for g, s in SEDI.items()}
+TUTTI = [i for g in GRUPPI for i in IDS[g]]
+S = {i: scheda(i) for i in TUTTI}
+Q = {i: {k: v["valore"] for k, v in d["quote"].items()} for i, d in S.items()}
+MP, MI = DATI["porte"]["moti"], DATI["interni"]["moti"]
+gira = trimesh.transformations.rotation_matrix
+
+
+@lru_cache(None)
+def mesh(id_, variante=0, sinistra=False):
+    """{materiale: Trimesh}. A sinistra si usa modello_sx, quando c'e'."""
+    v = list(S[id_]["varianti"].values())
+    v = v[min(variante, len(v) - 1)]
+    return solidi({"varianti": {"x": {"modello": v.get("modello_sx", v["modello"]) if sinistra else v["modello"]}}}, "x")
+
+
+@lru_cache(None)
+def corpi(id_, variante=0, sinistra=False):
+    return {k: manifold(m) for k, m in mesh(id_, variante, sinistra).items()}
+
+
+def sede(v):
+    m = np.eye(4)
+    if "base" in v:
+        m[:3, :3] = np.array(v["base"]).T
+    m[:3, 3] = v["p"]
+    return SPECCHIO @ m if v.get("specchio") else m
+
+
+def porta_di(nome):
+    """"ant destra", "post sinistra"... oppure None: a quale porta e' attaccato un pezzo."""
+    lato = "sinistr" if "sinistr" in nome else "destr"
+    if nome.startswith("vite_cerniera_porta scocca") or (nome.startswith("cerniera_porta") and nome.endswith("fissa")):
+        return None
+    if nome.startswith("specchio_est"):
+        return "ant", lato
+    for p in ("ant", "post"):
+        if nome.startswith((f"porta_{p}", f"vetro_porta_{p}", f"pannello_porta_{p}", f"maniglia_porta {p}", f"cerniera_porta {p}", f"vite_cerniera_porta porta {p}")):
+            return p, lato
+    return None
+
+
+def moto(nome, porte=0.0, portellone=0.0, vetri=0.0, sedili=0.0, ribaltato=0.0):
+    """Matrice dalla sede alla posizione. porte e portellone 0-1; vetri 0-1; sedili da -1 (avanti) a 1 (indietro)."""
+    p = porta_di(nome)
+    if p:
+        s = -1 if p[1] == "sinistr" else 1
+        m = np.eye(4)
+        if nome.startswith("vetro_porta"):
+            c = np.array(MP["perno_vetro"], float)
+            c[1] = 2 * MP["mezzeria"] - c[1] if s < 0 else c[1]
+            m = gira(np.radians(-s * MP["corsa_vetro"] * vetri), [0, 0, 1], c)
+        c = np.array(MP["cerniera_" + p[0]], float)
+        c[1] = 2 * MP["mezzeria"] - c[1] if s < 0 else c[1]
+        return gira(np.radians(-s * MP["apertura_porta"] * porte), [1, 0, 0], c) @ m
+    if nome.startswith(("portellone", "lunotto")):
+        return gira(np.radians(-MP["apertura_portellone"] * portellone), [0, 1, 0], MP["perno_portellone"])
+    if nome.startswith(("sedile_ant", "poggiatesta davanti")):
+        return trimesh.transformations.translation_matrix([0, 0, sedili * MI["corsa_sedile"][int(sedili > 0)]])
+    if nome.startswith(("schienale_post", "poggiatesta dietro")):
+        return gira(np.radians(-MI["ribalta"] * ribaltato), [0, 1, 0], MI["perno_schienale"])
+    return np.eye(4)
+
+
+def montati(gruppi=GRUPPI, variante=0, **stato):
+    """{nome materiale: Manifold}"""
+    out = {}
+    for g in gruppi:
+        for n, v in SEDI[g].items():
+            for k, m in corpi(v["id"], variante, v.get("specchio", False)).items():
+                out[f"{n} {k}"] = m.transform((moto(f"{n} {k}", **stato) @ sede(v))[:3])
+    return out

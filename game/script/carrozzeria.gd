@@ -99,13 +99,13 @@ func monta(usato: bool) -> void:
 		for s in _dati(file).sedi:
 			if s.id in ATTORNO[file]:
 				_voce(s, usato)
-	# Le ruote: a sinistra il cerchio e' specchiato, la gomma girata (altrimenti le scritte vanno al contrario).
+	# Le ruote, appoggiate al disco (40 mm piu' fuori dell'origine): a sinistra il cerchio e' specchiato, la gomma girata (altrimenti le scritte vanno al contrario).
 	for id in ["cerchio_ant", "pneumatico_ant"]:
-		_voce({"nome": "ruota destra " + id, "id": id, "p": [0, 0, 0]}, usato)
+		_voce({"nome": "ruota destra " + id, "id": id, "p": [0, 40, 0]}, usato)
 		if id == "cerchio_ant":
-			_voce({"nome": "ruota sinistra " + id, "id": id, "p": [0, 0, 0], "specchio": true}, usato)
+			_voce({"nome": "ruota sinistra " + id, "id": id, "p": [0, 40, 0], "specchio": true}, usato)
 		else:
-			_voce({"nome": "ruota sinistra " + id, "id": id, "p": [0, 2.0 * Punti.numero("mezzeria"), 0], "base": [[1, 0, 0], [0, -1, 0], [0, 0, -1]]}, usato)
+			_voce({"nome": "ruota sinistra " + id, "id": id, "p": [0, 2.0 * Punti.numero("mezzeria") - 40.0, 0], "base": [[1, 0, 0], [0, -1, 0], [0, 0, -1]]}, usato)
 	_posa()
 
 

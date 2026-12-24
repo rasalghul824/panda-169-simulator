@@ -1,0 +1,61 @@
+{
+  "id": "portellone",
+  "nome": "Portellone",
+  "gruppo": "porte",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "lamiera d'acciaio",
+    "densita_kg_m3": 7850
+  },
+  "quote": {
+    "spessore": {
+      "valore": 0.75,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Lamiera: misurarla col calibro su un bordo libero."
+    }
+  },
+  "varianti": {
+    "buono": {
+      "etichetta": "Buono",
+      "modello": "res://modelli/portellone_buono.glb"
+    },
+    "arrugginito": {
+      "etichetta": "Arrugginito",
+      "modello": "res://modelli/portellone_arrugginito.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Alzalo e lascialo: deve restare su da solo.",
+    "azione": "Ispeziona",
+    "buono": {
+      "esito": 0,
+      "testo": "Il pannello interno ha viti e clip: prima le viti. Due molle a gas lo reggono, qui non modellate"
+    },
+    "arrugginito": {
+      "esito": 1,
+      "testo": "Ruggine sotto il lunotto: l'acqua resta nella piega. Guarda anche se i fili nel soffietto sono spezzati"
+    }
+  },
+  "mostra": [
+    [
+      "Lamiera",
+      "spessore"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "portellone": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753118"
+  }
+}

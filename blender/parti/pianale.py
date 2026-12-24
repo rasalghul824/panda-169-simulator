@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
-from scocca import A, APPESI, DX, FASE, FERITOIA, GIOCO, GIU, IND, LARGO, POMPA_Y, POMPA_Z, RUGGINE, STRETTO, SU, SU_CODA, SU_DAVANTI, SU_GANCI, SU_ORECCHIE, SU_SCUDO, SU_SERBATOIO, VERNICE, VITI_SCUDO, VITI_SERBATOIO, Vector, Z_FINE, Z_GRADINO, Z_PARATIA, Z_PARETE, asta, b, centro_perno, dado_saldato, femmina, filettato, finito, fondi, foro, genera, lamiera, meno, piastra, posa, quote, scatola, somma  # noqa: E402
+from scocca import A, APPESI, DX, FASE, FERITOIA, GIOCO, GIU, IND, LARGO, POMPA_Y, POMPA_Z, RUGGINE, STRETTO, SU, SU_CODA, SU_DAVANTI, SU_GANCI, SU_ORECCHIE, SU_SCUDO, SU_SERBATOIO, VERNICE, VITI_SCUDO, VITI_SEDILE, VITI_SERBATOIO, Vector, Z_FINE, Z_GRADINO, Z_PARATIA, Z_PARETE, altro_lato, asta, b, centro_perno, dado_saldato, femmina, filettato, finito, fondi, foro, genera, lamiera, meno, piastra, posa, quote, scatola, somma  # noqa: E402
 
 ID = "pianale"
 
@@ -43,6 +43,9 @@ def crea(variante="nuovo"):
         meno(rialzo, [scatola(su + 2, SU_CODA - 1.5, yg - 24, yg + 24, c.z - 22, c.z + 22, 0.5)])
         fondi(o, rialzo)
     viti = [(p.copy(), GIU, "vite_serbatoio", 10.05 + q["spessore_piedi"]) for p in VITI_SERBATOIO]
+    for p in VITI_SEDILE:                           # sedili anteriori, destra e sinistra
+        for y in (p.y, altro_lato(p.y)):
+            viti.append((Vector((p.x, y, p.z)), SU, "vite_sedile", -p.x - SU_DAVANTI))
     for v in viti:
         fondi(o, dado_saldato(*v))
     # Quattro distanziali filettati per il paracalore dello scarico.

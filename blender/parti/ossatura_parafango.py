@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
-from carrozzeria import A, ALTO, A_PERNO, DX, F_Z1, GIOCO, IND, LONGHERINA, MONTANTE_Y, MONTANTE_Z, QA, QE, QO, SOTTO, SPESSO, VERNICE, VITI_C, VITI_L, VITI_P, b, blocco, bordo, bugna, dado_saldato, filettato, finito, fondi, foro, genera, lastra, meno, rett, scatola, somma  # noqa: E402
+from carrozzeria import A, ALTO, A_PERNO, DX, F_Z1, GIOCO, IND, LONGHERINA, MONTANTE_Y, MONTANTE_Z, QA, QE, QO, SOTTO, SPESSO, VERNICE, VITI_C, VITI_CERNIERE, VITI_L, VITI_P, b, blocco, bordo, bugna, dado_saldato, filettato, finito, fondi, foro, genera, lastra, meno, quote, rett, scatola, somma  # noqa: E402
 
 ID = "ossatura_parafango"
 
@@ -23,6 +23,7 @@ def crea(variante="nuova"):
         fondi(corpo, bugna(vite, 20.0, 66.0, 92.0))
     m6 = SPESSO + 2 * GIOCO + s
     viti = [(p, v, "vite_carrozzeria_m6", m6) for p, v in VITI_P[:6]] + [(p, v, "vite_cerniera_m8", QE["spessore"] + 2 * GIOCO + s) for p, v in VITI_C]
+    viti += [(p, IND, "vite_cerniera_porta", quote("cerniera_porta")["spessore"] + 2 * GIOCO + s) for p in VITI_CERNIERE]
     for v in viti:
         fondi(corpo, dado_saldato(*v))
     meno(corpo, [filettato(*v[:3]) for v in viti] + [filettato(p, v, "vite_autofilettante") for p, v in VITI_L[3:]])

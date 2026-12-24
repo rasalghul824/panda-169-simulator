@@ -67,7 +67,7 @@ Solidi chiusi, ingombri e diametri di catalogo, masse, **nessun contatto con tut
 - Forma e dimensioni del corpo del silenziatore.
 - **Seconda sonda lambda**: ora modellata sul tubo d'uscita del catalizzatore (`sonda_valle`). Controllare punto e lunghezza del cavo.
 - **Staffa del catalizzatore**: citata in un forum. Forma, posto e viti (due M8 sul basamento, una sul tubo) sono inventati per stare tra filtro olio e catalizzatore.
-- **Paracalore sotto il pavimento**: forma, lunghezza e quattro viti M6 su distanziali saldati al pianale sono un'ipotesi. Guardare da sotto quanto e' lungo.
+- **Paracalore sotto il pavimento**: forma, lunghezza e quattro viti M6 su distanziali saldati al pianale sono un'ipotesi. Lungo 355 mm: piu' indietro sporge la vite del sedile destro. Guardare da sotto quanto e' lungo.
 - **Dadi della flangia**: il manuale Fiat parla di un dado M10x1,25 a 40 Nm (pagina 2752513), qui sono tre M8.
 - Coppie: 25 Nm alla flangia e 20 Nm alla fascetta sono solo un ordine di grandezza.
 
