@@ -6,6 +6,7 @@ GODOT="${GODOT:-godot}"
 python3 blender/motore.py | grep creato
 python3 blender/cambio.py | grep creato
 python3 blender/comandi.py | grep creato
+python3 blender/elettrico.py | grep creato
 python3 blender/raffreddamento.py | grep creato
 python3 blender/alimentazione.py | grep creato
 python3 blender/scarico.py | grep creato
@@ -14,3 +15,4 @@ for f in blender/parti/*.py; do python3 "$f" | grep creato; done
 for f in tests/test_*.py; do echo "$f"; python3 -m pytest -q "$f"; done
 "$GODOT" --headless --path game --import >/dev/null 2>&1
 "$GODOT" --headless --path game -s res://test/esegui_test.gd
+"$GODOT" --headless --path game -s res://test/solo_elettrico.gd

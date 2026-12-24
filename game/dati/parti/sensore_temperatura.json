@@ -1,0 +1,28 @@
+{
+  "id": "sensore_temperatura",
+  "nome": "Sensore di temperatura motore",
+  "gruppo": "elettrico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": ["Ridex 830C0106", "Magneti Marelli 816001633701"]},
+  "materiale": {"nome": "plastica", "densita_kg_m3": 1300},
+  "quote": {
+    "diametro_filetto": {"valore": 12.0, "unita": "mm", "stato": "catalogo", "fonte": "sensore_t", "nota": "M12x1,5 in un catalogo; altri ricambi per la stessa auto hanno due fori di fissaggio."},
+    "chiave": {"valore": 19, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "resistenza_20": {"valore": 2500, "unita": "ohm", "stato": "stimato", "nota": "Tipica di un sensore NTC a 20 gradi: da confermare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/sensore_temperatura_nuovo.glb"},
+    "guasto": {"etichetta": "Guasto", "modello": "res://modelli/sensore_temperatura_guasto.glb"}
+  },
+  "ispezione": {
+    "invito": "Misura la resistenza a freddo e a caldo: deve scendere.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Codice K36. È una resistenza che cala col caldo: valori tipici 2500 ohm a 20 gradi e 300 a 90, da confermare. Da qui centralina, lancetta e ventola sanno quanto è caldo"},
+    "guasto": {"esito": 2, "testo": "Legge sempre freddo: consumi alti, avviamento a caldo difficile, ventola sempre accesa"}
+  },
+  "mostra": [["Filetto", "diametro_filetto"], ["Chiave", "chiave"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {"elearn_e5030": "https://4cardata.info/elearn/169/2/2009000/2000901/2001393/169002432", "sensore_t": "https://www.auto-doc.it/pezzi-di-ricambio/sensore-temperatura-motore-10653/fiat/panda/panda-169/33070-1-2-lpg-169-axb1a"}
+}

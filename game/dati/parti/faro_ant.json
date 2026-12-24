@@ -1,0 +1,29 @@
+{
+  "id": "faro_ant",
+  "nome": "Faro anteriore",
+  "gruppo": "elettrico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "lato": "destro; il sinistro e' lo specchio",
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "plastica", "densita_kg_m3": 1100},
+  "quote": {
+    "larghezza": {"valore": 270, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "altezza": {"valore": 230, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "profondita": {"valore": 150, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/faro_ant_nuovo.glb"},
+    "opaco": {"etichetta": "Opaco", "modello": "res://modelli/faro_ant_opaco.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda il vetro di lato, contro luce.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Un solo riflettore con lampada H4: anabbagliante e abbagliante nella stessa ampolla. Dietro, il cappuccio di gomma"},
+    "opaco": {"esito": 1, "testo": "Plastica ingiallita: si perde molta luce. Si lucida con paste sempre più fini, poi serve una vernice protettiva"}
+  },
+  "mostra": [["Larghezza", "larghezza"], ["Altezza", "altezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {"libretto": "https://aftersales.fiat.com/eLumData/IT/00/169_PANDA/00_169_PANDA_603.81.222_IT_01_07.07_L_LG/00_169_PANDA_603.81.222_IT_01_07.07_L_LG.pdf"}
+}

@@ -1,0 +1,27 @@
+{
+  "id": "cablaggio_motore",
+  "nome": "Cablaggio motore",
+  "gruppo": "elettrico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "rame e plastica", "densita_kg_m3": 2500},
+  "quote": {
+    "diametro_filo": {"valore": 2.0, "unita": "mm", "stato": "stimato", "nota": "Medio, con l'isolante. Le sezioni vere vanno lette sullo schema d'officina."},
+    "raggio_curva": {"valore": 20, "unita": "mm", "stato": "stimato", "nota": "Minimo tenuto nel modello."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/cablaggio_motore_nuovo.glb"},
+    "rovinato": {"etichetta": "Rovinato", "modello": "res://modelli/cablaggio_motore_rovinato.glb"}
+  },
+  "ispezione": {
+    "invito": "Segui il fascio con le dita, a batteria staccata.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Dalla centralina motore a iniettori, bobina, sensori, alternatore e motorino. Ogni tratto è più grosso dove passano più fili"},
+    "rovinato": {"esito": 2, "testo": "Vicino allo scarico la guaina si cuoce. Un filo che tocca il motore fa impazzire i sensori: aprire, isolare, fissare lontano dal caldo"}
+  },
+  "mostra": [["Filo medio", "diametro_filo"], ["Curva minima", "raggio_curva"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {"elearn_e5030": "https://4cardata.info/elearn/169/2/2009000/2000901/2001393/169002432"}
+}

@@ -1,0 +1,27 @@
+{
+  "id": "cavo_massa",
+  "nome": "Cavo di massa",
+  "gruppo": "elettrico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "rame e gomma", "densita_kg_m3": 4500},
+  "quote": {
+    "sezione": {"valore": 25, "unita": "mm²", "stato": "stimato", "nota": "Uguale al positivo: la corrente che esce deve tornare."},
+    "diametro": {"valore": 11, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/cavo_massa_nuovo.glb"},
+    "ossidato": {"etichetta": "Ossidato", "modello": "res://modelli/cavo_massa_ossidato.glb"}
+  },
+  "ispezione": {
+    "invito": "Misura la caduta tra polo negativo e motore mentre un aiutante avvia: sotto 0,2 volt.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Dal polo negativo alla scocca e al cambio. Il motore è su gomma: senza questo cavo non avrebbe massa"},
+    "ossidato": {"esito": 2, "testo": "Capocorda verde sul cambio: motorino lento, luci strane, cavi dei comandi che scaldano. Pulire a metallo vivo e proteggere con vaselina"}
+  },
+  "mostra": [["Sezione", "sezione"], ["Diametro", "diametro"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {}
+}

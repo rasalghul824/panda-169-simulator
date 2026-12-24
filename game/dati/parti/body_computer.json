@@ -1,0 +1,28 @@
+{
+  "id": "body_computer",
+  "nome": "Body computer con fusibili",
+  "gruppo": "elettrico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": ["51783782"], "equivalenti": []},
+  "materiale": {"nome": "plastica", "densita_kg_m3": 1300},
+  "quote": {
+    "larghezza": {"valore": 160, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "altezza": {"valore": 130, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "spessore": {"valore": 50, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/body_computer_nuovo.glb"},
+    "guasto": {"etichetta": "Guasto", "modello": "res://modelli/body_computer_guasto.glb"}
+  },
+  "ispezione": {
+    "invito": "Togli lo sportello a sinistra del volante e guarda i fusibili.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Codice M1, il manuale lo chiama nodo plancia. Riceve i comandi e accende luci, tergi, porte. Parla con le altre centraline sulla rete CAN"},
+    "guasto": {"esito": 2, "testo": "Più cose strane insieme? Prima batteria, masse e F01. Il body computer si accusa alla fine"}
+  },
+  "mostra": [["Larghezza", "larghezza"], ["Altezza", "altezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {"elearn_fusibili": "https://4cardata.info/elearn/169/2/2009000/2000900/2001390/2750957", "libretto": "https://aftersales.fiat.com/eLumData/IT/00/169_PANDA/00_169_PANDA_603.81.222_IT_01_07.07_L_LG/00_169_PANDA_603.81.222_IT_01_07.07_L_LG.pdf"}
+}

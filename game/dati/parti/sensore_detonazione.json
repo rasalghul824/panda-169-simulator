@@ -1,0 +1,28 @@
+{
+  "id": "sensore_detonazione",
+  "nome": "Sensore di detonazione",
+  "gruppo": "elettrico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "plastica", "densita_kg_m3": 1300},
+  "quote": {
+    "diametro": {"valore": 28, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "altezza": {"valore": 18, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "filetto_vite": {"valore": 8, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/sensore_detonazione_nuovo.glb"},
+    "lento": {"etichetta": "Vite lenta", "modello": "res://modelli/sensore_detonazione_lento.glb"}
+  },
+  "ispezione": {
+    "invito": "Controlla che sia fermo e la faccia pulita.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Codice K50. Un microfono avvitato al basamento: sente il battito in testa e la centralina ritarda l'accensione"},
+    "lento": {"esito": 1, "testo": "Stretto male non sente: la coppia della vite qui è parte della misura. Cercala sul manuale d'officina"}
+  },
+  "mostra": [["Diametro", "diametro"], ["Altezza", "altezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {"elearn_e5030": "https://4cardata.info/elearn/169/2/2009000/2000901/2001393/169002432"}
+}

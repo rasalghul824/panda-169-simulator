@@ -1,0 +1,28 @@
+{
+  "id": "centralina_vano_motore",
+  "nome": "Centralina fusibili nel vano motore",
+  "gruppo": "elettrico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "plastica", "densita_kg_m3": 1300},
+  "quote": {
+    "larghezza": {"valore": 150, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "profondita": {"valore": 90, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "altezza": {"valore": 60, "unita": "mm", "stato": "stimato", "nota": "Senza coperchio."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Buona", "modello": "res://modelli/centralina_vano_motore_nuova.glb"},
+    "ossidata": {"etichetta": "Acqua dentro", "modello": "res://modelli/centralina_vano_motore_ossidata.glb"}
+  },
+  "ispezione": {
+    "invito": "Apri il coperchio e cerca tracce verdi.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Codice B1 sugli schemi. Fusibili piccoli e grandi, più i relè. Sul coperchio c'è la legenda: controlla che sia quella della tua auto, i numeri sono cambiati negli anni"},
+    "ossidata": {"esito": 2, "testo": "Contatti verdi: è entrata acqua. Guasti che vanno e vengono. Asciuga, pulisci, e cambia la guarnizione del coperchio"}
+  },
+  "mostra": [["Larghezza", "larghezza"], ["Profondità", "profondita"], ["Altezza", "altezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {"elearn_fusibili": "https://4cardata.info/elearn/169/2/2009000/2000900/2001390/2750957", "libretto": "https://aftersales.fiat.com/eLumData/IT/00/169_PANDA/00_169_PANDA_603.81.222_IT_01_07.07_L_LG/00_169_PANDA_603.81.222_IT_01_07.07_L_LG.pdf"}
+}

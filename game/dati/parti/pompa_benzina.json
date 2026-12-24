@@ -23,8 +23,8 @@
   "ispezione": {
     "invito": "Gira la chiave su MAR e ascolta dal sedile posteriore.",
     "azione": "Ispeziona",
-    "nuova": {"esito": 0, "testo": "Ronza un paio di secondi e tace: ha messo il tubo a 3,5 bar. Dentro ci sono anche filtro, regolatore di pressione e galleggiante: è un pezzo solo"},
-    "debole": {"esito": 2, "testo": "Ronza ma non arriva a 3,5 bar: strappa in salita. Se è muta, prima fusibile e interruttore inerziale. Sempre in riserva si scalda e si consuma"}
+    "nuova": {"esito": 0, "testo": "Codice N40. Ronza un paio di secondi e tace: ha messo il tubo a 3,5 bar. Dentro ci sono anche filtro, regolatore di pressione e galleggiante: è un pezzo solo"},
+    "debole": {"esito": 2, "testo": "Ronza ma non arriva a 3,5 bar: strappa in salita. Se è muta, prima fusibile F22, relè T09 e interruttore inerziale. Sempre in riserva si scalda e si consuma"}
   },
   "mostra": [["Pressione", "pressione"], ["Portata", "portata"], ["Flangia", "diametro_flangia"], ["Altezza", "altezza"]],
   "serraggi": {},

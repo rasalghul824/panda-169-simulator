@@ -1,0 +1,27 @@
+{
+  "id": "devioguida",
+  "nome": "Devioguida",
+  "gruppo": "elettrico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "plastica", "densita_kg_m3": 1200},
+  "quote": {
+    "diametro_foro": {"valore": 50, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "lunghezza_leva": {"valore": 105, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/devioguida_nuovo.glb"},
+    "rotto": {"etichetta": "Leva rotta", "modello": "res://modelli/devioguida_rotto.glb"}
+  },
+  "ispezione": {
+    "invito": "Prova ogni posizione delle due leve.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Leva sinistra luci e frecce, leva destra tergi. In mezzo il contatto a spirale porta corrente all'airbag anche col volante girato"},
+    "rotto": {"esito": 2, "testo": "Una funzione manca: contatto interno rotto. PERICOLO airbag: per smontarlo batteria staccata e attesa prescritta"}
+  },
+  "mostra": [["Leva", "lunghezza_leva"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {}
+}

@@ -1,0 +1,27 @@
+{
+  "id": "blocchetto_accensione",
+  "nome": "Blocchetto di accensione",
+  "gruppo": "elettrico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "zama", "densita_kg_m3": 6600},
+  "quote": {
+    "diametro": {"valore": 38, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "lunghezza": {"valore": 80, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/blocchetto_accensione_nuovo.glb"},
+    "consumato": {"etichetta": "Contatti consumati", "modello": "res://modelli/blocchetto_accensione_consumato.glb"}
+  },
+  "ispezione": {
+    "invito": "Gira la chiave piano e ascolta gli scatti.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Codice H1. STOP, MAR, AVV. Lo alimenta F23. In MAR dà corrente ai servizi sotto chiave, in AVV comanda il motorino dal pin 3"},
+    "consumato": {"esito": 2, "testo": "In AVV il motorino non parte sempre, o le luci si spengono muovendo la chiave: contatti finiti"}
+  },
+  "mostra": [["Diametro", "diametro"], ["Lunghezza", "lunghezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {"elearn_e5010": "http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753536"}
+}

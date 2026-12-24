@@ -19,7 +19,7 @@
   "ispezione": {
     "invito": "Staccala e soffiaci dentro.",
     "azione": "Ispeziona",
-    "nuova": {"esito": 0, "testo": "Senza corrente non passa aria: è chiusa. Col motore caldo la centralina la apre a colpetti: il ticchettio è normale"},
+    "nuova": {"esito": 0, "testo": "Codice L10. Senza corrente non passa aria: è chiusa. Col motore caldo la centralina la apre a colpetti: il ticchettio è normale"},
     "aperta": {"esito": 2, "testo": "Passa aria anche da spenta: il motore aspira vapori sempre. Minimo irregolare e avviamento difficile dopo il pieno"}
   },
   "mostra": [["Lunghezza", "lunghezza"], ["Larghezza", "larghezza"], ["Attacchi", "diametro_attacco"]],

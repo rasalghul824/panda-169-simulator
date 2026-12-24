@@ -89,6 +89,7 @@ func _esegui() -> void:
 	_prova_alimentazione()
 	_prova_raffreddamento()
 	_prova_comandi()
+	load("res://test/prova_elettrico.gd").new().esegui(self)
 	_prova_sterzo()
 	_prova_impianto_freni()
 	_prova_motore()

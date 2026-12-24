@@ -1,0 +1,28 @@
+{
+  "id": "maxifusibile",
+  "nome": "Fusibile maxi",
+  "gruppo": "elettrico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 5,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "plastica", "densita_kg_m3": 1300},
+  "quote": {
+    "larghezza": {"valore": 29.2, "unita": "mm", "stato": "stimato", "nota": "Formato maxi unificato."},
+    "altezza": {"valore": 34.3, "unita": "mm", "stato": "stimato", "nota": "Formato maxi unificato, con le lame."},
+    "spessore": {"valore": 8.9, "unita": "mm", "stato": "stimato", "nota": "Formato maxi unificato."}
+  },
+  "varianti": {
+    "buono": {"etichetta": "Buono", "modello": "res://modelli/maxifusibile_buono.glb"},
+    "bruciato": {"etichetta": "Bruciato", "modello": "res://modelli/maxifusibile_bruciato.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda il ponte metallico attraverso la plastica.",
+    "azione": "Ispeziona",
+    "buono": {"esito": 0, "testo": "Protegge linee intere: F01 da 70 ampere alimenta tutta la plancia, F04 l'ABS, F05 il servosterzo"},
+    "bruciato": {"esito": 2, "testo": "Non brucia per una lampadina: cerca un cavo grosso in corto prima di cambiarlo. Batteria staccata"}
+  },
+  "mostra": [["Larghezza", "larghezza"], ["Altezza", "altezza"], ["Spessore", "spessore"]],
+  "serraggi": {},
+  "montaggio": {"origine": "faccia d'appoggio, dove entra nella sede", "asse_godot": "fuori dalla sede verso +Y"},
+  "fonti": {"elearn_fusibili": "https://4cardata.info/elearn/169/2/2009000/2000900/2001390/2750957"}
+}

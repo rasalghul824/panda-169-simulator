@@ -1,0 +1,119 @@
+# Impianto elettrico
+
+Gruppi **Batteria**, **Elettrico**, **Sensori**; viste **Insieme > Elettrico** (tutta l'auto, 22 passi) e **Insieme > Schema** (schema calcolato, tester, 15 guasti da trovare). In tutto 39 schede, 21 metri di fasci, 48 connettori.
+
+![Tutti i cavi](../img/elettrico_auto.png)
+![Il circuito dell'iniezione](../img/elettrico_iniezione.png)
+![I fari](../img/elettrico_fari.png)
+![Batteria staccata](../img/elettrico_batteria.png)
+![Fusibili](../img/elettrico_fusibili.png)
+![Schema: avviamento](../img/schema_avviamento.png)
+![Schema: iniezione](../img/schema_iniezione.png)
+![Schema: un guasto da trovare](../img/schema_guasto.png)
+
+**Batteria**
+
+| Pezzo | Quote da catalogo | Da verificare |
+|---|---|---|
+| Batteria | lunghezza 207, larghezza 175, altezza 190, tensione 12 | 3 su 7 |
+| Vaschetta della batteria | nessuna | 2 su 2 |
+| Morsetto positivo | nessuna | 4 su 4 |
+| Morsetto negativo | nessuna | 4 su 4 |
+| Cavo positivo | nessuna | 2 su 2 |
+| Cavo di massa | nessuna | 2 su 2 |
+| Cavo dell'alternatore | nessuna | 2 su 2 |
+| Centralina fusibili nel vano motore | nessuna | 3 su 3 |
+| Fusibile a lama mini | nessuna | 3 su 3 |
+| Fusibile maxi | nessuna | 3 su 3 |
+| Relè | nessuna | 3 su 3 |
+| Cablaggio motore | nessuna | 2 su 2 |
+| Cablaggio anteriore | nessuna | 2 su 2 |
+| Cablaggio plancia | nessuna | 2 su 2 |
+| Cablaggio posteriore | nessuna | 2 su 2 |
+
+**Elettrico**
+
+| Pezzo | Quote da catalogo | Da verificare |
+|---|---|---|
+| Centralina motore | nessuna | 4 su 4 |
+| Body computer con fusibili | nessuna | 3 su 3 |
+| Quadro strumenti | nessuna | 3 su 3 |
+| Blocchetto di accensione | nessuna | 2 su 2 |
+| Devioguida | nessuna | 2 su 2 |
+| Faro anteriore | nessuna | 3 su 3 |
+| Lampada H4 | potenza anabbagliante 55, potenza abbagliante 60 | 2 su 4 |
+| Fanale posteriore | potenza stop 21, potenza posizione 5 | 3 su 5 |
+| Clacson | nessuna | 2 su 2 |
+| Motorino del tergicristallo | nessuna | 2 su 2 |
+| Pompa lavavetri | nessuna | 2 su 2 |
+| Pompa e indicatore benzina | nessuna | 3 su 3 |
+| Elettrovalvola vapori benzina | nessuna | 2 su 2 |
+
+**Sensori**
+
+| Pezzo | Quote da catalogo | Da verificare |
+|---|---|---|
+| Sensore di temperatura motore | diametro filetto 12.0 | 2 su 3 |
+| Sensore di pressione e temperatura aria | nessuna | 2 su 2 |
+| Interruttore di pressione olio | nessuna | 2 su 2 |
+| Sensore di detonazione | nessuna | 3 su 3 |
+| Sensore posizione farfalla | nessuna | 2 su 2 |
+| Motorino del minimo | nessuna | 2 su 2 |
+| Interruttore della retromarcia | nessuna | 2 su 2 |
+| Interruttore delle luci di stop | nessuna | 2 su 2 |
+| Interruttore del freno a mano | nessuna | 2 su 2 |
+| Interruttore inerziale | nessuna | 2 su 2 |
+| Sensore ABS posteriore | nessuna | 2 su 2 |
+
+## Dalle fonti
+
+- **Codici, fusibili e relè**: manuale Fiat eLearn della 169 (copia su 4cardata.info, leggibile). La pagina letta è quella della 1.1: per la 1.2 benzina ci si aspetta la stessa centralina, da confermare. Nella centralina vano motore: F01 plancia 70 A, F04 ABS 60, F05 servosterzo 60, F06 e F07 ventola 30 e 40, F10 clacson 15, F11 lambda 15, F14 abbaglianti 15, F16 iniezione 7,5, F17 iniezione 10, F18 centralina motore 7,5, F22 pompa 20, F23 blocchetto 20.
+- **Avviamento e ricarica (169)**: F23 alimenta il blocchetto H1; in AVV il pin 3 comanda il motorino; l'alternatore ricarica passando dal motorino; il morsetto D+ dà massa al body computer quando non carica.
+- **Iniezione**: elenco dei componenti dal manuale della 169; alimentazioni F16, F18, T09 con F17, F11 e F22, pompa a massa attraverso l'inerziale: dal manuale della Lancia Ypsilon 1.2 8v, simile ma da confermare sulla Panda.
+- **Lampade**: H4 60/55 W, P21/5W, P21W, W5W, dal libretto.
+- **Batteria a destra**, accanto ai fusibili: lo scrive il libretto. L'elenco delle masse dell'iniezione nomina C11, anteriore destra: un indizio in più, non una prova. La vista Comandi invece dice che sta sopra il cambio: vedi sotto.
+- Le fonti non concordano su: F12 e F13 (10 A nel manuale, 7,5 nel libretto 2007), F23 (blocchetto nel manuale, ABS nel libretto), F42 e F44 (F87 e F85 nel libretto). **I numeri sono cambiati negli anni: vale la legenda sul coperchio della tua auto.**
+
+## Come funziona lo schema
+
+- `game/dati/schema_elettrico.json`: ogni ramo è una fila *nodo, elemento, nodo...*. Si scrive a mano: aggiungere un circuito vuol dire aggiungere una riga.
+- `Circuito` (circuito.gd) e `tests/circuito.py` calcolano tensioni e correnti col metodo dei nodi: **stessi conti, cambiarli insieme**. Circa 20 ms per comando.
+- Relè, comandi delle centraline, alternatore e fusibili si aggiornano finché nulla cambia più: un corto fa davvero bruciare il fusibile, e quello nuovo brucia di nuovo.
+- "Trova il guasto": sintomo raccontato dal cliente, comandi, tester e pinza amperometrica. I colori dei fili spariscono: si trova solo misurando.
+- Limiti: corrente continua e sole resistenze; la pompa resta accesa in MAR (sull'auto si ferma dopo due secondi); frecce, alzacristalli, porte, airbag, radio e rete CAN non ci sono; masse di fari e fanali e comandi del body computer semplificati.
+
+## Come sono stesi i cavi
+
+- `blender/elettrico.py`: posizioni dei pezzi e dei connettori (`PORTE`), scrive `game/dati/elettrico.json`.
+- `strumenti/percorsi_elettrici.py` legge **tutta l'auto** e trova da solo i percorsi: ogni ramo parte dalla spina e raggiunge il fascio, sta accosto ai pezzi, lontano da scarico, cinghie e ruote, passa la paratia nei fori. Conta i fili e da lì ricava la grossezza. Scrive `percorsi_elettrici.json`. Un minuto e mezzo.
+- Raffreddamento e scarico sono già compresi: i cavi girano attorno a radiatore e manicotti, stanno a 60 mm dallo scarico, e la spina `N12` è sull'elettroventola. **Spostando un pezzo vicino**: rilanciarlo, poi rigenerare `cablaggio_*` e `cavo_*`.
+- La spina `K18` aspetta la seconda lambda: il manuale Fiat della 169 la elenca (codici K17 e K18), ma nel modello dello scarico non c'è ancora.
+- I colori dei cavi nel gioco servono a seguirli: sull'auto sono neri, e i colori dei singoli fili non sono stati trovati.
+
+## Cosa provano i test
+
+Solidi chiusi, quote, quantità; **nessun contatto tra cavi, pezzi nuovi e tutto il resto**, anche con pedali a fondo, sei marce, freno a mano tirato e sterzo ai due lati; ogni spina al suo posto; ogni cavo continuo fino alla sorgente; fusibili uguali in schema e centralina; leggi di Kirchhoff; ogni comando accende il suo; tutto acceso non brucia niente; ogni guasto dà il suo sintomo e le misure giuste.
+
+## Da verificare sull'auto
+
+- **Da che lato sta la batteria**, e di conseguenza dove sono i fusibili. È la prima cosa da guardare: basta aprire il cofano.
+- Legenda dei fusibili sul coperchio.
+- Posizione di centralina motore, body computer, inerziale, clacson, motorino tergi, fari e fanali: tutte stimate, manca la carrozzeria.
+- Dove sono avvitati pressione olio, detonazione, temperatura e retromarcia.
+- Capacità e misure della batteria (etichetta), sezione dei cavi grossi (scritta sulla guaina).
+- Resistenze tipiche dei sensori e assorbimenti: solo quelle delle lampade vengono dal libretto.
+
+## Non modellati
+
+Staffa della batteria, frecce laterali, luci targa, fendinebbia, alzacristalli, chiusura centralizzata, lunotto, motorino del tergilunotto, ventola abitacolo, radio, airbag, presa diagnosi, serbatoio (la pompa è sospesa), fermagli dei cavi, molletta e cappuccio della H4. I fori filettati per i sensori **non sono ancora aperti** nei getti di basamento, cambio, termostato e collettore: sono modelli di altri gruppi, su cui si lavorava in parallelo.
+
+## Fonti
+
+- http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753536
+- https://4cardata.info/elearn/169/2/2009000/2000900/2001390/2750957
+- https://4cardata.info/elearn/169/2/2009000/2000901/2001393/169002432
+- https://aftersales.fiat.com/eLumData/IT/00/169_PANDA/00_169_PANDA_603.81.222_IT_01_07.07_L_LG/00_169_PANDA_603.81.222_IT_01_07.07_L_LG.pdf
+- https://cararac.com/batteries/fiat/panda.html
+- https://portal-diagnostov.com/en/2022/01/13/7507059-lancia-ypsilon-1-2-8v-petrol-engine-electronic-management-wiring-diagr/
+- https://www.auto-doc.it/pezzi-di-ricambio/sensore-temperatura-motore-10653/fiat/panda/panda-169/33070-1-2-lpg-169-axb1a
+- http://4cardata.info/elearn/169/2/2009000/2000901/2001393 (tutti gli schemi della 169 1.2 8v)

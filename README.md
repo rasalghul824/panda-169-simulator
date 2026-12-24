@@ -16,6 +16,8 @@ I pezzi nascono da script Blender in misure reali. Il gioco è in Godot 4.6.
 ![Frizione e cambio in trasparenza](docs/img/cambio_dentro.png)
 ![Alberi e forcelle](docs/img/cambio_alberi.png)
 ![Comandi del cambio](docs/img/comandi_insieme.png)
+![Impianto elettrico](docs/img/elettrico_auto.png)
+![Schema elettrico calcolato](docs/img/schema_fanali.png)
 ![Raffreddamento a motore caldo](docs/img/raffreddamento_caldo.png)
 ![Alimentazione benzina](docs/img/benzina_moto.png)
 ![Impianto di scarico](docs/img/scarico_insieme.png)

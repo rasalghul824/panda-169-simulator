@@ -18,7 +18,7 @@
   "ispezione": {
     "invito": "Sotto il sedile di guida: guarda il pulsante.",
     "azione": "Ispeziona",
-    "nuovo": {"esito": 0, "testo": "Pulsante giù: la pompa riceve corrente. In un urto scatta, ferma la pompa e sblocca le porte"},
+    "nuovo": {"esito": 0, "testo": "Codice I50. Pulsante giù: la pompa ha la sua massa. In un urto scatta, ferma la pompa e sblocca le porte"},
     "scattato": {"esito": 1, "testo": "Pulsante su: la pompa è spenta e il motore non parte. Prima cerca odore o macchie di benzina sotto l'auto; solo se è tutto asciutto premilo"}
   },
   "mostra": [["Larghezza", "larghezza"], ["Altezza", "altezza"], ["Pulsante", "diametro_pulsante"]],

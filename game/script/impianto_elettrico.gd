@@ -1,0 +1,257 @@
+class_name ImpiantoElettrico
+extends Montaggio
+## Impianto elettrico di tutta l'auto: batteria, centraline, fusibili, sensori, utilizzatori e cavi, con il resto dell'auto in trasparenza.
+## Posizioni da res://dati/elettrico.json (blender/elettrico.py), percorsi da res://dati/percorsi_elettrici.json (strumenti/percorsi_elettrici.py). Coordinate dell'auto, mm.
+
+const SU := Vector3(-1, 0, 0)
+const DIETRO := Vector3(0, 0, 1)
+const DX := Vector3(0, 1, 0)
+## Colori unificati dei fusibili, per ampere.
+const COLORI_FUSIBILI := {5.0: Color("d9b98a"), 7.5: Color("8a4b22"), 10.0: Color("d92b2b"), 15.0: Color("3fa7e0"), 20.0: Color("f2d13a"), 30.0: Color("3bb559"), 40.0: Color("f08a24"), 60.0: Color("2b5fd9"), 70.0: Color("a8794a")}
+## Il resto dell'auto, in trasparenza. Pezzi che nascono in sede: nelle coordinate del motore e in quelle dell'auto.
+const SFONDO_MOTORE := ["blocco_motore", "testata", "coperchio_punterie", "coppa_olio", "collettore_aspirazione", "corpo_farfallato", "collettore_scarico", "termostato", "scatola_cambio", "campana_cambio"]
+const SFONDO_AUTO := ["volante", "servofreno", "pedale_freno", "leva_freno_mano", "radiatore", "manicotto_superiore", "manicotto_inferiore", "vaschetta_acqua", "serbatoio_benzina", "tubo_scarico_centrale", "silenziatore_post"]
+## Pezzi elettrici gia' modellati con altri gruppi.
+const DEL_MOTORE := ["alternatore", "motorino_avviamento", "bobina_accensione", "rampa_iniettori", "sensore_giri", "sensore_fase", "sonda_lambda", "candela"]
+const DELL_AUTO := ["centralina_abs", "piantone_sterzo", "elettroventola", "pompa_benzina", "valvola_vapori", "interruttore_inerziale"]
+const TINTA_CAVI := {"cablaggio_motore": Color("2f9e6e"), "cablaggio_anteriore": Color("2b6fb5"), "cablaggio_plancia": Color("8a5bc4"), "cablaggio_posteriore": Color("c2507c")}
+const USATI := ["fusibile F22", "rele T09"]  ## Nello stato usurato tra tanti fusibili se ne brucia uno.
+const PIEGA := 190.0  ## mm di cavo che si piegano alzando un morsetto.
+## Pezzi che si muovono, per ogni passo: [inizio del nome del pezzo, spostamento mm, da, a, resta in vista?].
+const MOSSE := {
+	"negativo_staccato": [["morsetto_negativo", SU * 60, 0.0, 1.0, true]],
+	"positivo_staccato": [["morsetto_positivo", SU * 60, 0.0, 1.0, true]],
+	"batteria_tolta": [["batteria", SU * 420, 0.0, 1.0], ["vaschetta_batteria", SU * 420, 0.5, 1.0]],
+	"centralina_aperta": [["centralina_vano_motore coperchio", SU * 130 + DIETRO * 60, 0.0, 1.0]],
+	"fusibili_tolti": [["fusibile F", "estrai", 0.0, 0.7, true], ["rele ", "estrai", 0.3, 1.0, true]],
+	"lampade_tolte": [["lampada_h4", DIETRO * 120, 0.0, 1.0, true]],
+	"sensori_staccati": [["sensore_temperatura", SU * 90, 0.0, 1.0], ["sensore_pressione", SU * 90, 0.0, 1.0], ["sensore_farfalla", SU * 90, 0.1, 1.0], ["attuatore_minimo", DIETRO * 90, 0.1, 1.0], ["pressostato_olio", DIETRO * 90, 0.2, 1.0], ["sensore_detonazione", DIETRO * 90, 0.2, 1.0],
+		["sensore_giri", DIETRO * 90, 0.0, 1.0], ["sensore_fase", SU * 90, 0.0, 1.0], ["sonda_lambda", SU * 90, 0.2, 1.0]],
+}
+const PASSI := [
+	["Segui l'avviamento", "circuito", 1.0, "Quattro cablaggi di colori diversi, più i cavi grossi della batteria. Sull'auto sono tutti neri: qui i colori servono a seguirli. Il resto dell'auto è in trasparenza."],
+	["Segui l'iniezione", "circuito", 2.0, "Avviamento: dal polo positivo al motorino il cavo non ha fusibile. L'alternatore ricarica passando dallo stesso perno, come scrive il manuale Fiat."],
+	["Segui i fari", "circuito", 3.0, "Iniezione: ogni sensore ha il suo ramo fino alla centralina motore. Dietro, l'inerziale e la pompa benzina."],
+	["Segui gli stop", "circuito", 4.0, "Fari: un ramo per lato. Quello sinistro attraversa tutto il vano motore."],
+	["Segui clacson e tergi", "circuito", 5.0, "Dal pedale al body computer, poi sul pavimento a sinistra fino ai fanali."],
+	["Segui ABS e servosterzo", "circuito", 6.0, "Clacson in basso a sinistra: prende acqua e sale, è tra i primi a guastarsi."],
+	["Rivedi tutto", "circuito", 0.0, "Quattro sensori ruota arrivano al gruppo ABS. Il servosterzo ha una linea sua, protetta da F05."],
+	["Stacca il negativo", "negativo_staccato", 1.0, "Quadro spento, chiave in tasca, aspetta qualche minuto che le centraline si addormentino. SEMPRE prima il meno: se la chiave da 10 tocca la scocca non succede nulla."],
+	["Stacca il positivo", "positivo_staccato", 1.0, "Allarga il morsetto e sfilalo dritto, senza fare leva sul polo. Ora il positivo. Per l'airbag aspetta il tempo scritto sul manuale."],
+	["Togli la batteria", "batteria_tolta", 1.0, "Libera la staffa al piede. Pesa una dozzina di chili e contiene acido: dritta, con guanti e occhiali."],
+	["Apri la centralina", "centralina_aperta", 1.0, "Sgancia la molletta e le linguette: coperchio via. Sotto c'è la legenda, tienila davanti."],
+	["Estrai fusibili e relè", "fusibili_tolti", 1.0, "Con la pinzetta di plastica, uno alla volta. Fotografa prima. Il colore dice gli ampere: 5 beige, 7,5 marrone, 10 rosso, 15 azzurro, 20 giallo, 30 verde."],
+	["Togli le lampade", "lampade_tolte", 1.0, "Spina, cappuccio, molletta: la H4 esce all'indietro. Non toccare il vetro con le dita."],
+	["Smonta i sensori", "sensori_staccati", 1.0, "Si preme la linguetta e si tira la spina, MAI i fili. Quello di temperatura fa uscire acqua: motore freddo."],
+	["Rimonta i sensori", "sensori_staccati", 0.0, "Sedi pulite. La vite del sensore di detonazione va stretta alla coppia giusta: cercala sul manuale d'officina."],
+	["Rimetti le lampade", "lampade_tolte", 0.0, "Le tre alette hanno larghezze diverse: entra in un verso solo. Poi controlla l'altezza dei fari."],
+	["Infila fusibili e relè", "fusibili_tolti", 0.0, "Stessi ampere di prima, mai di più. Devono entrare duri: se ballano, la sede è allargata e scalda."],
+	["Chiudi la centralina", "centralina_aperta", 0.0, "Guarnizione pulita e linguette tutte agganciate: l'acqua qui dentro è la causa dei guasti che vanno e vengono."],
+	["Rimetti la batteria", "batteria_tolta", 0.0, "Vaschetta asciutta, staffa stretta: una batteria che balla si rompe dentro."],
+	["Attacca il positivo", "positivo_staccato", 0.0, "Poli e morsetti a metallo vivo. PRIMA il positivo."],
+	["Attacca il negativo", "negativo_staccato", 0.0, "Per ultimo il meno: può fare una piccola scintilla, è normale. Un velo di vaselina sui morsetti già stretti."],
+	["Controlla tutto", "circuito", 0.0, "Orologio e radio da rimettere, poi avvia: spia della batteria spenta e circa 14 volt ai poli. Per i circuiti apri la vista 'Schema'."],
+]
+const SGUARDI := {
+	"circuito 1": [Vector3(-0.28, -0.45, -0.18), 1.7, Vector2(2.6, 0.55)],
+	"circuito 2": [Vector3(-0.33, -0.5, 0.0), 1.75, Vector2(0.55, 0.75)],
+	"circuito 3": [Vector3(-0.35, -0.68, -0.3), 2.6, Vector2(2.5, 0.45)],
+	"circuito 5": [Vector3(-0.4, -0.75, 0.0), 2.4, Vector2(2.2, 0.5)],
+	"negativo_staccato": [Vector3(-0.44, -0.18, -0.32), 0.75, Vector2(2.55, 0.6)],
+	"positivo_staccato": [Vector3(-0.44, -0.18, -0.32), 0.75, Vector2(2.55, 0.6)],
+	"batteria_tolta": [Vector3(-0.48, -0.18, -0.3), 1.2, Vector2(2.55, 0.45)],
+	"centralina_aperta": [Vector3(-0.44, -0.17, -0.2), 0.5, Vector2(2.3, 0.95)],
+	"fusibili_tolti": [Vector3(-0.44, -0.17, -0.2), 0.5, Vector2(2.3, 0.95)],
+	"lampade_tolte": [Vector3(-0.42, -0.2, -0.5), 1.1, Vector2(0.9, 0.5)],
+	"sensori_staccati": [Vector3(-0.38, -0.56, -0.05), 1.0, Vector2(0.35, 0.7)],
+}
+
+var centro := Vector3(-0.35, -0.68, 1.05)
+var voci: Array[Dictionary] = []
+var sfondo: Node3D
+var _tavole: Array = Circuito.dati().tavole
+var _cavi := {}
+var _acceso := StandardMaterial3D.new()
+var _spento := StandardMaterial3D.new()
+var _alone := StandardMaterial3D.new()
+var _stato_passi := {}
+var _poli := {}
+var _pieghe := {}      ## nodo -> {maglia originale, polo}
+
+## 0 = nessuno, poi le tavole dello schema nell'ordine.
+var circuito := 0.0:
+	set(v):
+		circuito = v
+		_evidenzia(roundi(v))
+
+
+func _set(nome: StringName, v: Variant) -> bool:
+	if not MOSSE.has(String(nome)):
+		return false
+	_stato_passi[String(nome)] = float(v)
+	_posa()
+	return true
+
+
+func _get(nome: StringName) -> Variant:
+	return _stato_passi.get(String(nome), 0.0) if MOSSE.has(String(nome)) else null
+
+
+func monta(usato: bool) -> void:
+	_acceso.albedo_color = Color("ff9a1f")
+	_acceso.emission_enabled = true
+	_acceso.emission = Color("ff8a00")
+	_acceso.emission_energy_multiplier = 1.4
+	_spento.albedo_color = Color(0.17, 0.18, 0.2)
+	_spento.roughness = 0.8
+	_alone.albedo_color = Color(1.0, 0.55, 0.05, 0.45)
+	_alone.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_alone.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_monta_sfondo()
+	var dati: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://dati/elettrico.json"))
+	_cavi = JSON.parse_string(FileAccess.get_file_as_string("res://dati/percorsi_elettrici.json")).cablaggi
+	for k in dati.poli:
+		_poli[k] = Vector3(dati.poli[k][0], dati.poli[k][1], dati.poli[k][2])
+	for s in dati.sedi:
+		_voce(s, Vector3.ZERO, _stato(s.id, usato and (not s.id in ["fusibile", "maxifusibile", "rele"] or s.nome in USATI)))
+	var motore := Punti.punto("motore")
+	for s in JSON.parse_string(FileAccess.get_file_as_string("res://dati/motore.json")).sedi:
+		if s.id in DEL_MOTORE:
+			_voce(s, motore, _stato(s.id, usato))
+	for id in DELL_AUTO:
+		_voce({"nome": id, "id": id, "p": [0.0, 0.0, 0.0]}, Vector3.ZERO, _stato(id, usato))
+	_posa()
+
+
+func _voce(s: Dictionary, origine: Vector3, stato: String) -> void:
+	var dove := Transform3D(Basis(), Vector3(s.p[0], s.p[1], s.p[2]) + origine)
+	if s.has("base"):
+		dove.basis = Basis(Vector3(s.base[0][0], s.base[0][1], s.base[0][2]), Vector3(s.base[1][0], s.base[1][1], s.base[1][2]), Vector3(s.base[2][0], s.base[2][1], s.base[2][2]))
+	if s.get("specchio", false):
+		dove = Transform3D(Basis.from_scale(Vector3(1, -1, 1)), Vector3(0, 2.0 * Punti.numero("mezzeria"), 0)) * dove
+	var parti := Parte.separa(Parte.carica(s.id).modello(stato))
+	for m in parti:
+		var nome := "%s %s" % [s.nome, m]
+		_metti(nome, parti[m], dove)
+		if m == "corpo" and s.has("ampere"):
+			var tinta := StandardMaterial3D.new()
+			tinta.albedo_color = COLORI_FUSIBILI[float(s.ampere)]
+			tinta.roughness = 0.3
+			parti[m].material_override = tinta
+		if TINTA_CAVI.has(s.id) and String(m).begins_with("tratto"):
+			var guaina := StandardMaterial3D.new()
+			guaina.albedo_color = TINTA_CAVI[s.id]
+			guaina.roughness = 0.7
+			parti[m].material_override = guaina
+		var mosse := []
+		for passo in MOSSE:
+			for x in MOSSE[passo]:
+				if nome.begins_with(x[0]):
+					mosse.append([passo] + x)
+		if s.id in ["cavo_positivo", "cavo_massa"]:
+			_pieghe[parti[m]] = {"maglia": parti[m].mesh, "polo": "+" if s.id == "cavo_positivo" else "-"}
+		voci.append({"nome": nome, "gruppo": s.nome, "id": s.id, "materiale": m, "nodo": parti[m], "sede": dove, "mosse": mosse, "colore": parti[m].material_override})
+
+
+func _monta_sfondo() -> void:
+	sfondo = Node3D.new()
+	sfondo.name = "Sfondo"
+	add_child(sfondo)
+	var vetro := StandardMaterial3D.new()
+	vetro.albedo_color = Color(0.62, 0.7, 0.8, 0.13)
+	vetro.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	vetro.roughness = 0.6
+	var motore := Punti.punto("motore")
+	var dietro := Punti.punto("posteriore")
+	var posti := []
+	for id in SFONDO_MOTORE:
+		posti.append([id, Transform3D(Basis(), motore)])
+	for id in SFONDO_AUTO:
+		posti.append([id, Transform3D()])
+	var specchia := Transform3D(Basis.from_scale(Vector3(1, -1, 1)), Vector3(0, 2.0 * Punti.numero("mezzeria"), 0))
+	for t in [Transform3D(Basis(), Vector3(0, 40, 0)), Transform3D(Basis(), dietro + Vector3(0, Parte.carica("tamburo_post").quota("spessore_flangia"), 0))]:
+		for id in ["cerchio_ant", "pneumatico_ant"]:
+			posti.append([id, t])
+			posti.append([id, specchia * t])
+	for p in posti:
+		var n: Node3D = Parte.carica(p[0]).modello(_stato(p[0], false))
+		n.transform = Transform3D(p[1].basis, p[1].origin / 1000.0) * n.transform
+		sfondo.add_child(n)
+		for m: MeshInstance3D in n.find_children("*", "MeshInstance3D", true, false) + ([n] if n is MeshInstance3D else []):
+			m.material_override = vetro
+			m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+# --- Circuiti ---------------------------------------------------------------------------------------------------------
+## Tratti di un cablaggio percorsi da una tavola dello schema.
+func tratti_di(tavola: int, cavo: String) -> Array:
+	var rami: Variant = _tavole[tavola].cablaggi.get(cavo, [])
+	var strade: Dictionary = _cavi[cavo].strade
+	var out := {}
+	for capo in (strade.keys() if rami is String else rami):
+		if strade.has(capo):
+			for t in strade[capo]:
+				out[int(t)] = true
+	return out.keys()
+
+
+## Pezzi nominati in una tavola dello schema.
+func pezzi_di(tavola: int) -> Dictionary:
+	var out := {}
+	for r: String in _tavole[tavola].rami:
+		for x in r.split(" "):
+			var p: String = Circuito.dati().elementi.get(x, {}).get("pezzo", "")
+			if p != "":
+				out[p] = true
+	return out
+
+
+func _evidenzia(k: int) -> void:
+	var pezzi_accesi := pezzi_di(k - 1) if k > 0 else {}
+	for v in voci:
+		var n: MeshInstance3D = v.nodo
+		if _cavi.has(v.id):
+			var m := String(v.materiale)
+			if k == 0:
+				n.material_override = v.colore
+			elif m.begins_with("tratto"):
+				n.material_override = _acceso if int(m.trim_prefix("tratto_")) in tratti_di(k - 1, v.id) else _spento
+			else:
+				n.material_override = _spento
+		else:
+			n.material_overlay = _alone if pezzi_accesi.has(v.gruppo) else null
+
+
+# --- Smontaggio -------------------------------------------------------------------------------------------------------
+func _posa() -> void:
+	for v in voci:
+		var t: Transform3D = v.sede
+		var visibile := true
+		for m in v.mosse:
+			var k: float = clampf((_stato_passi.get(m[0], 0.0) - m[3]) / (m[4] - m[3]), 0.0, 1.0)
+			t.origin += (v.sede.basis.y * 32.0 if m[2] is String else m[2]) * k
+			visibile = visibile and (k < 1.0 or m.size() > 5)
+		t.origin /= 1000.0
+		v.nodo.transform = t
+		v.nodo.visible = visibile
+	for n in _pieghe:
+		_piega(n, _pieghe[n], _stato_passi.get("positivo_staccato" if _pieghe[n].polo == "+" else "negativo_staccato", 0.0))
+
+
+## Il cavo segue il suo morsetto: si alza tutto vicino al polo e sempre meno allontanandosi.
+func _piega(n: MeshInstance3D, d: Dictionary, k: float) -> void:
+	if k == 0.0:
+		n.mesh = d.maglia
+		return
+	var via := SU * 0.06 * k
+	var polo: Vector3 = _poli[d.polo] / 1000.0
+	var a: Array = d.maglia.surface_get_arrays(0)
+	var punti: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+	for i in punti.size():
+		var s := 1.0 - smoothstep(0.03, PIEGA / 1000.0, punti[i].distance_to(polo))
+		punti[i] += via * s
+	a[Mesh.ARRAY_VERTEX] = punti
+	var m := ArrayMesh.new()
+	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+	m.surface_set_material(0, d.maglia.surface_get_material(0))
+	n.mesh = m

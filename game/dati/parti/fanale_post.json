@@ -1,0 +1,31 @@
+{
+  "id": "fanale_post",
+  "nome": "Fanale posteriore",
+  "gruppo": "elettrico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "lato": "destro; il sinistro e' lo specchio",
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "plastica", "densita_kg_m3": 1100},
+  "quote": {
+    "larghezza": {"valore": 110, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "altezza": {"valore": 330, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "profondita": {"valore": 80, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "potenza_stop": {"valore": 21, "unita": "W", "stato": "catalogo", "fonte": "libretto", "nota": "P21/5W: 21 stop, 5 posizione."},
+    "potenza_posizione": {"valore": 5, "unita": "W", "stato": "catalogo", "fonte": "libretto"}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/fanale_post_nuovo.glb"},
+    "massa_ossidata": {"etichetta": "Massa ossidata", "modello": "res://modelli/fanale_post_massa_ossidata.glb"}
+  },
+  "ispezione": {
+    "invito": "Un aiutante frena con le frecce accese: guarda se si disturbano.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Stop e posizione nella stessa lampada P21/5W, freccia PY21W, retromarcia P21W"},
+    "massa_ossidata": {"esito": 2, "testo": "Frenando si accendono anche altre luci, fioche: manca la massa e la corrente torna dagli altri filamenti. Pulisci il contatto"}
+  },
+  "mostra": [["Stop", "potenza_stop"], ["Posizione", "potenza_posizione"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {"libretto": "https://aftersales.fiat.com/eLumData/IT/00/169_PANDA/00_169_PANDA_603.81.222_IT_01_07.07_L_LG/00_169_PANDA_603.81.222_IT_01_07.07_L_LG.pdf"}
+}

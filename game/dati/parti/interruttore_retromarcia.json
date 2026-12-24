@@ -1,0 +1,27 @@
+{
+  "id": "interruttore_retromarcia",
+  "nome": "Interruttore della retromarcia",
+  "gruppo": "elettrico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "plastica", "densita_kg_m3": 1300},
+  "quote": {
+    "diametro_filetto": {"valore": 14, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "chiave": {"valore": 22, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/interruttore_retromarcia_nuovo.glb"},
+    "bloccato": {"etichetta": "Bloccato", "modello": "res://modelli/interruttore_retromarcia_bloccato.glb"}
+  },
+  "ispezione": {
+    "invito": "Quadro acceso, retro inserita: guarda le luci dietro.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Avvitato nel cambio: l'asta della retro spinge la pallina e accende le luci bianche. Lo alimenta F31"},
+    "bloccato": {"esito": 2, "testo": "Luci sempre spente o sempre accese. Prova: spina staccata e ponte tra i due fili, le luci devono accendersi"}
+  },
+  "mostra": [["Filetto", "diametro_filetto"], ["Chiave", "chiave"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {"libretto": "https://aftersales.fiat.com/eLumData/IT/00/169_PANDA/00_169_PANDA_603.81.222_IT_01_07.07_L_LG/00_169_PANDA_603.81.222_IT_01_07.07_L_LG.pdf"}
+}

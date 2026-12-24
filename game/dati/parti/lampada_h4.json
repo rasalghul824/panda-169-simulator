@@ -1,0 +1,30 @@
+{
+  "id": "lampada_h4",
+  "nome": "Lampada H4",
+  "gruppo": "elettrico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "lato": "destro; il sinistro e' lo specchio",
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "vetro e acciaio", "densita_kg_m3": 2600},
+  "quote": {
+    "potenza_anabbagliante": {"valore": 55, "unita": "W", "stato": "catalogo", "fonte": "libretto"},
+    "potenza_abbagliante": {"valore": 60, "unita": "W", "stato": "catalogo", "fonte": "libretto"},
+    "lunghezza": {"valore": 82, "unita": "mm", "stato": "stimato", "nota": "Formato H4 unificato."},
+    "diametro_flangia": {"valore": 43, "unita": "mm", "stato": "stimato", "nota": "Formato H4 unificato."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Buona", "modello": "res://modelli/lampada_h4_nuova.glb"},
+    "bruciata": {"etichetta": "Bruciata", "modello": "res://modelli/lampada_h4_bruciata.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda i due filamenti senza toccare il vetro.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Due filamenti, tre contatti. Non toccare il vetro: il grasso delle dita lo fa scoppiare"},
+    "bruciata": {"esito": 2, "testo": "Filamento rotto o vetro nero. Si cambiano a coppie: l'altra ha le stesse ore"}
+  },
+  "mostra": [["Anabbagliante", "potenza_anabbagliante"], ["Abbagliante", "potenza_abbagliante"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {"libretto": "https://aftersales.fiat.com/eLumData/IT/00/169_PANDA/00_169_PANDA_603.81.222_IT_01_07.07_L_LG/00_169_PANDA_603.81.222_IT_01_07.07_L_LG.pdf"}
+}

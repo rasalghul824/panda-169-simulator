@@ -1,0 +1,32 @@
+{
+  "id": "batteria",
+  "nome": "Batteria",
+  "gruppo": "elettrico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "plastica", "densita_kg_m3": 1900},
+  "quote": {
+    "lunghezza": {"valore": 207, "unita": "mm", "stato": "catalogo", "fonte": "batteria", "nota": "Misura del catalogo per la 169 a benzina 1.4; la 1.2 da controllare."},
+    "larghezza": {"valore": 175, "unita": "mm", "stato": "catalogo", "fonte": "batteria"},
+    "altezza": {"valore": 190, "unita": "mm", "stato": "catalogo", "fonte": "batteria", "nota": "Compresi i poli."},
+    "tensione": {"valore": 12, "unita": "V", "stato": "catalogo", "fonte": "elearn_e5010", "nota": "Nominale."},
+    "capacita": {"valore": 50, "unita": "Ah", "stato": "stimato", "nota": "Il catalogo dà 52-54 Ah per la 1.4: leggere l'etichetta."},
+    "polo_positivo": {"valore": 19.5, "unita": "mm", "stato": "stimato", "nota": "Misura europea usuale, in basso; il negativo è più sottile."},
+    "polo_negativo": {"valore": 17.9, "unita": "mm", "stato": "stimato", "nota": "Misura europea usuale, in basso."}
+  },
+  "varianti": {
+    "carica": {"etichetta": "Carica", "modello": "res://modelli/batteria_carica.glb"},
+    "scarica": {"etichetta": "Scarica", "modello": "res://modelli/batteria_scarica.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda la spia sul coperchio, poi misura la tensione a riposo.",
+    "azione": "Ispeziona",
+    "carica": {"esito": 0, "testo": "Spia ottica verde. A riposo da qualche ora deve dare circa 12,6 volt"},
+    "scarica": {"esito": 2, "testo": "Spia scura: ricaricare. Sotto i 12 volt è quasi vuota. Il libretto dice di non scendere mai sotto metà carica: le piastre si rovinano"}
+  },
+  "mostra": [["Lunghezza", "lunghezza"], ["Larghezza", "larghezza"], ["Altezza", "altezza"], ["Capacità", "capacita"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {"batteria": "https://cararac.com/batteries/fiat/panda.html", "elearn_e5010": "http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753536", "libretto": "https://aftersales.fiat.com/eLumData/IT/00/169_PANDA/00_169_PANDA_603.81.222_IT_01_07.07_L_LG/00_169_PANDA_603.81.222_IT_01_07.07_L_LG.pdf"}
+}
