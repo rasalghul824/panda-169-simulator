@@ -1,0 +1,40 @@
+{
+  "id": "radiatore",
+  "nome": "Radiatore",
+  "gruppo": "raffreddamento",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": ["Valeo 701886", "Ridex 470R0480"]},
+  "materiale": {"nome": "alluminio e plastica", "densita_kg_m3": 2700},
+  "quote": {
+    "larghezza_massa": {"valore": 500.0, "unita": "mm", "stato": "catalogo", "fonte": "radiatore", "nota": "Versione senza climatizzatore. Con il clima e' 580."},
+    "altezza_massa": {"valore": 322.0, "unita": "mm", "stato": "catalogo", "fonte": "radiatore"},
+    "spessore_massa": {"valore": 23.0, "unita": "mm", "stato": "catalogo", "fonte": "radiatore", "nota": "Altri ricambi: 18 o 24."},
+    "diametro_bocchettone": {"valore": 35.0, "unita": "mm", "stato": "catalogo", "fonte": "bocchettoni", "nota": "Altri cataloghi: 34 o 34,5."},
+    "passo_tubi": {"valore": 10.7, "unita": "mm", "stato": "stimato", "nota": "30 tubi piatti. Contarli sul pezzo."},
+    "spessore_tubi": {"valore": 2.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "larghezza_vaschette": {"valore": 42.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "profondita_vaschette": {"valore": 40.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "sporgenza_bocchettone": {"valore": 45.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_piolo": {"valore": 12.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "liquido_impianto": {"valore": 4.5, "unita": "l", "stato": "da_confermare", "fonte": "litri", "nota": "Tutto l'impianto, a memoria di un utente di forum. Cercarlo sul libretto."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/radiatore_nuovo.glb"},
+    "perde": {"etichetta": "Perde", "modello": "res://modelli/radiatore_perde.glb"}
+  },
+  "ispezione": {
+    "invito": "Motore freddo: cerca tracce colorate e alette chiuse.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Alette dritte e pulite, nessuna traccia. L'acqua entra in alto a sinistra ed esce in basso a destra: attraversa tutta la massa"},
+    "perde": {"esito": 2, "testo": "Crosta colorata lungo il fianco: il punto debole è la giunzione tra massa e vaschetta. Si cambia: il turafalle è un rimedio per tornare a casa"}
+  },
+  "mostra": [["Larghezza massa", "larghezza_massa"], ["Altezza massa", "altezza_massa"], ["Spessore", "spessore_massa"], ["Bocchettoni", "diametro_bocchettone"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {
+    "radiatore": "https://www.auto-doc.it/pezzi-di-ricambio/radiatore-acqua-componenti-10203/fiat/panda/panda-169/18093-1-2-4x4-169-axb2a",
+    "bocchettoni": "https://www.espertoautoricambi.it/fiat-ricambi/panda-169/9159/10203/radiatore-acqua-componenti",
+    "litri": "https://www.fiatforum.com/threads/panda-169-overheating.502425/"
+  }
+}

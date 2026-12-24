@@ -1,0 +1,25 @@
+{
+  "id": "fascetta_grande",
+  "nome": "Fascetta grande",
+  "gruppo": "raffreddamento",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "acciaio inox", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro": {"valore": 44.0, "unita": "mm", "stato": "stimato", "nota": "Stretta: esterno del manicotto calzato. Da misurare."},
+    "larghezza": {"valore": 9.0, "unita": "mm", "stato": "stimato", "nota": "Tipo a vite. Di serie possono essere elastiche: guardare sull'auto."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/fascetta_grande_nuova.glb"}
+  },
+  "ispezione": {
+    "invito": "Guarda vite e bordo.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Una per manicotto, lato radiatore. Va dietro il bordino del bocchettone, mai sopra. Stringi finché la gomma sporge appena: troppo stretta la taglia"}
+  },
+  "mostra": [["Diametro stretta", "diametro"], ["Larghezza", "larghezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "centro del pezzo", "asse_godot": "asse del foro lungo Y"},
+  "fonti": {}
+}

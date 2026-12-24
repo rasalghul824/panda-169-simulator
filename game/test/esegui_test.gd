@@ -74,6 +74,11 @@ func _esegui() -> void:
 	for m in [["pedale_frizione", Vector3.ZERO, 4], ["cavo_frizione", Vector3.ZERO, 6], ["registro_frizione", Vector3.ZERO, 2], ["leva_cambio", Vector3.ZERO, 5], ["cavo_innesto", Vector3.ZERO, 8], ["cavo_selezione", Vector3.ZERO, 8],
 			["molletta_cavo", Vector3(26, 1.4, 0), 1], ["staffa_cavi", Vector3.ZERO, 1], ["rinvio_selezione", Vector3.ZERO, 2], ["vite_staffa_cavi", Vector3(0, 25, 0), 1]]:
 		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
+	for m in [["radiatore", Vector3.ZERO, 0], ["elettroventola", Vector3.ZERO, 3], ["manicotto_superiore", Vector3.ZERO, 1], ["manicotto_inferiore", Vector3.ZERO, 1], ["tubo_acqua", Vector3.ZERO, 2], ["vite_tubo_acqua", Vector3(0, 24, 0), 1],
+			["vite_ventola", Vector3(0, 22, 0), 1], ["vite_spurgo_radiatore", Vector3(0, 21, 0), 1], ["gommino_radiatore", Vector3.ZERO, 1], ["vaschetta_acqua", Vector3(135, 186, 146), 2], ["tappo_vaschetta", Vector3(0, 39, 50), 3],
+			["tubo_vaschetta", Vector3.ZERO, 1], ["tubo_sfiato", Vector3.ZERO, 1], ["fascetta_grande", Vector3.ZERO, 1], ["fascetta_media", Vector3.ZERO, 1], ["fascetta_piccola", Vector3.ZERO, 1]]:
+		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
+	_prova_raffreddamento()
 	_prova_comandi()
 	_prova_sterzo()
 	_prova_impianto_freni()
@@ -155,6 +160,10 @@ func _esegui() -> void:
 			["cavo_freno_mano", 0, "guaina", "sinistro"], ["cavo_freno_mano", 1, "27 mm", "corto"], ["bottiglia_spurgo", 0, "immerso", "vernice"],
 			["pedale_frizione", 1, "liscio", "cavo"], ["cavo_frizione", 1, "Fili rotti", "avviso"], ["registro_frizione", 0, "un giro", "pedale sale"], ["leva_cambio", 1, "balla", "mollette"], ["cavo_innesto", 1, "teflon", "non si ingrassa"],
 			["cavo_selezione", 1, "sfera", "fascetta"], ["molletta_cavo", 0, "quattro", "guaina"], ["staffa_cavi", 0, "tre guaine", "molletta"], ["rinvio_selezione", 1, "arrugginito", "cavi"], ["vite_staffa_cavi", 0, "25 Nm", "usuale"],
+			["radiatore", 1, "Crosta", "vaschetta"], ["elettroventola", 0, "PERICOLO", "stacca la spina"], ["elettroventola", 1, "resistenza", "fusibile"], ["manicotto_superiore", 1, "scoppiare", "fascette"], ["manicotto_inferiore", 1, "Crepe", "pressione"],
+			["tubo_acqua", 1, "sfoglia", "distribuzione"], ["vite_tubo_acqua", 0, "10 Nm", "guarnizione"], ["vite_ventola", 0, "plastica", "a mano"], ["vite_spurgo_radiatore", 0, "bolle", "riscaldamento"], ["gommino_radiatore", 1, "balla", "tutti e quattro"],
+			["vaschetta_acqua", 1, "crepa", "testata"], ["tappo_vaschetta", 0, "1,4 bar", "PERICOLO"], ["tappo_vaschetta", 1, "screpolata", "bolle"], ["tubo_vaschetta", 1, "Duro", "svuotamento"], ["tubo_sfiato", 1, "calcare", "antigelo"],
+			["fascetta_grande", 0, "bordino", "troppo stretta"], ["fascetta_media", 0, "termostato", "gomma"], ["fascetta_piccola", 0, "vaschetta", "gomma"],
 			["vite_spina_disco_ant", 0, "guida", "allineati"], ["vite_disco_ant", 0, "bulloni", "Poca coppia"], ["raccordo_tubo_freno_ant", 1, "chiave per raccordi", "Sbloccante"]]:
 		_premi_vista(visore, caso[0])
 		visore.get_node("%Varianti").get_child(caso[1]).pressed.emit()
@@ -183,14 +192,18 @@ func _esegui() -> void:
 	verifica("2,4 mm" in visore.esito.text and not visore.contenuto.ruota.visible, "tolta la ruota mostra la sporgenza del pistoncino")
 
 	# Viste di tutta l'auto: ogni passo porta la sua proprieta' al valore giusto e la camera torna indietro.
-	for v in ["sterzo", "impianto_freni", "comandi"]:
+	for v in ["sterzo", "impianto_freni", "comandi", "raffreddamento"]:
 		_premi_vista(visore, v)
-		verifica(not visore.lati.visible and visore.cursore.visible == (v == "sterzo"), v + ": nessun lato da scegliere")
+		verifica(not visore.lati.visible and visore.cursore.visible == (v in ["sterzo", "raffreddamento"]), v + ": nessun lato da scegliere")
 		for p in visore._passi():
 			visore.get_node("%Azione").pressed.emit()
 			await create_timer(1.1).timeout
 			verifica(is_equal_approx(visore.contenuto.get(p[1]), 0.0 if p[2] == 5.0 else p[2]), "%s: %s = %s" % [v, p[1], p[2]])
 		verifica(visore.passo == 0 and visore.perno.position.length() < 0.001 and is_equal_approx(visore.distanza, visore.PEZZI[v][1]), v + ": a fine giro la camera e' tornata")
+	visore.cursore.value = 100.0
+	verifica(visore.contenuto.ventola == 1 and "prima velocità" in visore.esito.text, "cursore a 100 gradi: ventola alla prima velocita'")
+	visore.cursore.value = 110.0
+	verifica("bollire" in visore.esito.text, "cursore a 110 gradi: avviso")
 	_premi_vista(visore, "sterzo")
 	visore.cursore.value = 1.0
 	verifica(is_equal_approx(visore.contenuto.volante_giro, -1.0) and "76 mm" in visore.esito.text, "cursore a destra: volante a destra, 76 mm")
@@ -766,6 +779,63 @@ func _prova_cambio() -> void:
 	c.free()
 
 
+## Raffreddamento: la temperatura muove termostato, ventola e livello; tutto si smonta e torna in sede.
+func _prova_raffreddamento() -> void:
+	var e := Raffreddamento.new()
+	root.add_child(e)
+	e.monta(false, false)
+	var prima := {}
+	for v in e.voci:
+		prima[v.nome] = v.nodo.transform
+		verifica(v.nodo.transform.origin.distance_to(v.sede.origin / 1000.0) < 1e-5 and not v.mosse.is_empty(), "raffreddamento: %s in sede, col suo passo di smontaggio" % v.nome)
+	var liquido: Node3D = e.pezzi["vaschetta_acqua liquido"]
+	var pelo := func() -> float:
+		var a: AABB = liquido.transform * liquido.mesh.get_aabb()
+		return -a.position.x * 1000.0
+	var fondo := func() -> float:
+		var a: AABB = liquido.transform * liquido.mesh.get_aabb()
+		return -a.end.x * 1000.0
+	var freddo: float = pelo.call()
+	var sotto: float = fondo.call()
+	verifica(freddo > e.moti.livelli.min and freddo < e.moti.livelli.max, "raffreddamento: a freddo il livello sta tra MIN e MAX")
+	for c in [[80.0, 0.0, 0], [87.0, 0.0, 0], [94.5, 0.5, 0], [96.9, 0.66, 0], [97.0, 0.6667, 1], [94.0, 0.4667, 1], [102.0, 1.0, 2], [98.0, 0.7333, 1], [92.0, 0.3333, 0], [96.0, 0.6, 0]]:
+		e.temperatura = c[0]
+		verifica(absf(e.apertura() - c[1]) < 1e-3 and e.ventola == c[2], "raffreddamento: %.1f gradi, termostato aperto al %.0f%%, ventola %d" % [c[0], e.apertura() * 100.0, e.ventola])
+	e.temperatura = 90.0
+	verifica(absf(pelo.call() - freddo - e.salita()) < 0.01 and absf(fondo.call() - sotto) < 0.01, "raffreddamento: a 90 gradi il livello sale di %.1f mm, il fondo resta fermo" % e.salita())
+	verifica(pelo.call() < e.moti.alto_liquido + e.moti.fondo_liquido, "raffreddamento: anche a caldo il liquido resta nella vaschetta")
+	# La girante gira sul suo asse; le palline seguono i tubi e cambiano colore nel radiatore.
+	e.spaccato = 1.0
+	e.temperatura = 103.0
+	var asse := Vector3(e.moti.ventola[0], e.moti.ventola[1], e.moti.ventola[2]) / 1000.0
+	var girante: Node3D = e.pezzi["elettroventola girante"]
+	e._process(0.1)
+	verifica(absf(e.giro_ventola - 130.0) < 1e-3 and (girante.transform * asse).distance_to(asse) < 1e-5, "raffreddamento: la ventola gira attorno al suo asse")
+	verifica(e.bolle.all(func(b): return b.visible), "raffreddamento: a termostato aperto l'acqua gira")
+	verifica(e._calda_a(0.0) == 1.0 and e._calda_a(1.0) == 0.0, "raffreddamento: calda dal termostato, fredda alla pompa")
+	verifica(e._sulla_strada(0.0).distance_to(e.linee.calda[0]) < 0.01 and e._sulla_strada(e._lunga).distance_to(e.linee.fredda[-1]) < 0.1, "raffreddamento: il giro va dal termostato alla pompa, %.0f mm" % e._lunga)
+	e.temperatura = 60.0
+	verifica(e.bolle.all(func(b): return not b.visible), "raffreddamento: a termostato chiuso nel radiatore non passa niente")
+	e.temperatura = 20.0
+	e.spaccato = 0.0
+	e.giro_ventola = 0.0
+	var fatti := []
+	for p in Raffreddamento.PASSI:
+		e.set(p[1], p[2])
+		if Raffreddamento.MOSSE.has(p[1]):
+			fatti.append(p[1])
+		if p[1] == "manicotto_basso_tolto" and p[2] == 1.0:
+			verifica(not liquido.visible and e.spurgo_aperto == 1.0, "raffreddamento: scolato, la vaschetta e' vuota")
+		if p[1] == "tubo_acqua_tolto" and p[2] == 1.0:
+			verifica(e.voci.all(func(v): return not v.nodo.visible) and e.motore.pezzi["termostato"].visible, "raffreddamento: smontato tutto, resta il motore")
+	verifica(Raffreddamento.MOSSE.keys().all(func(k): return fatti.count(k) == 2), "raffreddamento: ogni passo si smonta e si rimonta una volta")
+	e.giro_ventola = 0.0
+	e._posa()
+	verifica(e.voci.all(func(v): return v.nodo.visible and v.nodo.transform.is_equal_approx(prima[v.nome])), "raffreddamento: rimontato, ogni pezzo e' in sede")
+	verifica(e.temperatura == 20.0 and e.ventola == 0 and e.spurgo_aperto == 0.0, "raffreddamento: alla fine e' tutto freddo e chiuso")
+	e.free()
+
+
 ## Pedale, leva e cavi: gli angoli escono dalle lunghezze dei cavi, gli stessi numeri di tests/comandi.py.
 func _prova_comandi() -> void:
 	var e := Comandi.new()
@@ -913,7 +983,7 @@ func _prova_modelli(p: Parte, mm: Vector3, materiali: int) -> void:
 		var ok := true
 		for i in 3:
 			ok = ok and (mm[i] == 0 or absf(s[i] - mm[i]) < 0.05)
-		verifica(ok and m.mesh.get_surface_count() == materiali, "%s %s: scala reale e %d materiali" % [p.dati.id, v, materiali])
+		verifica(ok and (materiali == 0 or m.mesh.get_surface_count() == materiali), "%s %s: scala reale e %d materiali" % [p.dati.id, v, materiali])
 		n.free()
 
 

@@ -16,6 +16,7 @@ I pezzi nascono da script Blender in misure reali. Il gioco è in Godot 4.6.
 ![Frizione e cambio in trasparenza](docs/img/cambio_dentro.png)
 ![Alberi e forcelle](docs/img/cambio_alberi.png)
 ![Comandi del cambio](docs/img/comandi_insieme.png)
+![Raffreddamento a motore caldo](docs/img/raffreddamento_caldo.png)
 
 ## Provare il gioco
 

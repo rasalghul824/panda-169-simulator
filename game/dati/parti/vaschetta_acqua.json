@@ -1,0 +1,35 @@
+{
+  "id": "vaschetta_acqua",
+  "nome": "Vaschetta di espansione",
+  "gruppo": "raffreddamento",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": ["Ridex 397E0031", "Metzger 2140072"]},
+  "materiale": {"nome": "polipropilene", "densita_kg_m3": 910},
+  "quote": {
+    "lunghezza": {"valore": 186.0, "unita": "mm", "stato": "catalogo", "fonte": "vaschetta"},
+    "larghezza": {"valore": 146.0, "unita": "mm", "stato": "catalogo", "fonte": "vaschetta"},
+    "altezza": {"valore": 135.0, "unita": "mm", "stato": "catalogo", "fonte": "vaschetta", "nota": "Presa come ingombro con attacchi, senza tappo."},
+    "capacita": {"valore": 0.92, "unita": "l", "stato": "catalogo", "fonte": "vaschetta", "nota": "Un altro ricambio: 1,1."},
+    "spessore": {"valore": 2.5, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_bocchettone": {"valore": 19.0, "unita": "mm", "stato": "stimato", "nota": "Ricavato dal tubo da 18,5. Da misurare."},
+    "diametro_collo": {"valore": 40.0, "unita": "mm", "stato": "stimato", "nota": "Sotto il tappo da 50,5. Da misurare."},
+    "passo_filetto": {"valore": 4.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Buona", "modello": "res://modelli/vaschetta_acqua_nuova.glb"},
+    "crepata": {"etichetta": "Crepata", "modello": "res://modelli/vaschetta_acqua_crepata.glb"}
+  },
+  "ispezione": {
+    "invito": "Motore freddo, auto in piano: guarda il livello.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Livello tra MIN e MAX, liquido pulito. A caldo sale: è normale, l'acqua si dilata"},
+    "crepata": {"esito": 2, "testo": "Plastica ingiallita e crepa sul fianco: a caldo è in pressione, si apre. Si cambia insieme al tappo. Se il livello cala senza tracce fuori, sospetta la guarnizione della testata"}
+  },
+  "mostra": [["Lunghezza", "lunghezza"], ["Larghezza", "larghezza"], ["Altezza", "altezza"], ["Capacità", "capacita"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {
+    "vaschetta": "https://www.autoparti.it/fiat/panda-169/17628/10212/serbatoio-di-compensazione"
+  }
+}

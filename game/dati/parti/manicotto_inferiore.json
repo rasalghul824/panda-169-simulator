@@ -1,0 +1,31 @@
+{
+  "id": "manicotto_inferiore",
+  "nome": "Manicotto inferiore",
+  "gruppo": "raffreddamento",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": ["51779918"], "equivalenti": []},
+  "materiale": {"nome": "EPDM", "densita_kg_m3": 1200},
+  "quote": {
+    "lunghezza": {"valore": 250.0, "unita": "mm", "stato": "catalogo", "fonte": "manicotto", "nota": "Senza climatizzatore, fino al 11/2009. Altri: 235 o 243."},
+    "diametro_radiatore": {"valore": 34.0, "unita": "mm", "stato": "catalogo", "fonte": "manicotto", "nota": "Interno a riposo, da un altro ricambio dello stesso catalogo."},
+    "diametro_tubo": {"valore": 28.0, "unita": "mm", "stato": "catalogo", "fonte": "manicotto", "nota": "Come sopra."},
+    "spessore": {"valore": 4.4, "unita": "mm", "stato": "stimato", "nota": "Come il superiore. Da misurare."}
+  },
+  "varianti": {
+    "nuovo": {"etichetta": "Buono", "modello": "res://modelli/manicotto_inferiore_nuovo.glb"},
+    "crepato": {"etichetta": "Crepato", "modello": "res://modelli/manicotto_inferiore_crepato.glb"}
+  },
+  "ispezione": {
+    "invito": "Piegalo e guarda vicino alle fascette.",
+    "azione": "Ispeziona",
+    "nuovo": {"esito": 0, "testo": "Riporta l'acqua raffreddata verso la pompa. È il punto più basso: si stacca questo per scolare l'impianto"},
+    "crepato": {"esito": 2, "testo": "Crepe attorno alla fascetta: gomma cotta. A caldo l'impianto è in pressione, la crepa si apre e in pochi minuti resti senza acqua. Cambialo prima di partire"}
+  },
+  "mostra": [["Lunghezza", "lunghezza"], ["Lato radiatore", "diametro_radiatore"], ["Lato tubo", "diametro_tubo"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {
+    "manicotto": "https://www.autoparti.it/fiat/panda-169/26621/10200/flessibili-condotti-acqua-di-raffreddamento"
+  }
+}

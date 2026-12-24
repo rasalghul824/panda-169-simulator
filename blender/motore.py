@@ -410,6 +410,9 @@ RAMPA = P(SOTTO_TESTA + 94, 0, 84)
 CATALIZZATORE = P(0, -15, -150)
 AVVIAMENTO = P(25, 0, 132)
 VITI_POMPA_ACQUA = [(95 + 38.0 * math.cos(math.radians(a)), -72 + 38.0 * math.sin(math.radians(a))) for a in (-75, 45, 180)]
+# Attacchi del raffreddamento, in comune con blender/raffreddamento.py.
+BOCCA_CALDA, BOCCA_CALDA_VERSO, BOCCA_CALDA_LUNGA = P(SOTTO_TESTA + 32, -200, 30), P(-0.25, 0, -1).normalized(), 66.0   # termostato, verso il radiatore
+INGRESSO_POMPA, VITE_TUBO_ACQUA = P(86, 146, -120), P(86, 119, -120)       # faccia davanti del basamento
 CANDELA_VERSO = P(math.sin(math.radians(50)), 0, -math.cos(math.radians(50)))
 PORTO = SOTTO_TESTA + 36.0          # altezza dei condotti sulle facce della testa
 SCARICHI = [CILINDRI[i] - segno_asp(i) * SCARTO_VALVOLE for i in range(4)]
