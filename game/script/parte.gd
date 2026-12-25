@@ -23,7 +23,10 @@ func quota(nome: String) -> float:
 ## A sinistra si usa lo stesso modello, specchiato da chi lo monta. Fanno eccezione i pezzi con modello_sx.
 func modello(variante: String, sinistra := false) -> Node3D:
 	var v: Dictionary = dati.varianti[variante]
-	return (load(v.get("modello_sx", v.modello) if sinistra else v.modello) as PackedScene).instantiate()
+	var percorso: String = v.get("modello_sx", v.modello) if sinistra else v.modello
+	var n: Node3D = (load(percorso) as PackedScene).instantiate()
+	n.set_meta("pezzo", [dati.id, variante, percorso.get_file().get_basename()])  # serve a LibreriaMateriali
+	return n
 
 
 ## Vero se destra e sinistra sono diverse.

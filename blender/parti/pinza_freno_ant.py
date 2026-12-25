@@ -8,6 +8,8 @@ import math
 import sys
 from pathlib import Path
 
+from shapely.geometry import Polygon
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from comune import (arco, carica, chiudi, cilindro, come_fusione, curva, esporta, estruso, fondi, interseca,  # noqa: E402
                     materiale, normale_grana, posa, rettangolo, rifinisci, scena_vuota, sottrai, tornito,
@@ -28,7 +30,8 @@ def getto(q):
                               (76, gola - 0.5), (ri, gola - 0.5)], 256)
     posa(corpo, (0, -rw, 0))
     sagoma = [(-mezzo, 45), (-mezzo, 8, 1), (-37, -19, 1), (37, -19, 1), (mezzo, 8, 1), (mezzo, 45)]
-    interseca(corpo, estruso("sagoma", [p[:2] for p in sagoma], -40, zd + 10))
+    pianta = Polygon([p[:2] for p in sagoma]).buffer(-9, 32).buffer(9, 32)  # angoli raccordati, come nel getto vero
+    interseca(corpo, estruso("sagoma", list(pianta.exterior.coords)[:-1], -40, zd + 10))
 
     # Spalle che legano il ponte al cilindro.
     t = [math.radians(a) for a in range(-24, 25, 4)]
@@ -47,7 +50,7 @@ def getto(q):
     # Attacco del tubo e base dello spurgo.
     fondi(corpo, cilindro((-10, 6, -54), (-36, 6, -69), 9))
     fondi(corpo, cilindro((-24, 0, -58), (-24, 28.6, -58), 8))
-    come_fusione(corpo)
+    come_fusione(corpo, 0.8, 18, 30000)
     return corpo
 
 

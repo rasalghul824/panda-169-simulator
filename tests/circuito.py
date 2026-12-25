@@ -130,7 +130,7 @@ class Circuito:
 
     def puo_andare(self):
         """Il motore resta acceso se ha pompa, iniettori, bobina, centralina e segnale di giri."""
-        return self.ampere["N40"] > 3.0 and self.ampere["N70"] > 0.4 and self.ampere["A30"] > 1.5 and self.chiusi["M10r"] and not self.e["K46"].get("muto", False)
+        return self.ampere["N40"] > 3.0 and self.ampere["N70"] > 0.4 and self.ampere["A30"] > 1.5 and self.chiusi["M10r"] and not self.e["K46"].get("muto", False) and not self.e["CANc"].get("muto", False)
 
     def calcola(self):
         if self.comandi["chiave"] == 0:

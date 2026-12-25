@@ -121,6 +121,7 @@ func _esegui() -> void:
 	_prova_raffreddamento()
 	_prova_comandi()
 	load("res://test/prova_elettrico.gd").new().esegui(self)
+	load("res://test/prova_diagnosi.gd").new().esegui(self)
 	_prova_sterzo()
 	_prova_impianto_freni()
 	_prova_motore()
@@ -334,8 +335,54 @@ func _esegui() -> void:
 			visti[id] = visti.get(id, 0) + 1
 	verifica(visti.size() == visore.PEZZI.size() and visti.values().all(func(n): return n == 1), "ogni vista sta in un solo gruppo di pulsanti")
 
+	await _prova_materiali(visore)
 	print("Godot: %d prove, %d errori" % [prove, errori])
 	quit(1 if errori else 0)
+
+
+## Materiali realistici: nomi giusti, geometria intatta, altri gruppi non toccati, due livelli di grafica.
+func _prova_materiali(visore: Node) -> void:
+	var mancano := []
+	for id in LibreriaMateriali.PEZZI:
+		var p := Parte.carica(id)
+		for v in p.dati.varianti:
+			var m := _mesh(p.modello(v))
+			for i in m.mesh.get_surface_count():
+				if not LibreriaMateriali.PEZZI[id].has(m.mesh.surface_get_material(i).resource_name):
+					mancano.append([id, v, m.mesh.surface_get_material(i).resource_name])
+	verifica(mancano.is_empty(), "ogni materiale dei pezzi rifatti ha la sua ricetta %s" % [mancano])
+	for leggera in [false, true]:
+		visore.officina.leggera = leggera
+		_premi_vista(visore, "montati")
+		var f: FrenoAnteriore = visore.contenuto
+		var disco := _mesh(f.corpo)
+		var vestito := disco.get_surface_override_material(0) as ShaderMaterial
+		verifica(vestito != null and vestito.shader.resource_path.contains("leggera") == leggera, "disco vestito, grafica leggera: %s" % leggera)
+		verifica(disco.mesh.surface_get_material(0).resource_name == "ghisa_tornita", "il nome del materiale nel GLB resta quello")
+		verifica(vestito.get_shader_parameter("ruggine") == null, "il disco nuovo non ha ruggine")
+		verifica(_mesh(f.get_node("Montante")).get_surface_override_material(0) == null, "il montante non e' ancora stato rifatto")
+		verifica(visore.officina.visible and not visore.get_node("Luce").visible, "vista Davanti: luci dell'officina")
+		var a_terra: float = visore.officina.pavimento.position.y
+		f.a_terra = 0.0
+		await process_frame
+		await process_frame
+		verifica(absf(a_terra - visore.officina.pavimento.position.y - 0.1) < 0.001, "alzando l'auto il pavimento scende di 10 cm")
+		visore.mostra("usurati")
+		vestito = _mesh(visore.contenuto.corpo).get_surface_override_material(0)
+		verifica(vestito.get_shader_parameter("ruggine") > 0.5, "il disco usurato e' arrugginito")
+		_premi_vista(visore, "tamburo_post")
+		verifica(not visore.officina.visible and visore.get_node("Luce").visible, "gli altri gruppi tengono la luce di prima")
+	visore.officina.leggera = false
+	var alti := []
+	for g in visore.GRUPPI:  # anche la scelta del pezzo deve stare nello schermo
+		visore._apri_menu(true)
+		visore._mostra_gruppo(g)
+		await process_frame
+		var p := visore.get_node("UI/Pannello") as Control
+		if p.position.y + p.get_combined_minimum_size().y > 720.0 or p.get_combined_minimum_size().x > 420.0:
+			alti.append([g, p.get_combined_minimum_size()])
+	verifica(alti.is_empty(), "il menu dei pezzi sta nello schermo %s" % [alti])
+	visore._apri_menu(false)
 
 
 ## Tutto il testo deve stare nello schermo, in ogni vista, stato e passo.

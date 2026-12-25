@@ -4,7 +4,7 @@ config_version=5
 
 config/name="Panda 169 Simulator"
 run/main_scene="res://scene/visore.tscn"
-config/features=PackedStringArray("4.6", "GL Compatibility")
+config/features=PackedStringArray("4.6", "Forward Plus")
 
 [display]
 
@@ -19,6 +19,11 @@ pointing/emulate_mouse_from_touch=true
 
 [rendering]
 
-renderer/rendering_method="gl_compatibility"
-renderer/rendering_method.mobile="gl_compatibility"
+renderer/rendering_method="forward_plus"
+renderer/rendering_method.mobile="mobile"
+renderer/rendering_method.web="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+lights_and_shadows/positional_shadow/atlas_size=8192
+environment/ssao/quality=3
+environment/ssil/quality=3
 anti_aliasing/quality/msaa_3d=2

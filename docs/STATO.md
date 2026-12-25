@@ -2,6 +2,10 @@
 
 Aggiornato: 25 dicembre 2026
 
+## Grafica realistica: stile approvato, lavoro rimandato
+
+Il 25 dicembre 2026 l'utente ha approvato lo stile della prova (freno anteriore e ruota, ramo `grafica-realistica`, ora unito in `main`). Prima si completano le parti tecniche; **quando lo chiede, si rifa' l'estetica di ogni pezzo**. Regola in `CLAUDE.md`, metodo e piano in `docs/GRAFICA.md`.
+
 ## Decisioni prese
 
 - Auto: Fiat Panda (169) 1.2 8v. Gioco autonomo in Godot, non una mod di Wrench o CMS.
@@ -167,13 +171,13 @@ Scheda unica: `docs/parti/alimentazione.md`. In tutto 61 quote da verificare.
 | Componente | Stato |
 |---|---|
 | Batteria, morsetti, cavi grossi, centralina fusibili, 35 fusibili e 8 relè | Fatto: 11 schede |
-| Centraline, quadro, chiave, devioguida, luci, clacson, tergi, lavavetri, interruttori dei vetri, pulsantiera | Fatto: 13 schede |
+| Centraline, presa di diagnosi, quadro, chiave, devioguida, luci, clacson, tergi, lavavetri, interruttori dei vetri, pulsantiera | Fatto: 14 schede |
 | Sensori e interruttori | Fatto: 10 schede, avvitati in fori veri |
 | Sei cablaggi con 62 connettori | Fatto: 6 schede, percorsi calcolati senza contatti |
-| Vista "Elettrico" | Fatto: dieci circuiti da seguire, smontaggio, 26 passi |
-| Vista "Schema" | Fatto: schema calcolato, tester, dieci tavole (anche fendinebbia, alzacristalli, serrature), 28 guasti da trovare |
+| Vista "Elettrico" | Fatto: undici circuiti da seguire, smontaggio, 27 passi |
+| Vista "Schema" | Fatto: schema calcolato, tester, undici tavole (anche presa di diagnosi, fendinebbia, alzacristalli, serrature), 32 guasti da trovare |
 
-Scheda unica: `docs/parti/elettrico.md`. In tutto 108 quote da verificare. Pompa, valvola dei vapori e interruttore inerziale sono quelli del gruppo Benzina: i cavi arrivano li'.
+Scheda unica: `docs/parti/elettrico.md`. In tutto 112 quote da verificare. Pompa, valvola dei vapori e interruttore inerziale sono quelli del gruppo Benzina: i cavi arrivano li'.
 
 ## Gruppo 14: scocca anteriore e pianale
 
@@ -262,6 +266,16 @@ Scheda unica: `docs/parti/porte.md`. 56 quote da verificare. Cerniere, scontrini
 | Vista "Interni" | Fatto: 24 passi, si arriva alla pompa della benzina |
 
 Scheda unica: `docs/parti/interni.md`. 34 quote da verificare. Coppie dal manuale Fiat.
+
+## Gruppo 21: diagnosi completa
+
+| Componente | Stato |
+|---|---|
+| Presa di diagnosi e tavola "Presa" nello schema | Fatto: 1 scheda, 4 guasti elettrici nuovi |
+| Vista "Diagnosi" | Fatto: 90 guasti su tutta l'auto, 61 prove, strumento con valori ed errori, giro guidato |
+
+Scheda unica: `docs/parti/diagnosi.md`. Compressione, codici P e posto della presa da confermare.
+
 **Prossimo**: serratura del portellone, molle a gas e tergilunotto coi loro circuiti (N57, I33, E3021), poi le frecce.
 
 ## Lato
@@ -273,7 +287,7 @@ Codice pinza: Febi, Brembo e quasi tutti i rivenditori danno 77364842 a destra; 
 
 ## Gruppi successivi
 
-Portellone completo (serratura, molle, tergilunotto), frecce laterali e circuito delle frecce, retronebbia, airbag, radio, tappeto, cinture dietro, diagnosi completa.
+Portellone completo (serratura, molle, tergilunotto), frecce laterali e circuito delle frecce, retronebbia, airbag, radio, tappeto, cinture dietro. Ogni circuito o pezzo nuovo porta anche i suoi guasti in `game/dati/diagnosi.json`.
 
 ## Questioni aperte
 

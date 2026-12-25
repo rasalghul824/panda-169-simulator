@@ -18,6 +18,7 @@ from comune import (carica, chiudi, cilindro, come_fusione, esporta, estruso, fo
 
 ID = "supporto_pinza_ant"
 Z_DENTRO, Z_FUORI = -18.0, 27.0  # tra la bocca del cilindro e le dita, a pastiglie nuove
+RACCORDO = 4.0  # raggio degli spigoli in pianta: un getto non ha angoli vivi
 Z_DITA = 15.5  # oltre questa quota, a pezzi consumati, arrivano le dita della pinza
 
 
@@ -36,7 +37,7 @@ def spazzata(sagoma, perno, gradi=78):
 
 def intero(area):
     """Tiene solo il blocco principale, senza schegge."""
-    area = area.buffer(-0.6).buffer(0.6)
+    area = area.buffer(-RACCORDO, 32).buffer(RACCORDO, 32)
     return max(area.geoms, key=lambda g: g.area) if area.geom_type == "MultiPolygon" else area
 
 
@@ -93,7 +94,7 @@ def getto(q, s):
     corpo = pezzi[0]
     for i, p in enumerate(pezzi[1:]):
         fondi(corpo, p)
-    come_fusione(corpo, 0.8, 6, 9000)
+    come_fusione(corpo, 0.8, 16, 26000)
     return corpo
 
 

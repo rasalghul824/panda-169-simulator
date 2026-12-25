@@ -257,10 +257,14 @@ def sede_fusibile(nome):
     return M1.p(-52 + 15.0 * (i % 8), -28 - 22.0 * (i // 8), FACCIA_M1), (M1.v, fuori, M1.v.cross(fuori))
 
 
+# Presa di diagnosi R10, sotto la scatola dei fusibili della plancia: il manuale la mette in quella scatola, in basso sul montante sinistro.
+R10 = Terna(M1.p(0, -82.0, -2.0), M1.u, M1.v)     # w = avanti; chi guida la vede da -w
+
+
 def sedi():
     """[(nome, id, posizione, base, specchiato)]. base None = gia' in sede."""
     zero = V((0, 0, 0))
-    in_sede = ["batteria", "vaschetta_batteria", "morsetto_positivo", "morsetto_negativo", "cavo_positivo", "cavo_alternatore", "cavo_massa", "centralina_vano_motore", "centralina_motore", "body_computer", "quadro_strumenti",
+    in_sede = ["batteria", "vaschetta_batteria", "morsetto_positivo", "morsetto_negativo", "cavo_positivo", "cavo_alternatore", "cavo_massa", "centralina_vano_motore", "centralina_motore", "body_computer", "presa_diagnosi", "quadro_strumenti",
                "blocchetto_accensione", "devioguida", "sensore_temperatura", "sensore_pressione", "pressostato_olio", "sensore_detonazione", "sensore_farfalla", "attuatore_minimo", "interruttore_retromarcia", "interruttore_stop",
                "interruttore_freno_mano", "clacson", "motorino_tergicristallo", "pompa_lavavetri",
                "cablaggio_motore", "cablaggio_anteriore", "cablaggio_plancia", "cablaggio_posteriore",

@@ -43,7 +43,7 @@ light_energy = 0.45
 position = Vector3(0, 0, 0.44)
 fov = 45.0
 near = 0.005
-far = 10.0
+far = 60.0
 h_offset = -0.085
 
 [node name="UI" type="CanvasLayer" parent="."]
@@ -52,7 +52,7 @@ h_offset = -0.085
 offset_left = 24.0
 offset_top = 12.0
 offset_right = 404.0
-offset_bottom = 640.0
+offset_bottom = 40.0
 mouse_filter = 0
 
 [node name="Margine" type="MarginContainer" parent="UI/Pannello"]
@@ -89,6 +89,6 @@ theme_override_font_sizes/font_size = 17
 
 [node name="Esito" type="Label" parent="UI/Pannello/Margine/Colonna"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(320, 60)
+custom_minimum_size = Vector2(340, 60)
 theme_override_font_sizes/font_size = 16
 autowrap_mode = 3

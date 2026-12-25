@@ -1,6 +1,6 @@
 # Impianto elettrico
 
-Gruppi **Batteria**, **Elettrico**, **Sensori**; viste **Insieme > Elettrico** (tutta l'auto, 26 passi) e **Insieme > Schema** (schema calcolato, tester, 10 tavole, 28 guasti da trovare). In tutto 40 schede, 27 metri di fasci e cavi, 62 connettori, piu' i fili dentro le porte.
+Gruppi **Batteria**, **Elettrico**, **Sensori**; viste **Insieme > Elettrico** (tutta l'auto, 27 passi) e **Insieme > Schema** (schema calcolato, tester, 11 tavole, 32 guasti da trovare). In tutto 41 schede, 27 metri di fasci e cavi, 62 connettori, piu' i fili dentro le porte.
 
 Pompa benzina (N40), elettrovalvola dei vapori (L10) e interruttore inerziale (I50) sono nel gruppo Benzina; le sonde lambda (K17, K18) nel gruppo Motore.
 

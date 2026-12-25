@@ -27,7 +27,7 @@ func _circuito() -> void:
 	_ok(c.v("rd", "31") > 5.0 and c.luce("SD") < 0.1 and c.luce("PD") > 0.1, "massa del fanale ossidata, si accendono le luci sbagliate")
 	for g in Circuito.dati().guasti:
 		c = Circuito.new(g.id).comanda({"chiave": 1}).comanda({"chiave": 2})
-		_ok(c.acceso == not g.id in ["batteria_scarica", "morsetto_ossidato", "massa_motore", "fusibile_pompa", "inerziale", "rele_iniezione", "centralina_muta", "sensore_giri"], "guasto %s, motore %s" % [g.id, "acceso" if c.acceso else "fermo"])
+		_ok(c.acceso == not g.id in ["batteria_scarica", "morsetto_ossidato", "massa_motore", "fusibile_pompa", "inerziale", "rele_iniezione", "centralina_muta", "sensore_giri", "rete_can"], "guasto %s, motore %s" % [g.id, "acceso" if c.acceso else "fermo"])
 	c = Circuito.new().comanda({"chiave": 1, "luci": 1, "fendinebbia": 1, "vetro_guida": 1, "serrature": 1})
 	var su: float = c.ampere.N60
 	_ok(c.luce("F15") > 0.8 and c.luce("F16d") > 0.8 and su > 5.0 and c.ampere.N56 > 2.0, "fendinebbia, vetro e serrature")

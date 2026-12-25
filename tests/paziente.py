@@ -1,0 +1,403 @@
+"""L'auto intera da diagnosticare: gli stessi conti di game/script/paziente.gd, cambiarli insieme. Dati: game/dati/diagnosi.json.
+
+Un guasto cambia le condizioni del motore ('p'), il circuito elettrico ('circuito') o l'esito di una prova a mano ('esiti'). Strumento, spie e prove si calcolano da li'.
+"""
+import json
+from math import sqrt
+
+from circuito import Circuito
+from misure import GAME
+
+DATI = json.loads((GAME / "dati/diagnosi.json").read_text(encoding="utf-8"))
+MINIMO, ALTO = 820.0, 3000.0
+ARIA, PASSI, COLLETTORE = 8.0, 45.0, 360.0      # al minimo da sano: aria in kg/h, passi dell'attuatore, mbar
+PORTE = {"N50": "serratura guida", "N51": "serratura passeggero", "N55": "serratura dietro a sinistra", "N56": "serratura dietro a destra"}
+LIMITE, SOGLIA = 25.0, 18.0                     # correzione massima della miscela, e oltre quale si accende la spia (%)
+
+
+def virgola(x, cifre=1):
+    return f"{x:.{cifre}f}".replace(".", ",")
+
+
+class Paziente:
+    def __init__(self, guasto=""):
+        self.guasto = next((g for g in DATI["guasti"] if g["id"] == guasto), {})
+        self.p = {**DATI["sano"], **self.guasto.get("p", {})}
+        self.esiti = self.guasto.get("esiti", {})
+        self.circuito = Circuito(self.guasto.get("circuito"))
+        self.metti("fermo")
+
+    # --- stato dell'auto -------------------------------------------------------------------------------------------
+    def metti(self, stato, caldo=True):
+        """stato: fermo, mar, minimo, alto (3000 giri)."""
+        self.stato, self.caldo = stato, caldo
+        c = self.circuito
+        c.comanda(**{k: 0 for k in c.comandi})
+        self.gira = False
+        if stato != "fermo":
+            c.comanda(chiave=1)
+        if stato in ("minimo", "alto"):
+            c.comanda(chiave=2)
+            self.gira = c.gira or c.acceso
+            if c.acceso and not self._puo():
+                c.acceso = False
+            c.comanda(chiave=1)
+        self.acceso = c.acceso
+        c.comanda(strumento=1)
+        return self
+
+    def _puo(self):
+        return sum(self.p["compressione"]) / 4 > 6 and self.p["pressione"] > 1.5
+
+    def mancano(self):
+        """Cilindri che non scoppiano, da 1 a 4. Le candele consumate cedono solo sotto sforzo."""
+        return [i + 1 for i in range(4) if not self.p["scintilla"][i] or self.p["compressione"][i] < 5]
+
+    def temperatura(self):
+        return float(self.p["temperatura"]) if self.caldo else 20.0
+
+    def ohm(self):
+        if self.p["ohm_acqua"]:
+            return float(self.p["ohm_acqua"])
+        t = DATI["ohm_acqua"]
+        x = self.temperatura()
+        for (a, ra), (b, rb) in zip(t, t[1:]):
+            if x <= b:
+                return ra + (rb - ra) * (x - a) / (b - a)
+        return float(t[-1][1])
+
+    def letta(self):
+        """La temperatura che crede la centralina."""
+        t, r = DATI["ohm_acqua"], self.ohm()
+        for (a, ra), (b, rb) in zip(t, t[1:]):
+            if r >= rb:
+                return a + (b - a) * (ra - r) / (ra - rb)
+        return float(t[-1][0])
+
+    def motore(self):
+        """Aria, giri, pressione nel collettore e miscela. La centralina calcola la benzina dalla pressione che legge."""
+        p = self.p
+        buoni = 4 - len(self.mancano())
+        alto = self.stato == "alto"
+        vivi = [x for x in p["compressione"] if x >= 5]
+        media = sum(vivi) / max(len(vivi), 1)
+        serve = ARIA * 4.0 / max(buoni, 1) * 12.0 / media        # meno scoppi buoni, piu' aria per stare a 820 giri
+        passi = 5.0 / ARIA * PASSI if p["attuatore_bloccato"] else max(PASSI * (serve - p["aria"]) / ARIA, 0.0)
+        giri = ALTO if alto else MINIMO * (passi / PASSI * ARIA + p["aria"]) / serve
+        vero = (300.0 if alto else COLLETTORE * serve / ARIA) + 80.0 * p["denti"] + p["tappato"] * (1.0 if alto else 0.1)
+        letto = vero + p["map_piu"]
+        spinta = sqrt((p["pressione"] + 1.0 - vero / 1000.0) / (4.5 - vero / 1000.0))      # portata degli iniettori
+        ricca = spinta * letto / vero * (1.0 + (p["vapori"] + p["gocciola"]) * (0.2 if alto else 1.0))
+        ricca *= 1.0 - 0.06 * min(p["aria"] / serve, 1.0) * (0.3 if alto else 1.0)
+        if self.caldo and self.letta() < 40:
+            ricca *= 1.2
+        correzione = (1.0 / ricca - 1.0) * 100.0
+        if self.mancano():      # l'ossigeno non bruciato inganna la sonda: sembra magra
+            correzione += 20.0
+        if p["crepa"]:
+            correzione += 5.0 if alto else 14.0
+        sonda = p["sonda"] == "oscilla" and self.caldo and self.circuito.ampere["K17"] > 0.3
+        correzione = max(-LIMITE, min(LIMITE, correzione)) if sonda else 0.0
+        tempo = 3.2 * letto / COLLETTORE * (1.0 + correzione / 100.0) * (1.4 if self.letta() < 40 else 1.0)
+        return {"giri": giri, "passi": 150.0 if p["attuatore_bloccato"] else 120.0 if alto else passi, "collettore": letto, "correzione": correzione, "chiusa": sonda, "tempo": tempo}
+
+    # --- strumento di diagnosi -------------------------------------------------------------------------------------
+    def strumento(self):
+        return self.circuito.v("o1", "31") > 9
+
+    def dialoga(self):
+        c = self.circuito
+        return self.strumento() and c.comandi["chiave"] > 0 and c.chiusi["M10r"] and not c.e["CANc"].get("muto", False)
+
+    def parametri(self):
+        """{id: testo} dei parametri letti adesso; vuoto se lo strumento non dialoga col motore."""
+        if not self.dialoga():
+            return {}
+        c, p = self.circuito, self.p
+        out = {"giri": "0", "giri_avvio": "-", "batteria": virgola(c.v("30", "31")), "acqua": "%d" % round(self.letta()), "collettore": "%d" % round(1013 + p["map_piu"]), "farfalla": "0", "passi": "-", "anticipo": "-",
+               "iniezione": "-", "correzione": "-", "sonda_monte": "-", "sonda_valle": "-", "fase": "-"}
+        if self.stato in ("minimo", "alto"):
+            out["giri_avvio"] = "0" if c.e["K46"].get("muto", False) or not self.gira else "250"
+        if p["farfalla_salta"]:
+            out["farfalla"] = "0, poi salta aprendo piano"
+        if not self.acceso:
+            return out
+        m, alto = self.motore(), self.stato == "alto"
+        out["giri"] = "%d" % (round(m["giri"] / 10) * 10) + (", trema" if self.mancano() else "")
+        out["collettore"] = "%d" % round(m["collettore"])
+        if alto:
+            out["farfalla"] = "9, a salti" if p["farfalla_salta"] else "9"
+        out["passi"] = "%d" % round(m["passi"])
+        out["anticipo"] = "%d" % ((28 if alto else 8) - (6 if p["battito_muto"] else 0))
+        out["iniezione"] = virgola(m["tempo"])
+        out["correzione"] = "%+d" % round(m["correzione"]) if m["chiusa"] else "ferma: non corregge"
+        out["sonda_monte"] = "oscilla 0,1 - 0,8" if m["chiusa"] else "ferma a 0,45"
+        out["sonda_valle"] = "ferma a 0,45" if not self.caldo or c.ampere["K18"] < 0.3 else "oscilla come a monte" if p["valle"] == "oscilla" else "ferma a 0,65"
+        out["fase"] = "assente" if p["fase_muta"] else "presente"
+        return out
+
+    def codici(self):
+        """Errori della centralina motore, dopo aver provato ad avviare e un giro con l'auto calda."""
+        prima = (self.stato, self.caldo)
+        p, c, out = self.p, self.circuito, set()
+        self.metti("minimo")
+        if c.e["K46"].get("muto", False) and self.gira:
+            out.add("P0335")
+        if c.v("30", "31") < (12.9 if self.acceso else 10.5):
+            out.add("P0560")
+        if p["ohm_acqua"]:
+            out.add("P0115")
+        if self.acceso:
+            manca = self.mancano()
+            out |= {"P030%d" % i for i in manca}
+            if len(manca) > 1 or p["scintilla_debole"]:
+                out.add("P0300")
+            for i, k in (("K17", "P0135"), ("K18", "P0141"), ("L10", "P0443")):
+                if c.ampere[i] < 0.1:
+                    out.add(k)
+            for v, k in ((p["farfalla_salta"], "P0120"), (p["sonda"] != "oscilla", "P0130"), (p["battito_muto"], "P0325"), (p["fase_muta"], "P0340"), (p["valle"] == "oscilla", "P0420"), (p["attuatore_bloccato"], "P0505"), (abs(p["map_piu"]) > 60, "P0105")):
+                if v:
+                    out.add(k)
+            for s in ("minimo", "alto"):
+                self.metti(s)
+                x = self.motore()["correzione"]
+                if abs(x) > SOGLIA and not manca:
+                    out.add("P0171" if x > 0 else "P0172")
+        leggibili = self.metti("mar").dialoga()
+        self.metti(*prima)
+        return sorted(out) if leggibili else []
+
+    def altre_centraline(self):
+        """Quello che dicono ABS, servosterzo e body computer: solo descrizioni, senza codici inventati."""
+        prima = (self.stato, self.caldo)
+        self.metti("mar")
+        muta, motore, acceso = self.circuito.e["CANc"].get("muto", False), self.dialoga(), self.strumento()
+        self.metti(*prima)
+        if not acceso:
+            return []
+        out = []
+        if muta:
+            out.append("Body computer: nessuna risposta da motore e ABS")
+        elif not motore:
+            out.append("Body computer: nessuna risposta dal motore")
+        if self.p["abs"]:
+            out.append("ABS: segnale assente, %s" % self.p["abs"])
+        if self.p["sterzo"]:
+            out.append("Servosterzo: guasto interno del piantone")
+        return out
+
+    def spie(self):
+        """Le spie che restano accese dopo l'avviamento (o in MAR, se non parte)."""
+        prima = (self.stato, self.caldo)
+        errori = self.codici()
+        self.metti("minimo")
+        c, p, out = self.circuito, self.p, []
+        if self.acceso:
+            if c.luce("E50s") > 0.1:
+                out.append("batteria")
+            if self.mancano() or p["scintilla_debole"]:
+                out.append("motore, lampeggiante")
+            elif errori:
+                out.append("motore, fissa")
+            if p["olio"][0] < 0.4 or p["spia_olio"]:
+                out.append("olio")
+            if p["scalda"]:
+                out.append("temperatura")
+        elif c.e["CANc"].get("muto", False):
+            out.append("chiave")
+        elif c.v("e1", "31") > 6 and not c.chiusi["M10r"]:
+            out.append("motore spenta anche in MAR")
+        for v, n in ((p["abs"], "ABS"), (p["sterzo"], "servosterzo"), (p["livello_freni"], "freni")):
+            if v:
+                out.append(n)
+        self.metti(*prima)
+        return out
+
+    # --- prove -----------------------------------------------------------------------------------------------------
+    def prova(self, i):
+        """Il risultato di una prova, come lo si legge o lo si sente."""
+        if i in self.esiti:
+            return self.esiti[i]
+        d = next(x for x in DATI["prove"] if x["id"] == i)
+        if "sano" in d:
+            self.metti("minimo")
+            serve_acceso = i in ("strada", "fumo", "bolle", "manicotto", "pedale_tenuto", "pedale_servo", "sterzo_aiuto", "supporti", "contropressione", "scarico", "calore_ruote", "frizione_slitta", "frizione_rumore")
+            r = d["sano"] if self.acceso or not serve_acceso else "Non si può fare: il motore non parte"
+        else:
+            r = getattr(self, "_" + i)()
+        self.metti("fermo")
+        return r
+
+    def _avviamento(self):
+        self.metti("minimo")
+        if self.acceso:
+            return "Parte subito"
+        if self.gira:
+            return "Il motorino gira velocissimo, a vuoto. Non parte" if sum(self.p["compressione"]) < 8 else "Il motorino gira bene, non parte"
+        return "Il motorino non ce la fa: un clic, o un giro lentissimo"
+
+    def _minimo(self):
+        if not self.metti("minimo").acceso:
+            return "Non si può fare: il motore non parte"
+        m = self.motore()
+        giri = "%d giri" % (round(m["giri"] / 10) * 10)
+        if self.mancano():
+            return giri + ", trema: mancano dei colpi"
+        if self.p["attuatore_bloccato"]:
+            return giri + ", quasi si spegne"
+        if m["passi"] < 5:
+            return giri + ", alto e ballerino"
+        return giri + (", ruvido" if self.p["denti"] else ", appena mosso" if m["passi"] < 30 else ", regolare")
+
+    def _coda(self):
+        if not self.metti("minimo").acceso:
+            return "Non si può fare: il motore non parte"
+        va = self.circuito.comanda(motore_caldo=1).ampere["N12a"] > 3
+        if not va:
+            return "Sale oltre 105 °C, la ventola non parte"
+        return "La ventola parte, ma la temperatura sale ancora" if self.p["scalda"] else "La ventola parte a 95 °C e la temperatura scende"
+
+    def _batteria_riposo(self):
+        self.metti("fermo")
+        return virgola(self.circuito.v("30")) + " V"
+
+    def _batteria_avvio(self):
+        """Senza relè dell'iniezione il motore non parte: si misura con calma."""
+        self.metti("fermo")
+        c = self.circuito
+        r = c.e["T09"].get("r", 0.003)
+        c.e["T09"]["r"] = 1e9
+        c.comanda(chiave=2)
+        x = c.v("30")
+        c.e["T09"]["r"] = r
+        c.comanda(chiave=0)
+        return virgola(x) + " V"
+
+    def _ricarica(self):
+        if not self.metti("minimo").acceso:
+            return "Non si può fare: il motore non parte"
+        self.circuito.comanda(luci=2)
+        return virgola(self.circuito.v("30")) + " V"
+
+    def _massa_motore(self):
+        self.metti("fermo")
+        c = self.circuito.comanda(chiave=2)
+        x = abs(c.v("31M")) if c.comandi["chiave"] == 2 else 0.0      # partito subito: caduta trascurabile
+        return "Meno di 0,5 V" if x < 0.5 else virgola(x) + " V"
+
+    def _tutto(self):
+        self.metti("minimo")
+        return self.circuito.comanda(luci=2, freno=1, retro=1, ventola=4, lunotto=1, clacson=1, tergi=1, fendinebbia=1)
+
+    def _masse(self):
+        c = self._tutto()
+        out = [n for n, a, b in (("morsetto della batteria", "n1", "0"), ("riscaldamento (C16)", "31C", "31"), ("fanale destro", "rd", "31"), ("fanale sinistro", "rs", "31"), ("centralina motore", "31E", "31"), ("fendinebbia (C11)", "31A", "31"), ("piedi del passeggero (C20)", "31D", "31")) if abs(c.v(a, b)) > 0.3]
+        return "Caduta su: " + ", ".join(out) if out else "Tutte sotto 0,3 V"
+
+    def _fusibili(self):
+        self._servizi()
+        self.metti("minimo")
+        c = self.circuito
+        out = sorted(i for i, d in c.e.items() if d["tipo"] == "fusibile" and (i in c.bruciati or d.get("r", 0) >= 1e9))
+        return "Bruciato: " + ", ".join(out) if out else "Tutti interi"
+
+    def _rele(self):
+        self.metti("minimo")
+        c, out = self.circuito, set()
+        for k in ({"luci": 3, "clacson": 1, "motore_caldo": 1, "fendinebbia": 1}, {"motore_caldo": 2}):
+            c.comanda(**k)
+            out |= {i for i, d in c.e.items() if d["tipo"] == "rele" and i[0] == "T" and c.chiusi[i] and d.get("r", 0) >= 1e9}
+        return "Scatta ma non fa passare corrente: " + ", ".join(sorted(out)) if out else "Tutti chiudono"
+
+    def _giro_luci(self):
+        self.metti("mar")
+        c, male = self.circuito, []
+        for k, v, nomi in (("luci", 1, "PD PS PAD PAS"), ("luci", 2, "LDa LSa"), ("luci", 3, "LDb LSb"), ("freno", 1, "SD SS S3"), ("retro", 1, "RD")):
+            c.comanda(**{"luci": 0, "freno": 0, "retro": 0, k: v})
+            male += [c.e[i]["nome"].split(" (")[0].lower() for i in nomi.split() if c.luce(i) < 0.5]
+        c.comanda(luci=1, retro=0, fendinebbia=1)
+        male += [n for i, n in (("F15", "fendinebbia sinistro"), ("F16d", "fendinebbia destro")) if c.luce(i) < 0.5]
+        c.comanda(fendinebbia=0)
+        return "Spente o fioche: " + ", ".join(male) if male else "Tutte accese"
+
+    def _servizi(self):
+        self.metti("mar")
+        c, male = self.circuito, []
+        for k, v, i, soglia, nome in (("clacson", 1, "N30", 2, "clacson"), ("tergi", 1, "N15a", 2, "tergi lento"), ("tergi", 2, "N15b", 4, "tergi veloce"), ("lava", 1, "N22", 1, "lavavetri"), ("lunotto", 1, "LUN", 6, "lunotto"),
+                                      ("ventola", 1, "N85", 2, "ventola alla 1"), ("ventola", 2, "N85", 4, "ventola alla 2"), ("ventola", 3, "N85", 6, "ventola alla 3"), ("ventola", 4, "N85", 10, "ventola alla 4"),
+                                      ("vetro_guida", 1, "N60", 5, "vetro guida (alza)"), ("vetro_guida", 2, "N60", 5, "vetro guida (abbassa)"), ("vetro_pass", 1, "N61", 5, "vetro passeggero (alza)"), ("vetro_pass", 2, "N61", 5, "vetro passeggero (abbassa)"),
+                                      ("serrature", 1, "N50 N51 N55 N56", 2, "chiudi"), ("serrature", 2, "N50 N51 N55 N56", 2, "apri")):
+            c.comanda(**{k: v})
+            fermi = [x for x in i.split() if abs(c.ampere[x]) < soglia]
+            if fermi:       # delle quattro serrature dice quali, se non sono ferme tutte
+                male.append(nome if len(i.split()) == 1 else f"serrature ({nome})" if len(fermi) == 4 else ", ".join(f"{PORTE[x]} ({nome})" for x in fermi))
+            c.comanda(**{k: 0})
+        if c.v("o1", "31") < 9:
+            male.append("radio")
+        return male
+
+    def _giro_servizi(self):
+        male = self._servizi()
+        return "Non vanno: " + ", ".join(male) if male else "Tutto funziona"
+
+    def _pompa(self):
+        self.metti("mar")
+        return "Ronza circa 3 secondi, poi tace" if self.circuito.ampere["N40"] > 3 else "Silenzio"
+
+    def _inerziale(self):
+        return "Scattato" if self.circuito.e["I50"].get("r", 0) >= 1e9 else "Premuto, a posto"
+
+    def _scintilla(self):
+        c = self.metti("mar").circuito.comanda(chiave=2)
+        if not (c.gira or c.acceso):
+            return "Non si può fare: il motorino non gira"
+        if not c.ampere["A30"] > 1.5 or c.e["K46"].get("muto", False) or c.e["CANc"].get("muto", False):
+            return "Assente su tutti e quattro"
+        s = self.p["scintilla"]
+        return "Scocca su tutti e quattro" if all(s) else "Manca su: " + ", ".join(str(i + 1) for i in range(4) if not s[i])
+
+    def _bar(self, k):
+        return " - ".join(virgola(x) for x in self.p[k]) + " bar"
+
+    def _compressione(self):
+        self.metti("fermo")
+        self.circuito.comanda(chiave=2)
+        return self._bar("compressione") if self.circuito.gira or self.circuito.acceso else "Non si può fare: il motorino non gira"
+
+    def _compressione_olio(self):
+        return self._bar("compressione_olio") if "bar" in self._compressione() else "Non si può fare: il motorino non gira"
+
+    def _pressione_benzina(self):
+        self.metti("mar")
+        return virgola(self.p["pressione"] if self.circuito.ampere["N40"] > 3 else 0.0) + " bar"
+
+    def _tenuta_benzina(self):
+        self.metti("mar")
+        return "Cala di %s bar" % virgola(self.p["tenuta_benzina"]) if self.circuito.ampere["N40"] > 3 else "Non si può fare: la pompa non va"
+
+    def _attuatore(self):
+        if not self.metti("minimo").dialoga():
+            return "Non si può fare: lo strumento non dialoga"
+        if not self.acceso:
+            return "Non si può fare: il motore non parte"
+        return "I giri non cambiano" if self.p["attuatore_bloccato"] else "I giri salgono e scendono"
+
+    def _ohm_acqua(self):
+        self.metti("minimo")
+        self.caldo = self.acceso
+        return "%d ohm, motore a %d °C" % (round(self.ohm()), round(self.temperatura()))
+
+    def _pressione_olio(self):
+        if not self.metti("minimo").acceso:
+            return "Non si può fare: il motore non parte"
+        return "%s bar al minimo, %s a 4000 giri" % (virgola(self.p["olio"][0], 2), virgola(self.p["olio"][1]))
+
+    # --- tutto insieme ---------------------------------------------------------------------------------------------
+    def firma(self):
+        """Tutto quello che si puo' sapere di quest'auto."""
+        out = {"prova " + d["id"]: self.prova(d["id"]) for d in DATI["prove"]}
+        for s in ("mar", "minimo", "alto"):
+            out |= {f"{s} {k}": v for k, v in self.metti(s).parametri().items()}
+        out |= {"spie": ", ".join(self.spie()), "codici": ", ".join(self.codici()), "altre": ", ".join(self.altre_centraline()), "strumento": "acceso" if self.metti("mar").strumento() else "spento"}
+        self.metti("fermo")
+        return out

@@ -94,6 +94,7 @@
   {"nome": "centralina_vano_motore", "id": "centralina_vano_motore", "p": [0.0, 0.0, 0.0]},
   {"nome": "centralina_motore", "id": "centralina_motore", "p": [0.0, 0.0, 0.0]},
   {"nome": "body_computer", "id": "body_computer", "p": [0.0, 0.0, 0.0]},
+  {"nome": "presa_diagnosi", "id": "presa_diagnosi", "p": [0.0, 0.0, 0.0]},
   {"nome": "quadro_strumenti", "id": "quadro_strumenti", "p": [0.0, 0.0, 0.0]},
   {"nome": "blocchetto_accensione", "id": "blocchetto_accensione", "p": [0.0, 0.0, 0.0]},
   {"nome": "devioguida", "id": "devioguida", "p": [0.0, 0.0, 0.0]},
