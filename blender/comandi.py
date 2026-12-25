@@ -59,11 +59,11 @@ def _davanti(p, k):
 ATTACCO = {"frizione": GANCIO, "innesto": SFERA_BASSA, "selezione": SFERA_ALTA}
 ENTRATA = {k: _davanti(p, k) for k, p in ATTACCO.items()}
 
-# Punti intermedi delle guaine: trovati cercando curve da 75 mm che non toccano niente. L'ultimo numero e' il punto che si sposta per far tornare la lunghezza.
+# Punti intermedi delle guaine. I due delle marce rifatti con la leva 180 mm piu' indietro: stesse lunghezze di catalogo, almeno 15 mm da tutto. Trovati cercando curve da 75 mm che non toccano niente. L'ultimo numero e' il punto che si sposta per far tornare la lunghezza.
 _VIA = {
     "frizione": ([(0, 0, 45)], [(-322, -862, 203), (-507, -1069, 118)], [(0, 0, -60)], 3),
-    "innesto": ([(0, 0, 47.5)], [(-209.5, -907.7, 278.1), (37.9, -733.8, 288.2), (-144.2, -607.8, 183.8), (-251.2, -668.1, 256.5), (-251.2, -668.1, 380.8)], [(0, 0, -41.3)], 3),
-    "selezione": ([(0, 0, 41.8)], [(-222.1, -937.0, 273.9), (-112.7, -874.8, 285.5), (-144.8, -695.7, 133.1), (-346.7, -738.1, 270.8), (-346.7, -738.1, 368.4)], [(0, 0, -33.8)], 3),
+    "innesto": ([(0, 0, 47.5)], [(-215.5, -878.2, 251.9), (-75.8, -838.2, 249.0), (-101.2, -709.7, 169.1), (-251.2, -668.1, 256.5), (-251.2, -668.1, 390.0)], [(0, 0, -41.3)], 3),
+    "selezione": ([(0, 0, 41.8)], [(-212.8, -927.1, 265.6), (-173.0, -830.0, 296.0), (-214.8, -749.5, 227.2), (-346.7, -738.1, 255.0), (-346.7, -738.1, 380.0)], [(0, 0, -33.8)], 3),
 }
 
 

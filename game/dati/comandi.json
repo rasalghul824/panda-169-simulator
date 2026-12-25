@@ -44,12 +44,12 @@
   "innesto": [
    -260.0,
    -678.0,
-   640.0
+   834.0
   ],
   "selezione": [
    -346.0,
    -728.0,
-   675.0
+   869.0
   ]
  },
  "entrata": {
@@ -61,12 +61,12 @@
   "innesto": [
    -260.0,
    -678.0,
-   455.0
+   649.0
   ],
   "selezione": [
    -346.0,
    -728.0,
-   473.0
+   667.0
   ]
  },
  "perno_pedale": [
@@ -83,22 +83,22 @@
  "perno_leva": [
   -310.0,
   -678.0,
-  640.0
+  834.0
  ],
  "pomello": [
   -480.0,
   -678.0,
-  640.0
+  834.0
  ],
  "sfera_lato": [
   -310.0,
   -728.0,
-  640.0
+  834.0
  ],
  "perno_squadretta": [
   -310.0,
   -728.0,
-  675.0
+  869.0
  ]
 },
 "sedi": [
@@ -109,8 +109,8 @@
   {"nome": "cavo_selezione", "id": "cavo_selezione", "p": [0.0, 0.0, 0.0]},
   {"nome": "leva_cambio", "id": "leva_cambio", "p": [0.0, 0.0, 0.0]},
   {"nome": "molletta_cavo innesto cambio", "id": "molletta_cavo", "p": [-266.0, -877.0, 137.9], "base": [[0.0, -1.0, 0.0], [0.0, 0.0, 1.0], [-1.0, 0.0, 0.0]]},
-  {"nome": "molletta_cavo innesto leva", "id": "molletta_cavo", "p": [-260.0, -678.0, 447.1], "base": [[0.0, 1.0, -0.0], [-0.0, -0.0, -1.0], [-1.0, 0.0, 0.0]]},
+  {"nome": "molletta_cavo innesto leva", "id": "molletta_cavo", "p": [-260.0, -678.0, 641.1], "base": [[0.0, 1.0, -0.0], [-0.0, -0.0, -1.0], [-1.0, 0.0, 0.0]]},
   {"nome": "molletta_cavo selezione cambio", "id": "molletta_cavo", "p": [-267.0, -916.0, 137.9], "base": [[0.0, -1.0, 0.0], [0.0, 0.0, 1.0], [-1.0, 0.0, 0.0]]},
-  {"nome": "molletta_cavo selezione leva", "id": "molletta_cavo", "p": [-346.0, -728.0, 465.1], "base": [[0.0, 1.0, -0.0], [-0.0, -0.0, -1.0], [-1.0, 0.0, 0.0]]}
+  {"nome": "molletta_cavo selezione leva", "id": "molletta_cavo", "p": [-346.0, -728.0, 659.1], "base": [[0.0, 1.0, -0.0], [-0.0, -0.0, -1.0], [-1.0, 0.0, 0.0]]}
 ]
 }

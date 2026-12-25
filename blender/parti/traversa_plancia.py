@@ -1,13 +1,14 @@
 """Traversa della plancia: tubo da montante a montante con le staffe di piantone, riscaldatore, body computer e rivestimento. In sede. Sagoma ipotizzata."""
+import math
 import sys
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
-from plancia import A, ATTACCHI, DADI_PIANTONE, DX, FLANGIA, GIOCO, IND, L_FORI, LATO, M1, PIANTONE, R_TUBO, SOPRA, SPORGE_PRIGIONIERO, SU, SU_ATTACCHI, SU_CIELO, S_ALTO, S_FLANGIA, S_PIEDE, S_PL, S_STAFFA, SX, TRAVERSA, TUBO, VITE_FIANCO, VITI_BODY, VITI_CIELO, VITI_MONTANTE, VITI_PIANTONE, VITI_RISCALDATORE, Y_BRACCI, Y_FIANCO, Y_FLANGIA, _l, asta, dado_saldato, filettato, finito, fondi, foro, genera, giro, meno, piastra, profilo, quote, scatola, specchio, sul_piantone  # noqa: E402
+from plancia import A, ATTACCHI, DADI_PIANTONE, DX, FLANGIA, GIOCO, IND, L_FORI, LATO, M, M1, PIANTONE, R_TUBO, SOPRA, SPORGE_PRIGIONIERO, SU, SU_ATTACCHI, S_ALTO, S_FLANGIA, S_PIEDE, S_PL, S_STAFFA, SX, TRAVERSA, TUBO, VITE_FIANCO, VITI_BODY, VITI_CIELO, VITI_MONTANTE, VITI_PIANTONE, VITI_RISCALDATORE, Y_BRACCI, Y_FIANCO, Y_FLANGIA, Y_MONTANTINI, Z_ORECCHIE, _l, asta, dado_saldato, filettato, finito, fondi, foro, genera, giro, meno, piastra, profilo, quote, scatola, specchio, sul_piantone  # noqa: E402
 from minuteria import gambo  # noqa: E402
 
 ID = "traversa_plancia"
-BRACCIO = [(520.0, 600.0), (428.0, 734.0), (436.0, 742.0), (456.0, 758.0), (500.0, 690.0), (560.0, 640.0)]     # z, su: poi segue il piede
+BRACCIO = [(632.0, 612.0), (512.0, 614.0), (490.0, 627.0), (428.0, 734.0), (436.0, 742.0), (456.0, 758.0), (482.0, 690.0), (514.0, 639.0), (632.0, 636.0)]     # z, su: scende, passa tra il motore del piantone e il condotto della bocchetta, poi segue il piede
 
 
 def crea(variante="buona"):
@@ -50,14 +51,15 @@ def crea(variante="buona"):
         fondi(o, scatola(-p.x - 12, -p.x + 38, p.y - 6.8, p.y + 6.8, zf - S_STAFFA, zf, 0.3))
         fondi(o, dado_saldato(p, IND, "vite_plancia", 4.0 + 2 * GIOCO + S_STAFFA))
         filetti.append(filettato(p, IND, "vite_plancia"))
-    # Rivestimento: due montantini in alto e un'orecchia per fianco.
-    for p in VITI_CIELO:
-        a = SU_CIELO - S_PL - GIOCO
-        fondi(o, scatola(su - 1.5, su + 1.5, p.y - 11, p.y + 11, z + 15, 540.0, 0.3))
-        fondi(o, scatola(su - 1.4, a, p.y - 11, p.y + 11, 537.2, 539.9, 0.3))
-        fondi(o, scatola(a - S_STAFFA, a, p.y - 10.8, p.y + 10.8, p.z - 9, 539.7, 0.3))
-        fondi(o, dado_saldato(p, SU, "vite_plancia", S_PL + 2 * GIOCO + S_STAFFA))
-        filetti.append(filettato(p, SU, "vite_plancia"))
+    # Rivestimento: due mensole che corrono ai lati della radio e un'orecchia per fianco.
+    for p, ym in zip(VITI_CIELO, Y_MONTANTINI):
+        a = Z_ORECCHIE - S_PL - GIOCO
+        fondi(o, scatola(su - 1.5, su + 1.5, ym - 8, ym + 8, z + 15, a, 0.3))
+        v = math.copysign(1.0, ym - M)
+        fondi(o, scatola(su - 1.4, su + 48.0, *sorted((ym + v * 7.8, M + v * 106.0)), a - S_STAFFA, a - 0.1, 0.3))
+        fondi(o, scatola(su + 15.0, su + 47.8, *sorted((M + v * 108.0, p.y - v * 9.0)), a - S_STAFFA + 0.05, a - 0.15, 0.2))     # sopra la radio
+        fondi(o, dado_saldato(p, IND, "vite_plancia", S_PL + 2 * GIOCO + S_STAFFA))
+        filetti.append(filettato(p, IND, "vite_plancia"))
     for p, v in ((VITE_FIANCO, 1), (specchio(VITE_FIANCO), -1)):
         faccia = p.y - v * (2 * GIOCO + S_PL)
         fondi(o, scatola(su - 8, su + 26, *sorted((faccia, faccia - v * S_STAFFA)), z + 8, p.z + 11, 0.3))

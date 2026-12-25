@@ -2,7 +2,7 @@
 
 importer="3d_texture"
 type="CompressedTexture3D"
-uid="uid://w0mpy3ayb3yk"
+uid="uid://bd28h8bxa6wm3"
 path="res://.godot/imported/leva_cambio_nuova.png-9113c0c143a46f0f67c732608234d2c7.ctex3d"
 metadata={
 "vram_texture": false
@@ -25,4 +25,4 @@ compress/channel_pack=1
 mipmaps/generate=false
 mipmaps/limit=-1
 slices/horizontal=7
-slices/vertical=11
+slices/vertical=12

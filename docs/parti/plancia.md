@@ -11,11 +11,11 @@ Gruppo **Plancia**; vista **Insieme > Plancia**: 14 schede, 32 pezzi montati, 33
 
 | Pezzo | Quantita' | Quote da catalogo | Da verificare |
 |---|---|---|---|
-| Plancia (rivestimento) | 1 | nessuna (OE 46834396, 735320567) | 3 su 3 |
+| Plancia (rivestimento) | 1 | nessuna (OE 46834396, 735320567); da foto profondita' 325 e sporgenza 40 | 3 su 5 |
 | Cornice del quadro | 1 | nessuna | 2 su 2 |
 | Cassetto | 1 | nessuna | 2 su 2 |
-| Vano centrale superiore | 1 | nessuna | 2 su 2 |
-| Bocchetta dell'aria | 4 | nessuna | 2 su 2 |
+| Vano centrale con sede radio | 1 | radio DIN 182 x 53 (ISO 7736); da foto 208 x 124 | 1 su 4 |
+| Bocchetta dell'aria | 4 | da foto diametro 76 | 1 su 2 |
 | Condotto centrale | 1 | nessuna | 2 su 2 |
 | Condotto laterale | 2 | nessuna | 2 su 2 |
 | Condotto del parabrezza | 1 | nessuna | 2 su 2 |
@@ -26,7 +26,30 @@ Gruppo **Plancia**; vista **Insieme > Plancia**: 14 schede, 32 pezzi montati, 33
 | Dado del piantone | 2 | nessuna | 4 su 4 |
 | Vite della plancia | 8 | nessuna | 6 su 6 |
 
-In tutto 42 quote, **tutte da verificare**: online non c'e' nessuna misura di questi pezzi. Le forme sono quelle che stanno nello spazio lasciato da riscaldatore, piantone, quadro e volante.
+In tutto 46 quote, 40 da verificare. Profondita', consolle, radio, bocchette e pulsanti vengono da foto misurate; le altre forme sono quelle che stanno nello spazio lasciato da riscaldatore, piantone e quadro.
+
+## La profondita': com'e' stata misurata
+
+Il modello aveva 5 cm dietro i comandi e una radio non ci stava. Due errori insieme:
+
+- **La radio non sta li'.** I disegni Fiat 7040A78 e 7040A72 la mettono in cima alla consolle, sotto un portadocumenti; bocchette centrali, pulsanti, comandi e leva del cambio vengono sotto.
+- **La plancia era troppo corta.** Tre foto dello stesso ricambio usato (735320567, il codice si legge sul pezzo), 44 punti presi a mano e risolti insieme: posizioni delle tre fotocamere, focale e punti nello spazio. Errore medio 0,8 pixel. La scala viene dall'apertura della radio, che e' normata.
+
+| Misura (mm) | Foto | Modello prima | Modello ora |
+|---|---|---|---|
+| Feritoie del parabrezza - faccia della radio, in mezzeria | 325 +-20 | 180 | 308 |
+| Radio piu' vicina ai sedili delle bocchette laterali | 34-49 | 0 | 40 |
+| Bocchette centrali, distanza dal centro auto | 94 | 62 | 94 |
+| Bocchette laterali, distanza dal centro auto | 538 | 590 | 538 |
+| Bocchette centrali sotto la radio | 97 | sopra | 97 |
+| Cornice del vano radio | 208 x 124 | - | 208 x 124 |
+| Mostrina dei pulsanti | 92 x 42 | 144 x 28 | 92 x 42 |
+| Diametro della bocchetta | 74-79 | 90 | 76 |
+| Larghezza tra gli spigoli laterali | 1235 +-30 | 1360 | 1360, **da cambiare solo dopo averla misurata** |
+
+Le foto non sono nella repo. La scala dipende da un solo dato, l'apertura DIN: se quella sul pezzo fosse 188 invece di 185, tutto crescerebbe dell'1,6%.
+Il volante e' stato spostato con lo stesso criterio: il disegno quotato Fiat (2751165) lo mostra di lato, mozzo 807 mm dietro l'asse anteriore. Qui 805, piantone a 33 gradi invece dei 25 del disegno.
+**Controprova**: portando la leva del cambio davanti alla nuova consolle, i cavi marce tornano della loro lunghezza di catalogo con percorsi piu' dritti e 18 mm d'aria invece di 3.
 
 ## Dalle fonti
 
@@ -38,11 +61,15 @@ In tutto 42 quote, **tutte da verificare**: online non c'e' nessuna misura di qu
 
 ## Ipotesi
 
-- **Numero e posto di tutte le viti**: quattro per la plancia (due sotto il vano, due nei fianchi), due per montante, due per il riscaldatore, due e due per il piantone.
+- **Numero e posto di tutte le viti**: quattro per la plancia (due dietro il vano della radio, due nei fianchi; il disegno 2047151 ne mostra nove, piu' due da sotto), due per montante, due per il riscaldatore, due e due per il piantone.
 - Ohm della resistenza (0,45 + 0,75 + 1,5) e della ventola (0,8, dai 180 W di un ricambio), e il fusibile F08 prima di T08: come sulla Doblo.
 - Il selettore H80 sta dietro i comandi; la massa C16 vicino alla paratia, a destra.
-- **La radio non ci sta**: dietro i comandi il riscaldatore lascia 5 cm, una radio ne chiede 16. Scatola del riscaldatore, posizione in avanti o profondita' della plancia sono quindi sbagliate di parecchio: misurare la distanza tra paratia e faccia della plancia.
-- Il condotto dei piedi e' schiacciato per passare tra scatola e pomello in terza: stessa causa.
+- La scatola del riscaldatore e' profonda 215 mm; quella vera, in foto con la spugna come riferimento, circa 450. E' rimasta com'era: dietro la consolle ora c'e' posto per rifarla.
+- Il condotto dei piedi e' ancora schiacciato contro la scatola, ma ora la leva e' lontana: si puo' allargare.
+
+## Pezzi di altri gruppi spostati con la plancia
+
+Volante, piantone e albero dello sterzo (la centralina del servosterzo ora sta sotto il tubo), blocchetto, leve, quadro, pulsanti, interruttori dei vetri (in fondo alla consolle, come in foto), comandi del riscaldamento, leva del cambio coi due cavi, mobiletto, foro dello sterzo nella paratia, quattro cablaggi.
 
 ## Pezzi di altri gruppi cambiati
 
@@ -69,8 +96,10 @@ Solidi chiusi, viti in presa e che stringono davvero, **nessun contatto con tutt
 
 ## Da verificare sull'auto
 
-- Distanza tra paratia e faccia della plancia; larghezza tra i montanti.
-- Bocchette: tonde? diametro?
+- **Dalle feritoie del parabrezza alla faccia della radio** (metro): qui 308, dalle foto 325.
+- Larghezza della plancia tra i due spigoli, a porte aperte.
+- Distanza tra pomello in folle e manopole.
+- Diametro delle bocchette (qui 76).
 - Quante viti e dove, e che chiave.
 - Piantone: quanti dadi davanti, quante viti dietro.
 
@@ -80,7 +109,11 @@ Airbag, radio, pulsanti, mostrina del cambio, rivestimento del piantone, gambe d
 
 ## Fonti
 
-- http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753179 (plancia), 2753192 e 2753193 (traversa)
+- http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753179 (plancia), 2753192 e 2753193 (traversa), 2753190 (vano centrale), 2753191 (radio)
+- http://4cardata.info/elearn/169/2/2009000/2000901/2001392/2751165 (dimensioni, con la sagoma del volante)
+- https://www.autoricambiservice.com/rivestimento-plastiche-abitacolo/cruscotto/735320567-cruscotto-fiat-panda-van-1-2-b-44kw-5m-5p-2006-ricambio-usato_639722 (le foto misurate)
+- https://www.maresiaparts.nl/en/fiat-panda-heater-housing-21871375 (riscaldatore intero, di lato)
+- https://www.iso.org/standard/14574.html (vano radio DIN)
 - https://aftersales.fiat.com/eLumData/IT/00/169_PANDA/00_169_PANDA_603.81.058_IT_01_03.06_L_LG/00_169_PANDA_603.81.058_IT_01_03.06_L_LG.pdf
 - https://portal-diagnostov.com/7475363-fiat-panda-1-2-8v-heater-wiring-diagram-location-components-operationa
 - https://www.fiatforum.com/threads/how-to-change-heater-control-resistor.504216

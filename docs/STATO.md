@@ -231,7 +231,7 @@ Scheda unica: `docs/parti/aria.md`. In tutto 57 quote da verificare. Filtro e ra
 | Circuito della ventola nella vista "Schema" | Fatto: F08, T08, ventola, resistenza, selettore, massa; 4 guasti |
 | Vista "Plancia" | Fatto: aria in trasparenza, cassetto, bocchette; 33 passi |
 
-Scheda unica: `docs/parti/plancia.md`. In tutto 42 quote, tutte da verificare: online nessuna misura.
+Scheda unica: `docs/parti/plancia.md`. In tutto 46 quote, 40 da verificare; profondita', consolle, radio e bocchette da foto misurate.
 
 ## Gruppo 18: scocca dell'abitacolo
 
@@ -322,7 +322,7 @@ Guarnizioni delle porte, soglie, cilindretti, tamponi del portellone, airbag, ra
   - **Viti del paraurti in alto**: 3, sotto la griglia, secondo una guida per la 2003-2012 (remont-bampera.com); anche nel disegno Fiat se ne vedono 3. Nel modello sono 4. La stessa guida ne conta 4 sotto, il disegno Fiat 6.
   - **Secondo tubo della paratia**: va a un tubo di ferro che passa dietro il collettore di scarico e si infila accanto alla pompa dell'acqua (fiatforum.com, discussioni 441740 e 511132). **Una** vite da 10, non due: "10" era la chiave. Modellato cosi'.
 - **Ritorno del riscaldamento: rifatto a meta'**. Il tubo di ferro ha la forma vista in foto (pompa, ramo del radiatore, ramo sottile dietro lo scarico fino al cambio) e pesa 359 g contro 360. La gomma e' scesa da 1036 a 735 mm: e' la piu' corta possibile con paratia e tubi dove sono ora. Il ricambio 46806285 e' lungo 265 mm (catalogo): o i tubi del riscaldamento entrano molto di piu' nel vano, o quel pezzo e' un altro tratto. Da misurare: lunghezza dei due manicotti alla paratia e distanza tra paratia e motore. Elenco in `docs/parti/aria.md`.
-- **Profondita' della plancia**: dietro i comandi ci sono 5 cm, una radio ne chiede 16. Riscaldatore troppo indietro o plancia troppo avanti: misurare la distanza tra paratia e faccia della plancia.
+- **Profondita' della plancia: risolta con foto misurate** (`docs/parti/plancia.md`). La radio sta in cima alla consolle, non dietro i comandi; dietro la sua faccia ora ci sono 190 mm liberi. Da confermare sull'auto: dalle feritoie del parabrezza alla faccia della radio (qui 308, foto 325) e larghezza tra gli spigoli (qui 1360, foto 1235). Il riscaldatore vero e' profondo circa 450 mm, qui 215.
 - **Serbatoio**: forma e misure ricavate da capacita', altezza della pompa e spazio libero, nessuna misura di catalogo. Fotografarlo da sotto. Percorsi, bocchettone e filtro a carboni stimati: elenco in `docs/parti/alimentazione.md`.
 - **Tubo freno posteriore destro**: spostato davanti al serbatoio, prima lo attraversava. Percorso da controllare.
 - **Scarico e serbatoio**: lo scarico passa sotto e risale in un incavo del serbatoio, a 12 mm. Spostando uno va controllato l'altro (`test_scarico` in `tests/test_alimentazione.py`).

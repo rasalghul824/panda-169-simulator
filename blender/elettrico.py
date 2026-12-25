@@ -129,7 +129,7 @@ POLO_N = BATTERIA.p(-QB["lunghezza"] / 2 + 24, QB["larghezza"] / 2 - 30, -QB["al
 B1 = Terna(V((-405.0, -855.0, -257.0)), DX, AVANTI)            # w = su; scatola fusibili davanti alla batteria
 M10 = Terna(V((-400.0, -455.0, 262.0)), SX, SU)                # w = avanti (contro la paratia)
 M1 = Terna(V((-400.0, -1250.0, 400.0)), SX, SU)                # w = avanti
-E50 = Terna(V((-770.0, -988.0, 560.0)), SX, SU)                # w = avanti
+E50 = Terna(V((-770.0, -988.0, 618.0)), SX, SU)                # w = avanti
 PIANTONE = (punto("volante") - punto("piantone_basso")).normalized()
 _lato = PIANTONE.cross(SU).normalized()
 LATO = _lato if _lato.y > 0 else -_lato
@@ -158,13 +158,13 @@ F31 = Terna(V((-790.0, 20.0, 2740.0)), DX, SU)                 # w = indietro; i
 N30 = Terna(V((-240.0, -1130.0, -520.0)), SX, SU)
 N15 = Terna(V((-700.0, -560.0, 250.0)), SX, SU)
 N22 = Terna(V((-90.0, 5.0, -500.0)), DX, DIETRO)
-# Comandi sulla faccia della plancia: w = verso chi guida, v segue la pendenza della faccia (PELLE in blender/plancia.py).
-H42 = Terna(V((-565.0, -811.0, 610.9)), DX, V((-120.0, 0, 4.0)))      # alzacristallo di chi guida; H43, del passeggero, e' lo specchio
-H43 = Terna(V((-565.0, 2 * MEZZERIA + 811.0, 610.9)), DX, V((-120.0, 0, 4.0)))
+# Comandi sulla faccia della plancia: w = verso chi guida. Tutti sulla consolle centrale (CONSOLLE in blender/plancia.py), posti misurati in foto.
+H42 = Terna(V((-484.0, MEZZERIA - 93.0, 745.0)), DX, SU)      # alzacristallo di chi guida, in fondo alla consolle; H43, del passeggero, e' lo specchio
+H43 = Terna(V((-484.0, MEZZERIA + 93.0, 745.0)), DX, SU)
 F21 = Terna(V((-520.0, 109.55, 275.0)), DIETRO, SU)           # w = verso il motore; freccia laterale destra, sulla pelle del parafango (`fianco` in blender/carrozzeria.py)
 F31_FRECCIA = 31.0                                              # altezza della freccia nel fanale, dal suo centro
 F11_FRECCIA = Terna(V((-568.0, 20.0, -468.0)), DX, SU)       # w = indietro; freccia davanti, dietro lo schermo arancione del faro
-H90 = Terna(V((-618.0, MEZZERIA, 618.75)), DX, V((-40.0, 0, 15.0)))    # mostrina dei pulsanti
+H90 = Terna(V((-649.0, MEZZERIA, 733.0)), DX, SU)               # mostrina dei pulsanti, tra le due bocchette centrali
 # Luci interne. G10: sotto il cielo, w = giu'. G40: sul fianco sinistro del bagagliaio, w = verso il centro (superfici in blender/superfici.py).
 G10 = Terna(V((-1258.2, MEZZERIA, 1040.0)), DX, V((-0.0938, 0, 1.0)))
 G40 = Terna(V((-660.0, -1380.4, 2470.0)), SU, V((0, 0.05, 1.0)))
@@ -182,7 +182,7 @@ PORTE = {
     "A10 D": (V((-66.0, -430.2, -331.0)), SX, 2, DIETRO, GIU),
     "A20 50": (V((-167.0, -595.8, 3.5)), DX, 1, None, None),
     "M50": (V((-316.0, -1136.3, -129.0)), SX, 26, SU, None),
-    "M86": (V((-536.0, -918.3, 550.0)), DX, 8, DIETRO, None),
+    "M86": (H1.o + PIANTONE * (328.3 - 375.0) + LATO * 58.96 - PIANTONE.cross(LATO) * 49.35, LATO, 8, PIANTONE, None),
     "K70 dx": (V((-352.7, -234.4, 109.0)), V((-0.3, -0.95, 0)), 2, DIETRO, None),
     "K70 sx": (V((-352.0, 2 * MEZZERIA + 234.4, 109.0)), V((-0.3, 0.95, 0)), 2, DIETRO, None),
     # Pezzi dell'alimentazione: pompa, valvola dei vapori, interruttore inerziale.
@@ -198,7 +198,7 @@ PORTE = {
     "M1 C": (M1.p(24, 10, 26.2), AVANTI, 26, SU, None),
     "E50": (E50.p(0, -10, 34.2), AVANTI, 12, DX, None),
     "H1": (H1.p(-14, 78.2, 0), LATO, 6, PIANTONE, None),
-    "H5": (H5.p(0, 38.2, -4), H5.v, 12, LATO, None),
+    "H5": (H5.p(0, -38.2, -4), -H5.v, 12, LATO, None),
     "K36": (K36.o + K36_VERSO * 40.2, K36_VERSO, 2, DX, None),
     "K43": (K43.p(22.2, 0, 13), DX, 4, DIETRO, None),
     "K56": (K56.p(-30.2, 0, 11), GIU, 3, DX, None),
@@ -220,7 +220,7 @@ PORTE = {
     # Ventola dell'abitacolo, sua resistenza e selettore sui comandi (blender/aria.py).
     "N85": (V((-646.0, -388.95, 445.0)), DX, 2, DIETRO, None),
     "O30": (V((-432.0, -392.95, 398.0)), DX, 4, SU, None),
-    "H80": (V((-511.8, -608.0, 592.0)), GIU, 5, DX, None),
+    "H80": (V((-511.8, -608.0, 725.0)), GIU, 5, DX, None),
     # Fendinebbia: la presa sporge dietro il faretto (blender/parti/fendinebbia.py).
     "F16": (V((-49.0, -220.0, -609.6)), DIETRO, 2, DX, None),
     "B1 Z": (B1.p(16, 0, -14.2), GIU, 4, DIETRO, None),
@@ -228,7 +228,7 @@ PORTE = {
     "M1 M": (M1.p(-12, 10, 26.2), AVANTI, 26, SU, None),
     "H42": (H42.p(0, 0, -17.2), -H42.w, 4, SU, GIU),
     "H43": (H43.p(0, 0, -17.2), -H43.w, 4, SU, GIU),
-    "H90": (H90.p(-80.2, 0, -14), SX, 4, SU, None),
+    "H90": (H90.p(0, -29.2, -13), GIU, 4, DX, AVANTI),
     "D31": (V((-75.0, 7.8, 375.0)), SX, 8, DIETRO, None),
     "D36": (V((-230.0, 45.0, 1374.2)), DIETRO, 4, SU, None),
     # Frecce laterali e portellone. PTL e' una sigla nostra: l'innesto sotto il tetto (INNESTO_P in blender/portellone_comune.py).

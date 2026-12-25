@@ -1,27 +1,33 @@
 {
   "id": "vano_plancia",
-  "nome": "Vano centrale superiore",
+  "nome": "Vano centrale con sede radio",
   "gruppo": "plancia",
   "veicolo": "Fiat Panda (169) 1.2 8v",
   "quantita_per_auto": 1,
   "codici": {"oem": [], "equivalenti": []},
   "materiale": {"nome": "polipropilene", "densita_kg_m3": 910},
   "quote": {
-    "larghezza": {"valore": 316.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
-    "altezza": {"valore": 24.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+    "larghezza": {"valore": 208.0, "unita": "mm", "stato": "da_foto", "nota": "Cornice esterna. Dalla ricostruzione 3D di tre foto dello stesso ricambio 735320567; scala = apertura radio DIN. +-5 mm.", "fonte": "foto_misurate"},
+    "altezza": {"valore": 124.0, "unita": "mm", "stato": "da_foto", "nota": "Cornice esterna. Dalla ricostruzione 3D di tre foto dello stesso ricambio 735320567; scala = apertura radio DIN. +-5 mm.", "fonte": "foto_misurate"},
+    "apertura_radio": {"valore": 182.0, "unita": "mm", "stato": "catalogo", "nota": "Radio 1 DIN: 182 x 53. La norma chiede almeno 175 mm di profondita' compresi i collegamenti; qui ce ne sono 190. L'apertura del modello e' 185 x 54.", "fonte": "iso_7736"},
+    "profondita_tasca": {"valore": 60.0, "unita": "mm", "stato": "stimato", "nota": "Portadocumenti sopra la radio. Da misurare."}
   },
   "varianti": {
     "buono": {"etichetta": "Buono", "modello": "res://modelli/vano_plancia_buono.glb"}
   },
   "ispezione": {
-    "invito": "Prova a sollevarlo.",
+    "invito": "Guarda dietro il vano della radio.",
     "azione": "Ispeziona",
-    "buono": {"esito": 0, "testo": "Il portaoggetti in cima alla plancia. Si solleva: sotto, in questo modello, ci sono due viti. Se la plancia non viene, una vite è rimasta"}
+    "buono": {"esito": 0, "testo": "Portadocumenti aperto in alto e, sotto, il vano della radio DIN. Il manuale toglie prima la radio o il suo cassettino, poi le viti, poi questo. Dietro, in questo modello, ci sono due viti della plancia: se la plancia non viene, una è rimasta"}
   },
-  "mostra": [["Larghezza", "larghezza"], ["Altezza", "altezza"]],
+  "mostra": [["Larghezza", "larghezza"], ["Altezza", "altezza"], ["Apertura radio", "apertura_radio"]],
   "serraggi": {},
   "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
   "fonti": {
-    "elearn_plancia": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753179"
+    "elearn_plancia": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753179",
+    "elearn_vano": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753190",
+    "elearn_radio": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753191",
+    "foto_misurate": "https://www.autoricambiservice.com/rivestimento-plastiche-abitacolo/cruscotto/735320567-cruscotto-fiat-panda-van-1-2-b-44kw-5m-5p-2006-ricambio-usato_639722",
+    "iso_7736": "https://www.iso.org/standard/14574.html"
   }
 }

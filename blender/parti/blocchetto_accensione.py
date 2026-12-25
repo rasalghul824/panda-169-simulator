@@ -23,7 +23,7 @@ def crea(variante="nuovo"):
     # Fascetta attorno al tubo del piantone.
     fascetta = asta(t.p(-26, 0, 0), t.p(-2, 0, 0), 28.5, 64, 0.8)
     sottrai(fascetta, asta(t.p(-40, 0, 0), t.p(10, 0, 0), 23.1, 64, 0))
-    sottrai(fascetta, t.box(-40, 10, -17, 17, 12, 45, 0))      # qui passano i piedi della centralina del servosterzo
+    sottrai(fascetta, t.box(-40, 10, -17, 17, -45, -12, 0))      # qui passano i piedi della centralina del servosterzo
     sottrai(corpo, asta(t.p(-60, 0, 0), t.p(90, 0, 0), 28.4, 64, 0))
     fondi(corpo, fascetta)
     usato = variante != "nuovo"
