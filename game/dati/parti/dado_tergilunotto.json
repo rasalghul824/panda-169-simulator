@@ -1,0 +1,73 @@
+{
+  "id": "dado_tergilunotto",
+  "nome": "Dado M8 del tergilunotto",
+  "gruppo": "porte",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "acciaio zincato",
+    "densita_kg_m3": 7850
+  },
+  "quote": {
+    "diametro_filetto": {
+      "valore": 8.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "passo_filetto": {
+      "valore": 1.25,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Passo usuale per M8. Da misurare."
+    },
+    "altezza": {
+      "valore": 6.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "chiave": {
+      "valore": 13.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "nuovo": {
+      "etichetta": "Nuovo",
+      "modello": "res://modelli/dado_tergilunotto_nuovo.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Alza il cappuccio: il dado deve essere asciutto e fermo.",
+    "azione": "Ispeziona",
+    "nuovo": {
+      "esito": 0,
+      "testo": "Sotto il cappuccio del braccio. Allentalo, poi muovi il braccio di lato finché si stacca: se resiste serve un estrattore, mai fare leva sul vetro"
+    }
+  },
+  "mostra": [
+    [
+      "Filetto",
+      "diametro_filetto"
+    ],
+    [
+      "Chiave",
+      "chiave"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "faccia d'appoggio",
+    "asse_godot": "dado verso -Y"
+  },
+  "fonti": {
+    "spazzola": "https://www.btricambi.it/spazzola-tergi-lunotto-posteriore-per-fiat-panda-169-dal-2003-con-braccio/"
+  }
+}

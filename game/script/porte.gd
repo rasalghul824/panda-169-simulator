@@ -6,7 +6,7 @@ const ATTORNO := {
 	"cellula": ["paratia", "tunnel_pianale", "sottoporta", "fiancata", "tetto", "passaruota_post", "pannello_coda"],
 	"scocca": ["longherone_ant", "pianale", "traversa_superiore_ant", "traversa_rinforzo_ant"],
 	"carrozzeria": ["ossatura_parafango", "parafango_ant", "passaruota_ant", "cofano_ant", "griglia_ant", "paraurti_ant", "fendinebbia", "cornice_fendinebbia", "portatarga_ant", "targa_ant"],
-	"elettrico": ["faro_ant", "fanale_post", "interruttore_alzacristallo", "pulsantiera_plancia", "cablaggio_porte"],
+	"elettrico": ["faro_ant", "fanale_post", "freccia_laterale", "interruttore_alzacristallo", "pulsantiera_plancia", "cablaggio_porte"],
 	"interni": ["pannello_porta_ant", "pannello_porta_post", "sedile_ant", "sedile_post", "schienale_post", "poggiatesta", "guida_sedile"],
 	"plancia": ["rivestimento_plancia", "cornice_quadro", "cassetto_plancia", "vano_plancia", "bocchetta_plancia"],
 	"alimentazione": ["bocchettone_benzina", "tappo_benzina"],
@@ -18,8 +18,8 @@ const MOSSE := {
 		["pannello_porta_post destro", -DX * 90, 0.0, 0.5], ["pannello_porta_post destro", SU * 420, 0.5, 1.0], ["pannello_porta_post sinistro", DX * 90, 0.0, 0.5], ["pannello_porta_post sinistro", SU * 420, 0.5, 1.0]],
 	"vetri_tolti": [["vetro_porta", SU * 420, 0.0, 1.0]],
 	"alzacristalli_tolti": [["dado_alzacristallo", "dado", 0.0, 0.35], ["alzacristallo_ant destra", -DX * 8, 0.35, 0.45], ["alzacristallo_ant sinistra", DX * 8, 0.35, 0.45], ["alzacristallo_ant destra", -DX * 300, 0.45, 1.0], ["alzacristallo_ant sinistra", DX * 300, 0.45, 1.0], ["alzacristallo_post destra", -DX * 8, 0.35, 0.45], ["alzacristallo_post sinistra", DX * 8, 0.35, 0.45], ["alzacristallo_post destra", -DX * 300, 0.45, 1.0], ["alzacristallo_post sinistra", DX * 300, 0.45, 1.0]],
-	"serrature_tolte": [["vite_serratura_porta", "vite", 0.0, 0.35], ["serratura_porta ant", -SU * 90, 0.35, 0.55], ["serratura_porta ant destra", -DX * 260, 0.55, 1.0], ["serratura_porta ant sinistra", DX * 260, 0.55, 1.0], ["serratura_porta post", -SU * 90, 0.35, 0.55], ["serratura_porta post destra", -DX * 260, 0.55, 1.0], ["serratura_porta post sinistra", DX * 260, 0.55, 1.0]],
-	"scontrini_tolti": [["vite_scontrino", "vite", 0.0, 0.4], ["scontrino_porta", -DIETRO * 140, 0.4, 1.0]],
+	"serrature_tolte": [["vite_serratura_porta ", "vite", 0.0, 0.35], ["serratura_porta ant", -SU * 90, 0.35, 0.55], ["serratura_porta ant destra", -DX * 260, 0.55, 1.0], ["serratura_porta ant sinistra", DX * 260, 0.55, 1.0], ["serratura_porta post", -SU * 90, 0.35, 0.55], ["serratura_porta post destra", -DX * 260, 0.55, 1.0], ["serratura_porta post sinistra", DX * 260, 0.55, 1.0]],
+	"scontrini_tolti": [["vite_scontrino ", "vite", 0.0, 0.4], ["scontrino_porta ", -DIETRO * 140, 0.4, 1.0]],
 	"specchi_tolti": [["specchio_est destra", DX * 260, 0.0, 1.0], ["specchio_est sinistra", -DX * 260, 0.0, 1.0]],
 	"porte_tolte": [["vite_cerniera_porta porta", "vite", 0.0, 0.35], ["porta_ant destra", DX * 520, 0.35, 1.0], ["porta_ant sinistra", -DX * 520, 0.35, 1.0], ["porta_post destra", DX * 520, 0.35, 1.0], ["porta_post sinistra", -DX * 520, 0.35, 1.0],
 		["vetro_porta_ant destra", DX * 520, 0.35, 1.0], ["vetro_porta_ant sinistra", -DX * 520, 0.35, 1.0], ["vetro_porta_post destra", DX * 520, 0.35, 1.0], ["vetro_porta_post sinistra", -DX * 520, 0.35, 1.0],
@@ -28,6 +28,11 @@ const MOSSE := {
 	"cerniere_tolte": [["vite_cerniera_porta scocca", "vite", 0.0, 0.4], ["cerniera_porta ant destra", DX * 200, 0.4, 1.0], ["cerniera_porta ant sinistra", -DX * 200, 0.4, 1.0], ["cerniera_porta post destra", DX * 200, 0.4, 1.0], ["cerniera_porta post sinistra", -DX * 200, 0.4, 1.0]],
 	"paraurti_tolto": [["vite_paraurti_post", "vite", 0.0, 0.4], ["paraurti_post", DIETRO * 420, 0.4, 1.0]],
 	"griglia_tolta": [["griglia_parabrezza", SU * 220, 0.0, 1.0]],
+	# Portellone aperto: fuori e' diventato in alto, dentro in basso.
+	"molle_tolte": [["molla_gas_portellone destra", Vector3(60, -160, -60), 0.0, 1.0], ["molla_gas_portellone sinistra", Vector3(60, 160, -60), 0.0, 1.0]],
+	"braccio_tolto": [["dado_tergilunotto", "dado", 0.0, 0.4], ["braccio_tergilunotto", SU * 200, 0.4, 1.0]],
+	"motorino_tolto": [["vite_tergilunotto", "vite", 0.0, 0.4], ["motorino_tergilunotto", -SU * 220, 0.4, 1.0]],
+	"serratura_tolta": [["vite_serratura_portellone", "vite", 0.0, 0.4], ["serratura_portellone", -SU * 200, 0.4, 1.0]],
 }
 const PASSI := [
 	["Apri le porte", "porte_aperte", 1.0, "Sessanta gradi. Alza ogni porta con la mano: se scende e poi sale, il perno della cerniera è consumato. Guarda la forchetta nella serratura: si è girata da sola, lasciando la barra dello scontrino."],
@@ -35,7 +40,13 @@ const PASSI := [
 	["Abbassa i vetri", "vetri_giu", 1.0, "Il motorino avvolge il cavetto da una parte e lo svolge dall'altra: il corsoio scende e porta giù il vetro. Il vetro è un arco e gira su se stesso: per questo entra in una porta spessa 5 centimetri."],
 	["Alza i vetri", "vetri_giu", 0.0, "Se si inclina o rallenta, prima pulisci le guide di gomma: di solito non è il motorino. Se il motorino gira e il vetro no, è il corsoio."],
 	["Richiudi la lamiera", "dentro", 0.0, "Tutto muto? Allora è elettrico: vista 'Schema', tavola 'Alzacristalli'. Il punto debole sono i fili nel soffietto, accanto alla cerniera."],
-	["Apri il portellone", "portellone_aperto", 1.0, "Lo reggono due molle a gas, qui non modellate. Se cala da solo sono scariche: si cambiano in coppia, con qualcuno che lo tiene."],
+	["Apri il portellone", "portellone_aperto", 1.0, "La maniglia dà solo un segnale: apre il motorino N57. Poi spingono le due molle a gas, 280 N l'una. Guarda gli steli: devono essere asciutti."],
+	["Aziona il tergilunotto", "tergilunotto", 1.0, "Il portellone resta su da solo? Allora le molle sono buone. Il motorino gira sempre nello stesso verso, è il riduttore che fa andare e tornare il braccio."],
+	["Fermalo", "tergilunotto", 0.0, "Un contatto dentro il motorino dice quando la spazzola è in basso: solo lì si ferma. Se si ferma a caso, è quel contatto."],
+	["Sgancia le molle a gas", "molle_tolte", 1.0, "Il portellone lo regge un ALTRO, non un bastone. Col cacciavite allarga i fermagli senza toglierli, poi tira le testine dalle sfere. PERICOLO: sono in pressione, mai aprirle."],
+	["Togli il braccio", "braccio_tolto", 1.0, "Prima un pezzo di nastro sul vetro dove riposa la spazzola. Alza il cappuccio, dado M8, poi muovilo di lato finché esce dal millerighe."],
+	["Togli il motorino", "motorino_tolto", 1.0, "Pannello del portellone già via (viti e bottoni, qui non modellato). Spina N16, tre viti M6. L'albero esce dal suo gommino: guardalo, è da lì che entra l'acqua."],
+	["Togli la serratura", "serratura_tolta", 1.0, "Due spine: due fili al motorino, tre ai contatti I33. Tre viti M6 e viene in avanti."],
 	["Apri lo sportello", "sportello_aperto", 1.0, "Solo a destra. Dietro: tappo, bocca e uno scolo che deve restare libero."],
 	["Togli il coperchio del parabrezza", "griglia_tolta", 1.0, "Prima i bracci dei tergicristalli. Sotto: foglie, scarichi dell'acqua e il motorino del tergi."],
 	["Togli i pannelli", "pannelli_tolti", 1.0, "BATTERIA STACCATA. Prima maniglia interna e, dietro, la manovella: sotto ci sono le viti. Poi le clip con una leva di plastica. Dietro c'è un telo incollato: taglialo piano, il manuale lo vuole nuovo."],
@@ -58,7 +69,11 @@ const PASSI := [
 	["Rimetti i pannelli", "pannelli_tolti", 0.0, "Telo nuovo e ben incollato, prova vetro e serratura, poi clip e per ultime le viti."],
 	["Rimetti il coperchio", "griglia_tolta", 0.0, "Pulisci gli scarichi e versa un bicchiere d'acqua: deve uscire sotto l'auto, non sui tappeti."],
 	["Chiudi lo sportello", "sportello_aperto", 0.0, "Il tappo prima, fino allo scatto."],
-	["Chiudi il portellone", "portellone_aperto", 0.0, "Luce uguale ai due lati e filo coi fanali."],
+	["Rimetti la serratura", "serratura_tolta", 0.0, "Prova a portellone APERTO: chiudi la forchetta con un cacciavite e premi la maniglia. Se non scatta e chiudi lo stesso, poi si apre solo da dentro."],
+	["Rimetti il motorino", "motorino_tolto", 0.0, "Gommino pulito, un velo di grasso sull'albero. PRIMA del braccio fallo andare e fermare: così l'albero è nella posizione di riposo."],
+	["Rimetti il braccio", "braccio_tolto", 0.0, "Spazzola sul nastro, dado a mano, poi stretto. Bagna il vetro e prova: non deve battere sul bordo."],
+	["Riaggancia le molle", "molle_tolte", 0.0, "Cilindro in alto, stelo in basso. Grasso sulle sfere, premi finché scatta, fermagli chiusi. Solo adesso l'altro può lasciare il portellone."],
+	["Chiudi il portellone", "portellone_aperto", 0.0, "Luce uguale ai due lati e filo coi fanali. Se batte sulle buche: due viti M6 allo scontrino, 8 Nm, e lo sposti nelle sue asole."],
 	["Chiudi le porte", "porte_aperte", 0.0, "Il rumore deve essere uno solo. Se senti due colpi, lo scontrino non è registrato."],
 ]
 const FIANCO := [Vector3(-0.5, -0.3, 1.2), 3.6, Vector2(0.45, 0.22)]
@@ -68,10 +83,15 @@ const SGUARDI := {
 	"scontrini_tolti": [Vector3(-0.37, -0.05, 1.3), 0.9, Vector2(0.55, 0.25)],
 	"porte_aperte": [Vector3(-0.5, -0.68, 1.2), 4.8, Vector2(1.9, 0.5)], "vetri_giu": [Vector3(-0.5, 0.2, 1.0), 2.6, Vector2(0.75, 0.2)],
 	"portellone_aperto": RETRO, "sportello_aperto": [Vector3(-0.62, 0.05, 2.1), 1.4, Vector2(0.35, 0.2)],
+	"tergilunotto": [Vector3(-1.25, -0.6, 3.2), 1.5, Vector2(-1.1, 0.75)], "molle_tolte": [Vector3(-0.95, -0.68, 2.7), 2.7, Vector2(-1.0, 0.12)],
+	"braccio_tolto": [Vector3(-1.25, -0.6, 3.2), 1.5, Vector2(-1.1, 0.75)], "motorino_tolto": [Vector3(-1.2, -0.68, 3.1), 1.4, Vector2(-1.35, -0.3)], "serratura_tolta": [Vector3(-1.2, -0.68, 3.25), 1.2, Vector2(-1.35, -0.3)],
 	"griglia_tolta": [Vector3(-0.8, -0.68, 0.2), 2.2, Vector2(1.9, 0.5)],
 	"pannelli_tolti": [Vector3(-0.6, -0.4, 1.2), 4.2, Vector2(0.4, 0.4)], "specchi_tolti": FIANCO, "porte_tolte": [Vector3(-0.5, -0.4, 1.2), 4.4, Vector2(0.5, 0.35)],
 	"cerniere_tolte": [Vector3(-0.35, 0.0, 0.7), 1.7, Vector2(-0.5, 0.2)], "paraurti_tolto": RETRO,
 }
+
+## Pezzi che si muovono col portellone.
+const COL_PORTELLONE := ["portellone", "lunotto", "serratura_portellone", "vite_serratura_portellone", "motorino_tergilunotto", "vite_tergilunotto", "braccio_tergilunotto", "dado_tergilunotto", "cablaggio_portellone", "perno_molla_gas portellone"]
 
 var centro := Vector3(-0.5, -0.68, 1.1)
 var _soffietti: Array[Dictionary] = []
@@ -91,6 +111,11 @@ var vetri_giu := 0.0:
 var portellone_aperto := 0.0:
 	set(v):
 		portellone_aperto = v
+		_posa()
+## 0 = spazzola a riposo, 1 = in cima alla corsa.
+var tergilunotto := 0.0:
+	set(v):
+		tergilunotto = v
 		_posa()
 
 
@@ -147,9 +172,61 @@ func moto(nome: String) -> Transform3D:
 		if nome.begins_with("vetro_porta") or (nome.begins_with("alzacristallo") and nome.ends_with("corsoio")):
 			t = t * giro(moti.perno_vetro, DIETRO, -s * moti.corsa_vetro * vetri_giu, sinistra)
 		return t
-	if nome.begins_with("portellone") or nome.begins_with("lunotto"):
-		return giro(moti.perno_portellone, DX, -moti.apertura_portellone * portellone_aperto)
+	if nome.begins_with("molla_gas_portellone"):
+		return moto_molla(nome)
+	if not nome.ends_with("innesto") and COL_PORTELLONE.any(func(n: String) -> bool: return nome.begins_with(n)):
+		var t := giro_portellone()
+		if nome == "serratura_portellone forchetta":
+			t = t * giro(moti.forchetta_portellone.perno, Vector3.RIGHT, giro_forchetta_portellone())
+		if nome.begins_with("braccio_tergilunotto"):
+			t = t * spazzolata(nome)
+		return t
 	return Transform3D()
+
+
+func giro_portellone() -> Transform3D:
+	return giro(moti.perno_portellone, DX, -moti.apertura_portellone * portellone_aperto)
+
+
+## Gradi della forchetta: segue la barra dello scontrino finche' il portellone si allontana di poco, poi resta aperta.
+func giro_forchetta_portellone() -> float:
+	var f: Dictionary = moti.forchetta_portellone
+	var via: float = (giro_portellone() * _v(f.barra)).z - f.barra[2]
+	return minf(f.giro, rad_to_deg(atan2(via, f.perno[1] - f.barra[1])))
+
+
+## Centri delle due sfere di una molla a gas: portellone, scocca. mm.
+func capi_molla(sinistra: bool) -> Array:
+	var p := _v(moti.molla_gas.portellone)
+	var s := _v(moti.molla_gas.scocca)
+	if sinistra:
+		p.y = 2.0 * moti.mezzeria - p.y
+		s.y = 2.0 * moti.mezzeria - s.y
+	return [p, giro_portellone() * p, s]
+
+
+func _assi_molla(p: Vector3, s: Vector3) -> Basis:
+	var z := (p - s).normalized()
+	var x := (DX - z * z.y).normalized()
+	return Basis(x, z.cross(x), z)
+
+
+## Il cilindro segue la sfera sul portellone, lo stelo quella sulla scocca: restano allineati a ogni apertura.
+func moto_molla(nome: String) -> Transform3D:
+	var c := capi_molla("sinistra" in nome)
+	var r := _assi_molla(c[1], c[2]) * _assi_molla(c[0], c[2]).transposed()
+	return Transform3D(r, c[1] - r * c[0]) if nome.ends_with("cilindro") else Transform3D(r, c[2] - r * c[2])
+
+
+## Il braccio gira attorno all'albero e intanto si alza sulla cerniera quanto basta a seguire il vetro.
+func spazzolata(nome: String) -> Transform3D:
+	var d: Dictionary = moti.tergilunotto
+	var k: float = tergilunotto * (d.alzate.size() - 1)
+	var i: int = mini(int(k), d.alzate.size() - 2)
+	var t := giro(d.perno, _v(d.asse).normalized(), d.giro * tergilunotto)
+	if nome.ends_with("attacco"):
+		return t
+	return t * giro(d.cerniera, _v(d.su).normalized(), -lerpf(d.alzate[i], d.alzate[i + 1], k - i))
 
 
 func monta(usato: bool) -> void:
@@ -164,6 +241,11 @@ func monta(usato: bool) -> void:
 			n.material_override = gomma
 			add_child(n)
 			_soffietti.append({"nodo": n, "porta": porta, "sinistra": lato == "sinistra"})
+	var dietro := MeshInstance3D.new()
+	dietro.name = "soffietto portellone"
+	dietro.material_override = gomma
+	add_child(dietro)
+	_soffietti.append({"nodo": dietro, "porta": "portellone", "sinistra": false})
 	super(usato)
 
 
@@ -172,12 +254,15 @@ func _posa() -> void:
 	if not moti.has("passacavo"):
 		return
 	for s in _soffietti:
-		s.nodo.visible = _stato_passi.get("porte_tolte", 0.0) == 0.0
+		s.nodo.visible = s.porta == "portellone" or _stato_passi.get("porte_tolte", 0.0) == 0.0
 		s.nodo.mesh = _soffietto(capi_soffietto(s.porta, s.sinistra))
 
 
 ## Dove il soffietto dei fili si attacca al montante e alla porta, adesso, e i due versi in cui esce. mm.
 func capi_soffietto(porta: String, sinistra: bool) -> Array:
+	if porta == "portellone":
+		var g := giro_portellone()
+		return [_v(moti.passacavo_portellone[0]), DIETRO, g * _v(moti.passacavo_portellone[1]), g.basis * DIETRO]
 	var a := _v(moti.passacavo[porta][0])
 	var b := _v(moti.passacavo[porta][1])
 	var via := DIETRO if porta == "ant" else (DIETRO + DX).normalized()

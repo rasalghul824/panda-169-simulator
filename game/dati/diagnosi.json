@@ -66,8 +66,8 @@
   {"id": "masse", "area": "Elettrico", "nome": "Cadute sulle altre masse", "minuti": 15, "come": "Tutto acceso. Rosso sul punto di massa, nero sul polo negativo.", "buono": "Nessuna sopra 0,3 V"},
   {"id": "fusibili", "area": "Elettrico", "nome": "Controlla tutti i fusibili", "minuti": 10, "come": "Uno per uno, dopo aver provato i servizi. Se uno è saltato, prima di cambiarlo chiediti perché.", "buono": "Tutti interi"},
   {"id": "rele", "area": "Elettrico", "nome": "Prova i relè", "minuti": 10, "come": "Bobina alimentata: deve scattare E far passare corrente. Il clic da solo non basta.", "buono": "Tutti chiudono"},
-  {"id": "giro_luci", "area": "Elettrico", "nome": "Giro delle luci", "minuti": 4, "come": "Posizione, anabbaglianti, abbaglianti, stop, retro, fendinebbia. Un muro davanti e uno dietro bastano.", "buono": "Tutte accese"},
-  {"id": "giro_servizi", "area": "Elettrico", "nome": "Giro dei servizi", "minuti": 4, "come": "Clacson, tergi, lavavetri, lunotto, ventola interna a tutte le velocità, radio, vetri e chiusura centralizzata nei due versi.", "buono": "Tutto funziona"},
+  {"id": "giro_luci", "area": "Elettrico", "nome": "Giro delle luci", "minuti": 4, "come": "Posizione, anabbaglianti, abbaglianti, stop, retro, fendinebbia, frecce nei due versi, emergenza. Conta tre frecce per lato. Un muro davanti e uno dietro bastano.", "buono": "Tutte accese"},
+  {"id": "giro_servizi", "area": "Elettrico", "nome": "Giro dei servizi", "minuti": 4, "come": "Clacson, tergi e lavavetri davanti e dietro, tergilunotto anche in retromarcia, lunotto, ventola interna a tutte le velocità, radio, vetri e chiusura centralizzata nei due versi.", "buono": "Tutto funziona"},
   {"id": "pompa", "area": "Elettrico", "nome": "Ascolta la pompa in MAR", "minuti": 1, "come": "Orecchio al serbatoio, un altro gira la chiave su MAR.", "buono": "Ronza circa 3 secondi, poi tace"},
   {"id": "inerziale", "area": "Elettrico", "nome": "Interruttore inerziale", "minuti": 2, "come": "Scatta dopo un urto e toglie corrente alla pompa. Prima di premerlo cerca odore di benzina.", "buono": "Premuto, a posto"},
   {"id": "candele", "area": "Motore", "nome": "Smonta e guarda le candele", "minuti": 25, "come": "Motore freddo. Tienile in ordine: ognuna racconta il suo cilindro.", "sano": "Nocciola chiaro, elettrodi vivi, tutte uguali"},
@@ -113,7 +113,9 @@
   {"id": "innesti", "area": "Trasmissione", "nome": "Innesta tutte le marce", "minuti": 6, "come": "Prima a motore spento, poi in strada, salendo e scalando.", "sano": "Entrano tutte senza grattare"},
   {"id": "scarico", "area": "Trasmissione", "nome": "Scarico, visto da sotto", "minuti": 8, "come": "Motore freddo appena avviato: mano vicina alle giunzioni, senza toccare.", "sano": "Nessun soffio, gommini interi"},
   {"id": "contropressione", "area": "Trasmissione", "nome": "Contropressione allo scarico", "minuti": 25, "come": "Manometro al posto della sonda a monte, 3000 giri.", "sano": "Circa 0,1 bar (da confermare)"},
-  {"id": "sterzo_aiuto", "area": "Trasmissione", "nome": "Sterza da fermo", "minuti": 2, "come": "Motore acceso, asfalto asciutto.", "sano": "Leggero nei due versi"}
+  {"id": "sterzo_aiuto", "area": "Trasmissione", "nome": "Sterza da fermo", "minuti": 2, "come": "Motore acceso, asfalto asciutto.", "sano": "Leggero nei due versi"},
+  {"id": "portellone", "area": "Portellone", "nome": "Prova la serratura", "minuti": 6, "come": "Premi la maniglia e ascolta il clic. Se tace, tester sulla spina a due vie mentre un altro preme. Poi chiudi la forchetta con un cacciavite: la luce deve spegnersi.", "buono": "Scatta. Da chiuso la luce è spenta"},
+  {"id": "molle_portellone", "area": "Portellone", "nome": "Lascialo a metà corsa", "minuti": 2, "come": "Tieni la mano pronta e la testa fuori. Apri a metà e lascia piano, poi guarda gli steli.", "sano": "Sale da solo e resta su, steli asciutti"}
 ],
 "sospetti": {
   "batteria": {"area": "Elettrico", "pezzo": "batteria", "variante": "scarica"},
@@ -219,7 +221,18 @@
   "cavo_frizione": {"area": "Trasmissione", "pezzo": "cavo_frizione", "variante": "sfilacciato"},
   "reggispinta": {"area": "Trasmissione", "pezzo": "reggispinta", "variante": "rumoroso"},
   "anello_sincronizzatore": {"area": "Trasmissione", "pezzo": "anello_sincronizzatore", "variante": "consumato"},
-  "forcella_12": {"area": "Trasmissione", "pezzo": "forcella_12", "variante": "piegata"}
+  "forcella_12": {"area": "Trasmissione", "pezzo": "forcella_12", "variante": "piegata"},
+  "devioguida": {"area": "Elettrico", "pezzo": "devioguida", "variante": "rotto"},
+  "lampada_freccia": {"area": "Elettrico", "pezzo": "lampada_py21w", "variante": "bruciata", "nome": "Lampada della freccia dietro a sinistra"},
+  "lampada_laterale": {"area": "Elettrico", "pezzo": "lampada_wy5w", "variante": "bruciata", "nome": "Lampada della freccia laterale destra"},
+  "freccia_laterale": {"area": "Elettrico", "pezzo": "freccia_laterale", "variante": "ossidata"},
+  "F52": {"area": "Elettrico", "pezzo": "fusibile", "variante": "bruciato", "nome": "Fusibile F52"},
+  "serratura_portellone": {"area": "Portellone", "pezzo": "serratura_portellone", "variante": "guasta"},
+  "fili_portellone": {"area": "Portellone", "pezzo": "cablaggio_portellone", "variante": "rovinato", "nome": "Fili nel soffietto del portellone"},
+  "motorino_tergilunotto": {"area": "Portellone", "pezzo": "motorino_tergilunotto", "variante": "bloccato"},
+  "braccio_tergilunotto": {"area": "Portellone", "pezzo": "braccio_tergilunotto", "variante": "consumato"},
+  "molla_gas_portellone": {"area": "Portellone", "pezzo": "molla_gas_portellone", "variante": "scarica", "nome": "Molle a gas del portellone"},
+  "scontrino_portellone": {"area": "Portellone", "pezzo": "scontrino_portellone", "variante": "segnato"}
 },
 "guasti": [
   {"id": "batteria_scarica", "circuito": "batteria_scarica", "colpevole": "batteria", "chiave": ["batteria_riposo", "batteria_avvio"], "esclude": []},
@@ -311,6 +324,19 @@
   {"id": "reggispinta", "colpevole": "reggispinta", "sintomo": "Ronza quando premo la frizione.", "spiegazione": "Rumore col pedale GIÙ = reggispinta. Rumore col pedale SU che sparisce premendo = cuscinetto del cambio. Una prova di tre minuti decide se tirare giù il cambio.", "chiave": ["frizione_rumore"], "esclude": [], "esiti": {"frizione_rumore": "Ronza col pedale giù, tace col pedale su"}},
   {"id": "sincronizzatore", "colpevole": "anello_sincronizzatore", "sintomo": "Gratta entrando in seconda, solo quella.", "spiegazione": "Anello sincronizzatore della seconda consumato. Una marcia sola = pezzo di quella marcia. Se grattassero tutte sarebbe la frizione che non stacca.", "chiave": ["innesti"], "esclude": ["frizione_pedale"], "esiti": {"innesti": "Solo la seconda gratta, soprattutto scalando"}},
   {"id": "flessibile", "colpevole": "tubo_scarico_centrale", "sintomo": "Rumore da trattore sotto i piedi.", "spiegazione": "Flessibile dello scarico strappato, DOPO le sonde: per questo le correzioni sono normali. Attenzione: il monossido non ha odore, non si viaggia così.", "chiave": ["scarico"], "esclude": [], "esiti": {"scarico": "Soffio dal flessibile, calza aperta", "strada": "Rombo forte accelerando"}},
-  {"id": "silenziatore", "colpevole": "silenziatore_post", "sintomo": "Rumore di scarico da dietro, peggio ogni settimana.", "spiegazione": "Silenziatore bucato dalla condensa, in basso. Il rumore viene dalla coda e non da sotto i piedi: è metà della diagnosi.", "chiave": ["scarico"], "esclude": [], "esiti": {"scarico": "Buco di ruggine sotto il silenziatore", "strada": "Rombo da dietro"}}
+  {"id": "silenziatore", "colpevole": "silenziatore_post", "sintomo": "Rumore di scarico da dietro, peggio ogni settimana.", "spiegazione": "Silenziatore bucato dalla condensa, in basso. Il rumore viene dalla coda e non da sotto i piedi: è metà della diagnosi.", "chiave": ["scarico"], "esclude": [], "esiti": {"scarico": "Buco di ruggine sotto il silenziatore", "strada": "Rombo da dietro"}},
+  {"id": "freccia_dietro", "circuito": "freccia_dietro", "colpevole": "lampada_freccia", "chiave": ["giro_luci"], "esclude": ["masse", "giro_servizi"]},
+  {"id": "freccia_laterale", "circuito": "freccia_laterale", "colpevole": "lampada_laterale", "chiave": ["giro_luci"], "esclude": ["masse"]},
+  {"id": "leva_frecce", "circuito": "leva_frecce", "colpevole": "devioguida", "chiave": ["giro_luci"], "esclude": ["masse", "fusibili"]},
+  {"id": "pulsante_emergenza", "circuito": "pulsante_emergenza", "colpevole": "pulsantiera_plancia", "chiave": ["giro_luci"], "esclude": ["masse"]},
+  {"id": "serratura_portellone", "circuito": "serratura_portellone", "colpevole": "serratura_portellone", "chiave": ["portellone"], "esclude": ["fusibili", "masse"]},
+  {"id": "comando_portellone", "circuito": "comando_portellone", "colpevole": "serratura_portellone", "chiave": ["portellone"], "esclude": ["fusibili", "masse"]},
+  {"id": "portellone_aperto", "circuito": "portellone_aperto", "colpevole": "serratura_portellone", "chiave": ["portellone"], "esclude": []},
+  {"id": "massa_portellone", "circuito": "massa_portellone", "colpevole": "fili_portellone", "chiave": ["masse", "portellone", "giro_servizi"], "esclude": ["fusibili"]},
+  {"id": "tergilunotto_bloccato", "circuito": "tergilunotto_bloccato", "colpevole": "motorino_tergilunotto", "chiave": ["fusibili", "giro_servizi"], "esclude": ["portellone"]},
+  {"id": "tergilunotto_finecorsa", "circuito": "tergilunotto_finecorsa", "colpevole": "motorino_tergilunotto", "chiave": ["giro_servizi"], "esclude": ["fusibili"]},
+  {"id": "leva_tergilunotto", "circuito": "leva_tergilunotto", "colpevole": "devioguida", "chiave": ["giro_servizi"], "esclude": ["fusibili"]},
+  {"id": "molle_portellone", "colpevole": "molla_gas_portellone", "sintomo": "Il portellone mi è caduto in testa. Con il freddo è peggio.", "spiegazione": "Molle a gas scariche: olio sullo stelo e portellone che cala. A freddo il gas spinge meno, per questo d'inverno si nota prima. Si cambiano in coppia, con un'altra persona che regge il portellone.", "chiave": ["molle_portellone"], "esclude": [], "esiti": {"molle_portellone": "Cala da solo da metà corsa. Stelo destro unto"}},
+  {"id": "braccio_tergilunotto", "colpevole": "braccio_tergilunotto", "sintomo": "Il tergilunotto fa rumore ma la spazzola non si muove.", "spiegazione": "Millerighe del braccio spanato, o dado lento: l'albero gira e il braccio resta fermo. Il motorino è buono, si sente. Non serve il tester: basta tenere il braccio con un dito.", "chiave": ["giro_servizi"], "esclude": ["fusibili", "portellone"], "esiti": {"giro_servizi": "Non vanno: tergilunotto (il motorino gira, la spazzola no)"}}
 ]
 }

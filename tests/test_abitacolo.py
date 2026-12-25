@@ -95,7 +95,7 @@ def test_porte(auto, a):
     assert libero(auto, porte=a) == {}
 
 
-@pytest.mark.parametrize("a", (0.01, 0.05, 0.1, 0.3, 0.6, 1.0))
+@pytest.mark.parametrize("a", (0.002, 0.005, 0.01, 0.015, 0.02, 0.03, 0.05, 0.1, 0.3, 0.6, 1.0))
 def test_portellone(auto, a):
     assert libero(auto, portellone=a) == {}
 
@@ -130,6 +130,8 @@ def test_schienale(auto, a):
 # Vite, dove si avvita, che cosa stringe.
 VITI = [("vite_cerniera_porta scocca ant", "carrozzeria ossatura_parafango", "cerniera_porta ant"), ("vite_cerniera_porta scocca post", "fiancata", "cerniera_porta post"),
         ("vite_cerniera_porta porta ant", "porta_ant", "cerniera_porta ant"), ("vite_cerniera_porta porta post", "porta_post", "cerniera_porta post"),
+        ("vite_serratura_portellone", "portellone carrozzeria", "serratura_portellone scatola"), ("vite_tergilunotto", "portellone carrozzeria", "motorino_tergilunotto cassa"), ("vite_scontrino_portellone", "pannello_coda", "scontrino_portellone"),
+        ("perno_molla_gas portellone", "portellone carrozzeria", "portellone carrozzeria"), ("perno_molla_gas scocca", "fiancata", "fiancata"),
         ("vite_scontrino ant", "fiancata", "scontrino_porta ant"), ("vite_scontrino post", "fiancata", "scontrino_porta post"),
         ("vite_serratura_porta ant", "serratura_porta ant", "porta_ant"), ("vite_serratura_porta post", "serratura_porta post", "porta_post"),
         ("vite_paraurti_post sopra", "pannello_coda", "paraurti_post"), ("vite_paraurti_post sotto", "pannello_coda", "paraurti_post"), ("vite_paraurti_post lato", "paraurti_post", "pannello_coda"),
@@ -269,3 +271,65 @@ def test_smontaggio():
     esce(["griglia_parabrezza"], [(-d, 0, -d / 4) for d in (1, 10, 100)])
     for l, s in (("destra", 1), ("sinistra", -1)):
         esce([f"specchio_est {l}"], [(0, s * d, 0) for d in (1, 30, 200)])
+
+
+# --- Portellone -------------------------------------------------------------------------------------------------------
+def test_la_serratura_del_portellone_tiene(fermo):
+    """Chiuso, tirandolo in fuori la forchetta trattiene la barra; aperto di poco si e' girata e la lascia (vedi test_portellone)."""
+    f, b = fermo["serratura_portellone forchetta"], fermo["scontrino_portellone acciaio"]
+    assert tocca(f, b, 0, 0, 3) > 5 and tocca(f, b, 0, 0, -3) > 5
+    assert B.giro_forchetta_portellone(0) == 0 and B.giro_forchetta_portellone(0.1) == B.MP["forchetta_portellone"]["giro"]
+
+
+def test_spine_del_portellone(fermo):
+    for spina, chi in (("spina_serratura", "serratura_portellone scatola"), ("spina_contatti", "serratura_portellone scatola"), ("spina_tergilunotto", "motorino_tergilunotto cassa")):
+        assert tocca(fermo[f"cablaggio_portellone {spina}"], fermo[chi], 0, 0, 3) > 50, spina
+        assert fermo["cablaggio_portellone fili"].min_gap(fermo[f"cablaggio_portellone {spina}"], 5) < 1.0, spina
+
+
+def test_molle_a_gas():
+    """Aperto, le molle sono estese come dice il catalogo; chiuso, non sono a fondo corsa. A ogni apertura restano agganciate alle sfere e lo stelo nel cilindro."""
+    q = B.Q["molla_gas_portellone"]
+    lunga = lambda a, s=False: np.linalg.norm(np.subtract(*B.capi_molla(a, s)))  # noqa: E731
+    assert q["lunghezza"] - 2 < lunga(1.0) <= q["lunghezza"] and lunga(0.0) > q["lunghezza"] - q["corsa"]
+    assert lunga(0.4) == pytest.approx(lunga(0.4, True))
+    for a in (0.0, 0.25, 0.5, 0.75, 1.0):
+        m = B.montati(("porte",), portellone=a)
+        for l in ("destra", "sinistra"):
+            c, s = (m[f"molla_gas_portellone {l} {k}"] for k in ("cilindro", "stelo"))
+            assert c.min_gap(m[f"perno_molla_gas portellone {l} zinco"], 5) < 0.5 and s.min_gap(m[f"perno_molla_gas scocca {l} zinco"], 5) < 0.5, (a, l)
+            assert (c.hull() ^ s).volume() > 400, (a, l, "lo stelo e' ancora dentro")
+
+
+def test_spinta_delle_molle():
+    """280 N per molla bastano a tenere su il portellone aperto: la coppia attorno alle cerniere supera quella del peso."""
+    peso, braccio = 0.0, 0.0
+    for k, m in B.montati(("porte",), portellone=1.0).items():
+        if k.startswith(B.COL_PORTELLONE) and not k.endswith("innesto"):
+            i = next(v["id"] for n, v in B.SEDI["porte"].items() if k.startswith(n + " "))
+            kg = m.volume() * 1e-9 * (2500 if k == "lunotto vetro" else B.S[i]["materiale"]["densita_kg_m3"])
+            b = m.bounding_box()
+            peso += kg
+            braccio += kg * ((b[2] + b[5]) / 2 - B.MP["perno_portellone"][2])
+    p, s = B.capi_molla(1.0)
+    v, r = (p - s) / np.linalg.norm(p - s), p - B.MP["perno_portellone"]
+    coppia = 2 * B.Q["molla_gas_portellone"]["forza"] * abs(r[2] * v[0] - r[0] * v[2]) / 1000
+    assert 8 < peso < 22 and coppia > 9.81 * braccio / 1000
+
+
+@pytest.mark.parametrize("a", (0.0, 0.03, 0.1, 0.25, 0.4, 0.55, 0.7, 0.85, 1.0))
+def test_tergilunotto(auto, a):
+    """La gomma sfiora il vetro senza toccare niente, a ogni angolo; al massimo resta staccata di pochi millimetri, perche' qui e' rigida."""
+    m = B.montati(("porte",), tergilunotto=a)
+    nuovi = {k: x for k, x in m.items() if k.startswith("braccio_tergilunotto")}
+    assert urti(m) == {} and urti(nuovi, auto) == {}
+    assert m["braccio_tergilunotto gomma"].min_gap(m["lunotto vetro"], 10) < 0.8
+    b = m["braccio_tergilunotto gomma"].bounding_box()
+    f = m["lunotto vetro"].bounding_box()
+    assert f[0] < b[0] and b[3] < f[3] and f[1] < b[1] and b[4] < f[4], "resta sul vetro"
+
+
+def test_spazzola_di_catalogo():
+    g = B.mesh("braccio_tergilunotto")["gomma"]
+    p = g.vertices
+    assert np.ptp(p @ np.array([0, 1, 0])) == pytest.approx(B.Q["braccio_tergilunotto"]["lunghezza_spazzola"], abs=1)

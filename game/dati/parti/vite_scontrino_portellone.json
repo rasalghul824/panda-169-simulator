@@ -1,0 +1,98 @@
+{
+  "id": "vite_scontrino_portellone",
+  "nome": "Vite M6 dello scontrino del portellone",
+  "gruppo": "porte",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "acciaio zincato",
+    "densita_kg_m3": 7850
+  },
+  "quote": {
+    "diametro_filetto": {
+      "valore": 6.0,
+      "unita": "mm",
+      "stato": "catalogo",
+      "nota": "Manuale Fiat: M6.",
+      "fonte": "elearn_scontrino_portellone"
+    },
+    "passo_filetto": {
+      "valore": 1.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Passo usuale per M6. Da misurare."
+    },
+    "lunghezza": {
+      "valore": 14.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "chiave": {
+      "valore": 10.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Può essere a brugola o Torx: guardarla."
+    },
+    "altezza_testa": {
+      "valore": 4.5,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "diametro_flangia": {
+      "valore": 12.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "nuova": {
+      "etichetta": "Nuova",
+      "modello": "res://modelli/vite_scontrino_portellone_nuova.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Prova con le dita se lo scontrino balla.",
+    "azione": "Ispeziona",
+    "nuova": {
+      "esito": 0,
+      "testo": "Due: 8 Nm dal manuale Fiat, pochi. Prima segna il contorno dello scontrino, poi allenta. Se sotto c'è uno spessore, va rimesso"
+    }
+  },
+  "mostra": [
+    [
+      "Filetto",
+      "diametro_filetto"
+    ],
+    [
+      "Lunghezza",
+      "lunghezza"
+    ],
+    [
+      "Chiave",
+      "chiave"
+    ]
+  ],
+  "serraggi": {
+    "scontrino": {
+      "valore": 8,
+      "unita": "Nm",
+      "stato": "catalogo",
+      "fonte": "elearn_scontrino_portellone",
+      "nota": "0,8 daNm nel manuale."
+    }
+  },
+  "montaggio": {
+    "origine": "sotto la testa",
+    "asse_godot": "gambo verso -Y"
+  },
+  "fonti": {
+    "elearn_scontrino_portellone": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753119"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "id": "lampada_wy5w",
+  "nome": "Lampada WY5W",
+  "gruppo": "elettrico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "vetro",
+    "densita_kg_m3": 2500
+  },
+  "quote": {
+    "diametro": {
+      "valore": 10.3,
+      "unita": "mm",
+      "stato": "catalogo",
+      "nota": "Bulbo.",
+      "fonte": "lampada_laterale"
+    },
+    "altezza": {
+      "valore": 26.8,
+      "unita": "mm",
+      "stato": "catalogo",
+      "nota": "Totale.",
+      "fonte": "lampada_laterale"
+    },
+    "potenza": {
+      "valore": 5,
+      "unita": "W",
+      "stato": "catalogo",
+      "nota": "Tutta vetro, attacco W2,1x9,5d.",
+      "fonte": "lampada_laterale"
+    }
+  },
+  "varianti": {
+    "nuova": {
+      "etichetta": "Buona",
+      "modello": "res://modelli/lampada_wy5w_nuova.glb"
+    },
+    "bruciata": {
+      "etichetta": "Bruciata",
+      "modello": "res://modelli/lampada_wy5w_bruciata.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Guardala controluce: il filamento deve essere intero.",
+    "azione": "Ispeziona",
+    "nuova": {
+      "esito": 0,
+      "testo": "5 watt, tutta vetro, arancione se la lente è trasparente. Si sfila dritta dal portalampada, senza girare"
+    },
+    "bruciata": {
+      "esito": 2,
+      "testo": "Vetro nero e filamento rotto: una freccia laterale spenta. Prendi la WY5W, arancione: la W5W bianca farebbe una freccia bianca, vietata"
+    }
+  },
+  "mostra": [
+    [
+      "Diametro",
+      "diametro"
+    ],
+    [
+      "Altezza",
+      "altezza"
+    ],
+    [
+      "Potenza",
+      "potenza"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "fondo dello zoccolo",
+    "asse_godot": "bulbo verso +Y"
+  },
+  "fonti": {
+    "lampada_laterale": "https://www.autoparti.it/fiat/panda-169/30755/10598/indicatore-direzione-lampadina"
+  }
+}

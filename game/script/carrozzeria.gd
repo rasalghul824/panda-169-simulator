@@ -9,7 +9,7 @@ const DIETRO := Vector3(0, 0, 1)
 ## Pezzi di altri gruppi: file -> id.
 const ATTORNO := {
 	"scocca": ["longherone_ant", "traversa_superiore_ant", "traversa_rinforzo_ant", "vite_scocca_m8", "vite_scocca_m10", "supporto_batteria"],
-	"elettrico": ["faro_ant", "clacson", "batteria", "vaschetta_batteria", "centralina_vano_motore", "cablaggio_fendinebbia"],
+	"elettrico": ["faro_ant", "freccia_laterale", "clacson", "batteria", "vaschetta_batteria", "centralina_vano_motore", "cablaggio_fendinebbia"],
 	"raffreddamento": ["radiatore", "elettroventola", "vaschetta_acqua", "tappo_vaschetta"],
 }
 ## Per ogni passo: [inizio del nome, "vite" o spostamento in mm, da, a]. Piu' righe dello stesso pezzo si sommano.
@@ -22,7 +22,7 @@ const MOSSE := {
 	"passaruota_tolti": [["vite_autofilettante passaruota", "vite", 0.0, 0.4], ["passaruota_ant destro", DX * 330, 0.4, 1.0], ["passaruota_ant sinistro", -DX * 330, 0.4, 1.0]],
 	"paraurti_tolto": [["vite_paraurti", "vite", 0.0, 0.3], ["vite_carrozzeria_m6 unione", "vite", 0.0, 0.3], ["paraurti_ant", -DIETRO * 40, 0.3, 0.45], ["paraurti_ant", -SU * 50, 0.45, 0.6], ["paraurti_ant", -DIETRO * 420, 0.6, 1.0]],
 	"fari_tolti": [["vite_carrozzeria_m6 faro", "vite", 0.0, 0.35], ["faro_ant", -DIETRO * 360, 0.35, 1.0]],
-	"parafanghi_tolti": [["vite_carrozzeria_m6 parafango", "vite", 0.0, 0.4], ["parafango_ant destro", DX * 380, 0.4, 1.0], ["parafango_ant sinistro", -DX * 380, 0.4, 1.0]],
+	"parafanghi_tolti": [["vite_carrozzeria_m6 parafango", "vite", 0.0, 0.4], ["parafango_ant destro", DX * 380, 0.4, 1.0], ["parafango_ant sinistro", -DX * 380, 0.4, 1.0], ["freccia_laterale destro", DX * 380, 0.4, 1.0], ["freccia_laterale sinistro", -DX * 380, 0.4, 1.0]],
 	"cofano_tolto": [["vite_cerniera_m8 cofano", "vite", 0.0, 0.4], ["cofano_ant", SU * 420, 0.4, 1.0], ["tampone_cofano", SU * 420, 0.4, 1.0]],
 }
 const PASSI := [

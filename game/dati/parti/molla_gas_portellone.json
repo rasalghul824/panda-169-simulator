@@ -1,0 +1,123 @@
+{
+  "id": "molla_gas_portellone",
+  "nome": "Molla a gas del portellone",
+  "gruppo": "porte",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "lato": "destro; il sinistro e' lo specchio",
+  "codici": {
+    "oem": [
+      "46827091"
+    ],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "acciaio",
+    "densita_kg_m3": 7850
+  },
+  "quote": {
+    "lunghezza": {
+      "valore": 502.0,
+      "unita": "mm",
+      "stato": "catalogo",
+      "nota": "Estesa, da centro a centro delle sfere. Altri cataloghi: 503 e 504.",
+      "fonte": "autodoc_molla"
+    },
+    "corsa": {
+      "valore": 199.0,
+      "unita": "mm",
+      "stato": "catalogo",
+      "nota": "Altri cataloghi: 192,5, 193 e 200.",
+      "fonte": "autodoc_molla"
+    },
+    "diametro_cilindro": {
+      "valore": 18.0,
+      "unita": "mm",
+      "stato": "catalogo",
+      "nota": "Diametro esterno.",
+      "fonte": "autoparti_molla"
+    },
+    "diametro_stelo": {
+      "valore": 8.0,
+      "unita": "mm",
+      "stato": "catalogo",
+      "nota": "Stelo.",
+      "fonte": "autoparti_molla"
+    },
+    "lunghezza_cilindro": {
+      "valore": 280.0,
+      "unita": "mm",
+      "stato": "catalogo",
+      "nota": "Lunghezza del corpo.",
+      "fonte": "autoparti_molla"
+    },
+    "forza": {
+      "valore": 280,
+      "unita": "N",
+      "stato": "catalogo",
+      "nota": "Quella che spinge a molla estesa.",
+      "fonte": "autoparti_molla"
+    },
+    "peso": {
+      "valore": 0.24,
+      "unita": "kg",
+      "stato": "catalogo",
+      "nota": "Da 0,235 a 0,30 secondo la marca.",
+      "fonte": "autodoc_molla"
+    },
+    "diametro_sfera": {
+      "valore": 10.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "nuova": {
+      "etichetta": "Buona",
+      "modello": "res://modelli/molla_gas_portellone_nuova.glb"
+    },
+    "scarica": {
+      "etichetta": "Scarica",
+      "modello": "res://modelli/molla_gas_portellone_scarica.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Apri a metà e lascia: deve salire da solo. A freddo spinge meno.",
+    "azione": "Ispeziona",
+    "nuova": {
+      "esito": 0,
+      "testo": "Stelo lucido e asciutto, 280 N. Si smonta col portellone sorretto da un ALTRO, non dalle molle: con un cacciavite si allargano i fermagli, senza toglierli, poi si tira"
+    },
+    "scarica": {
+      "esito": 2,
+      "testo": "Olio sullo stelo o portellone che cala: il gas è uscito. Si cambiano in coppia. PERICOLO: dentro c'è gas ad alta pressione, mai forarla né scaldarla"
+    }
+  },
+  "mostra": [
+    [
+      "Estesa",
+      "lunghezza"
+    ],
+    [
+      "Corsa",
+      "corsa"
+    ],
+    [
+      "Forza",
+      "forza"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "autodoc_molla": "https://www.auto-doc.it/pezzi-di-ricambio/pistoncini-portellone-10926/fiat/panda/panda-169/1491-1-4-natural-power-169axhia",
+    "autoparti_molla": "https://www.autoparti.it/molle-a-gas/fiat/panda-169",
+    "elearn_molla_gas": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753122"
+  }
+}

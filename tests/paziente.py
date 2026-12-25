@@ -12,6 +12,7 @@ DATI = json.loads((GAME / "dati/diagnosi.json").read_text(encoding="utf-8"))
 MINIMO, ALTO = 820.0, 3000.0
 ARIA, PASSI, COLLETTORE = 8.0, 45.0, 360.0      # al minimo da sano: aria in kg/h, passi dell'attuatore, mbar
 PORTE = {"N50": "serratura guida", "N51": "serratura passeggero", "N55": "serratura dietro a sinistra", "N56": "serratura dietro a destra"}
+FRECCE = {1: ("sinistra", "LSf LPs F20"), 2: ("destra", "LDf LPd F21")}
 LIMITE, SOGLIA = 25.0, 18.0                     # correzione massima della miscela, e oltre quale si accende la spia (%)
 
 
@@ -207,6 +208,8 @@ class Paziente:
             out.append("chiave")
         elif c.v("e1", "31") > 6 and not c.chiusi["M10r"]:
             out.append("motore spenta anche in MAR")
+        if any(c.e[i].get("r", 0) >= 1e9 for _, lampade in FRECCE.values() for i in lampade.split()):      # il body computer controlla le frecce da solo
+            out.append("avaria luci")
         for v, n in ((p["abs"], "ABS"), (p["sterzo"], "servosterzo"), (p["livello_freni"], "freni")):
             if v:
                 out.append(n)
@@ -287,11 +290,11 @@ class Paziente:
 
     def _tutto(self):
         self.metti("minimo")
-        return self.circuito.comanda(luci=2, freno=1, retro=1, ventola=4, lunotto=1, clacson=1, tergi=1, fendinebbia=1)
+        return self.circuito.comanda(luci=2, freno=1, retro=1, ventola=4, lunotto=1, clacson=1, tergi=1, fendinebbia=1, tergilunotto=1)
 
     def _masse(self):
         c = self._tutto()
-        out = [n for n, a, b in (("morsetto della batteria", "n1", "0"), ("riscaldamento (C16)", "31C", "31"), ("fanale destro", "rd", "31"), ("fanale sinistro", "rs", "31"), ("centralina motore", "31E", "31"), ("fendinebbia (C11)", "31A", "31"), ("piedi del passeggero (C20)", "31D", "31")) if abs(c.v(a, b)) > 0.3]
+        out = [n for n, a, b in (("morsetto della batteria", "n1", "0"), ("riscaldamento (C16)", "31C", "31"), ("fanale destro", "rd", "31"), ("fanale sinistro", "rs", "31"), ("centralina motore", "31E", "31"), ("fendinebbia (C11)", "31A", "31"), ("piedi del passeggero (C20)", "31D", "31"), ("portellone", "31T", "31")) if abs(c.v(a, b)) > 0.3]
         return "Caduta su: " + ", ".join(out) if out else "Tutte sotto 0,3 V"
 
     def _fusibili(self):
@@ -317,13 +320,21 @@ class Paziente:
             male += [c.e[i]["nome"].split(" (")[0].lower() for i in nomi.split() if c.luce(i) < 0.5]
         c.comanda(luci=1, retro=0, fendinebbia=1)
         male += [n for i, n in (("F15", "fendinebbia sinistro"), ("F16d", "fendinebbia destro")) if c.luce(i) < 0.5]
-        c.comanda(fendinebbia=0)
+        c.comanda(luci=0, fendinebbia=0)
+        for k, (lato, lampade) in FRECCE.items():
+            c.comanda(frecce=k)
+            spente = [i for i in lampade.split() if c.luce(i) < 0.5]
+            male += [f"tutte le frecce a {lato}"] if len(spente) == 3 else [c.e[i]["nome"].split(" (")[0].lower() for i in spente]
+        c.comanda(frecce=0, emergenza=1)
+        if all(c.luce(i) < 0.5 for _, lampade in FRECCE.values() for i in lampade.split()):
+            male.append("emergenza")
+        c.comanda(emergenza=0)
         return "Spente o fioche: " + ", ".join(male) if male else "Tutte accese"
 
     def _servizi(self):
         self.metti("mar")
         c, male = self.circuito, []
-        for k, v, i, soglia, nome in (("clacson", 1, "N30", 2, "clacson"), ("tergi", 1, "N15a", 2, "tergi lento"), ("tergi", 2, "N15b", 4, "tergi veloce"), ("lava", 1, "N22", 1, "lavavetri"), ("lunotto", 1, "LUN", 6, "lunotto"),
+        for k, v, i, soglia, nome in (("clacson", 1, "N30", 2, "clacson"), ("tergi", 1, "N15a", 2, "tergi lento"), ("tergi", 2, "N15b", 4, "tergi veloce"), ("lava", 1, "N22", 1, "lavavetri"), ("lava", 2, "N22", 1, "lavalunotto"), ("tergilunotto", 1, "N16", 2, "tergilunotto"), ("lunotto", 1, "LUN", 6, "lunotto"),
                                       ("ventola", 1, "N85", 2, "ventola alla 1"), ("ventola", 2, "N85", 4, "ventola alla 2"), ("ventola", 3, "N85", 6, "ventola alla 3"), ("ventola", 4, "N85", 10, "ventola alla 4"),
                                       ("vetro_guida", 1, "N60", 5, "vetro guida (alza)"), ("vetro_guida", 2, "N60", 5, "vetro guida (abbassa)"), ("vetro_pass", 1, "N61", 5, "vetro passeggero (alza)"), ("vetro_pass", 2, "N61", 5, "vetro passeggero (abbassa)"),
                                       ("serrature", 1, "N50 N51 N55 N56", 2, "chiudi"), ("serrature", 2, "N50 N51 N55 N56", 2, "apri")):
@@ -332,9 +343,21 @@ class Paziente:
             if fermi:       # delle quattro serrature dice quali, se non sono ferme tutte
                 male.append(nome if len(i.split()) == 1 else f"serrature ({nome})" if len(fermi) == 4 else ", ".join(f"{PORTE[x]} ({nome})" for x in fermi))
             c.comanda(**{k: 0})
+        if abs(c.comanda(tergi=1, retro=1).ampere["N16"]) < 2:
+            male.append("tergilunotto in retromarcia")
+        c.comanda(tergi=0, retro=0)
+        if c.v("f6", "31T") > 6:
+            male.append("tergilunotto (si ferma dove capita)")
         if c.v("o1", "31") < 9:
             male.append("radio")
         return male
+
+    def _portellone(self):
+        self.metti("mar")
+        c = self.circuito.comanda(portellone=1)
+        scatta = "Scatta" if abs(c.ampere["N57"]) > 2 else "Non scatta: %s V alla sua spina" % virgola(abs(c.v("tp2", "31T")))
+        c.comanda(portellone=0)
+        return scatta + (". Da chiuso la luce resta accesa" if c.luce("LBA") > 0.5 else ". Da chiuso la luce è spenta")
 
     def _giro_servizi(self):
         male = self._servizi()

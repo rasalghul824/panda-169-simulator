@@ -5,7 +5,8 @@ from pathlib import Path
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
 from cellula import CODA, GIOCO, M, VERNICE, dado_saldato, filettato, finito, fondi, genera, meno, quote, scatola  # noqa: E402
 from porte import MENSOLA_ALTA, MENSOLA_BASSA, S_P, VITI_P_POST, specchio  # noqa: E402
-from cellula import A, AV, SU, GIU  # noqa: E402
+from cellula import A, AV, IND, SU, GIU  # noqa: E402
+from auto import piastra  # noqa: E402
 
 ID = "pannello_coda"
 
@@ -21,7 +22,13 @@ def crea(variante="nuovo"):
     for v in (-1, 1):                               # alette per la vite di lato
         y = sorted((M + v * 599.0, M + v * 712.0))
         fondi(o, scatola(298.0, 346.0, *y, z1 - 7.0, z1, 0.5))
-    viti = []
+    # Mensolina dello scontrino del portellone, davanti alla parete.
+    import portellone_comune as T
+    m, a, b, c = T.MENSOLA_P
+    fondi(o, scatola(m - 1.6, m, M - a, M + a, b, c, 0))
+    for d in (-a, a - 1.6):
+        fondi(o, piastra([(b + 1.0, m - 1.0), (z1 - 0.6, m - 1.0), (z1 - 0.6, m - 34.0), (z1 - 6.0, m - 34.0)], (0, M + d + 1.6, 0), IND, SU, 1.6, 0))
+    viti = [(p, SU, "vite_scontrino_portellone", T.S_BASE + 2 * GIOCO + 1.6) for p in T.VITI_SCONTR_P]
     for (p, v), n in zip(VITI_P_POST, (S_P + 2 * GIOCO + s, None, S_P + 2 * GIOCO + s)):
         if n:
             viti += [(q, v, "vite_paraurti_post", n) for q in (p, specchio(p))]

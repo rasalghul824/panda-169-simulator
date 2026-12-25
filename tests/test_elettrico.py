@@ -67,6 +67,10 @@ def test_quote():
     assert ingombro("centralina_vano_motore", "scatola")[2] == pytest.approx(Q["centralina_vano_motore"]["profondita"], abs=0.1)
     f = Q["faro_ant"]
     assert ingombro("faro_ant", "vetro")[:2] == pytest.approx([f["altezza"], f["larghezza"]], abs=4)
+    f = Q["freccia_laterale"]
+    assert ingombro("freccia_laterale", "lente")[[0, 2]] == pytest.approx([f["altezza"], f["larghezza"]], abs=0.2)
+    for i in ("lampada_wy5w", "lampada_py21w"):
+        assert ingombro(i)[1] == pytest.approx(Q[i]["altezza"], abs=0.1), i
     p = Q["fanale_post"]
     assert ingombro("fanale_post", "scatola")[:2] == pytest.approx([p["altezza"], p["larghezza"]], abs=0.1)
     assert Q["morsetto_positivo"]["diametro_foro"] == q["polo_positivo"] > q["polo_negativo"] == Q["morsetto_negativo"]["diametro_foro"], "i due morsetti non si scambiano"
@@ -168,6 +172,21 @@ def test_batteria_a_sinistra(tutto):
     b, f = tutto["batteria cassa"].bounding_box(), tutto["centralina_vano_motore scatola"].bounding_box()
     assert b[4] < -678 and f[4] < -678
     assert 0 < b[2] - f[5] < 80
+
+
+def test_frecce_nelle_loro_sedi(tutto):
+    """Le laterali sono incastrate nel parafango; le lampade stanno dietro la loro lente e dentro il portalampada."""
+    for l, s in (("destro", 1), ("sinistro", -1)):
+        a = l[:-1] + "a"
+        lente = tutto[f"freccia_laterale {l} lente"]
+        pelle = vicini()[f"carrozzeria parafango_ant {l} carrozzeria"]
+        assert (lente.translate([0, -1.5 * s, 0]) ^ pelle).volume() > 50, "si appoggia alla lamiera"
+        assert (tutto[f"lampada_wy5w {a} vetro"] ^ tutto[f"freccia_laterale {l} corpo"].hull()).volume() > 500
+        for dove, chi, verso in (("dietro", f"fanale_post {l} freccia", 1), ("davanti", f"faro_ant {l} freccia", -1)):
+            b = tutto[f"lampada_py21w {dove} {a} vetro"].bounding_box()
+            f = tutto[chi].bounding_box()
+            assert f[0] < (b[0] + b[3]) / 2 < f[3] and f[1] < (b[1] + b[4]) / 2 < f[4], (dove, l)
+            assert (f[2] + f[5] - b[2] - b[5]) * verso > 0, (dove, l, "la lente e' davanti alla lampada")
 
 
 def test_in_moto(tutto):
