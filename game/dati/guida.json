@@ -1,0 +1,16 @@
+{
+ "pagine": [
+  ["Il tuo mestiere", "Hai un'officina che ripara Fiat Panda 1.2.\n\nArriva un cliente e racconta che cosa non va. Tu trovi il guasto, ordini il pezzo, lo monti con gli attrezzi, provi l'auto e ti fai pagare.\n\nSe preferisci guardare i pezzi con calma, senza soldi e senza orologio, dal menu scegli Officina libera."],
+  ["1. Diagnosi", "Leggi che cosa dice il cliente e scegli le prove. Ogni prova dice come si fa, quello che hai letto e il valore buono: il giudizio è tuo.\n\nComincia da quello che è gratis: occhi, orecchie, mani. Poi lo strumento. Smontare viene per ultimo.\n\nUna buona prova divide il problema a metà: qualunque risposta dia, hai scartato mezza auto."],
+  ["2. Ordina il pezzo", "Lo paghi subito. La roba piccola arriva in un'ora e mezza, quella grande il giorno dopo.\n\nSe il pezzo era sbagliato te ne accorgi al collaudo, e resta sulle tue spalle: il cliente paga solo quello giusto.\n\nMentre aspetti puoi lavorare su un'altra auto."],
+  ["3. Lavora: svitare", "I cerchi arancioni sono le viti da fare. In basso tocca quello che hai in mano e si apre la cassetta.\n\nScegli la leva e la bussola della misura giusta, poi tocca la vite. Non sai la misura? Che vite è? te la dice.\n\nFatta una, Ripeti sulle altre finisce le uguali. Quando non ci sono più cerchi premi il pulsante del passo."],
+  ["4. Lavora: rimontare", "Sempre in tre tempi: prima le Dita, che imboccano la vite. Poi il cricchetto, che la accosta. Infine la dinamometrica, regolata alla coppia giusta: quando fa clic ti fermi.\n\nTroppo lenta si svita da sola, troppo stretta si spezza. Il collaudo le trova tutte."],
+  ["5. Collaudo e conto", "Un giro di prova dice se il difetto è sparito e se qualche vite non è a posto. Puoi rifarla, o consegnare lo stesso: ma il cliente torna, e te la fa pagare.\n\nLavoro giusto e in tempo: la reputazione sale, e con lei quanto puoi chiedere all'ora. Pezzi sbagliati, viti lente e ritardi la fanno scendere."],
+  ["Se ti serve una mano", "In diagnosi: Chiedi un indizio, costa dieci minuti.\n\nAl lavoro: Che vite è? e Collaudo.\n\nLa partita si salva da sola a ogni passo: puoi chiudere quando vuoi e riprendere da lì.\n\nPrezzi e tempi segnati come stimati non hanno una fonte. Le coppie da confermare vanno controllate sul manuale prima di usarle su un'auto vera."]
+ ],
+ "consigli": {
+  "officina": "Tocca un cliente per prendere la sua auto. Le stelle dicono quanto è lungo il lavoro: comincia da una.",
+  "diagnosi": "Leggi il sintomo, poi Prove. Quando sei sicuro: Ordina.",
+  "ripara": "Cerchi arancioni = viti da fare. In basso a sinistra apri la cassetta e scegli l'attrezzo."
+ }
+}

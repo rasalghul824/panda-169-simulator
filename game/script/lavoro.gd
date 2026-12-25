@@ -339,6 +339,7 @@ func nuova_vista() -> void:
 	_stacca()
 	viti.clear()
 	_memoria.clear()
+	Accesso.dimentica()
 	_ultima = {}
 	fase = ""
 	secondi = 0
@@ -363,7 +364,7 @@ func prepara(p: Array) -> void:
 	viti.clear()
 	fase = ""
 	if p[2] is float:
-		var allenta: Array = Serraggio.lavori().allenta.get(visore.vista, {}).get(p[1], [])
+		var allenta := _del_lavoro(Serraggio.lavori().allenta.get(visore.vista, {}).get(p[1], []))
 		if _smonta(p):
 			if allenta:
 				for q in allenta:
@@ -389,7 +390,12 @@ func _ha_viti(proprieta: String) -> bool:
 
 
 func _riprende() -> Array:
-	return Serraggio.lavori().riprendi.get(visore.vista, {}).get(_p[1], []) if not _smonta(_p) else []
+	return _del_lavoro(Serraggio.lavori().riprendi.get(visore.vista, {}).get(_p[1], [])) if not _smonta(_p) else []
+
+
+## Con un cliente si toccano solo le viti che servono: per le pastiglie il dado da 32 resta dov'e'.
+func _del_lavoro(proprieta: Array) -> Array:
+	return proprieta.filter(func(q: String) -> bool: return visore.gioco == null or visore.gioco.riguarda(q))
 
 
 func _cerca(proprieta: String) -> Dictionary:
