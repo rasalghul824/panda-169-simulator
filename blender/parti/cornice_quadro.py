@@ -14,7 +14,7 @@ def crea(variante="buona"):
     f, s = Z_FACCIA + GIOCO, q["spessore"]
     o = scatola(su0 + 0.6, su1 - 0.6, y0 + 0.6, y1 - 0.6, f + 3 - q["profondita"], f + 2.5, 1.0)
     fondi(o, scatola(su0 - 2, su1 + 5, y0 - 5, y1 + 5, f, f + 3, 0.8))
-    meno(o, [scatola(su0 + 0.6 + s, su1 - 0.6 - s, y0 + 0.6 + s, y1 - 0.6 - s, 500, 700, 0)])
+    meno(o, [scatola(su0 + 0.6 + s, su1 - 0.6 - s, y0 + 0.6 + s, y1 - 0.6 - s, 500, 760, 0)])
     return finito(ID, [(o, "plastica", GRIGIO_PLANCIA)])
 
 

@@ -314,7 +314,8 @@ const PEZZI := {
 	"silenziatore_post": ["Silenziatore", 1.15, Vector2(-0.6, -0.55)],
 	"guarnizione_scarico": ["Guarnizione", 0.18, Vector2(0.6, 0.8)],
 	"dado_scarico": ["Dado", 0.06, Vector2(0.6, 0.6)],
-	"fascetta_scarico": ["Fascetta", 0.2, Vector2(2.4, 0.4)],
+	"fascetta_scarico": ["Collare sil.", 0.2, Vector2(2.4, 0.4)],
+	"fascetta_catalizzatore": ["Collare cat.", 0.2, Vector2(2.4, 0.4)],
 	"gommino_scarico": ["Gommino", 0.14, Vector2(0.5, 0.4)],
 	"gancio_scarico": ["Gancio", 0.17, Vector2(0.7, 0.2)],
 	"paracalore_scarico": ["Paracalore", 0.32, Vector2(2.5, 0.35)],
@@ -530,7 +531,7 @@ const GRUPPI := {
 		"vaschetta_acqua", "tappo_vaschetta", "tubo_vaschetta", "tubo_sfiato", "fascetta_grande", "fascetta_media", "fascetta_piccola"],
 	"Benzina": ["serbatoio_benzina", "pompa_benzina", "guarnizione_pompa", "ghiera_pompa", "vite_serbatoio", "bocchettone_benzina", "tappo_benzina", "manicotto_benzina", "fascetta_benzina", "tubo_mandata",
 		"tubo_sfiato_serbatoio", "canister", "vite_canister", "tubo_vapori_serbatoio", "tubo_vapori_motore", "valvola_vapori", "tubo_vapori_aspirazione", "interruttore_inerziale"],
-	"Scarico": ["tubo_scarico_centrale", "silenziatore_post", "guarnizione_scarico", "dado_scarico", "fascetta_scarico", "gommino_scarico", "gancio_scarico", "paracalore_scarico", "vite_paracalore", "staffa_catalizzatore", "vite_staffa_scarico", "paracalore_pianale"],
+	"Scarico": ["tubo_scarico_centrale", "silenziatore_post", "guarnizione_scarico", "dado_scarico", "fascetta_catalizzatore", "fascetta_scarico", "gommino_scarico", "gancio_scarico", "paracalore_scarico", "vite_paracalore", "staffa_catalizzatore", "vite_staffa_scarico", "paracalore_pianale"],
 	"Scocca": ["longherone_ant", "traversa_rinforzo_ant", "traversa_superiore_ant", "staffa_radiatore", "staffa_vaschetta", "supporto_batteria", "staffa_batteria", "pianale", "vite_scocca_m6", "vite_scocca_m8", "vite_scocca_m10"],
 	"Carrozz.": ["cofano_ant", "cerniera_cofano", "asta_cofano", "tampone_cofano", "serratura_cofano", "cavo_cofano", "griglia_ant", "paraurti_ant", "fendinebbia", "cornice_fendinebbia", "portatarga_ant", "targa_ant", "parafango_ant", "passaruota_ant", "ossatura_parafango", "vite_carrozzeria_m6", "vite_cerniera_m8", "vite_paraurti", "vite_autofilettante"],
 	"Aria": ["filtro_aria", "scatola_filtro", "coperchio_filtro", "gancio_filtro", "guarnizione_farfalla", "vite_filtro_aria", "manicotto_aria", "presa_aria", "tubo_vapori_olio"],
@@ -691,7 +692,7 @@ const AUTO := {
 	"cellula": ["Scocca dell'abitacolo", "Paratia, pianale, sottoporta, fiancate, tetto: è tutto saldato, i passi la aprono solo per vederla.\n\nArancione: struttura. Azzurro: lamiera a vista.\n\nAltezza, larghezza, lunghezza e passo dal libretto. Le sagome sono stimate."],
 	"porte": ["Porte e vetri", "Porte con serrature e alzacristalli, vetri, portellone e paraurti dietro.\n\nCerniere a 32 Nm, scontrini a 24, numero di viti e dadi dal manuale Fiat.\n\nMolle a gas di catalogo. Forme stimate. Portellone completo: cerniere a 30 Nm, dadi a 8. Mancano cilindretto della chiave e guarnizioni delle porte."],
 	"interni": ["Interni", "Sedili, cinture, mobiletto, cielo e mensola. Tetto e fiancata destra non sono disegnati, per guardare dentro.\n\nViti dei sedili 24 Nm, cinture 40 e 20 Nm dal manuale Fiat.\n\nForme e posizioni stimate. Mancano airbag, soglie e cinture dietro."],
-	"plancia": ["Plancia", "Rivestimento, bocchette, condotti dell'aria e la traversa d'acciaio che regge tutto.\n\nPezzi e ordine dei lavori dal manuale Fiat, uscite dell'aria dal libretto.\n\nTutte le forme e il numero delle viti sono stimati. Mancano radio e airbag."],
+	"plancia": ["Plancia", "Rivestimento, bocchette, condotti dell'aria e la traversa d'acciaio che regge tutto.\n\nPezzi e ordine dei lavori dal manuale Fiat, uscite dell'aria dal libretto.\n\nProfondità e consolle da foto misurate, le altre forme e il numero delle viti sono stimati. Mancano radio e airbag."],
 	"aria": ["Aria e riscaldamento", "Trascina il cursore: è la manopola della temperatura.\n\nLa plancia ha la sua vista. In trasparenza gli sportelli sono segnati in ocra: quelli veri sono neri.\n\nFiltro e radiatore di catalogo; sagome stimate."],
 }
 ## Viste e gruppi con la vernice lucida dell'auto.

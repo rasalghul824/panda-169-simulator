@@ -2,7 +2,7 @@
 
 importer="3d_texture"
 type="CompressedTexture3D"
-uid="uid://df2eklqq6bpml"
+uid="uid://cjbx3sodd2pry"
 path="res://.godot/imported/piantone_sterzo_guasto.png-edddd1316da52e82fea538dd16b75f84.ctex3d"
 metadata={
 "vram_texture": false
@@ -25,4 +25,4 @@ compress/channel_pack=1
 mipmaps/generate=false
 mipmaps/limit=-1
 slices/horizontal=8
-slices/vertical=7
+slices/vertical=8

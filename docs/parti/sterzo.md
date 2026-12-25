@@ -58,7 +58,8 @@ Solidi chiusi, quote, 990 mm da punta a punta, nessun contatto da un fermo all'a
 
 - **Diametro di sterzata**: il modello gira in circa 7,2 m, il libretto dice 9,1. Con 152 mm di corsa servirebbe un braccio di sterzo piu' lungo dei 125 mm presi da una foto, ma a 140 la testina tocca il cerchio. Misurare braccio e corsa vera.
 - Massa: 3,3 kg calcolati con i tiranti, 4,6 da catalogo. Il corpo vero e' piu' robusto.
-- Posizione di volante, piantone e pignone; sagoma di traversa, piantone e volante: stimate.
+- Volante: dal disegno quotato Fiat 2751165 il mozzo sta 807 mm dietro l'asse anteriore e 729 sopra, col piano inclinato di 25 gradi (+-15 mm). Qui 805, 705 e 33 gradi, per far passare il piantone sotto il quadro e davanti alla paratia. La centralina del servosterzo sta ora sotto il tubo: sopra passa il condotto della bocchetta. Da guardare.
+- Posizione di piantone e pignone; sagoma di traversa, piantone e volante: stimate.
 - Coppie di scatola, snodi, giunto e volante: **nessuna fonte**, serve il manuale d'officina.
 
 ## Fonti

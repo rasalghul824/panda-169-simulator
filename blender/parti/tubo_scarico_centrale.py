@@ -1,9 +1,9 @@
-"""Tubo centrale: flangia, flessibile, tubo con due perni per i gommini, capo allargato. In sede."""
+"""Tubo centrale: labbro per il collare, flessibile, tubo con due perni per i gommini, capo allargato. In sede."""
 import sys
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
-from scarico import APPESI, BASSO, CALZA, CORRE, DIETRO, DX, FINE_FLESSIBILE, FINE_TUBO, FLESSIBILE, LAMIERA, LINEA_DAVANTI, LINEA_DIETRO, MOTORE, QT, VISSUTO, Y, arrugginito, b, blocco, cavo, finito, flangia, fondi, genera, giro, math, meno, perno, piastra, posa, sagoma_flangia, tubo  # noqa: E402
+from scarico import APPESI, BASSO, CALZA, CORRE, DIETRO, DX, FACCIA, FINE_FLESSIBILE, FINE_TUBO, FLESSIBILE, LAMIERA, LINEA_DAVANTI, LINEA_DIETRO, QT, VERSO_SCARICO, VISSUTO, Y, arrugginito, blocco, cavo, finito, fondi, genera, giro, labbro, math, meno, perno, piastra  # noqa: E402
 
 ID = "tubo_scarico_centrale"
 
@@ -25,9 +25,7 @@ def calza():
 def crea(variante="nuovo"):
     r, s = QT["diametro_tubo"] / 2, QT["spessore"]
     davanti, vuoto = cavo(LINEA_DAVANTI, r, s)
-    piatto = flangia(sagoma_flangia(12), 1.6, 1.6 + QT["spessore_flangia"])
-    posa(piatto, b(MOTORE))
-    fondi(davanti, piatto)
+    fondi(davanti, labbro(FACCIA, VERSO_SCARICO, r))
     meno(davanti, [vuoto])
 
     dietro, vuoto = cavo(LINEA_DIETRO, r, s)

@@ -8,16 +8,16 @@ const SU := Vector3(-1, 0, 0)
 const DX := Vector3(0, 1, 0)
 const DIETRO := Vector3(0, 0, 1)
 const DONDOLIO := 2.0      ## Gradi: quanto il motore gira sui supporti dando gas.
-const CON_MOTORE := ["guarnizione_scarico", "paracalore_scarico", "vite_paracalore", "dado_scarico flangia", "staffa_catalizzatore", "vite_staffa_scarico", "collettore_scarico", "sonda_lambda", "sonda_valle", "dado_collettore", "blocco_motore", "coppa_olio"]
+const CON_MOTORE := ["guarnizione_scarico", "paracalore_scarico", "vite_paracalore", "fascetta_catalizzatore", "dado_scarico catalizzatore", "staffa_catalizzatore", "vite_staffa_scarico", "collettore_scarico", "sonda_lambda", "sonda_valle", "dado_collettore", "blocco_motore", "coppa_olio"]
 const DAL_MOTORE := ["collettore_scarico", "sonda_lambda", "sonda_valle", "dado_collettore", "blocco_motore", "coppa_olio"]  ## Presi da motore.json.
 const VELATI := ["silenziatore_post", "tubo_scarico_centrale"]
 ## Per ogni passo: [inizio del nome, "vite" o spostamento in mm, da, a]. Le viti escono verso la testa, i dadi dalla parte opposta.
 const MOSSE := {
 	"paracalore_tolto": [["vite_paracalore", "vite", 0.0, 0.5], ["paracalore_scarico", -DIETRO * 170, 0.4, 1.0]],
-	"fascetta_tolta": [["dado_scarico fascetta", "vite", 0.0, 0.6], ["fascetta_scarico sella", DX * 90, 0.5, 0.9], ["fascetta_scarico staffa", -DX * 90, 0.5, 1.0]],
+	"fascetta_tolta": [["dado_scarico silenziatore", "vite", 0.0, 0.6], ["fascetta_scarico", DX * 90, 0.5, 1.0]],
 	"gommini_dietro_tolti": [["gommino_scarico silenziatore", (DIETRO - SU) * 70, 0.0, 1.0]],
 	"silenziatore_tolto": [["silenziatore_post", DIETRO * 60, 0.0, 0.4], ["silenziatore_post", DIETRO * 200 - SU * 240, 0.4, 1.0]],
-	"dadi_flangia_tolti": [["dado_scarico flangia", "vite", 0.0, 1.0]],
+	"dadi_flangia_tolti": [["dado_scarico catalizzatore", "vite", 0.0, 0.6], ["fascetta_catalizzatore", -DIETRO * 90, 0.5, 1.0]],
 	"gommini_centrali_tolti": [["gommino_scarico tubo", (DIETRO - SU) * 70, 0.0, 1.0]],
 	"tubo_tolto": [["tubo_scarico_centrale", -SU * 330, 0.0, 1.0]],
 	"guarnizione_tolta": [["guarnizione_scarico", -SU * 90, 0.0, 1.0]],
@@ -33,26 +33,26 @@ const PASSI := [
 	["Dai gas", "dondolo", 1.0, "Il motore gira un poco sui suoi supporti e si porta dietro il catalizzatore. Il flessibile si piega: senza di lui si spezzerebbe il tubo."],
 	["Lascia il gas", "dondolo", 0.0, "Se il flessibile si strappa spesso, il colpevole può essere un supporto motore rotto."],
 	["Togli il paracalore", "paracalore_tolto", 1.0, "Auto sui cavalletti e scarico FREDDO: scotta ancora un'ora dopo. Occhiali, perché cade ruggine. L'ordine dei lavori è quello del manuale Fiat: si parte da qui."],
-	["Togli la fascetta", "fascetta_tolta", 1.0, "Sbloccante la sera prima, chiave 13. Se il dado gira a vuoto o si arrotonda, si taglia: la fascetta è da cambiare comunque."],
+	["Togli il collare dietro", "fascetta_tolta", 1.0, "Un dado M10 solo. Sbloccante la sera prima. Se gira a vuoto o si arrotonda, si taglia: il collare è da cambiare comunque."],
 	["Sfila i gommini dietro", "gommini_dietro_tolti", 1.0, "Acqua e sapone, poi leva o pinza per gommini. Prima metti un sostegno sotto: tolti questi, il silenziatore cade."],
 	["Togli il silenziatore", "silenziatore_tolto", 1.0, "Si sfila all'indietro dal capo del tubo, girandolo piano. Se è bloccato: calore, o un taglio lungo il capo vecchio. Il suo tubo passa sopra l'assale, quindi va ruotato per uscire."],
-	["Svita la flangia", "dadi_flangia_tolti", 1.0, "Dadi sui prigionieri del catalizzatore: piano, avanti e indietro. Un prigioniero spezzato qui è un lavoro lungo."],
+	["Togli il collare davanti", "dadi_flangia_tolti", 1.0, "Il manuale Fiat la chiama flangia, ma il suo disegno mostra un collare con un dado M10 solo. Piano, avanti e indietro: se il bullone si spezza si cambia il collare, non il catalizzatore."],
 	["Sfila i gommini centrali", "gommini_centrali_tolti", 1.0, "Il tubo va tenuto in due punti: il flessibile non deve reggere il peso né piegarsi troppo."],
 	["Togli il tubo centrale", "tubo_tolto", 1.0, "Scende dritto. Appoggialo in piano. Guarda la calza del flessibile e l'interno del capo."],
-	["Togli la guarnizione", "guarnizione_tolta", 1.0, "Striscia nera sulla faccia = da lì soffiava. Spazzola le due flange e controlla con una riga che siano piane."],
+	["Togli la guarnizione", "guarnizione_tolta", 1.0, "Striscia nera sulla faccia = da lì soffiava. Spazzola i due labbri e controlla con una riga che siano piani."],
 	["Togli lo scudo", "scudo_tolto", 1.0, "Il paracalore sotto il pavimento: quattro viti da 10. Si toglie solo se è strappato o se dietro c'è da lavorare. Guarda il pavimento: vernice bollita = lì il calore passava."],
 	["Togli la staffa", "staffa_tolta", 1.0, "Lega il catalizzatore al basamento: due viti nel motore, una sul tubo. Va tolta PRIMA dei dadi del collettore, altrimenti resta appeso qui e si crepa."],
 	["Togli il catalizzatore", "catalizzatore_tolto", 1.0, "Solo se serve. Dentro ha una ceramica fragile: non batterlo e non farlo cadere. Contiene metalli preziosi: va consegnato, non buttato. Le sonde sono due: segna le spine, non scambiarle."],
 	["Rimetti il catalizzatore", "catalizzatore_tolto", 0.0, "Guarnizione nuova sulla testata, dadi dal centro verso fuori. La sonda va a mano per i primi giri."],
 	["Rimetti la staffa", "staffa_tolta", 0.0, "Collettore già stretto, poi le tre viti a mano e solo alla fine la chiave: 25 Nm, da confermare. Se la staffa va forzata per arrivare ai fori, il collettore è montato storto."],
 	["Rimetti lo scudo", "scudo_tolto", 0.0, "Bordi verso il basso, attorno al tubo. Tra scudo e pavimento deve restare aria: niente stracci, niente antirombo."],
-	["Metti la guarnizione", "guarnizione_tolta", 0.0, "Nuova, asciutta, infilata sui tre prigionieri."],
-	["Rimetti il tubo", "tubo_tolto", 0.0, "Sostenuto, con la flangia sui prigionieri. Il flessibile deve restare dritto: se nasce storto si strappa presto."],
+	["Metti la guarnizione", "guarnizione_tolta", 0.0, "Nuova e asciutta, appoggiata al labbro del catalizzatore."],
+	["Rimetti il tubo", "tubo_tolto", 0.0, "Sostenuto, coi due labbri che combaciano. Il flessibile deve restare dritto: se nasce storto si strappa presto."],
 	["Metti i gommini centrali", "gommini_centrali_tolti", 0.0, "Gommini nuovi, bagnati con acqua e sapone. Mai grasso o olio: rovinano la gomma."],
-	["Accosta la flangia", "dadi_flangia_tolti", 0.0, "Dadi nuovi, solo accostati. Si stringe tutto alla fine, quando lo scarico ha trovato la sua posizione."],
+	["Metti il collare davanti", "dadi_flangia_tolti", 0.0, "La gola a V deve prendere tutti e due i labbri. Dado nuovo: prima solo accostato, si stringe quando lo scarico ha trovato la sua posizione. Poi 40 Nm."],
 	["Rimetti il silenziatore", "silenziatore_tolto", 0.0, "Pasta per scarichi sull'innesto. Il tubo entra nel capo per circa 5 cm, da misurare su quello vecchio."],
 	["Metti i gommini dietro", "gommini_dietro_tolti", 0.0, "Tutti alla stessa altezza e non tirati di lato. Scuoti lo scarico: non deve toccare assale, scocca o cavi del freno a mano."],
-	["Rimetti la fascetta", "fascetta_tolta", 0.0, "A cavallo dei tagli del capo. Ora stringi, dalla flangia verso la coda: 25 Nm alla flangia e 20 alla fascetta, da confermare sul manuale."],
+	["Rimetti il collare dietro", "fascetta_tolta", 0.0, "A cavallo dei tagli del capo. Stringi dal catalizzatore verso la coda: 40 Nm ogni dado, dal manuale Fiat."],
 	["Rimetti il paracalore", "paracalore_tolto", 0.0, "Grasso al rame sulle viti. Se è crepato attorno a un foro, una rondella larga lo ferma."],
 	["Prova le perdite", "spaccato", 0.0, "All'aperto, motore al minimo: ascolta e passa la mano VICINO alle giunzioni, senza toccare. Un soffio ritmico o fuliggine fresca = perdita. Ristringi dopo i primi chilometri."],
 ]

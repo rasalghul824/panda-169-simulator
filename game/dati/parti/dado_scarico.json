@@ -3,14 +3,14 @@
   "nome": "Dado dello scarico",
   "gruppo": "scarico",
   "veicolo": "Fiat Panda (169) 1.2 8v",
-  "quantita_per_auto": 5,
+  "quantita_per_auto": 2,
   "codici": {"oem": [], "equivalenti": []},
   "materiale": {"nome": "acciaio ramato", "densita_kg_m3": 7850},
   "quote": {
-    "diametro_filetto": {"valore": 8.0, "unita": "mm", "stato": "catalogo", "fonte": "fascetta", "nota": "M8 per la fascetta. Per la flangia e' un'ipotesi."},
-    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "stimato", "nota": "Passo usuale per M8."},
+    "diametro_filetto": {"valore": 10.0, "unita": "mm", "stato": "catalogo", "fonte": "elearn_coppie", "nota": "M10x1,25 per tutti e due i collari, dal manuale Fiat. Prima il modello aveva cinque M8."},
+    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "catalogo", "fonte": "elearn_coppie"},
     "altezza": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
-    "chiave": {"valore": 13.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+    "chiave": {"valore": 17.0, "unita": "mm", "stato": "stimato", "nota": "Usuale per M10. Da provare."}
   },
   "varianti": {
     "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/dado_scarico_nuovo.glb"},
@@ -23,9 +23,12 @@
     "arrugginito": {"esito": 1, "testo": "Spigoli mangiati. Sbloccante la sera prima, chiave a bussola a sei lati. Se gira a vuoto si taglia e si mette nuovo"}
   },
   "mostra": [["Filetto", "diametro_filetto"], ["Chiave", "chiave"]],
-  "serraggi": {},
+  "serraggi": {"collare": {"valore": 40, "unita": "Nm", "stato": "catalogo", "fonte": "elearn_tubo", "nota": "4 daNm, uguale per i due collari."}},
   "montaggio": {"origine": "faccia d'appoggio", "asse_godot": "dado verso -Y"},
   "fonti": {
-    "fascetta": "https://www.autoparti.it/fiat/panda-169/18093/10414/marmitta"
+    "fascetta": "https://www.autoparti.it/fiat/panda-169/18093/10414/marmitta",
+    "elearn_tubo": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752513",
+    "elearn_silenziatore": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752512",
+    "elearn_coppie": "http://4cardata.info/elearn/169/2/2009000/2000901/2001392/2751306"
   }
 }

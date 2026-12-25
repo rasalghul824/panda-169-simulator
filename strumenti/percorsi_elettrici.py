@@ -84,7 +84,7 @@ def segna(griglia, m):
 
 class Spazio:
     def __init__(self, da_stendere):
-        pieni = {**E.vicini(), **E.montati(senza=da_stendere), **E.in_moto(), **{f"{v} {k}": x for v in (-1.0, 1.0) for k, x in abitacolo(("interni",), sedili=v).items() if k.startswith("sedile_ant")}, **{k: x for k, x in abitacolo().items() if not k.startswith("tappeto")}}      # il tappeto si posa sopra i cavi
+        pieni = {**E.vicini(), **E.montati(senza=da_stendere), **E.in_moto(), **{f"{v} {k}": x for v in (-1.0, 1.0) for k, x in abitacolo(("interni",), sedili=v).items() if k.startswith("sedile_ant")}, **{k: x for k, x in abitacolo().items() if not k.startswith(("tappeto", "paratia"))}}      # il tappeto si posa sopra i cavi; la paratia e' gia' il `muro` coi suoi PASSAGGI, e i suoi fori seguono i cavi (FORI_PARATIA in blender/cellula.py)
         base, gruppi = np.zeros(FORMA, bool), {}
         for k, m in pieni.items():
             mesh = m.to_mesh()

@@ -35,8 +35,8 @@ def crea(variante="nuovo"):
     cassa = somma([giro([(0, RIDUTTORE - 60), (18, RIDUTTORE - 60), (20, RIDUTTORE - 58), (24, RIDUTTORE), (rr - 2, RIDUTTORE), (rr, RIDUTTORE + 2), (rr, RIDUTTORE + 50), (rr - 2, RIDUTTORE + 52), (0, RIDUTTORE + 52)], GIUNTO_ALTO, PIANTONE, 64),
                    asta(su(RIDUTTORE + 26, 30, vite_y), su(RIDUTTORE + 26, -66, vite_y), 24, 48, 2)])
     motore = giro([(0, 66.1), (rm + 4, 66.1), (rm + 4, 72), (rm, 73), (rm, 64 + q["lunghezza_motore"] - 4), (rm - 5, 64 + q["lunghezza_motore"]), (0, 64 + q["lunghezza_motore"])], su(RIDUTTORE + 26, 0, vite_y), -LATO, 64)
-    scatola = piastra([(-48, -58), (48, -58), (48, 58), (-48, 58)], su(RIDUTTORE + 105, 0, rt + 8), PIANTONE, LATO, 34 if PIANTONE.cross(LATO).dot(SOPRA) > 0 else -34, 3)
-    piedi = piastra([(-34, -16), (34, -16), (34, 16), (-34, 16)], su(RIDUTTORE + 105, 0, rt - 3), PIANTONE, LATO, 10.95, 0.5)
+    scatola = piastra([(-48, -58), (48, -58), (48, 58), (-48, 58)], su(RIDUTTORE + 105, 0, -rt - 42), PIANTONE, LATO, 34, 3)      # sotto: sopra passa il condotto della bocchetta sinistra
+    piedi = piastra([(-34, -16), (34, -16), (34, 16), (-34, 16)], su(RIDUTTORE + 105, 0, -rt - 7.95), PIANTONE, LATO, 10.95, 0.5)
     tubo = somma([tubo, piedi])
     # Staffa: due ali con quattro fori, si appende sotto la plancia.
     ua = n - 148
