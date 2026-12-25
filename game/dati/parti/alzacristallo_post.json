@@ -1,0 +1,72 @@
+{
+  "id": "alzacristallo_post",
+  "nome": "Alzacristallo a manovella",
+  "gruppo": "porte",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "lato": "destro; il sinistro e' lo specchio",
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "acciaio e plastica",
+    "densita_kg_m3": 3000
+  },
+  "quote": {
+    "sporgenza_perno": {
+      "valore": 21.6,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "corsa": {
+      "valore": 309.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Calcolata: 9 gradi sull'arco del vetro. Da misurare."
+    }
+  },
+  "varianti": {
+    "buono": {
+      "etichetta": "Buono",
+      "modello": "res://modelli/alzacristallo_post_buono.glb"
+    },
+    "rotto": {
+      "etichetta": "Corsoio spezzato",
+      "modello": "res://modelli/alzacristallo_post_rotto.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Gira piano: deve essere uguale per tutta la corsa.",
+    "azione": "Ispeziona",
+    "buono": {
+      "esito": 0,
+      "testo": "Uguale a quello davanti, ma al posto del motorino c'è un perno che esce dal pannello. Nel manuale Fiat le porte dietro hanno solo la manovella"
+    },
+    "rotto": {
+      "esito": 1,
+      "testo": "La manovella gira senza fatica e il vetro resta giù: corsoio rotto o cavo saltato. Si cambia il meccanismo intero"
+    }
+  },
+  "mostra": [
+    [
+      "Perno",
+      "sporgenza_perno"
+    ],
+    [
+      "Corsa",
+      "corsa"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "elearn_manovella": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753109"
+  }
+}

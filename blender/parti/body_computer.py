@@ -19,7 +19,7 @@ def crea(variante="nuovo"):
     meno(cassa, vuoti)
     fondi(cassa, somma([t.box(-a - 14, a + 14, 40, 56, 10, 14, 0.6)]))
     meno(cassa, [t.cil((d * (a + 7), 48, 0), (d * (a + 7), 48, 20), 3.4, 24, 0.1) for d in (-1, 1)])
-    prese = unisci([presa(p, 8.1) for p in ("M1 A", "M1 C")], "prese")
+    prese = unisci([presa(p, 8.1) for p in ("M1 A", "M1 M", "M1 C")], "prese")
     targhetta = t.box(-48, 48, 8, 34, FACCIA_M1 - 0.4, FACCIA_M1 - 0.02, 0.1)
     guasto = variante != "nuovo"
     return finito(ID, [(cassa, "cassa", ((0.16, 0.16, 0.17), 0, 0.6) if not guasto else ((0.14, 0.11, 0.08), 0, 0.9)), (prese, "prese", GRIGIO), (targhetta, "targhetta", ((0.8, 0.8, 0.78), 0, 0.7))])

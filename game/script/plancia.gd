@@ -11,7 +11,7 @@ const PALLINE := 42
 ## Pezzi di altri gruppi: file -> id.
 const ATTORNO := {
 	"aria": ["mezza_scatola_dx", "mezza_scatola_sx", "tubi_riscaldamento", "riparo_tubi", "ventola_abitacolo", "resistenza_ventola", "comandi_riscaldatore", "cavi_riscaldatore"],
-	"elettrico": ["quadro_strumenti", "blocchetto_accensione", "devioguida", "body_computer", "cablaggio_plancia"],
+	"elettrico": ["quadro_strumenti", "blocchetto_accensione", "devioguida", "body_computer", "cablaggio_plancia", "cablaggio_porte", "interruttore_alzacristallo", "pulsantiera_plancia"],
 }
 const IN_SEDE := ["piantone_sterzo", "volante"]
 const VELATI := ["rivestimento_plancia", "condotto_parabrezza", "condotto_centrale", "condotto_laterale", "condotto_piedi", "mezza_scatola_dx", "mezza_scatola_sx", "vano_plancia"]
@@ -22,12 +22,12 @@ const MOSSE := {
 	"cassetto_tolto": [["cassetto_plancia", DIETRO * 260, 0.0, 1.0]],
 	"bocchette_tolte": [["bocchetta_plancia", DIETRO * 160, 0.0, 1.0]],
 	"vano_tolto": [["vano_plancia", SU * 160, 0.0, 1.0]],
-	"comandi_tolti": [["comandi_riscaldatore", DIETRO * 220, 0.0, 1.0], ["cavi_riscaldatore", DIETRO * 220, 0.0, 1.0]],
+	"comandi_tolti": [["comandi_riscaldatore", DIETRO * 220, 0.0, 1.0], ["cavi_riscaldatore", DIETRO * 220, 0.0, 1.0], ["interruttore_alzacristallo", DIETRO * 160, 0.0, 1.0], ["pulsantiera_plancia", DIETRO * 160, 0.0, 1.0]],
 	"plancia_tolta": [["vite_plancia cielo", "vite", 0.0, 0.35], ["vite_plancia fianco", "vite", 0.0, 0.35], ["rivestimento_plancia", SU * 60 + DIETRO * 420, 0.35, 1.0]],
 	"condotti_tolti": [["condotto_laterale destro", DX * 14, 0.0, 0.15], ["condotto_laterale destro", DIETRO * 260, 0.15, 0.5], ["condotto_laterale sinistro", -DX * 14, 0.0, 0.15], ["condotto_laterale sinistro", DIETRO * 260, 0.15, 0.5],
 		["condotto_centrale", DIETRO * 260, 0.4, 0.8], ["condotto_piedi", DIETRO * 60 + DX * 240, 0.4, 0.8], ["condotto_parabrezza", SU * 220, 0.6, 1.0]],
 	"piantone_calato": [["dado_piantone", "vite", 0.0, 0.3], ["vite_traversa_plancia piantone", "vite", 0.1, 0.4], ["blocchetto_accensione", -SU * 260, 0.4, 1.0], ["piantone_sterzo", -SU * 260, 0.4, 1.0]],
-	"body_tolto": [["vite_plancia body", "vite", 0.0, 0.4], ["body_computer", DIETRO * 220, 0.4, 0.8], ["cablaggio_plancia", -SU * 200, 0.4, 1.0]],
+	"body_tolto": [["vite_plancia body", "vite", 0.0, 0.4], ["body_computer", DIETRO * 220, 0.4, 0.8], ["cablaggio_plancia", -SU * 200, 0.4, 1.0], ["cablaggio_porte", -SU * 200, 0.4, 1.0]],
 	"traversa_tolta": [["vite_plancia riscaldatore", "vite", 0.0, 0.3], ["vite_traversa_plancia destra", "vite", 0.0, 0.4], ["vite_traversa_plancia sinistra", "vite", 0.0, 0.4], ["traversa_plancia", SU * 90, 0.4, 0.55], ["traversa_plancia", DIETRO * 420, 0.55, 1.0]],
 }
 const PASSI := [
@@ -47,7 +47,7 @@ const PASSI := [
 	["Togli il cassetto", "cassetto_tolto", 1.0, "Intero. Qui sono sparite anche le viti che lo tengono: contale tu."],
 	["Togli le bocchette", "bocchette_tolte", 1.0, "Spatola di plastica e nastro sulla plancia: il cacciavite lascia il segno."],
 	["Togli il vano centrale", "vano_tolto", 1.0, "Si solleva. In questo modello copre due viti. Il manuale toglie poi radio, pulsanti e mostrina del cambio."],
-	["Togli i comandi", "comandi_tolti", 1.0, "Sgancia i tre cavi e la spina H80 della ventola. Fotografa prima quale cavo va dove."],
+	["Togli i comandi", "comandi_tolti", 1.0, "Sgancia i tre cavi e la spina H80 della ventola. Fotografa prima quale cavo va dove. Ai lati gli interruttori dei vetri, sopra la mostrina dei pulsanti: escono a scatto, prima la cornicetta."],
 	["Togli la plancia", "plancia_tolta", 1.0, "Quattro viti in questo modello, due nei fianchi: si vedono a porte aperte. In due, verso di te. Se non viene c'è ancora una vite o una spina: NON forzare."],
 	["Togli i condotti", "condotti_tolti", 1.0, "Si sfilano senza attrezzi. Segna destra e sinistra e guarda dentro: foglie, monete, penne."],
 	["Cala il piantone", "piantone_calato", 1.0, "Dadi davanti e viti dietro, dice il manuale: qui due e due. Appoggialo sul pavimento, senza tirare i cavi. La sua vite in basso sull'albero può restare."],

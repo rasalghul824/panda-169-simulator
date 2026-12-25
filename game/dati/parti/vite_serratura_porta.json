@@ -1,0 +1,89 @@
+{
+  "id": "vite_serratura_porta",
+  "nome": "Vite M6 della serratura",
+  "gruppo": "porte",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 12,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "acciaio zincato",
+    "densita_kg_m3": 7850
+  },
+  "quote": {
+    "diametro_filetto": {
+      "valore": 6.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Il disegno Fiat mostra tre viti, non la misura."
+    },
+    "passo_filetto": {
+      "valore": 1.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Passo usuale per questo diametro. Da misurare."
+    },
+    "lunghezza": {
+      "valore": 14.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "chiave": {
+      "valore": 10.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Sull'auto l'impronta può essere a brugola o Torx: guardarla."
+    },
+    "altezza_testa": {
+      "valore": 4.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "diametro_flangia": {
+      "valore": 12.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "nuova": {
+      "etichetta": "Nuova",
+      "modello": "res://modelli/vite_serratura_porta_nuova.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Impronta rovinata? Un colpo secco col cacciavite a percussione prima di svitare.",
+    "azione": "Ispeziona",
+    "nuova": {
+      "esito": 0,
+      "testo": "Dodici, tre per porta, dal bordo. Coppia non indicata dal manuale: poca, ma con un velo di frenafiletti medio"
+    }
+  },
+  "mostra": [
+    [
+      "Filetto",
+      "diametro_filetto"
+    ],
+    [
+      "Lunghezza",
+      "lunghezza"
+    ],
+    [
+      "Chiave",
+      "chiave"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "sotto la testa",
+    "asse_godot": "gambo verso -Y"
+  },
+  "fonti": {
+    "elearn_serratura": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753072"
+  }
+}

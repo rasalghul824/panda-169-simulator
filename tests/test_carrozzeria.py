@@ -190,6 +190,18 @@ def test_faro_chiude_il_muso(fermo):
             assert (raggio ^ vetro).volume() + (raggio ^ fermo["paraurti_ant carrozzeria"]).volume() + (raggio ^ fermo["griglia_ant plastica"]).volume() > 0.5 or 474 < d < 482, (su, d)
 
 
+def test_viti_del_faro(fermo, auto):
+    """Tre per lato, dal disegno Fiat: due nelle linguette della traversa, una nella longherina. La testa stringe l'orecchia."""
+    faro = {k: x for k, x in E.montati().items() if k.startswith("faro_ant")}
+    for lato in ("destro", "sinistro"):
+        for k in range(3):
+            n = f"vite_carrozzeria_m6 faro {lato} {k}"
+            v, asse = fermo[n + " zinco"], np.array(SEDI[n]["base"][1])
+            chi = auto["scocca traversa_superiore_ant"] if k < 2 else fermo[f"ossatura_parafango {lato} vernice_scocca"]
+            assert tocca(v, chi, *(asse * 0.4)) > 1, (n, "in presa")
+            assert tocca(v, faro[f"faro_ant {lato} scatola"], *(-asse * 0.5)) > 1, (n, "stringe")
+
+
 def test_fendinebbia_e_targa(fermo):
     """Cornice negli appoggi del paraurti, faretto nella cornice, targa nel portatarga; misure della targa dal Codice della strada."""
     p = fermo["paraurti_ant carrozzeria"]
@@ -238,6 +250,12 @@ def test_smontaggio(auto):
         esce((f"cornice_fendinebbia {l}", f"fendinebbia {l}", f"vite_autofilettante faretto {l}"), [(0, 0, -z) for z in (1, 10, 40, 80, 200)])
     m = via(m, "vite_paraurti", "vite_carrozzeria_m6 unione")
     esce(("paraurti_ant",), [(0, 0, -2), (0, 0, -20), (0, 0, -40), (25, 0, -40), (50, 0, -40), (50, 0, -100), (50, 0, -250), (50, 0, -450)])
+    m = via(m, "vite_carrozzeria_m6 faro")           # via il paraurti, il faro esce in avanti
+    for l in ("destro", "sinistro"):
+        faro = {k: x for k, x in E.montati().items() if k.startswith(f"faro_ant {l}")}
+        for d in (1, 5, 20, 60, 150, 320):
+            mossi = {k: x.translate([0, 0, -float(d)]) for k, x in faro.items()}
+            assert urti(mossi, m) == {} and urti(mossi, resto) == {}, (l, d)
     m = via(m, "vite_carrozzeria_m6 parafango")
     for l, v in (("destro", 1), ("sinistro", -1)):
         esce((f"parafango_ant {l}",), [(0, y * v, 0) for y in (0.5, 3, 10, 40, 150)])

@@ -18,7 +18,7 @@ func file() -> String:
 	return ""
 
 
-## Per ogni passo: [inizio del nome, "vite" o spostamento in mm, da, a]. Piu' righe dello stesso pezzo si sommano.
+## Per ogni passo: [inizio del nome, "vite", "dado" o spostamento in mm, da, a]. Piu' righe dello stesso pezzo si sommano.
 func mosse() -> Dictionary:
 	return {}
 
@@ -142,7 +142,8 @@ func _posa() -> void:
 			if m[2] is Vector3:
 				t.origin += m[2] * k
 			else:
-				t = t * Transform3D(Basis(Vector3.UP, TAU * 12.0 * k), Vector3(0, 70.0 * k, 0))
+				var verso := -1.0 if m[2] == "dado" else 1.0      # le viti escono dalla parte della testa, i dadi dall'altra
+				t = t * Transform3D(Basis(Vector3.UP, verso * TAU * 12.0 * k), Vector3(0, verso * 70.0 * k, 0))
 			visibile = visibile and (k < 1.0 or resta(m[0]) or (m[4] < 1.0 and m[2] is Vector3))
 		t.origin /= 1000.0
 		v.nodo.transform = t

@@ -1,6 +1,6 @@
 """Porte, portellone, vetri, paraurti posteriore. Coordinate dell'auto; superfici e contorni in blender/superfici.py.
 
-Dal manuale Fiat: cerniere avvitate con M8 a 32 Nm, due viti sulla scocca e una sulla porta; paraurti posteriore con tre viti per lato (sotto, di lato, sopra). Sagome e posizioni sono ipotesi.
+Dal manuale Fiat: cerniere avvitate con M8 a 32 Nm, due viti sulla scocca e una sulla porta; paraurti posteriore con tre viti per lato (sotto, di lato, sopra). Serrature, scontrini, alzacristalli: dal manuale Fiat vengono numero delle viti e dei dadi, una sola guida con cavo e due guaine, e le M8 a 24 Nm dello scontrino. Sagome e posizioni sono ipotesi.
 `python3 blender/porte.py` scrive game/dati/porte.json: posizioni e moti letti da tests/abitacolo.py e game/script/gruppo_auto.gd.
 """
 import math
@@ -31,6 +31,41 @@ D_SOPRA, D_LATO, D_SOTTO = 560.0, 690.0, 420.0
 VITI_P_POST = [(A(SU_P + GIOCO, M + D_SOPRA, 2772.0), SU), (A(322.0, M + D_LATO, CODA[1] - 7.0 - GIOCO), AV), (A(SOTTO_P - GIOCO, M + D_SOTTO, 2722.0), GIU)]
 
 
+# --- Serrature, scontrini, alzacristalli --------------------------------------------------------------------------------
+DZ_SERRATURA = 728.0                                # da porta davanti a porta dietro: distanza tra i bordi posteriori
+DZ_ALZA = 740.0                                     # tra le due guide degli alzacristalli
+QSP, QAZ = quote("serratura_porta"), quote("alzacristallo_ant")
+SU_BARRA, Y_BARRA = 370.0, 88.0                     # la barra dello scontrino, a porta chiusa
+PERNO_FORCHETTA = (SU_BARRA + 15.0, Y_BARRA)
+R_FORCHETTA = 20.0
+FACCIA_SERRATURA = 1319.0                           # bordo posteriore della porta, all'interno della battuta
+FACCIA_SCONTRINO = 1333.0                           # dove si appoggia lo scontrino: mensola sul montante centrale, parete della fiancata dietro
+VITI_SERRATURA = [A(su, y, FACCIA_SERRATURA + GIOCO) for su, y in ((340.0, 72.0), (340.0, 92.0), (416.0, 82.0))]
+S_SCONTRINO = 3.0
+VITI_SCONTRINO = [A(su, 78.0, FACCIA_SCONTRINO - S_SCONTRINO - 2 * GIOCO) for su in (352.0, 388.0)]
+MENSOLA_SCONTRINO = (338.0, 402.0, 40.0, 87.0, FACCIA_SCONTRINO, FACCIA_SCONTRINO + 13.5)
+FASCIA_ALZA = (436.0, 500.0)                        # striscia di lamiera della porta tra i due fori di lavoro: ci si avvita l'alzacristallo
+Z_GUIDA, Z_TAMBURO, SU_TAMBURO = 900.0, 770.0, 468.0
+FERMI_GUIDA = [(730.0, Z_GUIDA), (480.0, Z_GUIDA)]  # su, z dei prigionieri
+FERMI_MOTORE = [(SU_TAMBURO, Z_TAMBURO - 35.0), (SU_TAMBURO, Z_TAMBURO + 35.0)]
+GIRI_MANOVELLA = 4.0                                # per tutta la corsa del vetro
+# Fili: dal montante alla porta passano in un soffietto vicino alla cerniera. Punto sulla scocca, punto sulla porta.
+PASSACAVO = {"ant": (A(300.0, 70.0, FACCIA_PORTA), A(300.0, 70.0, 420.0)), "post": (A(265.0, 55.0, 1335.0), A(265.0, 72.0, 1349.0))}
+# Pannello interno: un bordo lo tiene staccato dalla lamiera, li' stanno i dadi.
+STACCO = 6.0
+PANNELLO = PORTA + 0.4 + STACCO                     # profondita' della sua faccia verso la lamiera
+MANIGLIA_INT = box(980.0, 608.0, 1064.0, 652.0)     # sulla porta davanti; dietro, DZ_SERRATURA piu' in la'
+
+
+def nella_porta(su, z, s=0.0):
+    """y della faccia della lamiera interna, dal lato dell'abitacolo; s = piu' in fuori."""
+    return pelle(z, su) - PORTA + s
+
+
+def faccia_dado(su, z):
+    return A(su, nella_porta(su, z) - GIOCO, z)
+
+
 def giro_post():
     """Meta' destra della pianta del paraurti: [(d, z)] dalla mezzeria all'arco della ruota."""
     z0, zl = 2566.0, 2650.0
@@ -55,6 +90,10 @@ def porta(quale, ammaccata=False):
     zm = (z0 + z1) / 2
     o = scatolato(Fianco, c, PORTA, s, (), [finestra(quale)], (c.buffer(-11.0), 12.0))
     vani = [dentro.intersection(box(z0 + 95.0, 330.0, z1, 700.0)), dentro.intersection(box(z0 + 60.0, 120.0, zm + 40.0, 290.0))]     # serratura e alzavetro, altoparlante
+    # Il foro di lavoro grande e' diviso da una striscia: ci si avvita l'alzacristallo.
+    f0, f1 = FASCIA_ALZA
+    grande = vani[0]
+    vani = [grande.intersection(box(0, 0, 3000, f0)), grande.intersection(box(0, f1, 3000, 2000)), vani[1]]
     for v in vani:
         meno(o, [ritaglio_dentro(tondo(v, 20.0))])
     meno(o, [lastra_vetro(vetro_poly(quale).buffer(1.2), 1.0)])
@@ -63,6 +102,15 @@ def porta(quale, ammaccata=False):
         meno(o, [scatola(su - 31.0, su + 31.0, -40.0, 104.0, z0 - 20.0, z0 + 24.0, 0)])
     if quale == "ant":
         meno(o, [scatola(540.0, 870.0, -60.0, 64.0, 380.0, 524.0, 0), *[scatola(su - 38.0, su + 38.0, -40.0, 76.0, 1290.0, 1350.0, 0) for su in SU_CERNIERE]])
+    # Bocca della serratura, le sue tre viti, i prigionieri dell'alzacristallo, il soffietto dei fili, la maniglia.
+    dietro, alza = (0.0, 0.0) if quale == "ant" else (DZ_SERRATURA, DZ_ALZA)
+    meno(o, [scatola(SU_BARRA - 7.0, SU_BARRA + 7.0, 40.0, 96.0, FACCIA_SERRATURA - 29.0 + dietro, FACCIA_SERRATURA + 5.0 + dietro, 0)])
+    meno(o, [foro(p + Vector((0, 0, dietro)), IND, 3.4, 5) for p in VITI_SERRATURA])
+    meno(o, [foro(faccia_dado(su, z + alza), DX, 3.4, 4) for su, z in FERMI_GUIDA + FERMI_MOTORE])
+    if quale == "post":
+        meno(o, [foro(faccia_dado(SU_TAMBURO, Z_TAMBURO + alza), DX, 7.0, 4)])       # passa il perno della manovella
+    meno(o, [foro(PASSACAVO[quale][1], IND, 9.0, 4)])
+    meno(o, [foro(A(727.0, pelle(1275.0, 727.0), 1275.0 + dietro), DX, 6.0, 5)])
     viti = [(p + Vector((0, 0, dz)), SX, "vite_cerniera_porta", S_ALA + 2 * GIOCO + 0.4 + s) for p in VITE_PORTA]
     for v in viti:
         fondi(o, dado_saldato(*v))
@@ -111,15 +159,19 @@ def sedi():
     zero = Vector((0, 0, 0))
     lati = (("destra", False), ("sinistra", True))
     out = [(i, i, zero, None, False) for i in ("parabrezza", "griglia_parabrezza", "portellone", "lunotto", "paraurti_post", "sportello_benzina")]
-    for i in ("porta_ant", "porta_post", "vetro_porta_ant", "vetro_porta_post", "vetro_laterale", "specchio_est"):
+    for i in ("porta_ant", "porta_post", "vetro_porta_ant", "vetro_porta_post", "vetro_laterale", "specchio_est", "alzacristallo_ant", "alzacristallo_post", "manovella_vetro", "cablaggio_porta_ant", "cablaggio_porta_post"):
         out += [(f"{i} {n}", i, zero, None, s) for n, s in lati]
     viti = []
     for quale, dz in (("ant", 0.0), ("post", DZ)):
         v = Vector((0, 0, dz))
         for n, s in lati:
             q = specchio if s else (lambda p: p)
-            out += [(f"maniglia_porta {quale} {n}", "maniglia_porta", v, None, s)]
+            w = Vector((0, 0, DZ_SERRATURA if dz else 0.0))
+            out += [(f"{i} {quale} {n}", i, w, None, s) for i in ("maniglia_porta", "maniglia_interna", "serratura_porta", "scontrino_porta")]
             out += [(f"cerniera_porta {quale} {n} {k}", "cerniera_porta", A(su, 0, dz), None, s) for k, su in enumerate(SU_CERNIERE)]
+            viti += [(f"vite_serratura_porta {quale} {n} {k}", "vite_serratura_porta", q(p + w), IND) for k, p in enumerate(VITI_SERRATURA)]
+            viti += [(f"vite_scontrino {quale} {n} {k}", "vite_scontrino", q(p + w), AV) for k, p in enumerate(VITI_SCONTRINO)]
+            viti += [(f"dado_alzacristallo {quale} {n} {k}", "dado_alzacristallo", q(faccia_dado(su, z + (DZ_ALZA if dz else 0.0))), SX if s else DX) for k, (su, z) in enumerate(FERMI_GUIDA + FERMI_MOTORE)]
             viti += [(f"vite_cerniera_porta scocca {quale} {n} {k}", "vite_cerniera_porta", q(p + v), IND) for k, p in enumerate(VITI_CERNIERE)]
             viti += [(f"vite_cerniera_porta porta {quale} {n} {k}", "vite_cerniera_porta", q(p + v), DX if s else SX) for k, p in enumerate(VITE_PORTA)]
     for n, s in lati:
@@ -132,7 +184,9 @@ def moti():
     r = lambda p: [round(c, 3) for c in p]  # noqa: E731
     asse = lambda z: r(A(0, Y_CERNIERE, z))  # noqa: E731
     return {"mezzeria": M, "cerniera_ant": asse(Z_CERNIERE[0]), "cerniera_post": asse(Z_CERNIERE[1]), "apertura_porta": APERTURA_PORTA, "perno_portellone": r(PERNO_PORTELLONE), "apertura_portellone": APERTURA_PORTELLONE,
-            "perno_vetro": r(A(SU_VETRO, Y_VETRO - RAGGIO_VETRO, 0)), "corsa_vetro": CORSA_VETRO}
+            "perno_vetro": r(A(SU_VETRO, Y_VETRO - RAGGIO_VETRO, 0)), "corsa_vetro": CORSA_VETRO,
+            "perno_forchetta": r(A(*PERNO_FORCHETTA, 0)), "barra": r(A(SU_BARRA, Y_BARRA, 0)), "giro_forchetta": 45.0, "braccio_serratura": {"ant": 1308.0 - Z_CERNIERE[0], "post": 1308.0 + DZ_SERRATURA - Z_CERNIERE[1]},
+            "perno_manovella": r(A(SU_TAMBURO, 0, Z_TAMBURO + DZ_ALZA)), "giri_manovella": GIRI_MANOVELLA, "passacavo": {k: [r(p) for p in v] for k, v in PASSACAVO.items()}}
 
 
 if __name__ == "__main__":

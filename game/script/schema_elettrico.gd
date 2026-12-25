@@ -8,7 +8,7 @@ const FILO := Color("6b7785")
 const PIENO := Color("ffb340")     ## Filo in tensione.
 const MASSA := Color("4fa3ff")
 const SCELTO := Color("6fcf97")
-const MOTORI := ["A20m", "N40", "N50a", "N50b", "N52", "N12a", "N12b", "M86s", "N85"]
+const MOTORI := ["A20m", "N40", "N15a", "N15b", "N22", "N12a", "N12b", "M86s", "N85", "N60", "N61", "N50", "N51", "N55", "N56"]
 const PASSI := [
 	["Gira la chiave su MAR", "chiave", 1.0, "Leggi dall'alto in basso: batteria in alto, massa in basso. Arancione = tensione, azzurro = massa. In MAR si accende la linea 15, quella sotto chiave."],
 	["Avvia il motore", "chiave", 2.0, "Guarda la spia E50s e la linea 30. In AVV la corrente piccola del pin 3 chiude il contatto grande del motorino."],
@@ -26,7 +26,21 @@ const PASSI := [
 	["Ventola alla 1", "ventola", 1.0, "Qui il positivo c'è sempre e si comanda la massa. T08 è chiuso perché la chiave è su MAR."],
 	["Ventola alla 4", "ventola", 4.0, "Alla 1 la corrente attraversa tutta la resistenza O30, che scalda: per questo sta nel flusso d'aria. Tocca N85 e guarda gli ampere."],
 	["Spegni la ventola", "ventola", 0.0, "Alla 4 la massa è diretta. Se una ventola va SOLO alla 4, è aperto il termofusibile O30t. Se non va mai: F08, T08, spina, massa C16."],
-	["Torna all'avviamento", "tavola", 0.0, "Tre prove col tester: positivo prima e dopo T08, volt ai capi della ventola, volt tra 31C e scocca."],
+	["Vai ai fendinebbia", "tavola", 7.0, "Tre prove col tester: positivo prima e dopo T08, volt ai capi della ventola, volt tra 31C e scocca."],
+	["Accendi le posizioni", "luci", 1.0, "Senza posizioni il body computer ignora il pulsante: non è un guasto."],
+	["Premi il pulsante", "fendinebbia", 1.0, "Ora guarda il punto o11: 12 volt a riposo, zero col pulsante premuto."],
+	["Vai agli alzacristalli", "tavola", 8.0, "Una lampada fioca può essere lei. Due fioche insieme: massa C11."],
+	["Alza il vetro di guida", "vetro_guida", 1.0, "A riposo i due fili del motorino sono a massa tutti e due."],
+	["Abbassalo", "vetro_guida", 2.0, "Tocca vg2 e vg4: uno a 12 volt, l'altro a zero."],
+	["Lascia l'interruttore", "vetro_guida", 0.0, "I due punti si sono scambiati: la corrente gira al contrario, il motorino pure."],
+	["Vai alle serrature", "tavola", 9.0, "Prova vera sull'auto: se dopo F47 c'è tensione ma al motorino non arriva, apri il soffietto della porta."],
+	["Apri la porta", "porta", 1.0, "Il contatto è dentro la serratura: porta aperta = ingresso H23 a massa."],
+	["Prova a chiudere", "serrature", 1.0, "Il body computer sa che la porta è aperta."],
+	["Chiudi la porta", "porta", 0.0, "Non succede niente: è giusto così, per non chiudere dentro le chiavi."],
+	["Lascia la chiave", "serrature", 0.0, "Adesso i quattro motorini ricevono corrente insieme, da F38."],
+	["Spegni i fendinebbia", "fendinebbia", 0.0, "Fendinebbia, vetri e serrature hanno in comune la massa C20 dei comandi: se muoiono insieme, si parte da lì."],
+	["Spegni le posizioni", "luci", 0.0, "I fendinebbia accesi con l'aria limpida abbagliano e si prende la multa."],
+	["Torna all'avviamento", "tavola", 0.0, "Dieci tavole, un metodo solo: positivo, comando, utilizzatore, massa."],
 	["Spegni il motore", "chiave", 0.0, "Ora premi 'Trova il guasto' qui sopra: sintomo, comandi e tester, come con un cliente vero."],
 ]
 
@@ -48,7 +62,7 @@ var _fili := []            ## [nodo, Vector2, Vector2]
 var _altrove := {}         ## nodo che continua in un'altra tavola -> nome della tavola
 var _simboli := []         ## [elemento, Rect2]
 var _barra: HFlowContainer
-var _tavole: HBoxContainer
+var _tavole: HFlowContainer
 var _lettura: Label
 var _nome: Label
 var _colpevole: Button
@@ -98,15 +112,14 @@ func monta(guasto: bool) -> void:
 	stile.set_content_margin_all(10)
 	fondo.add_theme_stylebox_override("panel", stile)
 	fondo.set_anchors_preset(Control.PRESET_FULL_RECT)
-	fondo.offset_left = 478
+	fondo.offset_left = 520
 	strato.add_child(fondo)
 	var colonna := VBoxContainer.new()
 	fondo.add_child(colonna)
-	_tavole = HBoxContainer.new()
+	_tavole = HFlowContainer.new()
 	colonna.add_child(_tavole)
 	for i in Circuito.dati().tavole.size():
 		var b := _bottone(Circuito.dati().tavole[i].breve)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.pressed.connect(mostra_tavola.bind(i))
 		_tavole.add_child(b)
 	foglio = Control.new()
@@ -270,7 +283,8 @@ func _impagina() -> void:
 	if foglio == null or foglio.size.x < 50.0:
 		return
 	var colonne := []
-	for r: String in Circuito.dati().tavole[_pagina].rami:
+	var tavola_ora: Dictionary = Circuito.dati().tavole[_pagina]
+	for r: String in tavola_ora.rami + tavola_ora.get("richiami", []):    # i richiami si disegnano, ma il conto li ha gia' in un'altra tavola
 		var p := Array(r.split(" "))
 		if p[-1] in ALTI and not p[0] in ALTI:
 			p.reverse()  # la batteria e l'alternatore si disegnano col piu' in alto
@@ -329,7 +343,7 @@ func _impagina() -> void:
 	var largo := (foglio.size.x - 30.0) / colonne.size()
 	for j in colonne.size():
 		var c: Array = colonne[j]
-		var x := 30.0 + largo * (j + 0.45)
+		var x := 30.0 + largo * (j + 0.33)
 		for i in range(0, c.size(), 2):
 			var n: String = c[i]
 			if not _nodi.has(n):

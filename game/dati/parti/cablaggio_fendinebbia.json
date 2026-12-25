@@ -1,0 +1,71 @@
+{
+  "id": "cablaggio_fendinebbia",
+  "nome": "Cablaggio dei fendinebbia",
+  "gruppo": "elettrico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "rame e plastica",
+    "densita_kg_m3": 2500
+  },
+  "quote": {
+    "diametro_filo": {
+      "valore": 2.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Medio, con l'isolante."
+    },
+    "raggio_curva": {
+      "valore": 20,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Minimo tenuto nel modello."
+    }
+  },
+  "varianti": {
+    "nuovo": {
+      "etichetta": "Buono",
+      "modello": "res://modelli/cablaggio_fendinebbia_nuovo.glb"
+    },
+    "rovinato": {
+      "etichetta": "Rovinato",
+      "modello": "res://modelli/cablaggio_fendinebbia_rovinato.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Segui il fascio con le dita, a batteria staccata.",
+    "azione": "Ispeziona",
+    "nuovo": {
+      "esito": 0,
+      "testo": "Dalla centralina fusibili ai due faretti: F15 a sinistra, F16 a destra, massa C11 davanti a destra. Non tutte le Panda ce l'hanno"
+    },
+    "rovinato": {
+      "esito": 2,
+      "testo": "Le spine stanno in basso e prendono acqua: verde sui contatti e faretto fioco. Pulisci, grasso per contatti, e controlla la massa C11"
+    }
+  },
+  "mostra": [
+    [
+      "Filo medio",
+      "diametro_filo"
+    ],
+    [
+      "Curva minima",
+      "raggio_curva"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "elearn": "http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753511"
+  }
+}

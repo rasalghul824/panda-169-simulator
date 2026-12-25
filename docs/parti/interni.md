@@ -25,6 +25,8 @@ Forme, misure e posizioni sono **ipotesi**. Quante viti per sedile il manuale no
 
 `pianale`: otto dadi M8 per le guide dei sedili. Le guide stanno alte 50 mm perche' sotto passano i cavi.
 
+I pannelli porta stanno 6 mm piu' in dentro, con un bordo contro la lamiera: vedi `porte.md`. Maniglia interna e manovella sono nel gruppo Porte.
+
 ## Non modellati
 
 Airbag, tappeto, cinture e fibbie dietro, leva e meccanismo dei sedili, cuffia della leva del cambio, rivestimenti di montanti e bagagliaio, coperchio sopra la pompa, plafoniera, alette, maniglie, specchietto interno, radio.

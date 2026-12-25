@@ -3,7 +3,7 @@
   "nome": "Vite M6 della carrozzeria",
   "gruppo": "carrozzeria",
   "veicolo": "Fiat Panda (169) 1.2 8v",
-  "quantita_per_auto": 16,
+  "quantita_per_auto": 22,
   "codici": {
     "oem": [],
     "equivalenti": []
@@ -62,7 +62,7 @@
     "azione": "Ispeziona",
     "nuova": {
       "esito": 0,
-      "testo": "Sedici: sette per parafango, due per la serratura. Quella tra parafango e paraurti si blocca spesso: sbloccante la sera prima"
+      "testo": "Ventidue: sette per parafango, tre per faro, due per la serratura. Quella tra parafango e paraurti si blocca spesso: sbloccante la sera prima"
     }
   },
   "mostra": [

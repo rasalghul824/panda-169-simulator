@@ -1,6 +1,6 @@
 # Stato del progetto
 
-Aggiornato: 24 dicembre 2026
+Aggiornato: 25 dicembre 2026
 
 ## Decisioni prese
 
@@ -167,13 +167,13 @@ Scheda unica: `docs/parti/alimentazione.md`. In tutto 61 quote da verificare.
 | Componente | Stato |
 |---|---|
 | Batteria, morsetti, cavi grossi, centralina fusibili, 35 fusibili e 8 relè | Fatto: 11 schede |
-| Centraline, quadro, chiave, devioguida, luci, clacson, tergi, lavavetri | Fatto: 11 schede |
+| Centraline, quadro, chiave, devioguida, luci, clacson, tergi, lavavetri, interruttori dei vetri, pulsantiera | Fatto: 13 schede |
 | Sensori e interruttori | Fatto: 10 schede, avvitati in fori veri |
-| Quattro cablaggi con 51 connettori | Fatto: 4 schede, percorsi calcolati senza contatti |
-| Vista "Elettrico" | Fatto: sette circuiti da seguire, smontaggio, 23 passi |
-| Vista "Schema" | Fatto: schema calcolato, tester, sette tavole (anche la ventola dell'abitacolo), 19 guasti da trovare |
+| Sei cablaggi con 62 connettori | Fatto: 6 schede, percorsi calcolati senza contatti |
+| Vista "Elettrico" | Fatto: dieci circuiti da seguire, smontaggio, 26 passi |
+| Vista "Schema" | Fatto: schema calcolato, tester, dieci tavole (anche fendinebbia, alzacristalli, serrature), 28 guasti da trovare |
 
-Scheda unica: `docs/parti/elettrico.md`. In tutto 98 quote da verificare. Pompa, valvola dei vapori e interruttore inerziale sono quelli del gruppo Benzina: i cavi arrivano li'.
+Scheda unica: `docs/parti/elettrico.md`. In tutto 108 quote da verificare. Pompa, valvola dei vapori e interruttore inerziale sono quelli del gruppo Benzina: i cavi arrivano li'.
 
 ## Gruppo 14: scocca anteriore e pianale
 
@@ -197,9 +197,10 @@ Scheda unica: `docs/parti/scocca.md`. In tutto 28 quote da verificare, e tutte l
 | Parafanghi, longherine saldate, passaruota | Fatto: 3 schede |
 | Paraurti e griglia | Fatto: 2 schede |
 | Fari curvi, a filo di cofano e parafango | Fatto: scheda nel gruppo elettrico |
-| Fendinebbia con cornice, portatarga e targa | Fatto: 4 schede |
+| Viti dei fari | Fatto: tre M6 per lato, dal disegno Fiat |
+| Fendinebbia con cornice, portatarga e targa | Fatto: 4 schede; cavi e circuito nel gruppo elettrico |
 | Viti M6, M8, T30, autofilettanti | Fatto: 4 schede |
-| Vista "Carrozz." | Fatto: serratura, sicura e asta funzionano; 22 passi |
+| Vista "Carrozz." | Fatto: serratura, sicura e asta funzionano; 24 passi |
 
 Scheda unica: `docs/parti/carrozzeria.md`. In tutto 58 quote da verificare. Numero e posto delle viti dai disegni Fiat, pesi dai cataloghi, superfici ipotizzate.
 
@@ -243,11 +244,13 @@ Scheda unica: `docs/parti/cellula.md`. 8 quote da verificare, tutte le sagome so
 | Componente | Stato |
 |---|---|
 | Quattro porte con vetri, cerniere, maniglie, specchi | Fatto: 7 schede |
+| Serrature, scontrini, maniglie interne, fili delle porte | Fatto: 7 schede |
+| Alzacristalli: elettrici davanti, a manovella dietro | Fatto: 4 schede |
 | Portellone, lunotto, parabrezza, vetrini, coperchio alla base del vetro | Fatto: 5 schede |
 | Paraurti posteriore, sportello benzina, viti | Fatto: 4 schede |
-| Vista "Porte" | Fatto: auto intera, porte, vetri e portellone si muovono; 20 passi |
+| Vista "Porte" | Fatto: auto intera, porte in trasparenza, vetri, serrature e portellone si muovono; 30 passi |
 
-Scheda unica: `docs/parti/porte.md`. 28 quote da verificare. Cerniere e paraurti dal manuale Fiat.
+Scheda unica: `docs/parti/porte.md`. 56 quote da verificare. Cerniere, scontrini, paraurti, numero di viti e dadi dal manuale Fiat.
 
 ## Gruppo 20: interni
 
@@ -259,7 +262,7 @@ Scheda unica: `docs/parti/porte.md`. 28 quote da verificare. Cerniere e paraurti
 | Vista "Interni" | Fatto: 24 passi, si arriva alla pompa della benzina |
 
 Scheda unica: `docs/parti/interni.md`. 34 quote da verificare. Coppie dal manuale Fiat.
-**Prossimo**: serrature e alzacristalli coi loro circuiti; insieme, cavi e circuito dei fendinebbia (F15 a sinistra, F16 a destra).
+**Prossimo**: serratura del portellone, molle a gas e tergilunotto coi loro circuiti (N57, I33, E3021), poi le frecce.
 
 ## Lato
 
@@ -270,7 +273,7 @@ Codice pinza: Febi, Brembo e quasi tutti i rivenditori danno 77364842 a destra; 
 
 ## Gruppi successivi
 
-Serrature e alzacristalli con i loro circuiti, airbag, radio, tappeto, cinture dietro, molle del portellone, tergilunotto, diagnosi completa.
+Portellone completo (serratura, molle, tergilunotto), frecce laterali e circuito delle frecce, retronebbia, airbag, radio, tappeto, cinture dietro, diagnosi completa.
 
 ## Questioni aperte
 
@@ -291,7 +294,8 @@ Serrature e alzacristalli con i loro circuiti, airbag, radio, tappeto, cinture d
 - **Sonda lambda a valle**: messa sul tubo d'uscita del catalizzatore, prima della flangia. Il manuale Fiat la chiama "sul catalizzatore - 2" e non la nomina smontando il tubo centrale. Punto, inclinazione e posto della spina sono stimati. Cavo di catalogo da 210 mm, ma altri ricambi vanno da 200 a 480.
 - **Flangia del catalizzatore**: la pagina Fiat 2752513 parla di un dado M10x1,25 a 40 Nm; qui ci sono tre M8 a 25 Nm. Riletta due volte: nomina un dado solo. vedi 'Le cinque domande': il modello non e' stato cambiato. Guardare quanti sono e che chiave prendono, poi correggere.
 - **Vaschetta**: qui e' separata, ma molte 1.2 l'hanno attaccata al radiatore. Guardare per prima cosa: vedi 'Le cinque domande'. Indizio: nel disegno Fiat 1048A10 si vede un tappo rotondo davanti a destra, accanto alla traversa. Un proprietario di una 169 su FiatForum la mostra di fianco al radiatore (https://www.fiatforum.com/threads/oil-cap.489678/post-4614278). Posizioni e soglie della ventola sono stimate, il tubo di ferro viene da una foto: elenco in `docs/parti/raffreddamento.md`.
-- **Carrozzeria**: superfici ipotizzate; servono foto di fronte e di fianco. Viti del paraurti in alto (3 o 4), viti e dadi del passaruota, lato dell'asta, sbalzo anteriore (700). Fari, fendinebbia e portatarga sono presi da due foto, in proporzione. I fendinebbia non hanno ancora cavi ne' circuito, e le viti del faro mancano. Elenco in `docs/parti/carrozzeria.md`.
+- **Carrozzeria**: superfici ipotizzate; servono foto di fronte e di fianco. Viti del paraurti in alto (3 o 4), viti e dadi del passaruota, lato dell'asta, sbalzo anteriore (700). Fari, fendinebbia e portatarga sono presi da due foto, in proporzione. Elenco in `docs/parti/carrozzeria.md`.
+- **Porte**: vetri dietro a manovella secondo il manuale, da guardare sull'auto. Posizione di serratura, maniglia interna, pulsantiera e innesti ipotizzata. F47 lato guida e F48 passeggero: ipotesi, controllare sulla legenda. Elenco in `docs/parti/porte.md`.
 - **Scocca**: sagome di traverse, puntoni, supporto batteria e pianale tutte ipotizzate. Coppia delle M8 della traversa superiore: 24 o 40 Nm secondo la pagina del manuale Fiat. Elenco in `docs/parti/scocca.md`.
 - **Litri dell'impianto di raffreddamento**: qui 4,5 (forum), il manuale Fiat (2752378) dice 6,5. Controllare a quale versione si riferisce, poi correggere `liquido_impianto`.
 - **Scarico**: percorso, forma del silenziatore, numero dei prigionieri, lato e posizione dei gommini sono ipotesi. La traversa ha ora un arco per farlo passare. Forma e viti della staffa del catalizzatore e del paracalore sotto il pavimento sono ipotesi. Elenco in `docs/parti/scarico.md`.
@@ -414,10 +418,12 @@ Il freno posteriore e' a tamburo.
 
 - Superfici comuni in `blender/superfici.py`; `cellula.py`, `porte.py` e `interni.py` scrivono i loro json. Cambiando una superficie rigenerare i pezzi di tutti e tre.
 - Nel gioco ereditano da `GruppoAuto` (gruppo_auto.gd); i conti in Python sono in `tests/abitacolo.py`: cambiarli insieme.
-- Non fanno parte di `vicini()` in `tests/elettrico.py`: e' `test_abitacolo.py` che li prova contro tutta l'auto. Prima di ristendere i cavi vanno aggiunti a `strumenti/percorsi_elettrici.py`.
+- Non fanno parte di `vicini()` in `tests/elettrico.py`: e' `test_abitacolo.py` che li prova contro tutta l'auto. `strumenti/percorsi_elettrici.py` ora ne tiene conto, ma solo i due cablaggi nuovi sono stati stesi cosi': rilanciandolo per tutti, i cavi vecchi potrebbero passare altrove e i fori della paratia (`FORI_PARATIA` in `cellula.py`) vanno ricontrollati.
+- Alzacristalli: forma comune in `blender/alzacristallo.py`, fili in `blender/fili_porta.py`, posizioni in `porte.py`. La porta e' spessa 50 mm: tra vetro abbassato e lamiera interna ce ne sono 15.
+- La serratura dietro e' quella davanti spostata di `DZ_SERRATURA`, l'alzacristallo di `DZ_ALZA`; il soffietto dei fili lo disegna `porte.gd`.
 - Il parabrezza parte da z 222: piu' avanti lo tocca il cofano che si apre. Verso l'abitacolo ci sono pochi millimetri dalla plancia: e' lo stesso dubbio della profondita' della plancia.
 - `sinistra` conta solo per la fiancata: a destra c'e' il vano della benzina (`modello_sx`).
-- Prove veloci: `pytest tests/test_abitacolo.py` (un minuto e mezzo) e `solo_abitacolo.gd` (un minuto).
+- Prove veloci: `pytest tests/test_abitacolo.py` (due minuti) e `solo_abitacolo.gd` (un minuto).
 
 ## Come sono fatti i comandi
 
@@ -431,6 +437,8 @@ Il freno posteriore e' a tamburo.
 - Coordinate dell'auto. `blender/elettrico.py` scrive `game/dati/elettrico.json` (sedi e connettori); `strumenti/percorsi_elettrici.py` legge tutta l'auto e scrive `percorsi_elettrici.json`. Spostando un pezzo vicino ai cavi rilanciarlo.
 - I sensori avvitati nei getti hanno la posizione in `blender/motore.py` (`K36`, `K43`, `K30`, `K50`, `N74`) e `blender/cambio.py` (`I20`): foro e sensore nascono dagli stessi numeri, con `motore.foro` e `minuteria.gambo`.
 - `Circuito` (circuito.gd) e `tests/circuito.py`: stessi conti, cambiarli insieme. Lo schema e' `game/dati/schema_elettrico.json`, scritto a mano.
+- Codici del manuale Fiat: tergi N15, lavavetri N22, serrature N50-N56, motorini dei vetri N60 e N61. F15 e F16 sono anche i faretti: nello schema il destro e' `F16d`.
+- Due rele' che si scambiano (alza e abbassa) devono avere tutti e due il loro `quando`, altrimenti nel calcolo restano chiusi insieme per un istante e bruciano il fusibile.
 - Prove veloci: `pytest tests/test_elettrico.py tests/test_circuito.py` (15 secondi) e `solo_elettrico.gd` (un minuto).
 - `foto.sh` nella vista Schema accetta `--guasto=massa_fanale` e `--comando=freno,1`.
 - Il manuale eLearn della 169 si legge su `4cardata.info/elearn/169/2/2009000/2000901`: usarlo anche per coppie e altri gruppi.

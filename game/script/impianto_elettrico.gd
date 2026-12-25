@@ -14,7 +14,9 @@ const SFONDO_AUTO := ["volante", "servofreno", "pedale_freno", "leva_freno_mano"
 ## Pezzi elettrici gia' modellati con altri gruppi.
 const DEL_MOTORE := ["alternatore", "motorino_avviamento", "bobina_accensione", "rampa_iniettori", "sensore_giri", "sensore_fase", "sonda_lambda", "sonda_valle", "candela"]
 const DELL_AUTO := ["centralina_abs", "piantone_sterzo", "elettroventola", "pompa_benzina", "valvola_vapori", "interruttore_inerziale", "ventola_abitacolo", "resistenza_ventola", "comandi_riscaldatore"]
-const TINTA_CAVI := {"cablaggio_motore": Color("2f9e6e"), "cablaggio_anteriore": Color("2b6fb5"), "cablaggio_plancia": Color("8a5bc4"), "cablaggio_posteriore": Color("c2507c")}
+const TINTA_CAVI := {"cablaggio_motore": Color("2f9e6e"), "cablaggio_anteriore": Color("2b6fb5"), "cablaggio_plancia": Color("8a5bc4"), "cablaggio_posteriore": Color("c2507c"), "cablaggio_fendinebbia": Color("d0a02a"), "cablaggio_porte": Color("2fa3a0")}
+## Pezzi elettrici di carrozzeria e porte: file -> id.
+const DI_ALTRI := {"carrozzeria": ["fendinebbia"], "porte": ["serratura_porta", "alzacristallo_ant", "cablaggio_porta_ant", "cablaggio_porta_post"]}
 const USATI := ["fusibile F22", "rele T09"]  ## Nello stato usurato tra tanti fusibili se ne brucia uno.
 const PIEGA := 190.0  ## mm di cavo che si piegano alzando un morsetto.
 ## Pezzi che si muovono, per ogni passo: [inizio del nome del pezzo, spostamento mm, da, a, resta in vista?].
@@ -36,7 +38,10 @@ const PASSI := [
 	["Segui clacson e tergi", "circuito", 5.0, "Dal pedale al body computer, poi sul pavimento a sinistra fino ai fanali."],
 	["Segui ABS e servosterzo", "circuito", 6.0, "Clacson in basso a sinistra: prende acqua e sale, è tra i primi a guastarsi."],
 	["Segui la ventola interna", "circuito", 7.0, "Quattro sensori ruota arrivano al gruppo ABS. Il servosterzo ha una linea sua, protetta da F05."],
-	["Rivedi tutto", "circuito", 0.0, "Ventola dell'abitacolo: il positivo arriva da F08 e T08, la manopola comanda la massa. Se va solo alla 4, è la resistenza O30."],
+	["Segui i fendinebbia", "circuito", 8.0, "Ventola dell'abitacolo: il positivo arriva da F08 e T08, la manopola comanda la massa. Se va solo alla 4, è la resistenza O30."],
+	["Segui gli alzacristalli", "circuito", 9.0, "Fendinebbia: il pulsante H90 parla col body computer, T14 e F30 mandano la corrente. F15 è il faretto sinistro, F16 il destro, massa C11."],
+	["Segui le serrature", "circuito", 10.0, "Alzacristalli: interruttori sulla plancia, relè nel body computer, F47 e F48. I fili entrano nella porta accanto alla cerniera: è lì che si spezzano."],
+	["Rivedi tutto", "circuito", 0.0, "Chiusura centralizzata: comanda la serratura di chi guida, il body computer aziona tutte e quattro. Un fusibile solo, F38."],
 	["Stacca il negativo", "negativo_staccato", 1.0, "Quadro spento, chiave in tasca, aspetta qualche minuto che le centraline si addormentino. SEMPRE prima il meno: se la chiave da 10 tocca la scocca non succede nulla."],
 	["Stacca il positivo", "positivo_staccato", 1.0, "Allarga il morsetto e sfilalo dritto, senza fare leva sul polo. Ora il positivo. Per l'airbag aspetta il tempo scritto sul manuale."],
 	["Togli la batteria", "batteria_tolta", 1.0, "Prima la fascia che la ferma: una vite da 13, vista 'Scocca'. Pesa una dozzina di chili e contiene acido: dritta, con guanti e occhiali."],
@@ -59,6 +64,9 @@ const SGUARDI := {
 	"circuito 3": [Vector3(-0.35, -0.68, -0.3), 2.6, Vector2(2.5, 0.45)],
 	"circuito 5": [Vector3(-0.4, -0.75, 0.0), 2.4, Vector2(2.2, 0.5)],
 	"circuito 7": [Vector3(-0.5, -0.65, 0.3), 1.6, Vector2(-0.7, 0.35)],
+	"circuito 8": [Vector3(-0.35, -0.6, -0.2), 2.4, Vector2(2.4, 0.4)],
+	"circuito 9": [Vector3(-0.45, -0.68, 0.7), 2.9, Vector2(-0.6, 0.45)],
+	"circuito 10": [Vector3(-0.4, -0.68, 1.1), 3.6, Vector2(-0.6, 0.5)],
 	"negativo_staccato": [Vector3(-0.44, -0.89, -0.12), 0.75, Vector2(2.55, 0.6)],
 	"positivo_staccato": [Vector3(-0.44, -0.89, -0.12), 0.75, Vector2(2.55, 0.6)],
 	"batteria_tolta": [Vector3(-0.48, -0.89, -0.1), 1.2, Vector2(2.55, 0.45)],
@@ -120,6 +128,10 @@ func monta(usato: bool) -> void:
 	for s in JSON.parse_string(FileAccess.get_file_as_string("res://dati/motore.json")).sedi:
 		if s.id in DEL_MOTORE:
 			_voce(s, motore, _stato(s.id, usato))
+	for file in DI_ALTRI:
+		for s in JSON.parse_string(FileAccess.get_file_as_string("res://dati/%s.json" % file)).sedi:
+			if s.id in DI_ALTRI[file]:
+				_voce(s, Vector3.ZERO, _stato(s.id, usato))
 	for id in DELL_AUTO:
 		_voce({"nome": id, "id": id, "p": [0.0, 0.0, 0.0]}, Vector3.ZERO, _stato(id, usato))
 	_posa()

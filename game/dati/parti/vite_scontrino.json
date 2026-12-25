@@ -1,0 +1,98 @@
+{
+  "id": "vite_scontrino",
+  "nome": "Vite M8 dello scontrino",
+  "gruppo": "porte",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 8,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "acciaio zincato",
+    "densita_kg_m3": 7850
+  },
+  "quote": {
+    "diametro_filetto": {
+      "valore": 8.0,
+      "unita": "mm",
+      "stato": "catalogo",
+      "nota": "Manuale Fiat: M8.",
+      "fonte": "elearn_scontrino"
+    },
+    "passo_filetto": {
+      "valore": 1.25,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Passo usuale per questo diametro. Da misurare."
+    },
+    "lunghezza": {
+      "valore": 14.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "chiave": {
+      "valore": 13.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Sull'auto l'impronta può essere a brugola o Torx: guardarla."
+    },
+    "altezza_testa": {
+      "valore": 4.5,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "diametro_flangia": {
+      "valore": 15.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "nuova": {
+      "etichetta": "Nuova",
+      "modello": "res://modelli/vite_scontrino_nuova.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Guarda se il contorno dello scontrino è segnato.",
+    "azione": "Ispeziona",
+    "nuova": {
+      "esito": 0,
+      "testo": "Otto, due per porta: 24 Nm dal manuale Fiat. Prima segna il contorno dello scontrino, poi allenta"
+    }
+  },
+  "mostra": [
+    [
+      "Filetto",
+      "diametro_filetto"
+    ],
+    [
+      "Lunghezza",
+      "lunghezza"
+    ],
+    [
+      "Chiave",
+      "chiave"
+    ]
+  ],
+  "serraggi": {
+    "scontrino": {
+      "valore": 24,
+      "unita": "Nm",
+      "stato": "catalogo",
+      "fonte": "elearn_scontrino",
+      "nota": "Scontrino sul montante della porta anteriore. Dietro si usa lo stesso valore: da confermare."
+    }
+  },
+  "montaggio": {
+    "origine": "sotto la testa",
+    "asse_godot": "gambo verso -Y"
+  },
+  "fonti": {
+    "elearn_scontrino": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753035"
+  }
+}

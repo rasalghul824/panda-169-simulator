@@ -2,6 +2,7 @@
 
 Legge i modelli di tutta l'auto e le porte di game/dati/elettrico.json, poi stende ogni cablaggio come un albero: ogni ramo parte dalla sua spina e
 raggiunge il punto piu' vicino del fascio gia' steso, restando accosto ai pezzi senza toccarli. Scrive game/dati/percorsi_elettrici.json.
+Coi nomi di uno o piu' cablaggi stende solo quelli e lascia gli altri dove sono: python3 strumenti/percorsi_elettrici.py cablaggio_porte
 Va rilanciato quando si sposta o si aggiunge un pezzo vicino ai cavi; poi si rigenerano cablaggio_* e cavo_*.
 """
 import json
@@ -16,6 +17,7 @@ from skimage.graph import MCP_Geometric
 RADICE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RADICE / "tests"))
 import elettrico as E  # noqa: E402
+from abitacolo import montati as abitacolo  # noqa: E402
 
 H = 10.0
 INIZIO, FINE = np.array([-1000.0, -1560.0, -760.0]), np.array([330.0, 200.0, 2960.0])
@@ -37,8 +39,10 @@ CABLAGGI = {
     "cavo_alternatore": (4.5, ["contatto alternatore", ("B+", 1)]),
     "cavo_massa": (5.5, ["-", ("massa C3", 1), ("massa C2", 1)]),
     "cablaggio_motore": (None, ["M10 B", ("A30", 3), ("N70 4", 2), ("N70 3", 2), ("N70 2", 2), ("N70 1", 2), ("K46", 2), ("K47", 3), ("K36", 2), ("K43", 4), ("K56", 3), ("N74", 4), ("K50", 2), ("K30", 1), ("K17", 4), ("K18", 4), ("L10", 2)]),
-    "cablaggio_anteriore": (None, ["B1 X", ("M10 A", 14), ("massa C60", 3), ("M50", 14), ("F11 a", 3), ("F11 b", 2), ("N52", 2), ("F10 b", 2), ("F10 a", 3), ("N30", 2), ("N12", 3), ("K70 dx", 2), ("K70 sx", 2), ("A20 50", 1), ("A10 D", 1), ("I20", 2), ("N50", 4)]),
+    "cablaggio_anteriore": (None, ["B1 X", ("M10 A", 14), ("massa C60", 3), ("M50", 14), ("F11 a", 3), ("F11 b", 2), ("N22", 2), ("F10 b", 2), ("F10 a", 3), ("N30", 2), ("N12", 3), ("K70 dx", 2), ("K70 sx", 2), ("A20 50", 1), ("A10 D", 1), ("I20", 2), ("N15", 4)]),
     "cablaggio_plancia": (None, ["M1 A", ("B1 Y", 16), ("H1", 5), ("H5", 10), ("E50", 8), ("I30", 2), ("M86", 6), ("massa C15", 3), ("N85", 2), ("O30", 4), ("H80", 5), ("massa C16", 3)]),
+    "cablaggio_fendinebbia": (None, ["B1 Z", ("F16", 2), ("F15", 2), ("massa C11", 2)]),
+    "cablaggio_porte": (None, ["M1 M", ("D30", 8), ("H42", 3), ("H90", 2), ("massa C20", 5), ("D31", 6), ("H43", 3), ("D35", 4), ("D36", 4)]),
     "cablaggio_posteriore": (None, ["M1 C", ("I50", 3), ("I40", 1), ("N40", 4), ("massa C30", 2), ("K72 dx", 2), ("K72 sx", 2), ("F31", 6), ("F30", 6)]),
 }
 
@@ -65,8 +69,8 @@ def segna(griglia, m):
 
 
 class Spazio:
-    def __init__(self):
-        pieni = {**E.vicini(), **E.montati(senza=E.CABLAGGI), **E.in_moto()}
+    def __init__(self, da_stendere):
+        pieni = {**E.vicini(), **E.montati(senza=da_stendere), **E.in_moto(), **abitacolo()}
         base, gruppi = np.zeros(FORMA, bool), {}
         for k, m in pieni.items():
             mesh = m.to_mesh()
@@ -222,8 +226,11 @@ def taglia(radice, rami):
 
 
 def main():
-    s, out = Spazio(), {}
-    for nome, (r, capi) in CABLAGGI.items():
+    scelti = sys.argv[1:] or list(CABLAGGI)
+    s, file = Spazio(scelti), E.GAME / "dati/percorsi_elettrici.json"
+    out = {} if len(scelti) == len(CABLAGGI) else json.loads(file.read_text(encoding="utf-8"))["cablaggi"]
+    for nome in scelti:
+        r, capi = CABLAGGI[nome]
         radice, rami = stendi(s, nome, r, capi)
         tratti, strade = taglia(radice, rami)
         for t in tratti:
@@ -239,7 +246,7 @@ def main():
         print(f"{nome}: {len(tratti)} tratti, {lung / 1000:.2f} m, raggio massimo {max(t['raggio'] for t in tratti)} mm")
     testo = '{\n"nota": "Scritto da strumenti/percorsi_elettrici.py: non modificare a mano. mm, coordinate dell\'auto.",\n"cablaggi": {\n'
     testo += ",\n".join(f'{json.dumps(k)}: {json.dumps(v)}' for k, v in out.items()) + "\n}\n}\n"
-    (E.GAME / "dati/percorsi_elettrici.json").write_text(testo, encoding="utf-8")
+    file.write_text(testo, encoding="utf-8")
 
 
 if __name__ == "__main__":

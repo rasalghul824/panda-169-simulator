@@ -13,7 +13,7 @@ SEDI = {v["nome"]: v for v in DATI["sedi"]}
 IDS = sorted({v["id"] for v in DATI["sedi"]})
 PORTE, MASSE = DATI["porte"], DATI["masse"]
 SPECCHIO = trimesh.transformations.reflection_matrix([0, MEZZO, 0], [0, 1, 0])
-CABLAGGI = ("cablaggio_motore", "cablaggio_anteriore", "cablaggio_plancia", "cablaggio_posteriore", "cavo_positivo", "cavo_alternatore", "cavo_massa")
+CABLAGGI = ("cablaggio_motore", "cablaggio_anteriore", "cablaggio_plancia", "cablaggio_posteriore", "cablaggio_fendinebbia", "cablaggio_porte", "cavo_positivo", "cavo_alternatore", "cavo_massa")
 
 
 def sede(v):

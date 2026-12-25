@@ -13,6 +13,7 @@ import bmesh  # noqa: E402
 from carrozzeria import A, AV, DX, FELTRO, FINE_COFANO, GIOCO, GIU, IND, M, PLASTICA_NERA, SU, SX, TINTA, VERNICE, ZINCATO, asta, b, blocco, bordo, dado_saldato, filettato, finito, fondi, foro, genera, guscio, lin, liscio, meno, piastra, quote, scatola, somma, verso_y  # noqa: E402,F401
 from comune import interseca  # noqa: E402
 from mathutils import Matrix, Vector  # noqa: E402
+from shapely import affinity  # noqa: E402,F401
 from shapely.geometry import LineString, Point, Polygon, box  # noqa: E402
 from shapely.ops import unary_union  # noqa: E402,F401
 

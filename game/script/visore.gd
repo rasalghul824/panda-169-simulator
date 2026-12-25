@@ -411,6 +411,21 @@ const PEZZI := {
 	"griglia_parabrezza": ["Base vetro", 1.4, Vector2(1.9, 0.6)],
 	"paraurti_post": ["Paraurti post.", 2.0, Vector2(-1.0, 0.3)],
 	"sportello_benzina": ["Sportello", 0.25, Vector2(0.4, 0.2)],
+	"serratura_porta": ["Serratura", 0.34, Vector2(2.7, 0.25)],
+	"scontrino_porta": ["Scontrino", 0.15, Vector2(2.5, 0.35)],
+	"vite_scontrino": ["Vite scontr.", 0.07, Vector2(0.6, 0.35)],
+	"vite_serratura_porta": ["Vite serr.", 0.07, Vector2(0.6, 0.35)],
+	"alzacristallo_ant": ["Alzacr. el.", 0.65, Vector2(2.6, 0.2)],
+	"alzacristallo_post": ["Alzacr. man.", 0.65, Vector2(2.6, 0.2)],
+	"dado_alzacristallo": ["Dado M6", 0.04, Vector2(0.6, 0.6)],
+	"maniglia_interna": ["Man. interna", 0.22, Vector2(2.8, 0.2)],
+	"manovella_vetro": ["Manovella", 0.22, Vector2(2.7, 0.25)],
+	"cablaggio_porta_ant": ["Fili ant.", 1.0, Vector2(2.5, 0.3)],
+	"cablaggio_porta_post": ["Fili post.", 0.9, Vector2(2.5, 0.3)],
+	"interruttore_alzacristallo": ["Int. vetri", 0.12, Vector2(0.5, 0.35)],
+	"pulsantiera_plancia": ["Pulsantiera", 0.28, Vector2(0.25, 0.3)],
+	"cablaggio_fendinebbia": ["Fendinebbia", 1.6, Vector2(2.4, 0.5)],
+	"cablaggio_porte": ["Porte", 2.3, Vector2(-0.5, 0.5)],
 	"vite_cerniera_porta": ["Vite M8", 0.08, Vector2(0.6, 0.35)],
 	"vite_paraurti_post": ["Vite M6", 0.07, Vector2(0.6, 0.35)],
 	"sedile_ant": ["Sedile ant.", 1.2, Vector2(0.8, 0.25)],
@@ -472,8 +487,8 @@ const GRUPPI := {
 	"Comandi": ["pedale_frizione", "cavo_frizione", "registro_frizione", "leva_cambio", "cavo_innesto", "cavo_selezione", "molletta_cavo"],
 	"Marce": ["albero_primario", "albero_secondario", "ingranaggio_prima", "ingranaggio_seconda", "ingranaggio_terza", "ingranaggio_quarta", "ingranaggio_quinta", "conduttore_quinta", "mozzo_12", "mozzo_34", "mozzo_5", "manicotto_12", "manicotto_sincronizzatore", "anello_sincronizzatore", "ingranaggio_retro", "perno_retro", "cuscinetto_primario", "cuscinetto_secondario", "paraolio_primario", "dado_quinta"],
 	"Differenz.": ["corona_differenziale", "scatola_differenziale", "planetario", "satellite", "perno_satelliti", "vite_corona", "cuscinetto_differenziale", "paraolio_semiasse", "anello_semiasse", "sensore_velocita"],
-	"Batteria": ["batteria", "vaschetta_batteria", "morsetto_positivo", "morsetto_negativo", "cavo_positivo", "cavo_massa", "cavo_alternatore", "centralina_vano_motore", "fusibile", "maxifusibile", "rele", "cablaggio_motore", "cablaggio_anteriore", "cablaggio_plancia", "cablaggio_posteriore"],
-	"Elettrico": ["centralina_motore", "body_computer", "quadro_strumenti", "blocchetto_accensione", "devioguida", "faro_ant", "lampada_h4", "fanale_post", "clacson", "motorino_tergicristallo", "pompa_lavavetri"],
+	"Batteria": ["batteria", "vaschetta_batteria", "morsetto_positivo", "morsetto_negativo", "cavo_positivo", "cavo_massa", "cavo_alternatore", "centralina_vano_motore", "fusibile", "maxifusibile", "rele", "cablaggio_motore", "cablaggio_anteriore", "cablaggio_plancia", "cablaggio_posteriore", "cablaggio_fendinebbia", "cablaggio_porte"],
+	"Elettrico": ["centralina_motore", "body_computer", "quadro_strumenti", "blocchetto_accensione", "devioguida", "faro_ant", "lampada_h4", "fanale_post", "clacson", "motorino_tergicristallo", "pompa_lavavetri", "interruttore_alzacristallo", "pulsantiera_plancia"],
 	"Sensori": ["sensore_temperatura", "sensore_pressione", "pressostato_olio", "sensore_detonazione", "sensore_farfalla", "attuatore_minimo", "interruttore_retromarcia", "interruttore_stop", "interruttore_freno_mano", "sensore_abs_post", "sonda_valle"],
 	"Raffredd.": ["radiatore", "elettroventola", "vite_ventola", "vite_spurgo_radiatore", "gommino_radiatore", "manicotto_superiore", "manicotto_inferiore", "tubo_acqua", "vite_tubo_acqua",
 		"vaschetta_acqua", "tappo_vaschetta", "tubo_vaschetta", "tubo_sfiato", "fascetta_grande", "fascetta_media", "fascetta_piccola"],
@@ -486,7 +501,7 @@ const GRUPPI := {
 	"Riscald.": ["radiatore_riscaldamento", "tubi_riscaldamento", "riparo_tubi", "guarnizione_paratia", "mezza_scatola_dx", "mezza_scatola_sx", "sportello_miscela", "sportelli_aria", "ventola_abitacolo", "resistenza_ventola", "comandi_riscaldatore", "cavi_riscaldatore", "manicotto_riscaldamento", "manicotto_ritorno", "fascetta_riscaldamento", "vite_riscaldatore", "vite_spurgo_riscaldamento"],
 	"Plancia": ["rivestimento_plancia", "cornice_quadro", "cassetto_plancia", "vano_plancia", "bocchetta_plancia", "condotto_centrale", "condotto_laterale", "condotto_parabrezza", "condotto_piedi", "traversa_plancia", "montante_plancia", "vite_traversa_plancia", "dado_piantone", "vite_plancia"],
 	"Cellula": ["paratia", "tunnel_pianale", "sottoporta", "fiancata", "tetto", "passaruota_post", "pannello_coda"],
-	"Porte": ["porta_ant", "porta_post", "vetro_porta_ant", "vetro_porta_post", "vetro_laterale", "cerniera_porta", "maniglia_porta", "specchio_est", "portellone", "lunotto", "parabrezza", "griglia_parabrezza", "paraurti_post", "sportello_benzina", "vite_cerniera_porta", "vite_paraurti_post"],
+	"Porte": ["porta_ant", "porta_post", "serratura_porta", "scontrino_porta", "alzacristallo_ant", "alzacristallo_post", "maniglia_interna", "manovella_vetro", "cablaggio_porta_ant", "cablaggio_porta_post", "vite_serratura_porta", "vite_scontrino", "dado_alzacristallo", "vetro_porta_ant", "vetro_porta_post", "vetro_laterale", "cerniera_porta", "maniglia_porta", "specchio_est", "portellone", "lunotto", "parabrezza", "griglia_parabrezza", "paraurti_post", "sportello_benzina", "vite_cerniera_porta", "vite_paraurti_post"],
 	"Interni": ["sedile_ant", "guida_sedile", "poggiatesta", "sedile_post", "schienale_post", "cintura_ant", "pannello_porta_ant", "pannello_porta_post", "mobiletto", "cielo_tetto", "mensola_bagagli", "vite_sedile", "vite_cintura"],
 	"Insieme": ["motore", "cambio", "comandi", "raffreddamento", "alimentazione", "scarico", "scocca", "cellula", "porte", "interni", "carrozzeria", "aria", "plancia", "impianto_elettrico", "schema_elettrico", "montati", "posteriore", "sospensione_post", "banco", "sterzo", "impianto_freni"],
 }
@@ -627,7 +642,7 @@ const AUTO := {
 	"motore": ["Motore 1.2 8v", "Tutto il motore, con le misure vere dove ci sono: alesaggio 70,8 e corsa 78,86 mm.\n\nTrascina il cursore per girare l'albero motore: due giri fanno un ciclo.\n\nForme dei getti e posizione nell'auto sono stimate."],
 	"cambio": ["Frizione e cambio", "Cambio C514 a cinque marce, coi rapporti veri della 1.2 8v: i denti si contano.\n\nTrascina il cursore per girare il motore: col pedale giù o in folle le ruote stanno ferme.\n\nForme dei getti e disposizione interna sono stimate."],
 	"comandi": ["Comandi del cambio", "Pedale e leva, tre cavi, cambio. Ogni cavo ha la sua lunghezza vera: quello che entra da un lato esce dall'altro.\n\nArancione: frizione. Giallo: innesto. Azzurro: selezione. Sull'auto sono neri.\n\nMotore non disegnato. Posizioni e percorso delle guaine sono stimati."],
-	"impianto_elettrico": ["Impianto elettrico", "Batteria, fusibili, centraline, sensori e tutti i cavi. Ogni fascio è più grosso dove passano più fili.\n\nVerde: motore. Azzurro: anteriore. Viola: plancia. Rosa: posteriore.\n\nFusibili e codici sono del manuale Fiat; posizioni e percorsi sono stimati."],
+	"impianto_elettrico": ["Impianto elettrico", "Batteria, fusibili, centraline, sensori e tutti i cavi. Ogni fascio è più grosso dove passano più fili.\n\nVerde: motore. Azzurro: anteriore. Viola: plancia. Rosa: posteriore. Giallo: fendinebbia. Turchese: porte.\n\nFusibili e codici sono del manuale Fiat; posizioni e percorsi sono stimati."],
 	"schema_elettrico": ["Schema elettrico", "Tocca un filo per misurarlo, un simbolo per sapere cos'è. Nero e rosso sono i puntali del tester.\n\nPercorsi principali e fusibili dal manuale Fiat; schema semplificato, resistenze stimate."],
 	"raffreddamento": ["Raffreddamento", "Trascina il cursore: è la temperatura del motore, da 20 a 110 gradi. Termostato, ventola e livello rispondono da soli.\n\nPalline rosse: acqua calda. Azzurre: raffreddata.\n\nVersione senza clima, con vaschetta separata. Posizioni e soglie della ventola sono stimate."],
 	"alimentazione": ["Alimentazione benzina", "Trascina il cursore: sono i litri nel serbatoio, da 0 a 35. Livello, galleggiante e spia rispondono da soli.\n\nPalline gialle: benzina. Verdi: vapori e aria che esce. Azzurre: aria che lava il filtro a carboni.\n\nForma del serbatoio, posizioni e percorsi sono stimati."],
@@ -635,9 +650,9 @@ const AUTO := {
 	"scocca": ["Scocca anteriore e pianale", "Chi regge che cosa: traverse, staffe, supporto della batteria, pianale.\n\nArancione: saldato. Nero: si svita.\n\nViti e coppie delle traverse dal manuale Fiat. Sagome e misure delle lamiere sono stimate."],
 	"carrozzeria": ["Carrozzeria anteriore", "Cofano, serratura, griglia, paraurti, parafanghi: quasi tutto è avvitato e si toglie.\n\nAzzurro e nero: si smonta. Arancione: saldato.\n\nNumero e posto delle viti dai disegni Fiat, pesi dai cataloghi. Le superfici sono stimate."],
 	"cellula": ["Scocca dell'abitacolo", "Paratia, pianale, sottoporta, fiancate, tetto: è tutto saldato, i passi la aprono solo per vederla.\n\nArancione: struttura. Azzurro: lamiera a vista.\n\nAltezza, larghezza, lunghezza e passo dal libretto. Le sagome sono stimate."],
-	"porte": ["Porte e vetri", "Porte, vetri, portellone e paraurti dietro, sull'auto intera.\n\nCerniere, coppia da 32 Nm e viti del paraurti dal manuale Fiat.\n\nForme stimate: non è una copia della carrozzeria vera. Mancano serrature, alzacristalli e molle a gas."],
+	"porte": ["Porte e vetri", "Porte con serrature e alzacristalli, vetri, portellone e paraurti dietro.\n\nCerniere a 32 Nm, scontrini a 24, numero di viti e dadi dal manuale Fiat.\n\nForme stimate. Mancano molle a gas, cilindretto della chiave e guarnizioni."],
 	"interni": ["Interni", "Sedili, cinture, mobiletto, cielo e mensola. Tetto e fiancata destra non sono disegnati, per guardare dentro.\n\nViti dei sedili 24 Nm, cinture 40 e 20 Nm dal manuale Fiat.\n\nForme e posizioni stimate. Mancano airbag, tappeto e cinture dietro."],
-	"plancia": ["Plancia", "Rivestimento, bocchette, condotti dell'aria e la traversa d'acciaio che regge tutto.\n\nPezzi e ordine dei lavori dal manuale Fiat, uscite dell'aria dal libretto.\n\nTutte le forme e il numero delle viti sono stimati. Mancano radio, pulsanti, airbag."],
+	"plancia": ["Plancia", "Rivestimento, bocchette, condotti dell'aria e la traversa d'acciaio che regge tutto.\n\nPezzi e ordine dei lavori dal manuale Fiat, uscite dell'aria dal libretto.\n\nTutte le forme e il numero delle viti sono stimati. Mancano radio e airbag."],
 	"aria": ["Aria e riscaldamento", "Trascina il cursore: è la manopola della temperatura.\n\nLa plancia ha la sua vista. Grigio e ocra sull'auto sono neri.\n\nFiltro e radiatore di catalogo; sagome stimate."],
 }
 ## Con la ruota montata, o con il duomo in vista, la camera arretra.
@@ -664,19 +679,22 @@ var sinistra := false  ## Mostra il lato sinistro: stesso gruppo, specchiato.
 
 func _ready() -> void:
 	gruppi = GridContainer.new()
-	gruppi.columns = 11
+	gruppi.columns = 9
+	gruppi.add_theme_constant_override("v_separation", 2)
 	gruppi.add_theme_constant_override("h_separation", 1)
 	%Viste.get_parent().add_child(gruppi)
 	%Viste.get_parent().move_child(gruppi, 0)
 	for g in GRUPPI:
 		var b := _pulsante(g)
 		b.add_theme_font_size_override("font_size", 10)
+		b.custom_minimum_size.y = 22
 		b.set_meta("gruppo", g)
 		b.pressed.connect(_mostra_gruppo.bind(g))
 		gruppi.add_child(b)
 	for id in PEZZI:
 		var b := _pulsante(PEZZI[id][0])
 		b.custom_minimum_size.x = 80
+		b.add_theme_font_size_override("font_size", 12)  # il pannello deve restare a sinistra del foglio dello schema
 		b.set_meta("vista", id)
 		b.pressed.connect(apri.bind(id))
 		%Viste.add_child(b)
@@ -1077,6 +1095,11 @@ func _foto_da_riga_di_comando() -> void:
 		elif a.begins_with("--angolo="):  # giro,inclinazione in radianti
 			var g := a.trim_prefix("--angolo=").split_floats(",")
 			rotazione = Vector2(g[0], g[1])
+			_aggiorna_camera()
+		elif a.begins_with("--mira="):  # punto guardato (m, coordinate del gruppo) e distanza: x,y,z,d
+			var m := a.trim_prefix("--mira=").split_floats(",")
+			perno.position = contenuto.basis * (Vector3(m[0], m[1], m[2]) - contenuto.centro)
+			distanza = m[3]
 			_aggiorna_camera()
 		elif a == "--sinistra":
 			scegli_lato(true)

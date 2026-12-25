@@ -16,7 +16,7 @@ S = {i: scheda(i) for i in IDS}
 Q = {i: {k: v["valore"] for k, v in d["quote"].items()} for i, d in S.items()}
 CAVI = json.loads((GAME / "dati/percorsi_elettrici.json").read_text(encoding="utf-8"))["cablaggi"]
 # Materiali che raccolgono piu' pezzetti uguali.
-A_PARTI = {"viti", "lame", "spine", "prese", "segni", "lancette", "spie", "leve", "ossido", "occhielli"}
+A_PARTI = {"viti", "lame", "spine", "prese", "segni", "lancette", "spie", "leve", "ossido", "occhielli", "tasti"}
 # Pezzo filettato -> getto che lo porta, verso in cui si sfila (coordinate dell'auto).
 AVVITATI = {"sensore_temperatura ottone": ("motore termostato", (-0.94, 0, 0.34)), "sensore_pressione vite": ("motore collettore_aspirazione", (-1, 0, 0)), "pressostato_olio acciaio": ("motore blocco_motore", (0, 0, 1)),
             "sensore_detonazione vite": ("motore blocco_motore", (0, 0, 1)), "interruttore_retromarcia ottone": ("cambio scatola_cambio", (0, 0, -1))}
@@ -66,7 +66,7 @@ def test_quote():
     assert ingombro("centralina_motore", "cassa")[0] == pytest.approx(Q["centralina_motore"]["altezza"], abs=0.1)
     assert ingombro("centralina_vano_motore", "scatola")[2] == pytest.approx(Q["centralina_vano_motore"]["profondita"], abs=0.1)
     f = Q["faro_ant"]
-    assert ingombro("faro_ant", "scatola")[:2] == pytest.approx([f["altezza"], f["larghezza"]], abs=4)
+    assert ingombro("faro_ant", "vetro")[:2] == pytest.approx([f["altezza"], f["larghezza"]], abs=4)
     p = Q["fanale_post"]
     assert ingombro("fanale_post", "scatola")[:2] == pytest.approx([p["altezza"], p["larghezza"]], abs=0.1)
     assert Q["morsetto_positivo"]["diametro_foro"] == q["polo_positivo"] > q["polo_negativo"] == Q["morsetto_negativo"]["diametro_foro"], "i due morsetti non si scambiano"
@@ -85,7 +85,8 @@ def test_varianti_senza_contatti():
 
 def test_spine_infilate(cavi):
     """Ogni spina tocca il suo pezzo se la si spinge di 3 mm."""
-    fermi = montati(senza=CABLAGGI) | vicini()
+    from abitacolo import montati as abitacolo
+    fermi = montati(senza=CABLAGGI) | vicini() | abitacolo(("porte",))
     aspettano = {"K70 dx", "K70 sx"}            # i cavi ABS davanti li stende il gioco
     for n, p in PORTE.items():
         if n in aspettano:
@@ -230,6 +231,7 @@ def test_grossezza(nome):
 def test_schema_e_pezzi():
     """Ogni simbolo che nomina un pezzo lo nomina giusto, i fusibili hanno gli stessi ampere, le tavole accendono rami veri."""
     altri = {v["nome"] for v in json.loads((GAME / "dati/motore.json").read_text(encoding="utf-8"))["sedi"]} | {"centralina_abs", "piantone_sterzo", "elettroventola", "pompa_benzina", "valvola_vapori", "interruttore_inerziale", "ventola_abitacolo", "resistenza_ventola", "comandi_riscaldatore"}
+    altri |= {v["nome"] for g in ("carrozzeria", "porte") for v in json.loads((GAME / f"dati/{g}.json").read_text(encoding="utf-8"))["sedi"]}
     for i, d in SCHEMA["elementi"].items():
         assert "pezzo" not in d or d["pezzo"] in set(SEDI) | altri, i
         if d["tipo"] == "fusibile":

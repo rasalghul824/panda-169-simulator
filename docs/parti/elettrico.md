@@ -1,6 +1,6 @@
 # Impianto elettrico
 
-Gruppi **Batteria**, **Elettrico**, **Sensori**; viste **Insieme > Elettrico** (tutta l'auto, 23 passi) e **Insieme > Schema** (schema calcolato, tester, 19 guasti da trovare). In tutto 36 schede, 19 metri di fasci e cavi, 48 connettori.
+Gruppi **Batteria**, **Elettrico**, **Sensori**; viste **Insieme > Elettrico** (tutta l'auto, 26 passi) e **Insieme > Schema** (schema calcolato, tester, 10 tavole, 28 guasti da trovare). In tutto 40 schede, 27 metri di fasci e cavi, 62 connettori, piu' i fili dentro le porte.
 
 Pompa benzina (N40), elettrovalvola dei vapori (L10) e interruttore inerziale (I50) sono nel gruppo Benzina; le sonde lambda (K17, K18) nel gruppo Motore.
 
@@ -9,6 +9,11 @@ Pompa benzina (N40), elettrovalvola dei vapori (L10) e interruttore inerziale (I
 ![I fari](../img/elettrico_fari.png)
 ![Batteria staccata](../img/elettrico_batteria.png)
 ![Fusibili](../img/elettrico_fusibili.png)
+![Fendinebbia](../img/elettrico_fendinebbia.png)
+![Serrature](../img/elettrico_porte.png)
+![Schema: fendinebbia](../img/schema_fendinebbia.png)
+![Schema: alzacristalli](../img/schema_alzacristalli.png)
+![Schema: serrature](../img/schema_serrature.png)
 ![Schema: avviamento](../img/schema_avviamento.png)
 ![Schema: iniezione](../img/schema_iniezione.png)
 ![Schema: un guasto da trovare](../img/schema_guasto.png)
@@ -32,6 +37,8 @@ Pompa benzina (N40), elettrovalvola dei vapori (L10) e interruttore inerziale (I
 | Cablaggio anteriore | nessuna | 2 su 2 |
 | Cablaggio plancia | nessuna | 2 su 2 |
 | Cablaggio posteriore | nessuna | 2 su 2 |
+| Cablaggio dei fendinebbia | nessuna | 2 su 2 |
+| Cablaggio delle porte | nessuna | 2 su 2 |
 
 **Elettrico**
 
@@ -48,6 +55,8 @@ Pompa benzina (N40), elettrovalvola dei vapori (L10) e interruttore inerziale (I
 | Clacson | nessuna | 2 su 2 |
 | Motorino del tergicristallo | nessuna | 2 su 2 |
 | Pompa lavavetri | nessuna | 2 su 2 |
+| Interruttore dell'alzacristallo | nessuna | 2 su 2 |
+| Pulsantiera della plancia | nessuna | 3 su 3 |
 
 **Sensori**
 
@@ -70,6 +79,10 @@ Pompa benzina (N40), elettrovalvola dei vapori (L10) e interruttore inerziale (I
 - **Avviamento e ricarica (169)**: F23 alimenta il blocchetto H1; in AVV il pin 3 comanda il motorino; l'alternatore ricarica passando dal motorino; il morsetto D+ dà massa al body computer quando non carica.
 - **Iniezione**: elenco dei componenti dal manuale della 169; alimentazioni F16, F18, T09 con F17, F11 e F22, pompa a massa attraverso l'inerziale: dal manuale della Lancia Ypsilon 1.2 8v, simile ma da confermare sulla Panda.
 - **Ventola dell'abitacolo**: F08, T08, N85, O30, H80, C16. Fonti e ipotesi in `plancia.md`.
+- **Fendinebbia** (E2030): il pulsante sulla mostrina H90 manda una massa (C20) al piedino O11 del body computer; con le posizioni accese questo chiude T14 (bobina da F31, sotto chiave). La corrente arriva ai faretti **F15 (sinistro) e F16 (destro)**, massa C11. **F15 e F16 sono sigle dei faretti, non fusibili**: il fusibile e' F30 da 15 A. Nello schema il destro si chiama F16d, perche' F16 e' gia' il fusibile dell'iniezione.
+- **Alzacristalli** (E3050): H42 e H43 mandano solo segnali di massa; i rele' sono dentro il body computer, che inverte i due fili del motorino. F47 e F48 da 20 A: quale sia il lato guida il manuale non lo dice, qui F47.
+- **Chiusura centralizzata** (E3040): comandano i contatti nella serratura di chi guida (N50) o il telecomando; F38. Con una porta aperta non chiude.
+- **Codici corretti**: il motorino del tergicristallo e' **N15** e la pompa lavavetri **N22** (E3020). Prima qui si chiamavano N50 e N52, ma N50 e' la serratura.
 - **Lampade**: H4 60/55 W, P21/5W, P21W, W5W, dal libretto.
 - **Batteria a sinistra**, lato guidatore: visto sull'auto. Il libretto la mette a destra coi fusibili accanto: qui i fusibili l'hanno seguita, davanti alla batteria: visto anche questo sull'auto.
 - **Sonda a valle**: il manuale elenca K17 "sul catalizzatore" e K18 "sul catalizzatore - 2", senza dire quale sia a monte. Qui K17 e' a monte. Nello schema il suo riscaldatore sta sotto F11 come l'altra: da confermare.
@@ -80,13 +93,14 @@ Pompa benzina (N40), elettrovalvola dei vapori (L10) e interruttore inerziale (I
 - `game/dati/schema_elettrico.json`: ogni ramo è una fila *nodo, elemento, nodo...*. Si scrive a mano: aggiungere un circuito vuol dire aggiungere una riga.
 - `Circuito` (circuito.gd) e `tests/circuito.py` calcolano tensioni e correnti col metodo dei nodi: **stessi conti, cambiarli insieme**. Circa 20 ms per comando.
 - Relè, comandi delle centraline, alternatore e fusibili si aggiornano finché nulla cambia più: un corto fa davvero bruciare il fusibile, e quello nuovo brucia di nuovo.
+- `richiami` in una tavola: rami di un'altra tavola ridisegnati li' per non perdere il filo (per esempio F31). Il conto li ha una volta sola.
 - "Trova il guasto": sintomo raccontato dal cliente, comandi, tester e pinza amperometrica. I colori dei fili spariscono: si trova solo misurando.
-- Limiti: corrente continua e sole resistenze; la pompa resta accesa in MAR (sull'auto si ferma dopo due secondi); frecce, alzacristalli, porte, airbag, radio e rete CAN non ci sono; masse di fari e fanali e comandi del body computer semplificati.
+- Limiti: corrente continua e sole resistenze; la pompa resta accesa in MAR (sull'auto si ferma dopo due secondi); frecce, telecomando, portellone, airbag, radio e rete CAN non ci sono; masse di fari e fanali e comandi del body computer semplificati.
 
 ## Come sono stesi i cavi
 
 - `blender/elettrico.py`: posizioni dei pezzi e dei connettori (`PORTE`), scrive `game/dati/elettrico.json`.
-- `strumenti/percorsi_elettrici.py` legge **tutta l'auto** e trova da solo i percorsi: ogni ramo parte dalla spina e raggiunge il fascio, sta accosto ai pezzi, lontano da scarico, cinghie e ruote, passa la paratia nei fori. Conta i fili e da lì ricava la grossezza. Scrive `percorsi_elettrici.json`. Un minuto e mezzo.
+- `strumenti/percorsi_elettrici.py` legge **tutta l'auto** e trova da solo i percorsi: ogni ramo parte dalla spina e raggiunge il fascio, sta accosto ai pezzi, lontano da scarico, cinghie e ruote, passa la paratia nei fori. Conta i fili e da lì ricava la grossezza. Coi nomi di uno o più cablaggi stende solo quelli e lascia fermi gli altri. Ora gira anche attorno a cellula, porte e interni. Scrive `percorsi_elettrici.json`. Un minuto e mezzo.
 - Raffreddamento e scarico sono già compresi: i cavi girano attorno a radiatore e manicotti, stanno a 60 mm dallo scarico, e la spina `N12` è sull'elettroventola. **Spostando un pezzo vicino**: rilanciarlo, poi rigenerare `cablaggio_*` e `cavo_*`.
 - La spina `K18` sta in fondo al cavo della sonda a valle, lungo 210 mm come il ricambio.
 - I colori dei cavi nel gioco servono a seguirli: sull'auto sono neri, e i colori dei singoli fili non sono stati trovati.
@@ -119,12 +133,13 @@ Solidi chiusi, quote, quantità; **nessun contatto tra cavi, pezzi nuovi e tutto
 
 ## Non modellati
 
-Frecce laterali, luci targa, cavi e circuito dei fendinebbia (i faretti sono nella vista Carrozzeria), viti del faro, alzacristalli, chiusura centralizzata, lunotto, motorino del tergilunotto, radio, airbag, presa diagnosi, fermagli dei cavi, molletta e cappuccio della H4.
+Frecce laterali, luci targa, retronebbia, motorino del portellone, lunotto, motorino del tergilunotto, radio, airbag, presa diagnosi, fermagli dei cavi, molletta e cappuccio della H4.
 
 ## Fonti
 
 - http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753536
 - https://4cardata.info/elearn/169/2/2009000/2000900/2001390/2750957
+- http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753511 (fendinebbia), 2753523 (alzacristalli), 2753522 (chiusura), 2751467 (tergi)
 - https://4cardata.info/elearn/169/2/2009000/2000901/2001393/169002432
 - https://aftersales.fiat.com/eLumData/IT/00/169_PANDA/00_169_PANDA_603.81.222_IT_01_07.07_L_LG/00_169_PANDA_603.81.222_IT_01_07.07_L_LG.pdf
 - https://cararac.com/batteries/fiat/panda.html

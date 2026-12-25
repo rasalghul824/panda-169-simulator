@@ -176,9 +176,9 @@ def test_quadro_leggibile(fermo):
 
 
 def test_smontaggio(auto):
-    """Ordine del manuale 7040A10 e 7040A98: ogni pezzo esce senza toccare cio' che resta. Volante, leve e quadro sono gia' tolti."""
+    """Ordine del manuale 7040A10 e 7040A98: ogni pezzo esce senza toccare cio' che resta. Volante, leve, quadro e pulsanti sono gia' tolti."""
     m = montati()
-    resto = {k: x for k, x in (auto | E.montati(senza=E.CABLAGGI)).items() if not k.startswith(("volante", "vite volante", "devioguida", "quadro", "aria comandi", "aria cavi", "blocchetto"))}
+    resto = {k: x for k, x in (auto | E.montati(senza=E.CABLAGGI)).items() if not k.startswith(("volante", "vite volante", "devioguida", "quadro", "interruttore_alzacristallo", "pulsantiera", "aria comandi", "aria cavi", "blocchetto"))}
 
     def esce(nomi, passi):
         nonlocal m

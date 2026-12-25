@@ -23,7 +23,7 @@
   "ispezione": {
     "invito": "Guarda il vetro di lato, contro luce.",
     "azione": "Ispeziona",
-    "nuovo": {"esito": 0, "testo": "Un solo riflettore con lampada H4: anabbagliante e abbagliante nella stessa ampolla. Dietro, il cappuccio di gomma"},
+    "nuovo": {"esito": 0, "testo": "Un solo riflettore con lampada H4: anabbagliante e abbagliante nella stessa ampolla. Dietro, il cappuccio di gomma. Lo tengono tre viti, dal disegno Fiat: due verso il centro, una di lato. Per arrivarci si toglie il paraurti"},
     "opaco": {"esito": 1, "testo": "Plastica ingiallita: si perde molta luce. Si lucida con paste sempre più fini, poi serve una vernice protettiva"}
   },
   "mostra": [

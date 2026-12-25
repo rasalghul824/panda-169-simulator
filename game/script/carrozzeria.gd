@@ -9,7 +9,7 @@ const DIETRO := Vector3(0, 0, 1)
 ## Pezzi di altri gruppi: file -> id.
 const ATTORNO := {
 	"scocca": ["longherone_ant", "traversa_superiore_ant", "traversa_rinforzo_ant", "vite_scocca_m8", "vite_scocca_m10", "supporto_batteria"],
-	"elettrico": ["faro_ant", "clacson", "batteria", "vaschetta_batteria", "centralina_vano_motore"],
+	"elettrico": ["faro_ant", "clacson", "batteria", "vaschetta_batteria", "centralina_vano_motore", "cablaggio_fendinebbia"],
 	"raffreddamento": ["radiatore", "elettroventola", "vaschetta_acqua", "tappo_vaschetta"],
 }
 ## Per ogni passo: [inizio del nome, "vite" o spostamento in mm, da, a]. Piu' righe dello stesso pezzo si sommano.
@@ -21,6 +21,7 @@ const MOSSE := {
 	"ruote_tolte": [["ruota destra", DX * 420, 0.0, 1.0], ["ruota sinistra", -DX * 420, 0.0, 1.0]],
 	"passaruota_tolti": [["vite_autofilettante passaruota", "vite", 0.0, 0.4], ["passaruota_ant destro", DX * 330, 0.4, 1.0], ["passaruota_ant sinistro", -DX * 330, 0.4, 1.0]],
 	"paraurti_tolto": [["vite_paraurti", "vite", 0.0, 0.3], ["vite_carrozzeria_m6 unione", "vite", 0.0, 0.3], ["paraurti_ant", -DIETRO * 40, 0.3, 0.45], ["paraurti_ant", -SU * 50, 0.45, 0.6], ["paraurti_ant", -DIETRO * 420, 0.6, 1.0]],
+	"fari_tolti": [["vite_carrozzeria_m6 faro", "vite", 0.0, 0.35], ["faro_ant", -DIETRO * 360, 0.35, 1.0]],
 	"parafanghi_tolti": [["vite_carrozzeria_m6 parafango", "vite", 0.0, 0.4], ["parafango_ant destro", DX * 380, 0.4, 1.0], ["parafango_ant sinistro", -DX * 380, 0.4, 1.0]],
 	"cofano_tolto": [["vite_cerniera_m8 cofano", "vite", 0.0, 0.4], ["cofano_ant", SU * 420, 0.4, 1.0], ["tampone_cofano", SU * 420, 0.4, 1.0]],
 }
@@ -34,10 +35,12 @@ const PASSI := [
 	["Togli le ruote", "ruote_tolte", 1.0, "Auto sui cavalletti, mai solo sul cric. Bulloni in croce, come nella vista 'Davanti'."],
 	["Togli i passaruota", "passaruota_tolti", 1.0, "Cinque viti per lato: tre nel paraurti, due nel montante. Un forum parla anche di due dadi: qui non ci sono, contali sulla tua."],
 	["Togli il paraurti", "paraurti_tolto", 1.0, "Quattro viti T30 sopra, sei sotto, una M6 per lato nel parafango: quella si blocca, sbloccante la sera prima. In due: avanti, giù, poi via. I fari restano sull'auto: ora si vedono le loro viti."],
+	["Togli i fari", "fari_tolti", 1.0, "Batteria staccata. Tre viti per faro, dal disegno Fiat: due verso il centro, una di lato. Stacca la spina, F10 a sinistra e F11 a destra, poi il faro esce in avanti. Per la sola lampada non serve: si cambia da dietro."],
 	["Togli i parafanghi", "parafanghi_tolti", 1.0, "Sei M6 per lato: tre in alto, due nel vano della porta, una sotto. Proteggi porta e montante col nastro. In basso c'è sigillante: taglialo, non strappare."],
 	["Togli il cofano", "cofano_tolto", 1.0, "In DUE, uno per lato. Segna le cerniere col pennarello, poi due viti M8 per lato. Pesa 8,4 kg ma è largo: appoggialo su un cartone."],
 	["Rimetti il cofano", "cofano_tolto", 0.0, "Viti a mano, cofano sui segni. I fori sono larghi: è qui che si regola. Il manuale non dà la coppia lato cofano; lato scocca 24 Nm."],
 	["Rimetti i parafanghi", "parafanghi_tolti", 0.0, "Pulisci e rifai il sigillante, tutte le viti a mano. Controlla la luce con porta e cofano, POI stringi: M6 a 8 Nm."],
+	["Rimetti i fari", "fari_tolti", 0.0, "Prima la spina, poi le tre viti a mano. Controlla la luce con cofano e parafango, stringi poco: l'orecchia è di plastica. Alla fine l'altezza dei fari va regolata."],
 	["Rimetti il paraurti", "paraurti_tolto", 0.0, "Dal basso, poi indietro: le quattro linguette vanno SOPRA la traversa. Prima le viti in alto, poi i lati, per ultime quelle sotto."],
 	["Rimetti i passaruota", "passaruota_tolti", 0.0, "Il bordo va dietro l'orlo del parafango. Gira lo sterzo da un lato all'altro: la gomma non deve toccare."],
 	["Rimetti le ruote", "ruote_tolte", 0.0, "Bulloni a mano, auto a terra, poi in croce con la dinamometrica. Dopo 50 km ricontrolla."],
@@ -58,6 +61,7 @@ const SGUARDI := {
 	"targa_tolta": [Vector3(-0.18, -0.68, -0.68), 1.0, Vector2(1.75, 0.15)], "fendinebbia_tolti": [Vector3(-0.1, -0.35, -0.66), 0.95, Vector2(2.0, 0.12)],
 	"ruote_tolte": FIANCO, "passaruota_tolti": FIANCO,
 	"paraurti_tolto": [Vector3(-0.2, -0.68, -0.6), 2.8, Vector2(2.5, 0.35)],
+	"fari_tolti": [Vector3(-0.42, -0.35, -0.55), 1.5, Vector2(2.35, 0.35)],
 	"parafanghi_tolti": [Vector3(-0.4, -0.68, -0.1), 3.2, Vector2(2.4, 0.4)],
 	"cofano_tolto": [Vector3(-0.8, -0.68, 0.0), 3.6, Vector2(2.4, 0.4)],
 }

@@ -31,6 +31,14 @@ def crea(variante="nuova"):
     fronte = [(p, AV, "vite_carrozzeria_m6", QS["spessore"] + LASTRA_S[1] - LASTRA_S[0] + 2 * GIOCO) for p in VITI_S]
     fronte += [(p, SU, "vite_paraurti", QB_["spessore"] + s + 2 * GIOCO) for p, _ in VITI_PA]
     fronte += [(p, SU, "vite_autofilettante", QG["spessore"] + s + 2 * GIOCO) for p in VITI_G]
+    # Linguette per i fari, una coppia per lato: in alto sul telaio, in basso sulla traversa.
+    from carrozzeria import LINGUA_ALTA, LINGUA_BASSA, S_ORECCHIA, VITI_F
+    from mathutils import Vector
+    for l0, l1, y0, y1, za, zb in (LINGUA_ALTA, LINGUA_BASSA):
+        for ya, yb in ((y0, y1), (altro_lato(y1), altro_lato(y0))):
+            fondi(corpo, scatola(l0, l1, ya, yb, za, zb, 0.3))
+    for (p, v), lingua in zip(VITI_F[:2], (LINGUA_ALTA, LINGUA_BASSA)):
+        fronte += [(c, v, "vite_carrozzeria_m6", S_ORECCHIA + lingua[1] - lingua[0] + 2 * GIOCO) for c in (p, Vector((p.x, altro_lato(p.y), p.z)))]
     from aria import QP, VITE_PRESA                 # presa d'aria del filtro
     fronte.append((VITE_PRESA, SU, "vite_filtro_aria", QP["spessore"] + s + 2 * GIOCO))
     viti = [(p, IND, "vite_scocca_m6", QSR["spessore"] + s + 2 * GIOCO) for p in VITI_STAFFE] + fronte

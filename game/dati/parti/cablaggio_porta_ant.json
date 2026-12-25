@@ -1,0 +1,63 @@
+{
+  "id": "cablaggio_porta_ant",
+  "nome": "Fili della porta anteriore",
+  "gruppo": "porte",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "lato": "destro; il sinistro e' lo specchio",
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "rame e plastica",
+    "densita_kg_m3": 2500
+  },
+  "quote": {
+    "diametro_fascio": {
+      "valore": 8.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Medio, col nastro. Da misurare."
+    }
+  },
+  "varianti": {
+    "buono": {
+      "etichetta": "Buono",
+      "modello": "res://modelli/cablaggio_porta_ant_buono.glb"
+    },
+    "rovinato": {
+      "etichetta": "Filo spezzato",
+      "modello": "res://modelli/cablaggio_porta_ant_rovinato.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Muovi la porta mentre qualcuno aziona il comando: se funziona a tratti, il filo è rotto nel soffietto.",
+    "azione": "Ispeziona",
+    "buono": {
+      "esito": 0,
+      "testo": "Dall'innesto D30 a sinistra, D31 a destra, a motorino e serratura. Nel soffietto i fili si piegano ogni volta che apri"
+    },
+    "rovinato": {
+      "esito": 1,
+      "testo": "Difetto classico: il rame si rompe dentro il soffietto e da fuori la guaina sembra buona. Il guasto va e viene muovendo la porta. Si aggiunge un pezzo di filo saldato con la guaina termorestringente, non col nastro"
+    }
+  },
+  "mostra": [
+    [
+      "Fascio",
+      "diametro_fascio"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "elearn_centralizzata": "http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753522",
+    "elearn_posizioni": "http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2751488"
+  }
+}

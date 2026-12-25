@@ -234,7 +234,7 @@ def test_sotto_il_cofano(fermo, auto):
 def test_smontaggio(auto):
     """Ordine del manuale: ogni pezzo esce senza toccare cio' che resta. Cofano aperto, plancia e volante gia' tolti."""
     m = montati(ricircolo=1)
-    resto = {k: x for k, x in (auto | E.montati(senza=E.CABLAGGI)).items() if not k.startswith(("plancia ", "carrozzeria cofano", "carrozzeria tampone", "quadro", "devioguida", "motorino_terg", "volante"))}
+    resto = {k: x for k, x in (auto | E.montati(senza=E.CABLAGGI)).items() if not k.startswith(("plancia ", "interruttore_alzacristallo", "pulsantiera", "carrozzeria cofano", "carrozzeria tampone", "quadro", "devioguida", "motorino_terg", "volante"))}
 
     def esce(nomi, passi, contro=None):
         nonlocal m

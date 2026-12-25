@@ -1,0 +1,70 @@
+{
+  "id": "interruttore_alzacristallo",
+  "nome": "Interruttore dell'alzacristallo",
+  "gruppo": "elettrico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "plastica",
+    "densita_kg_m3": 1100
+  },
+  "quote": {
+    "larghezza": {
+      "valore": 34.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "altezza": {
+      "valore": 44.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "buono": {
+      "etichetta": "Buono",
+      "modello": "res://modelli/interruttore_alzacristallo_buono.glb"
+    },
+    "rotto": {
+      "etichetta": "Metà rotta",
+      "modello": "res://modelli/interruttore_alzacristallo_rotto.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Provalo nei due versi, poi scambialo con l'altro: sono uguali.",
+    "azione": "Ispeziona",
+    "buono": {
+      "esito": 0,
+      "testo": "H42 per chi guida, H43 per il passeggero: sulla plancia, ai lati dei comandi dell'aria. Non porta la corrente del motorino, manda solo un segnale di massa al body computer"
+    },
+    "rotto": {
+      "esito": 1,
+      "testo": "Il vetro va in un verso solo: contatto consumato. Scambia i due interruttori: se il difetto si sposta, è lui"
+    }
+  },
+  "mostra": [
+    [
+      "Larghezza",
+      "larghezza"
+    ],
+    [
+      "Altezza",
+      "altezza"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "faccia della plancia",
+    "asse_godot": "X di lato, Y in su, Z verso chi guida"
+  },
+  "fonti": {
+    "elearn_interruttore": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753068",
+    "elearn_circuito": "http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753523"
+  }
+}

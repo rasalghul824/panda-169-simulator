@@ -459,6 +459,14 @@ def striscia():
     return [[p(d, su) for su in lin(345.0, cima, 28)] for d in lin(*STRISCIA, 6)]
 
 
+# Tre viti per faro, dal disegno Fiat 5540B14: una in alto e una in basso verso il centro, una di lato. Che siano M6 e dove prendano e' un'ipotesi.
+S_ORECCHIA = 3.0
+LINGUA_ALTA = (505.0, 507.5, M + TELAIO_Y - 3.0, M + TELAIO_Y + 32.0, -588.0, -568.0)        # saldata in fondo al telaio alto: su0, su1, y0, y1, z0, z1
+LINGUA_BASSA = (TRAVE[0], TRAVE[0] + 3.0, -238.0, -196.0, -572.0, -552.0)                     # in fondo alla traversa superiore
+VITI_F = [(A(LINGUA_ALTA[1] + S_ORECCHIA + 2 * GIOCO, -203.0, -578.0), SU), (A(LINGUA_BASSA[1] + S_ORECCHIA + 2 * GIOCO, -205.0, -562.0), SU),
+          (A(526.0, LONGHERINA[2] + S_ORECCHIA + 2 * GIOCO, -472.0), DX)]
+
+
 # --- Fendinebbia e targa ----------------------------------------------------------------------------------------------------
 QNB, QCF, QPT, QTG = (quote(i) for i in ("fendinebbia", "cornice_fendinebbia", "portatarga_ant", "targa_ant"))
 BAIA = (396.0, 396.0 + QCF["larghezza"] + 2.0, 29.0, 29.0 + QCF["altezza"] + 2.0)       # d0, d1, su0, su1: apertura nel paraurti
@@ -499,6 +507,7 @@ def sedi():
     for n, s in lati:
         q, v_ = (di_la, lambda v: Vector((v.x, -v.y, v.z))) if s else (lambda p: p, lambda v: v)
         viti += [(f"vite_carrozzeria_m6 {'unione' if k == 6 else 'parafango'} {n} {k}", "vite_carrozzeria_m6", q(p), v_(v)) for k, (p, v) in enumerate(VITI_P)]
+        viti += [(f"vite_carrozzeria_m6 faro {n} {k}", "vite_carrozzeria_m6", q(p), v_(v)) for k, (p, v) in enumerate(VITI_F)]
         viti += [(f"vite_autofilettante passaruota {n} {k}", "vite_autofilettante", q(p), v_(v)) for k, (p, v) in enumerate(VITI_L)]
         viti += [(f"vite_cerniera_m8 scocca {n} {k}", "vite_cerniera_m8", q(p), v_(v)) for k, (p, v) in enumerate(VITI_C)]
         viti += [(f"vite_cerniera_m8 cofano {n} {k}", "vite_cerniera_m8", q(p), v_(v)) for k, (p, v) in enumerate(VITI_D)]

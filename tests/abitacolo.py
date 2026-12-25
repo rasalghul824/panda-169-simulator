@@ -42,14 +42,23 @@ def sede(v):
 def porta_di(nome):
     """"ant destra", "post sinistra"... oppure None: a quale porta e' attaccato un pezzo."""
     lato = "sinistr" if "sinistr" in nome else "destr"
-    if nome.startswith("vite_cerniera_porta scocca") or (nome.startswith("cerniera_porta") and nome.endswith("fissa")):
+    if nome.startswith("vite_cerniera_porta scocca") or (nome.startswith("cerniera_porta") and nome.endswith("fissa")) or nome.startswith(("scontrino_porta", "vite_scontrino")) or (nome.startswith("cablaggio_porta") and nome.endswith("innesto")):
         return None
     if nome.startswith("specchio_est"):
         return "ant", lato
     for p in ("ant", "post"):
-        if nome.startswith((f"porta_{p}", f"vetro_porta_{p}", f"pannello_porta_{p}", f"maniglia_porta {p}", f"cerniera_porta {p}", f"vite_cerniera_porta porta {p}")):
+        if nome.startswith((f"porta_{p}", f"vetro_porta_{p}", f"pannello_porta_{p}", f"maniglia_porta {p}", f"cerniera_porta {p}", f"vite_cerniera_porta porta {p}", f"serratura_porta {p}", f"vite_serratura_porta {p}", f"maniglia_interna {p}", f"alzacristallo_{p}", f"dado_alzacristallo {p}", f"cablaggio_porta_{p}")):
             return p, lato
+    if nome.startswith("manovella_vetro"):
+        return "post", lato
     return None
+
+
+def giro_forchetta(quale, porta):
+    """Gradi della forchetta: segue la barra dello scontrino mentre la porta si allontana, poi resta aperta."""
+    b, f = MP["barra"], MP["perno_forchetta"]
+    d = MP["braccio_serratura"][quale] * np.sin(np.radians(MP["apertura_porta"] * porta))
+    return min(MP["giro_forchetta"], np.degrees(np.arctan2(d, b[0] - f[0])))
 
 
 def moto(nome, porte=0.0, portellone=0.0, vetri=0.0, sedili=0.0, ribaltato=0.0):
@@ -58,7 +67,12 @@ def moto(nome, porte=0.0, portellone=0.0, vetri=0.0, sedili=0.0, ribaltato=0.0):
     if p:
         s = -1 if p[1] == "sinistr" else 1
         m = np.eye(4)
-        if nome.startswith("vetro_porta"):
+        specchiato = lambda c: [c[0], 2 * MP["mezzeria"] - c[1] if s < 0 else c[1], c[2]]  # noqa: E731
+        if nome.startswith("serratura_porta") and nome.endswith("forchetta"):
+            m = gira(np.radians(-s * giro_forchetta(p[0], porte)), [0, 0, 1], specchiato(MP["perno_forchetta"]))
+        if nome.startswith("manovella_vetro"):
+            m = gira(np.radians(s * 360 * MP["giri_manovella"] * vetri), [0, 1, 0], specchiato(MP["perno_manovella"]))
+        if nome.startswith("vetro_porta") or (nome.startswith("alzacristallo") and nome.endswith("corsoio")):
             c = np.array(MP["perno_vetro"], float)
             c[1] = 2 * MP["mezzeria"] - c[1] if s < 0 else c[1]
             m = gira(np.radians(-s * MP["corsa_vetro"] * vetri), [0, 0, 1], c)

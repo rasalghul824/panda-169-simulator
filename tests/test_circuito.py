@@ -30,7 +30,7 @@ def test_avviamento_e_ricarica():
 
 
 def test_ogni_comando_accende_il_suo():
-    for comando, valore, elemento in (("luci", 2, "LDa"), ("luci", 3, "LDb"), ("luci", 1, "PD"), ("freno", 1, "SD"), ("retro", 1, "RD"), ("clacson", 1, "N30"), ("tergi", 1, "N50a"), ("tergi", 2, "N50b"), ("lava", 1, "N52"),
+    for comando, valore, elemento in (("luci", 2, "LDa"), ("luci", 3, "LDb"), ("luci", 1, "PD"), ("freno", 1, "SD"), ("retro", 1, "RD"), ("clacson", 1, "N30"), ("tergi", 1, "N15a"), ("tergi", 2, "N15b"), ("lava", 1, "N22"),
                                       ("lunotto", 1, "LUN"), ("motore_caldo", 1, "N12a"), ("motore_caldo", 2, "N12b"), ("sterzo", 1, "M86s"), ("ventola", 1, "N85"), ("ventola", 4, "N85")):
         c = motore_acceso()
         prima = c.corrente(elemento)
@@ -39,7 +39,7 @@ def test_ogni_comando_accende_il_suo():
 
 
 def test_tutto_acceso_non_brucia_niente():
-    c = motore_acceso().comanda(luci=3, freno=1, retro=1, clacson=1, tergi=2, lava=1, lunotto=1, motore_caldo=2, sterzo=1, ventola=4)
+    c = motore_acceso().comanda(luci=3, freno=1, retro=1, clacson=1, tergi=2, lava=1, lunotto=1, motore_caldo=2, sterzo=1, ventola=4, fendinebbia=1, vetro_guida=1, vetro_pass=2, serrature=1)
     assert c.bruciati == set() and c.v("30", "31") > 12
     for i, d in c.e.items():
         if d["tipo"] == "fusibile":
@@ -118,3 +118,66 @@ def test_testi():
     for g in DATI["guasti"]:
         assert g["colpevole"] in DATI["elementi"] and len(g["sintomo"]) > 20 and len(g["spiegazione"]) > 40
         assert g["effetto"].get("r", 0) <= APERTO
+
+
+def test_fendinebbia():
+    """Servono chiave, posizioni e pulsante; un fusibile, un rele' e una massa per tutti e due i faretti."""
+    acceso = lambda c: c.luce("F15") > 0.9 and c.luce("F16d") > 0.9  # noqa: E731
+    c = motore_acceso().comanda(luci=1, fendinebbia=1)
+    assert acceso(c) and c.luce("E50n") > 0.8 and 8 < c.corrente("F30") < 15
+    assert not acceso(c.comanda(luci=0)) and not acceso(c.comanda(luci=1, fendinebbia=0)) and not acceso(c.comanda(fendinebbia=1, chiave=0))
+    c = Circuito("rele_fendinebbia").comanda(chiave=1, luci=1, fendinebbia=1)
+    assert c.v("nb1", "31") > 11.5 and c.v("nb3", "31") < 0.1 and c.v("r1", "nb2") > 11 and c.luce("E50n") > 0.8, "la bobina lavora e la spia lo dice"
+    c = Circuito("massa_fendinebbia").comanda(chiave=1, luci=1, fendinebbia=1)
+    assert c.v("31A", "31") > 4 and 0.05 < c.luce("F15") < 0.5 and c.luce("F15") == pytest.approx(c.luce("F16d"))
+    c = Circuito("lampada_fendinebbia").comanda(chiave=1, luci=1, fendinebbia=1)
+    assert c.luce("F15") == 0 and c.luce("F16d") > 0.8
+
+
+@pytest.mark.parametrize("vetro,motorino,fusibile,altro", [("vetro_guida", "N60", "F47", "N61"), ("vetro_pass", "N61", "F48", "N60")])
+def test_alzacristalli(vetro, motorino, fusibile, altro):
+    """Lo stesso motorino gira nei due versi perche' la corrente si inverte; fermo ha i due capi a massa; senza chiave non va."""
+    c = motore_acceso()
+    assert abs(c.corrente(motorino)) < 0.01
+    su, assorbe = c.comanda(**{vetro: 1}).corrente(motorino), c.corrente(fusibile)
+    giu = c.comanda(**{vetro: 2}).corrente(motorino)
+    assert 5 < su < 10 and giu == pytest.approx(-su, rel=0.05) and 5 < assorbe < 20 and abs(c.corrente(altro)) < 0.01
+    assert abs(c.comanda(chiave=0).corrente(motorino)) < 0.01
+
+
+def test_guasti_dei_vetri():
+    c = Circuito("filo_soffietto").comanda(chiave=1, vetro_guida=1)
+    assert c.v("vg2", "31") > 11.5 and abs(c.v("vg3", "31")) < 0.1 and abs(c.corrente("N60")) < 0.01, "prima del soffietto c'e' tensione, dopo no"
+    c = Circuito("interruttore_vetro").comanda(chiave=1, vetro_pass=1)
+    assert abs(c.corrente("N61")) < 0.01 and c.v("vps", "31") > 11, "il segnale non va a zero"
+    assert c.comanda(vetro_pass=2).corrente("N61") < -5
+    c = Circuito("vetro_bloccato").comanda(chiave=1, vetro_pass=1)
+    assert c.bruciati == {"F48"}
+
+
+def test_chiusura():
+    """Quattro motorini in parallelo, due versi; con la porta aperta non chiude ma apre; funziona anche a chiave tolta."""
+    serrature = ("N50", "N51", "N55", "N56")
+    c = Circuito().comanda(serrature=1)
+    assert all(2 < c.corrente(i) < 3.5 for i in serrature) and 8 < c.corrente("F38") < 20
+    assert all(-3.5 < c.comanda(serrature=2).corrente(i) < -2 for i in serrature)
+    assert all(abs(c.comanda(serrature=1, porta=1).corrente(i)) < 0.01 for i in serrature) and c.comanda(serrature=2).corrente("N50") < -2
+    c = Circuito("serratura_dietro").comanda(serrature=1)
+    assert c.corrente("N56") == 0 and c.corrente("N55") > 2 and c.v("c6", "c7") > 11
+    c = Circuito("porta_aperta").comanda(serrature=1)
+    assert abs(c.corrente("N51")) < 0.01 and c.v("h23", "31") < 0.1 and c.comanda(serrature=2).corrente("N51") < -2
+
+
+def test_massa_della_plancia():
+    """Una massa sola staccata spegne fendinebbia, vetri e serrature: tre guasti con un colpevole."""
+    c = Circuito("massa_plancia").comanda(chiave=1, luci=1, fendinebbia=1, vetro_guida=1, vetro_pass=1, serrature=1)
+    assert all(abs(c.corrente(i)) < 0.01 for i in ("F15", "F16d", "N60", "N61", "N50", "N56")) and c.bruciati == set()
+    assert c.v("31D", "31") > 11, "il punto di massa e' in tensione"
+
+
+def test_richiami():
+    """I rami ridisegnati in un'altra tavola esistono davvero, uguali o come pezzo di un ramo piu' lungo."""
+    tutti = [r for t in DATI["tavole"] for r in t["rami"]]
+    for t in DATI["tavole"]:
+        for r in t.get("richiami", []):
+            assert any(f" {r} " in f" {x} " for x in tutti) and r not in t["rami"], r

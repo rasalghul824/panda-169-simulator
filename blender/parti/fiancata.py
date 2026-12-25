@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
-from cellula import A, DX, FISSO, Fianco, GIOCO, IND, M, PORTE, Point, SPORTELLO, SU, SX, TINTA, Vector, asta, box, cima_fianco, contorno_fiancata, dado_saldato, dietro_tetto, filettato, finito, fondi, genera, guscio, lin, math, meno, mezzo_portellone, pelle, quote, scatola, scatolato, tetto, unary_union, z_portellone  # noqa: E402
+from cellula import A, DX, FISSO, Fianco, GIOCO, IND, M, PORTE, Point, SPORTELLO, SU, AV, SX, TINTA, Vector, asta, box, cima_fianco, contorno_fiancata, dado_saldato, dietro_tetto, filettato, finito, fondi, genera, guscio, lin, math, meno, mezzo_portellone, pelle, quote, scatola, scatolato, tetto, unary_union, z_portellone  # noqa: E402
 from carrozzeria import FACCIA_PORTA, VITI_CERNIERE  # noqa: E402
 from superfici import DZ, MEZZO_TETTO  # noqa: E402
 from interni import SOTTO_VITE, VITE_BASSA, VITI_CINTURA, sulla_cintura  # noqa: E402
@@ -61,7 +61,16 @@ def crea(variante="sana", sinistra=False):
         meno(m, [scatola(su - 32, su + 32, 38.0, 71.0, f - 28.0, f - 2.05, 0.3)])
         meno(o, [scatola(su - 35, su + 35, 20.0, 90.0, f - 0.05, f + 18.0, 0)])       # tasca per ala e viti
         fondi(o, m)
-    viti = [(p + Vector((0, 0, DZ)), IND, "vite_cerniera_porta", ala + 2 * GIOCO + 2.0) for p in VITI_CERNIERE]
+    # Mensola dello scontrino della porta davanti; dietro lo scontrino si appoggia alla parete della fiancata.
+    from porte import DZ_SERRATURA, MENSOLA_SCONTRINO, PASSACAVO, S_SCONTRINO, VITI_SCONTRINO
+    s0, s1, y0, y1, z0, z1 = MENSOLA_SCONTRINO
+    m = scatola(s0, s1, y0, y1, z0 + 0.05, z1, 1.0)
+    meno(m, [scatola(s0 + 2, s1 - 2, y0 + 2, y1 - 2, z0 + 2.05, z1 - 1.2, 0.3)])
+    fondi(o, m)
+    meno(o, [asta(PASSACAVO["post"][0] - DX * 6, PASSACAVO["post"][0] + DX * 6, 9.0, 32, 0.1)])
+    viti = [(p, AV, "vite_scontrino", S_SCONTRINO + 2 * GIOCO + 2.0) for p in VITI_SCONTRINO]
+    viti += [(p + Vector((0, 0, DZ_SERRATURA)), AV, "vite_scontrino", S_SCONTRINO + 2 * GIOCO + s) for p in VITI_SCONTRINO]
+    viti += [(p + Vector((0, 0, DZ)), IND, "vite_cerniera_porta", ala + 2 * GIOCO + 2.0) for p in VITI_CERNIERE]
     viti += [(sulla_cintura(su, z, SOTTO_VITE), SX, "vite_cintura", SOTTO_VITE - PROF + s) for su, z in VITI_CINTURA]
     viti += [(sulla_cintura(*VITE_BASSA, SOTTO_VITE), SX, "vite_sedile", SOTTO_VITE - PROF + s)]
     for v in viti:

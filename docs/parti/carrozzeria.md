@@ -1,12 +1,13 @@
 # Carrozzeria anteriore
 
-Gruppo **Carrozz.**; vista **Insieme > Carrozz.**: 19 schede, 82 pezzi montati, 22 passi.
+Gruppo **Carrozz.**; vista **Insieme > Carrozz.**: 19 schede, 88 pezzi montati, 24 passi.
 
 ![Chiusa](../img/carrozzeria_chiusa.png)
 ![Di tre quarti](../img/carrozzeria_muso.png)
 ![Cofano aperto sull'asta](../img/carrozzeria_aperta.png)
 ![Serratura, tolta la griglia](../img/carrozzeria_serratura.png)
 ![Paraurti tolto](../img/carrozzeria_paraurti.png)
+![Le viti del faro, da sopra](../img/carrozzeria_faro.png)
 ![Smontata: resta cio' che e' saldato](../img/carrozzeria_smontata.png)
 
 | Pezzo | Quantita' | Quote da catalogo | Da verificare |
@@ -27,7 +28,7 @@ Gruppo **Carrozz.**; vista **Insieme > Carrozz.**: 19 schede, 82 pezzi montati, 
 | Portatarga | 1 | nessuna | 3 su 3 |
 | Targa | 1 | 360 x 110 | 1 su 3 |
 | Vite autofilettante | 26 | nessuna | 6 su 6 |
-| Vite M6 della carrozzeria | 16 | diametro filetto | 5 su 6 |
+| Vite M6 della carrozzeria | 22 | diametro filetto | 5 su 6 |
 | Vite M8 delle cerniere | 8 | diametro filetto | 5 su 6 |
 | Vite del paraurti | 10 | nessuna | 7 su 7 |
 
@@ -45,6 +46,7 @@ In tutto 58 quote da verificare. **Le superfici non sono nelle quote: sono ipote
 - **Cavo**: Cofle 1606.50, 1850/1675 mm. Con 1675 di guaina il percorso arriva sotto la plancia a sinistra: coerente.
 
 - **Fari** (foto di fronte e di tre quarti): vetro curvo che gira sul fianco e sale verso il parafango, a filo di cofano, parafango e paraurti. Una striscia di paraurti lo separa dalla griglia.
+- **Viti del faro** (disegno Fiat 5540B14, 2752974): **tre** per lato: in alto e in basso verso il centro dell'auto, e una di lato. Prima griglia, ruote, passaruota e paraurti. Misura e coppia non indicate: M6 e' un'ipotesi, e lo sono le linguette dove prendono (due sulla traversa superiore, una nella longherina).
 - **Fendinebbia** (7055 e disegni 2752979): la cornice si toglie da davanti, tre viti, senza smontare il paraurti; poi il faretto. Non tutte le Panda li hanno.
 - **Targa**: 360 x 110 mm davanti, 520 x 110 dietro (Regolamento del Codice della strada, articolo 258). La sigla nel gioco, AA 000 AA, e' inventata.
 
@@ -90,13 +92,14 @@ Solidi chiusi, pesi entro il 5% (paraurti dentro l'intervallo delle schede), vit
 - Vite tra parafango e paraurti: posto e chiave (10?).
 - Viti del paraurti in alto: 3 o 4. Sotto: sono 6? In che cosa si avvitano?
 - Passaruota: quante viti, quanti dadi.
+- Viti del faro: chiave, e in che cosa si avvitano.
 - Asta: a destra o a sinistra, e dove si incerniera.
 - Misure facili: larghezza e lunghezza del cofano, distanza tra centro ruota e punto piu' avanti del paraurti (qui 700), raggio dell'arco (318).
 - **Foto di fronte e di fianco**: servono per rifare le superfici.
 
 ## Non modellati
 
-Molla e leva della serratura dove tira il cavo, clip laterali del paraurti, viti del faro, cavi dei fendinebbia, frecce laterali, isolante, guarnizioni, coperchio alla base del parabrezza. Il cavo passa la paratia senza gommino.
+Molla e leva della serratura dove tira il cavo, clip laterali del paraurti, frecce laterali, isolante, guarnizioni, coperchio alla base del parabrezza. Il cavo passa la paratia senza gommino.
 
 ## Fonti
 

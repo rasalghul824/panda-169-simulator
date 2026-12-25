@@ -1,54 +1,72 @@
 class_name Porte
 extends GruppoAuto
-## Porte, vetri, portellone e paraurti posteriore, sull'auto intera. Posizioni e moti da res://dati/porte.json (blender/porte.py).
+## Porte con serrature e alzacristalli, vetri, portellone e paraurti posteriore, sull'auto intera. Posizioni e moti da res://dati/porte.json (blender/porte.py).
 
 const ATTORNO := {
 	"cellula": ["paratia", "tunnel_pianale", "sottoporta", "fiancata", "tetto", "passaruota_post", "pannello_coda"],
 	"scocca": ["longherone_ant", "pianale", "traversa_superiore_ant", "traversa_rinforzo_ant"],
 	"carrozzeria": ["ossatura_parafango", "parafango_ant", "passaruota_ant", "cofano_ant", "griglia_ant", "paraurti_ant", "fendinebbia", "cornice_fendinebbia", "portatarga_ant", "targa_ant"],
-	"elettrico": ["faro_ant", "fanale_post"],
+	"elettrico": ["faro_ant", "fanale_post", "interruttore_alzacristallo", "pulsantiera_plancia", "cablaggio_porte"],
 	"interni": ["pannello_porta_ant", "pannello_porta_post", "sedile_ant", "sedile_post", "schienale_post", "poggiatesta", "guida_sedile"],
 	"plancia": ["rivestimento_plancia", "cornice_quadro", "cassetto_plancia", "vano_plancia", "bocchetta_plancia"],
 	"alimentazione": ["bocchettone_benzina", "tappo_benzina"],
 }
 const MOSSE := {
 	"sportello_aperto": [["sportello_benzina", DX * 160, 0.0, 1.0]],
-	"pannelli_tolti": [["pannello_porta_ant destro", -DX * 90, 0.0, 0.5], ["pannello_porta_ant destro", SU * 420, 0.5, 1.0], ["pannello_porta_ant sinistro", DX * 90, 0.0, 0.5], ["pannello_porta_ant sinistro", SU * 420, 0.5, 1.0],
+	"pannelli_tolti": [["maniglia_interna ant destra", -DX * 260, 0.0, 1.0], ["maniglia_interna ant sinistra", DX * 260, 0.0, 1.0], ["maniglia_interna post destra", -DX * 260, 0.0, 1.0], ["maniglia_interna post sinistra", DX * 260, 0.0, 1.0], ["manovella_vetro destra", -DX * 260, 0.0, 1.0], ["manovella_vetro sinistra", DX * 260, 0.0, 1.0],
+		["pannello_porta_ant destro", -DX * 90, 0.0, 0.5], ["pannello_porta_ant destro", SU * 420, 0.5, 1.0], ["pannello_porta_ant sinistro", DX * 90, 0.0, 0.5], ["pannello_porta_ant sinistro", SU * 420, 0.5, 1.0],
 		["pannello_porta_post destro", -DX * 90, 0.0, 0.5], ["pannello_porta_post destro", SU * 420, 0.5, 1.0], ["pannello_porta_post sinistro", DX * 90, 0.0, 0.5], ["pannello_porta_post sinistro", SU * 420, 0.5, 1.0]],
+	"vetri_tolti": [["vetro_porta", SU * 420, 0.0, 1.0]],
+	"alzacristalli_tolti": [["dado_alzacristallo", "dado", 0.0, 0.35], ["alzacristallo_ant destra", -DX * 8, 0.35, 0.45], ["alzacristallo_ant sinistra", DX * 8, 0.35, 0.45], ["alzacristallo_ant destra", -DX * 300, 0.45, 1.0], ["alzacristallo_ant sinistra", DX * 300, 0.45, 1.0], ["alzacristallo_post destra", -DX * 8, 0.35, 0.45], ["alzacristallo_post sinistra", DX * 8, 0.35, 0.45], ["alzacristallo_post destra", -DX * 300, 0.45, 1.0], ["alzacristallo_post sinistra", DX * 300, 0.45, 1.0]],
+	"serrature_tolte": [["vite_serratura_porta", "vite", 0.0, 0.35], ["serratura_porta ant", -SU * 90, 0.35, 0.55], ["serratura_porta ant destra", -DX * 260, 0.55, 1.0], ["serratura_porta ant sinistra", DX * 260, 0.55, 1.0], ["serratura_porta post", -SU * 90, 0.35, 0.55], ["serratura_porta post destra", -DX * 260, 0.55, 1.0], ["serratura_porta post sinistra", DX * 260, 0.55, 1.0]],
+	"scontrini_tolti": [["vite_scontrino", "vite", 0.0, 0.4], ["scontrino_porta", -DIETRO * 140, 0.4, 1.0]],
 	"specchi_tolti": [["specchio_est destra", DX * 260, 0.0, 1.0], ["specchio_est sinistra", -DX * 260, 0.0, 1.0]],
 	"porte_tolte": [["vite_cerniera_porta porta", "vite", 0.0, 0.35], ["porta_ant destra", DX * 520, 0.35, 1.0], ["porta_ant sinistra", -DX * 520, 0.35, 1.0], ["porta_post destra", DX * 520, 0.35, 1.0], ["porta_post sinistra", -DX * 520, 0.35, 1.0],
 		["vetro_porta_ant destra", DX * 520, 0.35, 1.0], ["vetro_porta_ant sinistra", -DX * 520, 0.35, 1.0], ["vetro_porta_post destra", DX * 520, 0.35, 1.0], ["vetro_porta_post sinistra", -DX * 520, 0.35, 1.0],
-		["maniglia_porta ant destra", DX * 520, 0.35, 1.0], ["maniglia_porta ant sinistra", -DX * 520, 0.35, 1.0], ["maniglia_porta post destra", DX * 520, 0.35, 1.0], ["maniglia_porta post sinistra", -DX * 520, 0.35, 1.0]],
+		["maniglia_porta ant destra", DX * 520, 0.35, 1.0], ["maniglia_porta ant sinistra", -DX * 520, 0.35, 1.0], ["maniglia_porta post destra", DX * 520, 0.35, 1.0], ["maniglia_porta post sinistra", -DX * 520, 0.35, 1.0],
+		["cablaggio_porta_ant destra fili", DX * 520, 0.35, 1.0], ["cablaggio_porta_ant destra spina", DX * 520, 0.35, 1.0], ["cablaggio_porta_ant sinistra fili", -DX * 520, 0.35, 1.0], ["cablaggio_porta_ant sinistra spina", -DX * 520, 0.35, 1.0], ["cablaggio_porta_post destra fili", DX * 520, 0.35, 1.0], ["cablaggio_porta_post destra spina", DX * 520, 0.35, 1.0], ["cablaggio_porta_post sinistra fili", -DX * 520, 0.35, 1.0], ["cablaggio_porta_post sinistra spina", -DX * 520, 0.35, 1.0]],
 	"cerniere_tolte": [["vite_cerniera_porta scocca", "vite", 0.0, 0.4], ["cerniera_porta ant destra", DX * 200, 0.4, 1.0], ["cerniera_porta ant sinistra", -DX * 200, 0.4, 1.0], ["cerniera_porta post destra", DX * 200, 0.4, 1.0], ["cerniera_porta post sinistra", -DX * 200, 0.4, 1.0]],
 	"paraurti_tolto": [["vite_paraurti_post", "vite", 0.0, 0.4], ["paraurti_post", DIETRO * 420, 0.4, 1.0]],
 	"griglia_tolta": [["griglia_parabrezza", SU * 220, 0.0, 1.0]],
 }
 const PASSI := [
-	["Apri le porte", "porte_aperte", 1.0, "Sessanta gradi. Alza ogni porta con la mano: se scende e poi sale, il perno della cerniera è consumato."],
-	["Abbassa i vetri", "vetri_giu", 1.0, "Il vetro è un arco di cerchio e scende girando su se stesso: per questo entra in una porta spessa 5 centimetri."],
-	["Alza i vetri", "vetri_giu", 0.0, "Se si inclina o rallenta, prima pulisci le guide di gomma: di solito non è il motorino."],
+	["Apri le porte", "porte_aperte", 1.0, "Sessanta gradi. Alza ogni porta con la mano: se scende e poi sale, il perno della cerniera è consumato. Guarda la forchetta nella serratura: si è girata da sola, lasciando la barra dello scontrino."],
+	["Guarda dentro le porte", "dentro", 1.0, "La lamiera diventa trasparente. Davanti il motorino, dietro la manovella; in fondo a ogni porta la serratura, con l'asta che sale alla maniglia di fuori e il cavo che va a quella di dentro."],
+	["Abbassa i vetri", "vetri_giu", 1.0, "Il motorino avvolge il cavetto da una parte e lo svolge dall'altra: il corsoio scende e porta giù il vetro. Il vetro è un arco e gira su se stesso: per questo entra in una porta spessa 5 centimetri."],
+	["Alza i vetri", "vetri_giu", 0.0, "Se si inclina o rallenta, prima pulisci le guide di gomma: di solito non è il motorino. Se il motorino gira e il vetro no, è il corsoio."],
+	["Richiudi la lamiera", "dentro", 0.0, "Tutto muto? Allora è elettrico: vista 'Schema', tavola 'Alzacristalli'. Il punto debole sono i fili nel soffietto, accanto alla cerniera."],
 	["Apri il portellone", "portellone_aperto", 1.0, "Lo reggono due molle a gas, qui non modellate. Se cala da solo sono scariche: si cambiano in coppia, con qualcuno che lo tiene."],
 	["Apri lo sportello", "sportello_aperto", 1.0, "Solo a destra. Dietro: tappo, bocca e uno scolo che deve restare libero."],
 	["Togli il coperchio del parabrezza", "griglia_tolta", 1.0, "Prima i bracci dei tergicristalli. Sotto: foglie, scarichi dell'acqua e il motorino del tergi."],
-	["Togli i pannelli", "pannelli_tolti", 1.0, "Prima TUTTE le viti nascoste, poi le clip con una leva di plastica. Dietro c'è un telo incollato: taglialo piano, il manuale lo vuole nuovo."],
+	["Togli i pannelli", "pannelli_tolti", 1.0, "BATTERIA STACCATA. Prima maniglia interna e, dietro, la manovella: sotto ci sono le viti. Poi le clip con una leva di plastica. Dietro c'è un telo incollato: taglialo piano, il manuale lo vuole nuovo."],
+	["Sfila i vetri", "vetri_tolti", 1.0, "Il raschiavetro di fuori, poi si libera il vetro dal corsoio e si sfila in alto, inclinandolo. Il manuale lo fa PRIMA di togliere l'alzacristallo. Guanti: i bordi tagliano."],
+	["Togli gli alzacristalli", "alzacristalli_tolti", 1.0, "Spina N60 a sinistra, N61 a destra. Due dadi alla guida e due al motorino, poi tutto il meccanismo esce dal foro della porta. Non azionarlo fuori dall'auto: il cavetto si accavalla."],
+	["Togli le serrature", "serrature_tolte", 1.0, "Sgancia l'asta della maniglia e quella del cilindretto, stacca la spina: N50 e N51 davanti, N55 e N56 dietro. Tre viti sul bordo della porta. Esce dal foro grande col suo cavo."],
 	["Togli gli specchi", "specchi_tolti", 1.0, "Da dentro, sotto il triangolino di plastica. Reggili da fuori mentre sviti."],
 	["Togli le porte", "porte_tolte", 1.0, "Batteria staccata e dieci minuti di attesa. In DUE: una vite per cerniera, poi si solleva. Attento ai fili."],
+	["Togli gli scontrini", "scontrini_tolti", 1.0, "Prima segna il contorno. Due M8. Sotto possono esserci spessori: contali, vanno rimessi."],
 	["Togli le cerniere", "cerniere_tolte", 1.0, "Due M8 per cerniera. Prima segna il contorno col pennarello: è la registrazione della porta."],
 	["Togli il paraurti dietro", "paraurti_tolto", 1.0, "Tre viti per lato: sotto, di lato, sopra. Quella di lato si prende dal vano ruota."],
 	["Rimetti il paraurti dietro", "paraurti_tolto", 0.0, "Tutte a mano, controlla la luce coi fanali, poi stringi. Il manuale non dà la coppia: poca."],
 	["Rimetti le cerniere", "cerniere_tolte", 0.0, "Sui segni. M8 a 32 Nm sulla scocca, dal manuale Fiat."],
+	["Rimetti gli scontrini", "scontrini_tolti", 0.0, "Viti accostate, sui segni. Si registra a porta montata: chiudi piano, guarda se entra dritto, poi 24 Nm, dal manuale Fiat."],
 	["Rimetti le porte", "porte_tolte", 0.0, "In due. Chiudi piano e guarda la luce tutto intorno prima di stringere. Si regola qui, mai piegando la porta."],
 	["Rimetti gli specchi", "specchi_tolti", 0.0, "Guarnizione al suo posto, altrimenti fischia."],
+	["Rimetti le serrature", "serrature_tolte", 0.0, "Asta e cavo agganciati, spina a fondo. Prova a porta APERTA: chiudi la forchetta con un cacciavite, tira le due maniglie. Se chiudi la porta con la forchetta girata resti fuori."],
+	["Rimetti gli alzacristalli", "alzacristalli_tolti", 0.0, "I quattro dadi solo accostati: si stringono dopo aver fatto salire e scendere il vetro, così la guida si allinea."],
+	["Infila i vetri", "vetri_tolti", 0.0, "Dall'alto, nelle guide di gomma, fino al corsoio. Prova la corsa intera prima di chiudere."],
 	["Rimetti i pannelli", "pannelli_tolti", 0.0, "Telo nuovo e ben incollato, prova vetro e serratura, poi clip e per ultime le viti."],
 	["Rimetti il coperchio", "griglia_tolta", 0.0, "Pulisci gli scarichi e versa un bicchiere d'acqua: deve uscire sotto l'auto, non sui tappeti."],
 	["Chiudi lo sportello", "sportello_aperto", 0.0, "Il tappo prima, fino allo scatto."],
 	["Chiudi il portellone", "portellone_aperto", 0.0, "Luce uguale ai due lati e filo coi fanali."],
-	["Chiudi le porte", "porte_aperte", 0.0, "Il rumore deve essere uno solo. Se senti due colpi, la serratura non è registrata."],
+	["Chiudi le porte", "porte_aperte", 0.0, "Il rumore deve essere uno solo. Se senti due colpi, lo scontrino non è registrato."],
 ]
 const FIANCO := [Vector3(-0.5, -0.3, 1.2), 3.6, Vector2(0.45, 0.22)]
 const RETRO := [Vector3(-0.6, -0.68, 2.5), 3.6, Vector2(-0.95, 0.28)]
 const SGUARDI := {
-	"porte_aperte": [Vector3(-0.5, -0.68, 1.2), 4.8, Vector2(1.9, 0.5)], "vetri_giu": FIANCO,
+	"dentro": [Vector3(-0.5, 0.2, 1.0), 2.6, Vector2(0.75, 0.2)], "vetri_tolti": [Vector3(-0.6, -0.4, 1.2), 4.2, Vector2(0.4, 0.4)], "alzacristalli_tolti": [Vector3(-0.6, -0.4, 1.2), 4.0, Vector2(0.4, 0.35)], "serrature_tolte": [Vector3(-0.5, -0.4, 1.2), 4.0, Vector2(0.4, 0.3)],
+	"scontrini_tolti": [Vector3(-0.37, -0.05, 1.3), 0.9, Vector2(0.55, 0.25)],
+	"porte_aperte": [Vector3(-0.5, -0.68, 1.2), 4.8, Vector2(1.9, 0.5)], "vetri_giu": [Vector3(-0.5, 0.2, 1.0), 2.6, Vector2(0.75, 0.2)],
 	"portellone_aperto": RETRO, "sportello_aperto": [Vector3(-0.62, 0.05, 2.1), 1.4, Vector2(0.35, 0.2)],
 	"griglia_tolta": [Vector3(-0.8, -0.68, 0.2), 2.2, Vector2(1.9, 0.5)],
 	"pannelli_tolti": [Vector3(-0.6, -0.4, 1.2), 4.2, Vector2(0.4, 0.4)], "specchi_tolti": FIANCO, "porte_tolte": [Vector3(-0.5, -0.4, 1.2), 4.4, Vector2(0.5, 0.35)],
@@ -56,6 +74,12 @@ const SGUARDI := {
 }
 
 var centro := Vector3(-0.5, -0.68, 1.1)
+var _soffietti: Array[Dictionary] = []
+## 1 = lamiere e pannelli delle porte in trasparenza.
+var dentro := 0.0:
+	set(v):
+		dentro = v
+		vela(["porta_ant", "porta_post", "pannello_porta"], v)
 var porte_aperte := 0.0:
 	set(v):
 		porte_aperte = v
@@ -91,13 +115,23 @@ static func porta_di(nome: String) -> Array:
 	var lato := "sinistra" if "sinistr" in nome else "destra"
 	if nome.begins_with("vite_cerniera_porta scocca") or (nome.begins_with("cerniera_porta") and nome.ends_with("fissa")):
 		return []
+	if nome.begins_with("scontrino_porta") or nome.begins_with("vite_scontrino") or (nome.begins_with("cablaggio_porta") and nome.ends_with("innesto")):
+		return []
 	if nome.begins_with("specchio_est"):
 		return ["ant", lato]
+	if nome.begins_with("manovella_vetro"):
+		return ["post", lato]
 	for p in ["ant", "post"]:
-		for inizio in ["porta_%s", "vetro_porta_%s", "pannello_porta_%s", "maniglia_porta %s", "cerniera_porta %s", "vite_cerniera_porta porta %s"]:
+		for inizio in ["porta_%s", "vetro_porta_%s", "pannello_porta_%s", "maniglia_porta %s", "cerniera_porta %s", "vite_cerniera_porta porta %s", "serratura_porta %s", "vite_serratura_porta %s", "maniglia_interna %s", "alzacristallo_%s", "dado_alzacristallo %s", "cablaggio_porta_%s"]:
 			if nome.begins_with(inizio % p):
 				return [p, lato]
 	return []
+
+
+## Gradi della forchetta: segue la barra dello scontrino mentre la porta si allontana, poi resta aperta.
+func giro_forchetta(quale: String) -> float:
+	var via: float = moti.braccio_serratura[quale] * sin(deg_to_rad(moti.apertura_porta * porte_aperte))
+	return minf(moti.giro_forchetta, rad_to_deg(atan2(via, moti.barra[0] - moti.perno_forchetta[0])))
 
 
 func moto(nome: String) -> Transform3D:
@@ -106,9 +140,80 @@ func moto(nome: String) -> Transform3D:
 		var sinistra: bool = p[1] == "sinistra"
 		var s := -1.0 if sinistra else 1.0
 		var t := giro(moti["cerniera_" + p[0]], Vector3.RIGHT, -s * moti.apertura_porta * porte_aperte, sinistra)
-		if nome.begins_with("vetro_porta"):
+		if nome.begins_with("serratura_porta") and nome.ends_with("forchetta"):
+			t = t * giro(moti.perno_forchetta, DIETRO, -s * giro_forchetta(p[0]), sinistra)
+		if nome.begins_with("manovella_vetro"):
+			t = t * giro(moti.perno_manovella, DX, s * 360.0 * moti.giri_manovella * vetri_giu, sinistra)
+		if nome.begins_with("vetro_porta") or (nome.begins_with("alzacristallo") and nome.ends_with("corsoio")):
 			t = t * giro(moti.perno_vetro, DIETRO, -s * moti.corsa_vetro * vetri_giu, sinistra)
 		return t
 	if nome.begins_with("portellone") or nome.begins_with("lunotto"):
 		return giro(moti.perno_portellone, DX, -moti.apertura_portellone * portellone_aperto)
 	return Transform3D()
+
+
+func monta(usato: bool) -> void:
+	var gomma := StandardMaterial3D.new()
+	gomma.albedo_color = Color(0.05, 0.05, 0.055)
+	gomma.roughness = 0.9
+	gomma.cull_mode = BaseMaterial3D.CULL_DISABLED
+	for porta in ["ant", "post"]:
+		for lato in ["destra", "sinistra"]:
+			var n := MeshInstance3D.new()
+			n.name = "soffietto %s %s" % [porta, lato]
+			n.material_override = gomma
+			add_child(n)
+			_soffietti.append({"nodo": n, "porta": porta, "sinistra": lato == "sinistra"})
+	super(usato)
+
+
+func _posa() -> void:
+	super()
+	if not moti.has("passacavo"):
+		return
+	for s in _soffietti:
+		s.nodo.visible = _stato_passi.get("porte_tolte", 0.0) == 0.0
+		s.nodo.mesh = _soffietto(capi_soffietto(s.porta, s.sinistra))
+
+
+## Dove il soffietto dei fili si attacca al montante e alla porta, adesso, e i due versi in cui esce. mm.
+func capi_soffietto(porta: String, sinistra: bool) -> Array:
+	var a := _v(moti.passacavo[porta][0])
+	var b := _v(moti.passacavo[porta][1])
+	var via := DIETRO if porta == "ant" else (DIETRO + DX).normalized()
+	if sinistra:
+		var m := 2.0 * Punti.numero("mezzeria")
+		a.y = m - a.y
+		b.y = m - b.y
+		via.y = -via.y
+	var t := moto("porta_%s %s" % [porta, "sinistra" if sinistra else "destra"])
+	return [a, via, t * b, t.basis * DIETRO]
+
+
+## Tubo di gomma a pieghe tra i due capi: si allunga e si piega con la porta.
+func _soffietto(c: Array) -> ArrayMesh:
+	const GIRI := 28
+	const LATI := 16
+	var lungo: float = (c[0] as Vector3).distance_to(c[2])
+	var punti := []
+	for i in GIRI + 1:
+		punti.append((c[0] as Vector3).bezier_interpolate(c[0] + c[1] * lungo * 0.4, c[2] - c[3] * lungo * 0.4, c[2], float(i) / GIRI))
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var x := (c[1] as Vector3).cross(SU).normalized()
+	for i in GIRI + 1:
+		var d: Vector3 = (punti[mini(i + 1, GIRI)] - punti[maxi(i - 1, 0)]).normalized()
+		x = (x - d * x.dot(d)).normalized()
+		var y := d.cross(x)
+		var r := 9.0 if i % 4 < 2 else 7.4
+		for k in LATI:
+			var a := TAU * k / LATI
+			st.add_vertex((punti[i] + (x * cos(a) + y * sin(a)) * r) / 1000.0)
+	for i in GIRI:
+		for k in LATI:
+			var p := i * LATI + k
+			var q := i * LATI + (k + 1) % LATI
+			for j in [p, q, p + LATI, q, q + LATI, p + LATI]:
+				st.add_index(j)
+	st.generate_normals()
+	return st.commit()

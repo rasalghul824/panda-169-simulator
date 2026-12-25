@@ -90,7 +90,7 @@ def test_ruote_dietro(fermo, alza):
         assert urti({"gomma": solido(g)}, fermo) == {}
 
 
-@pytest.mark.parametrize("a", (0.01, 0.03, 0.06, 0.1, 0.2, 0.4, 0.7, 1.0))
+@pytest.mark.parametrize("a", (0.002, 0.004, 0.006, 0.008, 0.01, 0.012, 0.014, 0.016, 0.02, 0.03, 0.06, 0.1, 0.2, 0.4, 0.7, 1.0))
 def test_porte(auto, a):
     assert libero(auto, porte=a) == {}
 
@@ -130,6 +130,8 @@ def test_schienale(auto, a):
 # Vite, dove si avvita, che cosa stringe.
 VITI = [("vite_cerniera_porta scocca ant", "carrozzeria ossatura_parafango", "cerniera_porta ant"), ("vite_cerniera_porta scocca post", "fiancata", "cerniera_porta post"),
         ("vite_cerniera_porta porta ant", "porta_ant", "cerniera_porta ant"), ("vite_cerniera_porta porta post", "porta_post", "cerniera_porta post"),
+        ("vite_scontrino ant", "fiancata", "scontrino_porta ant"), ("vite_scontrino post", "fiancata", "scontrino_porta post"),
+        ("vite_serratura_porta ant", "serratura_porta ant", "porta_ant"), ("vite_serratura_porta post", "serratura_porta post", "porta_post"),
         ("vite_paraurti_post sopra", "pannello_coda", "paraurti_post"), ("vite_paraurti_post sotto", "pannello_coda", "paraurti_post"), ("vite_paraurti_post lato", "paraurti_post", "pannello_coda"),
         ("vite_sedile davanti", "scocca pianale", "guida_sedile"), ("vite_sedile dietro", "scocca pianale", "guida_sedile"), ("vite_sedile cintura", "fiancata", "cintura_ant"), ("vite_cintura", "fiancata", "cintura_ant")]
 
@@ -145,6 +147,83 @@ def test_viti(fermo, auto, vite, femmina, stretto):
         asse = np.array(v["base"][1])
         assert sum(tocca(fermo[k], m, *(asse * 0.4)) for q, m in tutti.items() if q.startswith(femmina)) > 1.0, k
         assert sum(tocca(fermo[k], m, *(-asse * 0.5)) for q, m in tutti.items() if q.startswith(stretto)) > 1.0, k
+
+
+def lati():
+    return [(p, l) for p in ("ant", "post") for l in ("destra", "sinistra")]
+
+
+def test_la_serratura_tiene(fermo):
+    """Porta chiusa: tirandola in fuori la forchetta trattiene la barra. Girata, la lascia andare (vedi test_porte)."""
+    for p, l in lati():
+        s = 1 if l == "destra" else -1
+        f, b = fermo[f"serratura_porta {p} {l} forchetta"], fermo[f"scontrino_porta {p} {l} acciaio"]
+        assert tocca(f, b, 0, 3 * s, 0) > 5 and tocca(f, b, 0, -3 * s, 0) > 5, (p, l)
+    assert B.giro_forchetta("ant", 0) == 0 and B.giro_forchetta("ant", 0.1) == B.giro_forchetta("post", 0.1) == B.MP["giro_forchetta"]
+
+
+def test_comandi_della_serratura(fermo):
+    """L'asta arriva sotto il dente della maniglia esterna, il cavo dietro quella interna, la spina e' nella serratura."""
+    for p, l in lati():
+        asta = fermo[f"serratura_porta {p} {l} asta"]
+        assert asta.min_gap(fermo[f"maniglia_porta {p} {l} plastica"], 5) < 0.6
+        assert fermo[f"serratura_porta {p} {l} cavo"].min_gap(fermo[f"maniglia_interna {p} {l} vaschetta"], 5) < 1.0
+        assert asta.min_gap(fermo[f"vetro_porta_{p} {l} vetro"], 50) > 4, "il vetro scende tra asta e cavo"
+        assert tocca(fermo[f"cablaggio_porta_{p} {l} spina_serratura"], fermo[f"serratura_porta {p} {l} scatola"], 0, 0, 3) > 50
+
+
+def test_maniglia_dietro_sulla_porta(fermo):
+    """La maniglia sta tutta sulla sua porta, anche dietro: davanti e di fianco non sporge sulla fiancata."""
+    for p, l in lati():
+        m, q = fermo[f"maniglia_porta {p} {l} plastica"].bounding_box(), fermo[f"porta_{p} {l} carrozzeria"].bounding_box()
+        assert q[2] < m[2] and m[5] < q[5], (p, l)
+
+
+@pytest.mark.parametrize("vetri", (0.0, 0.5, 1.0))
+def test_il_corsoio_regge_il_vetro(vetri):
+    """Corsoio sotto il bordo del vetro e dentro la guida, a ogni altezza."""
+    m = B.montati(("porte",), vetri=vetri)
+    for p, l in lati():
+        c, v, g = (m[k] for k in (f"alzacristallo_{p} {l} corsoio", f"vetro_porta_{p} {l} vetro", f"alzacristallo_{p} {l} guida"))
+        assert tocca(v, c, 1.0, 0, 0) > 20, "il vetro si appoggia"
+        assert tocca(v, c, 0, 0.5, 0) > 20 and tocca(v, c, 0, -0.5, 0) > 20, "e' stretto tra due labbri"
+        assert tocca(c, g, 0, 0, 3) > 5 and tocca(c, g, 0, 0, -8) > 5, "la guida lo tiene di lato"
+
+
+def test_dadi_degli_alzacristalli(fermo):
+    """Quattro per porta: in presa sul prigioniero e contro la lamiera."""
+    for p, l in lati():
+        s = 1 if l == "destra" else -1
+        for k in range(4):
+            d = fermo[f"dado_alzacristallo {p} {l} {k} zinco"]
+            chi = fermo[f"alzacristallo_{p} {l} " + ("guida" if k < 2 else "riduttore" if p == "ant" else "tamburo")]
+            assert tocca(d, chi, 0, -0.4 * s, 0) > 1, (p, l, k, "filetto")
+            assert tocca(d, fermo[f"porta_{p} {l} carrozzeria"], 0, 0.5 * s, 0) > 1, (p, l, k, "lamiera")
+
+
+def test_manovella(fermo):
+    """Il perno esce dal pannello ed entra nel mozzo; per tutta la corsa del vetro la manovella non tocca il bracciolo."""
+    for l in ("destra", "sinistra"):
+        assert tocca(fermo[f"manovella_vetro {l} plastica"], fermo[f"alzacristallo_post {l} perno"], 0, 1.0 if l == "destra" else -1.0, 0) > 5
+    for v in np.arange(0, 0.26, 0.02):
+        assert {k: x for k, x in urti(B.montati(("porte", "interni"), vetri=float(v))).items() if "manovella" in " ".join(k)} == {}
+
+
+def test_soffietto():
+    """Il passaggio dei fili sta vicino alla cerniera: aprendo la porta si allunga di pochi centimetri."""
+    for p, (a, b) in B.MP["passacavo"].items():
+        q = (B.moto(f"porta_{p} destra", porte=1.0) @ [*b, 1])[:3]
+        assert np.linalg.norm(np.array(a) - b) < 25 and np.linalg.norm(np.array(a) - q) < 60, p
+
+
+def test_smontaggio_dentro_le_porte():
+    """Tolti pannelli e vetri, alzacristallo e serratura si staccano dalla lamiera verso l'interno della porta."""
+    m = B.montati(("porte",))
+    for p, l in lati():
+        s = 1 if l == "destra" else -1
+        resta = {k: x for k, x in m.items() if f"{p} {l}" in k and k.startswith((f"porta_{p}", "scontrino", "maniglia_porta"))}
+        fuori = {k: x.translate([0, 6.5 * s, 0]) for k, x in m.items() if k.startswith(f"alzacristallo_{p} {l}")}
+        assert fuori and urti(fuori, resta) == {}, "i prigionieri escono dai fori"
 
 
 def test_poggiatesta(fermo):

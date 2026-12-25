@@ -156,10 +156,14 @@ K72 = Terna(V((-60.0, -16.0, 2250.0)), SU, DIETRO)
 F11 = Terna(V((-430.0, -75.0, -560.0)), SX, SU)                # w = avanti; il faro destro
 F31 = Terna(V((-790.0, 20.0, 2740.0)), DX, SU)                 # w = indietro; il fanale destro
 N30 = Terna(V((-240.0, -1130.0, -520.0)), SX, SU)
-N50 = Terna(V((-700.0, -560.0, 250.0)), SX, SU)
-N52 = Terna(V((-90.0, 5.0, -500.0)), DX, DIETRO)
+N15 = Terna(V((-700.0, -560.0, 250.0)), SX, SU)
+N22 = Terna(V((-90.0, 5.0, -500.0)), DX, DIETRO)
+# Comandi sulla faccia della plancia: w = verso chi guida, v segue la pendenza della faccia (PELLE in blender/plancia.py).
+H42 = Terna(V((-565.0, -811.0, 610.9)), DX, V((-120.0, 0, 4.0)))      # alzacristallo di chi guida; H43, del passeggero, e' lo specchio
+H43 = Terna(V((-565.0, 2 * MEZZERIA + 811.0, 610.9)), DX, V((-120.0, 0, 4.0)))
+H90 = Terna(V((-618.0, MEZZERIA, 618.75)), DX, V((-40.0, 0, 15.0)))    # mostrina dei pulsanti
 MASSE = {"C3": (V((-250.0, 2 * MEZZERIA + 40.0, -420.0)), SU), "C2": (V((-262.0, -985.0, 60.0)), SU), "C60": (V((-470.0, -330.0, 300.0)), AVANTI),
-         "C15": (V((-330.0, -1370.0, 420.0)), DIETRO), "C16": (V((-470.0, -300.0, 320.0)), DIETRO), "C30": (V((-20.0, -1330.0, 1900.0)), SU)}
+         "C15": (V((-330.0, -1370.0, 420.0)), DIETRO), "C16": (V((-470.0, -300.0, 320.0)), DIETRO), "C11": (V((-130.0, -150.9, -400.0)), DX), "C20": (V((-160.0, 19.5, 375.0)), SX), "C30": (V((-20.0, -1330.0, 1900.0)), SU)}
 
 # punto della faccia, verso, vie, lato lungo, verso del cavo (None = dritto)
 PORTE = {
@@ -203,19 +207,29 @@ PORTE = {
     "F11 a": (F11.p(0, 0, -72.2), DIETRO, 3, DX, None),
     "F11 b": (F11.p(80, 45, -44.2), DIETRO, 2, DX, None),
     "N30": (N30.p(0, 34.2, -14), SU, 2, DX, None),
-    "N50": (N50.p(-10, 0, 0) + SX * 92.2, SX, 4, SU, None),
-    "N52": (V((-122.2, 5.0, -500.0)), SU, 2, DX, None),
+    "N15": (N15.p(-10, 0, 0) + SX * 92.2, SX, 4, SU, None),
+    "N22": (V((-122.2, 5.0, -500.0)), SU, 2, DX, None),
     "F31": (F31.p(0, -30, -40.2), AVANTI, 6, SU, None),
     "N12": (V((-245.0, -523.0, -484.0)), DIETRO, 4, DX, None),      # blocchetto sul telaio dell'elettroventola
     # Ventola dell'abitacolo, sua resistenza e selettore sui comandi (blender/aria.py).
     "N85": (V((-646.0, -388.95, 445.0)), DX, 2, DIETRO, None),
     "O30": (V((-432.0, -392.95, 398.0)), DX, 4, SU, None),
     "H80": (V((-511.8, -608.0, 592.0)), GIU, 5, DX, None),
+    # Fendinebbia: la presa sporge dietro il faretto (blender/parti/fendinebbia.py).
+    "F16": (V((-49.0, -220.0, -609.6)), DIETRO, 2, DX, None),
+    "B1 Z": (B1.p(16, 0, -14.2), GIU, 4, DIETRO, None),
+    # Porte: comandi sulla plancia, body computer e innesti ai piedi dei montanti (blender/parti/cablaggio_porta_*.py).
+    "M1 M": (M1.p(-12, 10, 26.2), AVANTI, 26, SU, None),
+    "H42": (H42.p(0, 0, -17.2), -H42.w, 4, SU, GIU),
+    "H43": (H43.p(0, 0, -17.2), -H43.w, 4, SU, GIU),
+    "H90": (H90.p(-80.2, 0, -14), SX, 4, SU, None),
+    "D31": (V((-75.0, 7.8, 375.0)), SX, 8, DIETRO, None),
+    "D36": (V((-230.0, 45.0, 1374.2)), DIETRO, 4, SU, None),
     "K18": (M.SPINA_VALLE + MOTORE, M.SPINA_VALLE_VERSO, 4, DX, None),      # sonda a valle, in fondo al suo cavo
 }
-for _n in ("F11 a", "F11 b", "F31"):   # il lato sinistro e' lo specchio
+for _n, _s in (("F11 a", "F10 a"), ("F11 b", "F10 b"), ("F31", "F30"), ("F16", "F15"), ("D31", "D30"), ("D36", "D35")):   # il lato sinistro e' lo specchio
     _p, _v, _k, _l, _e = PORTE[_n]
-    PORTE[_n.replace("F11", "F10").replace("F31", "F30")] = (V((_p.x, 2 * MEZZERIA - _p.y, _p.z)), V((_v[0], -_v[1], _v[2])), _k, _l, _e)
+    PORTE[_s] = (V((_p.x, 2 * MEZZERIA - _p.y, _p.z)), V((_v[0], -_v[1], _v[2])), _k, _l, _e)
 
 # --- Fusibili e rele' ---------------------------------------------------------------------------------------------------
 FILE_MINI = ["F10", "F11", "F14", "F16", "F17", "F18", "F19", "F22", "F23", "F24", "F30", "F42", "F44", "F08"]
@@ -249,10 +263,12 @@ def sedi():
     in_sede = ["batteria", "vaschetta_batteria", "morsetto_positivo", "morsetto_negativo", "cavo_positivo", "cavo_alternatore", "cavo_massa", "centralina_vano_motore", "centralina_motore", "body_computer", "quadro_strumenti",
                "blocchetto_accensione", "devioguida", "sensore_temperatura", "sensore_pressione", "pressostato_olio", "sensore_detonazione", "sensore_farfalla", "attuatore_minimo", "interruttore_retromarcia", "interruttore_stop",
                "interruttore_freno_mano", "clacson", "motorino_tergicristallo", "pompa_lavavetri",
-               "cablaggio_motore", "cablaggio_anteriore", "cablaggio_plancia", "cablaggio_posteriore"]
+               "cablaggio_motore", "cablaggio_anteriore", "cablaggio_plancia", "cablaggio_posteriore",
+               "cablaggio_fendinebbia", "cablaggio_porte", "pulsantiera_plancia"]
     out = [(i, i, zero, None, False) for i in in_sede]
     for i in ("faro_ant", "lampada_h4", "fanale_post", "sensore_abs_post"):
         out += [(f"{i} destro", i, zero, None, False), (f"{i} sinistro", i, zero, None, True)]
+    out += [(f"interruttore_alzacristallo {n}", "interruttore_alzacristallo", t.o, (t.u, t.v, t.w), False) for n, t in (("guida", H42), ("passeggero", H43))]
     for n in FILE_MINI + FILE_PLANCIA:
         out.append((f"fusibile {n}", "fusibile", *sede_fusibile(n), False))
     out += [(f"fusibile {n}", "maxifusibile", *sede_fusibile(n), False) for n in MAXI]

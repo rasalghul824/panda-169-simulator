@@ -29,7 +29,7 @@ Simulatore didattico di una sola auto: Fiat Panda (169) 1.2 8v. L'utente impara 
 - Pezzi del motore: posizioni e moti in `blender/motore.py`, che scrive `game/dati/motore.json` (non modificarlo a mano).
 - Pezzi di frizione e cambio: come sopra, con `blender/cambio.py` e `game/dati/cambio.json`.
 - Pedale, leva e cavi: come sopra, con `blender/comandi.py` e `game/dati/comandi.json`. Un cavo non si allunga: la lunghezza e' di catalogo.
-- Impianto elettrico: posizioni e connettori in `blender/elettrico.py`, percorsi trovati da `strumenti/percorsi_elettrici.py`, schema in `game/dati/schema_elettrico.json`. Se si aggiunge un pezzo vicino ai cavi rilanciare i percorsi. I sensori avvitati nei getti hanno la posizione in `motore.py` o `cambio.py`: il foro e il sensore usano gli stessi numeri.
+- Impianto elettrico: posizioni e connettori in `blender/elettrico.py`, percorsi trovati da `strumenti/percorsi_elettrici.py`, schema in `game/dati/schema_elettrico.json`. Se si aggiunge un pezzo vicino ai cavi rilanciare i percorsi (coi nomi dei cablaggi stende solo quelli). I sensori avvitati nei getti hanno la posizione in `motore.py` o `cambio.py`: il foro e il sensore usano gli stessi numeri.
 - Radiatore, manicotti e vaschetta: come sopra, con `blender/raffreddamento.py` e `game/dati/raffreddamento.json`. Anche i manicotti hanno lunghezza di catalogo.
 - Serbatoio, pompa e tubi della benzina: come sopra, con `blender/alimentazione.py` e `game/dati/alimentazione.json`.
 - Impianto di scarico: come sopra, con `blender/scarico.py` e `game/dati/scarico.json`.
@@ -50,5 +50,5 @@ Simulatore didattico di una sola auto: Fiat Panda (169) 1.2 8v. L'utente impara 
 
 `GODOT=... strumenti/foto.sh nome_file --vista=pinza_freno_ant --variante=usata --azione`
 
-Le viste sono in `PEZZI` (`game/script/visore.gd`). In `montati`, ogni `--azione` avanza di un passo dello smontaggio; `--passi=N` ne fa N, `--sinistra` mostra l'altro lato. Nelle viste di tutta l'auto `--salta=N` fa N passi senza animazioni: molto piu' veloce.
+Le viste sono in `PEZZI` (`game/script/visore.gd`). In `montati`, ogni `--azione` avanza di un passo dello smontaggio; `--passi=N` ne fa N, `--sinistra` mostra l'altro lato. Nelle viste di tutta l'auto `--salta=N` fa N passi senza animazioni: molto piu' veloce. `--angolo=giro,inclinazione` e `--mira=x,y,z,distanza` (metri, coordinate dell'auto) spostano la camera.
 Lanciare prima `strumenti/test.sh`, che importa i modelli nuovi.

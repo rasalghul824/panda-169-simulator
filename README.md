@@ -30,6 +30,8 @@ I pezzi nascono da script Blender in misure reali. Il gioco è in Godot 4.6.
 ![Riscaldamento in trasparenza](docs/img/aria_dentro.png)
 ![Plancia in trasparenza](docs/img/plancia_dentro.png)
 ![L'auto intera](docs/img/porte_chiuse.png)
+![Dentro le porte](docs/img/porte_dentro.png)
+![Schema degli alzacristalli](docs/img/schema_alzacristalli.png)
 ![Porte e portellone aperti](docs/img/porte_portellone.png)
 ![Interni](docs/img/interni_insieme.png)
 ![Scocca dell'abitacolo](docs/img/cellula_auto.png)
