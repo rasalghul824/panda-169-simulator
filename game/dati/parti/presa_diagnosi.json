@@ -7,7 +7,7 @@
   "codici": {"oem": [], "equivalenti": []},
   "materiale": {"nome": "plastica", "densita_kg_m3": 1300},
   "quote": {
-    "vie": {"valore": 16, "unita": "n", "stato": "catalogo", "nota": "Manuale Fiat, scheda E8010: connettore R010."},
+    "vie": {"valore": 16, "unita": "n", "stato": "catalogo", "fonte": "elearn_e8010", "nota": "Manuale Fiat, scheda E8010: connettore R010."},
     "larghezza": {"valore": 46, "unita": "mm", "stato": "stimato", "nota": "Da misurare. Forma a trapezio: entra in un verso solo."},
     "altezza": {"valore": 21, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
     "profondita": {"valore": 26, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
