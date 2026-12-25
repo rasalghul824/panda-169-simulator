@@ -38,7 +38,12 @@ uniform float polvere : hint_range(0.0, 1.0) = 0.0;
 uniform vec3 polvere_colore : source_color = vec3(0.20, 0.175, 0.15);
 uniform float sporco_angoli : hint_range(0.0, 1.0) = 0.0;
 uniform float grasso : hint_range(0.0, 1.0) = 0.0;
+uniform float calore : hint_range(0.0, 1.0) = 0.0;   // acciaio scaldato: paglia, viola, blu
+uniform float olio : hint_range(0.0, 1.0) = 0.0;     // velo d'olio dentro il motore: il metallo resta metallo, ambrato e bagnato
+uniform vec3 olio_colore : source_color = vec3(0.86, 0.74, 0.56);
+uniform float carbone : hint_range(0.0, 1.0) = 0.0;  // incrostazione di combustione, opaca e ruvida
 uniform float spigoli_lucidi : hint_range(0.0, 1.0) = 0.0;
+uniform float macchia_mm = 47.0;         // misura delle macchie fini: piu' larga sui pezzi grandi, o si vede che si ripetono
 uniform vec3 seme = vec3(0.0);
 
 group_uniforms campo;
@@ -150,7 +155,7 @@ void fragment() {
 	// Rumore: chiazze larghe e macchie fini.
 	vec3 ps = pos + seme;
 	vec4 m1 = _tri_dati(t_macchie, ps / 210.0, dx / 210.0, dy / 210.0, w);
-	vec4 m2 = _tri_dati(t_macchie, ps / 47.0 + 0.37, dx / 47.0, dy / 47.0, w);
+	vec4 m2 = _tri_dati(t_macchie, ps / macchia_mm + 0.37, dx / macchia_mm, dy / macchia_mm, w);
 
 	// Materiale di base.
 	vec3 q = ps / passo_mm, qx = dx / passo_mm, qy = dy / passo_mm;
@@ -205,6 +210,16 @@ void fragment() {
 	ruv = mix(ruv, 0.33, nudo);
 	pend *= 1.0 - 0.6 * nudo;
 
+	// Tinte da calore: seguono chiazze larghe, dalla paglia al blu.
+	if (calore > 0.0) {
+		float x = clamp(calore * (0.35 + 1.15 * m1.r) + 0.12 * (m2.g - 0.5), 0.0, 1.0);
+		vec3 t = mix(vec3(1.0), vec3(0.92, 0.70, 0.40), smoothstep(0.05, 0.35, x));
+		t = mix(t, vec3(0.56, 0.36, 0.38), smoothstep(0.38, 0.62, x));
+		t = mix(t, vec3(0.32, 0.38, 0.52), smoothstep(0.64, 0.88, x));
+		colore *= t;
+		ruv = mix(ruv, max(ruv, 0.42), calore * 0.6);
+	}
+
 	// Ruggine: a chiazze, di piu' dove ristagna l'acqua.
 	if (ruggine > 0.0) {
 		float x = m1.r * 0.55 + m2.g * 0.45 + ruggine_angoli * cavo + ruggine_spigoli * spigolo;
@@ -228,6 +243,29 @@ void fragment() {
 		pend = mix(pend, pend * 0.45 + _tri_nor(t_ruggine_normale, ps / 150.0, dx / 150.0, dy / 150.0, w) * 1.4
 			+ _tri_nor(t_normale, ps / 23.0, dx / 23.0, dy / 23.0, w) * 0.35 * step(0.01, rilievo), k);
 #endif
+	}
+
+	// Incrostazione: nero-bruna, a croste, piu' spessa negli angoli.
+	if (carbone > 0.0) {
+		float x = m1.g * 0.45 + m2.r * 0.35 + m2.b * 0.20 + 0.25 * cavo;
+		float k = smoothstep(0.92 - carbone, 1.22 - carbone, x);
+		vec3 c = mix(vec3(0.010, 0.009, 0.008), vec3(0.045, 0.035, 0.028), smoothstep(0.35, 0.85, m2.g));
+		colore = mix(colore, c, k * 0.96);
+		met *= 1.0 - k;
+		ruv = mix(ruv, 0.86 + 0.12 * m2.b, k);
+		aniso *= 1.0 - k;
+#ifndef LEGGERA
+		pend = mix(pend, _tri_nor(t_ruggine_normale, ps / 60.0, dx / 60.0, dy / 60.0, w) * 1.1, k);
+#endif
+	}
+
+	// Velo d'olio: non copre, bagna. Si raccoglie negli angoli.
+	if (olio > 0.0) {
+		float k = clamp(olio * (0.45 + 0.75 * m1.g + 0.5 * cavo), 0.0, 1.0);
+		colore *= mix(vec3(1.0), olio_colore, k);
+		ruv = mix(ruv, 0.13 + 0.16 * m2.g, k * 0.75);
+		pend *= 1.0 - 0.45 * k;
+		aniso *= 1.0 - 0.5 * k;
 	}
 
 	// Grasso e olio, scuri e lucidi, dove la polvere si impasta.

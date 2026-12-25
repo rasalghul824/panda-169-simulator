@@ -9,7 +9,7 @@ Stato: stile approvato dall'utente. Dal 25 dicembre 2026 si estende a tutti i pe
 | 1 | Avantreno (ruota, freno, sospensione, semiasse) | 48 | Davanti, Al banco | pezzi che si piegano, scocca grigia | **Fatto** |
 | 2 | Freno e assale posteriori | 28 | Freno dietro, Assale dietro | quasi niente: stessi materiali | Da fare |
 | 3 | Sterzo, impianto freni, freno a mano | 24 | Sterzo, Freni | pelle e gomma del volante, liquido, plastica trasparente | Da fare |
-| 4 | Motore | 65 | Motore | olio, incrostazioni, ceramica, rame; cilindri in trasparenza | Da fare |
+| 4 | Motore | 65 | Motore | olio, incrostazioni, ceramica, rame; cilindri in trasparenza | **Fatto** |
 | 5 | Frizione, cambio e comandi | 65 | Cambio, Comandi | denti temprati, bronzo, velo d'olio | Da fare |
 | 6 | Raffreddamento, aria e riscaldamento | 42 | Raffredd., Aria | alette, plastica nera goffrata, carta, liquido | Da fare |
 | 7 | Benzina e scarico | 30 | Benzina, Scarico | ruggine a caldo, lamiera alluminata, benzina | Da fare |
@@ -23,6 +23,9 @@ Alla fine: giro di controllo su tutte le viste e prova di fluidita' sul disposit
 Elenco dei pezzi che mancano: `python3 strumenti/grafica_mancante.py 2`.
 
 ![Gruppo 1](img/realistica_gruppo1.jpg)
+![Gruppo 4, a sinistra da nuovo, a destra da usato](img/realistica_gruppo4.jpg)
+
+Il gruppo 4 e' stato fatto prima dei gruppi 2 e 3, su richiesta dell'utente. Nella vista Motore si vede anche lo sterzo: per questo sono gia' vestiti cinque pezzi del gruppo 3 (`albero_sterzo`, `piantone_sterzo`, `volante`, `bullone_snodo_sterzo`, `vite_volante`).
 
 ## Come e' fatta
 
@@ -46,6 +49,12 @@ Elenco dei pezzi che mancano: `python3 strumenti/grafica_mancante.py 2`.
 - `Parte.separa` conserva l'etichetta `pezzo`, quindi anche i pezzi che si muovono a parti si vestono da soli.
 - **Pezzi che si piegano** (ossa o forme chiave): `a_riposo` salva punto e normale di partenza in CUSTOM0 e CUSTOM1, cosi' la grana non scivola. E' automatico.
 
+- **Dentro il motore** niente polvere di strada: `olio` (velo ambrato, il metallo resta metallo), `carbone` (incrostazione opaca), `calore` (tinte paglia, viola, blu). Ricette `V_DENTRO`, `VITE_DENTRO`; fuori `V_BLOCCO`, `V_GETTO`, `VITE_MOTORE`.
+- **Pezzi grandi**: alzare `macchia_mm` (47 di base, circa 100), altrimenti le macchie si vedono ripetute.
+- I ritocchi da usato NON si sommano a quelli da nuovo: se serve la stessa tinta va ripetuta.
+- **Viste in trasparenza**: `velo.gdshader` (vetro che si legge sui bordi). La vista ha una funzione `rivestito()`, chiamata dopo `vesti`, che ricorda i materiali e li rimette quando si richiude: vedi `motore.gd`.
+- **Mesh rifatte a ogni fotogramma** (cinghia): partire da `LibreriaMateriali.a_riposo`, usare `FORMATO_RIPOSO` e mettere il meta `riposo`.
+
 ## Confronti
 
 `docs/img/realistica_insieme.jpg`, `realistica_disco.jpg`, `realistica_pinza.jpg`, `realistica_schermo.jpg`.
@@ -53,6 +62,7 @@ Elenco dei pezzi che mancano: `python3 strumenti/grafica_mancante.py 2`.
 ## Che cosa resta poco realistico
 
 - Pinza e supporto hanno spigoli raccordati e grana di fusione, ma la forma resta semplificata: mancano nervature, segni di stampo, molle antirumore. Servono foto del pezzo vero.
+- Motore: getti semplificati (mancano nervature, bugne, scritte di fusione). Servono foto del motore vero.
 - La ruggine e' solo colore e rilievo finto: non ci sono scaglie che cambiano il profilo.
 - Il battistrada ha tasselli semplici, senza lamelle; la gomma non si schiaccia a terra.
 - Le macchie sono calcolate, non dipinte: niente colature d'acqua o ditate in punti precisi.

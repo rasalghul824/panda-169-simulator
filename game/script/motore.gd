@@ -110,6 +110,7 @@ var _vert := []            ## Per ogni vertice della cinghia: [ascissa, distanza
 var _arrays := []
 var _cinghia_a := INF
 var _veli := {}
+var _vestiti := {}         ## Materiali realistici dei pezzi che si velano: [mesh, superficie] -> materiale.
 var _gocce: MultiMeshInstance3D
 
 ## 0 = motore spento, 1 = l'olio in pressione ha raggiunto tutti i perni.
@@ -309,6 +310,7 @@ func _prepara_olio(punti: Array) -> void:
 func _prepara_cinghia() -> void:
 	var nodo: Node3D = pezzi["cinghia_distribuzione"]
 	_cinghia = nodo if nodo is MeshInstance3D else nodo.find_children("*", "MeshInstance3D", true, false)[0]
+	_cinghia.mesh = LibreriaMateriali.a_riposo(_cinghia.mesh)  # la grana corre con la gomma
 	_arrays = _cinghia.mesh.surface_get_arrays(0)
 	var tot: float = _linea.size() * 1.0
 	for i in _arrays[Mesh.ARRAY_VERTEX].size():
@@ -348,23 +350,45 @@ func _muovi_cinghia() -> void:
 	_arrays[Mesh.ARRAY_NORMAL] = normali
 	var materiale := _cinghia.mesh.surface_get_material(0)
 	var m := ArrayMesh.new()
-	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, _arrays)
+	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, _arrays, [], {}, LibreriaMateriali.FORMATO_RIPOSO)
 	m.surface_set_material(0, materiale)
+	m.set_meta("riposo", true)
 	_cinghia.mesh = m
 
 
 # --- Vista in trasparenza ---------------------------------------------------------------------------------------------
 func _vela() -> void:
+	for m in _da_velare():
+		for i in m.mesh.get_surface_count():
+			m.set_surface_override_material(i, _vestiti.get([m, i]) if spaccato == 0.0 else _velo(m.mesh.surface_get_material(i), _vestiti.has([m, i])))
+		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if spaccato > 0.0 else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+
+
+func _da_velare() -> Array[MeshInstance3D]:
+	var out: Array[MeshInstance3D] = []
 	for v in voci:
-		if not v.id in VELATI or v.materiale:
-			continue
-		for m: MeshInstance3D in v.nodo.find_children("*", "MeshInstance3D", true, false) + ([v.nodo] if v.nodo is MeshInstance3D else []):
-			for i in m.mesh.get_surface_count():
-				m.set_surface_override_material(i, null if spaccato == 0.0 else _velo(m.mesh.surface_get_material(i)))
-			m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if spaccato > 0.0 else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		if v.id in VELATI and not v.materiale:
+			out.append_array(v.nodo.find_children("*", "MeshInstance3D", true, false))
+			if v.nodo is MeshInstance3D:
+				out.append(v.nodo)
+	return out
 
 
-func _velo(m: BaseMaterial3D) -> Material:
+## Dopo LibreriaMateriali.vesti: ricorda i materiali, cosi' tornano quando finisce la trasparenza.
+func rivestito() -> void:
+	for m in _da_velare():
+		for i in m.mesh.get_surface_count():
+			_vestiti[[m, i]] = m.get_surface_override_material(i)
+	_vela()
+
+
+func _velo(m: BaseMaterial3D, realistico := false) -> Material:
+	if realistico:
+		if not _veli.has("vetro"):
+			_veli.vetro = ShaderMaterial.new()
+			_veli.vetro.shader = load("res://materiali/shader/velo.gdshader")
+		_veli.vetro.set_shader_parameter("quanto", spaccato)
+		return _veli.vetro
 	if not _veli.has(m):
 		var c := m.duplicate() as BaseMaterial3D
 		c.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA

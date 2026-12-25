@@ -820,6 +820,8 @@ func _ambienta() -> void:
 	if si:
 		officina.applica(get_viewport(), officina.leggera)
 		LibreriaMateriali.vesti(contenuto, officina.leggera, vista in LibreriaMateriali.VISTE and variante == "usurati")
+		if contenuto.has_method("rivestito"):
+			contenuto.rivestito()
 		officina.posa(_suolo())
 		if contenuto is FrenoAnteriore:
 			contenuto.terra.layers = 0  # al suo posto c'e' il pavimento dell'officina
@@ -831,6 +833,8 @@ func _ambienta() -> void:
 func _suolo() -> float:
 	if contenuto is FrenoAnteriore:
 		return (contenuto.transform * Vector3(contenuto.terra.position.x - 0.01, 0, 0)).y
+	if contenuto is Motore:  # le gomme toccano terra; fuori dall'auto il motore pende dalla gru e si guarda anche da sotto
+		return lerpf(-0.559, -1.15, contenuto.estratto)
 	return -0.6
 
 
@@ -843,7 +847,11 @@ func _process(delta: float) -> void:
 		officina.posa(_suolo())
 		officina.appoggia(contenuto.transform * Vector3(0.28, 0.005, 0), contenuto.a_terra if contenuto.ruota.visible else 0.0)
 	elif officina.visible:
-		officina.appoggia(Vector3.ZERO, 0.0)
+		officina.posa(_suolo())
+		if contenuto is Motore:
+			officina.appoggia(contenuto.transform * Vector3(0.28, -0.035, 0), 1.0 if contenuto.auto.visible and contenuto.estratto == 0.0 else 0.0)
+		else:
+			officina.appoggia(Vector3.ZERO, 0.0)
 
 
 func scegli_lato(s: bool) -> void:

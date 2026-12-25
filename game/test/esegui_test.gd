@@ -381,6 +381,7 @@ func _prova_materiali(visore: Node) -> void:
 		visore.mostra("usurati")
 		vestito = _mesh(visore.contenuto.corpo).get_surface_override_material(0)
 		verifica(vestito.get_shader_parameter("ruggine") > 0.5, "il disco usurato e' arrugginito")
+		_prova_motore_realistico(visore)
 		_premi_vista(visore, "tamburo_post")
 		verifica(not visore.officina.visible and visore.get_node("Luce").visible, "gli altri gruppi tengono la luce di prima")
 	visore.officina.leggera = false
@@ -394,6 +395,32 @@ func _prova_materiali(visore: Node) -> void:
 			alti.append([g, p.get_combined_minimum_size()])
 	verifica(alti.is_empty(), "il menu dei pezzi sta nello schermo %s" % [alti])
 	visore._apri_menu(false)
+
+
+## Il motore in trasparenza: i getti diventano vetro, poi riprendono i materiali di prima; la cinghia porta con se' la grana.
+func _prova_motore_realistico(visore: Node) -> void:
+	_premi_vista(visore, "motore")
+	visore.mostra("usurati")
+	var m: Motore = visore.contenuto
+	var blocco := _mesh(m.pezzi["blocco_motore"])
+	var prima := blocco.get_surface_override_material(0) as ShaderMaterial
+	verifica(prima.get_shader_parameter("ruggine") > 0.3, "il basamento usurato e' arrugginito")
+	verifica(_mesh(m.pezzi["blocco_motore"]).get_surface_override_material(0).shader.resource_path.contains("superficie"), "basamento vestito")
+	verifica(is_equal_approx(visore._suolo(), -0.559), "le gomme toccano terra")
+	m.spaccato = 1.0
+	verifica((blocco.get_surface_override_material(0) as ShaderMaterial).shader.resource_path.ends_with("velo.gdshader"), "in trasparenza il basamento e' vetro")
+	visore._ambienta()  # cambiare grafica durante la trasparenza non deve richiudere il motore
+	verifica((blocco.get_surface_override_material(0) as ShaderMaterial).shader.resource_path.ends_with("velo.gdshader"), "resta vetro cambiando grafica")
+	verifica(_nudi(m).is_empty(), "in trasparenza niente materiali vecchi %s" % [_nudi(m)])
+	m.spaccato = 0.0
+	verifica(blocco.get_surface_override_material(0) == prima, "richiuso, il basamento riprende il suo materiale")
+	m.giri = 0.7
+	var cinghia := _mesh(m.pezzi["cinghia_distribuzione"])
+	var a := cinghia.mesh.surface_get_arrays(0)
+	verifica(cinghia.mesh.has_meta("riposo") and a[Mesh.ARRAY_CUSTOM0].size() == a[Mesh.ARRAY_VERTEX].size() * 3, "la cinghia che corre porta con se' la grana")
+	verifica((cinghia.get_surface_override_material(0) as ShaderMaterial).get_shader_parameter("riposo"), "cinghia vestita anche mentre gira")
+	m.estratto = 1.0
+	verifica(visore._suolo() < -1.1, "motore fuori: il pavimento e' piu' in basso")
 
 
 ## Pezzi rimasti coi materiali vecchi in una vista rifatta.

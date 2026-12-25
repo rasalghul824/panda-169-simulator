@@ -24,6 +24,13 @@ const BASI := {
 	"alluminio": {"t": "ghisa", "passo_mm": 48.0, "tinta": Color(0.60, 0.60, 0.61), "rilievo": 0.45, "ruvido_min": 0.38, "ruvido_max": 0.68, "metallo": 1.0, "smusso": 0.95},
 	"schiuma": {"t": "gomma", "passo_mm": 26.0, "tinta": Color(2.6, 2.2, 1.35), "rilievo": 0.9, "ruvido_min": 0.8, "ruvido_max": 1.0, "metallo": 0.0, "smusso": 0.6},
 	"fondo_grigio": {"t": "vernice", "passo_mm": 120.0, "tinta": Color(0.30, 0.31, 0.32), "rilievo": 0.6, "ruvido_min": 0.34, "ruvido_max": 0.62, "metallo": 0.0, "smusso": 0.8},
+	"ceramica": {"t": "vernice", "passo_mm": 60.0, "tinta": Color(0.93, 0.92, 0.89), "rilievo": 0.15, "ruvido_min": 0.07, "ruvido_max": 0.20, "metallo": 0.0},
+	"rame": {"t": "alluminio", "passo_mm": 60.0, "tinta": Color(0.90, 0.56, 0.40), "rilievo": 0.4, "ruvido_min": 0.16, "ruvido_max": 0.46, "metallo": 1.0, "smusso": 0.7},
+	"bronzo": {"t": "alluminio", "passo_mm": 60.0, "tinta": Color(0.80, 0.62, 0.36), "rilievo": 0.4, "ruvido_min": 0.20, "ruvido_max": 0.48, "metallo": 1.0, "smusso": 0.7},
+	"forgiato": {"t": "ghisa", "passo_mm": 40.0, "tinta": Color(0.50, 0.50, 0.52), "rilievo": 0.45, "ruvido_min": 0.34, "ruvido_max": 0.64, "metallo": 1.0, "smusso": 0.9},
+	"smalto_chiaro": {"t": "vernice", "passo_mm": 60.0, "tinta": Color(0.86, 0.86, 0.82), "rilievo": 0.4, "ruvido_min": 0.35, "ruvido_max": 0.60, "metallo": 0.0},
+	"incrostazione": {"t": "attrito", "passo_mm": 22.0, "tinta": Color(0.22, 0.17, 0.13), "rilievo": 1.0, "ruvido_min": 0.75, "ruvido_max": 1.0, "metallo": 0.0},
+	"olio": {"t": "vernice", "passo_mm": 60.0, "tinta": Color(0.20, 0.10, 0.03), "rilievo": 0.05, "ruvido_min": 0.05, "ruvido_max": 0.12, "metallo": 0.0},
 }
 
 const POLVERE := Color(0.205, 0.180, 0.155)  ## Polvere dei freni con lo sporco della strada: grigio-bruna, non rossa.
@@ -35,6 +42,16 @@ const V_FUSIONE := {"tinta": Color(0.42, 0.40, 0.38), "ruggine": 0.64, "ruggine_
 const V_VERNICE := {"ruvido_min": 0.32, "ruvido_max": 0.80, "ruggine": 0.30, "ruggine_angoli": 0.25, "ruggine_spigoli": 0.22, "ruggine_viva": 0.38, "polvere": 0.70, "sporco_angoli": 0.80}
 const V_ACCIAIO := {"ruggine": 0.55, "ruggine_viva": 0.40, "polvere": 0.45, "sporco_angoli": 0.6}
 const V_PLASTICA := {"polvere": 0.60, "sporco_angoli": 0.7}
+## Motore: fuori calore, polvere e trasudi; dentro niente polvere di strada, solo olio invecchiato.
+const V_BLOCCO := {"tinta": Color(0.36, 0.35, 0.34), "ruvido_min": 0.52, "ruvido_max": 0.88, "macchia_mm": 105.0, "ruggine": 0.46, "ruggine_viva": 0.22, "polvere": 0.55, "sporco_angoli": 0.80, "grasso": 0.36}
+const V_GETTO := {"macchia_mm": 90.0, "tinta": Color(0.50, 0.49, 0.47), "ruvido_max": 0.80, "polvere": 0.58, "sporco_angoli": 0.80, "grasso": 0.26}
+const V_VITE_MOTORE := {"ruggine": 0.44, "ruggine_viva": 0.34, "polvere": 0.45, "sporco_angoli": 0.65}
+const V_PLASTICA_GRANDE := {"polvere": 0.46, "sporco_angoli": 0.7, "macchia_mm": 120.0}
+const V_PIANO := {"olio": 0.45, "ruvido_max": 0.66}
+const V_DENTRO := {"olio": 0.85}
+const VITE_MOTORE := {"zinco": ["zincato", {}, V_VITE_MOTORE]}
+const VITE_DENTRO := {"zinco": ["fosfatato", {}, V_DENTRO]}  ## Viti ad alta resistenza, brunite.
+const TACCA := ["smalto_chiaro", {}, {"olio": 0.4, "polvere": 0.45}]
 const SATINATA := {"ruvido_min": 0.30, "ruvido_max": 0.60}  ## Vernice a polvere: meno lucida di quella dei cerchi.
 const SCOCCA := {"vernice_scocca": ["fondo_grigio", {}, {"polvere": 0.72, "sporco_angoli": 0.8, "ruggine": 0.20, "ruggine_spigoli": 0.5, "ruggine_viva": 0.4}]}
 const ZINCO := {"zinco": ["zincato", {}, V_ZINCO]}
@@ -130,11 +147,134 @@ const PEZZI := {
 	"tubo_freno_ant": {"gomma": ["gomma", {}, V_GOMMA], "zinco": ["zincato", {}, V_ZINCO]},
 	"raccordo_tubo_freno_ant": {"zinco": ["zincato", {}, V_ZINCO], "tubo_rigido": ["fosfatato", {}, V_ZINCO]},
 	"bullone_ruota": {"zinco": ["zincato", {}, {"ruggine": 0.62, "ruggine_viva": 0.42, "polvere": 0.50, "sporco_angoli": 0.65}]},
+	# --- Gruppo 4: motore. Basamento e manovellismo
+	"blocco_motore": {
+		"ghisa": ["ghisa", {"passo_mm": 80.0, "tinta": Color(0.40, 0.40, 0.41), "ruvido_min": 0.52, "ruvido_max": 0.85}, V_BLOCCO],
+		"canne": ["lavorato", {"tinta": Color(0.78, 0.78, 0.80), "ruvido_min": 0.20, "ruvido_max": 0.42}, {"tinta": Color(0.72, 0.71, 0.70), "ruvido_min": 0.10, "ruvido_max": 0.34, "olio": 0.45}, {"rigato": {"carbone": 0.30}}],
+		"piani": ["lavorato", {}, V_PIANO],
+		"tappi": ["zincato", {"tinta": Color(0.92, 0.82, 0.56)}, V_VITE_MOTORE]},
+	"cappello_banco": {"ghisa": ["ghisa", {"tinta": Color(0.40, 0.40, 0.41)}, {"tinta": Color(0.40, 0.40, 0.41), "olio": 0.85}]},
+	"vite_banco": VITE_DENTRO,
+	"semicuscinetto_banco": {"acciaio": ["acciaio", {}, V_DENTRO], "strisciamento": ["lavorato", {"tinta": Color(0.78, 0.78, 0.79), "ruvido_min": 0.24, "ruvido_max": 0.44}, {"olio": 0.4}, {"consumato": {"tinta": Color(0.86, 0.55, 0.38)}}]},
+	"semicuscinetto_biella": {"acciaio": ["acciaio", {}, V_DENTRO], "strisciamento": ["lavorato", {"tinta": Color(0.78, 0.78, 0.79), "ruvido_min": 0.24, "ruvido_max": 0.44}, {"olio": 0.4}, {"consumato": {"tinta": Color(0.86, 0.55, 0.38)}}]},
+	"albero_motore": {
+		"acciaio": ["forgiato", {}, V_DENTRO],
+		"perni_biella": ["acciaio", {"ruvido_max": 0.24}, {"olio": 0.5}, {"rigato": {"ruvido_min": 0.25, "ruvido_max": 0.60, "rilievo": 1.4, "calore": 0.35}}],
+		"perni_banco": ["acciaio", {"ruvido_max": 0.24}, {"olio": 0.5}, {"rigato": {"ruvido_max": 0.40}}]},
+	"biella": {"corpo": ["forgiato", {}, V_DENTRO], "cappello": ["forgiato", {}, V_DENTRO]},
+	"vite_biella": VITE_DENTRO,
+	"pistone": {
+		"alluminio": ["lavorato", {"tinta": Color(0.86, 0.87, 0.88)}, {"olio": 0.7, "carbone": 0.28}],
+		"cielo": ["alluminio", {"tinta": Color(0.76, 0.76, 0.77)}, {"carbone": 0.82}],
+		"mantello": ["fosfatato", {"tinta": Color(0.20, 0.20, 0.21)}, {"olio": 0.6}, {"bruciato": {"tinta": Color(0.42, 0.41, 0.41), "rilievo": 1.0}}],
+		"spinotto": ["cromo", {}, {"olio": 0.5}]},
+	"fasce_pistone": {"fascia_1": ["acciaio", {}, {"olio": 0.7, "carbone": 0.30}], "fascia_2": ["fosfatato", {}, {"olio": 0.7, "carbone": 0.35}], "raschiaolio": ["acciaio", {}, {"olio": 0.8, "carbone": 0.40}]},
+	"pompa_olio": {
+		"alluminio": ["alluminio", {}, V_DENTRO], "piastra": ["acciaio", {}, V_DENTRO],
+		"rotore_interno": ["lavorato", {"tinta": Color(0.76, 0.76, 0.78)}, V_DENTRO], "rotore_esterno": ["lavorato", {"tinta": Color(0.76, 0.76, 0.78)}, V_DENTRO],
+		"paraolio": ["gomma", {}, {"olio": 0.6}]},
+	"vite_pompa_olio": VITE_DENTRO,
+	"pescante_olio": {"acciaio": ["zincato", {}, V_DENTRO], "retina": ["acciaio", {}, V_DENTRO, {"intasato": {"carbone": 0.75}}]},
+	"coppa_olio": {"lamiera": ["vernice", SATINATA, {"macchia_mm": 105.0, "ruvido_min": 0.32, "ruvido_max": 0.80, "ruggine": 0.34, "ruggine_angoli": 0.20, "ruggine_spigoli": 0.30, "ruggine_viva": 0.35, "polvere": 0.62, "sporco_angoli": 0.75, "grasso": 0.42}]},
+	"vite_coppa": VITE_MOTORE,
+	"tappo_coppa": {"acciaio": ["zincato", {}, V_VITE_MOTORE], "rame": ["rame", {}, {"olio": 0.5, "polvere": 0.3}]},
+	"filtro_olio": {"lamiera": ["vernice", {"tinta": Color(0.10, 0.20, 0.42)}, {"tinta": Color(0.10, 0.18, 0.36), "ruvido_max": 0.70, "polvere": 0.62, "grasso": 0.40, "ruggine": 0.22, "ruggine_spigoli": 0.4, "sporco_angoli": 0.7}], "gomma": ["gomma", {}, {"olio": 0.6}]},
+	"flangia_paraolio": {"alluminio": ["alluminio", {}, V_GETTO], "paraolio": ["gomma", {}, {"olio": 0.6}, {"perde": {"grasso": 0.6}}]},
+	"volano": {
+		"ghisa": ["ghisa", {}, {"ruggine": 0.52, "ruggine_viva": 0.3, "polvere": 0.5, "sporco_angoli": 0.6}],
+		"faccia": ["tornito", {"tornitura": 0.6}, {"tornitura": 0.4, "ruvido_min": 0.30, "ruvido_max": 0.45, "polvere": 0.15}, {"bruciato": {"calore": 0.60}}],
+		"corona": ["forgiato", {"tinta": Color(0.60, 0.60, 0.61)}, V_VITE_MOTORE]},
+	"vite_volano": {"zinco": ["fosfatato", {}, V_VITE_MOTORE]},
+	"astina_olio": {"acciaio": ["zincato", {}, V_VITE_MOTORE], "maniglia": ["plastica", {"tinta": Color(0.90, 0.66, 0.06)}, {"tinta": Color(0.78, 0.54, 0.08), "polvere": 0.40, "sporco_angoli": 0.6}], "astina": ["acciaio", {}, {"olio": 0.6}], "olio": ["olio", {"tinta": Color(0.50, 0.30, 0.07)}, {}]},
+	# Testata
+	"testata": {
+		"alluminio": ["alluminio", {}, V_GETTO],
+		"camere": ["alluminio", {"tinta": Color(0.70, 0.70, 0.70)}, {"carbone": 0.72}],
+		"piani": ["lavorato", {"tinta": Color(0.90, 0.91, 0.92)}, V_PIANO],
+		"sedi": ["acciaio", {}, {"calore": 0.4, "carbone": 0.35}],
+		"guide": ["bronzo", {}, V_DENTRO],
+		"prigionieri": ["zincato", {}, {"ruggine": 0.62, "ruggine_viva": 0.4, "polvere": 0.3}]},
+	"guarnizione_testata": {"acciaio": ["acciaio", {"ruvido_min": 0.25, "ruvido_max": 0.50, "smusso": 0.0}, {"smusso": 0.0, "olio": 0.4, "carbone": 0.30, "calore": 0.25}], "bruciatura": ["incrostazione", {}, {}]},
+	"vite_testata": VITE_DENTRO,
+	"albero_camme": {"ghisa": ["forgiato", {"tinta": Color(0.44, 0.44, 0.46)}, V_DENTRO], "lucido": ["acciaio", {"ruvido_max": 0.22}, {"olio": 0.5}, {"consumato": {"ruvido_max": 0.50, "calore": 0.3}}], "paraolio": ["gomma", {}, {"olio": 0.5}]},
+	"cappello_camme": {"alluminio": ["alluminio", {}, V_DENTRO]},
+	"vite_camme": VITE_DENTRO,
+	"valvola_aspirazione": {"acciaio": ["acciaio", {"ruvido_max": 0.30}, {"olio": 0.5, "carbone": 0.35}], "incrostazione": ["incrostazione", {}, {}]},
+	"valvola_scarico": {"acciaio": ["acciaio", {"ruvido_max": 0.30}, {"olio": 0.4, "calore": 0.3}], "fungo": ["acciaio", {"tinta": Color(0.72, 0.70, 0.68), "ruvido_min": 0.25, "ruvido_max": 0.5}, {"calore": 0.75, "carbone": 0.48}]},
+	"molla_valvola": {"acciaio": ["acciaio", {"tinta": Color(0.42, 0.43, 0.47)}, {"tinta": Color(0.42, 0.43, 0.47), "olio": 0.85}]},
+	"piattello_valvola": {"acciaio": ["forgiato", {}, V_DENTRO], "semiconi": ["acciaio", {}, V_DENTRO]},
+	"paraolio_valvola": {"gomma": ["gomma", {"tinta": Color(0.42, 0.78, 0.46)}, {"tinta": Color(0.42, 0.55, 0.38), "olio": 0.7}], "mollina": ["acciaio", {}, V_DENTRO]},
+	"punteria": {"acciaio": ["acciaio", {"tinta": Color(0.66, 0.66, 0.68)}, V_DENTRO], "pastiglia": ["cromo", {"ruvido_max": 0.22}, {"olio": 0.45}, {"segnata": {"ruvido_min": 0.15, "ruvido_max": 0.50, "rilievo": 0.6}}]},
+	"coperchio_punterie": {
+		"plastica": ["plastica", {}, V_PLASTICA_GRANDE, {"perde": {"grasso": 0.40}}],
+		"gomma": ["gomma", {"tinta": Color(0.95, 0.42, 0.24)}, {"tinta": Color(0.55, 0.30, 0.20), "olio": 0.5}],
+		"tappo": ["plastica", {}, V_PLASTICA],
+		"olio": ["olio", {}, {}]},
+	"vite_coperchio": VITE_MOTORE,
+	# Distribuzione
+	"cinghia_distribuzione": {"gomma": ["gomma", {"smusso": 0.0, "ruvido_min": 0.68}, {"smusso": 0.0, "tinta": Color(0.52, 0.51, 0.50), "ruvido_min": 0.52, "ruvido_max": 0.85, "polvere": 0.22}]},
+	"tenditore": {"rullo": ["plastica", {}, {"ruvido_min": 0.15, "ruvido_max": 0.50, "polvere": 0.35}], "centro": ["acciaio", {}, V_VITE_MOTORE], "perno": ["zincato", {}, V_VITE_MOTORE]},
+	"dado_tenditore": VITE_MOTORE,
+	"pompa_acqua": {
+		"alluminio": ["alluminio", {}, V_GETTO], "puleggia": ["forgiato", {"tinta": Color(0.62, 0.61, 0.60)}, {"ruggine": 0.35, "ruggine_viva": 0.3, "polvere": 0.35}],
+		"girante": ["zincato", {}, {"ruggine": 0.70, "ruggine_viva": 0.5}], "colata": ["smalto_chiaro", {"tinta": Color(0.78, 0.40, 0.42)}, {"tinta": Color(0.70, 0.42, 0.40), "ruvido_min": 0.6, "ruvido_max": 0.95, "polvere": 0.25}]},
+	"vite_pompa_acqua": VITE_MOTORE,
+	"puleggia_camme": {"acciaio": ["forgiato", {"tinta": Color(0.62, 0.61, 0.60)}, {"ruggine": 0.30, "ruggine_viva": 0.25, "polvere": 0.35, "sporco_angoli": 0.5}], "tacca": TACCA},
+	"vite_puleggia_camme": {"zinco": ["fosfatato", {}, {"ruggine": 0.3, "polvere": 0.35}]},
+	"ingranaggio_albero_motore": {"acciaio": ["forgiato", {"tinta": Color(0.62, 0.61, 0.60)}, {"ruggine": 0.25, "polvere": 0.3, "olio": 0.3}], "tacca": TACCA},
+	"vite_ingranaggio": {"zinco": ["fosfatato", {}, {"ruggine": 0.3, "polvere": 0.35}]},
+	"carter_distribuzione": {"plastica": ["plastica", {}, V_PLASTICA_GRANDE]},
+	"vite_carter": VITE_MOTORE,
+	"puleggia_albero_motore": {
+		"mozzo": ["fosfatato", {}, V_ACCIAIO], "corona": ["forgiato", {}, {"ruggine": 0.55, "ruggine_viva": 0.4, "polvere": 0.45, "sporco_angoli": 0.6}],
+		"gomma": ["gomma", {}, V_GOMMA], "tacca": TACCA},
+	"vite_puleggia": VITE_MOTORE,
+	# Accessori
+	"candela": {
+		"acciaio": ["zincato", {"tinta": Color(0.92, 0.92, 0.92)}, {"tinta": Color(0.80, 0.79, 0.77), "calore": 0.12, "ruggine": 0.35, "ruggine_viva": 0.3}],
+		"ceramica": ["ceramica", {}, {"polvere": 0.18, "sporco_angoli": 0.5}],
+		"naso": ["ceramica", {"ruvido_min": 0.4, "ruvido_max": 0.6}, {"tinta": Color(0.72, 0.56, 0.42), "ruvido_min": 0.6, "ruvido_max": 0.9}, {"nera": {"carbone": 1.0}}],
+		"elettrodo": ["acciaio", {}, {"calore": 0.25, "carbone": 0.15}, {"nera": {"carbone": 0.45}}]},
+	"bobina_accensione": {"corpo": ["plastica", {}, V_PLASTICA], "cavi": ["gomma", {}, V_GOMMA], "staffa": ["zincato", {}, V_VITE_MOTORE]},
+	"collettore_aspirazione": {"plastica": ["plastica", {}, V_PLASTICA_GRANDE]},
+	"corpo_farfallato": {"alluminio": ["alluminio", {}, V_GETTO], "farfalla": ["bronzo", {}, {"olio": 0.6, "carbone": 0.35}], "morchia": ["incrostazione", {}, {}]},
+	"rampa_iniettori": {"acciaio": ["zincato", {}, V_VITE_MOTORE, {"perde": {"olio": 0.6}}], "iniettori": ["plastica", {}, V_PLASTICA], "spine": ["plastica", {"tinta": Color(0.25, 0.25, 0.26)}, V_PLASTICA]},
+	"collettore_scarico": {
+		"acciaio": ["acciaio", {"tinta": Color(0.80, 0.78, 0.75), "ruvido_min": 0.22, "ruvido_max": 0.50}, {"macchia_mm": 80.0, "calore": 0.55, "ruggine": 0.46, "ruggine_viva": 0.35, "polvere": 0.35, "sporco_angoli": 0.5}],
+		"bruno": ["acciaio", {"tinta": Color(0.78, 0.74, 0.70), "ruvido_min": 0.25, "ruvido_max": 0.55, "calore": 0.14}, {"calore": 0.80, "ruggine": 0.70, "ruggine_viva": 0.35, "polvere": 0.25, "sporco_angoli": 0.5}],
+		"ceramica": ["attrito", {"tinta": Color(1.5, 1.35, 1.1)}, {"carbone": 0.5}]},
+	"dado_collettore": {"zinco": ["rame", {}, {"tinta": Color(0.62, 0.44, 0.36), "ruggine": 0.66, "ruggine_viva": 0.45, "calore": 0.4}]},
+	"sonda_lambda": {"acciaio": ["acciaio", {}, {"calore": 0.6, "ruggine": 0.40, "ruggine_viva": 0.3}], "punta": ["acciaio", {"tinta": Color(0.70, 0.68, 0.66)}, {"calore": 0.6, "carbone": 0.55}], "cavo": ["gomma", {}, V_GOMMA]},
+	"sonda_valle": {"acciaio": ["acciaio", {}, {"calore": 0.6, "ruggine": 0.40, "ruggine_viva": 0.3}], "punta": ["acciaio", {"tinta": Color(0.70, 0.68, 0.66)}, {"calore": 0.6, "carbone": 0.55}], "presa": ["plastica", {}, V_PLASTICA], "cavo": ["gomma", {}, V_GOMMA]},
+	"alternatore": {
+		"alluminio": ["alluminio", {}, V_GETTO], "lamierini": ["forgiato", {}, {"ruggine": 0.68, "ruggine_viva": 0.4, "polvere": 0.4}],
+		"puleggia": ["zincato", {}, V_VITE_MOTORE], "tacca": TACCA, "morsetti": ["plastica", {}, V_PLASTICA]},
+	"cinghia_servizi": {"gomma": ["gomma", {"smusso": 0.0, "ruvido_min": 0.68}, {"smusso": 0.0, "tinta": Color(0.52, 0.51, 0.50), "ruvido_min": 0.52, "ruvido_max": 0.85, "polvere": 0.30}]},
+	"motorino_avviamento": {"corpo": ["vernice", SATINATA, V_VERNICE], "contatti": ["rame", {}, {"tinta": Color(0.62, 0.42, 0.32), "polvere": 0.4}], "pignone": ["acciaio", {}, {"ruggine": 0.3, "polvere": 0.4, "grasso": 0.35}]},
+	"termostato": {"alluminio": ["alluminio", {}, V_GETTO], "valvola": ["rame", {}, {"tinta": Color(0.66, 0.46, 0.34), "polvere": 0.2}]},
+	"sensore_giri": {"plastica": ["plastica", {}, V_PLASTICA], "staffa": ["zincato", {}, V_VITE_MOTORE]},
+	"sensore_fase": {"plastica": ["plastica", {}, V_PLASTICA]},
+	"supporto_motore": {"alluminio": ["alluminio", {}, V_GETTO], "gomma": ["gomma", {}, V_GOMMA], "nucleo": ["zincato", {}, V_ZINCO]},
+	"vite_accessori": VITE_MOTORE,
+	# Dello sterzo (gruppo 3) questi si vedono attorno al motore
+	"albero_sterzo": {"forcella_pignone": ["forgiato", {}, V_ACCIAIO], "asta": ["zincato", {}, V_ZINCO], "forcella_piantone": ["forgiato", {}, V_ACCIAIO], "crociera_bassa": ["zincato", {}, V_ZINCO], "crociera_alta": ["zincato", {}, V_ZINCO]},
+	"piantone_sterzo": {
+		"tubo": ["vernice", SATINATA, {"polvere": 0.35, "sporco_angoli": 0.4}], "albero": ["acciaio", {}, {"polvere": 0.3, "grasso": 0.2}],
+		"riduttore": ["alluminio", {}, {"polvere": 0.4, "sporco_angoli": 0.5}], "motore": ["vernice", SATINATA, {"polvere": 0.4}],
+		"centralina": ["plastica", {}, {"polvere": 0.4}, {"guasto": {"calore": 0.6}}], "staffa": ["zincato", {}, {"polvere": 0.35, "sporco_angoli": 0.4}]},
+	"volante": {
+		"corona": ["plastica", {"passo_mm": 32.0, "rilievo": 0.8, "ruvido_min": 0.45, "ruvido_max": 0.75}, {"passo_mm": 32.0, "rilievo": 0.5, "ruvido_min": 0.22, "ruvido_max": 0.55, "polvere": 0.12}],
+		"razze": ["plastica", {"tinta": Color(0.13, 0.13, 0.135)}, {"tinta": Color(0.13, 0.13, 0.13), "polvere": 0.25, "sporco_angoli": 0.4}],
+		"coperchio": ["plastica", {"passo_mm": 32.0, "ruvido_min": 0.4, "ruvido_max": 0.7}, {"passo_mm": 32.0, "polvere": 0.25}]},
+	"bullone_snodo_sterzo": ZINCO, "vite_volante": ZINCO,
 }
 ## Inizio delle varianti che NON contano come pezzo vecchio. Il cerchio storto ha solo un difetto di forma.
 const FRESCHE := ["nuov", "buon", "san", "storto", "destro", "sinistro", "carica"]
 ## Viste con piu' pezzi rifatte per intero: usano l'officina. "usurati" li' invecchia tutto.
-const VISTE := ["montati", "banco"]
+const VISTE := ["montati", "banco", "motore"]
+
+## Mesh che portano con se' punto e normale di partenza: vedi a_riposo.
+const FORMATO_RIPOSO := (Mesh.ARRAY_CUSTOM_RGB_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT) | (Mesh.ARRAY_CUSTOM_RGB_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM1_SHIFT)
 
 static var _indice := {}
 static var _pronti := {}
@@ -156,12 +296,11 @@ static func a_riposo(mesh: Mesh) -> ArrayMesh:
 	for i in mesh.get_blend_shape_count():
 		out.add_blend_shape((mesh as ArrayMesh).get_blend_shape_name(i))
 	out.blend_shape_mode = (mesh as ArrayMesh).blend_shape_mode
-	var formato := (Mesh.ARRAY_CUSTOM_RGB_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT) | (Mesh.ARRAY_CUSTOM_RGB_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM1_SHIFT)
 	for s in mesh.get_surface_count():
 		var a := mesh.surface_get_arrays(s)
 		a[Mesh.ARRAY_CUSTOM0] = (a[Mesh.ARRAY_VERTEX] as PackedVector3Array).to_byte_array().to_float32_array()
 		a[Mesh.ARRAY_CUSTOM1] = (a[Mesh.ARRAY_NORMAL] as PackedVector3Array).to_byte_array().to_float32_array()
-		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, mesh.surface_get_blend_shape_arrays(s), {}, formato)
+		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, mesh.surface_get_blend_shape_arrays(s), {}, FORMATO_RIPOSO)
 		out.surface_set_material(s, mesh.surface_get_material(s))
 	out.set_meta("riposo", true)
 	return out
@@ -175,7 +314,7 @@ static func vesti(radice: Node3D, leggera := false, vecchio := false) -> int:
 			continue
 		var p: Array = n.get_meta("pezzo")
 		for m: MeshInstance3D in ([n] if n is MeshInstance3D else []) + n.find_children("*", "MeshInstance3D", true, false):
-			var molle: bool = m.skin != null or m.mesh.get_blend_shape_count() > 0
+			var molle: bool = m.skin != null or m.mesh.get_blend_shape_count() > 0 or m.mesh.has_meta("riposo")
 			if molle:
 				m.mesh = a_riposo(m.mesh)
 			for i in m.mesh.get_surface_count():

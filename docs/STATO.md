@@ -4,7 +4,7 @@ Aggiornato: 25 dicembre 2026
 
 ## Grafica realistica: in corso, a gruppi
 
-Dodici gruppi, uno per chat: tabella in `docs/GRAFICA.md`, regole in `CLAUDE.md`. **Fatto il gruppo 1, avantreno** (viste "Davanti" e "Al banco"). **Prossimo: gruppo 2**, freno e assale posteriori. Ordine e pezzi mancanti: `python3 strumenti/grafica_mancante.py`.
+Dodici gruppi, uno per chat: tabella in `docs/GRAFICA.md`, regole in `CLAUDE.md`. **Fatti il gruppo 1, avantreno** (viste "Davanti" e "Al banco"), **e il gruppo 4, motore** (vista "Motore"). **Restano indietro il 2**, freno e assale posteriori, **e il 3**, sterzo e freni; poi dal 5 in avanti. Ordine e pezzi mancanti: `python3 strumenti/grafica_mancante.py`.
 
 ## Decisioni prese
 
