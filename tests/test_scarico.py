@@ -140,16 +140,18 @@ def test_accoppiamenti(fermo, motore):
     cat = [m for k, m in motore.items() if k.startswith("collettore_scarico")][0]
     guarnizione, davanti = fermo["guarnizione_scarico guarnizione"], fermo[TUBO + " davanti"]
     assert tocca(guarnizione, cat, *(-0.15 * v)) > 50 and tocca(davanti, guarnizione, *(-0.15 * v)) > 50
-    for k in range(3):
-        dado = fermo[f"dado_scarico flangia {k} zinco"]
-        assert tocca(dado, davanti, *(-0.2 * v)) > 1, "dado contro la flangia"
-        assert tocca(dado, cat, *(0.4 * v)) > 1, "dado in presa sul prigioniero"
+    nastro = fermo["fascetta_catalizzatore sella"]
+    assert tocca(nastro, cat, *(0.4 * v)) > 20 and tocca(nastro, davanti, *(-0.4 * v)) > 20, "la gola a V tiene tutti e due i labbri"
+    for nome, id_ in (("catalizzatore", "fascetta_catalizzatore"), ("silenziatore", "fascetta_scarico")):
+        dado, lungo = fermo[f"dado_scarico {nome} zinco"], np.array(SEDI[id_]["base"][0])
+        assert tocca(dado, fermo[id_ + " sella"], *(-0.2 * lungo)) > 1, "dado contro l'orecchia"
+        assert tocca(dado, fermo[id_ + " staffa"], *(0.4 * lungo)) > 1, "dado in presa sul bullone"
+        assert tocca(fermo[id_ + " staffa"], fermo[id_ + " sella"], *(0.2 * lungo)) > 1, "testa contro l'altra orecchia"
     for k in range(2):
-        dado = fermo[f"dado_scarico fascetta {k} zinco"]
-        assert tocca(dado, fermo["fascetta_scarico sella"], 0, -0.2, 0) > 1 and tocca(dado, fermo["fascetta_scarico staffa"], 0, 0.4, 0) > 1
         assert tocca(fermo[f"vite_paracalore {k} zinco"], cat, 0, 0, -0.4) > 0.5, "vite in presa nella borchia"
     tubo, guscio = fermo[TUBO + " tubo"], fermo[SIL + " guscio"]
-    assert tocca(fermo["fascetta_scarico staffa"], tubo, 0, 0.5, 0) > 5 and tocca(fermo["fascetta_scarico sella"], tubo, 0, -0.6, 0) > 5
+    sella = fermo["fascetta_scarico sella"]
+    assert all(tocca(sella, tubo, *d) > 5 for d in ((0, 0.6, 0), (0, -0.6, 0), (0.6, 0, 0), (-0.6, 0, 0))), "il nastro abbraccia il capo"
     assert tocca(guscio, tubo, 0.4, 0, 0) > 20, "il silenziatore sta nel capo"
     z = tubo.bounding_box()[5] - guscio.bounding_box()[2]
     assert z == pytest.approx(Q[TUBO]["innesto"], abs=0.5)

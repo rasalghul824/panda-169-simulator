@@ -1,33 +1,37 @@
 {
   "id": "fascetta_scarico",
-  "nome": "Fascetta dello scarico",
+  "nome": "Collare del silenziatore",
   "gruppo": "scarico",
   "veicolo": "Fiat Panda (169) 1.2 8v",
   "quantita_per_auto": 1,
-  "codici": {"oem": [], "equivalenti": ["Asso 99.1048", "Vegaz S-M8X48"]},
+  "codici": {"oem": [], "equivalenti": ["Eberspächer 8.91.7.55"]},
   "materiale": {"nome": "acciaio zincato", "densita_kg_m3": 7850},
   "quote": {
-    "diametro": {"valore": 48.0, "unita": "mm", "stato": "catalogo", "fonte": "fascetta", "nota": "Collare a staffa M8 da 48 mm, sul capo da 47."},
-    "diametro_filetto": {"valore": 8.0, "unita": "mm", "stato": "catalogo", "fonte": "fascetta"},
-    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "stimato", "nota": "Passo usuale per M8."},
-    "larghezza_sella": {"valore": 22.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+    "diametro": {"valore": 48.0, "unita": "mm", "stato": "catalogo", "fonte": "fascette", "nota": "Eberspächer 8.91.7.55, 48 mm con filetto M10, sul capo da 47. Altri cataloghi danno un collare a U da 48 con filetto M8 (Vegaz S-M8X48): il manuale Fiat dice M10."},
+    "diametro_filetto": {"valore": 10.0, "unita": "mm", "stato": "catalogo", "fonte": "elearn_coppie", "nota": "M10x1,25 nel manuale Fiat; M10 anche nei collari a catalogo per la 1.2 60 CV."},
+    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "catalogo", "fonte": "elearn_coppie"},
+    "chiave": {"valore": 17.0, "unita": "mm", "stato": "stimato", "nota": "Usuale per M10. Da provare."},
+    "larghezza": {"valore": 18.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
   },
   "varianti": {
     "nuova": {"etichetta": "Nuova", "modello": "res://modelli/fascetta_scarico_nuova.glb"},
     "arrugginita": {"etichetta": "Arrugginita", "modello": "res://modelli/fascetta_scarico_arrugginita.glb"}
   },
   "ispezione": {
-    "invito": "Guarda filetti e sella.",
+    "invito": "Guarda il filetto e le due orecchie.",
     "azione": "Ispeziona",
-    "nuova": {"esito": 0, "testo": "Stringe il capo da 47 sul tubo da 44. Va messa a cavallo dei tagli, non sul bordo"},
-    "arrugginita": {"esito": 2, "testo": "Filetti mangiati: si taglia col seghetto e si cambia. Costa pochi euro, non si recupera"}
+    "nuova": {"esito": 0, "testo": "Un nastro e un bullone solo. Stringe il capo da 47 sul tubo da 44: va messo a cavallo dei tagli, non sul bordo"},
+    "arrugginita": {"esito": 2, "testo": "Filetto mangiato: si taglia col seghetto e si cambia. Costa pochi euro, non si recupera"}
   },
-  "mostra": [["Diametro", "diametro"], ["Filetto", "diametro_filetto"]],
+  "mostra": [["Diametro", "diametro"], ["Filetto", "diametro_filetto"], ["Chiave", "chiave"]],
   "serraggi": {
-    "fascetta": {"valore": 20, "unita": "Nm", "stato": "da_confermare", "nota": "Nessuna coppia trovata. Troppo stretta schiaccia il tubo: serve il manuale d'officina."}
+    "fascetta": {"valore": 40, "unita": "Nm", "stato": "catalogo", "fonte": "elearn_silenziatore", "nota": "Dado M10x1,25, 4 daNm: procedura 1076B20 e tabella delle coppie."}
   },
-  "montaggio": {"origine": "asse del tubo, mezzeria della fascetta", "alto_godot": "-X", "asse_godot": "tubo lungo Z, gambe verso +Y"},
+  "montaggio": {"origine": "asse del tubo, mezzeria del collare", "assi": "x = bullone, y = orecchie, z = asse del tubo"},
   "fonti": {
+    "fascette": "https://www.autodoc.co.uk/car-parts/pipe-connector-10423/fiat/panda/panda-169/17628-1-2-169-axb11-169-axb1a",
+    "elearn_silenziatore": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752512",
+    "elearn_coppie": "http://4cardata.info/elearn/169/2/2009000/2000901/2001392/2751306",
     "fascetta": "https://www.autoparti.it/fiat/panda-169/18093/10414/marmitta",
     "silenziatori": "https://www.espertoautoricambi.it/fiat-ricambi/panda-169/17628/10414/marmitta"
   }

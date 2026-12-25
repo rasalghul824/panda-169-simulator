@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
-from motore import BORCHIE, CATALIZZATORE, DADI_COLLETTORE, DADO_FLANGIA, DX, FACCIA_BORCHIE, FIANCO_STAFFA, IND, P, PORTO, PRIGIONIERI, Point, SCARICHI, SONDA, SONDA_VALLE, SONDA_VALLE_VERSO, SONDA_VERSO, SU, USCITA_SCARICO, U_BORCHIE, VERSO_SCARICO, VITE_STAFFA_TUBO, cil, dipingi, filettato, flangia, fondi, giro, meno, parete, passante, pezzo, prigioniero, sagoma_flangia, scatola, sottrai, tubo_cavo, unary_union  # noqa: E402
+from motore import BORCHIE, CATALIZZATORE, DADI_COLLETTORE, DX, FACCIA_BORCHIE, FIANCO_STAFFA, IND, P, PORTO, Point, SCARICHI, SONDA, SONDA_VALLE, SONDA_VALLE_VERSO, SONDA_VERSO, SU, USCITA_SCARICO, U_BORCHIE, VERSO_SCARICO, VITE_STAFFA_TUBO, cil, dipingi, filettato, fondi, giro, labbro, meno, parete, passante, pezzo, scatola, sottrai, tubo_cavo, unary_union  # noqa: E402
 from minuteria import genera, quote  # noqa: E402
 
 ID = "collettore_scarico"
@@ -19,9 +19,7 @@ def crea(variante="nuovo"):
     borchie = [P(U_BORCHIE, C.y, C.z) + v * FACCIA_BORCHIE for v in BORCHIE]
     o = pancia(0)
     fondi(o, tubo_cavo(uscita, 22))
-    fondi(o, flangia(sagoma_flangia(0, False), -8, 0))
-    for v in PRIGIONIERI:
-        fondi(o, prigioniero(uscita[-1] + v + VERSO_SCARICO * DADO_FLANGIA, VERSO_SCARICO, 4.0, 1.25, 11.0, DADO_FLANGIA + 6))
+    fondi(o, labbro(uscita[-1], -VERSO_SCARICO, 22))
     for c, v in zip(borchie, BORCHIE):
         fondi(o, cil(c, v, -11, 0, 7, 32, 0.4))
     for k in range(4):
