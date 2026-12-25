@@ -43,7 +43,7 @@ CABLAGGI = {
     "cablaggio_plancia": (None, ["M1 A", ("B1 Y", 16), ("H1", 5), ("H5", 10), ("E50", 8), ("I30", 2), ("M86", 6), ("massa C15", 3), ("N85", 2), ("O30", 4), ("H80", 5), ("massa C16", 3)]),
     "cablaggio_fendinebbia": (None, ["B1 Z", ("F16", 2), ("F15", 2), ("massa C11", 2)]),
     "cablaggio_porte": (None, ["M1 M", ("D30", 8), ("H42", 3), ("H90", 2), ("massa C20", 5), ("D31", 6), ("H43", 3), ("D35", 4), ("D36", 4)]),
-    "cablaggio_frecce": (None, ["M1 F", ("PTL", 9), ("F21", 2), ("F20", 2)]),
+    "cablaggio_frecce": (None, ["M1 F", ("PTL", 14), ("F21", 2), ("F20", 2)]),
     "cablaggio_posteriore": (None, ["M1 C", ("I50", 3), ("I40", 1), ("N40", 4), ("massa C30", 2), ("K72 dx", 2), ("K72 sx", 2), ("F31", 6), ("F30", 6)]),
 }
 

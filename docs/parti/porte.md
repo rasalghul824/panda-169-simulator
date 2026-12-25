@@ -14,7 +14,7 @@ Gruppo **Porte**; vista **Insieme > Porte**: 37 schede, 138 pezzi montati, 40 pa
 
 - **Cerniere** (manuale Fiat 7005A24): M8 a **32 Nm** sulla scocca, una vite dal lato interno e una dall'esterno; una vite tra cerniera e porta, senza coppia. Nel manuale si smonta anche la plancia per arrivarci: qui no, le due viti stanno sullo stesso lato.
 - **Paraurti posteriore** (7210E66): **tre viti per lato**, sotto, di lato, sopra. Tipo e coppia non indicati: M6 e' un'ipotesi.
-- **Portellone** (7015A04): pannello con viti e fermi. Numero non indicato, pannello non modellato.
+- **Portellone** (7015A04): pannello con viti e fermi. Numero non indicato: vedi `portellone.md`.
 - **Telo della porta** (7005A04): si taglia per toglierlo e va rimesso nuovo.
 - **Scontrino** (7005B14): due **M8** a **24 Nm** in fori larghi, regolabile nei quattro versi, con spessori se serve. Un braccio piatto con la finestra. Il valore è della porta anteriore; dietro si usa lo stesso, da confermare.
 - **Serratura davanti** (7005N20): tre viti sul bordo della porta, motorino e serratura in un pezzo solo; asta della maniglia esterna, asta del cilindretto, cavo della maniglia interna. Vetro tutto alzato. Coppia non indicata.
@@ -53,9 +53,9 @@ Tutto il resto e' **ipotizzato**: contorni, vetri, cerniere, specchi. Non e' una
 
 ## Non modellati
 
-Cilindretto della chiave con la sua asta, dente d'arresto e leveraggi dentro la serratura, guida posteriore del vetro, altoparlanti, telo, guarnizioni, tiranti delle porte, cerniere del portellone, luci targa, targa, pannello del portellone.
+Cilindretto della chiave con la sua asta, dente d'arresto e leveraggi dentro la serratura, guida posteriore del vetro, altoparlanti, telo, guarnizioni, tiranti delle porte.
 
-Serratura del portellone, molle a gas, tergilunotto e frecce laterali: `portellone.md`.
+Portellone completo (serratura, molle, tergi, pannello, cerniere, guarnizione, maniglione, luci) e frecce laterali: `portellone.md`.
 
 ## Circuiti
 

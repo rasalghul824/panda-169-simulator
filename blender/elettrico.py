@@ -231,7 +231,7 @@ PORTE = {
     # Frecce laterali e portellone. PTL e' una sigla nostra: l'innesto sotto il tetto (INNESTO_P in blender/portellone_comune.py).
     "M1 F": (M1.p(-30, -43, 26.2), AVANTI, 16, DX, None),
     "F21": (F21.p(0, 0, 36.2), F21.w, 2, DIETRO, None),
-    "PTL": (V((-1150.0, MEZZERIA - 566.0, 2556.0)), GIU, 8, DIETRO, None),
+    "PTL": (V((-1150.0, MEZZERIA - 566.0, 2556.0)), GIU, 16, DIETRO, None),
     "K18": (M.SPINA_VALLE + MOTORE, M.SPINA_VALLE_VERSO, 4, DX, None),      # sonda a valle, in fondo al suo cavo
 }
 for _n, _s in (("F11 a", "F10 a"), ("F11 b", "F10 b"), ("F31", "F30"), ("F16", "F15"), ("D31", "D30"), ("D36", "D35"), ("F21", "F20")):   # il lato sinistro e' lo specchio
@@ -286,6 +286,9 @@ def sedi():
         x = SU
         base = (x, V(v), x.cross(V(v)))
         out += [(f"{i} {n}", i.split()[0], p, base, s) for n, s in (("destra", False), ("sinistra", True))]
+    # P21W trasparenti: retronebbia solo nel fanale sinistro, retromarcia in quello destro.
+    z = -fondo + 0.05
+    out += [(f"lampada_p21w {n}", "lampada_p21w", F31.p(u, v, z), (SU, DIETRO, SU.cross(DIETRO)), s) for n, u, v, s in (("retronebbia", 0, -108, True), ("retromarcia", 28, -25, False))]
     for n in FILE_MINI + FILE_PLANCIA:
         out.append((f"fusibile {n}", "fusibile", *sede_fusibile(n), False))
     out += [(f"fusibile {n}", "maxifusibile", *sede_fusibile(n), False) for n in MAXI]

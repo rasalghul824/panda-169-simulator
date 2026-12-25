@@ -32,6 +32,13 @@ const MOSSE := {
 	"molle_tolte": [["molla_gas_portellone destra", Vector3(60, -160, -60), 0.0, 1.0], ["molla_gas_portellone sinistra", Vector3(60, 160, -60), 0.0, 1.0]],
 	"braccio_tolto": [["dado_tergilunotto", "dado", 0.0, 0.4], ["braccio_tergilunotto", SU * 200, 0.4, 1.0]],
 	"motorino_tolto": [["vite_tergilunotto", "vite", 0.0, 0.4], ["motorino_tergilunotto", -SU * 220, 0.4, 1.0]],
+	"pannello_tolto": [["vite_pannello_portellone", "vite", 0.0, 0.3], ["bottone_portellone", -SU * 200, 0.2, 1.0], ["pannello_portellone", -SU * 330, 0.5, 1.0]],
+	"terzo_stop_tolto": [["lampada_w5w", -SU * 260 + DIETRO * 60, 0.0, 1.0], ["terzo_stop", -SU * 200, 0.0, 1.0]],
+	"luci_targa_tolte": [["luce_targa", DIETRO * 150, 0.0, 1.0], ["lampada_c5w", DIETRO * 200, 0.0, 1.0]],
+	"maniglia_tolta": [["targa_post", SU * 260, 0.0, 1.0], ["vite_maniglia_portellone", "vite", 0.0, 0.5], ["maniglia_portellone", SU * 200, 0.5, 1.0]],
+	"portellone_tolto": [["dado_portellone", "dado", 0.0, 0.3], ["portellone", DIETRO * 650, 0.3, 1.0], ["lunotto", DIETRO * 650, 0.3, 1.0], ["cablaggio_portellone fili", DIETRO * 650, 0.3, 1.0], ["cablaggio_portellone spina", DIETRO * 650, 0.3, 1.0], ["perno_molla_gas portellone", DIETRO * 650, 0.3, 1.0]],
+	"cerniere_portellone_tolte": [["vite_cerniera_portellone", "vite", 0.0, 0.4], ["cerniera_portellone", DIETRO * 170, 0.4, 1.0]],
+	"guarnizione_tolta": [["guarnizione_portellone", DIETRO * 380, 0.0, 1.0]],
 	"serratura_tolta": [["vite_serratura_portellone", "vite", 0.0, 0.4], ["serratura_portellone", -SU * 200, 0.4, 1.0]],
 }
 const PASSI := [
@@ -43,10 +50,17 @@ const PASSI := [
 	["Apri il portellone", "portellone_aperto", 1.0, "La maniglia dà solo un segnale: apre il motorino N57. Poi spingono le due molle a gas, 280 N l'una. Guarda gli steli: devono essere asciutti."],
 	["Aziona il tergilunotto", "tergilunotto", 1.0, "Il portellone resta su da solo? Allora le molle sono buone. Il motorino gira sempre nello stesso verso, è il riduttore che fa andare e tornare il braccio."],
 	["Fermalo", "tergilunotto", 0.0, "Un contatto dentro il motorino dice quando la spazzola è in basso: solo lì si ferma. Se si ferma a caso, è quel contatto."],
+	["Togli il pannello del portellone", "pannello_tolto", 1.0, "Prima le due viti, POI i bottoni a pressione: leva di plastica vicino al bottone, mai in mezzo. D'inverno la plastica si spacca. Qualche bottone si rompe: tienine di scorta."],
+	["Togli il terzo stop", "terzo_stop_tolto", 1.0, "Sta dietro il vetro, in alto. Una W5W senza ghiera: si tira e basta. Ha un'uscita sua nel body computer: per questo può spegnersi da solo."],
+	["Togli le luci targa", "luci_targa_tolte", 1.0, "Un cacciavite piatto di lato, viene fuori verso di te. Lampada a siluro C5W tra due contattini: se sono verdi si puliscono, la lampada nuova da sola non basta."],
+	["Togli il maniglione", "maniglia_tolta", 1.0, "Via la targa, poi due viti M6 da dentro e la spina del pulsante. Il pulsante di apertura è lì sotto: si apre solo a portellone sbloccato."],
 	["Sgancia le molle a gas", "molle_tolte", 1.0, "Il portellone lo regge un ALTRO, non un bastone. Col cacciavite allarga i fermagli senza toglierli, poi tira le testine dalle sfere. PERICOLO: sono in pressione, mai aprirle."],
 	["Togli il braccio", "braccio_tolto", 1.0, "Prima un pezzo di nastro sul vetro dove riposa la spazzola. Alza il cappuccio, dado M8, poi muovilo di lato finché esce dal millerighe."],
-	["Togli il motorino", "motorino_tolto", 1.0, "Pannello del portellone già via (viti e bottoni, qui non modellato). Spina N16, tre viti M6. L'albero esce dal suo gommino: guardalo, è da lì che entra l'acqua."],
-	["Togli la serratura", "serratura_tolta", 1.0, "Due spine: due fili al motorino, tre ai contatti I33. Tre viti M6 e viene in avanti."],
+	["Togli il motorino", "motorino_tolto", 1.0, "Pannello già via. Spina N16, tre viti M6. L'albero esce dal suo gommino: guardalo, è da lì che entra l'acqua."],
+	["Togli la serratura", "serratura_tolta", 1.0, "Due spine: due fili al motorino, tre ai contatti. Tre viti M6 e viene in avanti."],
+	["Togli il portellone", "portellone_tolto", 1.0, "Batteria staccata, fili sfilati dal soffietto. In DUE. Segna il contorno delle cerniere sulla lamiera, poi due dadi M6 per lato: le asole servono a registrarlo, senza segni ricominci da zero."],
+	["Togli le cerniere del portellone", "cerniere_portellone_tolte", 1.0, "Due M8 per lato, da sotto il tetto: prima va abbassato il cielo in fondo. Muovile con le dita: se il perno balla, il portellone pende."],
+	["Sfila la guarnizione", "guarnizione_tolta", 1.0, "Un anello solo, a incastro. Guarda la lamiera sotto: è qui che la ruggine comincia senza farsi vedere."],
 	["Apri lo sportello", "sportello_aperto", 1.0, "Solo a destra. Dietro: tappo, bocca e uno scolo che deve restare libero."],
 	["Togli il coperchio del parabrezza", "griglia_tolta", 1.0, "Prima i bracci dei tergicristalli. Sotto: foglie, scarichi dell'acqua e il motorino del tergi."],
 	["Togli i pannelli", "pannelli_tolti", 1.0, "BATTERIA STACCATA. Prima maniglia interna e, dietro, la manovella: sotto ci sono le viti. Poi le clip con una leva di plastica. Dietro c'è un telo incollato: taglialo piano, il manuale lo vuole nuovo."],
@@ -69,10 +83,17 @@ const PASSI := [
 	["Rimetti i pannelli", "pannelli_tolti", 0.0, "Telo nuovo e ben incollato, prova vetro e serratura, poi clip e per ultime le viti."],
 	["Rimetti il coperchio", "griglia_tolta", 0.0, "Pulisci gli scarichi e versa un bicchiere d'acqua: deve uscire sotto l'auto, non sui tappeti."],
 	["Chiudi lo sportello", "sportello_aperto", 0.0, "Il tappo prima, fino allo scatto."],
-	["Rimetti la serratura", "serratura_tolta", 0.0, "Prova a portellone APERTO: chiudi la forchetta con un cacciavite e premi la maniglia. Se non scatta e chiudi lo stesso, poi si apre solo da dentro."],
+	["Infila la guarnizione", "guarnizione_tolta", 0.0, "Il riferimento va davanti allo scontrino: si comincia da lì, a colpi di mano, SENZA tirarla. Tirata, si ritira e lascia un buco."],
+	["Rimetti le cerniere del portellone", "cerniere_portellone_tolte", 0.0, "Due M8 per lato a 30 Nm, dal manuale Fiat. Un velo di grasso sul perno, poi su il cielo."],
+	["Rimetti il portellone", "portellone_tolto", 0.0, "In due, sui segni. Dadi M6 accostati, poi 8 Nm. Per registrarlo: smonta prima tamponi e scontrino, chiudi piano, pareggia la luce, stringi, e lo scontrino per ultimo."],
+	["Rimetti la serratura", "serratura_tolta", 0.0, "Prova a portellone APERTO: chiudi la forchetta con un cacciavite e chiudi il contatto del pulsante. Se non scatta e chiudi lo stesso, poi si apre solo da dentro."],
 	["Rimetti il motorino", "motorino_tolto", 0.0, "Gommino pulito, un velo di grasso sull'albero. PRIMA del braccio fallo andare e fermare: così l'albero è nella posizione di riposo."],
 	["Rimetti il braccio", "braccio_tolto", 0.0, "Spazzola sul nastro, dado a mano, poi stretto. Bagna il vetro e prova: non deve battere sul bordo."],
 	["Riaggancia le molle", "molle_tolte", 0.0, "Cilindro in alto, stelo in basso. Grasso sulle sfere, premi finché scatta, fermagli chiusi. Solo adesso l'altro può lasciare il portellone."],
+	["Rimetti il maniglione", "maniglia_tolta", 0.0, "Prima la spina, poi le due M6: poca forza, tirano nella plastica. Prova il pulsante prima di andare avanti."],
+	["Rimetti le luci targa", "luci_targa_tolte", 0.0, "Contattini puliti e stretti, un velo di vaselina. Accendi le posizioni: devono andare tutte e due, senza avaria luci sul quadro."],
+	["Rimetti il terzo stop", "terzo_stop_tolto", 0.0, "Fai premere il freno a un altro, o guarda il riflesso in un muro."],
+	["Rimetti il pannello del portellone", "pannello_tolto", 0.0, "Prova TUTTO prima: serratura, tergi, targa, stop. Poi bottoni a fondo con un colpo di mano e per ultime le due viti."],
 	["Chiudi il portellone", "portellone_aperto", 0.0, "Luce uguale ai due lati e filo coi fanali. Se batte sulle buche: due viti M6 allo scontrino, 8 Nm, e lo sposti nelle sue asole."],
 	["Chiudi le porte", "porte_aperte", 0.0, "Il rumore deve essere uno solo. Se senti due colpi, lo scontrino non è registrato."],
 ]
@@ -85,13 +106,16 @@ const SGUARDI := {
 	"portellone_aperto": RETRO, "sportello_aperto": [Vector3(-0.62, 0.05, 2.1), 1.4, Vector2(0.35, 0.2)],
 	"tergilunotto": [Vector3(-1.25, -0.6, 3.2), 1.5, Vector2(-1.1, 0.75)], "molle_tolte": [Vector3(-0.95, -0.68, 2.7), 2.7, Vector2(-1.0, 0.12)],
 	"braccio_tolto": [Vector3(-1.25, -0.6, 3.2), 1.5, Vector2(-1.1, 0.75)], "motorino_tolto": [Vector3(-1.2, -0.68, 3.1), 1.4, Vector2(-1.35, -0.3)], "serratura_tolta": [Vector3(-1.2, -0.68, 3.25), 1.2, Vector2(-1.35, -0.3)],
+	"pannello_tolto": [Vector3(-1.2, -0.68, 3.0), 2.6, Vector2(-1.15, -0.25)], "terzo_stop_tolto": [Vector3(-1.25, -0.68, 2.75), 1.0, Vector2(-1.35, -0.4)], "luci_targa_tolte": [Vector3(-1.4, -0.68, 3.3), 1.2, Vector2(-1.2, 0.6)], "maniglia_tolta": [Vector3(-1.4, -0.68, 3.2), 1.6, Vector2(-1.2, 0.6)],
+	"portellone_tolto": [Vector3(-1.1, -0.68, 3.0), 3.6, Vector2(-1.0, 0.3)], "cerniere_portellone_tolte": [Vector3(-1.2, -0.45, 2.7), 0.9, Vector2(-0.9, 0.3)], "guarnizione_tolta": [Vector3(-0.8, -0.68, 2.7), 2.8, Vector2(-1.0, 0.2)],
 	"griglia_tolta": [Vector3(-0.8, -0.68, 0.2), 2.2, Vector2(1.9, 0.5)],
 	"pannelli_tolti": [Vector3(-0.6, -0.4, 1.2), 4.2, Vector2(0.4, 0.4)], "specchi_tolti": FIANCO, "porte_tolte": [Vector3(-0.5, -0.4, 1.2), 4.4, Vector2(0.5, 0.35)],
 	"cerniere_tolte": [Vector3(-0.35, 0.0, 0.7), 1.7, Vector2(-0.5, 0.2)], "paraurti_tolto": RETRO,
 }
 
 ## Pezzi che si muovono col portellone.
-const COL_PORTELLONE := ["portellone", "lunotto", "serratura_portellone", "vite_serratura_portellone", "motorino_tergilunotto", "vite_tergilunotto", "braccio_tergilunotto", "dado_tergilunotto", "cablaggio_portellone", "perno_molla_gas portellone"]
+const COL_PORTELLONE := ["portellone", "lunotto", "serratura_portellone", "vite_serratura_portellone", "motorino_tergilunotto", "vite_tergilunotto", "braccio_tergilunotto", "dado_tergilunotto", "cablaggio_portellone", "perno_molla_gas portellone",
+	"pannello_portellone", "vite_pannello_portellone", "bottone_portellone", "maniglia_portellone", "vite_maniglia_portellone", "targa_post", "luce_targa", "lampada_c5w", "terzo_stop", "lampada_w5w", "dado_portellone"]
 
 var centro := Vector3(-0.5, -0.68, 1.1)
 var _soffietti: Array[Dictionary] = []
@@ -174,7 +198,7 @@ func moto(nome: String) -> Transform3D:
 		return t
 	if nome.begins_with("molla_gas_portellone"):
 		return moto_molla(nome)
-	if not nome.ends_with("innesto") and COL_PORTELLONE.any(func(n: String) -> bool: return nome.begins_with(n)):
+	if (not nome.ends_with("innesto") and COL_PORTELLONE.any(func(n: String) -> bool: return nome.begins_with(n))) or (nome.begins_with("cerniera_portellone") and nome.ends_with("mobile")):
 		var t := giro_portellone()
 		if nome == "serratura_portellone forchetta":
 			t = t * giro(moti.forchetta_portellone.perno, Vector3.RIGHT, giro_forchetta_portellone())
@@ -254,7 +278,7 @@ func _posa() -> void:
 	if not moti.has("passacavo"):
 		return
 	for s in _soffietti:
-		s.nodo.visible = s.porta == "portellone" or _stato_passi.get("porte_tolte", 0.0) == 0.0
+		s.nodo.visible = _stato_passi.get("portellone_tolto" if s.porta == "portellone" else "porte_tolte", 0.0) == 0.0
 		s.nodo.mesh = _soffietto(capi_soffietto(s.porta, s.sinistra))
 
 

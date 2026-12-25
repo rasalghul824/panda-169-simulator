@@ -145,17 +145,6 @@ def lastra_vetro(poly, piu=0.0):
     return o
 
 
-def contorno_portellone():
-    p = [(mezzo_portellone(su), su) for su in lin(P_BASSO + 4.0, 1212.0, 24)]
-    p += [(d, tetto(dietro_tetto(d), d) - 23.0) for d in lin(552.0, 0.0, 12)]
-    return tondo(Polygon(p + [(-d, su) for d, su in p[::-1]]).buffer(0), 16.0)
-
-
-def finestra_portellone():
-    p = [(mezzo_portellone(su) - 62.0, su) for su in lin(885.0, 1185.0, 12)]
-    return tondo(Polygon(p + [(-d, su) for d, su in p[::-1]]), 34.0)
-
-
 def sedi():
     zero = Vector((0, 0, 0))
     lati = (("destra", False), ("sinistra", True))
@@ -179,8 +168,13 @@ def sedi():
         q = specchio if s else (lambda p: p)
         viti += [(f"vite_paraurti_post {dove} {n}", "vite_paraurti_post", q(p), v) for dove, (p, v) in zip(("sopra", "lato", "sotto"), VITI_P_POST)]
     # Portellone: serratura, tergilunotto, fili, molle a gas.
-    out += [(i, i, zero, None, False) for i in ("serratura_portellone", "scontrino_portellone", "motorino_tergilunotto", "braccio_tergilunotto", "cablaggio_portellone")]
-    out += [(f"molla_gas_portellone {n}", "molla_gas_portellone", zero, None, s) for n, s in lati]
+    out += [(i, i, zero, None, False) for i in ("serratura_portellone", "scontrino_portellone", "motorino_tergilunotto", "braccio_tergilunotto", "cablaggio_portellone", "pannello_portellone", "guarnizione_portellone", "maniglia_portellone", "targa_post", "terzo_stop")]
+    out += [(f"{i} {n}", i, zero, None, s) for i in ("molla_gas_portellone", "cerniera_portellone", "luce_targa") for n, s in lati]
+    su = (T.F40[0] + T.F40[1]) / 2
+    viti += [("lampada_w5w", "lampada_w5w", A(su, M, T.z_portellone(su, 0.0) - 37.9), IND)]       # lo zoccolo sta nel portalampada di blender/parti/terzo_stop.py
+    viti += [(f"vite_maniglia_portellone {k}", "vite_portellone", T.vite_maniglia(*p), AV) for k, p in enumerate(T.VITI_MAN)]
+    viti += [(f"vite_pannello_portellone {k}", "vite_portellone", T.sotto_testa(*p), AV) for k, p in enumerate(T.VITI_PAN)]
+    viti += [(f"bottone_portellone {k}", "bottone_portellone", T.sotto_bottone(*p), AV) for k, p in enumerate(T.BOTTONI)]
     viti += [(f"vite_serratura_portellone {k}", "vite_portellone", T.sotto_testa(*p), AV) for k, p in enumerate(T.VITI_SERR_P)]
     viti += [(f"vite_tergilunotto {k}", "vite_portellone", T.sotto_testa(*p), AV) for k, p in enumerate(T.VITI_TERGI)]
     viti += [(f"vite_scontrino_portellone {k}", "vite_scontrino_portellone", p, SU) for k, p in enumerate(T.VITI_SCONTR_P)]
@@ -188,6 +182,9 @@ def sedi():
     for n, s in lati:
         q = specchio if s else (lambda p: p)
         viti += [(f"perno_molla_gas portellone {n}", "perno_molla_gas", q(T.ATTACCO_P - DX * T.SFERA), SX if s else DX), (f"perno_molla_gas scocca {n}", "perno_molla_gas", q(T.ATTACCO_S + DX * T.SFERA), DX if s else SX)]
+        viti += [(f"lampada_c5w {n}", "lampada_c5w", q(A(T.SU_LAMPADA_T, M + T.LUCE_T[2], T.Z_LAMPADA_T)), DX)]
+        viti += [(f"vite_cerniera_portellone {n} {k}", "vite_cerniera_portellone", q(p), GIU) for k, p in enumerate(T.VITI_CERN_P)]
+        viti += [(f"dado_portellone {n} {k}", "dado_portellone", q(p), GIU) for k, p in enumerate(T.PRIGIONIERI)]
     return out + [(n, i, p, verso_y(v), False) for n, i, p, v in viti]
 
 

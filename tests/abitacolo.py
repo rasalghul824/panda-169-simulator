@@ -61,7 +61,8 @@ def giro_forchetta(quale, porta):
     return min(MP["giro_forchetta"], np.degrees(np.arctan2(d, b[0] - f[0])))
 
 
-COL_PORTELLONE = ("portellone", "lunotto", "serratura_portellone", "vite_serratura_portellone", "motorino_tergilunotto", "vite_tergilunotto", "braccio_tergilunotto", "dado_tergilunotto", "cablaggio_portellone", "perno_molla_gas portellone")
+COL_PORTELLONE = ("portellone", "lunotto", "serratura_portellone", "vite_serratura_portellone", "motorino_tergilunotto", "vite_tergilunotto", "braccio_tergilunotto", "dado_tergilunotto", "cablaggio_portellone", "perno_molla_gas portellone",
+                  "pannello_portellone", "vite_pannello_portellone", "bottone_portellone", "maniglia_portellone", "vite_maniglia_portellone", "targa_post", "luce_targa", "lampada_c5w", "terzo_stop", "lampada_w5w", "dado_portellone")
 
 
 def giro_portellone(quanto):
@@ -133,7 +134,7 @@ def moto(nome, porte=0.0, portellone=0.0, vetri=0.0, sedili=0.0, ribaltato=0.0, 
         return gira(np.radians(-s * MP["apertura_porta"] * porte), [1, 0, 0], c) @ m
     if nome.startswith("molla_gas_portellone"):
         return moto_molla(nome, portellone)
-    if nome.startswith(COL_PORTELLONE) and not nome.endswith("innesto"):
+    if (nome.startswith(COL_PORTELLONE) and not nome.endswith("innesto")) or (nome.startswith("cerniera_portellone") and nome.endswith("mobile")):
         m = giro_portellone(portellone)
         if nome == "serratura_portellone forchetta":
             f = MP["forchetta_portellone"]

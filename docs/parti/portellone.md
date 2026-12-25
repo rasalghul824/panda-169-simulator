@@ -1,10 +1,16 @@
-# Portellone: serratura, molle a gas, tergilunotto. Frecce
+# Portellone completo: meccanica, luci, retronebbia. Frecce
 
-Gruppo **Porte** (portellone) e **Elettrico** (frecce); viste **Insieme > Porte**, **Elettrico**, **Schema**, **Diagnosi**. 14 schede nuove.
+Menu **Portell.** (portellone) e **Elettrico** (frecce); viste **Insieme > Porte**, **Elettrico**, **Schema**, **Diagnosi**. 27 schede: 14 nel primo blocco, 13 nel secondo (pannello, cerniere, guarnizione, maniglione, luci).
 
 ![Portellone aperto](../img/portellone_aperto.png)
 ![Dentro il portellone](../img/portellone_dentro.png)
 ![Serratura e motorino](../img/portellone_serratura.png)
+![Pannello](../img/portellone_pannello.png)
+![Dietro il pannello](../img/portellone_interno.png)
+![Maniglione, luci targa e targa](../img/portellone_targa.png)
+![Cerniera](../img/cerniera_portellone.png)
+![Terzo stop](../img/terzo_stop.png)
+![Portellone tolto](../img/portellone_smontato.png)
 ![Molla a gas](../img/portellone_molla.png)
 ![Spazzola in alto](../img/portellone_tergilunotto.png)
 ![Freccia laterale](../img/freccia_laterale.png)
@@ -13,17 +19,28 @@ Gruppo **Porte** (portellone) e **Elettrico** (frecce); viste **Insieme > Porte*
 ![Schema: frecce](../img/schema_frecce.png)
 ![Schema: portellone](../img/schema_portellone.png)
 ![Schema: tergilunotto](../img/schema_tergilunotto.png)
+![Schema: retronebbia](../img/schema_retronebbia.png)
+![Schema: terzo stop e targa](../img/schema_targa_stop.png)
+![Cavi di terzo stop e targa](../img/elettrico_targa_stop.png)
+![Diagnosi: retronebbia](../img/diagnosi_retronebbia.png)
 ![Diagnosi: la massa del portellone](../img/diagnosi_portellone.png)
 
 ## Dalle fonti
 
 - **Scontrino** (manuale Fiat 7015A10): viti **M6** a **8 Nm** (0,8 daNm), in asole, spessori se serve; prima si controlla la guarnizione. Quante viti: non scritto, qui due.
 - **Molla a gas** (7015A28): si allargano i fermagli col cacciavite senza toglierli, si sfila dalle sfere; portellone ben sorretto. Cataloghi: **502 mm** estesa (altri 503, 504), corsa 199 (192,5 - 200), cilindro 18, stelo 8, corpo 280, **280 N**, OEM 46827091. Uno dà anche 445 mm e 90 N: non è questa.
-- **Serratura** (E3040): N57 dal piedino E2 del body computer, fusibile F38. Il comando arriva da **I33** al piedino G5, il contatto "portellone aperto" dallo stesso I33 al G13, massa **C30**. Un annuncio di ricambio usato mostra due spine, 3 e 2 piedini: per questo qui I33 sta DENTRO la serratura.
+- **Serratura** (E3040): N57 dal piedino E2 del body computer, fusibile F38. Il comando arriva da **I33** al piedino G5, il contatto "portellone aperto" dallo stesso I33 al G13, massa **C30**. Il libretto Fiat mette il comando di apertura in un **pulsante elettrico sotto il maniglione**, che funziona a portellone sbloccato: I33 di comando sta li', il contatto "aperto" nella serratura. (Nel primo blocco erano per errore tutti e due nella serratura.)
 - **Tergilunotto** (E3021): motorino N16, fusibile **F52**, piedino E3; fine corsa al F6; comando da H5 (piedino B2) con massa C20. Parte anche in retromarcia, se i tergi davanti lavorano. Spazzola **330 mm** (tutti i cataloghi), OEM 46835901; motorino 51864399 a 3 piedini.
 - **Lavavetri**: N22 è una pompa sola, alimentata da due piedini (B3 e B4).
 - **Frecce** (E2020): H5 manda una massa ai piedini P8 (sinistra) e P9 (destra); il body computer alimenta davanti C10 e C11, dietro F15 e F18, di lato F16 e F17, e controlla da solo le lampade. Massa C20 per i comandi, C30 per F20. Emergenza sulla mostrina H90, spia al P3.
 - **Freccia laterale**: 65 x 28 x 18 mm (catalogo), lampada WY5W 10,3 x 26,8 mm.
+
+- **Cerniere** (2753120, 2753121): viti alla scocca **M8 a 30 Nm**, dadi al portellone **M6 a 8 Nm**, asole per registrare; prima si tolgono tamponi e scontrino. Per arrivare alle viti va tolto il cielo.
+- **Guarnizione** (2753123): il riferimento va davanti allo scontrino. OEM 51761920.
+- **Pannello** (2753118): viti e bottoni a pressione, numero non scritto: qui due e otto.
+- **Retronebbia** (E2031): pulsante sulla mostrina H90, massa C20, ingresso N7; uscita F13 al **solo fanale sinistro**, massa C30. Si accende con anabbaglianti o abbaglianti. Il body computer segnala la lampada bruciata. Nessun fusibile nominato.
+- **Luci targa** (E2010): F055, piedini F5 e F14, insieme alle posizioni. **Terzo stop** (E2021): F040, piedino **E6**, uscita sua. Tutte controllate.
+- **Lampade**: retronebbia e retromarcia P21W, terzo stop W5W, targa C5W (11 x 36 mm). Luce targa 70,6 x 32,8 x 16,5 mm, OEM 51800482.
 
 ## Come si muove
 
@@ -49,7 +66,7 @@ I test provano che le due molle reggono davvero il peso: la loro coppia attorno 
 
 ## Circuiti e guasti
 
-Tre tavole nuove nello schema (ora 14): **Frecce**, **Portellone**, **Tergilunotto**. Undici guasti elettrici, tutti anche in Diagnosi, piu' due meccanici (molle scariche, braccio spanato).
+Cinque tavole (ora 16 in tutto): **Frecce**, **Portellone**, **Tergilunotto**, **Retronebbia**, **Stop alto e targa**. Sedici guasti elettrici, tutti anche in Diagnosi, piu' quattro meccanici (molle scariche, braccio spanato, guarnizione tagliata, cerniera lasca).
 
 | Guasto | Come si riconosce |
 |---|---|
@@ -57,9 +74,15 @@ Tre tavole nuove nello schema (ora 14): **Frecce**, **Portellone**, **Tergilunot
 | Leva delle frecce | Un lato morto, con l'emergenza va |
 | Pulsante di emergenza | Il contrario |
 | N57 interrotto | 12 volt alla spina e nessun clic |
-| Contatto I33 | 0 volt alla spina: il comando non parte |
+| Pulsante I33 sotto il maniglione | 0 volt alla spina: il comando non parte |
 | Contatto "aperto" incollato | La luce del bagagliaio resta accesa |
-| Massa nel soffietto | Serratura e tergi morti insieme, 31T a 12 volt |
+| Massa nel soffietto | Serratura, tergi, targa e terzo stop morti insieme. Azionando il tergi la targa si accende fioca |
+| Lampada del retronebbia | Spia accesa, lampada no, avaria luci |
+| Pulsante del retronebbia | Nemmeno la spia; i fendinebbia vanno |
+| Lampada targa / filo targa | Una spenta / tutte e due, col terzo stop buono |
+| Lampada del terzo stop | Gli altri due stop vanno |
+| Guarnizione tagliata | Il foglio di carta si sfila, acqua e odore di scarico |
+| Cerniera lasca | Luce diversa ai due lati, gioco muovendolo a meta' corsa |
 | Motorino bloccato | F52 salta |
 | Fine corsa | Si ferma dove capita |
 | Leva del tergilunotto | In retromarcia parte lo stesso |
@@ -77,9 +100,13 @@ La massa del fanale destro ora fa accendere fioca anche la freccia: la corrente 
 - `PTL` e' una sigla nostra per l'innesto sotto il tetto, `D40` e `D40m` per i fili nel soffietto: i codici Fiat non sono stati trovati.
 - Un solo connettore sul body computer per tutto il cablaggio nuovo: i veri sono C, E, F, G e B.
 
+- **Forma e posto** di cerniere, maniglione, pannello, terzo stop (qui dietro il lunotto, in alto) e targa lunga: ipotesi. Contare viti e bottoni del pannello.
+- La guarnizione e' rigida e a sezione semplice: davanti alle cerniere fa una deviazione ipotizzata, e dove passa la molla a gas ha uno scasso.
+- Una massa sola per tutto il portellone (31T): ipotesi.
+
 ## Non modellati
 
-Pannello interno, cerniere e guarnizione del portellone, maniglia esterna, cilindretto, fermagli delle molle, ugello e tubo del lavalunotto, luci targa, terzo stop, retronebbia.
+Cilindretto, fermagli delle molle, ugello e tubo del lavalunotto, viti della targa, tamponi di gomma del portellone.
 
 ## Come e' fatto
 
@@ -93,7 +120,9 @@ Pannello interno, cerniere e guarnizione del portellone, maniglia esterna, cilin
 
 - http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753119 (scontrino), 2753122 (molla a gas), 2753118 (pannello)
 - http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753508 (frecce), 2753518 (tergilunotto), 2753522 (serratura)
-- Non lette, stesso indirizzo: 2751429 e 2751471 (disegni di frecce e tergilunotto), 2751430 e 2751472 (posizioni), 2753121 (cerniere del portellone), 2753123 (guarnizione)
+- http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753120 e 2753121 (registrazione e cerniere), 2753123 (guarnizione)
+- http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753512 (retronebbia), 2753505 (posizioni e targa), 2753509 (stop)
+- Non lette, stesso indirizzo: 2751429 e 2751471 (disegni di frecce e tergilunotto), 2751430 e 2751472 (posizioni)
 - https://www.autoparti.it/molle-a-gas/fiat/panda-169 e https://www.auto-doc.it/pezzi-di-ricambio/pistoncini-portellone-10926/fiat/panda/panda-169 (molle a gas)
 - https://www.btricambi.it/spazzola-tergi-lunotto-posteriore-per-fiat-panda-169-dal-2003-con-braccio/ (spazzola), https://www.casoriacar.it/product/motorino-tergilunotto-per-fiat-panda-229492 (motorino)
 - https://zizaricambi.it/products/serratura-elettrica-portellone-posteriore-fiat-panda-169-2004-650061-00-3-2-pin (serratura)

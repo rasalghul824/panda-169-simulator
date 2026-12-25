@@ -1,0 +1,73 @@
+{
+  "id": "cerniera_portellone",
+  "nome": "Cerniera del portellone",
+  "gruppo": "porte",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "lato": "destro; il sinistro e' lo specchio",
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "acciaio",
+    "densita_kg_m3": 7850
+  },
+  "quote": {
+    "spessore": {
+      "valore": 2.5,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "diametro_perno": {
+      "valore": 6.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "buona": {
+      "etichetta": "Buona",
+      "modello": "res://modelli/cerniera_portellone_buona.glb"
+    },
+    "consumata": {
+      "etichetta": "Consumata",
+      "modello": "res://modelli/cerniera_portellone_consumata.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Portellone aperto: prova ad alzarlo da un angolo.",
+    "azione": "Ispeziona",
+    "buona": {
+      "esito": 0,
+      "testo": "Viti M8 a 30 Nm sotto il tetto, dadi M6 a 8 Nm sul portellone: dal manuale Fiat. Si registra PRIMA coi dadi, nelle asole. Per le viti va tolto il cielo"
+    },
+    "consumata": {
+      "esito": 1,
+      "testo": "Perno lasco: il portellone scende da un lato e lo scontrino si segna. Alzalo con le mani da aperto: se si muove sulla cerniera, si cambia. In due, col portellone sorretto"
+    }
+  },
+  "mostra": [
+    [
+      "Spessore",
+      "spessore"
+    ],
+    [
+      "Perno",
+      "diametro_perno"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "elearn_regola_portellone": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753120",
+    "elearn_cerniere_portellone": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753121"
+  }
+}

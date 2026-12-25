@@ -1,0 +1,67 @@
+{
+  "id": "bottone_portellone",
+  "nome": "Bottone del pannello",
+  "gruppo": "porte",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 8,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "nylon",
+    "densita_kg_m3": 1130
+  },
+  "quote": {
+    "diametro_testa": {
+      "valore": 18.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "diametro_gambo": {
+      "valore": 6.8,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "lunghezza": {
+      "valore": 14.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "nuovo": {
+      "etichetta": "Nuovo",
+      "modello": "res://modelli/bottone_portellone_nuovo.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Guarda se le alette del gambo sono intere.",
+    "azione": "Ispeziona",
+    "nuovo": {
+      "esito": 0,
+      "testo": "Otto nel modello. Toglierli ne rompe sempre qualcuno: tienine di scorta. Si rimettono con un colpo di palmo, dritti"
+    }
+  },
+  "mostra": [
+    [
+      "Testa",
+      "diametro_testa"
+    ],
+    [
+      "Gambo",
+      "diametro_gambo"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "sotto la testa",
+    "asse_godot": "gambo verso -Y"
+  },
+  "fonti": {
+    "elearn_pannello": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753118"
+  }
+}

@@ -130,7 +130,9 @@ def test_schienale(auto, a):
 # Vite, dove si avvita, che cosa stringe.
 VITI = [("vite_cerniera_porta scocca ant", "carrozzeria ossatura_parafango", "cerniera_porta ant"), ("vite_cerniera_porta scocca post", "fiancata", "cerniera_porta post"),
         ("vite_cerniera_porta porta ant", "porta_ant", "cerniera_porta ant"), ("vite_cerniera_porta porta post", "porta_post", "cerniera_porta post"),
-        ("vite_serratura_portellone", "portellone carrozzeria", "serratura_portellone scatola"), ("vite_tergilunotto", "portellone carrozzeria", "motorino_tergilunotto cassa"), ("vite_scontrino_portellone", "pannello_coda", "scontrino_portellone"),
+        ("vite_serratura_portellone", "portellone carrozzeria", "serratura_portellone scatola"), ("vite_tergilunotto", "portellone carrozzeria", "motorino_tergilunotto cassa"),
+        ("vite_maniglia_portellone", "maniglia_portellone carrozzeria", "portellone carrozzeria"), ("vite_pannello_portellone", "portellone carrozzeria", "pannello_portellone"),
+        ("vite_cerniera_portellone", "tetto", "cerniera_portellone"), ("dado_portellone", "portellone carrozzeria", "cerniera_portellone"), ("vite_scontrino_portellone", "pannello_coda", "scontrino_portellone"),
         ("perno_molla_gas portellone", "portellone carrozzeria", "portellone carrozzeria"), ("perno_molla_gas scocca", "fiancata", "fiancata"),
         ("vite_scontrino ant", "fiancata", "scontrino_porta ant"), ("vite_scontrino post", "fiancata", "scontrino_porta post"),
         ("vite_serratura_porta ant", "serratura_porta ant", "porta_ant"), ("vite_serratura_porta post", "serratura_porta post", "porta_post"),
@@ -146,7 +148,7 @@ def test_viti(fermo, auto, vite, femmina, stretto):
     for k in viti:
         n = k.rsplit(" ", 1)[0]
         v = next(s[n] for s in B.SEDI.values() if n in s)
-        asse = np.array(v["base"][1])
+        asse = np.array(v["base"][1]) * (-1 if n.startswith("dado") else 1)      # un dado si stringe verso +Y
         assert sum(tocca(fermo[k], m, *(asse * 0.4)) for q, m in tutti.items() if q.startswith(femmina)) > 1.0, k
         assert sum(tocca(fermo[k], m, *(-asse * 0.5)) for q, m in tutti.items() if q.startswith(stretto)) > 1.0, k
 
@@ -257,7 +259,7 @@ def test_smontaggio():
             assert urti({k: x.translate([float(c) for c in p]) for k, x in fuori.items()}, m) == {}, (nomi, p)
 
     esce(["mensola"], [(0, 0, d) for d in (5, 60, 420)])
-    esce(["cielo"], [(3, 0, 0), (40, 0, 0), (40, 0, 60), (70, 0, 300), (90, 0, 700)])
+    esce(["cielo"], [(3, 0, 0), (40, 0, 0), (40, 0, 60), (70, 0, 300), (110, 0, 700)])
     m = {k: x for k, x in m.items() if not k.startswith(("tetto", "vite_sedile davanti", "vite_sedile dietro"))}     # il sedile sull'auto esce dalla porta: nel gioco il tetto non c'e'
     for l, s in (("destro", -1), ("sinistro", 1)):
         esce([f"sedile_ant {l}", f"guida_sedile {l}", f"poggiatesta davanti {l}"], [(-d, s * d / 10, 0) for d in (3, 40, 200, 620)])
@@ -282,8 +284,9 @@ def test_la_serratura_del_portellone_tiene(fermo):
 
 
 def test_spine_del_portellone(fermo):
-    for spina, chi in (("spina_serratura", "serratura_portellone scatola"), ("spina_contatti", "serratura_portellone scatola"), ("spina_tergilunotto", "motorino_tergilunotto cassa")):
-        assert tocca(fermo[f"cablaggio_portellone {spina}"], fermo[chi], 0, 0, 3) > 50, spina
+    for spina, chi in (("spina_serratura", "serratura_portellone scatola"), ("spina_contatti", "serratura_portellone scatola"), ("spina_tergilunotto", "motorino_tergilunotto cassa"), ("spina_targa_sx", "luce_targa sinistra corpo"),
+                        ("spina_targa_dx", "luce_targa destra corpo"), ("spina_maniglia", "maniglia_portellone interruttore"), ("spina_stop", "terzo_stop scatola")):
+        assert max(tocca(fermo[f"cablaggio_portellone {spina}"], fermo[chi], *v) for v in ((0, 0, 3), (3, 0, 0), (-3, 0, 0))) > 20, spina
         assert fermo["cablaggio_portellone fili"].min_gap(fermo[f"cablaggio_portellone {spina}"], 5) < 1.0, spina
 
 
@@ -327,6 +330,58 @@ def test_tergilunotto(auto, a):
     b = m["braccio_tergilunotto gomma"].bounding_box()
     f = m["lunotto vetro"].bounding_box()
     assert f[0] < b[0] and b[3] < f[3] and f[1] < b[1] and b[4] < f[4], "resta sul vetro"
+
+
+def test_cerniere_del_portellone(fermo):
+    """Il perno passa nell'occhio dell'ala mobile e i colli la tengono di lato: aprendo gira solo attorno a lui."""
+    for l in ("destra", "sinistra"):
+        f, m = (fermo[f"cerniera_portellone {l} {k}"] for k in ("fissa", "mobile"))
+        assert tocca(m, f, 0.4, 0, 0) > 5 and tocca(m, f, 0, 0, 0.4) > 5 and tocca(m, f, 0, 1.5, 0) > 5 and tocca(m, f, 0, -1.5, 0) > 5
+        assert tocca(m, fermo["portellone carrozzeria"], 0.5, 0, 0) > 5, "appoggia sul gradino"
+
+
+def test_guarnizione_del_portellone(fermo):
+    """Chiuso, il portellone la schiaccia quasi tutto intorno: qui e' rigida, quindi la sfiora."""
+    g, p = fermo["guarnizione_portellone gomma"], fermo["portellone carrozzeria"]
+    assert g.min_gap(p, 10) < 2.0
+    a = tocca(g, p, 0, 0, 3)
+    assert a > 1000, a
+    s = B.mesh("guarnizione_portellone", 1)["gomma"]
+    assert s.volume < B.mesh("guarnizione_portellone")["gomma"].volume - 500, "strappata: ne manca un pezzo"
+
+
+def test_pannello_del_portellone(fermo):
+    """Otto bottoni in presa nella lamiera; copre serratura e motorino; per toglierlo basta tirarlo verso l'abitacolo."""
+    p, q = fermo["pannello_portellone plastica"], fermo["portellone carrozzeria"]
+    for k in range(8):
+        b = fermo[f"bottone_portellone {k} plastica"]
+        assert tocca(b, q, 0, 0, -2.2) > 1 and tocca(b, p, 0, 0, 0.5) > 1, (k, "tirando, l'aletta si ferma dietro la lamiera")
+    assert urti({"p": p.translate([0, 0, -3])}, {k: x for k, x in fermo.items() if k.startswith(("portellone", "serratura_portellone", "motorino_tergi", "cablaggio_portellone", "maniglia_portellone"))}) == {}
+
+
+def test_luci_sul_portellone(fermo):
+    """Le lampade stanno dentro la loro luce; la targa sta sotto le due luci e in mezzo a loro."""
+    t = fermo["targa_post targa"].bounding_box()
+    assert (t[1] + t[4]) / 2 == pytest.approx(-678, abs=0.1)
+    for l in ("destra", "sinistra"):
+        c, luce = fermo[f"lampada_c5w {l} vetro"].bounding_box(), fermo[f"luce_targa {l} lente"].bounding_box()
+        assert (fermo[f"lampada_c5w {l} vetro"] ^ (fermo[f"luce_targa {l} corpo"] + fermo[f"luce_targa {l} lente"]).hull()).volume() > 0.9 * fermo[f"lampada_c5w {l} vetro"].volume()
+        assert c[0] < t[0] and luce[0] < t[0] and t[1] < (c[1] + c[4]) / 2 < t[4]
+    w = fermo["lampada_w5w vetro"]
+    assert (w ^ (fermo["terzo_stop scatola"] + fermo["terzo_stop lente"]).hull()).volume() > 0.6 * w.volume()
+    f, v = fermo["terzo_stop lente"].bounding_box(), fermo["lunotto vetro"].bounding_box()
+    assert v[0] < f[0] and f[3] < v[3], "la luce esce dal vetro"
+
+
+def test_smontaggio_del_portellone():
+    """Aperto, tolti i dadi si sfila all'indietro dai fori delle cerniere, che restano sotto il tetto."""
+    m = B.montati(("cellula", "porte"), portellone=1.0)
+    via = ("molla_gas_portellone", "dado_portellone")
+    g = {k: x for k, x in m.items() if k.startswith(tuple(B.COL_PORTELLONE)) and not k.startswith(via) and not k.endswith("innesto")}
+    resta = {k: x for k, x in m.items() if k not in g and not k.startswith(via) and "cablaggio_portellone" not in k}
+    verso = B.giro_portellone(1.0)[:3, 0]
+    for d in (2, 8, 40, 200):
+        assert urti({k: x.translate((verso * d).tolist()) for k, x in g.items()}, resta) == {}, d
 
 
 def test_spazzola_di_catalogo():

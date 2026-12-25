@@ -13,6 +13,7 @@ MINIMO, ALTO = 820.0, 3000.0
 ARIA, PASSI, COLLETTORE = 8.0, 45.0, 360.0      # al minimo da sano: aria in kg/h, passi dell'attuatore, mbar
 PORTE = {"N50": "serratura guida", "N51": "serratura passeggero", "N55": "serratura dietro a sinistra", "N56": "serratura dietro a destra"}
 FRECCE = {1: ("sinistra", "LSf LPs F20"), 2: ("destra", "LDf LPd F21")}
+CONTROLLATE = "LRN LTs LTd S3 D40s D40t SD SS PD PS PAD PAS"      # oltre alle frecce: il body computer ne sente l'assorbimento
 LIMITE, SOGLIA = 25.0, 18.0                     # correzione massima della miscela, e oltre quale si accende la spia (%)
 
 
@@ -208,7 +209,7 @@ class Paziente:
             out.append("chiave")
         elif c.v("e1", "31") > 6 and not c.chiusi["M10r"]:
             out.append("motore spenta anche in MAR")
-        if any(c.e[i].get("r", 0) >= 1e9 for _, lampade in FRECCE.values() for i in lampade.split()):      # il body computer controlla le frecce da solo
+        if any(c.e[i].get("r", 0) >= 1e9 for lampade in [CONTROLLATE, *[x for _, x in FRECCE.values()]] for i in lampade.split()):      # le controlla il body computer, da solo
             out.append("avaria luci")
         for v, n in ((p["abs"], "ABS"), (p["sterzo"], "servosterzo"), (p["livello_freni"], "freni")):
             if v:
@@ -290,7 +291,7 @@ class Paziente:
 
     def _tutto(self):
         self.metti("minimo")
-        return self.circuito.comanda(luci=2, freno=1, retro=1, ventola=4, lunotto=1, clacson=1, tergi=1, fendinebbia=1, tergilunotto=1)
+        return self.circuito.comanda(luci=2, freno=1, retro=1, ventola=4, lunotto=1, clacson=1, tergi=1, fendinebbia=1, retronebbia=1, tergilunotto=1)
 
     def _masse(self):
         c = self._tutto()
@@ -315,12 +316,15 @@ class Paziente:
     def _giro_luci(self):
         self.metti("mar")
         c, male = self.circuito, []
-        for k, v, nomi in (("luci", 1, "PD PS PAD PAS"), ("luci", 2, "LDa LSa"), ("luci", 3, "LDb LSb"), ("freno", 1, "SD SS S3"), ("retro", 1, "RD")):
+        for k, v, nomi in (("luci", 1, "PD PS PAD PAS LTs LTd"), ("luci", 2, "LDa LSa"), ("luci", 3, "LDb LSb"), ("freno", 1, "SD SS S3"), ("retro", 1, "RD")):
             c.comanda(**{"luci": 0, "freno": 0, "retro": 0, k: v})
             male += [c.e[i]["nome"].split(" (")[0].lower() for i in nomi.split() if c.luce(i) < 0.5]
         c.comanda(luci=1, retro=0, fendinebbia=1)
         male += [n for i, n in (("F15", "fendinebbia sinistro"), ("F16d", "fendinebbia destro")) if c.luce(i) < 0.5]
-        c.comanda(luci=0, fendinebbia=0)
+        c.comanda(luci=2, fendinebbia=0, retronebbia=1)
+        if c.luce("LRN") < 0.5:
+            male.append("retronebbia (spia %s)" % ("accesa" if c.luce("E50r") > 0.5 else "spenta"))
+        c.comanda(luci=0, retronebbia=0)
         for k, (lato, lampade) in FRECCE.items():
             c.comanda(frecce=k)
             spente = [i for i in lampade.split() if c.luce(i) < 0.5]

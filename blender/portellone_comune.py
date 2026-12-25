@@ -130,3 +130,55 @@ def nel_montante(su):
     from superfici import mezzo_portellone
     d = mezzo_portellone(su) - 37.0
     return A(su, M - d, z_portellone(su, d) - PROF * 0.55)
+
+
+# --- Cerniere ----------------------------------------------------------------------------------------------------------
+# Dal manuale Fiat (7015A14): dadi M6 a 8 Nm sul portellone, viti M8 a 30 Nm sulla scocca, da sotto, tolto il cielo.
+D_CERNIERA = 380.0
+S_CERNIERA = 2.5
+SOTTO_TETTO = 1225.9                                # faccia bassa del rinforzo sotto il tetto
+ALA_CERNIERA = 3.0
+RINFORZO = (340.0, 420.0, 2596.0, 2650.0)           # d0, d1, z0, z1
+VITI_CERN_P = [A(SOTTO_TETTO - ALA_CERNIERA - 2 * GIOCO, M + D_CERNIERA, z) for z in (2608.0, 2628.0)]
+STRETTO_CERN = ALA_CERNIERA + 2 * GIOCO + 1.2
+SPORGE_PRIG = 7.0                                   # prigionieri M6 oltre la cerniera
+
+
+def gradino(d):
+    """su della faccia alta del gradino in cima al portellone, dove si appoggia la cerniera."""
+    from superfici import LineString, contorno_portellone
+    return contorno_portellone().buffer(-12.0).intersection(LineString([(d, 900.0), (d, 1400.0)])).bounds[3]
+
+
+SU_GRADINO = max(gradino(D_CERNIERA - 22.0), gradino(D_CERNIERA + 22.0)) + GIOCO
+PRIGIONIERI = [A(SU_GRADINO + S_CERNIERA + GIOCO, M + D_CERNIERA + d, 2655.6) for d in (-13.0, 13.0)]      # faccia d'appoggio del dado
+
+# --- Maniglia, luci targa, targa, terzo stop ---------------------------------------------------------------------------
+MANIGLIA_P = (744.0, 788.0, 205.0, 2836.0)          # su0, su1, mezza larghezza, z della faccia esterna
+VITI_MAN = [(770.0, -185.0), (770.0, 185.0)]
+
+
+def vite_maniglia(su, d):
+    """Sotto-testa, dentro il portellone, su un appoggio piano di 1 mm."""
+    return A(su, M + d, z_portellone(su, d) - 1.75 - GIOCO)
+
+
+LUCE_T = (744.2, 760.7, 130.0, 2801.2, 2834.0)      # su0, su1, d del centro, z0, z1
+SU_LAMPADA_T, Z_LAMPADA_T = 752.6, 2818.0
+SPINA_TARGA = A(753.0, M + 130.0, 2795.0)           # quella destra; guardano avanti, dentro il portellone
+PULSANTE = (28.0, 62.0)                             # d0, d1
+SPINA_MAN = A(757.0, M + 45.0, 2795.0)
+TARGA_P = (625.0, 735.0)
+F40 = (1159.0, 1183.0, 80.0)                        # su0, su1, mezza larghezza: dietro il lunotto, in alto
+SPINA_F40 = A(1171.0, M - 50.0, dentro(1171.0, 50.0) - 9.0)
+FORO_F40 = A(1193.2, M - 104.0, dentro(1193.2, 104.0))
+
+# --- Pannello interno --------------------------------------------------------------------------------------------------
+PANNELLO_P = (42.5, 45.0)                           # profondita' delle due facce
+GOBBA = (606.0, 861.0, -228.0, 122.0, 2694.0)       # copre serratura, motorino e fili
+VITI_PAN = [(634.0, -330.0), (634.0, 330.0)]
+BOTTONI = [(su, s * d) for su, d in ((634.0, 520.0), (740.0, 520.0), (850.0, 480.0), (850.0, 260.0)) for s in (-1, 1)]
+
+
+def sotto_bottone(su, d):
+    return A(su, M + d, z_portellone(su, d) - PANNELLO_P[1] - 1.0 - GIOCO)

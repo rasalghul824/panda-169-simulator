@@ -244,3 +244,15 @@ def contorno_fiancata():
 
 
 SPORTELLO = Point(2126.0, 647.0)                    # sulla bocca del serbatoio, solo a destra
+
+
+# Portellone
+def contorno_portellone():
+    p = [(mezzo_portellone(su), su) for su in lin(P_BASSO + 4.0, 1212.0, 24)]
+    p += [(d, tetto(dietro_tetto(d), d) - 23.0) for d in lin(552.0, 0.0, 12)]
+    return tondo(Polygon(p + [(-d, su) for d, su in p[::-1]]).buffer(0), 16.0)
+
+
+def finestra_portellone():
+    p = [(mezzo_portellone(su) - 62.0, su) for su in lin(885.0, 1185.0, 12)]
+    return tondo(Polygon(p + [(-d, su) for d, su in p[::-1]]), 34.0)
