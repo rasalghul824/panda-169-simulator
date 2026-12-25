@@ -1,6 +1,31 @@
 # Grafica realistica
 
-Stato: stile approvato dall'utente il 25 dicembre 2026, provato su freno anteriore e ruota (ramo `grafica-realistica`). Il resto si fa quando lo chiede, dopo le parti tecniche: allora vanno rifatti TUTTI i pezzi, anche quelli aggiunti nel frattempo.
+Stato: stile approvato dall'utente. Dal 25 dicembre 2026 si estende a tutti i pezzi, un gruppo per volta.
+
+## Gruppi
+
+| N. | Gruppo | Pezzi | Viste da accendere | Che cosa serve di nuovo | Stato |
+|---|---|---|---|---|---|
+| 1 | Avantreno (ruota, freno, sospensione, semiasse) | 48 | Davanti, Al banco | pezzi che si piegano, scocca grigia | **Fatto** |
+| 2 | Freno e assale posteriori | 28 | Freno dietro, Assale dietro | quasi niente: stessi materiali | **Fatto** |
+| 3 | Sterzo, impianto freni, freno a mano | 24 | Sterzo, Freni | pelle e gomma del volante, liquido, plastica trasparente | **Fatto** |
+| 4 | Motore | 65 | Motore | olio, incrostazioni, ceramica, rame; cilindri in trasparenza | **Fatto** |
+| 5 | Frizione, cambio e comandi | 65 | Cambio, Comandi | denti temprati, bronzo, velo d'olio | Da fare |
+| 6 | Raffreddamento, aria e riscaldamento | 42 | Raffredd., Aria | alette, plastica nera goffrata, carta, liquido | Da fare |
+| 7 | Benzina e scarico | 30 | Benzina, Scarico | ruggine a caldo, lamiera alluminata, benzina | Da fare |
+| 8 | Impianto elettrico | 46 | Elettrico | plastica colorata, rame, vetro dei fari, guaine | Da fare |
+| 9 | Scocca e cellula | 18 | Scocca, Cellula | vernice dell'auto, sigillante, antirombo | Da fare |
+| 10 | Carrozzeria, porte e vetri | 68 | Carrozz., Porte, Portell. | vernice metallizzata, vetro, specchio. Prima servono le foto dell'auto | Da fare |
+| 11 | Plancia e interni | 27 | Plancia, Interni | plastica goffrata, tessuto, feltro | Da fare |
+| 12 | Attrezzi e cassetta (`attrezzi.glb`) | 145 | Attrezzi, Lavora | cromo-vanadio, acciaio brunito, impugnature. Non sono in `dati/parti`: vanno contati a mano | Da fare |
+
+Alla fine: giro di controllo su tutte le viste e prova di fluidita' sul dispositivo dell'utente. `Schema` e `Diagnosi` sono fogli, non hanno pezzi 3D.
+Elenco dei pezzi che mancano: `python3 strumenti/grafica_mancante.py 2`.
+
+![Gruppo 1](img/realistica_gruppo1.jpg)
+![Gruppo 2](img/realistica_gruppo2.jpg)
+![Gruppo 3](img/realistica_gruppo3.jpg)
+![Gruppo 4, a sinistra da nuovo, a destra da usato](img/realistica_gruppo4.jpg)
 
 ## Come e' fatta
 
@@ -12,14 +37,28 @@ Stato: stile approvato dall'utente il 25 dicembre 2026, provato su freno anterio
 - **Campi** (`strumenti/campi.py`): un piccolo volume per pezzo dice dove sono angoli interni (sporco, ruggine) e spigoli (smussi). Va rifatto se cambia la forma.
 - **Grafica leggera**: pulsante nel pannello, accanto ai fotogrammi al secondo. Una proiezione sola, niente SSAO/SSIL/SSR/TAA, una sola ombra, risoluzione 3D al 77%. La scelta resta salvata.
 
-## Aggiungere un pezzo
+## Fare un gruppo
 
-1. Metterlo in `PEZZI` di `libreria_materiali.gd`, con tutti i nomi dei materiali del suo GLB.
-2. Metterlo in `PEZZI` di `strumenti/campi.py` e lanciare `python3 strumenti/campi.py <id>`.
-3. `godot --headless --path game -s res://test/solo_materiali.gd` e `pytest tests/test_materiali.py`.
-4. Foto da nuovo e da usato, confrontate con foto vere.
+1. Mettere i suoi pezzi in `PEZZI` di `libreria_materiali.gd`, una riga per pezzo, con tutti i nomi dei materiali del GLB. Ricette pronte: `ZINCO`, `SCOCCA`, `V_GOMMA`, `V_VERNICE`, `V_FUSIONE`, `V_ACCIAIO`, `V_PLASTICA`. Un quarto elemento cambia una sola variante (`{"trasudante": {"grasso": 0.72}}`).
+2. `python3 strumenti/campi.py <id> ...`: la finezza la sceglie da solo. Se avverte che il volume non torna (lamiere sottili) dare un passo piu' fine in `PEZZI` di `campi.py`.
+3. Quando tutti i pezzi di una vista sono pronti, metterla in `VISTE`: si accende l'officina e il test controlla che niente resti coi materiali vecchi.
+4. `pytest tests/test_materiali.py` e `solo_materiali.gd`.
+5. Foto da nuovo e da usato, confrontate con foto vere.
 
-Le viste di tutta l'auto usano `Parte.separa`, che perde l'etichetta `pezzo`: andra' conservata quando si estende lo stile. I cavi e le molle deformabili si muovono dentro la proiezione: per loro servono le UV.
+- **Dove sta il pezzo decide come invecchia**: `V_DENTRO` abitacolo (polvere chiara, quasi niente ruggine), `V_VANO` vano motore (polvere e olio), `V_TAMBURO` dentro il tamburo (polvere nera), `V_ZINCO` e `V_VERNICE` sotto l'auto.
+- **Plastica trasparente**: basta `"opaco": 0.3` nella ricetta. Usa lo shader `superficie_trasparente`.
+- **Luce di spiegazione** (circuiti in pressione, gas, corrente): mai `material_override`, che nasconde il materiale vero. Usare `material_overlay` con un materiale che somma luce, come in `ImpiantoFreni`.
+- Viste grandi: `allarga` in `_ambienta` (visore.gd) allontana le luci; `_suolo` mette il pavimento sotto le gomme. Le lastre di terra si chiamano `Terra` e spariscono da sole.
+- Lamiere sottili: se compaiono strisce il campo e' troppo grosso, dare un passo a mano (`assale_post`). Tubi lunghissimi: `SENZA`.
+- Le varianti che non cominciano come in `FRESCHE` contano come vecchie.
+- `Parte.separa` conserva l'etichetta `pezzo`, quindi anche i pezzi che si muovono a parti si vestono da soli.
+- **Pezzi che si piegano** (ossa o forme chiave): `a_riposo` salva punto e normale di partenza in CUSTOM0 e CUSTOM1, cosi' la grana non scivola. E' automatico.
+
+- **Dentro il motore** niente polvere di strada: `olio` (velo ambrato, il metallo resta metallo), `carbone` (incrostazione opaca), `calore` (tinte paglia, viola, blu). Ricette `V_OLIO`, `VITE_OLIO`; fuori `V_BLOCCO`, `V_GETTO`, `VITE_MOTORE`.
+- **Pezzi grandi**: alzare `macchia_mm` (47 di base, circa 100), altrimenti le macchie si vedono ripetute.
+- I ritocchi da usato NON si sommano a quelli da nuovo: se serve la stessa tinta va ripetuta.
+- **Viste in trasparenza**: `velo.gdshader` (vetro che si legge sui bordi). La vista ha una funzione `rivestito()`, chiamata dopo `vesti`, che ricorda i materiali e li rimette quando si richiude: vedi `motore.gd`.
+- **Mesh rifatte a ogni fotogramma** (cinghia): partire da `LibreriaMateriali.a_riposo`, usare `FORMATO_RIPOSO` e mettere il meta `riposo`.
 
 ## Confronti
 
@@ -27,24 +66,13 @@ Le viste di tutta l'auto usano `Parte.separa`, che perde l'etichetta `pezzo`: an
 
 ## Che cosa resta poco realistico
 
-- Nella vista "Davanti" gamba, montante, braccio, semiasse col dado da 32, tubo freno e tratti arancioni di scocca hanno ancora i materiali di prima.
 - Pinza e supporto hanno spigoli raccordati e grana di fusione, ma la forma resta semplificata: mancano nervature, segni di stampo, molle antirumore. Servono foto del pezzo vero.
+- Motore: getti semplificati (mancano nervature, bugne, scritte di fusione). Servono foto del motore vero.
 - La ruggine e' solo colore e rilievo finto: non ci sono scaglie che cambiano il profilo.
 - Il battistrada ha tasselli semplici, senza lamelle; la gomma non si schiaccia a terra.
 - Le macchie sono calcolate, non dipinte: niente colature d'acqua o ditate in punti precisi.
 - I pezzi singoli stanno sospesi nell'officina, non appoggiati su un banco.
 - In OpenGL sfondo e ombre sono piu' duri che in Forward+.
-
-## Piano per il resto dell'auto, in ordine di resa
-
-1. **Avantreno** (gamba, molla, montante, braccio, semiasse, tubo): completa la vista gia' rifatta, usa gli stessi materiali.
-2. **Freno e assale posteriori**: tamburo e ruota sono quasi gratis.
-3. **Motore**: il gruppo piu' visto. Serve alluminio pressofuso, plastica nera, olio.
-4. **Carrozzeria, porte e vetri**: vernice metallizzata, vetro, fari. Prima vanno rifatte le forme con le foto.
-5. **Interni e plancia**: tessuto, plastica goffrata, gomma.
-6. **Vano motore attorno**: raffreddamento, aria, batteria, cablaggi.
-7. **Cambio e frizione**: ingranaggi e olio.
-8. **Scarico, serbatoio, scocca e pianale**: ruggine a caldo, antirombo.
 
 ## Foto della Panda che servono per la carrozzeria
 

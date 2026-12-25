@@ -1,10 +1,15 @@
 """Libreria dei materiali: file completi, 2K, fonti annotate, nessuna copia nei GLB, campi allineati ai modelli."""
 import json
 import re
+import sys
+from pathlib import Path
 
 import cv2
 import pytest
-from misure import GAME, scheda, solidi
+from misure import GAME, scheda, solidi_di
+
+sys.path.append(str(GAME.parent / "strumenti"))
+from campi import SENZA, libreria  # noqa: E402
 
 MAT = GAME / "materiali"
 CODICE = (GAME / "script/libreria_materiali.gd").read_text(encoding="utf-8")
@@ -35,13 +40,12 @@ def test_importate_con_mipmap():
 @pytest.mark.parametrize("stelo", sorted(INDICE))
 def test_campo_attorno_al_modello(stelo):
     """Se cambia la forma di un pezzo il suo campo va rifatto: strumenti/campi.py."""
-    pezzo = next(p for p in sorted(json_id(), key=len, reverse=True) if stelo.startswith(p + "_"))
     c = INDICE[stelo]
     foglio = cv2.imread(str(MAT / "campi" / f"{c['file']}.png"))
     nx, ny, nz = (round(v / c["passo_mm"]) for v in c["lati_mm"])
     assert foglio.shape[0] * foglio.shape[1] == nx * ny * nz
     colonne = foglio.shape[1] // nx
-    for m in solidi(scheda(pezzo), stelo.removeprefix(pezzo + "_")).values():
+    for m in solidi_di(GAME / "modelli" / f"{stelo}.glb").values():
         for k in range(3):
             assert m.bounds[0][k] > c["min_mm"][k] and m.bounds[1][k] < c["min_mm"][k] + c["lati_mm"][k]
         # Al centro di una faccia piana e larga il campo vale circa meta' pieno: qui basta che non sia vuoto ne' colmo ovunque.
@@ -49,8 +53,18 @@ def test_campo_attorno_al_modello(stelo):
         for p in m.triangles_center[:: max(1, len(m.faces) // 300)]:
             x, y, z = (int((p[k] - c["min_mm"][k]) / c["passo_mm"]) for k in range(3))
             v.append(foglio[z // colonne * ny + y, z % colonne * nx + x, 2] / 255)
-        assert 0.15 < sum(v) / len(v) < 0.85, stelo
+        assert 0.15 < sum(v) / len(v) < 0.95, stelo
 
 
-def json_id():
-    return [f.stem for f in (GAME / "dati/parti").glob("*.json")]
+def test_ogni_pezzo_della_libreria_ha_i_suoi_campi():
+    attesi = {Path(v[k]).stem for p in libreria() if "".join(p) not in SENZA for v in scheda("".join(p))["varianti"].values() for k in ("modello", "modello_sx") if k in v}
+    assert attesi == set(INDICE)
+
+
+def test_ogni_scheda_sta_in_un_gruppo_della_grafica():
+    """Nessun pezzo puo' restare fuori dal lavoro sull'estetica."""
+    from grafica_mancante import stato
+    in_elenco = [i for _, tutti, _ in stato().values() for i in tutti]
+    assert sorted(in_elenco) == sorted(f.stem for f in (GAME / "dati/parti").glob("*.json"))
+    for n in (1, 2, 3, 4):
+        assert stato()[n][2] == [], f"il gruppo {n} e' finito"

@@ -273,6 +273,7 @@ const PEZZI := {
 	"impianto_elettrico": ["Elettrico", 4.0, Vector2(0.85, 0.62)],
 	"schema_elettrico": ["Schema", 1.0, Vector2(0.0, 0.0)],
 	"diagnosi": ["Diagnosi", 1.0, Vector2(0.0, 0.0)],
+	"cassetta": ["Attrezzi", 2.7, Vector2(0.3, 0.3)],
 	"radiatore": ["Radiatore", 0.95, Vector2(-0.6, 0.3)],
 	"elettroventola": ["Ventola", 0.85, Vector2(-0.6, 0.3)],
 	"manicotto_superiore": ["Man. alto", 0.55, Vector2(-1.2, 0.4)],
@@ -533,7 +534,7 @@ const GRUPPI := {
 	"Porte": ["porta_ant", "porta_post", "serratura_porta", "scontrino_porta", "alzacristallo_ant", "alzacristallo_post", "maniglia_interna", "manovella_vetro", "cablaggio_porta_ant", "cablaggio_porta_post", "vite_serratura_porta", "vite_scontrino", "dado_alzacristallo", "vetro_porta_ant", "vetro_porta_post", "vetro_laterale", "cerniera_porta", "maniglia_porta", "specchio_est", "parabrezza", "griglia_parabrezza", "paraurti_post", "sportello_benzina", "vite_cerniera_porta", "vite_paraurti_post"],
 	"Portell.": ["portellone", "serratura_portellone", "scontrino_portellone", "molla_gas_portellone", "perno_molla_gas", "motorino_tergilunotto", "braccio_tergilunotto", "cablaggio_portellone", "vite_portellone", "vite_scontrino_portellone", "dado_tergilunotto", "pannello_portellone", "bottone_portellone", "cerniera_portellone", "vite_cerniera_portellone", "dado_portellone", "guarnizione_portellone", "maniglia_portellone", "luce_targa", "lampada_c5w", "targa_post", "terzo_stop", "lampada_w5w", "lunotto"],
 	"Interni": ["sedile_ant", "guida_sedile", "poggiatesta", "sedile_post", "schienale_post", "cintura_ant", "pannello_porta_ant", "pannello_porta_post", "mobiletto", "cielo_tetto", "mensola_bagagli", "vite_sedile", "vite_cintura"],
-	"Insieme": ["motore", "cambio", "comandi", "raffreddamento", "alimentazione", "scarico", "scocca", "cellula", "porte", "interni", "carrozzeria", "aria", "plancia", "impianto_elettrico", "schema_elettrico", "diagnosi", "montati", "posteriore", "sospensione_post", "banco", "sterzo", "impianto_freni"],
+	"Insieme": ["motore", "cambio", "comandi", "raffreddamento", "alimentazione", "scarico", "scocca", "cellula", "porte", "interni", "carrozzeria", "aria", "plancia", "impianto_elettrico", "schema_elettrico", "diagnosi", "cassetta", "montati", "posteriore", "sospensione_post", "banco", "sterzo", "impianto_freni"],
 }
 ## Sequenza di smontaggio: testo del pulsante, proprieta' animata, valore finale, spiegazione.
 const PASSI := [
@@ -675,6 +676,7 @@ const AUTO := {
 	"impianto_elettrico": ["Impianto elettrico", "Batteria, fusibili, centraline, sensori e tutti i cavi. Ogni fascio è più grosso dove passano più fili.\n\nVerde: motore. Azzurro: anteriore. Viola: plancia. Rosa: posteriore. Giallo: fendinebbia. Turchese: porte. Arancione: frecce e portellone.\n\nFusibili e codici sono del manuale Fiat; posizioni e percorsi sono stimati."],
 	"schema_elettrico": ["Schema elettrico", "Tocca un filo per misurarlo, un simbolo per sapere cos'è. Nero e rosso sono i puntali del tester.\n\nPercorsi principali e fusibili dal manuale Fiat; schema semplificato, resistenze stimate."],
 	"diagnosi": ["Diagnosi", "Un'auto intera con un difetto: sintomo, spie, strumento, prove a mano. Trova il pezzo.\n\nPressioni, temperature e ohm dal manuale Fiat. Minuti e valori dei guasti sono stimati."],
+	"cassetta": ["Cassetta degli attrezzi", "Tutti gli attrezzi del meccanico: tocca un pezzo per sapere a cosa serve.\n\nPer usarli apri una vista di 'Insieme' e premi 'Lavora', in alto.\n\nMisure di bussole, leve e chiavi da catalogo dove ci sono, le altre stimate."],
 	"raffreddamento": ["Raffreddamento", "Trascina il cursore: è la temperatura del motore, da 20 a 110 gradi. Termostato, ventola e livello rispondono da soli.\n\nPalline rosse: acqua calda. Azzurre: raffreddata.\n\nVersione senza clima, con vaschetta separata. Posizioni e soglie della ventola sono stimate."],
 	"alimentazione": ["Alimentazione benzina", "Trascina il cursore: sono i litri nel serbatoio, da 0 a 35. Livello, galleggiante e spia rispondono da soli.\n\nPalline gialle: benzina. Verdi: vapori e aria che esce. Azzurre: aria che lava il filtro a carboni.\n\nForma del serbatoio, posizioni e percorsi sono stimati."],
 	"scarico": ["Impianto di scarico", "Dal catalizzatore alla coda: 2,9 metri appesi a quattro gommini.\n\nLunghezze di tubo e silenziatore di catalogo.\n\nArancione: ganci della scocca. Percorso e forma del silenziatore sono stimati."],
@@ -711,6 +713,10 @@ var grafica: Button
 var officina: Officina  ## Ambiente realistico: solo per i pezzi in LibreriaMateriali.
 var _ambiente_grigio: Environment
 var sinistra := false  ## Mostra il lato sinistro: stesso gruppo, specchiato.
+var lavoro: Lavoro  ## I passi fatti con gli attrezzi, vite per vite.
+var attrezzi: Button
+var _tira := false  ## Il dito sta tirando la leva: la camera non si muove.
+var _premuto := Vector2.INF  ## Dove e' cominciato il tocco: se non si sposta e' un tocco, non un trascinamento.
 
 @onready var perno: Node3D = $Perno
 @onready var camera: Camera3D = $Perno/Camera
@@ -759,6 +765,10 @@ func _ready() -> void:
 	%Azione.get_parent().add_child(cursore)
 	%Azione.get_parent().move_child(cursore, %Azione.get_index())
 	%Azione.pressed.connect(_azione)
+	lavoro = Lavoro.new()
+	lavoro.visore = self
+	lavoro.finito_passo.connect(_mostra_passo)
+	add_child(lavoro)
 	apri("disco_freno_ant")
 	_foto_da_riga_di_comando()
 
@@ -780,7 +790,11 @@ func _prepara_pannello() -> void:
 	grafica = _pulsante("")
 	grafica.tooltip_text = "Tocca per cambiare: grafica alta o leggera"
 	grafica.toggled.connect(_scegli_grafica)
+	attrezzi = _pulsante("Lavora")
+	attrezzi.tooltip_text = "Fai i passi con gli attrezzi, una vite alla volta"
+	attrezzi.toggled.connect(_lavora)
 	testa.add_child(scegli)
+	testa.add_child(attrezzi)
 	testa.add_child(grafica)
 	grafica.set_pressed_no_signal(Officina.scelta_salvata())
 	officina.leggera = grafica.button_pressed
@@ -807,7 +821,7 @@ func _scegli_grafica(leggera: bool) -> void:
 
 ## Vero se la vista ha gia' i materiali realistici.
 func _realistica() -> bool:
-	return vista == "montati" or LibreriaMateriali.conosce(vista)
+	return LibreriaMateriali.conosce(vista)
 
 
 ## Sceglie ambiente e materiali. Le viste non ancora rifatte restano con la luce di prima.
@@ -819,10 +833,13 @@ func _ambienta() -> void:
 	$Ambiente.environment = officina.ambiente if si else _ambiente_grigio
 	if si:
 		officina.applica(get_viewport(), officina.leggera)
-		LibreriaMateriali.vesti(contenuto, officina.leggera, vista == "montati" and variante == "usurati")
+		LibreriaMateriali.vesti(contenuto, officina.leggera, vista in LibreriaMateriali.VISTE and variante == "usurati")
+		if contenuto.has_method("rivestito"):
+			contenuto.rivestito()
+		officina.allarga({"sterzo": 1.7, "impianto_freni": 2.6}.get(vista, 1.0))
 		officina.posa(_suolo())
-		if contenuto is FrenoAnteriore:
-			contenuto.terra.layers = 0  # al suo posto c'e' il pavimento dell'officina
+		for n: MeshInstance3D in contenuto.find_children("Terra", "MeshInstance3D", true, false):
+			n.layers = 0  # al suo posto c'e' il pavimento dell'officina
 	else:
 		officina.spegni(get_viewport())
 
@@ -831,6 +848,12 @@ func _ambienta() -> void:
 func _suolo() -> float:
 	if contenuto is FrenoAnteriore:
 		return (contenuto.transform * Vector3(contenuto.terra.position.x - 0.01, 0, 0)).y
+	if contenuto is Motore:  # le gomme toccano terra; fuori dall'auto il motore pende dalla gru e si guarda anche da sotto
+		return lerpf(-0.559, -1.15, contenuto.estratto)
+	if contenuto is SospensionePosteriore:
+		return (contenuto.transform * Vector3(contenuto.suolo(), 0, 0)).y
+	if vista in ["posteriore", "sterzo", "impianto_freni"]:  # auto sul ponte, gomme a 10 cm da terra
+		return (contenuto.transform * Vector3(0.385, 0, 0)).y
 	return -0.6
 
 
@@ -842,8 +865,16 @@ func _process(delta: float) -> void:
 	if officina.visible and contenuto is FrenoAnteriore:
 		officina.posa(_suolo())
 		officina.appoggia(contenuto.transform * Vector3(0.28, 0.005, 0), contenuto.a_terra if contenuto.ruota.visible else 0.0)
+	elif officina.visible and contenuto is SospensionePosteriore:
+		officina.posa(_suolo())
+		var gomma: Vector3 = contenuto.impronta()
+		officina.appoggia(contenuto.transform * gomma, contenuto.a_terra if contenuto.freno.ruota.visible else 0.0)
 	elif officina.visible:
-		officina.appoggia(Vector3.ZERO, 0.0)
+		officina.posa(_suolo())
+		if contenuto is Motore:
+			officina.appoggia(contenuto.transform * Vector3(0.28, -0.035, 0), 1.0 if contenuto.auto.visible and contenuto.estratto == 0.0 else 0.0)
+		else:
+			officina.appoggia(Vector3.ZERO, 0.0)
 
 
 func scegli_lato(s: bool) -> void:
@@ -863,11 +894,35 @@ func _mostra_gruppo(g: String) -> void:
 
 ## I passi da fare nelle viste con piu' pezzi; vuoto per i pezzi singoli.
 func _passi() -> Array:
-	return {"montati": PASSI, "posteriore": PASSI_POSTERIORE, "sospensione_post": PASSI_ASSALE, "banco": PASSI_BANCO, "sterzo": Sterzo.PASSI, "impianto_freni": ImpiantoFreni.PASSI, "motore": Motore.PASSI, "cambio": Cambio.PASSI, "comandi": Comandi.PASSI, "raffreddamento": Raffreddamento.PASSI, "alimentazione": Alimentazione.PASSI, "scarico": Scarico.PASSI, "scocca": Scocca.PASSI, "carrozzeria": Carrozzeria.PASSI, "aria": Aria.PASSI, "plancia": Plancia.PASSI, "cellula": Cellula.PASSI, "porte": Porte.PASSI, "interni": Interni.PASSI, "impianto_elettrico": ImpiantoElettrico.PASSI, "schema_elettrico": contenuto.passi if contenuto is SchemaElettrico else SchemaElettrico.PASSI, "diagnosi": contenuto.passi if contenuto is DiagnosiAuto else DiagnosiAuto.PASSI}.get(vista, [])
+	return {"montati": PASSI, "posteriore": PASSI_POSTERIORE, "sospensione_post": PASSI_ASSALE, "banco": PASSI_BANCO, "sterzo": Sterzo.PASSI, "impianto_freni": ImpiantoFreni.PASSI, "motore": Motore.PASSI, "cambio": Cambio.PASSI, "comandi": Comandi.PASSI, "raffreddamento": Raffreddamento.PASSI, "alimentazione": Alimentazione.PASSI, "scarico": Scarico.PASSI, "scocca": Scocca.PASSI, "carrozzeria": Carrozzeria.PASSI, "aria": Aria.PASSI, "plancia": Plancia.PASSI, "cellula": Cellula.PASSI, "porte": Porte.PASSI, "interni": Interni.PASSI, "impianto_elettrico": ImpiantoElettrico.PASSI, "schema_elettrico": contenuto.passi if contenuto is SchemaElettrico else SchemaElettrico.PASSI, "diagnosi": contenuto.passi if contenuto is DiagnosiAuto else DiagnosiAuto.PASSI, "cassetta": Cassetta.PASSI}.get(vista, [])
+
+
+## Si puo' lavorare nelle viste coi passi di smontaggio: non nello schema, nella diagnosi e nella cassetta.
+func _lavorabile() -> bool:
+	return not _passi().is_empty() and not vista in ["schema_elettrico", "diagnosi", "cassetta"]
+
+
+func _lavora(si: bool) -> void:
+	lavoro.accendi(si)
+	mostra(variante)  # si ricomincia dal primo passo, con le viti al loro posto
+
+
+## Camera su un punto del mondo (m), con distanza e rotazione.
+func vai_a(punto: Vector3, lontano: float, giro: Vector2) -> void:
+	var da := [perno.position, distanza, rotazione]
+	giro.x = da[2].x + wrapf(giro.x - da[2].x, -PI, PI)  # dalla parte piu' corta
+	create_tween().set_trans(Tween.TRANS_CUBIC).tween_method(func(t: float) -> void:
+		perno.position = da[0].lerp(punto, t)
+		distanza = lerpf(da[1], lontano, t)
+		rotazione = da[2].lerp(giro, t)
+		_aggiorna_camera(), 0.0, 1.0, 0.7)
 
 
 func apri(nome: String) -> void:
 	vista = nome
+	if lavoro.attivo and not _lavorabile():
+		attrezzi.set_pressed_no_signal(false)
+		lavoro.accendi(false)
 	_mostra_gruppo(GRUPPI.keys().filter(func(g): return nome in GRUPPI[g])[0])
 	distanza = PEZZI[nome][1]
 	rotazione = PEZZI[nome][2]
@@ -891,7 +946,7 @@ func apri(nome: String) -> void:
 		lati.visible = false
 		%Titolo.text = AUTO[nome][0]
 		%Info.text = AUTO[nome][1]
-		_pulsanti({"nuovi": "Tutto funziona", "usurati": "Trova il guasto"} if nome in ["schema_elettrico", "diagnosi"] else {"nuovi": "Nuovi", "usurati": "Usurati"})
+		_pulsanti({"nuovi": "Tutto funziona", "usurati": "Trova il guasto"} if nome in ["schema_elettrico", "diagnosi"] else {} if nome == "cassetta" else {"nuovi": "Nuovi", "usurati": "Usurati"})
 		mostra("nuovi")
 		return
 	lati.visible = nome in COMPLESSIVI or Parte.carica(nome).ha_lato()
@@ -905,7 +960,7 @@ func apri(nome: String) -> void:
 	if nome == "sospensione_post":
 		parte = null
 		%Titolo.text = "Sospensione posteriore"
-		%Info.text = "Un solo assale lega le due ruote e gira sulle boccole davanti.\n\nLa molla regge il peso, l'ammortizzatore frena i rimbalzi: qui sono separati.\n\nArancione: tratto di scocca."
+		%Info.text = "Un solo assale lega le due ruote e gira sulle boccole davanti.\n\nLa molla regge il peso, l'ammortizzatore frena i rimbalzi: qui sono separati.\n\nGrigio opaco: tratto di scocca."
 		_pulsanti({"nuovi": "Nuovi", "usurati": "Usurati"})
 		mostra("nuovi")
 		return
@@ -919,7 +974,7 @@ func apri(nome: String) -> void:
 	if nome == "montati":
 		parte = null
 		%Titolo.text = "Ruota anteriore"
-		%Info.text = "La pinza sta davanti all'asse.\n\nIl montante porta mozzo e pinza. In alto lo tiene la gamba, in basso il braccio, dietro lo sterzo. La semiasse lo attraversa.\n\nArancione: tratti di scocca."
+		%Info.text = "La pinza sta davanti all'asse.\n\nIl montante porta mozzo e pinza. In alto lo tiene la gamba, in basso il braccio, dietro lo sterzo. La semiasse lo attraversa.\n\nGrigio opaco: tratti di scocca."
 		_pulsanti({"nuovi": "Nuovi", "usurati": "Usurati"})
 		mostra("nuovi")
 		return
@@ -959,6 +1014,8 @@ func mostra(nome: String) -> void:
 		contenuto.queue_free()
 	esito.modulate = Color.WHITE
 	perno.position = Vector3.ZERO
+	lavoro.nuova_vista()
+	attrezzi.visible = _lavorabile()
 	if vista == "montati":
 		distanza = PEZZI[vista][1] * LONTANO  # parte con la ruota montata
 		_aggiorna_camera()
@@ -990,7 +1047,7 @@ func mostra(nome: String) -> void:
 		contenuto = assale
 		passo = 0
 	elif vista in AUTO:
-		contenuto = {"sterzo": Sterzo, "impianto_freni": ImpiantoFreni, "motore": Motore, "cambio": Cambio, "comandi": Comandi, "raffreddamento": Raffreddamento, "alimentazione": Alimentazione, "scarico": Scarico, "scocca": Scocca, "carrozzeria": Carrozzeria, "aria": Aria, "plancia": Plancia, "cellula": Cellula, "porte": Porte, "interni": Interni, "impianto_elettrico": ImpiantoElettrico, "schema_elettrico": SchemaElettrico, "diagnosi": DiagnosiAuto}[vista].new()
+		contenuto = {"sterzo": Sterzo, "impianto_freni": ImpiantoFreni, "motore": Motore, "cambio": Cambio, "comandi": Comandi, "raffreddamento": Raffreddamento, "alimentazione": Alimentazione, "scarico": Scarico, "scocca": Scocca, "carrozzeria": Carrozzeria, "aria": Aria, "plancia": Plancia, "cellula": Cellula, "porte": Porte, "interni": Interni, "impianto_elettrico": ImpiantoElettrico, "schema_elettrico": SchemaElettrico, "diagnosi": DiagnosiAuto, "cassetta": Cassetta}[vista].new()
 		if contenuto is DiagnosiAuto:
 			contenuto.guarda_pezzo.connect(_guarda_pezzo)
 			contenuto.dove = _dove_diagnosi
@@ -1037,6 +1094,8 @@ func _solidi_chiusi() -> void:
 
 
 func _mostra_passo() -> void:
+	if lavoro.attivo and lavoro.in_sospeso():
+		return  # il pezzo e' a posto, le viti ancora no
 	var p: Array = _passi()[passo]
 	%Azione.text = p[0]
 	var testo: String = p[3]
@@ -1047,11 +1106,19 @@ func _mostra_passo() -> void:
 			var n: float = contenuto.spinta()
 			testo = testo % [italiano("%.0f", snappedf(n, 50.0)), italiano("%.0f", snappedf(n / 9.81, 5.0))]
 	esito.text = testo
+	esito.modulate = Color.WHITE
+	if lavoro.attivo:
+		lavoro.prepara(p)
 
 
 func _azione() -> void:
 	if _passi():
 		var p: Array = _passi()[passo]
+		if lavoro.attivo:
+			if not lavoro.premi():
+				return
+			if lavoro.in_sospeso():
+				get_tree().create_timer(_durata(p[1]) + 0.05).timeout.connect(lavoro.dopo_il_movimento)
 		if p[2] is String or contenuto is DiagnosiAuto:
 			contenuto.set(p[1], p[2])  # una scelta, non un movimento
 		else:
@@ -1180,7 +1247,7 @@ func italiano(formato: String, valore: float) -> String:
 
 ## Mette il centro dell'ingombro nel punto osservato.
 func _centra() -> void:
-	if contenuto is SospensionePosteriore or contenuto is Sterzo or contenuto is ImpiantoFreni or contenuto is Motore or contenuto is Cambio or contenuto is Comandi or contenuto is Raffreddamento or contenuto is Alimentazione or contenuto is Scarico or contenuto is Scocca or contenuto is Carrozzeria or contenuto is Aria or contenuto is Plancia or contenuto is GruppoAuto or contenuto is ImpiantoElettrico or contenuto is SchemaElettrico or contenuto is DiagnosiAuto:
+	if contenuto is SospensionePosteriore or contenuto is Sterzo or contenuto is ImpiantoFreni or contenuto is Motore or contenuto is Cambio or contenuto is Comandi or contenuto is Raffreddamento or contenuto is Alimentazione or contenuto is Scarico or contenuto is Scocca or contenuto is Carrozzeria or contenuto is Aria or contenuto is Plancia or contenuto is GruppoAuto or contenuto is ImpiantoElettrico or contenuto is SchemaElettrico or contenuto is DiagnosiAuto or contenuto is Cassetta:
 		contenuto.position = -(contenuto.basis * contenuto.centro)
 		return
 	var tutto := AABB()
@@ -1195,7 +1262,20 @@ func _centra() -> void:
 
 
 func _unhandled_input(evento: InputEvent) -> void:
+	if evento is InputEventMouseButton and evento.button_index == MOUSE_BUTTON_LEFT:
+		if evento.pressed:
+			_premuto = evento.position
+			_tira = lavoro.vicino_alla_leva(evento.position)
+		elif _premuto.distance_to(evento.position) < 12.0:
+			if contenuto is Cassetta:
+				esito.text = contenuto.tocca(camera, evento.position)
+			else:
+				lavoro.tocca(evento.position)
+		return
 	if evento is InputEventMouseMotion and evento.button_mask & MOUSE_BUTTON_MASK_LEFT:
+		if _tira:  # fino a dito alzato e' della leva, anche se intanto la vite e' uscita
+			lavoro.trascina(evento.position - evento.relative, evento.position)
+			return
 		rotazione += Vector2(-evento.relative.x, evento.relative.y) * 0.008
 	elif evento is InputEventMouseButton and evento.button_index == MOUSE_BUTTON_WHEEL_UP:
 		distanza *= 0.92
@@ -1250,6 +1330,29 @@ func _foto_da_riga_di_comando() -> void:
 			await _scatta(a.trim_prefix("--scatta="))
 		elif a.begins_with("--fotogrammi="):
 			fotogrammi = int(a.trim_prefix("--fotogrammi="))
+		elif a == "--lavora":
+			attrezzi.button_pressed = true
+			await get_tree().create_timer(0.9).timeout
+		elif a.begins_with("--prendi="):  # cricchetto_38,bussola_38_13,altra:chiave_15
+			for x in a.trim_prefix("--prendi=").split(","):
+				lavoro.prendi(x.trim_prefix("altra:"), x.begins_with("altra:"))
+		elif a.begins_with("--vite="):  # numero della vite da lavorare
+			await lavoro.lavora(int(a.trim_prefix("--vite=")))
+		elif a.begins_with("--tieni="):  # attrezzo fermo sulla vite, per la foto
+			var f: Dictionary = lavoro.viti[int(a.trim_prefix("--tieni="))]
+			lavoro._monta_attrezzo(f, lavoro.accesso(f)[1])
+		elif a == "--ripeti":
+			await lavoro.ripeti()
+		elif a.begins_with("--nm="):
+			lavoro.presa.nm = float(a.trim_prefix("--nm="))
+			lavoro._aggiorna()
+		elif a == "--indizio":
+			lavoro.indizio()
+		elif a == "--collaudo":
+			lavoro.mostra_collaudo()
+		elif a.begins_with("--cassetta="):
+			lavoro.apri_cassetta(true)
+			lavoro._apri_scheda(int(a.trim_prefix("--cassetta=")))
 		elif a == "--menu":
 			_apri_menu(true)
 		elif a == "--solo_pezzo":

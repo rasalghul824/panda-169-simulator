@@ -38,7 +38,12 @@ uniform float polvere : hint_range(0.0, 1.0) = 0.0;
 uniform vec3 polvere_colore : source_color = vec3(0.20, 0.175, 0.15);
 uniform float sporco_angoli : hint_range(0.0, 1.0) = 0.0;
 uniform float grasso : hint_range(0.0, 1.0) = 0.0;
+uniform float calore : hint_range(0.0, 1.0) = 0.0;   // acciaio scaldato: paglia, viola, blu
+uniform float olio : hint_range(0.0, 1.0) = 0.0;     // velo d'olio dentro il motore: il metallo resta metallo, ambrato e bagnato
+uniform vec3 olio_colore : source_color = vec3(0.86, 0.74, 0.56);
+uniform float carbone : hint_range(0.0, 1.0) = 0.0;  // incrostazione di combustione, opaca e ruvida
 uniform float spigoli_lucidi : hint_range(0.0, 1.0) = 0.0;
+uniform float macchia_mm = 47.0;         // misura delle macchie fini: piu' larga sui pezzi grandi, o si vede che si ripetono
 uniform vec3 seme = vec3(0.0);
 
 group_uniforms campo;
@@ -53,14 +58,33 @@ uniform bool fianco = false;
 uniform sampler2D t_fianco : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float mezzeria_mm = -35.0;
 
+#ifdef TRASPARENTE
+uniform float opaco : hint_range(0.0, 1.0) = 0.5;  // plastica che lascia vedere il liquido
+#endif
+uniform bool riposo = false;             // pezzo che si piega: CUSTOM0 e CUSTOM1 tengono punto e normale di partenza
+
 varying vec3 pos;    // mm, sistema del pezzo
 varying vec3 nor;
 varying vec3 alto;   // il verso del cielo visto dal pezzo
+varying vec3 piegata;  // normale vera, dopo la piega
+
+// Ruota v di quanto serve a portare a su b (versori).
+vec3 _porta(vec3 v, vec3 a, vec3 b) {
+	vec3 c = cross(a, b);
+	float d = dot(a, b);
+	return d < -0.999 ? -v : v * d + cross(c, v) + c * dot(c, v) / (1.0 + d);
+}
 
 void vertex() {
 	pos = VERTEX * 1000.0;
 	nor = NORMAL;
 	alto = normalize(transpose(mat3(MODEL_MATRIX)) * vec3(0.0, 1.0, 0.0));
+	piegata = NORMAL;
+	if (riposo) {
+		pos = CUSTOM0.xyz * 1000.0;
+		nor = CUSTOM1.xyz;
+		alto = _porta(alto, normalize(NORMAL), normalize(nor));
+	}
 }
 
 vec3 _pesi(vec3 n) {
@@ -134,7 +158,7 @@ void fragment() {
 	// Rumore: chiazze larghe e macchie fini.
 	vec3 ps = pos + seme;
 	vec4 m1 = _tri_dati(t_macchie, ps / 210.0, dx / 210.0, dy / 210.0, w);
-	vec4 m2 = _tri_dati(t_macchie, ps / 47.0 + 0.37, dx / 47.0, dy / 47.0, w);
+	vec4 m2 = _tri_dati(t_macchie, ps / macchia_mm + 0.37, dx / macchia_mm, dy / macchia_mm, w);
 
 	// Materiale di base.
 	vec3 q = ps / passo_mm, qx = dx / passo_mm, qy = dy / passo_mm;
@@ -189,6 +213,16 @@ void fragment() {
 	ruv = mix(ruv, 0.33, nudo);
 	pend *= 1.0 - 0.6 * nudo;
 
+	// Tinte da calore: seguono chiazze larghe, dalla paglia al blu.
+	if (calore > 0.0) {
+		float x = clamp(calore * (0.35 + 1.15 * m1.r) + 0.12 * (m2.g - 0.5), 0.0, 1.0);
+		vec3 t = mix(vec3(1.0), vec3(0.92, 0.70, 0.40), smoothstep(0.05, 0.35, x));
+		t = mix(t, vec3(0.56, 0.36, 0.38), smoothstep(0.38, 0.62, x));
+		t = mix(t, vec3(0.32, 0.38, 0.52), smoothstep(0.64, 0.88, x));
+		colore *= t;
+		ruv = mix(ruv, max(ruv, 0.42), calore * 0.6);
+	}
+
 	// Ruggine: a chiazze, di piu' dove ristagna l'acqua.
 	if (ruggine > 0.0) {
 		float x = m1.r * 0.55 + m2.g * 0.45 + ruggine_angoli * cavo + ruggine_spigoli * spigolo;
@@ -212,6 +246,29 @@ void fragment() {
 		pend = mix(pend, pend * 0.45 + _tri_nor(t_ruggine_normale, ps / 150.0, dx / 150.0, dy / 150.0, w) * 1.4
 			+ _tri_nor(t_normale, ps / 23.0, dx / 23.0, dy / 23.0, w) * 0.35 * step(0.01, rilievo), k);
 #endif
+	}
+
+	// Incrostazione: nero-bruna, a croste, piu' spessa negli angoli.
+	if (carbone > 0.0) {
+		float x = m1.g * 0.45 + m2.r * 0.35 + m2.b * 0.20 + 0.25 * cavo;
+		float k = smoothstep(0.92 - carbone, 1.22 - carbone, x);
+		vec3 c = mix(vec3(0.010, 0.009, 0.008), vec3(0.045, 0.035, 0.028), smoothstep(0.35, 0.85, m2.g));
+		colore = mix(colore, c, k * 0.96);
+		met *= 1.0 - k;
+		ruv = mix(ruv, 0.86 + 0.12 * m2.b, k);
+		aniso *= 1.0 - k;
+#ifndef LEGGERA
+		pend = mix(pend, _tri_nor(t_ruggine_normale, ps / 60.0, dx / 60.0, dy / 60.0, w) * 1.1, k);
+#endif
+	}
+
+	// Velo d'olio: non copre, bagna. Si raccoglie negli angoli.
+	if (olio > 0.0) {
+		float k = clamp(olio * (0.45 + 0.75 * m1.g + 0.5 * cavo), 0.0, 1.0);
+		colore *= mix(vec3(1.0), olio_colore, k);
+		ruv = mix(ruv, 0.13 + 0.16 * m2.g, k * 0.75);
+		pend *= 1.0 - 0.45 * k;
+		aniso *= 1.0 - 0.5 * k;
 	}
 
 	// Grasso e olio, scuri e lucidi, dove la polvere si impasta.
@@ -240,15 +297,24 @@ void fragment() {
 	ruv *= 1.0 - 0.14 * schiarita;
 
 	n = normalize(n + pend - nor * dot(pend, normalize(nor)));
+	vec3 partenza = normalize(nor), arrivo = normalize(piegata);
+	if (riposo)
+		n = normalize(_porta(n, partenza, arrivo));
 	mat3 alla_vista = mat3(VIEW_MATRIX) * mat3(MODEL_MATRIX);
 	NORMAL = normalize(alla_vista * n);
 	ALBEDO = colore;
+#ifdef TRASPARENTE
+	float bordo = 1.0 - abs(dot(NORMAL, VIEW));
+	ALPHA = clamp(opaco + (1.0 - opaco) * 0.75 * bordo * bordo, 0.0, 1.0);  // di taglio la parete e' piu' spessa
+#endif
 	METALLIC = met;
 	ROUGHNESS = clamp(ruv, 0.06, 1.0);
 	AO = ao * (1.0 - 0.55 * cavo);
 	AO_LIGHT_AFFECT = 0.25;
 #ifndef LEGGERA
 	// La direzione delle righe deve stare sulla superficie; dove il giro la attraversa se ne prende un'altra.
+	if (riposo)
+		giro = _porta(giro, partenza, arrivo);
 	vec3 riga = abs(dot(n, giro)) < 0.9 ? giro : vec3(0.0, 1.0, 0.0);
 	TANGENT = normalize(alla_vista * (riga - n * dot(n, riga)));
 	BINORMAL = normalize(cross(NORMAL, TANGENT));

@@ -2,9 +2,9 @@
 
 Aggiornato: 25 dicembre 2026
 
-## Grafica realistica: stile approvato, lavoro rimandato
+## Grafica realistica: in corso, a gruppi
 
-Il 25 dicembre 2026 l'utente ha approvato lo stile della prova (freno anteriore e ruota, ramo `grafica-realistica`, ora unito in `main`). Prima si completano le parti tecniche; **quando lo chiede, si rifa' l'estetica di ogni pezzo**. Regola in `CLAUDE.md`, metodo e piano in `docs/GRAFICA.md`.
+Dodici gruppi, uno per chat: tabella in `docs/GRAFICA.md`, regole in `CLAUDE.md`. **Fatti i gruppi 1, 2, 3 e 4**: avantreno, freno e assale posteriori, sterzo e impianto freni, motore (viste "Davanti", "Al banco", "Freno dietro", "Assale dietro", "Sterzo", "Freni", "Motore"). **Prossimo: gruppo 5**, frizione, cambio e comandi. Ordine e pezzi mancanti: `python3 strumenti/grafica_mancante.py`.
 
 ## Decisioni prese
 
@@ -288,6 +288,16 @@ Scheda unica: `docs/parti/diagnosi.md`. Compressione, codici P e posto della pre
 | Tavola "Frecce" nello schema | Fatto: leva, emergenza, sei lampade; 4 guasti, anche in Diagnosi |
 
 Scheda: `docs/parti/portellone.md` (insieme al portellone).
+
+## Gruppo 23: attrezzi e modalita' Lavora
+
+| Componente | Stato |
+|---|---|
+| Cassetta: 145 voci (bussole, cricchetti, avvitatore, dinamometriche, chiavi, inserti, speciali) | Fatto: `attrezzi.json`, un GLB, vista "Attrezzi" |
+| Modalita' "Lavora" in tutte le viste con passi | Fatto: viti una per una, coppia e gradi, errori, collaudo |
+| Prova automatica | Fatto: ogni vista smontata e rimontata con gli attrezzi, `solo_lavoro.gd` |
+
+Scheda: `docs/parti/attrezzi.md`. Forza delle leve, rottura e coppie usuali sono stimate. Da fare: lavori su commissione (cliente, soldi, tempo) che uniscono Diagnosi e Lavora, salvataggio, zampa di gallina, morsetti e raccordi della pompa freni come viti vere.
 
 **Prossimo**: luci interne (plafoniera, luce del bagagliaio, contatti delle porte) e tappeto; poi radio e altoparlanti, airbag.
 

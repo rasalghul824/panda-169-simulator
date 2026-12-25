@@ -364,7 +364,16 @@ func _prova_materiali(visore: Node) -> void:
 		verifica(vestito != null and vestito.shader.resource_path.contains("leggera") == leggera, "disco vestito, grafica leggera: %s" % leggera)
 		verifica(disco.mesh.surface_get_material(0).resource_name == "ghisa_tornita", "il nome del materiale nel GLB resta quello")
 		verifica(vestito.get_shader_parameter("ruggine") == null, "il disco nuovo non ha ruggine")
-		verifica(_mesh(f.get_node("Montante")).get_surface_override_material(0) == null, "il montante non e' ancora stato rifatto")
+		for vista in LibreriaMateriali.VISTE:
+			_premi_vista(visore, vista)
+			for stato in ["nuovi", "usurati"]:
+				visore.mostra(stato)
+				verifica(_nudi(visore.contenuto).is_empty(), "vista %s, %s: tutto rifatto %s" % [vista, stato, _nudi(visore.contenuto)])
+		_premi_vista(visore, "montati")
+		f = visore.contenuto
+		var tubo := f.flessibile.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
+		verifica(tubo.mesh.has_meta("riposo") and (tubo.get_surface_override_material(0) as ShaderMaterial).get_shader_parameter("riposo"), "sul tubo piegato la grana segue la gomma")
+		disco = _mesh(f.corpo)
 		verifica(visore.officina.visible and not visore.get_node("Luce").visible, "vista Davanti: luci dell'officina")
 		var a_terra: float = visore.officina.pavimento.position.y
 		f.a_terra = 0.0
@@ -374,7 +383,8 @@ func _prova_materiali(visore: Node) -> void:
 		visore.mostra("usurati")
 		vestito = _mesh(visore.contenuto.corpo).get_surface_override_material(0)
 		verifica(vestito.get_shader_parameter("ruggine") > 0.5, "il disco usurato e' arrugginito")
-		_premi_vista(visore, "tamburo_post")
+		_prova_motore_realistico(visore)
+		_premi_vista(visore, "spingidisco")
 		verifica(not visore.officina.visible and visore.get_node("Luce").visible, "gli altri gruppi tengono la luce di prima")
 	visore.officina.leggera = false
 	var alti := []
@@ -387,6 +397,44 @@ func _prova_materiali(visore: Node) -> void:
 			alti.append([g, p.get_combined_minimum_size()])
 	verifica(alti.is_empty(), "il menu dei pezzi sta nello schermo %s" % [alti])
 	visore._apri_menu(false)
+
+
+## Il motore in trasparenza: i getti diventano vetro, poi riprendono i materiali di prima; la cinghia porta con se' la grana.
+func _prova_motore_realistico(visore: Node) -> void:
+	_premi_vista(visore, "motore")
+	visore.mostra("usurati")
+	var m: Motore = visore.contenuto
+	var blocco := _mesh(m.pezzi["blocco_motore"])
+	var prima := blocco.get_surface_override_material(0) as ShaderMaterial
+	verifica(prima.get_shader_parameter("ruggine") > 0.3, "il basamento usurato e' arrugginito")
+	verifica(_mesh(m.pezzi["blocco_motore"]).get_surface_override_material(0).shader.resource_path.contains("superficie"), "basamento vestito")
+	verifica(is_equal_approx(visore._suolo(), -0.559), "le gomme toccano terra")
+	m.spaccato = 1.0
+	verifica((blocco.get_surface_override_material(0) as ShaderMaterial).shader.resource_path.ends_with("velo.gdshader"), "in trasparenza il basamento e' vetro")
+	visore._ambienta()  # cambiare grafica durante la trasparenza non deve richiudere il motore
+	verifica((blocco.get_surface_override_material(0) as ShaderMaterial).shader.resource_path.ends_with("velo.gdshader"), "resta vetro cambiando grafica")
+	verifica(_nudi(m).is_empty(), "in trasparenza niente materiali vecchi %s" % [_nudi(m)])
+	m.spaccato = 0.0
+	verifica(blocco.get_surface_override_material(0) == prima, "richiuso, il basamento riprende il suo materiale")
+	m.giri = 0.7
+	var cinghia := _mesh(m.pezzi["cinghia_distribuzione"])
+	var a := cinghia.mesh.surface_get_arrays(0)
+	verifica(cinghia.mesh.has_meta("riposo") and a[Mesh.ARRAY_CUSTOM0].size() == a[Mesh.ARRAY_VERTEX].size() * 3, "la cinghia che corre porta con se' la grana")
+	verifica((cinghia.get_surface_override_material(0) as ShaderMaterial).get_shader_parameter("riposo"), "cinghia vestita anche mentre gira")
+	m.estratto = 1.0
+	verifica(visore._suolo() < -1.1, "motore fuori: il pavimento e' piu' in basso")
+
+
+## Pezzi rimasti coi materiali vecchi in una vista rifatta.
+func _nudi(radice: Node) -> Array:
+	var out := []
+	for m: MeshInstance3D in radice.find_children("*", "MeshInstance3D", true, false):
+		if m.layers == 0 or m.mesh == null or m.material_override != null:  # veli e tubetti di spiegazione
+			continue
+		for i in m.mesh.get_surface_count():
+			if not m.get_surface_override_material(i) is ShaderMaterial:
+				out.append("%s %d" % [radice.get_path_to(m), i])
+	return out
 
 
 ## Tutto il testo deve stare nello schermo, in ogni vista, stato e passo.

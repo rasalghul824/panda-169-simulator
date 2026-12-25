@@ -4,12 +4,14 @@ Simulatore didattico di una sola auto: Fiat Panda (169) 1.2 8v. L'utente impara 
 
 **All'inizio di ogni chat leggere `docs/STATO.md`.** Una chat = un componente.
 
-## Estetica: rimandata, poi su TUTTI i pezzi
+## Estetica: in corso, un gruppo per chat, fino a TUTTI i pezzi
 
-Deciso dall'utente il 25 dicembre 2026. Lo stile realistico provato su freno anteriore e ruota (ramo `grafica-realistica`) **e' approvato**, ma prima si finiscono tutte le parti tecniche.
+L'utente ha approvato lo stile realistico e il 25 dicembre 2026 ha chiesto di estenderlo a tutto il gioco, a gruppi, un passo alla volta.
 
-- **Fino ad allora**: solo parti tecniche. Non estendere lo stile, non proporlo a ogni chat. I pezzi nuovi usano i materiali semplici di sempre, con nomi chiari (`ghisa`, `zinco`, `gomma`...): serviranno a scegliere il materiale vero.
-- **Quando l'utente lo chiede**: va rifatta l'estetica di OGNI pezzo del gioco, nessuno escluso, compresi quelli aggiunti dopo la prova. Metodo, ordine dei gruppi e foto da chiedere: `docs/GRAFICA.md`. Il lavoro e' finito solo quando nessun pezzo ha piu' i materiali vecchi.
+- Elenco e stato dei gruppi: `python3 strumenti/grafica_mancante.py` (col numero mostra i pezzi che mancano). Metodo e ordine: `docs/GRAFICA.md`.
+- **Un gruppo per chat**: finirlo, foto da nuovo e da usato, test, commit e push, poi fermarsi e aspettare l'utente.
+- Non cambiare quote, nomi dei materiali nei GLB o movimenti.
+- Il lavoro e' finito solo quando nessun pezzo ha piu' i materiali vecchi. I pezzi tecnici nuovi vanno vestiti subito se il loro gruppo e' gia' fatto.
 
 ## Procedura per ogni componente
 
@@ -48,6 +50,7 @@ Deciso dall'utente il 25 dicembre 2026. Lo stile realistico provato su freno ant
 - Portellone (serratura, molle a gas, tergilunotto, fili): posizioni in `blender/portellone_comune.py`, montate da `porte.py`.
 - Schema elettrico: i nomi dei nodi valgono per tutte le tavole, mai riusarne uno per sbaglio.
 - Diagnosi: guasti e prove in `game/dati/diagnosi.json`, conti in `paziente.gd` e `tests/paziente.py` (cambiarli insieme). Ogni pezzo o circuito nuovo che si guasta va aggiunto anche li'. Dopo, cancellare `game/test/attesi_diagnosi.json` e rilanciare `tests/test_diagnosi.py`.
+- Attrezzi e modalita' Lavora: `docs/parti/attrezzi.md`. Le viti di un passo le trova da solo `Bulloneria`; un passo nuovo che vuole un attrezzo speciale va in `game/dati/lavori.json`. Ogni vite nuova ha `chiave` (o `impronta`) e `serraggi` nella scheda. Dopo, lanciare `solo_lavoro.gd`.
 - Materiali realistici: `game/script/libreria_materiali.gd` sceglie texture e usura dal nome del materiale nel GLB. Mai mettere texture nuove nei GLB. Cambiata la forma di un pezzo gia' rifatto, rilanciare `strumenti/campi.py <id>`. Regole in `docs/GRAFICA.md`.
 - Importare `bpy` prima di `bmesh`.
 - Assegnare i materiali con `comune.vesti` dopo le booleane, che lasciano slot vuoti.
