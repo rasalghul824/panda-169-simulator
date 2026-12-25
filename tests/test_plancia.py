@@ -51,7 +51,7 @@ def test_quote():
     assert mesh("bocchetta_plancia")["ghiera"].extents[0] == pytest.approx(Q["bocchetta_plancia"]["diametro"], abs=0.2)
     v = mesh("cassetto_plancia")["vano"].extents
     assert (v[1], v[2]) == pytest.approx((Q["cassetto_plancia"]["larghezza"], Q["cassetto_plancia"]["profondita"]), abs=0.2)
-    assert mesh("condotto_laterale")["plastica"].bounds[0][1] < -550
+    assert mesh("condotto_laterale")["plastica"].bounds[0][1] < -500
     # Una traversa di tubo da 44 per 2: qualche chilo, si toglie in uno.
     assert 3.5 < t.volume * 7850e-9 < 6.0
 
@@ -125,10 +125,10 @@ def test_piantone_appeso(fermo, auto):
 
 
 def test_viti_nascoste(fermo):
-    """Tolto il vano centrale le due viti in alto si vedono; prima no."""
+    """Tolto il vano con la radio le due viti in alto si raggiungono; prima no."""
     for k in (0, 1):
         v = fermo[f"vite_plancia cielo {k} zinco"]
-        su = [v.translate([-float(d), 0, 0]) for d in (8, 20)]
+        su = [v.translate([0, 0, float(d)]) for d in range(8, 90, 8)]
         assert sum((x ^ fermo["vano_plancia plastica"]).volume() for x in su) > 5
         assert all((x ^ m).volume() < 0.5 for x in su for n, m in via(fermo, "vano_plancia", "vite_plancia", "traversa").items())
 
@@ -194,14 +194,34 @@ def test_smontaggio(auto):
     esce(("cornice_quadro",), indietro)
     esce(("cassetto_plancia",), indietro)
     esce(("bocchetta_plancia",), indietro)
-    esce(("vano_plancia",), [(-d, 0, 0) for d in (3, 30, 120)])
+    esce(("vano_plancia",), indietro)
     m = via(m, "vite_plancia cielo", "vite_plancia fianco")
-    esce(("rivestimento_plancia",), [(-3, 0, 0), (-3, 0, 20), (-10, 0, 60), (-10, 0, 150), (-60, 0, 400)])
+    esce(("rivestimento_plancia",), [(-3, 0, 0), (-3, 0, 20), (-20, 0, 32), (-55, 0, 45), (-60, 0, 80), (-60, 0, 150), (-60, 0, 400)])
     esce(("condotto_laterale destro",), [(0, 6, 0), (0, 14, 0), (0, 14, 60), (0, 14, 200)])
-    esce(("condotto_laterale sinistro",), [(0, -6, 0), (0, -14, 0), (0, -14, 60), (0, -14, 200)])
+    esce(("condotto_laterale sinistro",), [(0, -6, 0), (0, -14, 0), (-45, -14, 0), (-45, -14, 60), (-45, -14, 200)])      # scavalca la staffa del piantone
     esce(("condotto_centrale",), indietro)
     esce(("condotto_piedi",), [(0, 0, 3), (0, 0, 10)])           # poi si gira attorno alla leva
     esce(("condotto_parabrezza",), [(-d, 0, 0) for d in (3, 15, 60, 200)])
     m = via(m, "vite", "dado")
     resto = {k: x for k, x in resto.items() if not k.startswith(("piantone", "albero", "crociera", "body_computer", "fusibile", "carrozzeria cavo_cofano"))}     # il cavo del cofano e' una guaina: si scosta
     esce(("traversa_plancia",), [(-4, 0, 0), (-30, 0, 0), (-90, 0, 0), (-90, 0, 60), (-90, 0, 300)])
+
+
+def test_posto_per_la_radio(fermo, auto):
+    """Una radio DIN da 182 x 53 x 160, piu' 30 mm di spine, entra nel suo vano fino in fondo senza toccare niente."""
+    from abitacolo import montati as abitacolo
+    q, r = Q["vano_plancia"], Q["rivestimento_plancia"]
+    f = float(np.array(fermo["vano_plancia plastica"].bounding_box())[5]) - 4.0
+    corpo = trimesh.creation.box((53.0, q["apertura_radio"], 160.0))
+    spine = trimesh.creation.box((26.0, 120.0, 30.0))      # in alto: sotto passa l'aria per il parabrezza
+    tutti = fermo | {k: m for k, m in auto.items()} | E.montati(senza=E.CABLAGGI) | abitacolo(("cellula",))
+    for d in (0, 40, 120, 200):
+        for m, su, z in ((corpo, 735.0, f - 80.0), (spine, 744.0, f - 175.0)):
+            x = solido(m.copy().apply_translation([-su, -678.0, z + d]))
+            assert {k: v for k, y in tutti.items() if (v := (x ^ y).volume()) > 0.5} == {}, d
+    # Profondita' misurata in foto, dalla fessura del parabrezza alla faccia della radio.
+    riv = mesh("rivestimento_plancia")["plastica"]
+    assert riv.bounds[1][2] - Q["rivestimento_plancia"]["sporgenza_consolle"] == pytest.approx(705.0, abs=5.0)
+    fessura = trimesh.intersections.mesh_plane(riv, [1, 0, 0], [-874.5, 0, 0])
+    z = fessura[np.abs(fessura[:, 0, 1] + 678.0) < 330][:, :, 2]
+    assert f - np.median(z[z < 460]) == pytest.approx(r["profondita_radio"], abs=40.0)

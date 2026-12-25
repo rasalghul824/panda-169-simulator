@@ -1304,10 +1304,10 @@ func _prova_plancia() -> void:
 		e.direzione = 2.0
 		verifica(e.uscita() == "parabrezza" and arrivi.call() == 5, "plancia: aria lungo tutta la fessura")
 		e.direzione = 0.0
-		var bordo := Vector3(-636.0, -200.0, 626.0)
+		var bordo := Vector3(-604.0, -200.0, 684.0)
 		e.cassetto_aperto = 1.0
 		var aperto: Vector3 = e.moto("cassetto_plancia sportello", Transform3D()) * bordo
-		verifica(absf(aperto.z - 735.3) < 1.0 and aperto.x > -536.0, "plancia: cassetto aperto, il bordo arriva a z %.1f, su %.1f" % [aperto.z, -aperto.x])
+		verifica(absf(aperto.z - 783.5) < 1.0 and aperto.x > -508.0, "plancia: cassetto aperto, il bordo arriva a z %.1f, su %.1f" % [aperto.z, -aperto.x])
 		e.cassetto_aperto = 0.0
 		var fatti := []
 		for p in Plancia.PASSI:

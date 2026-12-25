@@ -16,7 +16,7 @@ ALTO = 52.0                                         # i fasci che stanno piu' su
 TAGLI = [(TUNNEL[2] - 26.0, TUNNEL[3] + 26.0, 446.0, 912.0),          # leva e mobiletto
          (-746.0, -650.0, 936.0, 1424.0),                             # freno a mano
          (-1052.0, -968.0, 890.0, 978.0),                             # interruttore inerziale
-         (-1340.0, -1262.0, 320.0, 520.0),                            # il fascio sale al body computer
+         (-1340.0, -1262.0, 320.0, 616.0),                            # il fascio sale al body computer
          (-645.0, -555.0, 1256.0, 1510.0)]                            # il fascio sale sul gradino
 
 

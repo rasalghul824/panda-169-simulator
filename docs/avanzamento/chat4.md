@@ -1,8 +1,16 @@
 # Chat 4: misure da verificare
 
-## Blocco 1, plancia: IN CORSO
+## Blocco 1, plancia: FATTO
 
-**Avviso alle chat 1 e 2**: si spostano faccia della plancia, consolle centrale, volante, quadro, bocchette, comandi, leva del cambio e mobiletto. Aspettare la scritta "PLANCIA PRONTA" prima di posare radio, altoparlanti, airbag o prese.
+**PLANCIA PRONTA**
+
+Per chi ci lavora sopra:
+
+- **Radio** (chat 1): vano DIN in `vano_plancia`, centro a su 735, y -678, faccia a z 725. Dietro sono liberi 160 mm per il corpo (182 x 53) e 30 per le spine, tenute in alto (su 731-757): sotto passa il condotto del parabrezza. Lo prova `test_posto_per_la_radio`. Misure in `blender/plancia.py`: `Z_RADIO`, `RADIO`, `PROFONDITA_RADIO`.
+- **Faccia laterale** a z 685 (`Z_FACCIA`): sportello dell'airbag del passeggero nelle foto da y -446 a -222, su 610-700, sopra il cassetto (`FINESTRA_CASSETTO`, ora 490-606). Bocchette laterali a 538 mm dal centro.
+- **Consolle** (`CONSOLLE`): tre facce verticali a z 725, 733 e 745.
+- **Mobiletto**: torretta tra z 760 e 921, vaschetta con la presa P50 davanti, z 590-775. Sempre da `blender/mobiletto_comune.py`.
+- **Chat 2**: i pezzi della plancia (gruppo 11) si possono vestire. Quelli gia' vestiti hanno i campi rifatti.
 
 Trovato (posizioni nelle coordinate dell'auto, z = indietro dall'asse anteriore):
 

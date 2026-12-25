@@ -21,10 +21,10 @@ const MOSSE := {
 	"quadro_tolto": [["cornice_quadro", DIETRO * 200, 0.0, 0.5], ["quadro_strumenti", DIETRO * 220, 0.5, 1.0]],
 	"cassetto_tolto": [["cassetto_plancia", DIETRO * 260, 0.0, 1.0]],
 	"bocchette_tolte": [["bocchetta_plancia", DIETRO * 160, 0.0, 1.0]],
-	"vano_tolto": [["vano_plancia", SU * 160, 0.0, 1.0]],
+	"vano_tolto": [["vano_plancia", DIETRO * 160, 0.0, 1.0]],
 	"comandi_tolti": [["comandi_riscaldatore", DIETRO * 220, 0.0, 1.0], ["cavi_riscaldatore", DIETRO * 220, 0.0, 1.0], ["interruttore_alzacristallo", DIETRO * 160, 0.0, 1.0], ["pulsantiera_plancia", DIETRO * 160, 0.0, 1.0]],
-	"plancia_tolta": [["vite_plancia cielo", "vite", 0.0, 0.35], ["vite_plancia fianco", "vite", 0.0, 0.35], ["rivestimento_plancia", SU * 60 + DIETRO * 420, 0.35, 1.0]],
-	"condotti_tolti": [["condotto_laterale destro", DX * 14, 0.0, 0.15], ["condotto_laterale destro", DIETRO * 260, 0.15, 0.5], ["condotto_laterale sinistro", -DX * 14, 0.0, 0.15], ["condotto_laterale sinistro", DIETRO * 260, 0.15, 0.5],
+	"plancia_tolta": [["vite_plancia cielo", "vite", 0.0, 0.35], ["vite_plancia fianco", "vite", 0.0, 0.35], ["rivestimento_plancia", SU * 60 + DIETRO * 45, 0.35, 0.55], ["rivestimento_plancia", DIETRO * 375, 0.55, 1.0]],
+	"condotti_tolti": [["condotto_laterale destro", DX * 14, 0.0, 0.15], ["condotto_laterale destro", DIETRO * 260, 0.15, 0.5], ["condotto_laterale sinistro", SU * 45 - DX * 14, 0.0, 0.15], ["condotto_laterale sinistro", DIETRO * 260, 0.15, 0.5],
 		["condotto_centrale", DIETRO * 260, 0.4, 0.8], ["condotto_piedi", DIETRO * 60 + DX * 240, 0.4, 0.8], ["condotto_parabrezza", SU * 220, 0.6, 1.0]],
 	"piantone_calato": [["dado_piantone", "vite", 0.0, 0.3], ["vite_traversa_plancia piantone", "vite", 0.1, 0.4], ["blocchetto_accensione", -SU * 260, 0.4, 1.0], ["piantone_sterzo", -SU * 260, 0.4, 1.0]],
 	"body_tolto": [["vite_plancia body", "vite", 0.0, 0.4], ["body_computer", DIETRO * 220, 0.4, 0.8], ["presa_diagnosi", DIETRO * 220, 0.4, 0.8], ["cablaggio_plancia", -SU * 200, 0.4, 1.0], ["cablaggio_porte", -SU * 200, 0.4, 1.0]],
@@ -46,8 +46,8 @@ const PASSI := [
 	["Togli il quadro", "quadro_tolto", 1.0, "Prima la cornice, a scatto, poi il quadro. Il connettore ha una leva: non tirare i fili."],
 	["Togli il cassetto", "cassetto_tolto", 1.0, "Intero. Qui sono sparite anche le viti che lo tengono: contale tu."],
 	["Togli le bocchette", "bocchette_tolte", 1.0, "Spatola di plastica e nastro sulla plancia: il cacciavite lascia il segno."],
-	["Togli il vano centrale", "vano_tolto", 1.0, "Si solleva. In questo modello copre due viti. Il manuale toglie poi radio, pulsanti e mostrina del cambio."],
-	["Togli i comandi", "comandi_tolti", 1.0, "Sgancia i tre cavi e la spina H80 della ventola. Fotografa prima quale cavo va dove. Ai lati gli interruttori dei vetri, sopra la mostrina dei pulsanti: escono a scatto, prima la cornicetta."],
+	["Togli il vano centrale", "vano_tolto", 1.0, "In cima alla consolle: portadocumenti sopra, vano della radio DIN sotto. Il manuale sfila prima la radio (due linguette e le spine), poi svita il vano. Dietro, in questo modello, ci sono due viti della plancia."],
+	["Togli i comandi", "comandi_tolti", 1.0, "Sgancia i tre cavi e la spina H80 della ventola. Fotografa prima quale cavo va dove. Sotto gli interruttori dei vetri, sopra la mostrina dei pulsanti, tra le due bocchette: escono a scatto, prima la cornicetta."],
 	["Togli la plancia", "plancia_tolta", 1.0, "Quattro viti in questo modello, due nei fianchi: si vedono a porte aperte. In due, verso di te. Se non viene c'è ancora una vite o una spina: NON forzare."],
 	["Togli i condotti", "condotti_tolti", 1.0, "Si sfilano senza attrezzi. Segna destra e sinistra e guarda dentro: foglie, monete, penne."],
 	["Cala il piantone", "piantone_calato", 1.0, "Dadi davanti e viti dietro, dice il manuale: qui due e due. Appoggialo sul pavimento, senza tirare i cavi. La sua vite in basso sull'albero può restare."],
@@ -59,19 +59,19 @@ const PASSI := [
 	["Rimetti i condotti", "condotti_tolti", 0.0, "Parabrezza, piedi, centrale, poi i rami laterali: devono infilarsi. Un condotto sfilato adesso vuol dire rismontare tutto."],
 	["Rimetti la plancia", "plancia_tolta", 0.0, "Prima di stringere tira fuori ogni spina dalla sua finestra: quadro, comandi, interruttori. Contale."],
 	["Rimetti i comandi", "comandi_tolti", 0.0, "Aggancia i tre cavi e prova: caldo, freddo, parabrezza, piedi. Meglio scoprirlo adesso."],
-	["Rimetti il vano", "vano_tolto", 0.0, "Prima le due viti in alto."],
+	["Rimetti il vano", "vano_tolto", 0.0, "Prima le due viti dietro, poi le spine della radio verso di te, poi il vano."],
 	["Rimetti le bocchette", "bocchette_tolte", 0.0, "Entrano a scatto. Accendi la ventola e senti l'aria da tutte e quattro."],
 	["Rimetti il cassetto", "cassetto_tolto", 0.0, "Deve aprirsi senza grattare."],
 	["Rimetti il quadro", "quadro_tolto", 0.0, "Connettore a fondo, poi la cornice."],
 	["Rimetti il volante", "volante_tolto", 0.0, "Ruote dritte e razze dritte. Batteria per ultima, con NESSUNO seduto davanti. Poi il controllo airbag con lo strumento, come chiede il manuale."],
 ]
 ## Dove guarda la camera: punto (m), distanza, rotazione.
-const GUIDA := [Vector3(-0.68, -0.98, 0.55), 1.25, Vector2(-0.35, 0.25)]
-const CENTRO := [Vector3(-0.68, -0.68, 0.55), 1.15, Vector2(-0.3, 0.2)]
-const PASSEGGERO := [Vector3(-0.62, -0.28, 0.55), 1.2, Vector2(0.35, 0.2)]
+const GUIDA := [Vector3(-0.68, -0.98, 0.65), 1.25, Vector2(-0.35, 0.25)]
+const CENTRO := [Vector3(-0.66, -0.68, 0.7), 1.15, Vector2(-0.3, 0.2)]
+const PASSEGGERO := [Vector3(-0.6, -0.28, 0.65), 1.2, Vector2(0.35, 0.2)]
 const TUTTA := [Vector3(-0.68, -0.68, 0.5), 2.3, Vector2(-0.45, 0.3)]
 const SGUARDI := {
-	"cassetto_aperto": PASSEGGERO, "cassetto_tolto": PASSEGGERO, "volante_tolto": GUIDA, "quadro_tolto": GUIDA, "vano_tolto": [Vector3(-0.8, -0.68, 0.52), 1.1, Vector2(-0.3, 0.6)], "comandi_tolti": CENTRO, "bocchette_girate": CENTRO,
+	"cassetto_aperto": PASSEGGERO, "cassetto_tolto": PASSEGGERO, "volante_tolto": GUIDA, "quadro_tolto": GUIDA, "vano_tolto": [Vector3(-0.75, -0.68, 0.72), 1.0, Vector2(-0.4, 0.25)], "comandi_tolti": CENTRO, "bocchette_girate": CENTRO,
 	"bocchette_tolte": TUTTA, "plancia_tolta": TUTTA, "condotti_tolti": TUTTA, "traversa_tolta": TUTTA,
 	"piantone_calato": [Vector3(-0.6, -0.98, 0.55), 1.4, Vector2(-0.9, 0.15)], "body_tolto": [Vector3(-0.5, -1.2, 0.42), 1.3, Vector2(-0.6, 0.2)],
 }

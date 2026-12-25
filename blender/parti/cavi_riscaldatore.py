@@ -14,9 +14,9 @@ def crea(variante="buoni"):
     z = PANNELLO[4] - 30
     y = Y_LEVE[0] - 4.0
     strade = {
-        "miscela": ([A(SU_MANOPOLE, MANOPOLE["manopola_temperatura"] - 8, z), A(SU_MANOPOLE + 4, -752, z - 6), A(582, y - 3, 520), A(582, y, PERNO_M[1] + 24)], ((0.10, 0.40, 0.75), 0.0, 0.5)),
-        "direzione": ([A(SU_MANOPOLE, MANOPOLE["manopola_aria"] - 8, z), A(SU_MANOPOLE + 24, -640, z + 2), A(610, -752, z + 8), A(664, y, z + 12), A(664, y, PERNO_ALTO[1] + 24)], ((0.80, 0.62, 0.10), 0.0, 0.5)),
-        "ricircolo": ([A(CURSORE[0], CURSORE[1], z + 6), A(CURSORE[0], CURSORE[1] + 12, z + 16), A(606, -640, z + 16), A(610, -545, z + 14), A(700, -545, 562), A(714, -540, 470), A(696, CHIOCCIOLA[1] + 12, 392), A(696, CHIOCCIOLA[1] + 12, PERNO_R[1] + 22)], ((0.12, 0.50, 0.22), 0.0, 0.5)),
+        "miscela": ([A(SU_MANOPOLE, MANOPOLE["manopola_temperatura"] - 8, z), A(SU_MANOPOLE + 4, -752, z - 6), A(560, -752, 600), A(582, y - 3, 520), A(582, y, PERNO_M[1] + 24)], ((0.10, 0.40, 0.75), 0.0, 0.5)),
+        "direzione": ([A(SU_MANOPOLE, MANOPOLE["manopola_aria"] - 8, z), A(560, -645, 690), A(576, -752, 604), A(610, -752, 578), A(664, y, 582), A(664, y, PERNO_ALTO[1] + 24)], ((0.80, 0.62, 0.10), 0.0, 0.5)),
+        "ricircolo": ([A(CURSORE[0], CURSORE[1], z + 6), A(CURSORE[0], CURSORE[1] + 12, z - 4), A(578, -600, 600), A(600, -552, 578), A(640, -540, 578), A(700, -540, 562), A(714, -540, 470), A(696, CHIOCCIOLA[1] + 12, 392), A(696, CHIOCCIOLA[1] + 12, PERNO_R[1] + 22)], ((0.12, 0.50, 0.22), 0.0, 0.5)),
     }
     voci = []
     for k, (n, (p, colore)) in enumerate(strade.items()):
