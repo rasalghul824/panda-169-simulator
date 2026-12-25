@@ -287,6 +287,16 @@ Scheda unica: `docs/parti/diagnosi.md`. Compressione, codici P e posto della pre
 
 Scheda: `docs/parti/portellone.md` (insieme al portellone).
 
+## Gruppo 23: attrezzi e modalita' Lavora
+
+| Componente | Stato |
+|---|---|
+| Cassetta: 145 voci (bussole, cricchetti, avvitatore, dinamometriche, chiavi, inserti, speciali) | Fatto: `attrezzi.json`, un GLB, vista "Attrezzi" |
+| Modalita' "Lavora" in tutte le viste con passi | Fatto: viti una per una, coppia e gradi, errori, collaudo |
+| Prova automatica | Fatto: ogni vista smontata e rimontata con gli attrezzi, `solo_lavoro.gd` |
+
+Scheda: `docs/parti/attrezzi.md`. Forza delle leve, rottura e coppie usuali sono stimate. Da fare: lavori su commissione (cliente, soldi, tempo) che uniscono Diagnosi e Lavora, salvataggio, zampa di gallina, morsetti e raccordi della pompa freni come viti vere.
+
 **Prossimo**: pannello, cerniere e guarnizione del portellone, luci targa e terzo stop; poi retronebbia (E2031).
 
 ## Lato

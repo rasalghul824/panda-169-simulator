@@ -701,6 +701,7 @@ var _ambiente_grigio: Environment
 var sinistra := false  ## Mostra il lato sinistro: stesso gruppo, specchiato.
 var lavoro: Lavoro  ## I passi fatti con gli attrezzi, vite per vite.
 var attrezzi: Button
+var _tira := false  ## Il dito sta tirando la leva: la camera non si muove.
 var _premuto := Vector2.INF  ## Dove e' cominciato il tocco: se non si sposta e' un tocco, non un trascinamento.
 
 @onready var perno: Node3D = $Perno
@@ -1233,6 +1234,7 @@ func _unhandled_input(evento: InputEvent) -> void:
 	if evento is InputEventMouseButton and evento.button_index == MOUSE_BUTTON_LEFT:
 		if evento.pressed:
 			_premuto = evento.position
+			_tira = lavoro.vicino_alla_leva(evento.position)
 		elif _premuto.distance_to(evento.position) < 12.0:
 			if contenuto is Cassetta:
 				esito.text = contenuto.tocca(camera, evento.position)
@@ -1240,7 +1242,8 @@ func _unhandled_input(evento: InputEvent) -> void:
 				lavoro.tocca(evento.position)
 		return
 	if evento is InputEventMouseMotion and evento.button_mask & MOUSE_BUTTON_MASK_LEFT:
-		if lavoro.trascina(evento.position - evento.relative, evento.position):
+		if _tira:  # fino a dito alzato e' della leva, anche se intanto la vite e' uscita
+			lavoro.trascina(evento.position - evento.relative, evento.position)
 			return
 		rotazione += Vector2(-evento.relative.x, evento.relative.y) * 0.008
 	elif evento is InputEventMouseButton and evento.button_index == MOUSE_BUTTON_WHEEL_UP:

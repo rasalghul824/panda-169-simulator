@@ -39,7 +39,7 @@ Vista **Insieme > Attrezzi**: carrello a cinque cassetti, pannello, cric e gru. 
 
 ## Prove
 
-`pytest tests/test_attrezzi.py` (modelli e misure) e `solo_lavoro.gd` (un minuto): un giocatore automatico smonta e rimonta OGNI vista vite per vite e il collaudo deve dire "a posto". Una vista sola: `-- motore`.
+`pytest tests/test_attrezzi.py` (modelli e misure) e `solo_lavoro.gd` (un minuto): un giocatore automatico smonta e rimonta OGNI vista vite per vite e il collaudo deve dire "a posto". `prova_tocco.gd`: dita vere sui pulsanti e sulle viti. Una vista sola: `-- motore`.
 
 Foto: `--lavora`, poi `--salta=N`, `--prendi=cricchetto_38,bussola_38_13,altra:chiave_15`, `--vite=N`, `--tieni=N`, `--ripeti`, `--nm=24`, `--cassetta=0..6`, `--indizio`, `--collaudo`. `--lavora` riparte dal primo passo: va messo prima di `--salta`.
 

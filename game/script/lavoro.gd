@@ -1045,6 +1045,11 @@ func agganciata() -> bool:
 	return _agganciata >= 0
 
 
+## A mano, vicino alla vite si tira la leva; piu' in la' si gira la camera.
+func vicino_alla_leva(punto: Vector2) -> bool:
+	return _agganciata >= 0 and _schermo(viti[_agganciata]).distance_to(punto) < 260.0
+
+
 ## Trascinamento da un punto all'altro dello schermo. Vero se lo usa la leva (e non la camera).
 func trascina(da: Vector2, a: Vector2) -> bool:
 	if _agganciata < 0 or occupato:
