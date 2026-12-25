@@ -1,0 +1,109 @@
+"""Per ogni pezzo scrive un piccolo volume che dice quanto e' pieno lo spazio attorno a ogni punto.
+
+Sulla superficie piana vale 0,5; negli angoli interni di piu' (li' si fermano polvere, grasso e ruggine), sugli spigoli
+di meno (li' la vernice si consuma e lo spigolo va smussato). Legge i GLB esportati e non li modifica.
+R = raggio piccolo (smussi, spigoli), G = raggio grande (cavita').
+Uso: python3 strumenti/campi.py [id ...]   Da rilanciare quando cambia la forma di un pezzo.
+"""
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+import cv2
+import numpy as np
+import trimesh
+from scipy.ndimage import gaussian_filter
+
+GAME = Path(__file__).resolve().parent.parent / "game"
+DEST = GAME / "materiali" / "campi"
+# id: (passo mm, raggio piccolo mm, raggio grande mm)
+PEZZI = {
+    "disco_freno_ant": (1.4, 1.4, 5.0), "pastiglia_freno_ant": (0.7, 0.6, 3.0), "pinza_freno_ant": (0.9, 1.0, 5.0),
+    "supporto_pinza_ant": (0.9, 1.0, 5.0), "pistoncino_freno_ant": (0.6, 0.6, 3.0), "perno_guida_pinza_ant": (0.4, 0.4, 1.8),
+    "vite_supporto_ant": (0.35, 0.35, 1.6), "perno_inferiore_pinza_ant": (0.35, 0.35, 1.6), "mozzo_ant": (1.0, 0.8, 4.0),
+    "cuscinetto_ruota_ant": (0.7, 0.6, 2.5), "vite_spina_disco_ant": (0.35, 0.35, 1.6), "vite_disco_ant": (0.3, 0.3, 1.4),
+    "cerchio_ant": (2.0, 1.8, 7.0), "pneumatico_ant": (2.8, 2.4, 6.0), "bullone_ruota": (0.4, 0.4, 2.0),
+}
+IMPORT = """[remap]
+
+importer="3d_texture"
+type="CompressedTexture3D"
+
+[params]
+
+compress/mode=0
+compress/channel_pack=1
+mipmaps/generate=false
+slices/horizontal={0}
+slices/vertical={1}
+"""
+
+
+def pieno(m, passo, bordo):
+    """Griglia (z, y, x) dello spazio pieno. Si contano le facce attraversate salendo lungo y, col loro verso."""
+    lo = m.bounds[0] - bordo
+    n = np.ceil((m.bounds[1] + bordo - lo) / passo).astype(int)
+    dif = np.zeros((n[2], n[1] + 1, n[0]), np.int32)
+    t = (m.triangles - lo) / passo - 0.5 + np.array([0.00137, 0, 0.00211])  # mai una linea di griglia esattamente su uno spigolo
+    a, b, c = t[:, 0], t[:, 1], t[:, 2]
+    area = (b[:, 0] - a[:, 0]) * (c[:, 2] - a[:, 2]) - (c[:, 0] - a[:, 0]) * (b[:, 2] - a[:, 2])
+    for i in np.flatnonzero(np.abs(area) > 1e-12):
+        q = t[i]
+        x = np.arange(max(int(np.ceil(q[:, 0].min())), 0), min(int(np.floor(q[:, 0].max())), n[0] - 1) + 1)
+        z = np.arange(max(int(np.ceil(q[:, 2].min())), 0), min(int(np.floor(q[:, 2].max())), n[2] - 1) + 1)
+        if not len(x) or not len(z):
+            continue
+        gx, gz = np.meshgrid(x, z)
+        u = ((gx - q[0, 0]) * (q[2, 2] - q[0, 2]) - (q[2, 0] - q[0, 0]) * (gz - q[0, 2])) / area[i]
+        v = ((q[1, 0] - q[0, 0]) * (gz - q[0, 2]) - (gx - q[0, 0]) * (q[1, 2] - q[0, 2])) / area[i]
+        s = (u >= 0) & (v >= 0) & (u + v <= 1)
+        y = q[0, 1] + u[s] * (q[1, 1] - q[0, 1]) + v[s] * (q[2, 1] - q[0, 1])
+        k = np.clip(np.ceil(y).astype(int), 0, n[1])
+        np.add.at(dif, (gz[s], k, gx[s]), 1 if area[i] > 0 else -1)
+    somma = np.cumsum(dif, 1)[:, :-1]
+    if abs(somma.min()) > somma.max():
+        somma = -somma
+    return (somma > 0).astype(np.float32), lo, n
+
+
+def campo(percorso, passo, piccolo, grande):
+    s = trimesh.load(percorso, force="mesh")
+    s.apply_scale(1000)
+    v, lo, n = pieno(s, passo, 2.2 * passo)
+    f = [np.clip(gaussian_filter(v, r / passo) * 255, 0, 255).astype(np.uint8) for r in (piccolo, grande)]
+    volume = v.sum() * passo ** 3
+    if abs(volume / abs(s.volume) - 1) > 0.12:
+        print(f"  attenzione {percorso.name}: volume {volume:.0f} contro {abs(s.volume):.0f}")
+    return f, lo, n
+
+
+def main(scelti):
+    DEST.mkdir(parents=True, exist_ok=True)
+    indice = json.loads((DEST / "indice.json").read_text()) if (DEST / "indice.json").exists() else {}
+    visti = {}
+    for pezzo in scelti or PEZZI:
+        passo, piccolo, grande = PEZZI[pezzo]
+        varianti = json.loads((GAME / "dati/parti" / f"{pezzo}.json").read_text(encoding="utf-8"))["varianti"]
+        for nome, dati in varianti.items():
+            (r, g), lo, n = campo(GAME / dati["modello"].removeprefix("res://"), passo, piccolo, grande)
+            firma = hashlib.md5(r.tobytes() + g.tobytes()).hexdigest()
+            stelo = f"{pezzo}_{nome}"
+            if firma not in visti:  # cambiano solo i materiali: basta un volume
+                visti[firma] = stelo
+                col = int(np.ceil(np.sqrt(n[2] * n[1] / n[0])))
+                rig = int(np.ceil(n[2] / col))
+                foglio = np.zeros((rig * n[1], col * n[0], 3), np.uint8)
+                for k in range(n[2]):
+                    y, x = k // col * n[1], k % col * n[0]
+                    foglio[y:y + n[1], x:x + n[0], 2], foglio[y:y + n[1], x:x + n[0], 1] = r[k], g[k]
+                cv2.imwrite(str(DEST / f"{stelo}.png"), foglio)
+                (DEST / f"{stelo}.png.import").write_text(IMPORT.format(col, rig))
+                indice_col = [col, rig]
+            indice[stelo] = {"file": visti[firma], "min_mm": [round(float(c), 4) for c in lo], "lati_mm": [round(float(c) * passo, 4) for c in (n[0], n[1], indice_col[0] * indice_col[1])], "passo_mm": passo, "raggio_mm": piccolo}
+            print("creato", stelo, "->", visti[firma], n)
+    (DEST / "indice.json").write_text(json.dumps(indice, indent=1))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
