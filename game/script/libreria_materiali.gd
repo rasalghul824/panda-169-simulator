@@ -411,6 +411,8 @@ const PEZZI := {
 	"freccia_laterale": {"lente": ["plastica", {"tinta": Color(0.92, 0.66, 0.36), "opaco": 0.45, "rilievo": 0.0, "ruvido_min": 0.06, "ruvido_max": 0.14}, {"tinta": Color(0.76, 0.52, 0.26), "opaco": 0.58, "rilievo": 0.1, "ruvido_min": 0.2, "ruvido_max": 0.45, "polvere": 0.3}], "corpo": ["plastica", GRIGIA, V_VANO_PLASTICA]},
 	"terzo_stop": {"scatola": ["plastica", GOFFRATA, V_GOFFRATA], "lente": ["plastica", LENTE_ROSSA, V_LENTE_ROSSA]},
 	"luce_targa": {"corpo": ["plastica", GRIGIA, V_PLASTICA], "lente": ["plastica", VETRO, {"tinta": Color(0.70, 0.66, 0.54), "opaco": 0.42, "rilievo": 0.1, "ruvido_min": 0.2, "ruvido_max": 0.5, "polvere": 0.35, "smusso": 0.0}]},
+	"plafoniera_ant": {"corpo": ["plastica", GRIGIA, V_DENTRO], "lente": ["plastica", VETRO, {"tinta": Color(0.70, 0.66, 0.54), "opaco": 0.42, "rilievo": 0.1, "ruvido_min": 0.2, "ruvido_max": 0.5, "polvere": 0.35, "smusso": 0.0}]},
+	"plafoniera_bagagliaio": {"corpo": ["plastica", GRIGIA, V_PLASTICA], "lente": ["plastica", VETRO, {"tinta": Color(0.70, 0.66, 0.54), "opaco": 0.42, "rilievo": 0.1, "ruvido_min": 0.2, "ruvido_max": 0.5, "polvere": 0.35, "smusso": 0.0}]},
 	# Lampade: bruciata = filamento evaporato, vetro annerito
 	"lampada_h4": {"base": ["zincato", {}, {"polvere": 0.2}], "lame": ["bronzo", {"tinta": Color(0.92, 0.72, 0.34)}, {"polvere": 0.2}], "vetro": ["plastica", VETRO, V_AMPOLLA]},
 	"lampada_p21w": {"base": ["bronzo", {"tinta": Color(0.92, 0.72, 0.34)}, {"ruvido_max": 0.7}], "vetro": ["plastica", VETRO, V_AMPOLLA]},

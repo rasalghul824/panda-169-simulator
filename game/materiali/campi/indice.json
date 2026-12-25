@@ -8053,5 +8053,65 @@
   ],
   "passo_mm": 0.53,
   "raggio_mm": 0.53
+ },
+ "plafoniera_ant_buona": {
+  "file": "plafoniera_ant_buona",
+  "min_mm": [
+   -1283.1282,
+   -728.376,
+   1006.965
+  ],
+  "lati_mm": [
+   42.12,
+   101.52,
+   70.2
+  ],
+  "passo_mm": 1.08,
+  "raggio_mm": 1.08
+ },
+ "plafoniera_ant_rotta": {
+  "file": "plafoniera_ant_rotta",
+  "min_mm": [
+   -1283.1282,
+   -728.376,
+   1006.965
+  ],
+  "lati_mm": [
+   42.12,
+   101.52,
+   70.2
+  ],
+  "passo_mm": 1.08,
+  "raggio_mm": 1.08
+ },
+ "plafoniera_bagagliaio_buona": {
+  "file": "plafoniera_bagagliaio_buona",
+  "min_mm": [
+   -679.518,
+   -1383.496,
+   2435.5981
+  ],
+  "lati_mm": [
+   39.33,
+   25.53,
+   68.31
+  ],
+  "passo_mm": 0.69,
+  "raggio_mm": 0.69
+ },
+ "plafoniera_bagagliaio_ossidata": {
+  "file": "plafoniera_bagagliaio_buona",
+  "min_mm": [
+   -679.518,
+   -1383.496,
+   2435.5981
+  ],
+  "lati_mm": [
+   39.33,
+   25.53,
+   68.31
+  ],
+  "passo_mm": 0.69,
+  "raggio_mm": 0.69
  }
 }

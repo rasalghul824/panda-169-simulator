@@ -61,7 +61,7 @@ Elenco dei pezzi che mancano: `python3 strumenti/grafica_mancante.py 2`.
 - **Ogni `material_overlay` passa da `LibreriaMateriali.strato`**, che lo gonfia di 0,3 mm: senza, in OpenGL il colore esce a macchie.
 - **Vetri e lenti**: `VETRO`, `LENTE_ROSSA`, `AMBRA` e le versioni vecchie; parabole `PARABOLA`; ampolle bruciate `V_AMPOLLA`.
 - **Colore dell'auto**: `VERNICE_AUTO`, un posto solo. E' da confermare con le foto, la usa gia' la maniglia del portellone.
-- Diversi pezzi dei gruppi 7 e 10 sono gia' vestiti perche' si vedono in "Elettrico": pompa benzina, valvola vapori, inerziale, serrature, alzacristalli, motorino e cavi del portellone, luci targa, terzo stop, fendinebbia.
+- Diversi pezzi dei gruppi 7 e 10 sono gia' vestiti perche' si vedono in "Elettrico": pompa benzina, valvola vapori, inerziale, serrature, alzacristalli, motorino e cavi del portellone, luci targa, terzo stop, fendinebbia, plafoniera e luce del bagagliaio.
 - Le varianti che non cominciano come in `FRESCHE` contano come vecchie.
 - `Parte.separa` conserva l'etichetta `pezzo`, quindi anche i pezzi che si muovono a parti si vestono da soli.
 - **Pezzi che si piegano** (ossa o forme chiave): `a_riposo` salva punto e normale di partenza in CUSTOM0 e CUSTOM1, cosi' la grana non scivola. E' automatico.
