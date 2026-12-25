@@ -9,10 +9,14 @@ const VELOCE := 13.0       ## ms: meno di cosi' si risale.
 const MINIMO := 0.5
 const RIGHE := 900.0       ## Righe da cui si parte: su uno schermo piu' fitto non si vede la differenza.
 const FORME := 2.5         ## px di errore ammesso nelle forme semplificate.
+const SVEGLIO := 3.0       ## s: dopo un tocco o una vista nuova si ridisegna sempre, cosi' luci e riflessi finiscono di arrivare. Poi solo se cambia qualcosa.
 const TEXTURE := 400       ## MB: oltre, si dimenticano i materiali delle altre viste.
 
 var attive := false
 var finezza := 1.0
+var visore: Node3D
+var _sveglio := SVEGLIO
+var _vista := 0
 var _somma := 0.0
 var _conto := 0
 var _buoni := 0
@@ -25,9 +29,9 @@ static func servono() -> bool:
 func _ready() -> void:
 	attive = servono()
 	set_process(attive)
+	set_process_input(attive)
 	if not attive:
 		return
-	OS.low_processor_usage_mode = true
 	OS.low_processor_usage_mode_sleep_usec = 4000
 	Engine.max_fps = 60
 	var v := get_viewport()
@@ -36,11 +40,19 @@ func _ready() -> void:
 	finezza = clampf(snappedf(RIGHE / maxf(get_window().size.y, 1.0), 0.05), MINIMO, 1.0)
 
 
+func _input(_evento: InputEvent) -> void:
+	_sveglio = SVEGLIO
+
+
 func _process(delta: float) -> void:
 	var v := get_viewport()
+	var ora: int = visore.contenuto.get_instance_id() if visore and is_instance_valid(visore.contenuto) else 0
+	_sveglio = SVEGLIO if ora != _vista else maxf(0.0, _sveglio - delta)
+	_vista = ora
+	OS.low_processor_usage_mode = _sveglio <= 0.0
 	if not is_equal_approx(v.scaling_3d_scale, finezza):  # il Visore la rimette a 1 a ogni vista
 		v.scaling_3d_scale = finezza
-	if v.disable_3d:
+	if v.disable_3d or _sveglio <= 0.0:
 		return
 	var ms := RenderingServer.viewport_get_measured_render_time_gpu(v.get_viewport_rid())
 	if ms <= 0.0:

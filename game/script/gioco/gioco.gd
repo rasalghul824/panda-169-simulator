@@ -27,6 +27,7 @@ func _ready() -> void:
 	pagine = PagineGioco.new()
 	pagine.gioco = self
 	add_child(pagine)
+	prestazioni.visore = visore
 	add_child(prestazioni)
 	_torna = visore._pulsante("Menu")
 	_torna.toggle_mode = false
