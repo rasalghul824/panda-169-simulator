@@ -14,7 +14,7 @@ Stato: stile approvato dall'utente. Dal 25 dicembre 2026 si estende a tutti i pe
 | 6 | Raffreddamento, aria e riscaldamento | 42 | Raffredd., Aria | alette, plastica nera goffrata, carta, liquido | **Fatto** |
 | 7 | Benzina e scarico | 30 | Benzina, Scarico | ruggine a caldo, lamiera alluminata, benzina | Da fare |
 | 8 | Impianto elettrico | 46 | Elettrico | plastica colorata, rame, vetro dei fari, guaine | **Fatto** |
-| 9 | Scocca e cellula | 18 | Scocca, Cellula | vernice dell'auto, sigillante, antirombo | Da fare |
+| 9 | Scocca e cellula | 18 | Scocca, Cellula | vernice dell'auto, sigillante, antirombo | **Fatto** (le due viste si accendono quando sono vestiti anche i pezzi attorno, gruppi 7, 10 e 11) |
 | 10 | Carrozzeria, porte e vetri | 68 | Carrozz., Porte, Portell. | vernice metallizzata, vetro, specchio. Prima servono le foto dell'auto | Da fare |
 | 11 | Plancia e interni | 30 | Plancia, Interni | plastica goffrata, tessuto, feltro | Da fare |
 | 12 | Attrezzi e cassetta (`attrezzi.glb`) | 145 | Attrezzi, Lavora | cromo-vanadio, acciaio brunito, impugnature. Non sono in `dati/parti`: vanno contati a mano | Da fare |
@@ -29,6 +29,7 @@ Elenco dei pezzi che mancano: `python3 strumenti/grafica_mancante.py 2`.
 ![Gruppo 5, a sinistra da nuovo, a destra da usato](img/realistica_gruppo5.jpg)
 ![Gruppo 6: nuovo, usato, in trasparenza](img/realistica_gruppo6.jpg)
 ![Gruppo 8: vano motore, circuiti, faro nuovo e opaco](img/realistica_gruppo8.jpg)
+![Gruppo 9: fiancata nuova e arrugginita, pianale e paratia marci, supporto della batteria](img/realistica_gruppo9.jpg)
 
 ## Come e' fatta
 
@@ -61,6 +62,9 @@ Elenco dei pezzi che mancano: `python3 strumenti/grafica_mancante.py 2`.
 - **Ogni `material_overlay` passa da `LibreriaMateriali.strato`**, che lo gonfia di 0,3 mm: senza, in OpenGL il colore esce a macchie.
 - **Vetri e lenti**: `VETRO`, `LENTE_ROSSA`, `AMBRA` e le versioni vecchie; parabole `PARABOLA`; ampolle bruciate `V_AMPOLLA`.
 - **Colore dell'auto**: `VERNICE_AUTO`, un posto solo. E' da confermare con le foto, la usa gia' la maniglia del portellone.
+- **Shader della carrozzeria** (`superficie_carrozzeria`): si sceglie da solo se la ricetta ha una delle voci in `CARROZZERIA`. `lacca` trasparente lucido, `scaglie` metallizzato, `sigillante` mastice negli angoli, `antirombo` sulle facce che guardano la strada, `schizzi` e `ruggine_bassa` fango e ruggine dal basso (`schizzi_da`, `schizzi_a`: mm lungo +X, il basso dell'auto), `uniforme` toglie le nuvole della texture, `ha_figura` usa il disegno del GLB (targhe).
+- **Lamiere sottili e grandi**: il campo normale non le vede. Metterle in `GUSCI` di `campi.py`: il campo tiene il verso della piega, e le due facce si leggono dalla normale. Per i pannelli grandi alzare anche `chiazza_mm`.
+- **Vernice lucida e lampade**: nei gruppi in `VERNICIATE` (visore.gd) le tre lampade non si specchiano, altrimenti lasciano un disco bianco. I pezzi singoli grandi allontanano le luci da soli.
 - Diversi pezzi dei gruppi 7 e 10 sono gia' vestiti perche' si vedono in "Elettrico": pompa benzina, valvola vapori, inerziale, serrature, alzacristalli, motorino e cavi del portellone, luci targa, terzo stop, fendinebbia, plafoniera e luce del bagagliaio.
 - Le varianti che non cominciano come in `FRESCHE` contano come vecchie.
 - `Parte.separa` conserva l'etichetta `pezzo`, quindi anche i pezzi che si muovono a parti si vestono da soli.

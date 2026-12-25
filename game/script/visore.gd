@@ -691,6 +691,8 @@ const AUTO := {
 	"plancia": ["Plancia", "Rivestimento, bocchette, condotti dell'aria e la traversa d'acciaio che regge tutto.\n\nPezzi e ordine dei lavori dal manuale Fiat, uscite dell'aria dal libretto.\n\nTutte le forme e il numero delle viti sono stimati. Mancano radio e airbag."],
 	"aria": ["Aria e riscaldamento", "Trascina il cursore: è la manopola della temperatura.\n\nLa plancia ha la sua vista. In trasparenza gli sportelli sono segnati in ocra: quelli veri sono neri.\n\nFiltro e radiatore di catalogo; sagome stimate."],
 }
+## Viste e gruppi con la vernice lucida dell'auto.
+const VERNICIATE := ["cellula", "carrozzeria", "porte", "interni"]
 ## Con la ruota montata, o con il duomo in vista, la camera arretra.
 const LONTANO := 1.95
 const LONTANO_ASSALE := 1.2
@@ -718,6 +720,7 @@ var _ambiente_grigio: Environment
 var sinistra := false  ## Mostra il lato sinistro: stesso gruppo, specchiato.
 var lavoro: Lavoro  ## I passi fatti con gli attrezzi, vite per vite.
 var attrezzi: Button
+var _mezza_altezza := 0.0  ## m: del pezzo singolo mostrato, perche' una fiancata non entri nel pavimento.
 var _tira := false  ## Il dito sta tirando la leva: la camera non si muove.
 var _premuto := Vector2.INF  ## Dove e' cominciato il tocco: se non si sposta e' un tocco, non un trascinamento.
 
@@ -839,7 +842,8 @@ func _ambienta() -> void:
 		LibreriaMateriali.vesti(contenuto, officina.leggera, vista in LibreriaMateriali.VISTE and variante == "usurati")
 		if contenuto.has_method("rivestito"):
 			contenuto.rivestito()
-		officina.allarga({"sterzo": 1.7, "impianto_freni": 2.6, "raffreddamento": 1.3, "aria": 1.4, "impianto_elettrico": 2.3}.get(vista, 1.0))
+		officina.allarga({"sterzo": 1.7, "impianto_freni": 2.6, "raffreddamento": 1.3, "aria": 1.4, "impianto_elettrico": 2.3, "scocca": 2.4, "cellula": 2.7}.get(vista, 1.0 if vista in AUTO else clampf(PEZZI[vista][1] / 1.25, 1.0, 2.6)))
+		officina.specchia(0.0 if vista in VERNICIATE or parte and parte.dati.gruppo in VERNICIATE else 1.0)
 		officina.posa(_suolo())
 		for n: MeshInstance3D in contenuto.find_children("Terra", "MeshInstance3D", true, false):
 			n.layers = 0  # al suo posto c'e' il pavimento dell'officina
@@ -857,11 +861,11 @@ func _suolo() -> float:
 		return (contenuto.transform * Vector3(contenuto.suolo(), 0, 0)).y
 	if contenuto is Cambio:
 		return (contenuto.transform * Vector3(contenuto.suolo(), 0, 0)).y
-	if vista in ["raffreddamento", "aria", "impianto_elettrico"]:  # gomme a terra
+	if vista in ["raffreddamento", "aria", "impianto_elettrico", "scocca", "cellula"]:  # gomme a terra
 		return (contenuto.transform * Vector3(0.289, 0, 0)).y
 	if vista in ["comandi", "posteriore", "sterzo", "impianto_freni"]:  # auto sul ponte, gomme a 10 cm da terra
 		return (contenuto.transform * Vector3(0.385, 0, 0)).y
-	return -0.6
+	return minf(-0.6, -_mezza_altezza - 0.05)
 
 
 func _process(delta: float) -> void:
@@ -1266,6 +1270,7 @@ func _centra() -> void:
 		tutto = a if primo else tutto.merge(a)
 		primo = false
 	contenuto.position = -(contenuto.basis * tutto.get_center())
+	_mezza_altezza = (Transform3D(contenuto.basis) * tutto).size.y / 2.0
 
 
 func _unhandled_input(evento: InputEvent) -> void:

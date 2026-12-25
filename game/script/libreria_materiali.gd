@@ -102,7 +102,15 @@ const V_AMBRA := {"tinta": Color(0.34, 0.16, 0.05), "opaco": 0.66, "rilievo": 0.
 const LENTE_ROSSA := {"tinta": Color(0.50, 0.006, 0.008), "opaco": 0.84, "rilievo": 0.0, "ruvido_min": 0.05, "ruvido_max": 0.12}
 const V_LENTE_ROSSA := {"tinta": Color(0.38, 0.018, 0.016), "opaco": 0.88, "rilievo": 0.1, "ruvido_min": 0.18, "ruvido_max": 0.42, "polvere": 0.28}
 ## Colore dell'auto, da confermare con le foto: un posto solo per tutta la carrozzeria.
-const VERNICE_AUTO := ["vernice", {"tinta": Color(0.16, 0.24, 0.33), "ruvido_min": 0.05, "ruvido_max": 0.16, "rilievo": 0.15}, {"tinta": Color(0.16, 0.235, 0.32), "ruvido_min": 0.10, "ruvido_max": 0.34, "rilievo": 0.25, "polvere": 0.28}]
+const TINTA_AUTO := {"tinta": Color(0.17, 0.235, 0.31), "ruvido_min": 0.05, "ruvido_max": 0.16, "rilievo": 0.12, "lacca": 1.0, "scaglie": 0.8, "uniforme": 1.0, "smusso": 0.0}
+const V_TINTA_AUTO := {"tinta": Color(0.18, 0.24, 0.31), "ruvido_min": 0.16, "ruvido_max": 0.40, "rilievo": 0.30, "lacca": 0.85, "scaglie": 0.7, "uniforme": 0.9, "smusso": 0.0, "chiazza_mm": 900.0, "macchia_mm": 210.0, "polvere": 0.26, "sporco_angoli": 0.55, "schizzi": 0.75, "ruggine_viva": 0.45}
+const VERNICE_AUTO := ["vernice", TINTA_AUTO, V_TINTA_AUTO]
+## Lamiere della scocca: fondo grigio, mastice nelle giunte, antirombo sulle facce che guardano la strada.
+const LAMIERA := {"uniforme": 0.75, "chiazza_mm": 900.0, "macchia_mm": 210.0, "sigillante": 0.9, "smusso": 0.0}
+const V_LAMIERA := {"uniforme": 0.75, "chiazza_mm": 900.0, "macchia_mm": 210.0, "sigillante": 0.75, "smusso": 0.0, "polvere": 0.62, "sporco_angoli": 0.7, "ruggine": 0.20, "ruggine_angoli": 0.22, "ruggine_viva": 0.4}
+const SOTTO := {"uniforme": 0.75, "chiazza_mm": 900.0, "macchia_mm": 210.0, "sigillante": 0.9, "smusso": 0.0, "antirombo": 1.0}
+const V_SOTTO := {"uniforme": 0.75, "chiazza_mm": 900.0, "macchia_mm": 210.0, "sigillante": 0.75, "smusso": 0.0, "antirombo": 0.95, "polvere": 0.62, "sporco_angoli": 0.7, "ruggine": 0.22, "ruggine_angoli": 0.25, "ruggine_viva": 0.4}
+const MARCIA := {"ruggine": 0.46, "ruggine_angoli": 0.40, "ruggine_viva": 0.5}
 
 ## id -> materiale del GLB -> [base, ritocchi da nuovo, ritocchi da usato, {variante: altri ritocchi}]
 const PEZZI := {
@@ -439,6 +447,24 @@ const PEZZI := {
 	"cablaggio_porta_post": {"innesto": ["gomma", GRIGIA_GOMMA, V_GOMMA], "fili": NASTRO, "spina": ["plastica", {"tinta": Color(0.085, 0.085, 0.09)}, V_DENTRO]},
 	"cablaggio_portellone": {"innesto": ["gomma", GRIGIA_GOMMA, V_GOMMA], "fili": NASTRO, "spina": ["plastica", {"tinta": Color(0.085, 0.085, 0.09)}, V_DENTRO]},
 	"bullone_ruota": {"zinco": ["zincato", {}, {"ruggine": 0.62, "ruggine_viva": 0.42, "polvere": 0.50, "sporco_angoli": 0.65}]},
+	# --- Gruppo 9: scocca e cellula
+	"longherone_ant": {"vernice_scocca": ["fondo_grigio", LAMIERA, V_LAMIERA]},
+	"traversa_rinforzo_ant": {"vernice": ["vernice", SATINATA, V_VERNICE, {"arrugginita": {"ruggine": 0.56, "ruggine_viva": 0.42, "ruggine_angoli": 0.35}}]},
+	"staffa_radiatore": {"vernice": ["vernice", SATINATA, V_VERNICE]},
+	"staffa_vaschetta": {"vernice": ["vernice", SATINATA, V_VERNICE]},
+	"supporto_batteria": {"vernice": ["vernice", SATINATA, V_VERNICE, {"corroso": {"ruggine": 0.62, "ruggine_viva": 0.45, "ruggine_angoli": 0.45}}]},
+	"staffa_batteria": {"fascia": ["plastica", {}, V_VANO_PLASTICA]},
+	"pianale": {"vernice_scocca": ["fondo_grigio", SOTTO, V_SOTTO, {"marcio": MARCIA}]},
+	"vite_scocca_m6": ZINCO,
+	"vite_scocca_m8": ZINCO,
+	"vite_scocca_m10": ZINCO,
+	"paratia": {"vernice_scocca": ["fondo_grigio", LAMIERA, V_LAMIERA, {"marcia": MARCIA}]},
+	"tunnel_pianale": {"vernice_scocca": ["fondo_grigio", LAMIERA, V_LAMIERA]},
+	"sottoporta": {"vernice_scocca": ["fondo_grigio", SOTTO, V_SOTTO, {"marcio": MARCIA}]},
+	"passaruota_post": {"vernice_scocca": ["fondo_grigio", SOTTO, V_SOTTO]},
+	"pannello_coda": {"vernice_scocca": ["fondo_grigio", LAMIERA, V_LAMIERA, {"marcio": MARCIA}]},
+	"fiancata": {"carrozzeria": ["vernice", TINTA_AUTO, V_TINTA_AUTO, {"arrugginita": {"ruggine": 0.16, "ruggine_bassa": 0.42, "ruggine_angoli": 0.20}}]},
+	"tetto": {"carrozzeria": ["vernice", TINTA_AUTO, V_TINTA_AUTO]},
 	# --- Gruppo 4: motore. Basamento e manovellismo
 	"blocco_motore": {
 		"ghisa": ["ghisa", {"passo_mm": 80.0, "tinta": Color(0.40, 0.40, 0.41), "ruvido_min": 0.52, "ruvido_max": 0.85}, V_BLOCCO],
@@ -641,6 +667,8 @@ const PEZZI := {
 		"leva": ["zincato", {"tinta": Color(0.84, 0.84, 0.85)}, V_DENTRO], "squadretta": ["zincato", {}, V_DENTRO], "perno": ["acciaio", {}, V_DENTRO], "telaio": ["plastica", {}, V_DENTRO],
 		"pomello": ["plastica", {"passo_mm": 34.0, "rilievo": 1.0, "ruvido_min": 0.42, "ruvido_max": 0.72}, {"passo_mm": 34.0, "rilievo": 0.4, "ruvido_min": 0.16, "ruvido_max": 0.42, "sporco_angoli": 0.35}]},
 }
+## Chi ha uno di questi valori usa lo shader della carrozzeria: vernice metallizzata, mastice, antirombo, fango, targa.
+const CARROZZERIA := ["lacca", "antirombo", "sigillante", "schizzi", "uniforme", "ha_figura"]
 ## Inizio delle varianti che NON contano come pezzo vecchio. Il cerchio storto ha solo un difetto di forma.
 const FRESCHE := ["nuov", "buon", "san", "storto", "destro", "sinistro", "carica", "attrezzo", "tappo", "sensore"]
 ## Viste con piu' pezzi rifatte per intero: usano l'officina. "usurati" li' invecchia tutto.
@@ -705,7 +733,10 @@ static func vesti(radice: Node3D, leggera := false, vecchio := false) -> int:
 			for i in m.mesh.get_surface_count():
 				var nome := m.mesh.surface_get_material(i).resource_name
 				if not ricetta(p[0], nome).is_empty():
-					m.set_surface_override_material(i, materiale(p[0], nome, p[2], vecchio or e_vecchia(p[1]), leggera, quanti % 4, molle))
+					var mat := materiale(p[0], nome, p[2], vecchio or e_vecchia(p[1]), leggera, quanti % 4, molle)
+					if mat.get_shader_parameter("ha_figura"):  # il disegno della targa sta nel GLB
+						mat.set_shader_parameter("t_figura", (m.mesh.surface_get_material(i) as BaseMaterial3D).albedo_texture)
+					m.set_surface_override_material(i, mat)
 		quanti += 1
 	return quanti
 
@@ -722,7 +753,8 @@ static func materiale(id: String, nome: String, modello: String, vecchio: bool, 
 		v.merge(r[3].get(modello.trim_prefix(id + "_").trim_suffix("_sx"), {}), true)
 	var m := ShaderMaterial.new()
 	m.resource_name = nome
-	m.shader = load("res://materiali/shader/superficie%s%s.gdshader" % ["_trasparente" if v.has("opaco") else "", "_leggera" if leggera else ""])
+	var tipo := "_trasparente" if v.has("opaco") else "_carrozzeria" if CARROZZERIA.any(func(k: String) -> bool: return v.has(k)) else ""
+	m.shader = load("res://materiali/shader/superficie%s%s.gdshader" % [tipo, "_leggera" if leggera else ""])
 	for t in ["colore", "orm", "normale"]:
 		m.set_shader_parameter("t_" + t, load(TEXTURE % [v.t, t]))
 	m.set_shader_parameter("t_tornito_normale", load(TEXTURE % ["tornito", "normale"]))
@@ -757,3 +789,4 @@ static func _metti_campo(m: ShaderMaterial, modello: String) -> void:
 	m.set_shader_parameter("campo_min", Vector3(c.min_mm[0], c.min_mm[1], c.min_mm[2]))
 	m.set_shader_parameter("campo_lati", Vector3(c.lati_mm[0], c.lati_mm[1], c.lati_mm[2]))
 	m.set_shader_parameter("campo_raggio", c.raggio_mm)
+	m.set_shader_parameter("guscio", c.get("guscio", false))

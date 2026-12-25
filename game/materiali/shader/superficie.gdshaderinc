@@ -47,6 +47,7 @@ uniform vec3 olio_colore : source_color = vec3(0.86, 0.74, 0.56);
 uniform float carbone : hint_range(0.0, 1.0) = 0.0;  // incrostazione di combustione, opaca e ruvida
 uniform float spigoli_lucidi : hint_range(0.0, 1.0) = 0.0;
 uniform float macchia_mm = 47.0;         // misura delle macchie fini: piu' larga sui pezzi grandi, o si vede che si ripetono
+uniform float chiazza_mm = 210.0;        // misura delle chiazze larghe
 uniform vec3 seme = vec3(0.0);
 
 group_uniforms campo;
@@ -55,11 +56,28 @@ uniform bool ha_campo = false;
 uniform vec3 campo_min = vec3(0.0);     // mm
 uniform vec3 campo_lati = vec3(1.0);    // mm
 uniform float campo_raggio = 1.0;       // mm
+uniform bool guscio = false;             // lamiera sottile: il campo tiene il verso in cui la superficie si chiude, e le due facce si leggono dalla normale
 
 group_uniforms pneumatico;
 uniform bool fianco = false;
 uniform sampler2D t_fianco : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float mezzeria_mm = -35.0;
+
+#ifdef CARROZZERIA
+group_uniforms carrozzeria;              // qui +X del pezzo e' il basso dell'auto
+uniform float lacca : hint_range(0.0, 1.0) = 0.0;       // trasparente lucido sopra il colore
+uniform float uniforme : hint_range(0.0, 1.0) = 0.0;    // toglie le nuvole della texture: su un pannello di un metro si vedrebbero ripetute
+uniform float scaglie : hint_range(0.0, 1.0) = 0.0;     // alluminio nel colore: chiaro di fronte, scuro di taglio
+uniform float antirombo : hint_range(0.0, 1.0) = 0.0;   // vernice a buccia grossa sulle facce che prendono i sassi
+uniform vec3 antirombo_verso = vec3(1.0, 0.0, 0.0);
+uniform float sigillante : hint_range(0.0, 1.0) = 0.0;  // cordone di mastice negli angoli della lamiera
+uniform float schizzi : hint_range(0.0, 1.0) = 0.0;     // fango della strada, da `schizzi_da` in giu' (mm)
+uniform float schizzi_da = -350.0;
+uniform float schizzi_a = 50.0;
+uniform float ruggine_bassa : hint_range(0.0, 1.0) = 0.0; // quanta ruggine in piu' nella fascia degli schizzi
+uniform bool ha_figura = false;           // disegno della targa: l'unica cosa che usa le UV del GLB
+uniform sampler2D t_figura : source_color, filter_linear_mipmap_anisotropic;
+#endif
 
 #ifdef TRASPARENTE
 uniform float opaco : hint_range(0.0, 1.0) = 0.5;  // plastica che lascia vedere il liquido
@@ -139,7 +157,11 @@ void fragment() {
 
 	// Forma locale: angoli interni, spigoli, e la normale arrotondata sullo spigolo.
 	float cavo = 0.0, spigolo = 0.0;
-	if (ha_campo) {
+	if (ha_campo && guscio) {
+		float piega = dot(n, texture(t_campo, (pos - campo_min) / campo_lati).rgb * 2.0 - 1.0);
+		cavo = smoothstep(0.10, 0.34, piega);
+		spigolo = smoothstep(0.10, 0.34, -piega);
+	} else if (ha_campo) {
 		vec3 c = (pos - campo_min) / campo_lati;
 		vec2 f = texture(t_campo, c).rg;
 		cavo = smoothstep(0.52, 0.74, f.g);
@@ -160,8 +182,13 @@ void fragment() {
 
 	// Rumore: chiazze larghe e macchie fini.
 	vec3 ps = pos + seme;
-	vec4 m1 = _tri_dati(t_macchie, ps / 210.0, dx / 210.0, dy / 210.0, w);
-	vec4 m2 = _tri_dati(t_macchie, ps / macchia_mm + 0.37, dx / macchia_mm, dy / macchia_mm, w);
+	vec4 m1 = _tri_dati(t_macchie, ps / chiazza_mm, dx / chiazza_mm, dy / chiazza_mm, w);
+#ifdef CARROZZERIA
+	vec3 pm = ps + (_tri_dati(t_macchie, ps / 1700.0 + 0.61, dx / 1700.0, dy / 1700.0, w).rgb - 0.5) * 420.0;  // storce la griglia: le macchie non si ripetono in fila
+#else
+	vec3 pm = ps;
+#endif
+	vec4 m2 = _tri_dati(t_macchie, pm / macchia_mm + 0.37, dx / macchia_mm, dy / macchia_mm, w);
 
 	// Materiale di base.
 	vec3 q = ps / passo_mm, qx = dx / passo_mm, qy = dy / passo_mm;
@@ -172,6 +199,41 @@ void fragment() {
 	float met = orm.b * metallo;
 	float ao = orm.r;
 	float aniso = anisotropia;
+
+#ifdef CARROZZERIA
+	float scoperta = 1.0;  // quanta vernice resta pulita e lucida
+	float basso = smoothstep(schizzi_da, schizzi_a, pos.x + 190.0 * (m1.r - 0.5) + 60.0 * (m2.g - 0.5));
+	colore = mix(colore, tinta * 0.71, uniforme);
+	ruv = mix(ruv, mix(ruvido_min, ruvido_max, 0.5), uniforme);
+	if (ha_figura)
+		colore = texture(t_figura, UV).rgb * tinta;
+	if (scaglie > 0.0) {
+		// Ogni scaglia guarda da una parte sua; quando sono piu' piccole di un pixel resta solo la media.
+		float vicino = 1.0 - smoothstep(0.25, 0.8, length(dx) + length(dy));
+		vec3 h = fract(sin(vec3(dot(floor(pos / 0.45), vec3(127.1, 311.7, 74.7)), dot(floor(pos / 0.45), vec3(269.5, 183.3, 246.1)), dot(floor(pos / 0.45), vec3(113.5, 271.9, 124.6)))) * 43758.5453) - 0.5;
+		pend += h * 0.42 * scaglie * vicino;
+		float fronte = clamp(dot(normalize(mat3(VIEW_MATRIX) * mat3(MODEL_MATRIX) * nor), VIEW), 0.0, 1.0);
+		colore *= mix(1.0, mix(0.50, 1.20, fronte) * (1.0 + h.x * 0.5 * vicino), scaglie);
+		met = mix(met, 0.62, scaglie);
+		ruv = mix(ruv, 0.36, scaglie);
+	}
+	if (antirombo > 0.0) {
+		float k = antirombo * smoothstep(0.05, 0.45, dot(n, antirombo_verso) + 0.35 * (m2.g - 0.5));
+		colore = mix(colore, vec3(0.115, 0.113, 0.108) * (0.8 + 0.4 * m2.r), k);
+		ruv = mix(ruv, 0.80, k);
+		met *= 1.0 - k;
+		pend = mix(pend, _tri_nor(t_ruggine_normale, ps / 70.0, dx / 70.0, dy / 70.0, w) * 0.9, k);
+		scoperta *= 1.0 - k;
+	}
+	if (sigillante > 0.0) {
+		float k = sigillante * smoothstep(0.45, 0.75, cavo + 0.25 * (m2.g - 0.5));
+		colore = mix(colore, vec3(0.42, 0.40, 0.34) * (0.85 + 0.3 * m2.r), k);
+		ruv = mix(ruv, 0.62, k);
+		met *= 1.0 - k;
+		pend = mix(pend, _tri_nor(t_normale, ps / 40.0, dx / 40.0, dy / 40.0, w) * 0.6, k);
+		scoperta *= 1.0 - k;
+	}
+#endif
 
 	// Coordinate da tornio: lungo il giro e lungo il profilo.
 	float piano = step(0.6, abs(n.y));
@@ -240,10 +302,13 @@ void fragment() {
 	if (ruggine > 0.0) {
 		float x = m1.r * 0.55 + m2.g * 0.45 + ruggine_angoli * cavo + ruggine_spigoli * spigolo;
 		x += 0.10 * (m2.b - 0.5);
+#ifdef CARROZZERIA
+		x += ruggine_bassa * basso;
+#endif
 		float soglia = 1.0 - ruggine;
 		float k = smoothstep(soglia - 0.10, soglia + 0.13, x);
 		float velo = smoothstep(soglia - 0.38, soglia + 0.10, x) * min(ruggine * 1.5, 1.0);  // alone attorno alle chiazze
-		vec3 t = _tri(t_ruggine_colore, ps / 150.0, dx / 150.0, dy / 150.0, w).rgb;
+		vec3 t = _tri(t_ruggine_colore, pm / 150.0, dx / 150.0, dy / 150.0, w).rgb;
 		float g = dot(t, vec3(0.45, 0.45, 0.1));
 		vec3 vecchia = mix(vec3(0.030, 0.021, 0.017), vec3(0.150, 0.098, 0.070), smoothstep(0.03, 0.20, g));
 		vec3 viva = mix(vec3(g), t, 0.85) * vec3(1.18, 0.98, 0.84);
@@ -255,6 +320,9 @@ void fragment() {
 		met = mix(met * (1.0 - 0.35 * velo), 0.0, k);
 		ruv = mix(ruv, 0.88 + 0.1 * m2.b, k);
 		aniso *= 1.0 - k;
+#ifdef CARROZZERIA
+		scoperta *= (1.0 - k) * (1.0 - 0.6 * velo);
+#endif
 #ifndef LEGGERA
 		pend = mix(pend, pend * 0.45 + _tri_nor(t_ruggine_normale, ps / 150.0, dx / 150.0, dy / 150.0, w) * 1.4
 			+ _tri_nor(t_normale, ps / 23.0, dx / 23.0, dy / 23.0, w) * 0.35 * step(0.01, rilievo), k);
@@ -293,6 +361,18 @@ void fragment() {
 		pend *= 1.0 - 0.65 * k;
 	}
 
+#ifdef CARROZZERIA
+	// Fango: velo e gocce, piu' fitto in basso.
+	if (schizzi > 0.0) {
+		float k = schizzi * basso * clamp(0.30 + 0.9 * smoothstep(0.35, 0.75, m2.g * 0.6 + m2.b * 0.4), 0.0, 1.0);
+		colore = mix(colore, polvere_colore * (0.75 + 0.5 * m2.r), k);
+		met *= 1.0 - k;
+		ruv = mix(ruv, 0.92, k);
+		pend *= 1.0 - 0.3 * k;
+		scoperta *= 1.0 - k;
+	}
+#endif
+
 	// Polvere dei freni: velo dappertutto, di piu' in alto e negli angoli.
 	if (polvere + sporco_angoli > 0.0) {
 		float su = dot(n, alto) * 0.5 + 0.5;
@@ -305,6 +385,9 @@ void fragment() {
 		ruv = mix(ruv, 0.94, k);
 		aniso *= 1.0 - k;
 		pend *= 1.0 - 0.35 * k;
+#ifdef CARROZZERIA
+		scoperta *= 1.0 - k;
+#endif
 	}
 	colore *= 1.0 + 0.35 * schiarita;
 	ruv *= 1.0 - 0.14 * schiarita;
@@ -324,6 +407,10 @@ void fragment() {
 	ROUGHNESS = clamp(ruv, 0.06, 1.0);
 	AO = ao * (1.0 - 0.55 * cavo);
 	AO_LIGHT_AFFECT = 0.25;
+#ifdef CARROZZERIA
+	CLEARCOAT = lacca * scoperta;
+	CLEARCOAT_ROUGHNESS = mix(0.30, 0.09, scoperta) + 0.25 * ruvido_min;
+#endif
 #ifndef LEGGERA
 	// La direzione delle righe deve stare sulla superficie; dove il giro la attraversa se ne prende un'altra.
 	if (riposo)
