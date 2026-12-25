@@ -904,6 +904,9 @@ func _pezzo(id: String, y: float) -> void:
 	var n: Node3D = _modelli.get_node(NodePath(id)).duplicate()
 	n.position = Vector3(0, y, 0)
 	n.set_meta("id", id)
+	if visore.officina.visible:
+		for m: MeshInstance3D in Montaggio.mesh_di(n):
+			LibreriaMateriali.vesti_attrezzo(m, id, visore.officina.leggera, true)
 	_attrezzo.add_child(n)
 
 

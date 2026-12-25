@@ -3,6 +3,7 @@
 Uso: python3 strumenti/grafica_mancante.py [numero del gruppo]
 """
 import json
+import re
 import sys
 
 from campi import GAME, libreria
@@ -29,8 +30,19 @@ def stato():
     return {n: (nome, [d["id"] for d in schede if d["gruppo"] in g], [d["id"] for d in schede if d["gruppo"] in g and d["id"] not in fatti]) for n, (nome, g) in GRUPPI.items()}
 
 
+def attrezzi():
+    """Gruppo 12: gli attrezzi non hanno scheda. Conta gli oggetti di attrezzi.glb e quelli con un colore senza ricetta."""
+    dati = (GAME / "modelli/attrezzi.glb").read_bytes()
+    g = json.loads(dati[20:20 + int.from_bytes(dati[12:16], "little")])
+    testo = (GAME / "script/libreria_materiali.gd").read_text(encoding="utf-8")
+    testo = testo[testo.index("const ATTREZZI :="):testo.index("const ATTREZZI_DIVERSI")] if "const ATTREZZI :=" in testo else ""
+    noti = set(re.findall(r'^\t"(\w+)": ', testo, re.M))
+    nodi = [n for n in g["nodes"] if "mesh" in n]
+    return [n["name"] for n in nodi], [n["name"] for n in nodi if {g["materials"][p["material"]]["name"] for p in g["meshes"][n["mesh"]]["primitives"]} - noti]
+
+
 if __name__ == "__main__":
     solo = [int(x) for x in sys.argv[1:]]
-    for n, (nome, tutti, mancano) in stato().items():
+    for n, (nome, tutti, mancano) in {**stato(), 12: ("Attrezzi e carrello", *attrezzi())}.items():
         if not solo or n in solo:
             print(f"{n:2}. {nome}: {len(tutti) - len(mancano)} su {len(tutti)}" + (f"\n    {', '.join(mancano)}" if mancano and solo else ""))
