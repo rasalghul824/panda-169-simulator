@@ -273,6 +273,15 @@ func monta(usato: bool) -> void:
 	super(usato)
 
 
+## Dopo LibreriaMateriali.vesti: i soffietti, disegnati qui, prendono la gomma degli innesti.
+func rivestito() -> void:
+	for v in voci:
+		if v.id == "cablaggio_porta_ant" and v.materiale == "innesto":
+			for s in _soffietti:
+				s.nodo.material_override = Montaggio.mesh_di(v.nodo)[0].get_surface_override_material(0)
+			return
+
+
 func _posa() -> void:
 	super()
 	if not moti.has("passacavo"):

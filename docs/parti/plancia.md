@@ -39,7 +39,7 @@ In tutto 42 quote, **tutte da verificare**: online non c'e' nessuna misura di qu
 ## Ipotesi
 
 - **Numero e posto di tutte le viti**: quattro per la plancia (due sotto il vano, due nei fianchi), due per montante, due per il riscaldatore, due e due per il piantone.
-- Ohm della resistenza (0,45 + 0,75 + 1,5) e della ventola (0,8, dai 180 W di un ricambio), e il fusibile F08 prima di T08: come sulla Doblo.
+- Ohm della resistenza (0,45 + 0,75 + 1,5) e della ventola (0,8, dai 180 W di un ricambio); come sulla Doblo. F08 sta DOPO T08 (disegno Fiat E6010): vedi `accendisigari.md`.
 - Il selettore H80 sta dietro i comandi; la massa C16 vicino alla paratia, a destra.
 - **La radio non ci sta**: dietro i comandi il riscaldatore lascia 5 cm, una radio ne chiede 16. Scatola del riscaldatore, posizione in avanti o profondita' della plancia sono quindi sbagliate di parecchio: misurare la distanza tra paratia e faccia della plancia.
 - Il condotto dei piedi e' schiacciato per passare tra scatola e pomello in terza: stessa causa.

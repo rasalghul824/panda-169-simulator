@@ -377,6 +377,14 @@ class Paziente:
         c.comanda(bagagliaio=0)
         return "; ".join(male).capitalize() if male else "Ogni porta accende, tutto chiuso si spegne"
 
+    def _presa_corrente(self):
+        self.metti("mar")
+        c = self.circuito.comanda(luci=1)
+        out = ["Tensione presente" if c.v("pb", "31D") > 11 else "Niente tensione", "anello acceso" if c.luce("LP50") > 0.5 else "anello spento"]
+        out.insert(1, "il pomello scalda e scatta fuori" if c.comanda(accendisigari=1).ampere["ACC"] > 5 else "il pomello resta freddo")
+        c.comanda(accendisigari=0, luci=0)
+        return ", ".join(out)
+
     def _portellone(self):
         self.metti("mar")
         c = self.circuito.comanda(portellone=1)

@@ -1,6 +1,6 @@
 # Impianto elettrico
 
-Gruppi **Batteria**, **Elettrico**, **Sensori**; viste **Insieme > Elettrico** (tutta l'auto, 33 passi) e **Insieme > Schema** (schema calcolato, tester, 17 tavole, 53 guasti da trovare). In tutto 46 schede, 32 metri di fasci e cavi, 68 connettori, piu' i fili dentro le porte.
+Gruppi **Batteria**, **Elettrico**, **Sensori**; viste **Insieme > Elettrico** (tutta l'auto, 34 passi) e **Insieme > Schema** (schema calcolato, tester, 18 tavole, 56 guasti da trovare). In tutto 46 schede, 32 metri di fasci e cavi, 68 connettori, piu' i fili dentro le porte.
 
 Pompa benzina (N40), elettrovalvola dei vapori (L10) e interruttore inerziale (I50) sono nel gruppo Benzina; le sonde lambda (K17, K18) nel gruppo Motore.
 
@@ -83,7 +83,8 @@ Pompa benzina (N40), elettrovalvola dei vapori (L10) e interruttore inerziale (I
 - **Codici, fusibili e relè**: manuale Fiat eLearn della 169 (copia su 4cardata.info, leggibile). La pagina letta è quella della 1.1: per la 1.2 benzina ci si aspetta la stessa centralina, da confermare. Nella centralina vano motore: F01 plancia 70 A, F04 ABS 60, F05 servosterzo 60, F06 e F07 ventola 30 e 40, F10 clacson 15, F11 lambda 15, F14 abbaglianti 15, F16 iniezione 7,5, F17 iniezione 10, F18 centralina motore 7,5, F22 pompa 20, F23 blocchetto 20.
 - **Avviamento e ricarica (169)**: F23 alimenta il blocchetto H1; in AVV il pin 3 comanda il motorino; l'alternatore ricarica passando dal motorino; il morsetto D+ dà massa al body computer quando non carica.
 - **Iniezione**: elenco dei componenti dal manuale della 169; alimentazioni F16, F18, T09 con F17, F11 e F22, pompa a massa attraverso l'inerziale: dal manuale della Lancia Ypsilon 1.2 8v, simile ma da confermare sulla Panda.
-- **Ventola dell'abitacolo**: F08, T08, N85, O30, H80, C16. Fonti e ipotesi in `plancia.md`.
+- **Presa accendisigari** (E3070): T08, F44, P50, C20. `accendisigari.md`.
+- **Ventola dell'abitacolo**: T08, F08, N85, O30, H80, C16. Fonti e ipotesi in `plancia.md`.
 - **Fendinebbia** (E2030): il pulsante sulla mostrina H90 manda una massa (C20) al piedino O11 del body computer; con le posizioni accese questo chiude T14 (bobina da F31, sotto chiave). La corrente arriva ai faretti **F15 (sinistro) e F16 (destro)**, massa C11. **F15 e F16 sono sigle dei faretti, non fusibili**: il fusibile e' F30 da 15 A. Nello schema il destro si chiama F16d, perche' F16 e' gia' il fusibile dell'iniezione.
 - **Alzacristalli** (E3050): H42 e H43 mandano solo segnali di massa; i rele' sono dentro il body computer, che inverte i due fili del motorino. F47 e F48 da 20 A: quale sia il lato guida il manuale non lo dice, qui F47.
 - **Chiusura centralizzata** (E3040): comandano i contatti nella serratura di chi guida (N50) o il telecomando; F38. Con una porta aperta non chiude.

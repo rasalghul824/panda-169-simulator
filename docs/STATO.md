@@ -4,7 +4,7 @@ Aggiornato: 25 dicembre 2026
 
 ## Grafica realistica: in corso, a gruppi
 
-Dodici gruppi, uno per chat: tabella in `docs/GRAFICA.md`, regole in `CLAUDE.md`. **Fatti i gruppi da 1 a 6, 8 e 9**: avantreno, freno e assale posteriori, sterzo e impianto freni, motore, frizione con cambio e comandi, raffreddamento con aria e riscaldamento, impianto elettrico, scocca e cellula (viste "Davanti", "Al banco", "Freno dietro", "Assale dietro", "Sterzo", "Freni", "Motore", "Cambio", "Comandi", "Raffredd.", "Aria", "Elettrico"). **In corso** (chat 2, `docs/avanzamento/chat2.md`): gruppi 10, 12, 7, 11. Ordine e pezzi mancanti: `python3 strumenti/grafica_mancante.py`.
+Dodici gruppi, uno per chat: tabella in `docs/GRAFICA.md`, regole in `CLAUDE.md`. **Fatti i gruppi da 1 a 6, da 8 a 10 e 12**: avantreno, freno e assale posteriori, sterzo e impianto freni, motore, frizione con cambio e comandi, raffreddamento con aria e riscaldamento, impianto elettrico, scocca e cellula, carrozzeria con porte e vetri, attrezzi (viste "Davanti", "Al banco", "Freno dietro", "Assale dietro", "Sterzo", "Freni", "Motore", "Cambio", "Comandi", "Raffredd.", "Aria", "Elettrico", "Carrozz.", "Attrezzi"). **In corso** (chat 2, `docs/avanzamento/chat2.md`): gruppi 7, 11. Ordine e pezzi mancanti: `python3 strumenti/grafica_mancante.py`.
 
 ## Decisioni prese
 
@@ -174,8 +174,8 @@ Scheda unica: `docs/parti/alimentazione.md`. In tutto 61 quote da verificare.
 | Centraline, presa di diagnosi, quadro, chiave, devioguida, luci, clacson, tergi, lavavetri, interruttori dei vetri, pulsantiera | Fatto: 14 schede |
 | Sensori e interruttori | Fatto: 10 schede, avvitati in fori veri |
 | Sette cablaggi con 68 connettori | Fatto: 7 schede, percorsi calcolati senza contatti |
-| Vista "Elettrico" | Fatto: diciassette circuiti da seguire, smontaggio, 33 passi |
-| Vista "Schema" | Fatto: schema calcolato, tester, diciassette tavole (anche presa di diagnosi, fendinebbia, retronebbia, alzacristalli, serrature, frecce, portellone, tergilunotto, targa e terzo stop, luci interne), 53 guasti da trovare |
+| Vista "Elettrico" | Fatto: diciotto circuiti da seguire, smontaggio, 34 passi |
+| Vista "Schema" | Fatto: schema calcolato, tester, diciotto tavole (anche presa di diagnosi, fendinebbia, retronebbia, alzacristalli, serrature, frecce, portellone, tergilunotto, targa e terzo stop, luci interne, accendisigari), 56 guasti da trovare |
 
 Scheda unica: `docs/parti/elettrico.md`. In tutto 118 quote da verificare. Pompa, valvola dei vapori e interruttore inerziale sono quelli del gruppo Benzina: i cavi arrivano li'.
 
@@ -267,7 +267,8 @@ Schede: `docs/parti/porte.md` e `portellone.md`. 113 quote da verificare. Cernie
 | Cinture davanti, pannelli porta, mobiletto, cielo, mensola | Fatto: 6 schede |
 | Viti di sedili e cinture | Fatto: 2 schede |
 | Plafoniera, luce del bagagliaio, tappeto | Fatto: 3 schede. Scheda: `docs/parti/luci_interne.md` |
-| Vista "Interni" | Fatto: 30 passi, si arriva alla pompa della benzina e al pianale |
+| Presa accendisigari P50, mostrina, accendisigari | Fatto: 3 schede, con circuito (E3070) e guasti. Scheda: `docs/parti/accendisigari.md` |
+| Vista "Interni" | Fatto: 32 passi, si arriva alla pompa della benzina e al pianale |
 
 Scheda unica: `docs/parti/interni.md`. 42 quote da verificare. Coppie dal manuale Fiat.
 
@@ -276,7 +277,7 @@ Scheda unica: `docs/parti/interni.md`. 42 quote da verificare. Coppie dal manual
 | Componente | Stato |
 |---|---|
 | Presa di diagnosi e tavola "Presa" nello schema | Fatto: 1 scheda, 4 guasti elettrici nuovi |
-| Vista "Diagnosi" | Fatto: 117 guasti su tutta l'auto, 67 prove, strumento con valori ed errori, giro guidato |
+| Vista "Diagnosi" | Fatto: 120 guasti su tutta l'auto, 68 prove, strumento con valori ed errori, giro guidato |
 
 Scheda unica: `docs/parti/diagnosi.md`. Compressione, codici P e posto della presa da confermare.
 
@@ -300,7 +301,7 @@ Scheda: `docs/parti/portellone.md` (insieme al portellone).
 
 Scheda: `docs/parti/attrezzi.md`. Forza delle leve, rottura e coppie usuali sono stimate. Da fare: lavori su commissione (cliente, soldi, tempo) che uniscono Diagnosi e Lavora, salvataggio, zampa di gallina, morsetti e raccordi della pompa freni come viti vere.
 
-**Prossimo**: radio e altoparlanti (E35), presa accendisigari P50; poi airbag, soglie e cinture dietro.
+**Prossimo**: pezzi mancanti, in ordine e con lo stato in `docs/avanzamento/chat1.md`.
 
 ## Lato
 
