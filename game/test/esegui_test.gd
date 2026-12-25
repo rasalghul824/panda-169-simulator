@@ -389,8 +389,9 @@ func _prova_materiali(visore: Node) -> void:
 		_prova_elettrico_realistico(visore)
 		_prova_carrozzeria_realistica(visore)
 		_prova_attrezzi_realistici(visore)
-		_premi_vista(visore, "silenziatore_post")
-		verifica(not visore.officina.visible and visore.get_node("Luce").visible, "gli altri gruppi tengono la luce di prima")
+		_prova_benzina_realistica(visore)
+		_premi_vista(visore, "schema_elettrico")
+		verifica(not visore.officina.visible and visore.get_node("Luce").visible, "lo schema e' un foglio: tiene la luce di prima")
 	visore.officina.leggera = false
 	var alti := []
 	for g in visore.GRUPPI:  # anche la scelta del pezzo deve stare nello schermo
@@ -432,6 +433,18 @@ func _prova_attrezzi_realistici(visore: Node) -> void:
 	verifica(cromata.get_shader_parameter("ha_campo"), "gli attrezzi hanno il loro campo: spigoli smussati")
 	visore.mostra("usurati")
 	verifica((visore.contenuto.posti["bussola_12_17"].get_surface_override_material(0) as ShaderMaterial).get_shader_parameter("grasso") != null, "attrezzi usati: unti")
+
+
+## Benzina: il livello si rifa' a ogni litro e tiene il materiale; in trasparenza niente materiali vecchi.
+func _prova_benzina_realistica(visore: Node) -> void:
+	_premi_vista(visore, "alimentazione")
+	var a: Alimentazione = visore.contenuto
+	a.litri = 12.0
+	verifica(a._benzina.material_override is ShaderMaterial and a._benzina.mesh.surface_get_material(0).resource_name == "benzina", "la benzina resta vestita quando cambia il livello")
+	a.spaccato = 1.0
+	verifica(a.pezzi["serbatoio_benzina plastica"].material_override is ShaderMaterial and _nudi(a).is_empty(), "serbatoio di vetro in trasparenza %s" % [_nudi(a)])
+	a.spaccato = 0.0
+	verifica(a.pezzi["serbatoio_benzina plastica"].material_override == null, "serbatoio richiuso")
 
 
 ## Impianto elettrico: fasci neri col colore sommato, fusibili del colore dei loro ampere, cavo che si piega con la sua grana.

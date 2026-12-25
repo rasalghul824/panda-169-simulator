@@ -124,6 +124,15 @@ const SOTTO := {"uniforme": 0.75, "chiazza_mm": 900.0, "macchia_mm": 210.0, "sig
 const V_SOTTO := {"uniforme": 0.75, "chiazza_mm": 900.0, "macchia_mm": 210.0, "sigillante": 0.75, "smusso": 0.0, "antirombo": 0.95, "polvere": 0.62, "sporco_angoli": 0.7, "ruggine": 0.22, "ruggine_angoli": 0.25, "ruggine_viva": 0.4}
 const MARCIA := {"ruggine": 0.46, "ruggine_angoli": 0.40, "ruggine_viva": 0.5}
 
+## Scarico: lamiera alluminata, che col calore ingiallisce, si macchia di blu vicino al motore e poi arrugginisce dalle saldature.
+const ALLUMINATA := {"tinta": Color(0.82, 0.82, 0.80), "rilievo": 0.7, "ruvido_min": 0.26, "ruvido_max": 0.50, "macchia_mm": 95.0}
+const V_ALLUMINATA := {"tinta": Color(0.62, 0.59, 0.55), "rilievo": 0.7, "ruvido_min": 0.38, "ruvido_max": 0.72, "macchia_mm": 95.0, "calore": 0.38, "ruggine": 0.44, "ruggine_viva": 0.28, "polvere": 0.50, "sporco_angoli": 0.6}
+const FOGLIO_ALLUMINIO := ["zincato", {"tinta": Color(0.95, 0.955, 0.96), "rilievo": 1.0, "ruvido_min": 0.32, "ruvido_max": 0.52, "smusso": 0.0}, {"tinta": Color(0.70, 0.69, 0.66), "rilievo": 1.0, "ruvido_min": 0.34, "ruvido_max": 0.66, "smusso": 0.0, "macchia_mm": 90.0, "calore": 0.15, "polvere": 0.55, "sporco_angoli": 0.6}]
+const TUBO_NYLON := ["plastica", {"tinta": Color(0.060, 0.060, 0.063), "rilievo": 0.2, "ruvido_min": 0.20, "ruvido_max": 0.42}, {"tinta": Color(0.085, 0.082, 0.078), "rilievo": 0.3, "ruvido_min": 0.34, "ruvido_max": 0.76, "polvere": 0.52, "sporco_angoli": 0.6}]
+const RACCORDO := ["plastica", {"tinta": Color(0.17, 0.17, 0.18)}, {"tinta": Color(0.18, 0.175, 0.17), "ruvido_max": 0.8, "polvere": 0.50, "sporco_angoli": 0.7}]
+const TUBO_VAPORI := {"tubo": TUBO_NYLON, "raccordi": RACCORDO}
+const ALONE := {"tinta": Color(0.30, 0.19, 0.07), "rilievo": 0.05, "ruvido_min": 0.08, "ruvido_max": 0.22}
+
 ## Attrezzi (attrezzi.glb): un modello solo per tutti, quindi una ricetta per colore. Da usati: graffi, unto delle mani, cromo opaco.
 const UNTO_MANI := {"grasso": 0.22, "sporco_angoli": 0.55, "polvere": 0.12, "polvere_colore": Color(0.12, 0.11, 0.10)}
 const SMALTO_ROSSO := ["vernice", {"tinta": Color(0.54, 0.030, 0.024), "ruvido_min": 0.10, "ruvido_max": 0.24, "rilievo": 0.25, "lacca": 0.8, "uniforme": 0.8, "smusso": 0.6}, {"tinta": Color(0.46, 0.040, 0.032), "ruvido_min": 0.22, "ruvido_max": 0.50, "rilievo": 0.5, "lacca": 0.5, "uniforme": 0.6, "smusso": 0.6, "macchia_mm": 110.0, "chiazza_mm": 500.0, "polvere": 0.20, "sporco_angoli": 0.6}]
@@ -567,6 +576,44 @@ const PEZZI := {
 	"alzacristallo_post": {
 		"guida": ["zincato", {}, INGRASSATO], "tamburo": ["plastica", {}, V_DENTRO], "perno": ["zincato", {}, INGRASSATO], "guaina_alta": ["plastica", {}, V_DENTRO], "guaina_bassa": ["plastica", {}, V_DENTRO],
 		"corsoio": ["plastica", {"tinta": Color(0.76, 0.75, 0.70)}, {"tinta": Color(0.66, 0.58, 0.42), "grasso": 0.3}], "cavetto": ["acciaio", {}, INGRASSATO]},
+	# --- Gruppo 7: benzina e scarico
+	"tubo_mandata": TUBO_VAPORI,
+	"tubo_sfiato_serbatoio": TUBO_VAPORI,
+	"tubo_vapori_aspirazione": TUBO_VAPORI,
+	"tubo_vapori_motore": TUBO_VAPORI,
+	"tubo_vapori_serbatoio": TUBO_VAPORI,
+	"vite_canister": ZINCO,
+	"vite_paracalore": ZINCO,
+	"vite_serbatoio": ZINCO,
+	"vite_staffa_scarico": ZINCO,
+	"serbatoio_benzina": {  # polietilene soffiato: liscio, appena ondulato; sotto prende i sassi
+		"plastica": ["plastica", {"tinta": Color(0.050, 0.050, 0.052), "passo_mm": 90.0, "rilievo": 0.5, "ruvido_min": 0.30, "ruvido_max": 0.55}, {"tinta": Color(0.075, 0.073, 0.070), "passo_mm": 90.0, "rilievo": 0.6, "ruvido_min": 0.42, "ruvido_max": 0.82, "macchia_mm": 120.0, "chiazza_mm": 420.0, "polvere": 0.55, "sporco_angoli": 0.7, "schizzi": 0.75, "schizzi_da": -160.0, "schizzi_a": 10.0}],
+		"valvola": ["plastica", {}, V_PLASTICA],
+		"benzina": ["plastica", {"tinta": Color(0.96, 0.66, 0.14), "opaco": 0.50, "rilievo": 0.0, "ruvido_min": 0.03, "ruvido_max": 0.06, "smusso": 0.0}, {"tinta": Color(0.84, 0.50, 0.09), "opaco": 0.60, "rilievo": 0.0, "ruvido_min": 0.03, "ruvido_max": 0.06, "smusso": 0.0}],
+		"alone": ["olio", ALONE, ALONE]},
+	"guarnizione_pompa": {"gomma": ["gomma", {}, V_GOMMA, {"gonfia": {"grasso": 0.55, "ruvido_max": 0.5}}]},
+	"ghiera_pompa": {"plastica": ["plastica", {"tinta": Color(0.62, 0.62, 0.59)}, {"tinta": Color(0.55, 0.51, 0.42), "polvere": 0.45, "sporco_angoli": 0.7}]},
+	"bocchettone_benzina": {"acciaio": ["vernice", SATINATA, V_VERNICE, {"arrugginito": {"ruggine": 0.60, "ruggine_viva": 0.42}}], "bocca": ["plastica", {}, V_PLASTICA]},
+	"tappo_benzina": {"tappo": ["plastica", GOFFRATA, {"passo_mm": 34.0, "rilievo": 0.5, "ruvido_min": 0.28, "ruvido_max": 0.65, "polvere": 0.45, "sporco_angoli": 0.75}], "guarnizione": ["gomma", {}, V_GOMMA]},
+	"manicotto_benzina": {"gomma": ["gomma", {}, V_MANICOTTO]},
+	"fascetta_benzina": INOX,
+	"canister": {"plastica": ["plastica", GOFFRATA, V_GOFFRATA], "carboni": ["attrito", {"tinta": Color(0.16, 0.16, 0.165), "passo_mm": 24.0, "rilievo": 1.4}, {"tinta": Color(0.14, 0.135, 0.13), "passo_mm": 24.0, "rilievo": 1.4}], "alone": ["olio", ALONE, ALONE]},
+	"tubo_scarico_centrale": {  # davanti e' piu' caldo: tinte piu' forti
+		"davanti": ["zincato", ALLUMINATA, {"tinta": Color(0.62, 0.58, 0.54), "rilievo": 0.7, "ruvido_min": 0.36, "ruvido_max": 0.70, "macchia_mm": 95.0, "calore": 0.68, "ruggine": 0.50, "ruggine_viva": 0.25, "polvere": 0.35, "sporco_angoli": 0.6}],
+		"tubo": ["zincato", ALLUMINATA, V_ALLUMINATA],
+		"flessibile": ["acciaio", {"tinta": Color(0.80, 0.80, 0.80), "ruvido_min": 0.22, "ruvido_max": 0.50, "lamelle_mm": 2.4}, {"tinta": Color(0.58, 0.54, 0.49), "ruvido_min": 0.34, "ruvido_max": 0.70, "lamelle_mm": 2.4, "calore": 0.60, "ruggine": 0.35, "ruggine_viva": 0.25, "polvere": 0.45}]},
+	"silenziatore_post": {
+		"guscio": ["zincato", ALLUMINATA, V_ALLUMINATA, {"bucato": {"ruggine": 0.64, "ruggine_angoli": 0.35, "ruggine_viva": 0.40}}],
+		"interno": ["zincato", ALLUMINATA, {"tinta": Color(0.55, 0.52, 0.48), "calore": 0.40, "carbone": 0.45, "ruggine": 0.30, "ruggine_viva": 0.2}],
+		"lana": ["feltro", {"tinta": Color(3.2, 2.7, 1.45), "passo_mm": 60.0}, {"tinta": Color(1.5, 1.2, 0.75), "passo_mm": 60.0, "carbone": 0.50}]},
+	"guarnizione_scarico": {"guarnizione": ["attrito", {"tinta": Color(0.62, 0.62, 0.64), "ruvido_min": 0.4, "ruvido_max": 0.8}, {"tinta": Color(0.48, 0.44, 0.40), "carbone": 0.45, "ruggine": 0.25}, {"bruciata": {"carbone": 0.80}}]},
+	"dado_scarico": {"zinco": ["rame", {}, {"tinta": Color(0.62, 0.44, 0.36), "ruggine": 0.66, "ruggine_viva": 0.45, "calore": 0.4}]},
+	"fascetta_scarico": {"staffa": ["zincato", {}, V_ZINCO, {"arrugginita": {"ruggine": 0.74}}], "sella": ["zincato", {}, V_ZINCO, {"arrugginita": {"ruggine": 0.74}}]},
+	"gommino_scarico": {"gomma": ["gomma", {}, V_GOMMA]},
+	"gancio_scarico": {"scocca": ["fosfatato", {}, V_ZINCO]},
+	"paracalore_scarico": {"alluminio": FOGLIO_ALLUMINIO},
+	"paracalore_pianale": {"alluminio": FOGLIO_ALLUMINIO},
+	"staffa_catalizzatore": {"acciaio": ["forgiato", {"tinta": Color(0.62, 0.61, 0.60)}, {"tinta": Color(0.52, 0.48, 0.44), "calore": 0.45, "ruggine": 0.62, "ruggine_viva": 0.35, "polvere": 0.35}]},
 	# --- Gruppo 4: motore. Basamento e manovellismo
 	"blocco_motore": {
 		"ghisa": ["ghisa", {"passo_mm": 80.0, "tinta": Color(0.40, 0.40, 0.41), "ruvido_min": 0.52, "ruvido_max": 0.85}, V_BLOCCO],
@@ -774,7 +821,7 @@ const CARROZZERIA := ["lacca", "antirombo", "sigillante", "schizzi", "uniforme",
 ## Inizio delle varianti che NON contano come pezzo vecchio. Il cerchio storto ha solo un difetto di forma.
 const FRESCHE := ["nuov", "buon", "san", "storto", "destro", "sinistro", "carica", "attrezzo", "tappo", "sensore"]
 ## Viste con piu' pezzi rifatte per intero: usano l'officina. "usurati" li' invecchia tutto.
-const VISTE := ["montati", "banco", "posteriore", "sospensione_post", "sterzo", "impianto_freni", "motore", "cambio", "comandi", "raffreddamento", "aria", "impianto_elettrico", "carrozzeria", "cassetta"]
+const VISTE := ["montati", "banco", "posteriore", "sospensione_post", "sterzo", "impianto_freni", "motore", "cambio", "comandi", "raffreddamento", "aria", "impianto_elettrico", "carrozzeria", "cassetta", "alimentazione", "scarico", "scocca"]
 
 ## Mesh che portano con se' punto e normale di partenza: vedi a_riposo.
 const FORMATO_RIPOSO := (Mesh.ARRAY_CUSTOM_RGB_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT) | (Mesh.ARRAY_CUSTOM_RGB_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM1_SHIFT)

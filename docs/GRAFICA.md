@@ -12,7 +12,7 @@ Stato: stile approvato dall'utente. Dal 25 dicembre 2026 si estende a tutti i pe
 | 4 | Motore | 65 | Motore | olio, incrostazioni, ceramica, rame; cilindri in trasparenza | **Fatto** |
 | 5 | Frizione, cambio e comandi | 65 | Cambio, Comandi | denti temprati, bronzo, velo d'olio | **Fatto** |
 | 6 | Raffreddamento, aria e riscaldamento | 42 | Raffredd., Aria | alette, plastica nera goffrata, carta, liquido | **Fatto** |
-| 7 | Benzina e scarico | 30 | Benzina, Scarico | ruggine a caldo, lamiera alluminata, benzina | Da fare |
+| 7 | Benzina e scarico | 30 | Benzina, Scarico | ruggine a caldo, lamiera alluminata, benzina | **Fatto** |
 | 8 | Impianto elettrico | 46 | Elettrico | plastica colorata, rame, vetro dei fari, guaine | **Fatto** |
 | 9 | Scocca e cellula | 18 | Scocca, Cellula | vernice dell'auto, sigillante, antirombo | **Fatto** (le due viste si accendono quando sono vestiti anche i pezzi attorno, gruppi 7, 10 e 11) |
 | 10 | Carrozzeria, porte e vetri | 68 | Carrozz., Porte, Portell. | vernice metallizzata, vetro, specchio | **Fatto**; colore da confermare con le foto. "Porte" e "Portell." aspettano i gruppi 7 e 11 |
@@ -28,6 +28,7 @@ Elenco dei pezzi che mancano: `python3 strumenti/grafica_mancante.py 2`.
 ![Gruppo 4, a sinistra da nuovo, a destra da usato](img/realistica_gruppo4.jpg)
 ![Gruppo 5, a sinistra da nuovo, a destra da usato](img/realistica_gruppo5.jpg)
 ![Gruppo 6: nuovo, usato, in trasparenza](img/realistica_gruppo6.jpg)
+![Gruppo 7: scarico nuovo e usato, serbatoio in trasparenza, silenziatore, bocchettone](img/realistica_gruppo7.jpg)
 ![Gruppo 8: vano motore, circuiti, faro nuovo e opaco](img/realistica_gruppo8.jpg)
 ![Gruppo 9: fiancata nuova e arrugginita, pianale e paratia marci, supporto della batteria](img/realistica_gruppo9.jpg)
 ![Gruppo 10: muso nuovo, usato e a cofano aperto; porta marcia, tetto, parabrezza](img/realistica_gruppo10.jpg)
@@ -68,6 +69,7 @@ Elenco dei pezzi che mancano: `python3 strumenti/grafica_mancante.py 2`.
 - **Lamiere sottili e grandi**: il campo normale non le vede. Metterle in `GUSCI` di `campi.py`: il campo tiene il verso della piega, e le due facce si leggono dalla normale. Per i pannelli grandi alzare anche `chiazza_mm`.
 - **Attrezzi**: ricette in `ATTREZZI` (per colore del GLB) e `ATTREZZI_DIVERSI` (inizio del nome piu' colore). Campi: `strumenti/campi.py attrezzi`, da rilanciare se cambia `attrezzi.glb`.
 - **Pareti sottili**: niente `spigoli_lucidi`, il campo le crede tutte spigolo e il pezzo diventa argentato.
+- **Vetro colorato nelle viste in trasparenza**: `Montaggio._vetro_colorato(chiave, colore, quanto, fondo)`.
 - **Vernice lucida e lampade**: nei gruppi in `VERNICIATE` (visore.gd) le tre lampade non si specchiano, altrimenti lasciano un disco bianco: ci sono neon lunghi disegnati nel cielo (`pannelli` di `cielo.gdshader`) e la sonda si spegne, perche' copre il riflesso del trasparente. I pezzi singoli grandi allontanano le luci da soli.
 - Diversi pezzi dei gruppi 7 e 10 sono gia' vestiti perche' si vedono in "Elettrico": pompa benzina, valvola vapori, inerziale, serrature, alzacristalli, motorino e cavi del portellone, luci targa, terzo stop, fendinebbia, plafoniera e luce del bagagliaio.
 - Le varianti che non cominciano come in `FRESCHE` contano come vecchie.
