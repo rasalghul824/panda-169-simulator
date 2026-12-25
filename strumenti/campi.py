@@ -36,7 +36,7 @@ GUSCI = {
     "fiancata": (11.0, 17.0), "tetto": (10.0, 16.0), "pianale": (10.0, 16.0), "paratia": (8.0, 14.0), "pannello_coda": (9.0, 15.0), "sottoporta": (6.0, 11.0), "passaruota_post": (6.0, 11.0), "tunnel_pianale": (4.0, 9.0),
     "longherone_ant": (4.5, 8.0), "traversa_rinforzo_ant": (6.0, 9.0),
     "cofano_ant": (9.0, 14.0), "parafango_ant": (8.0, 13.0), "ossatura_parafango": (8.0, 13.0), "paraurti_ant": (9.0, 14.0), "paraurti_post": (9.0, 14.0), "porta_ant": (9.0, 14.0), "porta_post": (9.0, 14.0), "portellone": (9.0, 14.0),
-    "passaruota_ant": (7.0, 11.0), "paracalore_pianale": (4.0, 8.0), "paracalore_scarico": (2.5, 5.0), "silenziatore_post": (6.0, 10.0), "alzacristallo_post": (2.5, 5.0), "pannello_portellone": (6.0, 10.0),
+    "passaruota_ant": (7.0, 11.0), "rivestimento_plancia": (9.0, 14.0), "tappeto_pavimento": (9.0, 14.0), "traversa_plancia": (7.0, 11.0), "montante_plancia": (4.0, 7.0), "paracalore_pianale": (4.0, 8.0), "paracalore_scarico": (2.5, 5.0), "silenziatore_post": (6.0, 10.0), "alzacristallo_post": (2.5, 5.0), "pannello_portellone": (6.0, 10.0),
 }
 CELLE = 0.45e6    # tetto per volume: oltre, il passo cresce
 
@@ -53,9 +53,9 @@ def misure(percorso):
     return passo, passo, max(1.6, min(4 * passo, 6.0))
 
 
-# Vetri e tubi lunghi e sottili: un volume che li contiene sarebbe troppo grosso. Restano senza sporco negli angoli.
+# Vetri, nastri e tubi lunghi e sottili: un volume che li contiene sarebbe troppo grosso. Restano senza sporco negli angoli.
 SENZA = {"tubo_mandata", "tubo_vapori_motore", "tubo_sfiato_serbatoio", "bocchettone_benzina",
-         "parabrezza", "lunotto", "vetro_porta_ant", "vetro_porta_post", "vetro_laterale", "guarnizione_portellone", "cavo_cofano", "targa_ant", "targa_post",
+         "parabrezza", "lunotto", "mensola_bagagli", "cintura_ant", "vetro_porta_ant", "vetro_porta_post", "vetro_laterale", "guarnizione_portellone", "cavo_cofano", "targa_ant", "targa_post",
          "tubi_freno", "cavo_freno_mano", "cavo_frizione", "cavo_innesto", "cavo_selezione", "cavi_riscaldatore",
          "cablaggio_motore", "cablaggio_anteriore", "cablaggio_plancia", "cablaggio_posteriore", "cablaggio_fendinebbia", "cablaggio_porte", "cablaggio_frecce", "cablaggio_porta_ant", "cablaggio_porta_post", "cablaggio_portellone", "cavo_positivo", "cavo_alternatore", "cavo_massa"}
 

@@ -83,7 +83,6 @@ var linee := {}
 var flusso := 0.0    ## Secondi di scorrimento delle palline.
 var _palline := []
 var _stato_passi := {}
-var _veli := {}
 var spaccato := 0.0:
 	set(v):
 		spaccato = v
@@ -266,10 +265,4 @@ func _vela() -> void:
 
 
 func _velo(guscio: bool) -> Material:
-	if not _veli.has(guscio):
-		var c := StandardMaterial3D.new()
-		c.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		c.roughness = 0.5
-		_veli[guscio] = c
-	_veli[guscio].albedo_color = Color(Color(0.5, 0.55, 0.62) if guscio else Color(0.55, 0.75, 0.95), lerpf(1.0, 0.12 if guscio else 0.24, spaccato))
-	return _veli[guscio]
+	return _vetro_colorato("guscio" if guscio else "condotti", Color(0.62, 0.68, 0.76) if guscio else Color(0.50, 0.75, 1.0), spaccato, 0.03 if guscio else 0.12)
