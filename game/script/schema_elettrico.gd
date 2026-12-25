@@ -8,7 +8,7 @@ const FILO := Color("6b7785")
 const PIENO := Color("ffb340")     ## Filo in tensione.
 const MASSA := Color("4fa3ff")
 const SCELTO := Color("6fcf97")
-const MOTORI := ["A20m", "N40", "N15a", "N15b", "N22", "N12a", "N12b", "M86s", "N85", "N60", "N61", "N50", "N51", "N55", "N56"]
+const MOTORI := ["A20m", "N40", "N15a", "N15b", "N22", "N12a", "N12b", "M86s", "N85", "N60", "N61", "N50", "N51", "N55", "N56", "N16", "N57"]
 const PASSI := [
 	["Gira la chiave su MAR", "chiave", 1.0, "Leggi dall'alto in basso: batteria in alto, massa in basso. Arancione = tensione, azzurro = massa. In MAR si accende la linea 15, quella sotto chiave."],
 	["Avvia il motore", "chiave", 2.0, "Guarda la spia E50s e la linea 30. In AVV la corrente piccola del pin 3 chiude il contatto grande del motorino."],
@@ -41,9 +41,20 @@ const PASSI := [
 	["Prova a chiudere", "serrature", 1.0, "Il body computer sa che la porta è aperta."],
 	["Chiudi la porta", "porta", 0.0, "Non succede niente: è giusto così, per non chiudere dentro le chiavi."],
 	["Lascia la chiave", "serrature", 0.0, "Adesso i quattro motorini ricevono corrente insieme, da F38."],
-	["Spegni i fendinebbia", "fendinebbia", 0.0, "Fendinebbia, vetri e serrature hanno in comune la massa C20 dei comandi: se muoiono insieme, si parte da lì."],
+	["Vai alle frecce", "tavola", 11.0, "Fendinebbia, vetri, frecce e serrature hanno in comune la massa C20 dei comandi: se muoiono insieme, si parte da lì."],
+	["Freccia a destra", "frecce", 2.0, "Sei luci, tre per lato. La leva manda solo una massa: tocca p9, ora è a 12 volt."],
+	["Rimetti la leva", "frecce", 0.0, "p9 è a zero e si sono accese le tre lampade destre. Sull'auto lampeggiano: qui restano fisse, per misurarle."],
+	["Premi l'emergenza", "emergenza", 1.0, "Un lato morto con la leva ma vivo con l'emergenza: è la leva. Il contrario: è il pulsante."],
+	["Spegni l'emergenza", "emergenza", 0.0, "Tutte e sei. Andrebbero anche a chiave tolta."],
+	["Vai al portellone", "tavola", 12.0, "Una freccia sola spenta è quasi sempre la lampada. Conta anche la piccola sul parafango."],
+	["Premi la maniglia", "portellone", 1.0, "La maniglia non tira niente: chiude I33, e il body computer dà corrente a N57."],
+	["Lascia la maniglia", "portellone", 0.0, "Tocca tp2: 12 volt solo mentre si preme. Se ci sono e non scatta, è il motorino. Se non ci sono, risali."],
+	["Vai al tergilunotto", "tavola", 13.0, "31T è la massa di tutto il portellone e passa nel soffietto: se si spezza muoiono serratura e tergi insieme."],
+	["Accendi il tergilunotto", "tergilunotto", 1.0, "f6 è a zero: la spazzola è in basso, a riposo."],
+	["Spegni il tergilunotto", "tergilunotto", 0.0, "Ora f6 è a 12 volt: finché resta così il body computer non toglie corrente, e la spazzola finisce la corsa."],
+	["Spegni i fendinebbia", "fendinebbia", 0.0, "Parte da solo anche in retromarcia, se i tergi davanti lavorano. Prova: Tergicristallo lento e Retromarcia inserita."],
 	["Spegni le posizioni", "luci", 0.0, "I fendinebbia accesi con l'aria limpida abbagliano e si prende la multa."],
-	["Torna all'avviamento", "tavola", 0.0, "Undici tavole, un metodo solo: positivo, comando, utilizzatore, massa."],
+	["Torna all'avviamento", "tavola", 0.0, "Quattordici tavole, un metodo solo: positivo, comando, utilizzatore, massa."],
 	["Spegni il motore", "chiave", 0.0, "Ora premi 'Trova il guasto' qui sopra: sintomo, comandi e tester, come con un cliente vero."],
 ]
 

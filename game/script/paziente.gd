@@ -11,6 +11,7 @@ const COLLETTORE := 360.0  ## mbar al minimo.
 const LIMITE := 25.0       ## Correzione massima della miscela, %.
 const SOGLIA := 18.0       ## Oltre questa correzione si accende la spia.
 const PORTE := {"N50": "serratura guida", "N51": "serratura passeggero", "N55": "serratura dietro a sinistra", "N56": "serratura dietro a destra"}
+const FRECCE := {1: ["sinistra", ["LSf", "LPs", "F20"]], 2: ["destra", ["LDf", "LPd", "F21"]]}
 const NON_PARTE := "Non si può fare: il motore non parte"
 const NON_GIRA := "Non si può fare: il motorino non gira"
 const CON_MOTORE := ["strada", "fumo", "bolle", "manicotto", "pedale_tenuto", "pedale_servo", "sterzo_aiuto", "supporti", "contropressione", "scarico", "calore_ruote", "frizione_slitta", "frizione_rumore"]
@@ -277,6 +278,8 @@ func spie() -> Array:
 		out.append("chiave")
 	elif circuito.v("e1", "31") > 6.0 and not circuito.chiusi.M10r:
 		out.append("motore spenta anche in MAR")
+	if FRECCE.values().any(func(f: Array) -> bool: return f[1].any(func(i: String) -> bool: return circuito.e[i].get("r", 0.0) >= 1e9)):  # il body computer controlla le frecce da solo
+		out.append("avaria luci")
 	for x in [[p.abs != "", "ABS"], [p.sterzo, "servosterzo"], [p.livello_freni, "freni"]]:
 		if x[0]:
 			out.append(x[1])
@@ -371,9 +374,9 @@ func _massa_motore() -> String:
 
 func _masse() -> String:
 	metti("minimo")
-	var c := circuito.comanda({"luci": 2, "freno": 1, "retro": 1, "ventola": 4, "lunotto": 1, "clacson": 1, "tergi": 1, "fendinebbia": 1})
+	var c := circuito.comanda({"luci": 2, "freno": 1, "retro": 1, "ventola": 4, "lunotto": 1, "clacson": 1, "tergi": 1, "fendinebbia": 1, "tergilunotto": 1})
 	var out := []
-	for x in [["morsetto della batteria", "n1", "0"], ["riscaldamento (C16)", "31C", "31"], ["fanale destro", "rd", "31"], ["fanale sinistro", "rs", "31"], ["centralina motore", "31E", "31"], ["fendinebbia (C11)", "31A", "31"], ["piedi del passeggero (C20)", "31D", "31"]]:
+	for x in [["morsetto della batteria", "n1", "0"], ["riscaldamento (C16)", "31C", "31"], ["fanale destro", "rd", "31"], ["fanale sinistro", "rs", "31"], ["centralina motore", "31E", "31"], ["fendinebbia (C11)", "31A", "31"], ["piedi del passeggero (C20)", "31D", "31"], ["portellone", "31T", "31"]]:
 		if absf(c.v(x[1], x[2])) > 0.3:
 			out.append(x[0])
 	return "Caduta su: " + ", ".join(out) if out else "Tutte sotto 0,3 V"
@@ -417,7 +420,18 @@ func _giro_luci() -> String:
 	for x in [["F15", "fendinebbia sinistro"], ["F16d", "fendinebbia destro"]]:
 		if c.luce(x[0]) < 0.5:
 			male.append(x[1])
-	c.comanda({"fendinebbia": 0})
+	c.comanda({"luci": 0, "fendinebbia": 0})
+	for k in FRECCE:
+		c.comanda({"frecce": k})
+		var spente: Array = FRECCE[k][1].filter(func(i: String) -> bool: return c.luce(i) < 0.5)
+		if spente.size() == 3:
+			male.append("tutte le frecce a " + FRECCE[k][0])
+		else:
+			male.append_array(spente.map(func(i: String) -> String: return c.e[i].nome.split(" (")[0].to_lower()))
+	c.comanda({"frecce": 0, "emergenza": 1})
+	if FRECCE.values().all(func(f: Array) -> bool: return f[1].all(func(i: String) -> bool: return c.luce(i) < 0.5)):
+		male.append("emergenza")
+	c.comanda({"emergenza": 0})
 	return "Spente o fioche: " + ", ".join(male) if male else "Tutte accese"
 
 
@@ -425,7 +439,7 @@ func _servizi() -> Array:
 	metti("mar")
 	var c := circuito
 	var male := []
-	for x in [["clacson", 1, "N30", 2, "clacson"], ["tergi", 1, "N15a", 2, "tergi lento"], ["tergi", 2, "N15b", 4, "tergi veloce"], ["lava", 1, "N22", 1, "lavavetri"], ["lunotto", 1, "LUN", 6, "lunotto"],
+	for x in [["clacson", 1, "N30", 2, "clacson"], ["tergi", 1, "N15a", 2, "tergi lento"], ["tergi", 2, "N15b", 4, "tergi veloce"], ["lava", 1, "N22", 1, "lavavetri"], ["lava", 2, "N22", 1, "lavalunotto"], ["tergilunotto", 1, "N16", 2, "tergilunotto"], ["lunotto", 1, "LUN", 6, "lunotto"],
 			["ventola", 1, "N85", 2, "ventola alla 1"], ["ventola", 2, "N85", 4, "ventola alla 2"], ["ventola", 3, "N85", 6, "ventola alla 3"], ["ventola", 4, "N85", 10, "ventola alla 4"],
 			["vetro_guida", 1, "N60", 5, "vetro guida (alza)"], ["vetro_guida", 2, "N60", 5, "vetro guida (abbassa)"], ["vetro_pass", 1, "N61", 5, "vetro passeggero (alza)"], ["vetro_pass", 2, "N61", 5, "vetro passeggero (abbassa)"],
 			["serrature", 1, "N50 N51 N55 N56", 2, "chiudi"], ["serrature", 2, "N50 N51 N55 N56", 2, "apri"]]:
@@ -439,9 +453,22 @@ func _servizi() -> Array:
 		elif fermi:  # delle quattro serrature dice quali
 			male.append(", ".join(fermi.map(func(m: String) -> String: return "%s (%s)" % [PORTE[m], x[4]])))
 		c.comanda({x[0]: 0})
+	if absf(c.comanda({"tergi": 1, "retro": 1}).ampere.N16) < 2.0:
+		male.append("tergilunotto in retromarcia")
+	c.comanda({"tergi": 0, "retro": 0})
+	if c.v("f6", "31T") > 6.0:
+		male.append("tergilunotto (si ferma dove capita)")
 	if c.v("o1", "31") < 9.0:
 		male.append("radio")
 	return male
+
+
+func _portellone() -> String:
+	metti("mar")
+	var c := circuito.comanda({"portellone": 1})
+	var scatta := "Scatta" if absf(c.ampere.N57) > 2.0 else "Non scatta: %s V alla sua spina" % virgola(absf(c.v("tp2", "31T")))
+	c.comanda({"portellone": 0})
+	return scatta + (". Da chiuso la luce resta accesa" if c.luce("LBA") > 0.5 else ". Da chiuso la luce è spenta")
 
 
 func _giro_servizi() -> String:

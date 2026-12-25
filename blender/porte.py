@@ -13,6 +13,7 @@ from superfici import A, AV, DX, DZ, Fianco, PORTA, PORTE, GIOCO, GIU, IND, M, P
 from superfici import Polygon, dietro_tetto, mezzo_portellone  # noqa: E402
 from carrozzeria import FACCIA_PORTA, VITI_CERNIERE  # noqa: E402
 from cellula import CODA, scrivi  # noqa: E402
+import portellone_comune as T  # noqa: E402
 
 QC, QP = quote("cerniera_porta"), quote("paraurti_post")
 APERTURA_PORTA, APERTURA_PORTELLONE, CORSA_VETRO = 60.0, 78.0, 9.0
@@ -177,6 +178,16 @@ def sedi():
     for n, s in lati:
         q = specchio if s else (lambda p: p)
         viti += [(f"vite_paraurti_post {dove} {n}", "vite_paraurti_post", q(p), v) for dove, (p, v) in zip(("sopra", "lato", "sotto"), VITI_P_POST)]
+    # Portellone: serratura, tergilunotto, fili, molle a gas.
+    out += [(i, i, zero, None, False) for i in ("serratura_portellone", "scontrino_portellone", "motorino_tergilunotto", "braccio_tergilunotto", "cablaggio_portellone")]
+    out += [(f"molla_gas_portellone {n}", "molla_gas_portellone", zero, None, s) for n, s in lati]
+    viti += [(f"vite_serratura_portellone {k}", "vite_portellone", T.sotto_testa(*p), AV) for k, p in enumerate(T.VITI_SERR_P)]
+    viti += [(f"vite_tergilunotto {k}", "vite_portellone", T.sotto_testa(*p), AV) for k, p in enumerate(T.VITI_TERGI)]
+    viti += [(f"vite_scontrino_portellone {k}", "vite_scontrino_portellone", p, SU) for k, p in enumerate(T.VITI_SCONTR_P)]
+    viti += [("dado_tergilunotto", "dado_tergilunotto", T.nel_piano(0, 0, T.FILETTO_T), -T.ASSE_T)]
+    for n, s in lati:
+        q = specchio if s else (lambda p: p)
+        viti += [(f"perno_molla_gas portellone {n}", "perno_molla_gas", q(T.ATTACCO_P - DX * T.SFERA), SX if s else DX), (f"perno_molla_gas scocca {n}", "perno_molla_gas", q(T.ATTACCO_S + DX * T.SFERA), DX if s else SX)]
     return out + [(n, i, p, verso_y(v), False) for n, i, p, v in viti]
 
 
@@ -186,7 +197,10 @@ def moti():
     return {"mezzeria": M, "cerniera_ant": asse(Z_CERNIERE[0]), "cerniera_post": asse(Z_CERNIERE[1]), "apertura_porta": APERTURA_PORTA, "perno_portellone": r(PERNO_PORTELLONE), "apertura_portellone": APERTURA_PORTELLONE,
             "perno_vetro": r(A(SU_VETRO, Y_VETRO - RAGGIO_VETRO, 0)), "corsa_vetro": CORSA_VETRO,
             "perno_forchetta": r(A(*PERNO_FORCHETTA, 0)), "barra": r(A(SU_BARRA, Y_BARRA, 0)), "giro_forchetta": 45.0, "braccio_serratura": {"ant": 1308.0 - Z_CERNIERE[0], "post": 1308.0 + DZ_SERRATURA - Z_CERNIERE[1]},
-            "perno_manovella": r(A(SU_TAMBURO, 0, Z_TAMBURO + DZ_ALZA)), "giri_manovella": GIRI_MANOVELLA, "passacavo": {k: [r(p) for p in v] for k, v in PASSACAVO.items()}}
+            "perno_manovella": r(A(SU_TAMBURO, 0, Z_TAMBURO + DZ_ALZA)), "giri_manovella": GIRI_MANOVELLA, "passacavo": {k: [r(p) for p in v] for k, v in PASSACAVO.items()},
+            "molla_gas": {"portellone": r(T.ATTACCO_P), "scocca": r(T.ATTACCO_S)}, "passacavo_portellone": [r(p) for p in T.PASSA_P],
+            "forchetta_portellone": {"perno": r(A(0, M + T.PERNO_FORCHETTA_P[0], T.PERNO_FORCHETTA_P[1])), "barra": r(A(T.SU_FORCHETTA, M, T.Z_BARRA)), "giro": 45.0},
+            "tergilunotto": {"perno": r(T.PERNO_T), "asse": [round(c, 6) for c in T.ASSE_T], "su": [round(c, 6) for c in T.SU_T], "giro": T.GIRO_T, "cerniera": r(T.nel_piano(T.CERNIERA_T, 0, T.MOZZO_T + 8.0)), "alzate": T.alzate()}}
 
 
 if __name__ == "__main__":

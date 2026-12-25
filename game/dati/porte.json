@@ -1,6 +1,6 @@
 {
 "nota": "Scritto da blender/porte.py: non modificare a mano. mm e gradi, coordinate dell'auto: x basso, y verso la ruota destra, z indietro.",
-"moti": {"mezzeria": -678.0, "cerniera_ant": [0.0, 96.0, 420.0], "cerniera_post": [0.0, 96.0, 1349.0], "apertura_porta": 60.0, "perno_portellone": [-1256.869, -678.0, 2676.0], "apertura_portellone": 78.0, "perno_vetro": [-560.0, -1892.0, 0.0], "corsa_vetro": 9.0, "perno_forchetta": [-385.0, 88.0, 0.0], "barra": [-370.0, 88.0, 0.0], "giro_forchetta": 45.0, "braccio_serratura": {"ant": 888.0, "post": 687.0}, "perno_manovella": [-468.0, 0.0, 1510.0], "giri_manovella": 4.0, "passacavo": {"ant": [[-300.0, 70.0, 399.2], [-300.0, 70.0, 420.0]], "post": [[-265.0, 55.0, 1335.0], [-265.0, 72.0, 1349.0]]}},
+"moti": {"mezzeria": -678.0, "cerniera_ant": [0.0, 96.0, 420.0], "cerniera_post": [0.0, 96.0, 1349.0], "apertura_porta": 60.0, "perno_portellone": [-1256.869, -678.0, 2676.0], "apertura_portellone": 78.0, "perno_vetro": [-560.0, -1892.0, 0.0], "corsa_vetro": 9.0, "perno_forchetta": [-385.0, 88.0, 0.0], "barra": [-370.0, 88.0, 0.0], "giro_forchetta": 45.0, "braccio_serratura": {"ant": 888.0, "post": 687.0}, "perno_manovella": [-468.0, 0.0, 1510.0], "giri_manovella": 4.0, "passacavo": {"ant": [[-300.0, 70.0, 399.2], [-300.0, 70.0, 420.0]], "post": [[-265.0, 55.0, 1335.0], [-265.0, 72.0, 1349.0]]}, "molla_gas": {"portellone": [-1075.0, -98.0, 2648.0], "scocca": [-780.0, -28.0, 2570.0]}, "passacavo_portellone": [[-1190.0, -1203.0, 2616.0], [-1176.0, -1203.0, 2647.567]], "forchetta_portellone": {"perno": [0.0, -668.0, 2782.0], "barra": [-630.0, -678.0, 2782.0], "giro": 45.0}, "tergilunotto": {"perno": [-814.0, -678.0, 2803.551], "asse": [-0.283827, 0.0, 0.958875], "su": [-0.958875, 0.0, -0.283827], "giro": 75.0, "cerniera": [-818.825, -644.0, 2819.852], "alzate": [0.0, 2.7087, 5.2222, 7.2975, 8.9438, 10.1674, 10.9666, 11.3426, 11.2888, 10.799, 9.8585, 8.4507, 7.1327, 6.8012, 6.5282, 6.2346]}},
 "sedi": [
   {"nome": "parabrezza", "id": "parabrezza", "p": [0.0, 0.0, 0.0]},
   {"nome": "griglia_parabrezza", "id": "griglia_parabrezza", "p": [0.0, 0.0, 0.0]},
@@ -54,6 +54,13 @@
   {"nome": "scontrino_porta post sinistra", "id": "scontrino_porta", "p": [0.0, 0.0, 728.0], "specchio": true},
   {"nome": "cerniera_porta post sinistra 0", "id": "cerniera_porta", "p": [-160.0, 0.0, 929.0], "specchio": true},
   {"nome": "cerniera_porta post sinistra 1", "id": "cerniera_porta", "p": [-470.0, 0.0, 929.0], "specchio": true},
+  {"nome": "serratura_portellone", "id": "serratura_portellone", "p": [0.0, 0.0, 0.0]},
+  {"nome": "scontrino_portellone", "id": "scontrino_portellone", "p": [0.0, 0.0, 0.0]},
+  {"nome": "motorino_tergilunotto", "id": "motorino_tergilunotto", "p": [0.0, 0.0, 0.0]},
+  {"nome": "braccio_tergilunotto", "id": "braccio_tergilunotto", "p": [0.0, 0.0, 0.0]},
+  {"nome": "cablaggio_portellone", "id": "cablaggio_portellone", "p": [0.0, 0.0, 0.0]},
+  {"nome": "molla_gas_portellone destra", "id": "molla_gas_portellone", "p": [0.0, 0.0, 0.0]},
+  {"nome": "molla_gas_portellone sinistra", "id": "molla_gas_portellone", "p": [0.0, 0.0, 0.0], "specchio": true},
   {"nome": "vite_serratura_porta ant destra 0", "id": "vite_serratura_porta", "p": [-340.0, 72.0, 1319.05], "base": [[-0.0, 1.0, 0.0], [-0.0, -0.0, 1.0], [1.0, 0.0, 0.0]]},
   {"nome": "vite_serratura_porta ant destra 1", "id": "vite_serratura_porta", "p": [-340.0, 92.0, 1319.05], "base": [[-0.0, 1.0, 0.0], [-0.0, -0.0, 1.0], [1.0, 0.0, 0.0]]},
   {"nome": "vite_serratura_porta ant destra 2", "id": "vite_serratura_porta", "p": [-416.0, 82.0, 1319.05], "base": [[-0.0, 1.0, 0.0], [-0.0, -0.0, 1.0], [1.0, 0.0, 0.0]]},
@@ -119,6 +126,19 @@
   {"nome": "vite_paraurti_post sotto destra", "id": "vite_paraurti_post", "p": [-149.95, -258.0, 2722.0], "base": [[0.0, -1.0, 0.0], [1.0, -0.0, -0.0], [0.0, 0.0, 1.0]]},
   {"nome": "vite_paraurti_post sopra sinistra", "id": "vite_paraurti_post", "p": [-585.05, -1238.0, 2772.0], "base": [[0.0, 1.0, -0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]},
   {"nome": "vite_paraurti_post lato sinistra", "id": "vite_paraurti_post", "p": [-322.0, -1368.0, 2737.95], "base": [[0.0, -1.0, 0.0], [0.0, 0.0, -1.0], [1.0, 0.0, 0.0]]},
-  {"nome": "vite_paraurti_post sotto sinistra", "id": "vite_paraurti_post", "p": [-149.95, -1098.0, 2722.0], "base": [[0.0, -1.0, 0.0], [1.0, -0.0, -0.0], [0.0, 0.0, 1.0]]}
+  {"nome": "vite_paraurti_post sotto sinistra", "id": "vite_paraurti_post", "p": [-149.95, -1098.0, 2722.0], "base": [[0.0, -1.0, 0.0], [1.0, -0.0, -0.0], [0.0, 0.0, 1.0]]},
+  {"nome": "vite_serratura_portellone 0", "id": "vite_portellone", "p": [-642.0, -732.0, 2768.0142], "base": [[0.0, -1.0, 0.0], [0.0, 0.0, -1.0], [1.0, 0.0, 0.0]]},
+  {"nome": "vite_serratura_portellone 1", "id": "vite_portellone", "p": [-642.0, -608.0, 2767.8494], "base": [[0.0, -1.0, 0.0], [0.0, 0.0, -1.0], [1.0, 0.0, 0.0]]},
+  {"nome": "vite_serratura_portellone 2", "id": "vite_portellone", "p": [-686.0, -670.0, 2768.4141], "base": [[0.0, -1.0, 0.0], [0.0, 0.0, -1.0], [1.0, 0.0, 0.0]]},
+  {"nome": "vite_tergilunotto 0", "id": "vite_portellone", "p": [-838.0, -746.0, 2755.3887], "base": [[0.0, -1.0, 0.0], [0.0, 0.0, -1.0], [1.0, 0.0, 0.0]]},
+  {"nome": "vite_tergilunotto 1", "id": "vite_portellone", "p": [-838.0, -594.0, 2755.1868], "base": [[0.0, -1.0, 0.0], [0.0, 0.0, -1.0], [1.0, 0.0, 0.0]]},
+  {"nome": "vite_tergilunotto 2", "id": "vite_portellone", "p": [-756.0, -670.0, 2764.4128], "base": [[0.0, -1.0, 0.0], [0.0, 0.0, -1.0], [1.0, 0.0, 0.0]]},
+  {"nome": "vite_scontrino_portellone 0", "id": "vite_scontrino_portellone", "p": [-585.4, -698.0, 2716.0], "base": [[0.0, 1.0, -0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]},
+  {"nome": "vite_scontrino_portellone 1", "id": "vite_scontrino_portellone", "p": [-585.4, -658.0, 2716.0], "base": [[0.0, 1.0, -0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]},
+  {"nome": "dado_tergilunotto", "id": "dado_tergilunotto", "p": [-820.2442, -678.0, 2824.6465], "base": [[0.0, -1.0, 0.0], [0.283827, -0.0, -0.958875], [0.958875, 0.0, 0.283827]]},
+  {"nome": "perno_molla_gas portellone destra", "id": "perno_molla_gas", "p": [-1075.0, -116.0, 2648.0], "base": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]},
+  {"nome": "perno_molla_gas scocca destra", "id": "perno_molla_gas", "p": [-780.0, -10.0, 2570.0], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
+  {"nome": "perno_molla_gas portellone sinistra", "id": "perno_molla_gas", "p": [-1075.0, -1240.0, 2648.0], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
+  {"nome": "perno_molla_gas scocca sinistra", "id": "perno_molla_gas", "p": [-780.0, -1346.0, 2570.0], "base": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]}
 ]
 }

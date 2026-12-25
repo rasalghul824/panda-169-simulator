@@ -1,0 +1,97 @@
+{
+  "id": "perno_molla_gas",
+  "nome": "Perno a sfera della molla a gas",
+  "gruppo": "porte",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 4,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "acciaio zincato",
+    "densita_kg_m3": 7850
+  },
+  "quote": {
+    "diametro_filetto": {
+      "valore": 8.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "passo_filetto": {
+      "valore": 1.25,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Passo usuale per M8. Da misurare."
+    },
+    "lunghezza": {
+      "valore": 12.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Gambo filettato. Da misurare."
+    },
+    "diametro_sfera": {
+      "valore": 10.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "altezza_sfera": {
+      "valore": 18.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Dal piano d'appoggio al centro della sfera."
+    },
+    "chiave": {
+      "valore": 13.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "nuovo": {
+      "etichetta": "Buono",
+      "modello": "res://modelli/perno_molla_gas_nuovo.glb"
+    },
+    "consumato": {
+      "etichetta": "Consumato",
+      "modello": "res://modelli/perno_molla_gas_consumato.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Muovi la molla con la mano: la testina non deve avere gioco.",
+    "azione": "Ispeziona",
+    "nuovo": {
+      "esito": 0,
+      "testo": "Quattro, due per molla: uno sul portellone e uno sulla fiancata. Un velo di grasso sulla sfera. Premi la testina finché scatta, poi chiudi il fermaglio"
+    },
+    "consumato": {
+      "esito": 1,
+      "testo": "Sfera appiattita: la molla può sganciarsi e il portellone cade. Si cambia il perno insieme alla molla"
+    }
+  },
+  "mostra": [
+    [
+      "Sfera",
+      "diametro_sfera"
+    ],
+    [
+      "Filetto",
+      "diametro_filetto"
+    ],
+    [
+      "Chiave",
+      "chiave"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "piano d'appoggio",
+    "asse_godot": "sfera verso +Y"
+  },
+  "fonti": {
+    "elearn_molla_gas": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753122"
+  }
+}

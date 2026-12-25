@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
-from elettrico import F11, PLASTICA, finito, fondi, genera, giro, presa, quote, sottrai, trasparente  # noqa: E402
+from elettrico import F11, F11_FRECCIA, PLASTICA, finito, fondi, genera, giro, presa, quote, sottrai, trasparente  # noqa: E402
 from carrozzeria import DX, GIOCO, SU, S_ORECCHIA, VITI_F, foro, scatola as scat, fondo_faro, griglia_faro, posto_cofano, rientrata, tra_griglie  # noqa: E402
 from comune import interseca  # noqa: E402
 
@@ -50,10 +50,14 @@ def crea(variante="nuovo"):
     # Freccia: schermo arancione nell'angolo alto, verso il fianco.
     angolo = griglia_faro(9, 9, 0.80, 0.93, 0.48, 0.74)
     freccia = tra_griglie(rientrata(angolo, s + 3), rientrata(angolo, s + 5.5))
+    # Portalampada della freccia: un tubo dietro lo schermo, aperto dietro per sfilare la lampada.
+    buco = lambda r, da, a: F11_FRECCIA.cil((0, 0, da), (0, 0, a), r, 40, 0)  # noqa: E731
+    sottrai(scatola, buco(13.6, -52, 40))
     # Dentro il vetro una maschera chiara nasconde la scatola.
     maschera = tra_griglie(dentro(0.775, fondo_faro), dentro(0.795, fondo_faro))
     sottrai(maschera, giro([(0, -90), (98.2, -90), (98.2, 150), (0, 150)], t.o, t.w, 64))
     sottrai(maschera, posto_cofano(4.0))
+    sottrai(maschera, buco(14.0, -52, 40))
     sottrai(maschera, _copia(scatola))   # i bordi poggiano sulle pareti
     opaco = variante != "nuovo"
     return finito(ID, [(scatola, "scatola", PLASTICA), (riflettore, "riflettore", ((0.86, 0.86, 0.86), 1, 0.12)), (maschera, "maschera", ((0.70, 0.71, 0.73), 0.9, 0.22)), (freccia, "freccia", ((0.95, 0.36, 0.03), 0.0, 0.3)),

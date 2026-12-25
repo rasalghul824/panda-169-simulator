@@ -1,0 +1,87 @@
+{
+  "id": "motorino_tergilunotto",
+  "nome": "Motorino del tergilunotto",
+  "gruppo": "porte",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [
+      "51864399"
+    ],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "alluminio e acciaio",
+    "densita_kg_m3": 3200
+  },
+  "quote": {
+    "larghezza": {
+      "valore": 100.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "altezza": {
+      "valore": 70.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "diametro_motore": {
+      "valore": 38.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "piedini": {
+      "valore": 3,
+      "unita": "n",
+      "stato": "catalogo",
+      "nota": "Annuncio di un ricambio usato: 3 piedini, corrente, fine corsa e massa.",
+      "fonte": "motorino"
+    }
+  },
+  "varianti": {
+    "nuovo": {
+      "etichetta": "Buono",
+      "modello": "res://modelli/motorino_tergilunotto_nuovo.glb"
+    },
+    "bloccato": {
+      "etichetta": "Bloccato",
+      "modello": "res://modelli/motorino_tergilunotto_bloccato.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Bagna il lunotto e fallo andare: deve fermarsi in basso.",
+    "azione": "Ispeziona",
+    "nuovo": {
+      "esito": 0,
+      "testo": "N16: corrente dal body computer, massa e un filo di fine corsa. È quel contatto che lo fa fermare sempre in basso. In retromarcia parte da solo, se davanti i tergi lavorano"
+    },
+    "bloccato": {
+      "esito": 2,
+      "testo": "Ronza e F52 salta: albero grippato nella sua boccola, ci entra acqua dal gommino. A volte si sblocca pulendo e ingrassando l'albero, altrimenti si cambia"
+    }
+  },
+  "mostra": [
+    [
+      "Larghezza",
+      "larghezza"
+    ],
+    [
+      "Piedini",
+      "piedini"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "motorino": "https://www.casoriacar.it/product/motorino-tergilunotto-per-fiat-panda-229492",
+    "elearn_tergilunotto": "http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753518"
+  }
+}

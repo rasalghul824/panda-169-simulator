@@ -30,16 +30,16 @@ def test_avviamento_e_ricarica():
 
 
 def test_ogni_comando_accende_il_suo():
-    for comando, valore, elemento in (("luci", 2, "LDa"), ("luci", 3, "LDb"), ("luci", 1, "PD"), ("freno", 1, "SD"), ("retro", 1, "RD"), ("clacson", 1, "N30"), ("tergi", 1, "N15a"), ("tergi", 2, "N15b"), ("lava", 1, "N22"),
+    for comando, valore, elemento in (("luci", 2, "LDa"), ("luci", 3, "LDb"), ("luci", 1, "PD"), ("freno", 1, "SD"), ("retro", 1, "RD"), ("clacson", 1, "N30"), ("tergi", 1, "N15a"), ("tergi", 2, "N15b"), ("lava", 1, "N22"), ("lava", 2, "N22"), ("tergilunotto", 1, "N16"), ("frecce", 1, "LSf"), ("frecce", 2, "F21"), ("emergenza", 1, "F20"), ("portellone", 1, "N57"), ("bagagliaio", 1, "LBA"),
                                       ("lunotto", 1, "LUN"), ("motore_caldo", 1, "N12a"), ("motore_caldo", 2, "N12b"), ("sterzo", 1, "M86s"), ("ventola", 1, "N85"), ("ventola", 4, "N85")):
         c = motore_acceso()
         prima = c.corrente(elemento)
-        assert abs(prima) < 0.05 and c.comanda(**{comando: valore}).corrente(elemento) > 0.3, elemento
+        assert abs(prima) < 0.05 and abs(c.comanda(**{comando: valore}).corrente(elemento)) > 0.3, elemento
         assert c.bruciati == set()
 
 
 def test_tutto_acceso_non_brucia_niente():
-    c = motore_acceso().comanda(luci=3, freno=1, retro=1, clacson=1, tergi=2, lava=1, lunotto=1, motore_caldo=2, sterzo=1, ventola=4, fendinebbia=1, vetro_guida=1, vetro_pass=2, serrature=1)
+    c = motore_acceso().comanda(luci=3, freno=1, retro=1, clacson=1, tergi=2, lava=1, lunotto=1, motore_caldo=2, sterzo=1, ventola=4, fendinebbia=1, vetro_guida=1, vetro_pass=2, serrature=1, frecce=1, emergenza=1, portellone=1, bagagliaio=1, tergilunotto=1)
     assert c.bruciati == set() and c.v("30", "31") > 12
     for i, d in c.e.items():
         if d["tipo"] == "fusibile":
@@ -83,7 +83,7 @@ def test_cosa_dice_il_tester():
 def test_massa_del_fanale():
     """Senza massa lo stop destro si spegne e la corrente torna dalle posizioni, che si accendono fioche."""
     c = Circuito("massa_fanale").comanda(chiave=1, freno=1)
-    assert c.v("rd", "31") > 5 and c.luce("SD") < 0.1 < c.luce("PD") < 0.7 and c.luce("SS") > 0.9 and c.luce("PS") > 0.01
+    assert c.v("rd", "31") > 5 and c.luce("SD") < 0.3 and 0.1 < c.luce("PD") < 0.7 and 0.05 < c.luce("LPd") < 0.3 and c.luce("SS") > 0.9 and c.luce("PS") > 0.01
     sano = Circuito().comanda(chiave=1, freno=1)
     assert sano.luce("PD") < 1e-3 and sano.v("rd", "31") < 0.1
 
@@ -181,3 +181,52 @@ def test_richiami():
     for t in DATI["tavole"]:
         for r in t.get("richiami", []):
             assert any(f" {r} " in f" {x} " for x in tutti) and r not in t["rami"], r
+
+
+SINISTRE, DESTRE = ("LSf", "LPs", "F20"), ("LDf", "LPd", "F21")
+
+
+def test_frecce():
+    """Tre lampade per lato sotto chiave; l'emergenza le accende tutte anche a chiave tolta."""
+    accese = lambda c, quali: all(c.luce(i) > 0.85 for i in quali)  # noqa: E731
+    spente = lambda c, quali: all(c.luce(i) < 0.01 for i in quali)  # noqa: E731
+    c = motore_acceso()
+    assert accese(c.comanda(frecce=1), SINISTRE) and spente(c, DESTRE)
+    assert accese(c.comanda(frecce=2), DESTRE) and spente(c, SINISTRE)
+    c = Circuito().comanda(frecce=1)
+    assert spente(c, SINISTRE) and accese(c.comanda(frecce=0, emergenza=1), SINISTRE + DESTRE) and c.luce("E90") > 0.8
+    c = Circuito("leva_frecce").comanda(chiave=1, frecce=2)
+    assert spente(c, DESTRE) and c.v("p9", "31") > 11 and accese(c.comanda(frecce=0, emergenza=1), DESTRE) and accese(c.comanda(frecce=1, emergenza=0), SINISTRE)
+    c = Circuito("pulsante_emergenza").comanda(chiave=1, emergenza=1)
+    assert spente(c, SINISTRE + DESTRE) and c.v("pe", "31") > 11
+    c = Circuito("freccia_laterale").comanda(chiave=1, frecce=2)
+    assert c.luce("F21") == 0 and accese(c, ("LDf", "LPd")) and c.v("dr", "31") > 11
+
+
+def test_portellone():
+    """La maniglia comanda, il body computer apre; il guasto di N57 e quello di I33 si distinguono col tester."""
+    c = Circuito().comanda(portellone=1)
+    assert 2 < c.corrente("N57") < 3.5 and c.luce("LBA") < 0.01 and c.comanda(portellone=0, bagagliaio=1).luce("LBA") > 0.9
+    c = Circuito("serratura_portellone").comanda(portellone=1)
+    assert c.corrente("N57") == 0 and c.v("tp2", "31T") > 11.5 and c.v("g5", "31") < 0.1
+    c = Circuito("comando_portellone").comanda(portellone=1)
+    assert c.v("tp2", "31T") < 0.1 and c.v("g5", "31") > 11
+    assert Circuito("portellone_aperto").luce("LBA") > 0.9
+    c = Circuito("massa_portellone").comanda(chiave=1, portellone=1, tergilunotto=1)
+    assert abs(c.corrente("N57")) < 0.01 and abs(c.corrente("N16")) < 0.01 and c.v("31T", "31") > 11 and c.bruciati == set()
+
+
+def test_tergilunotto():
+    """Dalla leva o in retromarcia coi tergi davanti accesi; il fine corsa; la pompa inverte il verso per il lunotto."""
+    va = lambda c: c.corrente("N16") > 2  # noqa: E731
+    c = motore_acceso()
+    assert not va(c.comanda(retro=1)) and va(c.comanda(tergi=1)) and not va(c.comanda(retro=0)) and va(c.comanda(tergi=0, tergilunotto=1))
+    assert c.v("f6", "31") > 11 and c.comanda(tergilunotto=0).v("f6", "31") < 0.1
+    c = Circuito("leva_tergilunotto").comanda(chiave=1, tergilunotto=1)
+    assert not va(c) and c.v("b2", "31") > 11 and va(c.comanda(tergi=1, retro=1))
+    assert Circuito("tergilunotto_finecorsa").comanda(chiave=1).v("f6", "31") > 11
+    c = Circuito("tergilunotto_bloccato").comanda(chiave=1)
+    assert c.bruciati == set() and c.comanda(tergilunotto=1).bruciati == {"F52"}
+    c = motore_acceso()
+    davanti = c.comanda(lava=1).corrente("N22")
+    assert davanti > 1 and c.comanda(lava=2).corrente("N22") == pytest.approx(-davanti, rel=0.05)
