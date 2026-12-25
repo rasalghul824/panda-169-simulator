@@ -50,6 +50,7 @@ L'utente ha approvato lo stile realistico e il 25 dicembre 2026 ha chiesto di es
 - Portellone (serratura, molle a gas, tergilunotto, fili): posizioni in `blender/portellone_comune.py`, montate da `porte.py`.
 - Schema elettrico: i nomi dei nodi valgono per tutte le tavole, mai riusarne uno per sbaglio.
 - Diagnosi: guasti e prove in `game/dati/diagnosi.json`, conti in `paziente.gd` e `tests/paziente.py` (cambiarli insieme). Ogni pezzo o circuito nuovo che si guasta va aggiunto anche li'. Dopo, cancellare `game/test/attesi_diagnosi.json` e rilanciare `tests/test_diagnosi.py`.
+- Attrezzi e modalita' Lavora: `docs/parti/attrezzi.md`. Le viti di un passo le trova da solo `Bulloneria`; un passo nuovo che vuole un attrezzo speciale va in `game/dati/lavori.json`. Ogni vite nuova ha `chiave` (o `impronta`) e `serraggi` nella scheda. Dopo, lanciare `solo_lavoro.gd`.
 - Materiali realistici: `game/script/libreria_materiali.gd` sceglie texture e usura dal nome del materiale nel GLB. Mai mettere texture nuove nei GLB. Cambiata la forma di un pezzo gia' rifatto, rilanciare `strumenti/campi.py <id>`. Regole in `docs/GRAFICA.md`.
 - Importare `bpy` prima di `bmesh`.
 - Assegnare i materiali con `comune.vesti` dopo le booleane, che lasciano slot vuoti.

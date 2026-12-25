@@ -36,6 +36,9 @@ I pezzi nascono da script Blender in misure reali. Il gioco è in Godot 4.6.
 ![Interni](docs/img/interni_insieme.png)
 ![Scocca dell'abitacolo](docs/img/cellula_auto.png)
 
+![Smontare con gli attrezzi](docs/img/lavoro_testata.png)
+![La cassetta](docs/img/attrezzi_cassetto.png)
+
 ## Provare il gioco
 
 1. Scarica Godot 4.6 da https://godotengine.org
