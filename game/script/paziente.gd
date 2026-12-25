@@ -1,0 +1,517 @@
+class_name Paziente
+extends RefCounted
+## L'auto intera da diagnosticare: gli stessi conti di tests/paziente.py, cambiarli insieme. Dati: res://dati/diagnosi.json.
+## Un guasto cambia le condizioni del motore ("p"), il circuito elettrico ("circuito") o l'esito di una prova a mano ("esiti").
+
+const MINIMO := 820.0
+const ALTO := 3000.0
+const ARIA := 8.0          ## kg/h al minimo, da sano.
+const PASSI := 45.0        ## Passi dell'attuatore al minimo.
+const COLLETTORE := 360.0  ## mbar al minimo.
+const LIMITE := 25.0       ## Correzione massima della miscela, %.
+const SOGLIA := 18.0       ## Oltre questa correzione si accende la spia.
+const NON_PARTE := "Non si può fare: il motore non parte"
+const NON_GIRA := "Non si può fare: il motorino non gira"
+const CON_MOTORE := ["strada", "fumo", "bolle", "manicotto", "pedale_tenuto", "pedale_servo", "sterzo_aiuto", "supporti", "contropressione", "scarico", "calore_ruote", "frizione_slitta", "frizione_rumore"]
+
+static var _dati := {}
+static var _sane := {}     ## Stati gia' calcolati del circuito sano: risolverlo da capo costa.
+
+var guasto := {}
+var p := {}
+var esiti := {}
+var circuito: Circuito
+var stato := "fermo"       ## fermo, mar, minimo, alto (3000 giri).
+var caldo := true
+var gira := false
+var acceso := false
+var _fatti := {}
+
+
+static func dati() -> Dictionary:
+	if _dati.is_empty():
+		_dati = JSON.parse_string(FileAccess.get_file_as_string("res://dati/diagnosi.json"))
+	return _dati
+
+
+static func virgola(x: float, cifre := 1) -> String:
+	return (("%." + str(cifre) + "f") % x).replace(".", ",")
+
+
+func _init(id_guasto := "") -> void:
+	for g in dati().guasti:
+		if g.id == id_guasto:
+			guasto = g
+	p = dati().sano.duplicate(true)
+	p.merge(guasto.get("p", {}), true)
+	esiti = guasto.get("esiti", {})
+	circuito = Circuito.new(guasto.get("circuito", ""))
+	metti("fermo")
+
+
+# --- Stato dell'auto --------------------------------------------------------------------------------------------------
+func metti(nuovo: String, a_caldo := true) -> Paziente:
+	stato = nuovo
+	caldo = a_caldo
+	var c := circuito
+	var fatti := _sane if c.guasto.is_empty() else _fatti
+	var chiave := "%s %s %s" % [stato, _puo(), c.bruciati.keys()]
+	if fatti.has(chiave):
+		var f: Array = fatti[chiave]
+		c.comandi = f[0].duplicate()
+		c.bruciati = f[1].duplicate()
+		c.chiusi = f[2]
+		c.volt = f[3]
+		c.ampere = f[4]
+		c.acceso = f[5]
+		c.gira = f[6]
+		gira = f[7]
+		acceso = c.acceso
+		return self
+	var zero := {}
+	for k in c.comandi:
+		zero[k] = 0
+	c.comanda(zero)
+	gira = false
+	if stato != "fermo":
+		c.comanda({"chiave": 1})
+	if stato in ["minimo", "alto"]:
+		c.comanda({"chiave": 2})
+		gira = c.gira or c.acceso
+		if c.acceso and not _puo():
+			c.acceso = false
+		c.comanda({"chiave": 1})
+	acceso = c.acceso
+	c.comanda({"strumento": 1})
+	fatti[chiave] = [c.comandi.duplicate(), c.bruciati.duplicate(), c.chiusi, c.volt, c.ampere, c.acceso, c.gira, gira]
+	return self
+
+
+func _puo() -> bool:
+	return _somma(p.compressione) / 4.0 > 6.0 and p.pressione > 1.5
+
+
+func _somma(a: Array) -> float:
+	return a.reduce(func(s: float, x: float) -> float: return s + x, 0.0)
+
+
+func _muto(i: String) -> bool:
+	return circuito.e[i].get("muto", false)
+
+
+## Cilindri che non scoppiano, da 1 a 4. Le candele consumate cedono solo sotto sforzo.
+func mancano() -> Array:
+	return range(1, 5).filter(func(i: int) -> bool: return p.scintilla[i - 1] == 0 or p.compressione[i - 1] < 5)
+
+
+func temperatura() -> float:
+	return p.temperatura if caldo else 20.0
+
+
+func ohm() -> float:
+	if p.ohm_acqua:
+		return p.ohm_acqua
+	var t: Array = dati().ohm_acqua
+	var x := temperatura()
+	for i in t.size() - 1:
+		if x <= t[i + 1][0]:
+			return t[i][1] + (t[i + 1][1] - t[i][1]) * (x - t[i][0]) / (t[i + 1][0] - t[i][0])
+	return t[-1][1]
+
+
+## La temperatura che crede la centralina.
+func letta() -> float:
+	var t: Array = dati().ohm_acqua
+	var r := ohm()
+	for i in t.size() - 1:
+		if r >= t[i + 1][1]:
+			return t[i][0] + (t[i + 1][0] - t[i][0]) * (t[i][1] - r) / (t[i][1] - t[i + 1][1])
+	return t[-1][0]
+
+
+## Aria, giri, pressione nel collettore e miscela. La centralina calcola la benzina dalla pressione che legge.
+func motore() -> Dictionary:
+	var buoni := maxi(4 - mancano().size(), 1)
+	var alto := stato == "alto"
+	var vivi: Array = p.compressione.filter(func(x: float) -> bool: return x >= 5)
+	var media := _somma(vivi) / maxi(vivi.size(), 1)
+	var serve := ARIA * 4.0 / buoni * 12.0 / media  # meno scoppi buoni, piu' aria per stare a 820 giri
+	var passi: float = 5.0 / ARIA * PASSI if p.attuatore_bloccato else maxf(PASSI * (serve - p.aria) / ARIA, 0.0)
+	var giri: float = ALTO if alto else MINIMO * (passi / PASSI * ARIA + p.aria) / serve
+	var vero: float = (300.0 if alto else COLLETTORE * serve / ARIA) + 80.0 * p.denti + p.tappato * (1.0 if alto else 0.1)
+	var letto: float = vero + p.map_piu
+	var spinta := sqrt((p.pressione + 1.0 - vero / 1000.0) / (4.5 - vero / 1000.0))  # portata degli iniettori
+	var ricca: float = spinta * letto / vero * (1.0 + (p.vapori + p.gocciola) * (0.2 if alto else 1.0))
+	ricca *= 1.0 - 0.06 * minf(p.aria / serve, 1.0) * (0.3 if alto else 1.0)
+	if caldo and letta() < 40.0:
+		ricca *= 1.2
+	var correzione := (1.0 / ricca - 1.0) * 100.0
+	if not mancano().is_empty():  # l'ossigeno non bruciato inganna la sonda: sembra magra
+		correzione += 20.0
+	if p.crepa:
+		correzione += 5.0 if alto else 14.0
+	var sonda: bool = p.sonda == "oscilla" and caldo and circuito.ampere.K17 > 0.3
+	correzione = clampf(correzione, -LIMITE, LIMITE) if sonda else 0.0
+	var tempo := 3.2 * letto / COLLETTORE * (1.0 + correzione / 100.0) * (1.4 if letta() < 40.0 else 1.0)
+	return {"giri": giri, "passi": 150.0 if p.attuatore_bloccato else 120.0 if alto else passi, "collettore": letto, "correzione": correzione, "chiusa": sonda, "tempo": tempo}
+
+
+# --- Strumento di diagnosi --------------------------------------------------------------------------------------------
+func strumento() -> bool:
+	return circuito.v("o1", "31") > 9.0
+
+
+func dialoga() -> bool:
+	return strumento() and circuito.comandi.chiave > 0 and circuito.chiusi.M10r and not _muto("CANc")
+
+
+## Parametri letti adesso, {id: testo}; vuoto se lo strumento non dialoga col motore.
+func parametri() -> Dictionary:
+	if not dialoga():
+		return {}
+	var c := circuito
+	var out := {"giri": "0", "giri_avvio": "-", "batteria": virgola(c.v("30", "31")), "acqua": "%d" % roundi(letta()), "collettore": "%d" % roundi(1013 + p.map_piu), "farfalla": "0", "passi": "-", "anticipo": "-",
+		"iniezione": "-", "correzione": "-", "sonda_monte": "-", "sonda_valle": "-", "fase": "-"}
+	if stato in ["minimo", "alto"]:
+		out.giri_avvio = "0" if _muto("K46") or not gira else "250"
+	if p.farfalla_salta:
+		out.farfalla = "0, poi salta aprendo piano"
+	if not acceso:
+		return out
+	var m := motore()
+	var alto := stato == "alto"
+	out.giri = _giri(m) + (", trema" if not mancano().is_empty() else "")
+	out.collettore = "%d" % roundi(m.collettore)
+	if alto:
+		out.farfalla = "9, a salti" if p.farfalla_salta else "9"
+	out.passi = "%d" % roundi(m.passi)
+	out.anticipo = "%d" % ((28 if alto else 8) - (6 if p.battito_muto else 0))
+	out.iniezione = virgola(m.tempo)
+	out.correzione = "%+d" % roundi(m.correzione) if m.chiusa else "ferma: non corregge"
+	out.sonda_monte = "oscilla 0,1 - 0,8" if m.chiusa else "ferma a 0,45"
+	out.sonda_valle = "ferma a 0,45" if not caldo or c.ampere.K18 < 0.3 else "oscilla come a monte" if p.valle == "oscilla" else "ferma a 0,65"
+	out.fase = "assente" if p.fase_muta else "presente"
+	return out
+
+
+func _giri(m: Dictionary) -> String:
+	return "%d" % (roundi(m.giri / 10.0) * 10)
+
+
+## Errori della centralina motore, dopo aver provato ad avviare e un giro con l'auto calda.
+func codici() -> Array:
+	var prima := [stato, caldo]
+	var c := circuito
+	var out := {}
+	metti("minimo")
+	if _muto("K46") and gira:
+		out["P0335"] = true
+	if c.v("30", "31") < (12.9 if acceso else 10.5):
+		out["P0560"] = true
+	if p.ohm_acqua:
+		out["P0115"] = true
+	if acceso:
+		var manca := mancano()
+		for i in manca:
+			out["P030%d" % i] = true
+		if manca.size() > 1 or p.scintilla_debole:
+			out["P0300"] = true
+		for x in [["K17", "P0135"], ["K18", "P0141"], ["L10", "P0443"]]:
+			if c.ampere[x[0]] < 0.1:
+				out[x[1]] = true
+		for x in [[p.farfalla_salta, "P0120"], [p.sonda != "oscilla", "P0130"], [p.battito_muto, "P0325"], [p.fase_muta, "P0340"], [p.valle == "oscilla", "P0420"], [p.attuatore_bloccato, "P0505"], [absf(p.map_piu) > 60.0, "P0105"]]:
+			if x[0]:
+				out[x[1]] = true
+		for s in ["minimo", "alto"]:
+			metti(s)
+			var k: float = motore().correzione
+			if absf(k) > SOGLIA and manca.is_empty():
+				out["P0171" if k > 0.0 else "P0172"] = true
+	var leggibili := metti("mar").dialoga()
+	metti(prima[0], prima[1])
+	var lista := out.keys()
+	lista.sort()
+	return lista if leggibili else []
+
+
+## Quello che dicono ABS, servosterzo e body computer: solo descrizioni, senza codici inventati.
+func altre_centraline() -> Array:
+	var prima := [stato, caldo]
+	metti("mar")
+	var motore_risponde := dialoga()
+	var acceso_ := strumento()
+	metti(prima[0], prima[1])
+	if not acceso_:
+		return []
+	var out := []
+	if _muto("CANc"):
+		out.append("Body computer: nessuna risposta da motore e ABS")
+	elif not motore_risponde:
+		out.append("Body computer: nessuna risposta dal motore")
+	if p.abs != "":
+		out.append("ABS: segnale assente, %s" % p.abs)
+	if p.sterzo:
+		out.append("Servosterzo: guasto interno del piantone")
+	return out
+
+
+## Le spie che restano accese dopo l'avviamento (o in MAR, se non parte).
+func spie() -> Array:
+	var prima := [stato, caldo]
+	var errori := codici()
+	metti("minimo")
+	var out := []
+	if acceso:
+		if circuito.luce("E50s") > 0.1:
+			out.append("batteria")
+		if not mancano().is_empty() or p.scintilla_debole:
+			out.append("motore, lampeggiante")
+		elif not errori.is_empty():
+			out.append("motore, fissa")
+		if p.olio[0] < 0.4 or p.spia_olio:
+			out.append("olio")
+		if p.scalda:
+			out.append("temperatura")
+	elif _muto("CANc"):
+		out.append("chiave")
+	elif circuito.v("e1", "31") > 6.0 and not circuito.chiusi.M10r:
+		out.append("motore spenta anche in MAR")
+	for x in [[p.abs != "", "ABS"], [p.sterzo, "servosterzo"], [p.livello_freni, "freni"]]:
+		if x[0]:
+			out.append(x[1])
+	metti(prima[0], prima[1])
+	return out
+
+
+# --- Prove ------------------------------------------------------------------------------------------------------------
+static func scheda_prova(i: String) -> Dictionary:
+	for d in dati().prove:
+		if d.id == i:
+			return d
+	return {}
+
+
+## Il risultato di una prova, come lo si legge o lo si sente.
+func prova(i: String) -> String:
+	if esiti.has(i):
+		return esiti[i]
+	var d := scheda_prova(i)
+	var r: String
+	if d.has("sano"):
+		r = d.sano if not i in CON_MOTORE or metti("minimo").acceso else NON_PARTE
+	else:
+		r = call("_" + i)
+	metti("fermo")
+	return r
+
+
+func _avviamento() -> String:
+	metti("minimo")
+	if acceso:
+		return "Parte subito"
+	if gira:
+		return "Il motorino gira velocissimo, a vuoto. Non parte" if _somma(p.compressione) < 8.0 else "Il motorino gira bene, non parte"
+	return "Il motorino non ce la fa: un clic, o un giro lentissimo"
+
+
+func _minimo() -> String:
+	if not metti("minimo").acceso:
+		return NON_PARTE
+	var m := motore()
+	var giri := _giri(m) + " giri"
+	if not mancano().is_empty():
+		return giri + ", trema: mancano dei colpi"
+	if p.attuatore_bloccato:
+		return giri + ", quasi si spegne"
+	if m.passi < 5.0:
+		return giri + ", alto e ballerino"
+	return giri + (", ruvido" if p.denti else ", appena mosso" if m.passi < 30.0 else ", regolare")
+
+
+func _coda() -> String:
+	if not metti("minimo").acceso:
+		return NON_PARTE
+	if not circuito.comanda({"motore_caldo": 1}).ampere.N12a > 3.0:
+		return "Sale oltre 105 °C, la ventola non parte"
+	return "La ventola parte, ma la temperatura sale ancora" if p.scalda else "La ventola parte a 95 °C e la temperatura scende"
+
+
+func _batteria_riposo() -> String:
+	metti("fermo")
+	return virgola(circuito.v("30")) + " V"
+
+
+## Senza relè dell'iniezione il motore non parte: si misura con calma.
+func _batteria_avvio() -> String:
+	metti("fermo")
+	var c := circuito
+	var r: float = c.e.T09.get("r", 0.003)
+	c.e.T09.r = 1e9
+	c.comanda({"chiave": 2})
+	var x := c.v("30")
+	c.e.T09.r = r
+	c.comanda({"chiave": 0})
+	return virgola(x) + " V"
+
+
+func _ricarica() -> String:
+	if not metti("minimo").acceso:
+		return NON_PARTE
+	circuito.comanda({"luci": 2})
+	return virgola(circuito.v("30")) + " V"
+
+
+func _massa_motore() -> String:
+	metti("fermo")
+	var c := circuito.comanda({"chiave": 2})
+	var x := absf(c.v("31M")) if c.comandi.chiave == 2 else 0.0  # partito subito: caduta trascurabile
+	return "Meno di 0,5 V" if x < 0.5 else virgola(x) + " V"
+
+
+func _masse() -> String:
+	metti("minimo")
+	var c := circuito.comanda({"luci": 2, "freno": 1, "retro": 1, "ventola": 4, "lunotto": 1, "clacson": 1, "tergi": 1})
+	var out := []
+	for x in [["morsetto della batteria", "n1", "0"], ["riscaldamento (C16)", "31C", "31"], ["fanale destro", "rd", "31"], ["fanale sinistro", "rs", "31"], ["centralina motore", "31E", "31"]]:
+		if absf(c.v(x[1], x[2])) > 0.3:
+			out.append(x[0])
+	return "Caduta su: " + ", ".join(out) if out else "Tutte sotto 0,3 V"
+
+
+func _fusibili() -> String:
+	_servizi()
+	metti("minimo")
+	var c := circuito
+	var out := c.e.keys().filter(func(i: String) -> bool: return c.e[i].tipo == "fusibile" and (c.bruciati.has(i) or c.e[i].get("r", 0.0) >= 1e9))
+	out.sort()
+	return "Bruciato: " + ", ".join(out) if out else "Tutti interi"
+
+
+func _rele() -> String:
+	metti("minimo")
+	var c := circuito
+	var out := {}
+	for k in [{"luci": 3, "clacson": 1, "motore_caldo": 1}, {"motore_caldo": 2}]:
+		c.comanda(k)
+		for i: String in c.e:
+			if c.e[i].tipo == "rele" and i[0] == "T" and c.chiusi[i] and c.e[i].get("r", 0.0) >= 1e9:
+				out[i] = true
+	var lista := out.keys()
+	lista.sort()
+	return "Scatta ma non fa passare corrente: " + ", ".join(lista) if lista else "Tutti chiudono"
+
+
+func _giro_luci() -> String:
+	metti("mar")
+	var c := circuito
+	var male := []
+	for x in [["luci", 1, "PD PS PAD PAS"], ["luci", 2, "LDa LSa"], ["luci", 3, "LDb LSb"], ["freno", 1, "SD SS S3"], ["retro", 1, "RD"]]:
+		var k := {"luci": 0, "freno": 0, "retro": 0}
+		k[x[0]] = x[1]
+		c.comanda(k)
+		for i in x[2].split(" "):
+			if c.luce(i) < 0.5:
+				male.append(c.e[i].nome.split(" (")[0].to_lower())
+	return "Spente o fioche: " + ", ".join(male) if male else "Tutte accese"
+
+
+func _servizi() -> Array:
+	metti("mar")
+	var c := circuito
+	var male := []
+	for x in [["clacson", 1, "N30", 2, "clacson"], ["tergi", 1, "N50a", 2, "tergi lento"], ["tergi", 2, "N50b", 4, "tergi veloce"], ["lava", 1, "N52", 1, "lavavetri"], ["lunotto", 1, "LUN", 6, "lunotto"],
+			["ventola", 1, "N85", 2, "ventola alla 1"], ["ventola", 2, "N85", 4, "ventola alla 2"], ["ventola", 3, "N85", 6, "ventola alla 3"], ["ventola", 4, "N85", 10, "ventola alla 4"]]:
+		c.comanda({x[0]: x[1]})
+		if absf(c.ampere[x[2]]) < x[3]:
+			male.append(x[4])
+		c.comanda({x[0]: 0})
+	if c.v("o1", "31") < 9.0:
+		male.append("radio")
+	return male
+
+
+func _giro_servizi() -> String:
+	var male := _servizi()
+	return "Non vanno: " + ", ".join(male) if male else "Tutto funziona"
+
+
+func _pompa_va() -> bool:
+	metti("mar")
+	return circuito.ampere.N40 > 3.0
+
+
+func _pompa() -> String:
+	return "Ronza circa 3 secondi, poi tace" if _pompa_va() else "Silenzio"
+
+
+func _inerziale() -> String:
+	return "Scattato" if circuito.e.I50.get("r", 0.0) >= 1e9 else "Premuto, a posto"
+
+
+func _scintilla() -> String:
+	var c := metti("mar").circuito.comanda({"chiave": 2})
+	if not (c.gira or c.acceso):
+		return NON_GIRA
+	if not c.ampere.A30 > 1.5 or _muto("K46") or _muto("CANc"):
+		return "Assente su tutti e quattro"
+	var senza := range(1, 5).filter(func(i: int) -> bool: return p.scintilla[i - 1] == 0)
+	return "Manca su: " + ", ".join(senza) if senza else "Scocca su tutti e quattro"
+
+
+func _bar(k: String) -> String:
+	return " - ".join(p[k].map(func(x: float) -> String: return virgola(x))) + " bar"
+
+
+func _compressione() -> String:
+	metti("fermo")
+	circuito.comanda({"chiave": 2})
+	return _bar("compressione") if circuito.gira or circuito.acceso else NON_GIRA
+
+
+func _compressione_olio() -> String:
+	return _bar("compressione_olio") if "bar" in _compressione() else NON_GIRA
+
+
+func _pressione_benzina() -> String:
+	return virgola(p.pressione if _pompa_va() else 0.0) + " bar"
+
+
+func _tenuta_benzina() -> String:
+	return "Cala di %s bar" % virgola(p.tenuta_benzina) if _pompa_va() else "Non si può fare: la pompa non va"
+
+
+func _attuatore() -> String:
+	if not metti("minimo").dialoga():
+		return "Non si può fare: lo strumento non dialoga"
+	if not acceso:
+		return NON_PARTE
+	return "I giri non cambiano" if p.attuatore_bloccato else "I giri salgono e scendono"
+
+
+func _ohm_acqua() -> String:
+	metti("minimo")
+	caldo = acceso
+	return "%d ohm, motore a %d °C" % [roundi(ohm()), roundi(temperatura())]
+
+
+func _pressione_olio() -> String:
+	if not metti("minimo").acceso:
+		return NON_PARTE
+	return "%s bar al minimo, %s a 4000 giri" % [virgola(p.olio[0], 2), virgola(p.olio[1])]
+
+
+## Tutto quello che si puo' sapere di quest'auto.
+func firma() -> Dictionary:
+	var out := {}
+	for d in dati().prove:
+		out["prova " + d.id] = prova(d.id)
+	for s in ["mar", "minimo", "alto"]:
+		var x := metti(s).parametri()
+		for k in x:
+			out[s + " " + k] = x[k]
+	out.spie = ", ".join(spie())
+	out.codici = ", ".join(codici())
+	out.altre = ", ".join(altre_centraline())
+	out.strumento = "acceso" if metti("mar").strumento() else "spento"
+	metti("fermo")
+	return out

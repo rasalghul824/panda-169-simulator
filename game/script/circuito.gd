@@ -206,7 +206,7 @@ func _equilibrio() -> void:
 
 ## Il motore resta acceso se ha pompa, iniettori, bobina, centralina e segnale di giri.
 func puo_andare() -> bool:
-	return ampere.N40 > 3.0 and ampere.N70 > 0.4 and ampere.A30 > 1.5 and chiusi.M10r and not e.K46.get("muto", false)
+	return ampere.N40 > 3.0 and ampere.N70 > 0.4 and ampere.A30 > 1.5 and chiusi.M10r and not e.K46.get("muto", false) and not e.CANc.get("muto", false)
 
 
 func calcola() -> void:

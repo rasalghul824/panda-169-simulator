@@ -24,3 +24,4 @@ for f in tests/test_*.py; do echo "$f"; python3 -m pytest -q "$f"; done
 "$GODOT" --headless --path game --import >/dev/null 2>&1
 "$GODOT" --headless --path game -s res://test/esegui_test.gd
 "$GODOT" --headless --path game -s res://test/solo_elettrico.gd
+"$GODOT" --headless --path game -s res://test/solo_diagnosi.gd

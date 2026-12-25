@@ -1,10 +1,10 @@
 # Stato del progetto
 
-Aggiornato: 24 dicembre 2026
+Aggiornato: 25 dicembre 2026
 
 ## Grafica realistica: stile approvato, lavoro rimandato
 
-Il 25 dicembre 2026 l'utente ha approvato lo stile della prova (freno anteriore e ruota, ramo `grafica-realistica`). Prima si completano le parti tecniche; **quando lo chiede, si rifa' l'estetica di ogni pezzo**. Regola in `CLAUDE.md`, metodo e piano in `docs/GRAFICA.md`.
+Il 25 dicembre 2026 l'utente ha approvato lo stile della prova (freno anteriore e ruota, ramo `grafica-realistica`, ora unito in `main`). Prima si completano le parti tecniche; **quando lo chiede, si rifa' l'estetica di ogni pezzo**. Regola in `CLAUDE.md`, metodo e piano in `docs/GRAFICA.md`.
 
 ## Decisioni prese
 
@@ -171,13 +171,13 @@ Scheda unica: `docs/parti/alimentazione.md`. In tutto 61 quote da verificare.
 | Componente | Stato |
 |---|---|
 | Batteria, morsetti, cavi grossi, centralina fusibili, 35 fusibili e 8 relè | Fatto: 11 schede |
-| Centraline, quadro, chiave, devioguida, luci, clacson, tergi, lavavetri | Fatto: 11 schede |
+| Centraline, presa di diagnosi, quadro, chiave, devioguida, luci, clacson, tergi, lavavetri | Fatto: 12 schede |
 | Sensori e interruttori | Fatto: 10 schede, avvitati in fori veri |
 | Quattro cablaggi con 51 connettori | Fatto: 4 schede, percorsi calcolati senza contatti |
-| Vista "Elettrico" | Fatto: sette circuiti da seguire, smontaggio, 23 passi |
-| Vista "Schema" | Fatto: schema calcolato, tester, sette tavole (anche la ventola dell'abitacolo), 19 guasti da trovare |
+| Vista "Elettrico" | Fatto: otto circuiti da seguire, smontaggio, 24 passi |
+| Vista "Schema" | Fatto: schema calcolato, tester, otto tavole (anche ventola dell'abitacolo e presa di diagnosi), 23 guasti da trovare |
 
-Scheda unica: `docs/parti/elettrico.md`. In tutto 98 quote da verificare. Pompa, valvola dei vapori e interruttore inerziale sono quelli del gruppo Benzina: i cavi arrivano li'.
+Scheda unica: `docs/parti/elettrico.md`. In tutto 102 quote da verificare. Pompa, valvola dei vapori e interruttore inerziale sono quelli del gruppo Benzina: i cavi arrivano li'.
 
 ## Gruppo 14: scocca anteriore e pianale
 
@@ -263,6 +263,15 @@ Scheda unica: `docs/parti/porte.md`. 28 quote da verificare. Cerniere e paraurti
 | Vista "Interni" | Fatto: 24 passi, si arriva alla pompa della benzina |
 
 Scheda unica: `docs/parti/interni.md`. 34 quote da verificare. Coppie dal manuale Fiat.
+
+## Gruppo 21: diagnosi completa
+
+| Componente | Stato |
+|---|---|
+| Presa di diagnosi e tavola "Presa" nello schema | Fatto: 1 scheda, 4 guasti elettrici nuovi |
+| Vista "Diagnosi" | Fatto: 81 guasti su tutta l'auto, 61 prove, strumento con valori ed errori, giro guidato |
+
+Scheda unica: `docs/parti/diagnosi.md`. Compressione, codici P e posto della presa da confermare.
 **Prossimo**: serrature e alzacristalli coi loro circuiti; insieme, cavi e circuito dei fendinebbia (F15 a sinistra, F16 a destra).
 
 ## Lato
@@ -274,7 +283,7 @@ Codice pinza: Febi, Brembo e quasi tutti i rivenditori danno 77364842 a destra; 
 
 ## Gruppi successivi
 
-Serrature e alzacristalli con i loro circuiti, airbag, radio, tappeto, cinture dietro, molle del portellone, tergilunotto, diagnosi completa.
+Serrature e alzacristalli con i loro circuiti, airbag, radio, tappeto, cinture dietro, molle del portellone, tergilunotto. Ogni circuito o pezzo nuovo porta anche i suoi guasti in `game/dati/diagnosi.json`.
 
 ## Questioni aperte
 

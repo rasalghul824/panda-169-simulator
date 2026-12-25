@@ -246,6 +246,7 @@ const PEZZI := {
 	"rele": ["Relè", 0.09, Vector2(0.6, 0.4)],
 	"centralina_motore": ["Centr. motore", 0.45, Vector2(2.6, 0.4)],
 	"body_computer": ["Body comp.", 0.42, Vector2(-0.4, 0.3)],
+	"presa_diagnosi": ["Presa diagn.", 0.14, Vector2(-0.4, 0.3)],
 	"quadro_strumenti": ["Quadro", 0.65, Vector2(-0.3, 0.25)],
 	"blocchetto_accensione": ["Chiave", 0.25, Vector2(-0.6, 0.3)],
 	"devioguida": ["Devioguida", 0.55, Vector2(-0.5, 0.4)],
@@ -271,6 +272,7 @@ const PEZZI := {
 	"cablaggio_posteriore": ["Posteriore", 3.2, Vector2(0.7, 0.6)],
 	"impianto_elettrico": ["Elettrico", 4.0, Vector2(0.85, 0.62)],
 	"schema_elettrico": ["Schema", 1.0, Vector2(0.0, 0.0)],
+	"diagnosi": ["Diagnosi", 1.0, Vector2(0.0, 0.0)],
 	"radiatore": ["Radiatore", 0.95, Vector2(-0.6, 0.3)],
 	"elettroventola": ["Ventola", 0.85, Vector2(-0.6, 0.3)],
 	"manicotto_superiore": ["Man. alto", 0.55, Vector2(-1.2, 0.4)],
@@ -473,7 +475,7 @@ const GRUPPI := {
 	"Marce": ["albero_primario", "albero_secondario", "ingranaggio_prima", "ingranaggio_seconda", "ingranaggio_terza", "ingranaggio_quarta", "ingranaggio_quinta", "conduttore_quinta", "mozzo_12", "mozzo_34", "mozzo_5", "manicotto_12", "manicotto_sincronizzatore", "anello_sincronizzatore", "ingranaggio_retro", "perno_retro", "cuscinetto_primario", "cuscinetto_secondario", "paraolio_primario", "dado_quinta"],
 	"Differenz.": ["corona_differenziale", "scatola_differenziale", "planetario", "satellite", "perno_satelliti", "vite_corona", "cuscinetto_differenziale", "paraolio_semiasse", "anello_semiasse", "sensore_velocita"],
 	"Batteria": ["batteria", "vaschetta_batteria", "morsetto_positivo", "morsetto_negativo", "cavo_positivo", "cavo_massa", "cavo_alternatore", "centralina_vano_motore", "fusibile", "maxifusibile", "rele", "cablaggio_motore", "cablaggio_anteriore", "cablaggio_plancia", "cablaggio_posteriore"],
-	"Elettrico": ["centralina_motore", "body_computer", "quadro_strumenti", "blocchetto_accensione", "devioguida", "faro_ant", "lampada_h4", "fanale_post", "clacson", "motorino_tergicristallo", "pompa_lavavetri"],
+	"Elettrico": ["centralina_motore", "body_computer", "presa_diagnosi", "quadro_strumenti", "blocchetto_accensione", "devioguida", "faro_ant", "lampada_h4", "fanale_post", "clacson", "motorino_tergicristallo", "pompa_lavavetri"],
 	"Sensori": ["sensore_temperatura", "sensore_pressione", "pressostato_olio", "sensore_detonazione", "sensore_farfalla", "attuatore_minimo", "interruttore_retromarcia", "interruttore_stop", "interruttore_freno_mano", "sensore_abs_post", "sonda_valle"],
 	"Raffredd.": ["radiatore", "elettroventola", "vite_ventola", "vite_spurgo_radiatore", "gommino_radiatore", "manicotto_superiore", "manicotto_inferiore", "tubo_acqua", "vite_tubo_acqua",
 		"vaschetta_acqua", "tappo_vaschetta", "tubo_vaschetta", "tubo_sfiato", "fascetta_grande", "fascetta_media", "fascetta_piccola"],
@@ -488,7 +490,7 @@ const GRUPPI := {
 	"Cellula": ["paratia", "tunnel_pianale", "sottoporta", "fiancata", "tetto", "passaruota_post", "pannello_coda"],
 	"Porte": ["porta_ant", "porta_post", "vetro_porta_ant", "vetro_porta_post", "vetro_laterale", "cerniera_porta", "maniglia_porta", "specchio_est", "portellone", "lunotto", "parabrezza", "griglia_parabrezza", "paraurti_post", "sportello_benzina", "vite_cerniera_porta", "vite_paraurti_post"],
 	"Interni": ["sedile_ant", "guida_sedile", "poggiatesta", "sedile_post", "schienale_post", "cintura_ant", "pannello_porta_ant", "pannello_porta_post", "mobiletto", "cielo_tetto", "mensola_bagagli", "vite_sedile", "vite_cintura"],
-	"Insieme": ["motore", "cambio", "comandi", "raffreddamento", "alimentazione", "scarico", "scocca", "cellula", "porte", "interni", "carrozzeria", "aria", "plancia", "impianto_elettrico", "schema_elettrico", "montati", "posteriore", "sospensione_post", "banco", "sterzo", "impianto_freni"],
+	"Insieme": ["motore", "cambio", "comandi", "raffreddamento", "alimentazione", "scarico", "scocca", "cellula", "porte", "interni", "carrozzeria", "aria", "plancia", "impianto_elettrico", "schema_elettrico", "diagnosi", "montati", "posteriore", "sospensione_post", "banco", "sterzo", "impianto_freni"],
 }
 ## Sequenza di smontaggio: testo del pulsante, proprieta' animata, valore finale, spiegazione.
 const PASSI := [
@@ -629,6 +631,7 @@ const AUTO := {
 	"comandi": ["Comandi del cambio", "Pedale e leva, tre cavi, cambio. Ogni cavo ha la sua lunghezza vera: quello che entra da un lato esce dall'altro.\n\nArancione: frizione. Giallo: innesto. Azzurro: selezione. Sull'auto sono neri.\n\nMotore non disegnato. Posizioni e percorso delle guaine sono stimati."],
 	"impianto_elettrico": ["Impianto elettrico", "Batteria, fusibili, centraline, sensori e tutti i cavi. Ogni fascio è più grosso dove passano più fili.\n\nVerde: motore. Azzurro: anteriore. Viola: plancia. Rosa: posteriore.\n\nFusibili e codici sono del manuale Fiat; posizioni e percorsi sono stimati."],
 	"schema_elettrico": ["Schema elettrico", "Tocca un filo per misurarlo, un simbolo per sapere cos'è. Nero e rosso sono i puntali del tester.\n\nPercorsi principali e fusibili dal manuale Fiat; schema semplificato, resistenze stimate."],
+	"diagnosi": ["Diagnosi", "Un'auto intera con un difetto: sintomo, spie, strumento, prove a mano. Trova il pezzo.\n\nPressioni, temperature e ohm dal manuale Fiat. Minuti e valori dei guasti sono stimati."],
 	"raffreddamento": ["Raffreddamento", "Trascina il cursore: è la temperatura del motore, da 20 a 110 gradi. Termostato, ventola e livello rispondono da soli.\n\nPalline rosse: acqua calda. Azzurre: raffreddata.\n\nVersione senza clima, con vaschetta separata. Posizioni e soglie della ventola sono stimate."],
 	"alimentazione": ["Alimentazione benzina", "Trascina il cursore: sono i litri nel serbatoio, da 0 a 35. Livello, galleggiante e spia rispondono da soli.\n\nPalline gialle: benzina. Verdi: vapori e aria che esce. Azzurre: aria che lava il filtro a carboni.\n\nForma del serbatoio, posizioni e percorsi sono stimati."],
 	"scarico": ["Impianto di scarico", "Dal catalizzatore alla coda: 2,9 metri appesi a quattro gommini.\n\nLunghezze di tubo e silenziatore di catalogo.\n\nArancione: ganci della scocca. Percorso e forma del silenziatore sono stimati."],
@@ -658,6 +661,7 @@ var cursore: HSlider  ## Il volante, nella vista Sterzo.
 var menu: VBoxContainer  ## Scelta del pezzo: aperta copre il resto, cosi' il testo ha sempre posto.
 var resto: VBoxContainer
 var _attesa_fps := 0.0
+var _dove_diagnosi := DiagnosiAuto.TUTTI  ## Gruppo scelto nella diagnosi: resta passando da un pezzo all'altro.
 var fotogrammi := 16  ## Quanti ne somma una foto. Le prove veloci ne usano meno.
 var scegli: Button
 var grafica: Button
@@ -816,7 +820,7 @@ func _mostra_gruppo(g: String) -> void:
 
 ## I passi da fare nelle viste con piu' pezzi; vuoto per i pezzi singoli.
 func _passi() -> Array:
-	return {"montati": PASSI, "posteriore": PASSI_POSTERIORE, "sospensione_post": PASSI_ASSALE, "banco": PASSI_BANCO, "sterzo": Sterzo.PASSI, "impianto_freni": ImpiantoFreni.PASSI, "motore": Motore.PASSI, "cambio": Cambio.PASSI, "comandi": Comandi.PASSI, "raffreddamento": Raffreddamento.PASSI, "alimentazione": Alimentazione.PASSI, "scarico": Scarico.PASSI, "scocca": Scocca.PASSI, "carrozzeria": Carrozzeria.PASSI, "aria": Aria.PASSI, "plancia": Plancia.PASSI, "cellula": Cellula.PASSI, "porte": Porte.PASSI, "interni": Interni.PASSI, "impianto_elettrico": ImpiantoElettrico.PASSI, "schema_elettrico": contenuto.passi if contenuto is SchemaElettrico else SchemaElettrico.PASSI}.get(vista, [])
+	return {"montati": PASSI, "posteriore": PASSI_POSTERIORE, "sospensione_post": PASSI_ASSALE, "banco": PASSI_BANCO, "sterzo": Sterzo.PASSI, "impianto_freni": ImpiantoFreni.PASSI, "motore": Motore.PASSI, "cambio": Cambio.PASSI, "comandi": Comandi.PASSI, "raffreddamento": Raffreddamento.PASSI, "alimentazione": Alimentazione.PASSI, "scarico": Scarico.PASSI, "scocca": Scocca.PASSI, "carrozzeria": Carrozzeria.PASSI, "aria": Aria.PASSI, "plancia": Plancia.PASSI, "cellula": Cellula.PASSI, "porte": Porte.PASSI, "interni": Interni.PASSI, "impianto_elettrico": ImpiantoElettrico.PASSI, "schema_elettrico": contenuto.passi if contenuto is SchemaElettrico else SchemaElettrico.PASSI, "diagnosi": contenuto.passi if contenuto is DiagnosiAuto else DiagnosiAuto.PASSI}.get(vista, [])
 
 
 func apri(nome: String) -> void:
@@ -844,7 +848,7 @@ func apri(nome: String) -> void:
 		lati.visible = false
 		%Titolo.text = AUTO[nome][0]
 		%Info.text = AUTO[nome][1]
-		_pulsanti({"nuovi": "Tutto funziona", "usurati": "Trova il guasto"} if nome == "schema_elettrico" else {"nuovi": "Nuovi", "usurati": "Usurati"})
+		_pulsanti({"nuovi": "Tutto funziona", "usurati": "Trova il guasto"} if nome in ["schema_elettrico", "diagnosi"] else {"nuovi": "Nuovi", "usurati": "Usurati"})
 		mostra("nuovi")
 		return
 	lati.visible = nome in COMPLESSIVI or Parte.carica(nome).ha_lato()
@@ -943,7 +947,10 @@ func mostra(nome: String) -> void:
 		contenuto = assale
 		passo = 0
 	elif vista in AUTO:
-		contenuto = {"sterzo": Sterzo, "impianto_freni": ImpiantoFreni, "motore": Motore, "cambio": Cambio, "comandi": Comandi, "raffreddamento": Raffreddamento, "alimentazione": Alimentazione, "scarico": Scarico, "scocca": Scocca, "carrozzeria": Carrozzeria, "aria": Aria, "plancia": Plancia, "cellula": Cellula, "porte": Porte, "interni": Interni, "impianto_elettrico": ImpiantoElettrico, "schema_elettrico": SchemaElettrico}[vista].new()
+		contenuto = {"sterzo": Sterzo, "impianto_freni": ImpiantoFreni, "motore": Motore, "cambio": Cambio, "comandi": Comandi, "raffreddamento": Raffreddamento, "alimentazione": Alimentazione, "scarico": Scarico, "scocca": Scocca, "carrozzeria": Carrozzeria, "aria": Aria, "plancia": Plancia, "cellula": Cellula, "porte": Porte, "interni": Interni, "impianto_elettrico": ImpiantoElettrico, "schema_elettrico": SchemaElettrico, "diagnosi": DiagnosiAuto}[vista].new()
+		if contenuto is DiagnosiAuto:
+			contenuto.guarda_pezzo.connect(_guarda_pezzo)
+			contenuto.dove = _dove_diagnosi
 		contenuto.monta(nome == "usurati")
 		contenuto.basis = Basis(Vector3.DOWN, Vector3.BACK, Vector3.LEFT)
 		cursore.set_value_no_signal(Alimentazione.LITRI if vista == "alimentazione" else 0.0)
@@ -1002,7 +1009,10 @@ func _mostra_passo() -> void:
 func _azione() -> void:
 	if _passi():
 		var p: Array = _passi()[passo]
-		create_tween().set_trans(Tween.TRANS_CUBIC).tween_property(contenuto, p[1], p[2], _durata(p[1]))
+		if p[2] is String or contenuto is DiagnosiAuto:
+			contenuto.set(p[1], p[2])  # una scelta, non un movimento
+		else:
+			create_tween().set_trans(Tween.TRANS_CUBIC).tween_property(contenuto, p[1], p[2], _durata(p[1]))
 		if p[1] == "ruota_tolta":
 			create_tween().set_trans(Tween.TRANS_CUBIC).tween_method(_allontana, distanza, distanza / _lontano() if p[2] == 1.0 else distanza * _lontano(), 0.9)
 		if p[1] == "dado_duomo_tolto":
@@ -1093,6 +1103,12 @@ func _lontano() -> float:
 	return LONTANO_ASSALE if vista == "sospensione_post" else LONTANO
 
 
+## Dalla diagnosi al pezzo rovinato.
+func _guarda_pezzo(pezzo: String, nome: String) -> void:
+	apri(pezzo)
+	mostra(nome)
+
+
 func _pulsanti(etichette: Dictionary) -> void:
 	for b in %Varianti.get_children():
 		%Varianti.remove_child(b)
@@ -1121,7 +1137,7 @@ func italiano(formato: String, valore: float) -> String:
 
 ## Mette il centro dell'ingombro nel punto osservato.
 func _centra() -> void:
-	if contenuto is SospensionePosteriore or contenuto is Sterzo or contenuto is ImpiantoFreni or contenuto is Motore or contenuto is Cambio or contenuto is Comandi or contenuto is Raffreddamento or contenuto is Alimentazione or contenuto is Scarico or contenuto is Scocca or contenuto is Carrozzeria or contenuto is Aria or contenuto is Plancia or contenuto is GruppoAuto or contenuto is ImpiantoElettrico or contenuto is SchemaElettrico:
+	if contenuto is SospensionePosteriore or contenuto is Sterzo or contenuto is ImpiantoFreni or contenuto is Motore or contenuto is Cambio or contenuto is Comandi or contenuto is Raffreddamento or contenuto is Alimentazione or contenuto is Scarico or contenuto is Scocca or contenuto is Carrozzeria or contenuto is Aria or contenuto is Plancia or contenuto is GruppoAuto or contenuto is ImpiantoElettrico or contenuto is SchemaElettrico or contenuto is DiagnosiAuto:
 		contenuto.position = -(contenuto.basis * contenuto.centro)
 		return
 	var tutto := AABB()
@@ -1223,10 +1239,19 @@ func _foto_da_riga_di_comando() -> void:
 			_azione()
 			if _passi():
 				await get_tree().create_timer(1.1).timeout
-		elif a.begins_with("--guasto=") and contenuto is SchemaElettrico:
+		elif a.begins_with("--guasto=") and (contenuto is SchemaElettrico or contenuto is DiagnosiAuto):
 			contenuto.scegli_guasto(a.trim_prefix("--guasto="))
 			passo = 0
 			_mostra_passo()
+		elif a.begins_with("--prova=") and contenuto is DiagnosiAuto:
+			contenuto.prova(a.trim_prefix("--prova="))
+		elif a.begins_with("--pagina=") and contenuto is DiagnosiAuto:
+			contenuto.mostra_pagina(int(a.trim_prefix("--pagina=")))
+		elif a.begins_with("--motore=") and contenuto is DiagnosiAuto:  # mar, minimo, alto
+			contenuto.letti = true
+			contenuto.accendi(a.trim_prefix("--motore="), true)
+		elif a.begins_with("--cambia=") and contenuto is DiagnosiAuto:
+			contenuto.accusa(a.trim_prefix("--cambia="))
 		elif a.begins_with("--comando=") and contenuto is SchemaElettrico:  # chiave,1
 			var c := a.trim_prefix("--comando=").split(",")
 			contenuto.set(c[0], float(c[1]))

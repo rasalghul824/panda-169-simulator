@@ -9,7 +9,7 @@ Simulatore didattico di una sola auto: Fiat Panda (169) 1.2 8v. L'utente impara 
 Deciso dall'utente il 25 dicembre 2026. Lo stile realistico provato su freno anteriore e ruota (ramo `grafica-realistica`) **e' approvato**, ma prima si finiscono tutte le parti tecniche.
 
 - **Fino ad allora**: solo parti tecniche. Non estendere lo stile, non proporlo a ogni chat. I pezzi nuovi usano i materiali semplici di sempre, con nomi chiari (`ghisa`, `zinco`, `gomma`...): serviranno a scegliere il materiale vero.
-- **Quando l'utente lo chiede**: va rifatta l'estetica di OGNI pezzo del gioco, nessuno escluso, compresi quelli aggiunti dopo la prova. Metodo, ordine dei gruppi e foto da chiedere: `docs/GRAFICA.md` nel ramo `grafica-realistica`. Il lavoro e' finito solo quando nessun pezzo ha piu' i materiali vecchi.
+- **Quando l'utente lo chiede**: va rifatta l'estetica di OGNI pezzo del gioco, nessuno escluso, compresi quelli aggiunti dopo la prova. Metodo, ordine dei gruppi e foto da chiedere: `docs/GRAFICA.md`. Il lavoro e' finito solo quando nessun pezzo ha piu' i materiali vecchi.
 
 ## Procedura per ogni componente
 
@@ -45,6 +45,7 @@ Deciso dall'utente il 25 dicembre 2026. Lo stile realistico provato su freno ant
 - Filtro aria e riscaldamento: come sopra, con `blender/aria.py` e `game/dati/aria.json`.
 - Plancia, condotti e traversa: come sopra, con `blender/plancia.py` e `game/dati/plancia.json`. Il pezzo si chiama `rivestimento_plancia`.
 - Scocca dell'abitacolo, porte e interni: come sopra, con `blender/cellula.py`, `porte.py`, `interni.py` e i loro json; superfici comuni in `blender/superfici.py`. Pannelli di lamiera con `scatolato`.
+- Diagnosi: guasti e prove in `game/dati/diagnosi.json`, conti in `paziente.gd` e `tests/paziente.py` (cambiarli insieme). Ogni pezzo o circuito nuovo che si guasta va aggiunto anche li'. Dopo, cancellare `game/test/attesi_diagnosi.json` e rilanciare `tests/test_diagnosi.py`.
 - Materiali realistici: `game/script/libreria_materiali.gd` sceglie texture e usura dal nome del materiale nel GLB. Mai mettere texture nuove nei GLB. Cambiata la forma di un pezzo gia' rifatto, rilanciare `strumenti/campi.py <id>`. Regole in `docs/GRAFICA.md`.
 - Importare `bpy` prima di `bmesh`.
 - Assegnare i materiali con `comune.vesti` dopo le booleane, che lasciano slot vuoti.

@@ -46,7 +46,7 @@ def test_tutto_acceso_non_brucia_niente():
             assert abs(c.corrente(i)) < d["ampere"], i
 
 
-NON_PARTE = {"batteria_scarica", "morsetto_ossidato", "massa_motore", "fusibile_pompa", "inerziale", "rele_iniezione", "centralina_muta", "sensore_giri"}
+NON_PARTE = {"batteria_scarica", "morsetto_ossidato", "massa_motore", "fusibile_pompa", "inerziale", "rele_iniezione", "centralina_muta", "sensore_giri", "rete_can"}
 NON_GIRA = {"batteria_scarica", "morsetto_ossidato", "massa_motore"}
 
 

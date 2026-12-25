@@ -27,6 +27,7 @@
   "F23": {"nome": "Fusibile F23: blocchetto di accensione", "tipo": "fusibile", "pezzo": "fusibile F23", "ampere": 20},
   "F31": {"nome": "Fusibile F31: retromarcia", "tipo": "fusibile", "pezzo": "fusibile F31", "ampere": 5},
   "F37": {"nome": "Fusibile F37: stop", "tipo": "fusibile", "pezzo": "fusibile F37", "ampere": 10},
+  "F39": {"nome": "Fusibile F39: presa di diagnosi e radio", "tipo": "fusibile", "pezzo": "fusibile F39", "ampere": 10},
   "F40": {"nome": "Fusibile F40: lunotto termico", "tipo": "fusibile", "pezzo": "fusibile F40", "ampere": 30},
   "F43": {"nome": "Fusibile F43: tergicristallo", "tipo": "fusibile", "pezzo": "fusibile F43", "ampere": 30},
   "F51": {"nome": "Fusibile F51: quadro e plancia sotto chiave", "tipo": "fusibile", "pezzo": "fusibile F51", "ampere": 5},
@@ -121,7 +122,12 @@
   "H80t": {"nome": "Manopola della ventola, velocità 3", "tipo": "interruttore", "pezzo": "comandi_riscaldatore", "quando": {"ventola": [3]}},
   "H80d": {"nome": "Manopola della ventola, velocità 2", "tipo": "interruttore", "pezzo": "comandi_riscaldatore", "quando": {"ventola": [2]}},
   "H80u": {"nome": "Manopola della ventola, velocità 1", "tipo": "interruttore", "pezzo": "comandi_riscaldatore", "quando": {"ventola": [1]}},
-  "C16": {"nome": "Massa del riscaldamento (C16)", "tipo": "filo", "pezzo": "cablaggio_plancia", "r": 0.004}
+  "C16": {"nome": "Massa del riscaldamento (C16)", "tipo": "filo", "pezzo": "cablaggio_plancia", "r": 0.004},
+  "R10i": {"nome": "Presa di diagnosi (R10): pin 16, positivo", "tipo": "interruttore", "pezzo": "presa_diagnosi", "quando": {"strumento": [1]}},
+  "R10": {"nome": "Strumento di diagnosi, masse ai pin 4 e 5", "tipo": "carico", "pezzo": "presa_diagnosi", "watt": 5},
+  "RAD": {"nome": "Autoradio: memoria e accensione", "tipo": "carico", "pezzo": "cablaggio_plancia", "watt": 1},
+  "R10k": {"nome": "Pin 7: dati della centralina motore, passati dal body computer", "tipo": "segnale", "pezzo": "presa_diagnosi"},
+  "CANc": {"nome": "Rete C-CAN tra body computer, motore e ABS", "tipo": "segnale", "pezzo": "body_computer"}
 },
 "tavole": [
   {"id": "avviamento", "codice": "E5010", "nome": "Avviamento e ricarica", "breve": "Avviamento", "testo": "La chiave manda corrente piccola all'elettromagnete, che chiude il contatto grande: quasi 200 ampere dalla batteria al motorino. A motore acceso la corrente fa la strada al contrario, dall'alternatore alla batteria, passando dal motorino.",
@@ -205,6 +211,13 @@
     "q5 O30b q6 H80d 31C",
     "q6 O30c q7 H80u 31C",
     "15 M1ve q8 T08b 31"
+   ]},
+  {"id": "presa", "codice": "E8010", "nome": "Presa di diagnosi", "breve": "Presa", "testo": "Sotto la plancia a sinistra, sul body computer: 16 vie. Pin 16 positivo diretto da F39, 4 e 5 masse, 7 motore, 3 airbag, 9 servosterzo, 13 parcheggio. Motore e ABS parlano sulla rete con il body computer, e lui passa i dati alla presa. Lo stesso fusibile serve la radio.",
+   "cablaggi": {"cablaggio_plancia": ["B1 Y", "E50", "M86"], "cablaggio_anteriore": ["M10 A", "M50"]},
+   "segnali": ["R10k", "CANc"],
+   "rami": [
+    "30P F39 o1 R10i o2 R10 31",
+    "o1 RAD 31"
    ]}
 ],
 "comandi": [
@@ -218,7 +231,8 @@
   {"id": "lunotto", "nome": "Lunotto", "valori": ["spento", "acceso"]},
   {"id": "motore_caldo", "nome": "Temperatura motore", "valori": ["normale", "alta", "molto alta"]},
   {"id": "sterzo", "nome": "Volante", "valori": ["fermo", "in manovra"]},
-  {"id": "ventola", "nome": "Ventola abitacolo", "valori": ["0", "1", "2", "3", "4"]}
+  {"id": "ventola", "nome": "Ventola abitacolo", "valori": ["0", "1", "2", "3", "4"]},
+  {"id": "strumento", "nome": "Strumento", "valori": ["no", "collegato"]}
 ],
 "guasti": [
   {"id": "batteria_scarica", "colpevole": "A1", "effetto": {"volt": 11.4, "r": 0.07, "r_carica": 0.07}, "sintomo": "Giro la chiave: clic, spie fioche, il motorino non gira.", "spiegazione": "Batteria scarica: a riposo sotto i 12 volt, e in AVV crolla ancora. Ricaricala, poi cerca perché si è scaricata."},
@@ -239,6 +253,10 @@
   {"id": "termofusibile", "colpevole": "O30t", "effetto": {"r": 1000000000.0}, "sintomo": "La ventola dell'abitacolo va solo alla 4. Alla 1, 2 e 3 è morta.", "spiegazione": "Termofusibile della resistenza aperto: alla 4 la massa è diretta, alle altre passa di lì. Alla 1 misuri 12 volt prima e zero dopo. Cambia la resistenza, poi controlla che la ventola giri libera: se è dura, ribrucia."},
   {"id": "massa_ventola", "colpevole": "C16", "effetto": {"r": 0.9}, "sintomo": "La ventola soffia piano anche alla 4, e i vetri restano appannati.", "spiegazione": "Massa C16 ossidata. Il positivo era buono: i volt persi si vedono misurando tra il punto 31C e la scocca, con la ventola alla 4."},
   {"id": "rele_ventola", "colpevole": "T08", "effetto": {"r": 1000000000.0}, "sintomo": "Ventola dell'abitacolo ferma a tutte le velocità. Il fusibile è buono.", "spiegazione": "T08 col contatto bruciato: la bobina è alimentata, 12 volt entrano e non escono. Scambialo con uno uguale per la prova."},
-  {"id": "ventola_bloccata", "colpevole": "F08", "effetto": {"cambia": ["N85"], "ohm": 0.12}, "sintomo": "Alla 4 la ventola dell'abitacolo fa un ronzio, poi più niente a nessuna velocità.", "spiegazione": "Ventola bloccata: assorbe troppo e F08 salta. Il fusibile è l'effetto: smonta la ventola e cerca foglie, o boccole grippate."}
+  {"id": "ventola_bloccata", "colpevole": "F08", "effetto": {"cambia": ["N85"], "ohm": 0.12}, "sintomo": "Alla 4 la ventola dell'abitacolo fa un ronzio, poi più niente a nessuna velocità.", "spiegazione": "Ventola bloccata: assorbe troppo e F08 salta. Il fusibile è l'effetto: smonta la ventola e cerca foglie, o boccole grippate."},
+  {"id": "fusibile_presa", "colpevole": "F39", "effetto": {"r": 1000000000.0}, "sintomo": "La radio è muta e in officina lo strumento di diagnosi non si accende.", "spiegazione": "F39 bruciato: alimenta insieme radio e pin 16 della presa. Due cose morte che non c'entrano tra loro hanno quasi sempre in comune un fusibile o una massa."},
+  {"id": "fusibile_sonde", "colpevole": "F11", "effetto": {"r": 1000000000.0}, "sintomo": "Spia motore accesa. Lo strumento dà tre errori insieme: le due sonde e la valvola dei vapori.", "spiegazione": "F11 bruciato: riscaldatori delle due sonde e valvola dei vapori prendono corrente da lì. Tre errori, un fusibile: prima di comprare tre pezzi cerca che cosa hanno in comune."},
+  {"id": "rete_can", "colpevole": "CANc", "effetto": {"muto": true}, "sintomo": "Il motorino gira, il motore non parte e resta accesa la spia della chiave.", "spiegazione": "Rete C-CAN interrotta: il body computer non riesce a dare alla centralina motore il consenso della chiave, e quella non accende. I fusibili sono buoni: si cercano i due fili intrecciati della rete, spine comprese."},
+  {"id": "ventola_radiatore", "colpevole": "N12a", "effetto": {"cambia": ["N12a", "N12b"], "r": 1000000000.0}, "sintomo": "In coda la temperatura sale, in marcia torna normale.", "spiegazione": "Elettroventola col motore bruciato: arrivano 12 volt e non gira. In marcia basta l'aria della corsa, da fermo no."}
 ]
 }

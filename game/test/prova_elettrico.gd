@@ -27,7 +27,7 @@ func _circuito() -> void:
 	_ok(c.v("rd", "31") > 5.0 and c.luce("SD") < 0.1 and c.luce("PD") > 0.1, "massa del fanale ossidata, si accendono le luci sbagliate")
 	for g in Circuito.dati().guasti:
 		c = Circuito.new(g.id).comanda({"chiave": 1}).comanda({"chiave": 2})
-		_ok(c.acceso == not g.id in ["batteria_scarica", "morsetto_ossidato", "massa_motore", "fusibile_pompa", "inerziale", "rele_iniezione", "centralina_muta", "sensore_giri"], "guasto %s, motore %s" % [g.id, "acceso" if c.acceso else "fermo"])
+		_ok(c.acceso == not g.id in ["batteria_scarica", "morsetto_ossidato", "massa_motore", "fusibile_pompa", "inerziale", "rele_iniezione", "centralina_muta", "sensore_giri", "rete_can"], "guasto %s, motore %s" % [g.id, "acceso" if c.acceso else "fermo"])
 	c = Circuito.new("corto_clacson").comanda({"clacson": 1})
 	c.cambia_fusibili()
 	_ok(c.bruciati.has("F10"), "col filo a massa anche il fusibile nuovo brucia")

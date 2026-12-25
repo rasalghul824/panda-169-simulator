@@ -26,7 +26,10 @@ const PASSI := [
 	["Ventola alla 1", "ventola", 1.0, "Qui il positivo c'è sempre e si comanda la massa. T08 è chiuso perché la chiave è su MAR."],
 	["Ventola alla 4", "ventola", 4.0, "Alla 1 la corrente attraversa tutta la resistenza O30, che scalda: per questo sta nel flusso d'aria. Tocca N85 e guarda gli ampere."],
 	["Spegni la ventola", "ventola", 0.0, "Alla 4 la massa è diretta. Se una ventola va SOLO alla 4, è aperto il termofusibile O30t. Se non va mai: F08, T08, spina, massa C16."],
-	["Torna all'avviamento", "tavola", 0.0, "Tre prove col tester: positivo prima e dopo T08, volt ai capi della ventola, volt tra 31C e scocca."],
+	["Vai alla presa", "tavola", 7.0, "Tre prove col tester: positivo prima e dopo T08, volt ai capi della ventola, volt tra 31C e scocca."],
+	["Collega lo strumento", "strumento", 1.0, "La presa ha positivo e masse sue: si accende anche a chiave tolta. Per leggere le centraline però la chiave va su MAR."],
+	["Scollega lo strumento", "strumento", 0.0, "Se resta spento: F39, poi le masse ai pin 4 e 5. Se si accende ma non dialoga: chiave su MAR, poi la rete tra le centraline."],
+	["Torna all'avviamento", "tavola", 0.0, "La vista 'Diagnosi' usa questi stessi circuiti dentro un'auto intera, con sintomi, strumento e prove d'officina."],
 	["Spegni il motore", "chiave", 0.0, "Ora premi 'Trova il guasto' qui sopra: sintomo, comandi e tester, come con un cliente vero."],
 ]
 

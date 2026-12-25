@@ -1,0 +1,30 @@
+{
+  "id": "presa_diagnosi",
+  "nome": "Presa di diagnosi EOBD",
+  "gruppo": "elettrico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": []},
+  "materiale": {"nome": "plastica", "densita_kg_m3": 1300},
+  "quote": {
+    "vie": {"valore": 16, "unita": "n", "stato": "catalogo", "nota": "Manuale Fiat, scheda E8010: connettore R010."},
+    "larghezza": {"valore": 46, "unita": "mm", "stato": "stimato", "nota": "Da misurare. Forma a trapezio: entra in un verso solo."},
+    "altezza": {"valore": 21, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "profondita": {"valore": 26, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "passo_contatti": {"valore": 4, "unita": "mm", "stato": "da_confermare", "nota": "Passo comune delle prese a 16 vie, da verificare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Buona", "modello": "res://modelli/presa_diagnosi_nuova.glb"},
+    "ossidata": {"etichetta": "Ossidata", "modello": "res://modelli/presa_diagnosi_ossidata.glb"}
+  },
+  "ispezione": {
+    "invito": "Togli lo sportello sotto la plancia a sinistra: la presa è lì.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "Codice R10. Pin 16 positivo sempre presente da F39, 4 e 5 masse, 7 centralina motore. Collega a quadro spento, poi chiave su MAR"},
+    "ossidata": {"esito": 2, "testo": "Contatti verdi: lo strumento si accende e si spegne muovendo la spina. Qui sopra gocciola acqua: cerca da dove entra, poi pulisci"}
+  },
+  "mostra": [["Vie", "vie"], ["Larghezza", "larghezza"]],
+  "serraggi": {},
+  "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+  "fonti": {"elearn_e8010": "http://4cardata.info/elearn/169/2/2009000/2000901/2001393/169002885", "elearn_fusibili": "https://4cardata.info/elearn/169/2/2009000/2000901/2001390/2750957"}
+}

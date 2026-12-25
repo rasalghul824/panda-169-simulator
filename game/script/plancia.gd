@@ -11,7 +11,7 @@ const PALLINE := 42
 ## Pezzi di altri gruppi: file -> id.
 const ATTORNO := {
 	"aria": ["mezza_scatola_dx", "mezza_scatola_sx", "tubi_riscaldamento", "riparo_tubi", "ventola_abitacolo", "resistenza_ventola", "comandi_riscaldatore", "cavi_riscaldatore"],
-	"elettrico": ["quadro_strumenti", "blocchetto_accensione", "devioguida", "body_computer", "cablaggio_plancia"],
+	"elettrico": ["quadro_strumenti", "blocchetto_accensione", "devioguida", "body_computer", "presa_diagnosi", "cablaggio_plancia"],
 }
 const IN_SEDE := ["piantone_sterzo", "volante"]
 const VELATI := ["rivestimento_plancia", "condotto_parabrezza", "condotto_centrale", "condotto_laterale", "condotto_piedi", "mezza_scatola_dx", "mezza_scatola_sx", "vano_plancia"]
@@ -27,7 +27,7 @@ const MOSSE := {
 	"condotti_tolti": [["condotto_laterale destro", DX * 14, 0.0, 0.15], ["condotto_laterale destro", DIETRO * 260, 0.15, 0.5], ["condotto_laterale sinistro", -DX * 14, 0.0, 0.15], ["condotto_laterale sinistro", DIETRO * 260, 0.15, 0.5],
 		["condotto_centrale", DIETRO * 260, 0.4, 0.8], ["condotto_piedi", DIETRO * 60 + DX * 240, 0.4, 0.8], ["condotto_parabrezza", SU * 220, 0.6, 1.0]],
 	"piantone_calato": [["dado_piantone", "vite", 0.0, 0.3], ["vite_traversa_plancia piantone", "vite", 0.1, 0.4], ["blocchetto_accensione", -SU * 260, 0.4, 1.0], ["piantone_sterzo", -SU * 260, 0.4, 1.0]],
-	"body_tolto": [["vite_plancia body", "vite", 0.0, 0.4], ["body_computer", DIETRO * 220, 0.4, 0.8], ["cablaggio_plancia", -SU * 200, 0.4, 1.0]],
+	"body_tolto": [["vite_plancia body", "vite", 0.0, 0.4], ["body_computer", DIETRO * 220, 0.4, 0.8], ["presa_diagnosi", DIETRO * 220, 0.4, 0.8], ["cablaggio_plancia", -SU * 200, 0.4, 1.0]],
 	"traversa_tolta": [["vite_plancia riscaldatore", "vite", 0.0, 0.3], ["vite_traversa_plancia destra", "vite", 0.0, 0.4], ["vite_traversa_plancia sinistra", "vite", 0.0, 0.4], ["traversa_plancia", SU * 90, 0.4, 0.55], ["traversa_plancia", DIETRO * 420, 0.55, 1.0]],
 }
 const PASSI := [
