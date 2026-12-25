@@ -160,7 +160,7 @@ void fragment() {
 	if (ha_campo && guscio) {
 		float piega = dot(n, texture(t_campo, (pos - campo_min) / campo_lati).rgb * 2.0 - 1.0);
 		cavo = smoothstep(0.10, 0.34, piega);
-		spigolo = smoothstep(0.10, 0.34, -piega);
+		// Gli spigoli no: con due lamiere vicine la seconda sposta la media, e sulla pelle si disegnerebbe l'ossatura.
 	} else if (ha_campo) {
 		vec3 c = (pos - campo_min) / campo_lati;
 		vec2 f = texture(t_campo, c).rg;
@@ -215,7 +215,7 @@ void fragment() {
 		float fronte = clamp(dot(normalize(mat3(VIEW_MATRIX) * mat3(MODEL_MATRIX) * nor), VIEW), 0.0, 1.0);
 		colore *= mix(1.0, mix(0.50, 1.20, fronte) * (1.0 + h.x * 0.5 * vicino), scaglie);
 		met = mix(met, 0.62, scaglie);
-		ruv = mix(ruv, 0.36, scaglie);
+		ruv = mix(ruv, 0.32, scaglie);
 	}
 	if (antirombo > 0.0) {
 		float k = antirombo * smoothstep(0.05, 0.45, dot(n, antirombo_verso) + 0.35 * (m2.g - 0.5));

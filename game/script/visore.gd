@@ -845,7 +845,7 @@ func _ambienta() -> void:
 		LibreriaMateriali.vesti(contenuto, officina.leggera, vista in LibreriaMateriali.VISTE and variante == "usurati")
 		if contenuto.has_method("rivestito"):
 			contenuto.rivestito()
-		officina.allarga({"sterzo": 1.7, "impianto_freni": 2.6, "raffreddamento": 1.3, "aria": 1.4, "impianto_elettrico": 2.3, "scocca": 2.4, "cellula": 2.7}.get(vista, 1.0 if vista in AUTO else clampf(PEZZI[vista][1] / 1.25, 1.0, 2.6)))
+		officina.allarga({"sterzo": 1.7, "impianto_freni": 2.6, "raffreddamento": 1.3, "aria": 1.4, "impianto_elettrico": 2.3, "scocca": 2.4, "cellula": 2.7, "carrozzeria": 2.3, "porte": 2.7, "interni": 2.3, "plancia": 1.7, "alimentazione": 2.4, "scarico": 2.4}.get(vista, 1.0 if vista in AUTO else clampf(PEZZI[vista][1] / 1.25, 1.0, 2.6)))
 		officina.specchia(0.0 if vista in VERNICIATE or parte and parte.dati.gruppo in VERNICIATE else 1.0)
 		officina.posa(_suolo())
 		for n: MeshInstance3D in contenuto.find_children("Terra", "MeshInstance3D", true, false):
@@ -864,7 +864,7 @@ func _suolo() -> float:
 		return (contenuto.transform * Vector3(contenuto.suolo(), 0, 0)).y
 	if contenuto is Cambio:
 		return (contenuto.transform * Vector3(contenuto.suolo(), 0, 0)).y
-	if vista in ["raffreddamento", "aria", "impianto_elettrico", "scocca", "cellula"]:  # gomme a terra
+	if vista in ["raffreddamento", "aria", "impianto_elettrico", "scocca", "cellula", "carrozzeria", "porte", "interni", "plancia"]:  # gomme a terra
 		return (contenuto.transform * Vector3(0.289, 0, 0)).y
 	if vista in ["comandi", "posteriore", "sterzo", "impianto_freni"]:  # auto sul ponte, gomme a 10 cm da terra
 		return (contenuto.transform * Vector3(0.385, 0, 0)).y

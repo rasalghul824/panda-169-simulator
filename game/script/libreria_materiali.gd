@@ -102,9 +102,18 @@ const V_AMBRA := {"tinta": Color(0.34, 0.16, 0.05), "opaco": 0.66, "rilievo": 0.
 const LENTE_ROSSA := {"tinta": Color(0.50, 0.006, 0.008), "opaco": 0.84, "rilievo": 0.0, "ruvido_min": 0.05, "ruvido_max": 0.12}
 const V_LENTE_ROSSA := {"tinta": Color(0.38, 0.018, 0.016), "opaco": 0.88, "rilievo": 0.1, "ruvido_min": 0.18, "ruvido_max": 0.42, "polvere": 0.28}
 ## Colore dell'auto, da confermare con le foto: un posto solo per tutta la carrozzeria.
-const TINTA_AUTO := {"tinta": Color(0.17, 0.235, 0.31), "ruvido_min": 0.05, "ruvido_max": 0.16, "rilievo": 0.12, "lacca": 1.0, "scaglie": 0.8, "uniforme": 1.0, "smusso": 0.0}
-const V_TINTA_AUTO := {"tinta": Color(0.18, 0.24, 0.31), "ruvido_min": 0.16, "ruvido_max": 0.40, "rilievo": 0.30, "lacca": 0.85, "scaglie": 0.7, "uniforme": 0.9, "smusso": 0.0, "chiazza_mm": 900.0, "macchia_mm": 210.0, "polvere": 0.26, "sporco_angoli": 0.55, "schizzi": 0.75, "ruggine_viva": 0.45}
+const TINTA_AUTO := {"tinta": Color(0.14, 0.20, 0.27), "ruvido_min": 0.05, "ruvido_max": 0.16, "rilievo": 0.12, "lacca": 1.0, "scaglie": 0.8, "uniforme": 1.0, "smusso": 0.0}
+const V_TINTA_AUTO := {"tinta": Color(0.15, 0.205, 0.27), "ruvido_min": 0.16, "ruvido_max": 0.40, "rilievo": 0.30, "lacca": 0.85, "scaglie": 0.7, "uniforme": 0.9, "smusso": 0.0, "chiazza_mm": 900.0, "macchia_mm": 210.0, "polvere": 0.26, "sporco_angoli": 0.55, "schizzi": 0.75, "ruggine_viva": 0.45}
 const VERNICE_AUTO := ["vernice", TINTA_AUTO, V_TINTA_AUTO]
+const RUGGINE_BASSA := {"ruggine": 0.16, "ruggine_bassa": 0.42, "ruggine_angoli": 0.20}
+## Vetri dell'auto: atermici, appena verdi. Da vecchi righe del tergi, calcare e polvere.
+const VETRO_AUTO := ["plastica", {"tinta": Color(0.50, 0.64, 0.60), "opaco": 0.10, "rilievo": 0.0, "ruvido_min": 0.02, "ruvido_max": 0.05, "smusso": 0.0}, {"tinta": Color(0.56, 0.63, 0.58), "opaco": 0.17, "rilievo": 0.0, "ruvido_min": 0.03, "ruvido_max": 0.22, "smusso": 0.0, "polvere": 0.30, "macchia_mm": 160.0}]
+## Plastica nera di fuori: il sole la schiarisce, il fango la copre dal basso.
+const V_PLASTICA_FUORI := {"tinta": Color(0.105, 0.103, 0.100), "passo_mm": 34.0, "rilievo": 0.9, "ruvido_min": 0.50, "ruvido_max": 0.88, "chiazza_mm": 500.0, "macchia_mm": 150.0, "polvere": 0.40, "sporco_angoli": 0.75, "schizzi": 0.8}
+const PLASTICA_FUORI := ["plastica", GOFFRATA, V_PLASTICA_FUORI]
+## Targa: pellicola riflettente, col disegno che sta nel GLB.
+const TARGA := {"ha_figura": true, "tinta": Color(0.93, 0.93, 0.93), "rilievo": 0.0, "ruvido_min": 0.22, "ruvido_max": 0.34, "smusso": 0.0, "lacca": 0.35}
+const V_TARGA := {"ha_figura": true, "tinta": Color(0.86, 0.85, 0.81), "rilievo": 0.0, "ruvido_min": 0.35, "ruvido_max": 0.65, "smusso": 0.0, "polvere": 0.30, "sporco_angoli": 0.5, "schizzi": 0.6}
 ## Lamiere della scocca: fondo grigio, mastice nelle giunte, antirombo sulle facce che guardano la strada.
 const LAMIERA := {"uniforme": 0.75, "chiazza_mm": 900.0, "macchia_mm": 210.0, "sigillante": 0.9, "smusso": 0.0}
 const V_LAMIERA := {"uniforme": 0.75, "chiazza_mm": 900.0, "macchia_mm": 210.0, "sigillante": 0.75, "smusso": 0.0, "polvere": 0.62, "sporco_angoli": 0.7, "ruggine": 0.20, "ruggine_angoli": 0.22, "ruggine_viva": 0.4}
@@ -467,6 +476,66 @@ const PEZZI := {
 	"pannello_coda": {"vernice_scocca": ["fondo_grigio", LAMIERA, V_LAMIERA, {"marcio": MARCIA}]},
 	"fiancata": {"carrozzeria": ["vernice", TINTA_AUTO, V_TINTA_AUTO, {"arrugginita": {"ruggine": 0.16, "ruggine_bassa": 0.42, "ruggine_angoli": 0.20}}]},
 	"tetto": {"carrozzeria": ["vernice", TINTA_AUTO, V_TINTA_AUTO]},
+	# --- Gruppo 10: carrozzeria, porte e vetri
+	"vite_autofilettante": ZINCO,
+	"vite_paraurti": ZINCO,
+	"vite_paraurti_post": ZINCO,
+	"dado_tergilunotto": ZINCO,
+	"perno_molla_gas": ZINCO,
+	"vite_carrozzeria_m6": VANO_ZINCO,
+	"vite_cerniera_m8": VANO_ZINCO,
+	"dado_alzacristallo": DENTRO_ZINCO,
+	"dado_portellone": DENTRO_ZINCO,
+	"vite_cerniera_porta": DENTRO_ZINCO,
+	"vite_cerniera_portellone": DENTRO_ZINCO,
+	"vite_portellone": DENTRO_ZINCO,
+	"vite_scontrino": DENTRO_ZINCO,
+	"vite_scontrino_portellone": DENTRO_ZINCO,
+	"vite_serratura_porta": DENTRO_ZINCO,
+	"cofano_ant": {"carrozzeria": ["vernice", TINTA_AUTO, {"tinta": Color(0.15, 0.205, 0.27), "ruvido_min": 0.16, "ruvido_max": 0.40, "rilievo": 0.30, "lacca": 0.85, "scaglie": 0.7, "uniforme": 0.9, "smusso": 0.0, "chiazza_mm": 900.0, "macchia_mm": 210.0, "polvere": 0.26, "sporco_angoli": 0.55, "ruggine_viva": 0.45, "schizzi": 0.0}]},
+	"parafango_ant": {"carrozzeria": VERNICE_AUTO},
+	"paraurti_ant": {"carrozzeria": VERNICE_AUTO},
+	"paraurti_post": {"carrozzeria": VERNICE_AUTO},
+	"porta_ant": {"carrozzeria": ["vernice", TINTA_AUTO, V_TINTA_AUTO, {"marcia": RUGGINE_BASSA}]},
+	"porta_post": {"carrozzeria": ["vernice", TINTA_AUTO, V_TINTA_AUTO, {"marcia": RUGGINE_BASSA}]},
+	"portellone": {"carrozzeria": ["vernice", TINTA_AUTO, V_TINTA_AUTO, {"arrugginito": {"ruggine": 0.16, "ruggine_bassa": 0.42, "ruggine_angoli": 0.20, "schizzi_da": -860.0, "schizzi_a": -560.0}}]},
+	"sportello_benzina": {"carrozzeria": VERNICE_AUTO},
+	"ossatura_parafango": {"vernice_scocca": ["fondo_grigio", LAMIERA, V_LAMIERA]},
+	"passaruota_ant": {"plastica": PLASTICA_FUORI},
+	"griglia_ant": {"plastica": PLASTICA_FUORI},
+	"cornice_fendinebbia": {"plastica": PLASTICA_FUORI},
+	"portatarga_ant": {"plastica": PLASTICA_FUORI},
+	"griglia_parabrezza": {"plastica": PLASTICA_FUORI},
+	"maniglia_porta": {"plastica": PLASTICA_FUORI},
+	"specchio_est": {
+		"plastica": PLASTICA_FUORI,
+		"specchio": ["cromo", {"ruvido_min": 0.0, "ruvido_max": 0.02, "rilievo": 0.0, "tinta": Color(0.90, 0.93, 0.94)}, {"ruvido_min": 0.0, "ruvido_max": 0.10, "rilievo": 0.0, "tinta": Color(0.88, 0.91, 0.91), "polvere": 0.18}]},
+	"targa_ant": {"targa": ["vernice", TARGA, V_TARGA]},
+	"targa_post": {"targa": ["vernice", TARGA, V_TARGA]},
+	"parabrezza": {"vetro": VETRO_AUTO},
+	"vetro_porta_ant": {"vetro": VETRO_AUTO},
+	"vetro_porta_post": {"vetro": VETRO_AUTO},
+	"vetro_laterale": {"vetro": VETRO_AUTO},
+	"lunotto": {"vetro": VETRO_AUTO, "resistenza": ["rame", {"tinta": Color(0.42, 0.24, 0.13)}, {"tinta": Color(0.36, 0.22, 0.14), "ruvido_max": 0.7}]},
+	"guarnizione_portellone": {"gomma": ["gomma", {}, V_GOMMA]},
+	"tampone_cofano": {"gomma": ["gomma", {}, V_GOMMA]},
+	"asta_cofano": {"acciaio": ["zincato", {}, V_VANO]},
+	"cerniera_cofano": {"piede": ["zincato", {}, V_VANO, {"arrugginita": {"ruggine": 0.62, "ruggine_viva": 0.45}}], "braccio": ["zincato", {}, V_VANO, {"arrugginita": {"ruggine": 0.62, "ruggine_viva": 0.45}}]},
+	"serratura_cofano": {"piastra": ["zincato", {}, V_ZINCO, {"secca": {"ruggine": 0.58}}], "forchetta": ["zincato", {}, INGRASSATO, {"secca": {"grasso": 0.0, "ruggine": 0.60, "ruggine_viva": 0.45}}], "sicura": ["plastica", {}, V_VANO_PLASTICA]},
+	"cavo_cofano": {"guaina": ["plastica", {}, V_VANO_PLASTICA], "fune": ["acciaio", {}, V_ACCIAIO], "leva": ["plastica", GOFFRATA, TOCCATA]},
+	"cerniera_porta": {"fissa": ["vernice", SATINATA, V_VERNICE], "mobile": ["zincato", {}, V_ZINCO, {"consumata": {"grasso": 0.40}}]},
+	"cerniera_portellone": {"fissa": ["zincato", {}, V_DENTRO], "mobile": ["zincato", {}, V_ZINCO]},
+	"scontrino_porta": {"acciaio": ["acciaio", {}, {"ruvido_max": 0.55, "grasso": 0.35, "ruggine": 0.36, "ruggine_viva": 0.4, "polvere": 0.25}]},
+	"scontrino_portellone": {"acciaio": ["acciaio", {}, {"ruvido_max": 0.55, "grasso": 0.35, "ruggine": 0.36, "ruggine_viva": 0.4, "polvere": 0.25}]},
+	"molla_gas_portellone": {"cilindro": ["vernice", SATINATA, V_VERNICE], "stelo": ["cromo", {}, {"ruvido_max": 0.32, "polvere": 0.15}, {"scarica": {"grasso": 0.55}}]},
+	"braccio_tergilunotto": {"attacco": ["vernice", SATINATA, V_VERNICE], "braccio": ["vernice", SATINATA, V_VERNICE], "gomma": ["gomma", {}, V_GOMMA]},
+	"maniglia_interna": {"vaschetta": ["plastica", GOFFRATA, V_GOFFRATA_DENTRO], "leva": ["plastica", {"tinta": Color(0.42, 0.43, 0.45), "ruvido_min": 0.25, "ruvido_max": 0.45, "rilievo": 0.3}, {"tinta": Color(0.38, 0.385, 0.395), "ruvido_min": 0.16, "ruvido_max": 0.42, "rilievo": 0.3, "sporco_angoli": 0.5, "polvere_colore": POLVERE_CASA}]},
+	"manovella_vetro": {"plastica": ["plastica", GOFFRATA, TOCCATA]},
+	"pannello_portellone": {"plastica": ["plastica", {"passo_mm": 34.0, "rilievo": 0.9, "ruvido_min": 0.42, "ruvido_max": 0.76, "macchia_mm": 90.0, "tinta": Color(0.115, 0.115, 0.120)}, {"passo_mm": 34.0, "rilievo": 0.9, "ruvido_min": 0.42, "ruvido_max": 0.82, "macchia_mm": 170.0, "polvere": 0.26, "sporco_angoli": 0.7, "polvere_colore": POLVERE_CASA, "tinta": Color(0.125, 0.123, 0.120), "chiazza_mm": 600.0}]},
+	"bottone_portellone": {"plastica": ["plastica", {"passo_mm": 34.0, "rilievo": 0.9, "ruvido_min": 0.42, "ruvido_max": 0.76, "macchia_mm": 90.0, "tinta": Color(0.115, 0.115, 0.120)}, V_GOFFRATA_DENTRO]},
+	"alzacristallo_post": {
+		"guida": ["zincato", {}, INGRASSATO], "tamburo": ["plastica", {}, V_DENTRO], "perno": ["zincato", {}, INGRASSATO], "guaina_alta": ["plastica", {}, V_DENTRO], "guaina_bassa": ["plastica", {}, V_DENTRO],
+		"corsoio": ["plastica", {"tinta": Color(0.76, 0.75, 0.70)}, {"tinta": Color(0.66, 0.58, 0.42), "grasso": 0.3}], "cavetto": ["acciaio", {}, INGRASSATO]},
 	# --- Gruppo 4: motore. Basamento e manovellismo
 	"blocco_motore": {
 		"ghisa": ["ghisa", {"passo_mm": 80.0, "tinta": Color(0.40, 0.40, 0.41), "ruvido_min": 0.52, "ruvido_max": 0.85}, V_BLOCCO],
@@ -674,7 +743,7 @@ const CARROZZERIA := ["lacca", "antirombo", "sigillante", "schizzi", "uniforme",
 ## Inizio delle varianti che NON contano come pezzo vecchio. Il cerchio storto ha solo un difetto di forma.
 const FRESCHE := ["nuov", "buon", "san", "storto", "destro", "sinistro", "carica", "attrezzo", "tappo", "sensore"]
 ## Viste con piu' pezzi rifatte per intero: usano l'officina. "usurati" li' invecchia tutto.
-const VISTE := ["montati", "banco", "posteriore", "sospensione_post", "sterzo", "impianto_freni", "motore", "cambio", "comandi", "raffreddamento", "aria", "impianto_elettrico"]
+const VISTE := ["montati", "banco", "posteriore", "sospensione_post", "sterzo", "impianto_freni", "motore", "cambio", "comandi", "raffreddamento", "aria", "impianto_elettrico", "carrozzeria"]
 
 ## Mesh che portano con se' punto e normale di partenza: vedi a_riposo.
 const FORMATO_RIPOSO := (Mesh.ARRAY_CUSTOM_RGB_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT) | (Mesh.ARRAY_CUSTOM_RGB_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM1_SHIFT)
