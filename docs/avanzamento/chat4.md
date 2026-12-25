@@ -19,6 +19,14 @@ Trovato (posizioni nelle coordinate dell'auto, z = indietro dall'asse anteriore)
 - Nuova faccia: circa z 725 alla radio, 685 ai lati. Prima 627 dappertutto.
 - Volante: mozzo a circa z 807 (era 760), dal disegno quotato Fiat 2751165, che ne mostra la sagoma.
 
+## Blocco 2, flangia di scarico: FATTO
+
+**FLANGIA PRONTA**
+
+- Non era una flangia: due collari con un dado solo, M10x1,25 a 40 Nm (disegni Fiat 2046238 e 2046237). Dettagli in `docs/parti/scarico.md`.
+- Pezzi: nuovo `fascetta_catalizzatore`; rifatti `fascetta_scarico`, `dado_scarico` (ora 2), `guarnizione_scarico` (anello), `tubo_scarico_centrale`, `collettore_scarico`; ritoccato `silenziatore_post`.
+- **Chat 2**: `fascetta_catalizzatore` ha gli stessi materiali di `fascetta_scarico` (`staffa` = bullone, `sella` = nastro) e va vestito col gruppo 7.
+
 ## Fonte nuova per tutti
 
 Il manuale si scarica anche dalla shell con `curl`, disegni compresi: `https://4cardata.info/elearn/169/2/2009000/2000901/2001392` (dati tecnici: coppie, quote del motore, capacita', dimensioni) e `https://4cardata.info/image/schemes/fiat/<numero>.png`.

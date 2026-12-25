@@ -1,4 +1,4 @@
-"""Dado ramato M8 per flangia e fascetta. z=0 = faccia d'appoggio, dado verso -Z. Il filetto maschio sporge di 11 mm."""
+"""Dado ramato M10x1,25 dei due collari. z=0 = faccia d'appoggio, dado verso -Z. Il filetto maschio sporge di 11 mm."""
 import sys
 from pathlib import Path
 
