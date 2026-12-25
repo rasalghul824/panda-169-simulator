@@ -3,8 +3,8 @@
 | Gruppo | Stato |
 |---|---|
 | 9, scocca e cellula | Fatto: 18 pezzi. Le viste "Scocca" e "Cellula" si accendono quando sono vestiti anche i vicini (gruppi 7, 10, 11) |
-| 10, carrozzeria, porte e vetri | In corso |
-| 12, attrezzi | Da fare |
+| 10, carrozzeria, porte e vetri | Fatto: 68 pezzi, vista "Carrozz." accesa. "Porte" aspetta i vicini dei gruppi 7 e 11 |
+| 12, attrezzi | In corso |
 | 7, benzina e scarico | Aspetta la flangia di scarico della chat 4 |
 | 11, plancia e interni | Aspetta "PLANCIA PRONTA" della chat 4 |
 | Pezzi nuovi della chat 1 | Alla fine |
@@ -15,3 +15,6 @@
 
 - `passaruota_post`: e' una calotta aperta, senza raccordo col pianale e con la fiancata.
 - `longherone_ant`: due scatole appoggiate su un trave, senza flange ne' punti di saldatura.
+- `ossatura_parafango` e `longherone_ant`: scatole chiuse senza flange, si vede con la luce vera.
+- `specchio_est`: un parallelepipedo, l'auto vera ha il guscio tondo.
+- `scheggia` del parabrezza: 4 mm, nella vista del pezzo non si nota.
