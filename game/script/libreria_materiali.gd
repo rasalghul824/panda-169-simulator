@@ -35,8 +35,17 @@ const V_FUSIONE := {"tinta": Color(0.42, 0.40, 0.38), "ruggine": 0.64, "ruggine_
 const V_VERNICE := {"ruvido_min": 0.32, "ruvido_max": 0.80, "ruggine": 0.30, "ruggine_angoli": 0.25, "ruggine_spigoli": 0.22, "ruggine_viva": 0.38, "polvere": 0.70, "sporco_angoli": 0.80}
 const V_ACCIAIO := {"ruggine": 0.55, "ruggine_viva": 0.40, "polvere": 0.45, "sporco_angoli": 0.6}
 const V_PLASTICA := {"polvere": 0.60, "sporco_angoli": 0.7}
+const POLVERE_CASA := Color(0.36, 0.34, 0.31)  ## Polvere dell'abitacolo: chiara, di stoffa.
+const V_DENTRO := {"polvere": 0.42, "sporco_angoli": 0.5, "polvere_colore": POLVERE_CASA, "ruggine": 0.12, "ruggine_viva": 0.3}
+const V_VANO := {"polvere": 0.62, "sporco_angoli": 0.75, "grasso": 0.22, "ruggine": 0.22, "ruggine_viva": 0.35}  ## Vano motore: polvere impastata d'olio.
+const V_VANO_PLASTICA := {"polvere": 0.62, "sporco_angoli": 0.75, "ruvido_max": 0.8}
+const V_TAMBURO := {"polvere": 0.80, "polvere_colore": Color(0.115, 0.095, 0.080), "sporco_angoli": 0.85, "ruggine": 0.42, "ruggine_viva": 0.35}  ## Dentro il tamburo la polvere delle ganasce resta.
 const SATINATA := {"ruvido_min": 0.30, "ruvido_max": 0.60}  ## Vernice a polvere: meno lucida di quella dei cerchi.
-const SCOCCA := {"vernice_scocca": ["fondo_grigio", {}, {"polvere": 0.72, "sporco_angoli": 0.8, "ruggine": 0.20, "ruggine_spigoli": 0.5, "ruggine_viva": 0.4}]}
+const SCOCCA := {"vernice_scocca": ["fondo_grigio", {}, {"polvere": 0.72, "sporco_angoli": 0.8, "ruggine": 0.24, "ruggine_spigoli": 0.08, "ruggine_viva": 0.4}]}
+const TAMBURO_ZINCO := {"zinco": ["zincato", {}, V_TAMBURO]}
+const VANO_ZINCO := {"zinco": ["zincato", {}, V_VANO]}
+const DENTRO_ZINCO := {"zinco": ["zincato", {}, V_DENTRO]}
+const TUBO_RIGIDO := ["fosfatato", {"tinta": Color(0.17, 0.21, 0.185)}, {"tinta": Color(0.22, 0.24, 0.21), "ruggine": 0.55, "ruggine_viva": 0.35, "polvere": 0.6}]
 const ZINCO := {"zinco": ["zincato", {}, V_ZINCO]}
 
 ## id -> materiale del GLB -> [base, ritocchi da nuovo, ritocchi da usato, {variante: altri ritocchi}]
@@ -129,12 +138,109 @@ const PEZZI := {
 	"vite_sensore_ant": ZINCO,
 	"tubo_freno_ant": {"gomma": ["gomma", {}, V_GOMMA], "zinco": ["zincato", {}, V_ZINCO]},
 	"raccordo_tubo_freno_ant": {"zinco": ["zincato", {}, V_ZINCO], "tubo_rigido": ["fosfatato", {}, V_ZINCO]},
+	# --- Gruppo 2: freno e assale posteriori
+	"tamburo_post": {
+		"ghisa": ["ghisa", {"tinta": Color(0.42, 0.42, 0.43)}, {"ruggine": 0.78, "ruggine_viva": 0.28, "polvere": 0.80, "sporco_angoli": 0.8}],
+		"pista": ["tornito", {"tornitura": 0.6}, {"tornitura": 0.8, "ruvido_min": 0.32, "ruvido_max": 0.5, "polvere": 0.25, "polvere_colore": Color(0.115, 0.095, 0.080), "sporco_angoli": 0.7}]},
+	"ganascia_post": {"vernice": ["vernice", SATINATA, V_TAMBURO], "attrito": ["attrito", {}, {"tinta": Color(0.72, 0.68, 0.62), "polvere": 0.45, "polvere_colore": Color(0.115, 0.095, 0.080)}]},
+	"cilindretto_post": {
+		"ghisa": ["ghisa", {}, V_TAMBURO, {"perde": {"grasso": 0.55}}],
+		"pistoncini": ["acciaio", {}, {"ruggine": 0.3, "polvere": 0.3}],
+		"gomma": ["gomma", {}, V_GOMMA, {"perde": {"grasso": 0.75}}],
+		"zinco": ["zincato", {}, V_ZINCO]},
+	"registro_post": {"zinco": ["zincato", {}, V_TAMBURO], "acciaio": ["acciaio", {}, V_TAMBURO]},
+	"leva_freno_mano_post": TAMBURO_ZINCO,
+	"cavo_freno_mano_post": {"fune": ["acciaio", {}, V_TAMBURO], "zinco": ["zincato", {}, V_TAMBURO], "molla": ["acciaio", {}, V_TAMBURO], "gomma": ["gomma", {}, V_GOMMA]},
+	"molla_superiore_post": TAMBURO_ZINCO, "molla_inferiore_post": TAMBURO_ZINCO,
+	"fermo_ganascia_post": {"perno": ["acciaio", {}, V_TAMBURO], "zinco": ["zincato", {}, V_TAMBURO], "molla": ["acciaio", {}, V_TAMBURO]},
+	"piatto_post": {"vernice": ["vernice", SATINATA, {"ruvido_min": 0.4, "ruvido_max": 0.85, "ruggine": 0.36, "ruggine_spigoli": 0.1, "ruggine_viva": 0.25, "polvere": 0.78, "sporco_angoli": 0.85}], "zinco": ["zincato", {}, V_TAMBURO]},
+	"mozzo_post": {
+		"acciaio": ["lavorato", {}, {"ruggine": 0.60, "ruggine_viva": 0.38, "polvere": 0.45, "sporco_angoli": 0.7}],
+		"anello": ["acciaio", {}, V_ACCIAIO],
+		"gomma": ["gomma", {}, V_GOMMA],
+		"magnete": ["plastica", {"tinta": Color(0.10, 0.045, 0.03)}, {"polvere": 0.5}]},
+	"dado_mozzo_post": ZINCO, "coperchietto_post": ZINCO, "vite_cilindretto_post": ZINCO,
+	"fuso_post": {"acciaio": ["lavorato", {}, {"grasso": 0.45, "ruggine": 0.35, "ruggine_viva": 0.35, "polvere": 0.3}]},
+	"assale_post": {"vernice": ["vernice", SATINATA, V_VERNICE, {"arrugginito": {"ruggine": 0.32, "ruggine_spigoli": 0.0, "ruggine_viva": 0.25}}]},
+	"molla_post": {"vernice": ["vernice", SATINATA, V_VERNICE]},
+	"ammortizzatore_post": {
+		"vernice": ["vernice", SATINATA, V_VERNICE, {"trasudante": {"grasso": 0.72, "ruggine": 0.25}}],
+		"vernice.001": ["vernice", SATINATA, V_VERNICE, {"trasudante": {"grasso": 0.72, "ruggine": 0.25}}],
+		"parapolvere": ["plastica", {}, V_PLASTICA],
+		"cromo": ["cromo", {}, {"ruvido_max": 0.32, "polvere": 0.20, "grasso": 0.25}],
+		"gomma_basso": ["gomma", {}, V_GOMMA], "gomma_alto": ["gomma", {}, V_GOMMA],
+		"canotto_basso": ["zincato", {}, V_ZINCO], "canotto_alto": ["zincato", {}, V_ZINCO]},
+	"boccola_assale_post": {"canotto": ["zincato", {}, V_ZINCO], "anello": ["acciaio", {}, V_ACCIAIO], "gomma": ["gomma", {}, V_GOMMA]},
+	"staffa_assale_post": {"vernice": ["vernice", SATINATA, V_VERNICE]},
+	"tampone_post": {"poliuretano": ["schiuma", {}, {"tinta": Color(1.5, 1.15, 0.65), "polvere": 0.45, "sporco_angoli": 0.6}]},
+	"piattello_molla_post": {"gomma": ["gomma", {}, V_GOMMA]},
+	"vite_ammortizzatore_post": ZINCO, "bullone_ammortizzatore_post": ZINCO, "bullone_boccola_post": ZINCO, "dado_assale_post": ZINCO, "vite_staffa_assale_post": ZINCO,
+	"scocca_post": SCOCCA,
+	# --- Gruppo 3: sterzo, impianto freni, freno a mano
+	"albero_sterzo": {
+		"forcella_pignone": ["fosfatato", {}, V_DENTRO], "forcella_piantone": ["fosfatato", {}, V_DENTRO],
+		"asta": ["acciaio", {}, V_DENTRO],
+		"crociera_bassa": ["zincato", {}, V_DENTRO], "crociera_alta": ["zincato", {}, V_DENTRO]},
+	"bullone_snodo_sterzo": DENTRO_ZINCO, "vite_volante": DENTRO_ZINCO,
+	"piantone_sterzo": {
+		"tubo": ["vernice", SATINATA, V_DENTRO],
+		"albero": ["lavorato", {}, V_DENTRO],
+		"riduttore": ["alluminio", {}, V_DENTRO],
+		"motore": ["vernice", SATINATA, V_DENTRO],
+		"centralina": ["plastica", {}, V_DENTRO],
+		"staffa": ["zincato", {}, V_DENTRO]},
+	"volante": {  # la corona usata e' lucida dove passano le mani
+		"corona": ["plastica", {"passo_mm": 34.0, "rilievo": 1.1, "ruvido_min": 0.48, "ruvido_max": 0.78}, {"passo_mm": 34.0, "rilievo": 0.45, "ruvido_min": 0.22, "ruvido_max": 0.48, "sporco_angoli": 0.3}],
+		"razze": ["plastica", {"tinta": Color(0.075, 0.075, 0.078), "ruvido_min": 0.40, "ruvido_max": 0.70}, V_DENTRO],
+		"coperchio": ["plastica", {"passo_mm": 40.0, "rilievo": 1.0, "ruvido_min": 0.45, "ruvido_max": 0.75}, V_DENTRO]},
+	"pedale_freno": {
+		"braccio": ["vernice", SATINATA, V_DENTRO],
+		"gomma": ["gomma", {}, {"ruvido_min": 0.25, "ruvido_max": 0.6, "polvere": 0.55, "sporco_angoli": 0.8}],
+		"supporto": ["zincato", {}, V_DENTRO], "perno": ["acciaio", {}, V_DENTRO], "spinotto": ["zincato", {}, V_DENTRO]},
+	"servofreno": {
+		"guscio": ["vernice", SATINATA, V_VANO],
+		"membrana": ["gomma", {}, {"polvere": 0.2}],
+		"piatto": ["zincato", {"tinta": Color(0.98, 0.76, 0.34)}, {"polvere": 0.2}],
+		"corpo_valvola": ["plastica", {"tinta": Color(0.52, 0.50, 0.44)}, {"polvere": 0.2}],
+		"filtro": ["schiuma", {"tinta": Color(1.9, 1.8, 1.55)}, {"tinta": Color(0.9, 0.85, 0.7), "polvere": 0.4}],
+		"piattello": ["gomma", {}, {}], "disco": ["gomma", {}, {}],
+		"asta": ["acciaio", {}, {"grasso": 0.2}], "puntale": ["zincato", {}, V_DENTRO],
+		"molla": ["acciaio", {}, {"ruggine": 0.2}]},
+	"dado_servofreno": DENTRO_ZINCO, "dado_pompa_freni": VANO_ZINCO,
+	"pompa_freni": {"alluminio": ["alluminio", {}, V_VANO, {"trafila": {"grasso": 0.4}}], "pistone_a": ["lavorato", {}, {}], "pistone_b": ["lavorato", {}, {}]},
+	"serbatoio_freni": {
+		"plastica": ["plastica", {"tinta": Color(0.80, 0.78, 0.66), "opaco": 0.24, "rilievo": 0.3}, {"tinta": Color(0.74, 0.62, 0.38), "opaco": 0.50, "rilievo": 0.3, "polvere": 0.35, "sporco_angoli": 0.5}],
+		"liquido": ["plastica", {"tinta": Color(0.60, 0.44, 0.02), "rilievo": 0.0, "ruvido_min": 0.05, "ruvido_max": 0.1, "smusso": 0.0}, {"tinta": Color(0.26, 0.13, 0.03), "rilievo": 0.0, "ruvido_min": 0.05, "ruvido_max": 0.1, "smusso": 0.0}],
+		"tappo": ["plastica", {}, V_VANO_PLASTICA], "gommino_a": ["gomma", {}, V_GOMMA], "gommino_b": ["gomma", {}, V_GOMMA]},
+	"centralina_abs": {
+		"alluminio": ["alluminio", {}, V_VANO], "motore": ["vernice", SATINATA, V_VANO],
+		"centralina": ["plastica", {}, V_VANO_PLASTICA], "staffa": ["zincato", {}, V_VANO]},
+	"tubi_freno": {
+		"mandata_a": TUBO_RIGIDO, "mandata_b": TUBO_RIGIDO, "ant_sx": TUBO_RIGIDO, "ant_dx": TUBO_RIGIDO, "post_sx": TUBO_RIGIDO, "post_dx": TUBO_RIGIDO,
+		"raccordi": ["zincato", {}, V_ZINCO], "raccordi_pompa": ["zincato", {}, V_VANO]},
+	"tubo_assale_post": {"tubo": TUBO_RIGIDO, "raccordo": ["zincato", {}, V_ZINCO]},
+	"tubo_freno_post": {"gomma": ["gomma", {}, V_GOMMA], "zinco": ["zincato", {}, V_ZINCO]},
+	"tubo_depressione": {
+		"gomma": ["gomma", {}, V_GOMMA], "gommino": ["gomma", {}, V_GOMMA],
+		"valvola": ["plastica", {"tinta": Color(0.16, 0.17, 0.18)}, V_VANO_PLASTICA], "attacco": ["plastica", {}, V_VANO_PLASTICA]},
+	"collettore_aspirazione": {"plastica": ["plastica", {}, V_VANO_PLASTICA]},  # del gruppo 4, si vede nella vista Freni
+	"leva_freno_mano": {
+		"leva": ["vernice", SATINATA, V_DENTRO],
+		"manico": ["plastica", {"passo_mm": 34.0, "rilievo": 1.0, "ruvido_min": 0.45, "ruvido_max": 0.75}, {"passo_mm": 34.0, "rilievo": 0.4, "ruvido_min": 0.22, "ruvido_max": 0.5, "sporco_angoli": 0.4}],
+		"pulsante": ["plastica", {"tinta": Color(0.20, 0.20, 0.21)}, V_DENTRO],
+		"supporto": ["zincato", {}, V_DENTRO], "perno": ["acciaio", {}, V_DENTRO], "tirante": ["zincato", {}, V_ZINCO], "spina": ["acciaio", {}, V_DENTRO],
+		"bilanciere": ["zincato", {}, V_ZINCO], "registro": ["zincato", {}, V_ZINCO], "fermo_dx": ["zincato", {}, V_ZINCO], "fermo_sx": ["zincato", {}, V_ZINCO]},
+	"cavo_freno_mano": {"guaina": ["plastica", {}, V_PLASTICA], "capo": ["zincato", {}, V_ZINCO], "fune": ["acciaio", {}, V_ACCIAIO], "fermacavo": ["zincato", {}, V_ZINCO]},
+	"bottiglia_spurgo": {
+		"vaso": ["plastica", {"tinta": Color(0.88, 0.90, 0.92), "opaco": 0.30, "rilievo": 0.2}, {"tinta": Color(0.88, 0.90, 0.92), "opaco": 0.36, "rilievo": 0.2, "polvere": 0.2}],
+		"liquido": ["plastica", {"tinta": Color(0.42, 0.24, 0.06), "rilievo": 0.0, "ruvido_min": 0.05, "ruvido_max": 0.1, "smusso": 0.0}, {"tinta": Color(0.30, 0.16, 0.04), "rilievo": 0.0, "ruvido_min": 0.05, "ruvido_max": 0.1, "smusso": 0.0}],
+		"tappo": ["plastica", {}, V_DENTRO]},
 	"bullone_ruota": {"zinco": ["zincato", {}, {"ruggine": 0.62, "ruggine_viva": 0.42, "polvere": 0.50, "sporco_angoli": 0.65}]},
 }
 ## Inizio delle varianti che NON contano come pezzo vecchio. Il cerchio storto ha solo un difetto di forma.
-const FRESCHE := ["nuov", "buon", "san", "storto", "destro", "sinistro", "carica"]
+const FRESCHE := ["nuov", "buon", "san", "storto", "destro", "sinistro", "carica", "attrezzo"]
 ## Viste con piu' pezzi rifatte per intero: usano l'officina. "usurati" li' invecchia tutto.
-const VISTE := ["montati", "banco"]
+const VISTE := ["montati", "banco", "posteriore", "sospensione_post", "sterzo", "impianto_freni"]
 
 static var _indice := {}
 static var _pronti := {}
@@ -198,7 +304,7 @@ static func materiale(id: String, nome: String, modello: String, vecchio: bool, 
 		v.merge(ricetta[3].get(modello.trim_prefix(id + "_").trim_suffix("_sx"), {}), true)
 	var m := ShaderMaterial.new()
 	m.resource_name = nome
-	m.shader = load("res://materiali/shader/superficie%s.gdshader" % ("_leggera" if leggera else ""))
+	m.shader = load("res://materiali/shader/superficie%s%s.gdshader" % ["_trasparente" if v.has("opaco") else "", "_leggera" if leggera else ""])
 	for t in ["colore", "orm", "normale"]:
 		m.set_shader_parameter("t_" + t, load(TEXTURE % [v.t, t]))
 	m.set_shader_parameter("t_tornito_normale", load(TEXTURE % ["tornito", "normale"]))

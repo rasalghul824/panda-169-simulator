@@ -53,6 +53,9 @@ uniform bool fianco = false;
 uniform sampler2D t_fianco : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float mezzeria_mm = -35.0;
 
+#ifdef TRASPARENTE
+uniform float opaco : hint_range(0.0, 1.0) = 0.5;  // plastica che lascia vedere il liquido
+#endif
 uniform bool riposo = false;             // pezzo che si piega: CUSTOM0 e CUSTOM1 tengono punto e normale di partenza
 
 varying vec3 pos;    // mm, sistema del pezzo
@@ -262,6 +265,10 @@ void fragment() {
 	mat3 alla_vista = mat3(VIEW_MATRIX) * mat3(MODEL_MATRIX);
 	NORMAL = normalize(alla_vista * n);
 	ALBEDO = colore;
+#ifdef TRASPARENTE
+	float bordo = 1.0 - abs(dot(NORMAL, VIEW));
+	ALPHA = clamp(opaco + (1.0 - opaco) * 0.75 * bordo * bordo, 0.0, 1.0);  // di taglio la parete e' piu' spessa
+#endif
 	METALLIC = met;
 	ROUGHNESS = clamp(ruv, 0.06, 1.0);
 	AO = ao * (1.0 - 0.55 * cavo);

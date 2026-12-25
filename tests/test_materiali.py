@@ -9,7 +9,7 @@ import pytest
 from misure import GAME, scheda, solidi_di
 
 sys.path.append(str(GAME.parent / "strumenti"))
-from campi import libreria  # noqa: E402
+from campi import SENZA, libreria  # noqa: E402
 
 MAT = GAME / "materiali"
 CODICE = (GAME / "script/libreria_materiali.gd").read_text(encoding="utf-8")
@@ -57,7 +57,7 @@ def test_campo_attorno_al_modello(stelo):
 
 
 def test_ogni_pezzo_della_libreria_ha_i_suoi_campi():
-    attesi = {Path(v[k]).stem for p in libreria() for v in scheda("".join(p))["varianti"].values() for k in ("modello", "modello_sx") if k in v}
+    attesi = {Path(v[k]).stem for p in libreria() if "".join(p) not in SENZA for v in scheda("".join(p))["varianti"].values() for k in ("modello", "modello_sx") if k in v}
     assert attesi == set(INDICE)
 
 
@@ -66,4 +66,5 @@ def test_ogni_scheda_sta_in_un_gruppo_della_grafica():
     from grafica_mancante import stato
     in_elenco = [i for _, tutti, _ in stato().values() for i in tutti]
     assert sorted(in_elenco) == sorted(f.stem for f in (GAME / "dati/parti").glob("*.json"))
-    assert stato()[1][2] == [], "il gruppo 1 e' finito"
+    for n in (1, 2, 3):
+        assert stato()[n][2] == [], f"il gruppo {n} e' finito"

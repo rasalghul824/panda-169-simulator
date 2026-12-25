@@ -7,8 +7,8 @@ Stato: stile approvato dall'utente. Dal 25 dicembre 2026 si estende a tutti i pe
 | N. | Gruppo | Pezzi | Viste da accendere | Che cosa serve di nuovo | Stato |
 |---|---|---|---|---|---|
 | 1 | Avantreno (ruota, freno, sospensione, semiasse) | 48 | Davanti, Al banco | pezzi che si piegano, scocca grigia | **Fatto** |
-| 2 | Freno e assale posteriori | 28 | Freno dietro, Assale dietro | quasi niente: stessi materiali | Da fare |
-| 3 | Sterzo, impianto freni, freno a mano | 24 | Sterzo, Freni | pelle e gomma del volante, liquido, plastica trasparente | Da fare |
+| 2 | Freno e assale posteriori | 28 | Freno dietro, Assale dietro | quasi niente: stessi materiali | **Fatto** |
+| 3 | Sterzo, impianto freni, freno a mano | 24 | Sterzo, Freni | pelle e gomma del volante, liquido, plastica trasparente | **Fatto** |
 | 4 | Motore | 65 | Motore | olio, incrostazioni, ceramica, rame; cilindri in trasparenza | Da fare |
 | 5 | Frizione, cambio e comandi | 65 | Cambio, Comandi | denti temprati, bronzo, velo d'olio | Da fare |
 | 6 | Raffreddamento, aria e riscaldamento | 42 | Raffredd., Aria | alette, plastica nera goffrata, carta, liquido | Da fare |
@@ -23,6 +23,8 @@ Alla fine: giro di controllo su tutte le viste e prova di fluidita' sul disposit
 Elenco dei pezzi che mancano: `python3 strumenti/grafica_mancante.py 2`.
 
 ![Gruppo 1](img/realistica_gruppo1.jpg)
+![Gruppo 2](img/realistica_gruppo2.jpg)
+![Gruppo 3](img/realistica_gruppo3.jpg)
 
 ## Come e' fatta
 
@@ -42,6 +44,11 @@ Elenco dei pezzi che mancano: `python3 strumenti/grafica_mancante.py 2`.
 4. `pytest tests/test_materiali.py` e `solo_materiali.gd`.
 5. Foto da nuovo e da usato, confrontate con foto vere.
 
+- **Dove sta il pezzo decide come invecchia**: `V_DENTRO` abitacolo (polvere chiara, quasi niente ruggine), `V_VANO` vano motore (polvere e olio), `V_TAMBURO` dentro il tamburo (polvere nera), `V_ZINCO` e `V_VERNICE` sotto l'auto.
+- **Plastica trasparente**: basta `"opaco": 0.3` nella ricetta. Usa lo shader `superficie_trasparente`.
+- **Luce di spiegazione** (circuiti in pressione, gas, corrente): mai `material_override`, che nasconde il materiale vero. Usare `material_overlay` con un materiale che somma luce, come in `ImpiantoFreni`.
+- Viste grandi: `allarga` in `_ambienta` (visore.gd) allontana le luci; `_suolo` mette il pavimento sotto le gomme. Le lastre di terra si chiamano `Terra` e spariscono da sole.
+- Lamiere sottili: se compaiono strisce il campo e' troppo grosso, dare un passo a mano (`assale_post`). Tubi lunghissimi: `SENZA`.
 - Le varianti che non cominciano come in `FRESCHE` contano come vecchie.
 - `Parte.separa` conserva l'etichetta `pezzo`, quindi anche i pezzi che si muovono a parti si vestono da soli.
 - **Pezzi che si piegano** (ossa o forme chiave): `a_riposo` salva punto e normale di partenza in CUSTOM0 e CUSTOM1, cosi' la grana non scivola. E' automatico.

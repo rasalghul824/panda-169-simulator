@@ -26,7 +26,7 @@ PEZZI = {
     "vite_supporto_ant": (0.35, 0.35, 1.6), "perno_inferiore_pinza_ant": (0.35, 0.35, 1.6), "mozzo_ant": (1.0, 0.8, 4.0),
     "cuscinetto_ruota_ant": (0.7, 0.6, 2.5), "vite_spina_disco_ant": (0.35, 0.35, 1.6), "vite_disco_ant": (0.3, 0.3, 1.4),
     "cerchio_ant": (2.0, 1.8, 7.0), "pneumatico_ant": (2.8, 2.4, 6.0), "bullone_ruota": (0.4, 0.4, 2.0),
-    "duomo_ant": (1.0, 1.0, 4.0), "traversa_ant": (1.4, 1.4, 5.0),
+    "duomo_ant": (1.0, 1.0, 4.0), "traversa_ant": (1.4, 1.4, 5.0), "piatto_post": (1.1, 1.1, 5.0), "servofreno": (1.6, 1.6, 6.0), "assale_post": (2.6, 2.6, 7.0), "scocca_post": (2.6, 2.6, 7.0),
 }
 CELLE = 0.45e6    # tetto per volume: oltre, il passo cresce
 
@@ -42,6 +42,9 @@ def misure(percorso):
     passo = round(max(0.35, min(lati) / 38, (float(np.prod(lati)) / CELLE) ** (1 / 3)), 2)
     return passo, passo, max(1.6, min(4 * passo, 6.0))
 
+
+# Tubi lunghi e sottili: un volume che li contiene sarebbe troppo grosso. Restano senza sporco negli angoli.
+SENZA = {"tubi_freno", "cavo_freno_mano"}
 
 IMPORT = """[remap]
 
@@ -101,6 +104,8 @@ def main(scelti):
     indice = json.loads((DEST / "indice.json").read_text()) if (DEST / "indice.json").exists() else {}
     visti = {}
     for pezzo in scelti or ["".join(x) for x in libreria()]:
+        if pezzo in SENZA:
+            continue
         varianti = json.loads((GAME / "dati/parti" / f"{pezzo}.json").read_text(encoding="utf-8"))["varianti"]
         modelli = sorted({v[k] for v in varianti.values() for k in ("modello", "modello_sx") if k in v})
         passo, piccolo, grande = PEZZI.get(pezzo) or misure(GAME / modelli[0].removeprefix("res://"))

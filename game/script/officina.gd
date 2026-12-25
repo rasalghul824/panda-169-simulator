@@ -1,7 +1,7 @@
 class_name Officina
 extends Node3D
 ## Ambiente realistico: officina fotografata (HDRI), pavimento di cemento, luci da lavoro con ombre morbide.
-## Per ora serve solo le viste in LibreriaMateriali: le altre tengono l'ambiente grigio finche' lo stile non e' approvato.
+## Serve le viste e i pezzi in LibreriaMateriali: gli altri tengono l'ambiente grigio finche' il loro gruppo non e' rifatto.
 ## Grafica alta e leggera si scelgono dal pannello; la scelta resta in user://grafica.cfg.
 
 const FOTO := "res://materiali/ambiente/officina.hdr"
@@ -19,6 +19,7 @@ var pareti: MeshInstance3D  ## La foto proiettata su una cupola: i muri stanno i
 var sonda: ReflectionProbe
 var luci: Array[Light3D] = []
 var _cielo: ShaderMaterial
+var _scala := 1.0
 
 
 ## Vero se il motore non puo' fare gli effetti di Forward+ (telefono, browser, scheda vecchia).
@@ -140,6 +141,19 @@ func posa(y: float) -> void:
 		pavimento.position.y = y
 
 
+## Luci piu' lontane e piu' forti per i gruppi grandi: k = 1 per una ruota, 2-3 per mezza auto.
+func allarga(k: float) -> void:
+	if is_equal_approx(k, _scala):
+		return
+	for l: SpotLight3D in luci:
+		l.position *= k / _scala
+		l.light_energy *= pow(k / _scala, 1.8)
+		l.light_size *= k / _scala
+		l.spot_range *= k / _scala
+		l.spot_angle = 57.0 + 8.0 * clampf(k - 1.0, 0.0, 1.5)  # il cerchio di luce non si deve vedere
+	_scala = k
+
+
 ## Ombra di contatto sotto la gomma: punto in metri, forza da 0 (ruota alzata o tolta) a 1.
 func appoggia(dove: Vector3, forza: float) -> void:
 	(pavimento.mesh.surface_get_material(0) as ShaderMaterial).set_shader_parameter("contatto", Vector3(dove.x, dove.z, forza))
@@ -166,7 +180,7 @@ func applica(schermo: Viewport, vuole_leggera: bool) -> void:
 		for m: MeshInstance3D in [pavimento, pareti]:
 			(m.mesh.surface_get_material(0) as ShaderMaterial).set_shader_parameter("energia", ENERGIA * SFONDO * 1.8)
 		for i in luci.size():
-			luci[i].light_energy = [2.0, 0.9, 0.8][i]
+			luci[i].light_energy = [2.0, 0.9, 0.8][i] * pow(_scala, 1.8)
 
 
 ## Ambiente grigio delle viste non ancora rifatte: come prima, solo antialiasing 4x.
