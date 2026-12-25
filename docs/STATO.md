@@ -4,7 +4,7 @@ Aggiornato: 25 dicembre 2026
 
 ## Grafica realistica: in corso, a gruppi
 
-Dodici gruppi, uno per chat: tabella in `docs/GRAFICA.md`, regole in `CLAUDE.md`. **Fatti i gruppi 1, 2, 3 e 4**: avantreno, freno e assale posteriori, sterzo e impianto freni, motore (viste "Davanti", "Al banco", "Freno dietro", "Assale dietro", "Sterzo", "Freni", "Motore"). **Prossimo: gruppo 5**, frizione, cambio e comandi. Ordine e pezzi mancanti: `python3 strumenti/grafica_mancante.py`.
+Dodici gruppi, uno per chat: tabella in `docs/GRAFICA.md`, regole in `CLAUDE.md`. **Fatti i gruppi 1, 2, 3, 4 e 6**: avantreno, freno e assale posteriori, sterzo e impianto freni, motore, raffreddamento con aria e riscaldamento (viste "Davanti", "Al banco", "Freno dietro", "Assale dietro", "Sterzo", "Freni", "Motore", "Raffredd.", "Aria"). **Prossimo: gruppo 5**, frizione, cambio e comandi. Ordine e pezzi mancanti: `python3 strumenti/grafica_mancante.py`.
 
 ## Decisioni prese
 

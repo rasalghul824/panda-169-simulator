@@ -382,6 +382,7 @@ func _prova_materiali(visore: Node) -> void:
 		vestito = _mesh(visore.contenuto.corpo).get_surface_override_material(0)
 		verifica(vestito.get_shader_parameter("ruggine") > 0.5, "il disco usurato e' arrugginito")
 		_prova_motore_realistico(visore)
+		_prova_acqua_e_aria_realistiche(visore)
 		_premi_vista(visore, "spingidisco")
 		verifica(not visore.officina.visible and visore.get_node("Luce").visible, "gli altri gruppi tengono la luce di prima")
 	visore.officina.leggera = false
@@ -395,6 +396,33 @@ func _prova_materiali(visore: Node) -> void:
 			alti.append([g, p.get_combined_minimum_size()])
 	verifica(alti.is_empty(), "il menu dei pezzi sta nello schermo %s" % [alti])
 	visore._apri_menu(false)
+
+
+## Raffreddamento e aria: alette dallo shader, manicotti che prendono il colore dell'acqua, sportelli neri segnati in ocra.
+func _prova_acqua_e_aria_realistiche(visore: Node) -> void:
+	_premi_vista(visore, "raffreddamento")
+	visore.mostra("nuovi")
+	var r: Raffreddamento = visore.contenuto
+	var alette: MeshInstance3D = r.pezzi["radiatore alette"]
+	verifica(is_equal_approx((alette.get_surface_override_material(0) as ShaderMaterial).get_shader_parameter("lamelle_mm"), 1.25), "una lamella ogni 1,25 mm")
+	verifica((r.pezzi["vaschetta_acqua plastica"] as MeshInstance3D).get_surface_override_material(0).shader.resource_path.contains("trasparente"), "vaschetta trasparente")
+	var alto: MeshInstance3D = r.pezzi["manicotto_superiore gomma"]
+	r.spaccato = 1.0
+	r.temperatura = 60.0
+	var fredda: Color = (alto.material_override as ShaderMaterial).get_shader_parameter("tinta")
+	r.temperatura = 98.0
+	var calda: Color = (alto.material_override as ShaderMaterial).get_shader_parameter("tinta")
+	verifica(fredda.b > fredda.r and calda.r > calda.b, "il manicotto alto diventa rosso quando il termostato apre")
+	verifica(_nudi(r).is_empty(), "raffreddamento in trasparenza: niente materiali vecchi %s" % [_nudi(r)])
+	r.spaccato = 0.0
+	verifica(alto.material_override == null and _mesh(r.motore.pezzi["blocco_motore"]).get_surface_override_material(0).shader.resource_path.contains("superficie"), "richiuso, tornano gomma e ghisa")
+	_premi_vista(visore, "aria")
+	var a: Aria = visore.contenuto
+	var sportello: MeshInstance3D = a.pezzi["sportello_miscela plastica"]
+	verifica(sportello.material_overlay == null, "sportelli neri da chiuso")
+	a.spaccato = 1.0
+	verifica(sportello.material_overlay != null and _nudi(a).is_empty(), "in trasparenza gli sportelli si vedono %s" % [_nudi(a)])
+	a.spaccato = 0.0
 
 
 ## Il motore in trasparenza: i getti diventano vetro, poi riprendono i materiali di prima; la cinghia porta con se' la grana.

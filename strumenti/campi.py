@@ -26,6 +26,7 @@ PEZZI = {
     "vite_supporto_ant": (0.35, 0.35, 1.6), "perno_inferiore_pinza_ant": (0.35, 0.35, 1.6), "mozzo_ant": (1.0, 0.8, 4.0),
     "cuscinetto_ruota_ant": (0.7, 0.6, 2.5), "vite_spina_disco_ant": (0.35, 0.35, 1.6), "vite_disco_ant": (0.3, 0.3, 1.4),
     "cerchio_ant": (2.0, 1.8, 7.0), "pneumatico_ant": (2.8, 2.4, 6.0), "bullone_ruota": (0.4, 0.4, 2.0),
+    "tubo_acqua": (1.5, 1.5, 6.0), "sportelli_aria": (1.0, 1.0, 4.0), "mezza_scatola_dx": (2.0, 2.0, 7.0), "mezza_scatola_sx": (2.0, 2.0, 7.0), "vaschetta_acqua": (1.2, 1.2, 5.0), "traversa_superiore_ant": (1.8, 1.8, 6.0),
     "coppa_olio": (1.0, 1.0, 4.0), "guarnizione_testata": (0.4, 0.4, 1.6),
     "duomo_ant": (1.0, 1.0, 4.0), "traversa_ant": (1.4, 1.4, 5.0), "piatto_post": (1.1, 1.1, 5.0), "servofreno": (1.6, 1.6, 6.0), "assale_post": (2.6, 2.6, 7.0), "scocca_post": (2.6, 2.6, 7.0),
 }
@@ -35,7 +36,7 @@ CELLE = 0.45e6    # tetto per volume: oltre, il passo cresce
 def libreria():
     testo = (GAME / "script/libreria_materiali.gd").read_text(encoding="utf-8")
     testo = testo[testo.index("const PEZZI"):testo.index("static var")]
-    return re.findall(r'^\t"(\w+)": |(?<=ZINCO, )"(\w+)": |(?<=SCOCCA, )"(\w+)": ', testo, re.M)
+    return re.findall(r'^\t"(\w+)": |(?<=ZINCO, )"(\w+)": |(?<=SCOCCA, )"(\w+)": |(?<=INOX, )"(\w+)": ', testo, re.M)
 
 
 def misure(percorso):
@@ -45,7 +46,7 @@ def misure(percorso):
 
 
 # Tubi lunghi e sottili: un volume che li contiene sarebbe troppo grosso. Restano senza sporco negli angoli.
-SENZA = {"tubi_freno", "cavo_freno_mano"}
+SENZA = {"tubi_freno", "cavo_freno_mano", "cavi_riscaldatore"}
 
 IMPORT = """[remap]
 

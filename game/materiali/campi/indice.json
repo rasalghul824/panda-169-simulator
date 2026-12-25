@@ -4033,5 +4033,1070 @@
   ],
   "passo_mm": 1.47,
   "raggio_mm": 1.47
+ },
+ "radiatore_nuovo": {
+  "file": "radiatore_nuovo",
+  "min_mm": [
+   -340.898,
+   -958.898,
+   -555.898
+  ],
+  "lati_mm": [
+   384.13,
+   635.43,
+   125.65
+  ],
+  "passo_mm": 3.59,
+  "raggio_mm": 3.59
+ },
+ "radiatore_perde": {
+  "file": "radiatore_nuovo",
+  "min_mm": [
+   -340.898,
+   -958.898,
+   -555.898
+  ],
+  "lati_mm": [
+   384.13,
+   635.43,
+   125.65
+  ],
+  "passo_mm": 3.59,
+  "raggio_mm": 3.59
+ },
+ "elettroventola_bruciata": {
+  "file": "elettroventola_bruciata",
+  "min_mm": [
+   -314.128,
+   -901.1281,
+   -507.578
+  ],
+  "lati_mm": [
+   330.48,
+   554.04,
+   103.68
+  ],
+  "passo_mm": 3.24,
+  "raggio_mm": 3.24
+ },
+ "elettroventola_nuova": {
+  "file": "elettroventola_bruciata",
+  "min_mm": [
+   -314.128,
+   -901.1281,
+   -507.578
+  ],
+  "lati_mm": [
+   330.48,
+   554.04,
+   103.68
+  ],
+  "passo_mm": 3.24,
+  "raggio_mm": 3.24
+ },
+ "gommino_radiatore_nuovo": {
+  "file": "gommino_radiatore_nuovo",
+  "min_mm": [
+   -14.034,
+   -8.034,
+   -14.034
+  ],
+  "lati_mm": [
+   28.2,
+   16.45,
+   28.2
+  ],
+  "passo_mm": 0.47,
+  "raggio_mm": 0.47
+ },
+ "gommino_radiatore_schiacciato": {
+  "file": "gommino_radiatore_schiacciato",
+  "min_mm": [
+   -15.834,
+   -8.034,
+   -15.834
+  ],
+  "lati_mm": [
+   31.96,
+   14.57,
+   33.84
+  ],
+  "passo_mm": 0.47,
+  "raggio_mm": 0.47
+ },
+ "manicotto_superiore_gonfio": {
+  "file": "manicotto_superiore_gonfio",
+  "min_mm": [
+   -351.1213,
+   -924.5052,
+   -494.802
+  ],
+  "lati_mm": [
+   98.81,
+   209.67,
+   347.04
+  ],
+  "passo_mm": 2.41,
+  "raggio_mm": 2.41
+ },
+ "manicotto_superiore_nuovo": {
+  "file": "manicotto_superiore_nuovo",
+  "min_mm": [
+   -351.1213,
+   -924.5003,
+   -494.802
+  ],
+  "lati_mm": [
+   96.4,
+   209.67,
+   347.04
+  ],
+  "passo_mm": 2.41,
+  "raggio_mm": 2.41
+ },
+ "manicotto_inferiore_crepato": {
+  "file": "manicotto_inferiore_crepato",
+  "min_mm": [
+   -153.7286,
+   -468.9311,
+   -495.924
+  ],
+  "lati_mm": [
+   169.36,
+   146.0,
+   122.64
+  ],
+  "passo_mm": 2.92,
+  "raggio_mm": 2.92
+ },
+ "manicotto_inferiore_nuovo": {
+  "file": "manicotto_inferiore_nuovo",
+  "min_mm": [
+   -153.7286,
+   -468.9311,
+   -495.924
+  ],
+  "lati_mm": [
+   169.36,
+   146.0,
+   122.64
+  ],
+  "passo_mm": 2.92,
+  "raggio_mm": 2.92
+ },
+ "manicotto_riscaldamento_gonfio": {
+  "file": "manicotto_riscaldamento_gonfio",
+  "min_mm": [
+   -463.327,
+   -776.0908,
+   -105.114
+  ],
+  "lati_mm": [
+   149.6,
+   59.84,
+   387.09
+  ],
+  "passo_mm": 1.87,
+  "raggio_mm": 1.87
+ },
+ "manicotto_riscaldamento_nuovo": {
+  "file": "manicotto_riscaldamento_nuovo",
+  "min_mm": [
+   -460.3667,
+   -771.3668,
+   -105.114
+  ],
+  "lati_mm": [
+   147.73,
+   56.1,
+   387.09
+  ],
+  "passo_mm": 1.87,
+  "raggio_mm": 1.87
+ },
+ "manicotto_ritorno_crepato": {
+  "file": "manicotto_ritorno_crepato",
+  "min_mm": [
+   -508.6097,
+   -808.7915,
+   -327.5616
+  ],
+  "lati_mm": [
+   359.1,
+   136.08,
+   604.8
+  ],
+  "passo_mm": 3.78,
+  "raggio_mm": 3.78
+ },
+ "manicotto_ritorno_nuovo": {
+  "file": "manicotto_ritorno_crepato",
+  "min_mm": [
+   -508.6097,
+   -808.7915,
+   -327.5616
+  ],
+  "lati_mm": [
+   359.1,
+   136.08,
+   604.8
+  ],
+  "passo_mm": 3.78,
+  "raggio_mm": 3.78
+ },
+ "tubo_vaschetta_indurito": {
+  "file": "tubo_vaschetta_indurito",
+  "min_mm": [
+   -339.472,
+   -1116.2828,
+   -552.1515
+  ],
+  "lati_mm": [
+   328.44,
+   199.92,
+   257.04
+  ],
+  "passo_mm": 4.76,
+  "raggio_mm": 4.76
+ },
+ "tubo_vaschetta_nuovo": {
+  "file": "tubo_vaschetta_indurito",
+  "min_mm": [
+   -339.472,
+   -1116.2828,
+   -552.1515
+  ],
+  "lati_mm": [
+   328.44,
+   199.92,
+   257.04
+  ],
+  "passo_mm": 4.76,
+  "raggio_mm": 4.76
+ },
+ "tubo_sfiato_nuovo": {
+  "file": "tubo_sfiato_nuovo",
+  "min_mm": [
+   -405.5416,
+   -1088.3341,
+   -539.8286
+  ],
+  "lati_mm": [
+   124.74,
+   172.26,
+   160.38
+  ],
+  "passo_mm": 2.97,
+  "raggio_mm": 2.97
+ },
+ "tubo_sfiato_otturato": {
+  "file": "tubo_sfiato_nuovo",
+  "min_mm": [
+   -405.5416,
+   -1088.3341,
+   -539.8286
+  ],
+  "lati_mm": [
+   124.74,
+   172.26,
+   160.38
+  ],
+  "passo_mm": 2.97,
+  "raggio_mm": 2.97
+ },
+ "fascetta_grande_nuova": {
+  "file": "fascetta_grande_nuova",
+  "min_mm": [
+   -23.842,
+   -6.512,
+   -31.142
+  ],
+  "lati_mm": [
+   47.84,
+   13.34,
+   55.2
+  ],
+  "passo_mm": 0.46,
+  "raggio_mm": 0.46
+ },
+ "fascetta_media_nuova": {
+  "file": "fascetta_media_nuova",
+  "min_mm": [
+   -20.232,
+   -6.402,
+   -27.532
+  ],
+  "lati_mm": [
+   40.59,
+   13.12,
+   48.79
+  ],
+  "passo_mm": 0.41,
+  "raggio_mm": 0.41
+ },
+ "fascetta_piccola_nuova": {
+  "file": "fascetta_piccola_nuova",
+  "min_mm": [
+   -15.688,
+   -6.358,
+   -22.988
+  ],
+  "lati_mm": [
+   32.76,
+   12.87,
+   40.95
+  ],
+  "passo_mm": 0.39,
+  "raggio_mm": 0.39
+ },
+ "fascetta_riscaldamento_nuova": {
+  "file": "fascetta_riscaldamento_nuova",
+  "min_mm": [
+   -14.8,
+   -4.77,
+   -14.8
+  ],
+  "lati_mm": [
+   29.75,
+   9.8,
+   35.7
+  ],
+  "passo_mm": 0.35,
+  "raggio_mm": 0.35
+ },
+ "tubo_acqua_arrugginito": {
+  "file": "tubo_acqua_arrugginito",
+  "min_mm": [
+   -237.3,
+   -770.6,
+   -433.5
+  ],
+  "lati_mm": [
+   133.5,
+   385.5,
+   210.0
+  ],
+  "passo_mm": 1.5,
+  "raggio_mm": 1.5
+ },
+ "tubo_acqua_nuovo": {
+  "file": "tubo_acqua_arrugginito",
+  "min_mm": [
+   -237.3,
+   -770.6,
+   -433.5
+  ],
+  "lati_mm": [
+   133.5,
+   385.5,
+   210.0
+  ],
+  "passo_mm": 1.5,
+  "raggio_mm": 1.5
+ },
+ "tappo_vaschetta_nuovo": {
+  "file": "tappo_vaschetta_nuovo",
+  "min_mm": [
+   -27.486,
+   -34.486,
+   -27.486
+  ],
+  "lati_mm": [
+   55.37,
+   44.07,
+   55.37
+  ],
+  "passo_mm": 1.13,
+  "raggio_mm": 1.13
+ },
+ "tappo_vaschetta_secco": {
+  "file": "tappo_vaschetta_nuovo",
+  "min_mm": [
+   -27.486,
+   -34.486,
+   -27.486
+  ],
+  "lati_mm": [
+   55.37,
+   44.07,
+   55.37
+  ],
+  "passo_mm": 1.13,
+  "raggio_mm": 1.13
+ },
+ "vaschetta_acqua_crepata": {
+  "file": "vaschetta_acqua_crepata",
+  "min_mm": [
+   -444.64,
+   -1140.6401,
+   -412.64
+  ],
+  "lati_mm": [
+   140.4,
+   192.0,
+   168.0
+  ],
+  "passo_mm": 1.2,
+  "raggio_mm": 1.2
+ },
+ "vaschetta_acqua_nuova": {
+  "file": "vaschetta_acqua_nuova",
+  "min_mm": [
+   -444.64,
+   -1140.6401,
+   -412.64
+  ],
+  "lati_mm": [
+   140.4,
+   192.0,
+   168.0
+  ],
+  "passo_mm": 1.2,
+  "raggio_mm": 1.2
+ },
+ "vite_ventola_nuova": {
+  "file": "vite_ventola_nuova",
+  "min_mm": [
+   -8.034,
+   -17.034,
+   -8.034
+  ],
+  "lati_mm": [
+   16.45,
+   24.44,
+   18.8
+  ],
+  "passo_mm": 0.47,
+  "raggio_mm": 0.47
+ },
+ "vite_tubo_acqua_nuova": {
+  "file": "vite_tubo_acqua_nuova",
+  "min_mm": [
+   -8.034,
+   -19.034,
+   -8.034
+  ],
+  "lati_mm": [
+   16.45,
+   26.32,
+   18.8
+  ],
+  "passo_mm": 0.47,
+  "raggio_mm": 0.47
+ },
+ "vite_filtro_aria_nuova": {
+  "file": "vite_filtro_aria_nuova",
+  "min_mm": [
+   -8.034,
+   -17.034,
+   -8.034
+  ],
+  "lati_mm": [
+   16.45,
+   24.44,
+   18.8
+  ],
+  "passo_mm": 0.47,
+  "raggio_mm": 0.47
+ },
+ "vite_riscaldatore_nuova": {
+  "file": "vite_riscaldatore_nuova",
+  "min_mm": [
+   -6.358,
+   -14.858,
+   -6.358
+  ],
+  "lati_mm": [
+   12.87,
+   20.28,
+   15.6
+  ],
+  "passo_mm": 0.39,
+  "raggio_mm": 0.39
+ },
+ "vite_spurgo_radiatore_nuova": {
+  "file": "vite_spurgo_radiatore_nuova",
+  "min_mm": [
+   -9.71,
+   -15.21,
+   -9.71
+  ],
+  "lati_mm": [
+   19.8,
+   23.65,
+   23.1
+  ],
+  "passo_mm": 0.55,
+  "raggio_mm": 0.55
+ },
+ "vite_spurgo_riscaldamento_nuova": {
+  "file": "vite_spurgo_riscaldamento_nuova",
+  "min_mm": [
+   -9.034,
+   -10.034,
+   -8.034
+  ],
+  "lati_mm": [
+   18.33,
+   24.44,
+   16.45
+  ],
+  "passo_mm": 0.47,
+  "raggio_mm": 0.47
+ },
+ "vite_spurgo_riscaldamento_spezzata": {
+  "file": "vite_spurgo_riscaldamento_spezzata",
+  "min_mm": [
+   -9.034,
+   -10.034,
+   -8.034
+  ],
+  "lati_mm": [
+   17.39,
+   20.21,
+   16.45
+  ],
+  "passo_mm": 0.47,
+  "raggio_mm": 0.47
+ },
+ "scatola_filtro_buona": {
+  "file": "scatola_filtro_buona",
+  "min_mm": [
+   -590.808,
+   -769.808,
+   -229.808
+  ],
+  "lati_mm": [
+   95.04,
+   385.44,
+   277.2
+  ],
+  "passo_mm": 2.64,
+  "raggio_mm": 2.64
+ },
+ "scatola_filtro_crepata": {
+  "file": "scatola_filtro_crepata",
+  "min_mm": [
+   -590.808,
+   -769.808,
+   -229.808
+  ],
+  "lati_mm": [
+   95.04,
+   385.44,
+   277.2
+  ],
+  "passo_mm": 2.64,
+  "raggio_mm": 2.64
+ },
+ "coperchio_filtro_buono": {
+  "file": "coperchio_filtro_buono",
+  "min_mm": [
+   -647.75,
+   -709.95,
+   -203.45
+  ],
+  "lati_mm": [
+   85.5,
+   303.75,
+   270.0
+  ],
+  "passo_mm": 2.25,
+  "raggio_mm": 2.25
+ },
+ "coperchio_filtro_rotto": {
+  "file": "coperchio_filtro_rotto",
+  "min_mm": [
+   -647.75,
+   -709.95,
+   -203.45
+  ],
+  "lati_mm": [
+   85.5,
+   303.75,
+   270.0
+  ],
+  "passo_mm": 2.25,
+  "raggio_mm": 2.25
+ },
+ "presa_aria_buona": {
+  "file": "presa_aria_buona",
+  "min_mm": [
+   -482.752,
+   -834.752,
+   -590.752
+  ],
+  "lati_mm": [
+   97.2,
+   105.84,
+   90.72
+  ],
+  "passo_mm": 2.16,
+  "raggio_mm": 2.16
+ },
+ "manicotto_aria_bucato": {
+  "file": "manicotto_aria_bucato",
+  "min_mm": [
+   -590.4414,
+   -825.9745,
+   -538.908
+  ],
+  "lati_mm": [
+   182.12,
+   131.88,
+   367.38
+  ],
+  "passo_mm": 3.14,
+  "raggio_mm": 3.14
+ },
+ "manicotto_aria_buono": {
+  "file": "manicotto_aria_buono",
+  "min_mm": [
+   -590.4414,
+   -825.9745,
+   -538.908
+  ],
+  "lati_mm": [
+   182.12,
+   131.88,
+   367.38
+  ],
+  "passo_mm": 3.14,
+  "raggio_mm": 3.14
+ },
+ "filtro_aria_nuovo": {
+  "file": "filtro_aria_nuovo",
+  "min_mm": [
+   -588.5421,
+   -703.042,
+   -194.042
+  ],
+  "lati_mm": [
+   56.35,
+   289.8,
+   135.24
+  ],
+  "passo_mm": 1.61,
+  "raggio_mm": 1.61
+ },
+ "filtro_aria_sporco": {
+  "file": "filtro_aria_nuovo",
+  "min_mm": [
+   -588.5421,
+   -703.042,
+   -194.042
+  ],
+  "lati_mm": [
+   56.35,
+   289.8,
+   135.24
+  ],
+  "passo_mm": 1.61,
+  "raggio_mm": 1.61
+ },
+ "gancio_filtro_nuovo": {
+  "file": "gancio_filtro_nuovo",
+  "min_mm": [
+   -600.42,
+   -6.77,
+   -202.37
+  ],
+  "lati_mm": [
+   36.05,
+   13.65,
+   8.4
+  ],
+  "passo_mm": 0.35,
+  "raggio_mm": 0.35
+ },
+ "guarnizione_farfalla_nuova": {
+  "file": "guarnizione_farfalla_nuova",
+  "min_mm": [
+   -512.878,
+   -684.988,
+   -55.988
+  ],
+  "lati_mm": [
+   18.36,
+   58.32,
+   61.56
+  ],
+  "passo_mm": 0.54,
+  "raggio_mm": 0.54
+ },
+ "guarnizione_farfalla_secca": {
+  "file": "guarnizione_farfalla_secca",
+  "min_mm": [
+   -512.878,
+   -684.988,
+   -55.988
+  ],
+  "lati_mm": [
+   18.36,
+   58.32,
+   61.56
+  ],
+  "passo_mm": 0.54,
+  "raggio_mm": 0.54
+ },
+ "tubo_vapori_olio_buono": {
+  "file": "tubo_vapori_olio_buono",
+  "min_mm": [
+   -576.622,
+   -412.222,
+   -149.622
+  ],
+  "lati_mm": [
+   90.6,
+   60.4,
+   144.96
+  ],
+  "passo_mm": 1.51,
+  "raggio_mm": 1.51
+ },
+ "tubo_vapori_olio_tappato": {
+  "file": "tubo_vapori_olio_tappato",
+  "min_mm": [
+   -576.622,
+   -412.222,
+   -149.622
+  ],
+  "lati_mm": [
+   90.6,
+   60.4,
+   144.96
+  ],
+  "passo_mm": 1.51,
+  "raggio_mm": 1.51
+ },
+ "tubi_riscaldamento_crepati": {
+  "file": "tubi_riscaldamento_crepati",
+  "min_mm": [
+   -505.354,
+   -769.354,
+   233.646
+  ],
+  "lati_mm": [
+   80.25,
+   33.17,
+   224.7
+  ],
+  "passo_mm": 1.07,
+  "raggio_mm": 1.07
+ },
+ "tubi_riscaldamento_nuovi": {
+  "file": "tubi_riscaldamento_nuovi",
+  "min_mm": [
+   -505.354,
+   -769.354,
+   233.646
+  ],
+  "lati_mm": [
+   80.25,
+   33.17,
+   224.7
+  ],
+  "passo_mm": 1.07,
+  "raggio_mm": 1.07
+ },
+ "radiatore_riscaldamento_nuovo": {
+  "file": "radiatore_riscaldamento_nuovo",
+  "min_mm": [
+   -553.696,
+   -770.696,
+   442.354
+  ],
+  "lati_mm": [
+   179.76,
+   220.08,
+   70.56
+  ],
+  "passo_mm": 1.68,
+  "raggio_mm": 1.68
+ },
+ "radiatore_riscaldamento_perde": {
+  "file": "radiatore_riscaldamento_nuovo",
+  "min_mm": [
+   -553.696,
+   -770.696,
+   442.354
+  ],
+  "lati_mm": [
+   179.76,
+   220.08,
+   70.56
+  ],
+  "passo_mm": 1.68,
+  "raggio_mm": 1.68
+ },
+ "mezza_scatola_dx_buona": {
+  "file": "mezza_scatola_dx_buona",
+  "min_mm": [
+   -708.4,
+   -604.4001,
+   327.6
+  ],
+  "lati_mm": [
+   362.0,
+   196.0,
+   252.0
+  ],
+  "passo_mm": 2.0,
+  "raggio_mm": 2.0
+ },
+ "mezza_scatola_sx_buona": {
+  "file": "mezza_scatola_sx_buona",
+  "min_mm": [
+   -718.4,
+   -741.4,
+   340.6
+  ],
+  "lati_mm": [
+   372.0,
+   146.0,
+   238.0
+  ],
+  "passo_mm": 2.0,
+  "raggio_mm": 2.0
+ },
+ "riparo_tubi_buono": {
+  "file": "riparo_tubi_buono",
+  "min_mm": [
+   -556.058,
+   -775.0581,
+   352.942
+  ],
+  "lati_mm": [
+   193.21,
+   41.7,
+   166.8
+  ],
+  "passo_mm": 1.39,
+  "raggio_mm": 1.39
+ },
+ "sportello_miscela_buono": {
+  "file": "sportello_miscela_buono",
+  "min_mm": [
+   -629.2943,
+   -746.9161,
+   402.1992
+  ],
+  "lati_mm": [
+   247.42,
+   210.04,
+   64.08
+  ],
+  "passo_mm": 1.78,
+  "raggio_mm": 1.78
+ },
+ "sportello_miscela_sfilato": {
+  "file": "sportello_miscela_buono",
+  "min_mm": [
+   -629.2943,
+   -746.9161,
+   402.1992
+  ],
+  "lati_mm": [
+   247.42,
+   210.04,
+   64.08
+  ],
+  "passo_mm": 1.78,
+  "raggio_mm": 1.78
+ },
+ "sportelli_aria_buoni": {
+  "file": "sportelli_aria_buoni",
+  "min_mm": [
+   -705.7,
+   -745.2,
+   331.3
+  ],
+  "lati_mm": [
+   324.0,
+   266.0,
+   238.0
+  ],
+  "passo_mm": 1.0,
+  "raggio_mm": 1.0
+ },
+ "guarnizione_paratia_nuova": {
+  "file": "guarnizione_paratia_nuova",
+  "min_mm": [
+   -695.586,
+   -781.586,
+   308.414
+  ],
+  "lati_mm": [
+   283.62,
+   299.92,
+   32.6
+  ],
+  "passo_mm": 1.63,
+  "raggio_mm": 1.63
+ },
+ "guarnizione_paratia_secca": {
+  "file": "guarnizione_paratia_secca",
+  "min_mm": [
+   -695.586,
+   -781.586,
+   308.414
+  ],
+  "lati_mm": [
+   283.62,
+   299.92,
+   32.6
+  ],
+  "passo_mm": 1.63,
+  "raggio_mm": 1.63
+ },
+ "ventola_abitacolo_bruciata": {
+  "file": "ventola_abitacolo_bruciata",
+  "min_mm": [
+   -672.986,
+   -488.986,
+   361.2959
+  ],
+  "lati_mm": [
+   166.98,
+   152.46,
+   177.87
+  ],
+  "passo_mm": 3.63,
+  "raggio_mm": 3.63
+ },
+ "ventola_abitacolo_nuova": {
+  "file": "ventola_abitacolo_bruciata",
+  "min_mm": [
+   -672.986,
+   -488.986,
+   361.2959
+  ],
+  "lati_mm": [
+   166.98,
+   152.46,
+   177.87
+  ],
+  "passo_mm": 3.63,
+  "raggio_mm": 3.63
+ },
+ "resistenza_ventola_bruciata": {
+  "file": "resistenza_ventola_bruciata",
+  "min_mm": [
+   -470.2,
+   -435.0799,
+   378.8
+  ],
+  "lati_mm": [
+   77.0,
+   45.0,
+   40.0
+  ],
+  "passo_mm": 1.0,
+  "raggio_mm": 1.0
+ },
+ "resistenza_ventola_nuova": {
+  "file": "resistenza_ventola_nuova",
+  "min_mm": [
+   -470.2,
+   -435.0799,
+   378.8
+  ],
+  "lati_mm": [
+   77.0,
+   45.0,
+   40.0
+  ],
+  "passo_mm": 1.0,
+  "raggio_mm": 1.0
+ },
+ "comandi_riscaldatore_buoni": {
+  "file": "comandi_riscaldatore_buoni",
+  "min_mm": [
+   -591.234,
+   -771.234,
+   570.7659
+  ],
+  "lati_mm": [
+   83.79,
+   186.69,
+   58.8
+  ],
+  "passo_mm": 1.47,
+  "raggio_mm": 1.47
+ },
+ "comandi_riscaldatore_consumati": {
+  "file": "comandi_riscaldatore_consumati",
+  "min_mm": [
+   -591.234,
+   -771.234,
+   570.7659
+  ],
+  "lati_mm": [
+   83.79,
+   186.69,
+   58.8
+  ],
+  "passo_mm": 1.47,
+  "raggio_mm": 1.47
+ },
+ "traversa_superiore_ant_nuova": {
+  "file": "traversa_superiore_ant_nuova",
+  "min_mm": [
+   -533.96,
+   -1171.9601,
+   -595.96
+  ],
+  "lati_mm": [
+   192.6,
+   988.2,
+   64.8
+  ],
+  "passo_mm": 1.8,
+  "raggio_mm": 1.8
+ },
+ "traversa_superiore_ant_piegata": {
+  "file": "traversa_superiore_ant_piegata",
+  "min_mm": [
+   -533.96,
+   -1171.9601,
+   -595.96
+  ],
+  "lati_mm": [
+   192.6,
+   988.2,
+   64.8
+  ],
+  "passo_mm": 1.8,
+  "raggio_mm": 1.8
+ },
+ "batteria_carica": {
+  "file": "batteria_carica",
+  "min_mm": [
+   -505.362,
+   -1005.3621,
+   -146.862
+  ],
+  "lati_mm": [
+   211.95,
+   230.79,
+   197.82
+  ],
+  "passo_mm": 4.71,
+  "raggio_mm": 4.71
+ },
+ "batteria_scarica": {
+  "file": "batteria_carica",
+  "min_mm": [
+   -505.362,
+   -1005.3621,
+   -146.862
+  ],
+  "lati_mm": [
+   211.95,
+   230.79,
+   197.82
+  ],
+  "passo_mm": 4.71,
+  "raggio_mm": 4.71
  }
 }
