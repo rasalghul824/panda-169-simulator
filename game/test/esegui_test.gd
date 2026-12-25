@@ -388,6 +388,7 @@ func _prova_materiali(visore: Node) -> void:
 		_prova_acqua_e_aria_realistiche(visore)
 		_prova_elettrico_realistico(visore)
 		_prova_carrozzeria_realistica(visore)
+		_prova_attrezzi_realistici(visore)
 		_premi_vista(visore, "silenziatore_post")
 		verifica(not visore.officina.visible and visore.get_node("Luce").visible, "gli altri gruppi tengono la luce di prima")
 	visore.officina.leggera = false
@@ -419,6 +420,18 @@ func _prova_carrozzeria_realistica(visore: Node) -> void:
 	verifica((_mesh(visore.contenuto).get_surface_override_material(0) as ShaderMaterial).shader.resource_path.contains("trasparente"), "il parabrezza e' di vetro")
 	_premi_vista(visore, "motore")
 	verifica(visore.officina.luci[0].light_specular == 0.5, "nelle altre viste le lampade si specchiano ancora")
+
+
+## Attrezzi: uno shader per ogni superficie, la bussola da avvitatore resta nera, quella in mano e' vestita come nella cassetta.
+func _prova_attrezzi_realistici(visore: Node) -> void:
+	_premi_vista(visore, "cassetta")
+	var c: Cassetta = visore.contenuto
+	var cromata: ShaderMaterial = c.posti["bussola_12_17"].get_surface_override_material(0)
+	var nera: ShaderMaterial = c.posti["impatto_12_17"].get_surface_override_material(0)
+	verifica(cromata.get_shader_parameter("tinta").v > 0.8 and nera.get_shader_parameter("tinta").v < 0.4, "bussole cromate chiare, da avvitatore nere")
+	verifica(cromata.get_shader_parameter("ha_campo"), "gli attrezzi hanno il loro campo: spigoli smussati")
+	visore.mostra("usurati")
+	verifica((visore.contenuto.posti["bussola_12_17"].get_surface_override_material(0) as ShaderMaterial).get_shader_parameter("grasso") != null, "attrezzi usati: unti")
 
 
 ## Impianto elettrico: fasci neri col colore sommato, fusibili del colore dei loro ampere, cavo che si piega con la sua grana.

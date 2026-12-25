@@ -12,6 +12,9 @@ Generato da `strumenti/materiali.py`. Tutto e' CC0 (pubblico dominio): si puo' u
 | `attrito` | ambientCG, Rubber001, 2K | https://ambientcg.com/a/Rubber001 |
 | `plastica` | ambientCG, Plastic010, 2K | https://ambientcg.com/a/Plastic010 |
 | `cemento` | Poly Haven, garage_floor, 2K | https://polyhaven.com/a/garage_floor |
+| `legno` | ambientCG, Wood095, 2K | https://ambientcg.com/a/Wood095 |
+| `tessuto` | ambientCG, Fabric061, 2K | https://ambientcg.com/a/Fabric061 |
+| `feltro` | ambientCG, Carpet012, 2K | https://ambientcg.com/a/Carpet012 |
 | `ambiente/officina.hdr` | Poly Haven, autoshop_01, 2K | https://polyhaven.com/a/autoshop_01 |
 | `ghisa` | generato da `strumenti/materiali.py` (buccia di fusione) | - |
 | `vernice` | generato da `strumenti/materiali.py` (buccia d'arancia) | - |

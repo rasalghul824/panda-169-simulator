@@ -64,6 +64,7 @@ func monta(_usato: bool) -> void:
 	var prendi := func(id: String) -> MeshInstance3D:
 		var n: MeshInstance3D = g.get_node(NodePath(id)).duplicate()
 		n.transform = Transform3D()
+		n.set_meta("attrezzo", id)
 		return n
 	banco.add_child(prendi.call("carrello_telaio"))
 	var pannello: MeshInstance3D = prendi.call("pannello_forato")
@@ -221,3 +222,10 @@ func racconta(id: String) -> String:
 	elif a.has("coppia_max"):
 		t += " Tira fino a circa %d Nm." % a.coppia_max
 	return t
+
+
+## Materiali realistici: gli attrezzi stanno in un GLB solo e non hanno scheda, quindi non li veste LibreriaMateriali.vesti.
+func rivesti(leggera: bool, vecchi: bool) -> void:
+	for m: MeshInstance3D in banco.find_children("*", "MeshInstance3D", true, false):
+		if m.has_meta("attrezzo"):
+			LibreriaMateriali.vesti_attrezzo(m, m.get_meta("attrezzo"), leggera, vecchi)
