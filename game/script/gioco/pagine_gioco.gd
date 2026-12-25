@@ -180,6 +180,24 @@ static func _bottone(t: String, quando: Callable, forte := false) -> Button:
 	return b
 
 
+## Aprire una vista grande sul telefono prende qualche secondo: prima si dice, poi si fa.
+func _con_attesa(fai: Callable) -> Callable:
+	return func() -> void:
+		var velo := ColorRect.new()
+		velo.color = Color(FONDO, 0.92)
+		velo.set_anchors_preset(Control.PRESET_FULL_RECT)
+		add_child(velo)
+		var t := _testo("Un momento...", 32)
+		t.set_anchors_preset(Control.PRESET_FULL_RECT)
+		t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		velo.add_child(t)
+		for i in 2:
+			await get_tree().process_frame
+		fai.call()
+		velo.queue_free()
+
+
 func _due_colonne() -> Array:
 	var riga := HBoxContainer.new()
 	riga.add_theme_constant_override("separation", 16)
@@ -205,9 +223,9 @@ func inizio() -> void:
 		var c := gioco.carriera
 		_corpo.add_child(_bottone("Continua: giorno %d, %s" % [c.giorno, Listino.euro(c.soldi, false)], gioco.apri_officina, true))
 		if c.libero.get("vista", "") in gioco.visore.PEZZI:
-			_corpo.add_child(_bottone("Riprendi l'officina libera: %s, passo %d" % [gioco.visore.PEZZI[c.libero.vista][0], int(c.libero.passo) + 1], gioco.officina_libera.bind(true)))
+			_corpo.add_child(_bottone("Riprendi l'officina libera: %s, passo %d" % [gioco.visore.PEZZI[c.libero.vista][0], int(c.libero.passo) + 1], _con_attesa(gioco.officina_libera.bind(true))))
 	_corpo.add_child(_bottone("Nuova partita", _chiedi_nuova if c_e else gioco.nuova_partita, not c_e))
-	_corpo.add_child(_bottone("Officina libera: guarda e smonta", gioco.officina_libera))
+	_corpo.add_child(_bottone("Officina libera: guarda e smonta", _con_attesa(gioco.officina_libera)))
 	_corpo.add_child(_bottone("Guida per chi comincia", mostra_guida.bind(0)))
 	_corpo.add_child(_bottone("Opzioni", opzioni))
 	if not OS.has_feature("web"):
@@ -371,7 +389,7 @@ func lavoro(l: Dictionary) -> void:
 		r.add_child(_testo("Trova il guasto", 24))
 		r.add_child(_testo("%d minuti e %d prove fino a qui." % [l.minuti, l.prove.size()] if l.minuti else "Fai le prove, leggi lo strumento, poi ordina il pezzo.", CORPO, TENUE))
 		_consiglio("diagnosi")
-		_piede.add_child(_bottone("Diagnosi", gioco.inizia_diagnosi.bind(l), true))
+		_piede.add_child(_bottone("Diagnosi", _con_attesa(gioco.inizia_diagnosi.bind(l)), true))
 	_piede.add_child(_bottone("Officina", gioco.apri_officina))
 	if not l.collaudato and not l.montato:
 		var via := _bottone("Rinuncia", _chiedi_rinuncia.bind(l))
@@ -397,7 +415,7 @@ func _da_riparare(l: Dictionary) -> void:
 	else:
 		r.add_child(_testo("%d passi, %d viti da togliere e rimettere, circa %d minuti (stimati).%s" % [strada.passi.size() + 1, strada.viti, strada.minuti, " Sei al passo %d." % (int(l.officina.passo) + 1) if l.officina.get("passo", 0) else ""], 20, TENUE))
 		_consiglio("ripara")
-		_piede.add_child(_bottone("Riprendi" if l.officina.get("passo", 0) else "Lavora", gioco.inizia_riparazione.bind(l), true))
+		_piede.add_child(_bottone("Riprendi" if l.officina.get("passo", 0) else "Lavora", _con_attesa(gioco.inizia_riparazione.bind(l)), true))
 	if l.ordine and not c.arrivato(l):
 		_piede.add_child(_bottone("Aspetta il pezzo", func() -> void:
 			c.aspetta(l)

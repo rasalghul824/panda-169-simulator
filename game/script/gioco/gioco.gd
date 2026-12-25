@@ -7,6 +7,7 @@ const NUOVO := ["Monta il pezzo nuovo", "pezzo_nuovo", "monta", "Eccolo in mano.
 
 var visore: Node3D
 var pagine: PagineGioco
+var prestazioni := Prestazioni.new()
 var carriera: Carriera
 var modo := "menu"          ## menu, officina, diagnosi, ripara, libero
 var aperto := {}            ## Il lavoro su cui si sta.
@@ -26,6 +27,7 @@ func _ready() -> void:
 	pagine = PagineGioco.new()
 	pagine.gioco = self
 	add_child(pagine)
+	add_child(prestazioni)
 	_torna = visore._pulsante("Menu")
 	_torna.toggle_mode = false
 	_torna.pressed.connect(esci)
@@ -97,8 +99,9 @@ func apri_lavoro(l: Dictionary) -> void:
 	pagine.lavoro(l)
 
 
-## Uscendo da un lavoro il modello si toglie: sul telefono la memoria serve.
+## Uscendo da una vista: via gli attrezzi, e sul telefono via anche i materiali che non servono piu'.
 func _metti_da_parte() -> void:
+	prestazioni.alleggerisci()
 	if visore.lavoro.attivo:
 		visore.lavoro.accendi(false)
 		visore.attrezzi.set_pressed_no_signal(false)
