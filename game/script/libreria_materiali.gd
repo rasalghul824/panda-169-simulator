@@ -33,6 +33,9 @@ const BASI := {
 	"smalto_chiaro": {"t": "vernice", "passo_mm": 60.0, "tinta": Color(0.86, 0.86, 0.82), "rilievo": 0.4, "ruvido_min": 0.35, "ruvido_max": 0.60, "metallo": 0.0},
 	"incrostazione": {"t": "attrito", "passo_mm": 22.0, "tinta": Color(0.22, 0.17, 0.13), "rilievo": 1.0, "ruvido_min": 0.75, "ruvido_max": 1.0, "metallo": 0.0},
 	"olio": {"t": "vernice", "passo_mm": 60.0, "tinta": Color(0.20, 0.10, 0.03), "rilievo": 0.05, "ruvido_min": 0.05, "ruvido_max": 0.12, "metallo": 0.0},
+	"legno": {"t": "legno", "passo_mm": 130.0, "tinta": Color(1.0, 0.95, 0.88), "rilievo": 0.8, "ruvido_min": 0.30, "ruvido_max": 0.62, "metallo": 0.0, "smusso": 0.8},
+	"tessuto": {"t": "tessuto", "passo_mm": 70.0, "tinta": Color(0.62, 0.62, 0.64), "rilievo": 1.0, "ruvido_min": 0.65, "ruvido_max": 1.0, "metallo": 0.0},
+	"feltro": {"t": "feltro", "passo_mm": 90.0, "tinta": Color(0.80, 0.80, 0.81), "rilievo": 1.0, "ruvido_min": 0.75, "ruvido_max": 1.0, "metallo": 0.0},
 }
 
 const POLVERE := Color(0.205, 0.180, 0.155)  ## Polvere dei freni con lo sporco della strada: grigio-bruna, non rossa.
@@ -120,6 +123,34 @@ const V_LAMIERA := {"uniforme": 0.75, "chiazza_mm": 900.0, "macchia_mm": 210.0, 
 const SOTTO := {"uniforme": 0.75, "chiazza_mm": 900.0, "macchia_mm": 210.0, "sigillante": 0.9, "smusso": 0.0, "antirombo": 1.0}
 const V_SOTTO := {"uniforme": 0.75, "chiazza_mm": 900.0, "macchia_mm": 210.0, "sigillante": 0.75, "smusso": 0.0, "antirombo": 0.95, "polvere": 0.62, "sporco_angoli": 0.7, "ruggine": 0.22, "ruggine_angoli": 0.25, "ruggine_viva": 0.4}
 const MARCIA := {"ruggine": 0.46, "ruggine_angoli": 0.40, "ruggine_viva": 0.5}
+
+## Attrezzi (attrezzi.glb): un modello solo per tutti, quindi una ricetta per colore. Da usati: graffi, unto delle mani, cromo opaco.
+const UNTO_MANI := {"grasso": 0.22, "sporco_angoli": 0.55, "polvere": 0.12, "polvere_colore": Color(0.12, 0.11, 0.10)}
+const SMALTO_ROSSO := ["vernice", {"tinta": Color(0.54, 0.030, 0.024), "ruvido_min": 0.10, "ruvido_max": 0.24, "rilievo": 0.25, "lacca": 0.8, "uniforme": 0.8, "smusso": 0.6}, {"tinta": Color(0.46, 0.040, 0.032), "ruvido_min": 0.22, "ruvido_max": 0.50, "rilievo": 0.5, "lacca": 0.5, "uniforme": 0.6, "smusso": 0.6, "macchia_mm": 110.0, "chiazza_mm": 500.0, "polvere": 0.20, "sporco_angoli": 0.6}]
+const SMALTO_BLU := ["vernice", {"tinta": Color(0.03, 0.16, 0.48), "ruvido_min": 0.10, "ruvido_max": 0.24, "rilievo": 0.25, "lacca": 0.8, "uniforme": 0.8, "smusso": 0.6}, {"tinta": Color(0.04, 0.14, 0.38), "ruvido_min": 0.22, "ruvido_max": 0.50, "rilievo": 0.5, "lacca": 0.5, "uniforme": 0.6, "smusso": 0.6, "macchia_mm": 110.0, "chiazza_mm": 500.0, "polvere": 0.20, "sporco_angoli": 0.6}]
+const BRUNITO := ["fosfatato", {"tinta": Color(0.22, 0.22, 0.235), "ruvido_min": 0.30, "ruvido_max": 0.55}, {"tinta": Color(0.26, 0.255, 0.25), "ruvido_min": 0.28, "ruvido_max": 0.60, "ruggine": 0.24, "ruggine_viva": 0.3, "spigoli_lucidi": 0.15, "sporco_angoli": 0.5}]
+const NERA := ["plastica", GOFFRATA, {"passo_mm": 34.0, "rilievo": 0.6, "ruvido_min": 0.28, "ruvido_max": 0.62, "polvere": 0.20, "sporco_angoli": 0.6}]
+const ATTREZZI := {
+	"cromo": ["acciaio", {"tinta": Color(0.96, 0.965, 0.98), "rilievo": 0.25, "ruvido_min": 0.10, "ruvido_max": 0.26, "smusso": 0.9}, {"tinta": Color(0.88, 0.88, 0.88), "rilievo": 0.9, "ruvido_min": 0.14, "ruvido_max": 0.50, "smusso": 0.9, "grasso": 0.20, "sporco_angoli": 0.60, "polvere": 0.10, "polvere_colore": Color(0.12, 0.11, 0.10), "ruggine": 0.10, "ruggine_viva": 0.3}],
+	"acciaio": ["zincato", {}, {"ruvido_max": 0.65, "grasso": 0.22, "sporco_angoli": 0.6, "ruggine": 0.24, "ruggine_viva": 0.35}],
+	"nero": BRUNITO,
+	"rosso": ["plastica", {"tinta": Color(0.58, 0.035, 0.025), "rilievo": 0.4, "ruvido_min": 0.22, "ruvido_max": 0.42}, {"tinta": Color(0.48, 0.045, 0.032), "rilievo": 0.6, "ruvido_min": 0.24, "ruvido_max": 0.55, "grasso": 0.24, "sporco_angoli": 0.6, "polvere": 0.12}],
+	"blu": ["plastica", {"tinta": Color(0.03, 0.14, 0.44), "rilievo": 0.4, "ruvido_min": 0.22, "ruvido_max": 0.42}, {"tinta": Color(0.04, 0.13, 0.36), "rilievo": 0.6, "ruvido_min": 0.24, "ruvido_max": 0.55, "grasso": 0.24, "sporco_angoli": 0.6, "polvere": 0.12}],
+	"giallo": ["plastica", {"tinta": Color(0.88, 0.58, 0.035), "rilievo": 0.4, "ruvido_min": 0.25, "ruvido_max": 0.45}, {"tinta": Color(0.74, 0.50, 0.06), "rilievo": 0.6, "ruvido_min": 0.26, "ruvido_max": 0.58, "grasso": 0.24, "sporco_angoli": 0.65, "polvere": 0.15}],
+	"gomma": ["gomma", {"passo_mm": 40.0}, {"passo_mm": 40.0, "ruvido_min": 0.30, "ruvido_max": 0.75, "grasso": 0.20, "polvere": 0.20, "sporco_angoli": 0.6}],
+	"bianco": ["smalto_chiaro", {}, {"tinta": Color(0.76, 0.75, 0.69), "polvere": 0.15, "sporco_angoli": 0.5}],
+	"legno": ["legno", {}, {"tinta": Color(0.70, 0.60, 0.50), "ruvido_min": 0.24, "ruvido_max": 0.55, "grasso": 0.26, "polvere": 0.12}],
+	"ottone": ["ottone", {}, {"tinta": Color(0.70, 0.55, 0.30), "sporco_angoli": 0.5}],
+	"trasparente": ["plastica", {"tinta": Color(0.80, 0.88, 0.92), "opaco": 0.22, "rilievo": 0.2, "ruvido_min": 0.08, "ruvido_max": 0.22}, {"tinta": Color(0.76, 0.78, 0.72), "opaco": 0.34, "rilievo": 0.3, "ruvido_min": 0.14, "ruvido_max": 0.40, "polvere": 0.15}],
+}
+## Lo stesso colore, ma un'altra materia: "inizio del nome materiale".
+const ATTREZZI_DIVERSI := {
+	"carrello rosso": SMALTO_ROSSO, "cric rosso": SMALTO_ROSSO, "cavalletti rosso": SMALTO_ROSSO, "compressore_molle rosso": SMALTO_ROSSO, "gru blu": SMALTO_BLU, "cric_cambio blu": SMALTO_BLU,
+	"carrello nero": ["vernice", SATINATA, {"ruvido_min": 0.32, "ruvido_max": 0.70, "polvere": 0.22, "sporco_angoli": 0.6, "macchia_mm": 110.0}], "pannello_forato nero": ["vernice", SATINATA, {"ruvido_min": 0.32, "ruvido_max": 0.70, "polvere": 0.22}],
+	"pannello_forato acciaio": ["fondo_grigio", {"tinta": Color(0.40, 0.41, 0.42), "uniforme": 0.8, "smusso": 0.0}, {"tinta": Color(0.36, 0.365, 0.37), "uniforme": 0.5, "smusso": 0.0, "macchia_mm": 160.0, "chiazza_mm": 700.0, "polvere": 0.25}],
+	"cric nero": ["vernice", SATINATA, V_VERNICE], "gru nero": ["vernice", SATINATA, V_VERNICE],
+	"avvitatore nero": NERA, "centradisco nero": NERA, "tester nero": NERA, "vaschetta nero": ["plastica", {"smusso": 0.0, "ruvido_min": 0.35, "ruvido_max": 0.65}, {"smusso": 0.0, "ruvido_min": 0.30, "ruvido_max": 0.70, "grasso": 0.42, "polvere": 0.20}], "goniometro nero": NERA, "dinamo nero": NERA, "cacciaspine nero": BRUNITO,
+}
 
 ## id -> materiale del GLB -> [base, ritocchi da nuovo, ritocchi da usato, {variante: altri ritocchi}]
 const PEZZI := {
@@ -743,7 +774,7 @@ const CARROZZERIA := ["lacca", "antirombo", "sigillante", "schizzi", "uniforme",
 ## Inizio delle varianti che NON contano come pezzo vecchio. Il cerchio storto ha solo un difetto di forma.
 const FRESCHE := ["nuov", "buon", "san", "storto", "destro", "sinistro", "carica", "attrezzo", "tappo", "sensore"]
 ## Viste con piu' pezzi rifatte per intero: usano l'officina. "usurati" li' invecchia tutto.
-const VISTE := ["montati", "banco", "posteriore", "sospensione_post", "sterzo", "impianto_freni", "motore", "cambio", "comandi", "raffreddamento", "aria", "impianto_elettrico", "carrozzeria"]
+const VISTE := ["montati", "banco", "posteriore", "sospensione_post", "sterzo", "impianto_freni", "motore", "cambio", "comandi", "raffreddamento", "aria", "impianto_elettrico", "carrozzeria", "cassetta"]
 
 ## Mesh che portano con se' punto e normale di partenza: vedi a_riposo.
 const FORMATO_RIPOSO := (Mesh.ARRAY_CUSTOM_RGB_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT) | (Mesh.ARRAY_CUSTOM_RGB_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM1_SHIFT)
@@ -765,6 +796,12 @@ static func strato(m: StandardMaterial3D) -> StandardMaterial3D:
 
 ## Ricetta di un materiale del GLB. Se il nome intero non c'e' vale l'inizio: "tratto" per tratto_0, tratto_1...
 static func ricetta(id: String, nome: String) -> Array:
+	if id.begins_with("attrezzo "):
+		var chi := id.trim_prefix("attrezzo ")
+		for k: String in ATTREZZI_DIVERSI:
+			if k.ends_with(" " + nome) and chi.begins_with(k.trim_suffix(" " + nome)):
+				return ATTREZZI_DIVERSI[k]
+		return ATTREZZI.get(nome, [])
 	return PEZZI[id].get(nome, PEZZI[id].get(nome.get_slice("_", 0), []))
 
 
@@ -810,6 +847,12 @@ static func vesti(radice: Node3D, leggera := false, vecchio := false) -> int:
 					m.set_surface_override_material(i, mat)
 		quanti += 1
 	return quanti
+
+
+## Un attrezzo di attrezzi.glb: `id` e' il nome del suo nodo.
+static func vesti_attrezzo(m: MeshInstance3D, id: String, leggera := false, vecchio := false) -> void:
+	for i in m.mesh.get_surface_count():
+		m.set_surface_override_material(i, materiale("attrezzo " + id, m.mesh.surface_get_material(i).resource_name, "attrezzo_" + id, vecchio, leggera))
 
 
 ## Uno per pezzo, materiale e stato. `copia` sposta le macchie: quattro bulloni uguali non devono avere la stessa ruggine.

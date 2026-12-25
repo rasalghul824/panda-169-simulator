@@ -1,0 +1,493 @@
+class_name PagineGioco
+extends CanvasLayer
+## Le pagine dell'officina: menu, clienti, lavoro, conto, guida, opzioni. Testi e pulsanti grandi, da dito e da telefono. I conti li fa Carriera.
+
+const FONDO := Color("10151c")
+const RIQUADRO := Color("1c2530")
+const TESTO := Color("eef2f6")
+const TENUE := Color("a9b8c6")
+const ARANCIO := Color("ffb340")
+const VERDE := Color("6fcf97")
+const ROSSO := Color("ff8a80")
+const CORPO := 22          ## Testo normale. Sotto 20 sul telefono si fatica.
+const ALTO := 64           ## Pulsanti: circa 6 mm su un telefono da 6,5 pollici.
+const OPZIONI := "user://opzioni.cfg"
+
+var gioco: Gioco
+var pagina := ""           ## Nome della pagina aperta.
+var _fondo: PanelContainer
+var _colonna: VBoxContainer
+var _corpo: VBoxContainer
+var _piede: HBoxContainer
+var _titolo: Label
+var _stato: Label
+var _indietro := Callable()
+var _guida := 0
+
+
+static func guida() -> Dictionary:
+	return JSON.parse_string(FileAccess.get_file_as_string("res://dati/guida.json"))
+
+
+func _ready() -> void:
+	layer = 5
+	_applica_testo(testo_grande())
+
+
+func chiudi() -> void:
+	visible = false
+	pagina = ""
+	get_viewport().disable_3d = false
+
+
+func indietro() -> bool:
+	if not _indietro.is_valid():
+		return false
+	_indietro.call()
+	return true
+
+
+# --- ossatura -------------------------------------------------------------------------------------------------------
+
+## Una pagina nuova: titolo in alto, corpo che scorre, pulsanti sempre in basso. `larga` = tutto lo schermo; se no lascia vedere il pezzo a destra.
+func _apri(nome: String, titolo: String, torna := Callable(), larga := true) -> void:
+	pagina = nome
+	visible = true
+	_indietro = torna
+	gioco.visore.get_node("UI").visible = false
+	get_viewport().disable_3d = larga
+	if _fondo:
+		remove_child(_fondo)
+		_fondo.queue_free()
+	_fondo = PanelContainer.new()
+	var s := _stile(FONDO, 0, 0)
+	var bordo := _bordo()
+	s.content_margin_left = 28 + bordo.x
+	s.content_margin_right = 28 + (bordo.y if larga else 0.0)
+	s.content_margin_top = 18
+	s.content_margin_bottom = 18
+	_fondo.add_theme_stylebox_override("panel", s)
+	_fondo.set_anchors_preset(Control.PRESET_FULL_RECT if larga else Control.PRESET_LEFT_WIDE)
+	if not larga:
+		_fondo.offset_right = 600 + bordo.x
+	add_child(_fondo)
+	_colonna = VBoxContainer.new()
+	_colonna.add_theme_constant_override("separation", 14)
+	_fondo.add_child(_colonna)
+	var testa := HBoxContainer.new()
+	testa.add_theme_constant_override("separation", 18)
+	_colonna.add_child(testa)
+	_titolo = _testo(titolo, 32)
+	testa.add_child(_titolo)
+	_stato = _testo("", CORPO, TENUE)
+	_stato.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_stato.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_stato.size_flags_vertical = Control.SIZE_FILL
+	_stato.visible = false
+	testa.add_child(_stato)
+	var scorri := ScrollContainer.new()
+	scorri.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scorri.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_colonna.add_child(scorri)
+	_corpo = VBoxContainer.new()
+	_corpo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_corpo.add_theme_constant_override("separation", 12)
+	scorri.add_child(_corpo)
+	_piede = HBoxContainer.new()
+	_piede.add_theme_constant_override("separation", 12)
+	_colonna.add_child(_piede)
+	if gioco.avviso.strip_edges():
+		_riquadro(_corpo, ARANCIO).add_child(_testo(gioco.avviso.strip_edges(), CORPO, ARANCIO))
+		gioco.avviso = ""
+
+
+## Spazio per la fotocamera nello schermo: sinistra e destra, nelle unita' della pagina.
+func _bordo() -> Vector2:
+	if not OS.has_feature("mobile"):
+		return Vector2.ZERO
+	var sicura := DisplayServer.get_display_safe_area()
+	var schermo := DisplayServer.screen_get_size()
+	var k := get_viewport().get_visible_rect().size.x / maxf(1.0, schermo.x)
+	return Vector2(sicura.position.x, maxi(0, schermo.x - sicura.end.x)) * k
+
+
+func _soldi() -> void:
+	var c := gioco.carriera
+	_stato.visible = true
+	_stato.text = "%s   |   Reputazione %d   |   Giorno %d, %s" % [Listino.euro(c.soldi, false), c.reputazione, c.giorno, c.ora()]
+	_stato.add_theme_color_override("font_color", ROSSO if c.soldi < 0.0 else TENUE)
+
+
+## La prima volta su una pagina: una riga che dice che cosa fare.
+func _consiglio(dove: String) -> void:
+	if gioco.carriera.visto.get(dove, false):
+		return
+	gioco.carriera.visto[dove] = true
+	var r := _riquadro(_corpo, VERDE)
+	r.add_child(_testo(guida().consigli[dove], CORPO, VERDE))
+
+
+static func _stile(colore: Color, margine: int, raggio: int) -> StyleBoxFlat:
+	var s := StyleBoxFlat.new()
+	s.bg_color = colore
+	s.set_content_margin_all(margine)
+	s.set_corner_radius_all(raggio)
+	return s
+
+
+static func _riquadro(dove: Container, orlo := Color.TRANSPARENT) -> VBoxContainer:
+	var p := PanelContainer.new()
+	var s := _stile(RIQUADRO, 16, 10)
+	if orlo.a > 0.0:
+		s.border_color = orlo
+		s.border_width_left = 5
+	p.add_theme_stylebox_override("panel", s)
+	p.mouse_filter = Control.MOUSE_FILTER_PASS  # il dito fa scorrere anche da qui
+	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 8)
+	p.add_child(v)
+	dove.add_child(p)
+	return v
+
+
+static func _testo(t: String, corpo := CORPO, colore := TESTO) -> Label:
+	var l := Label.new()
+	l.text = t
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	l.add_theme_font_size_override("font_size", corpo)
+	l.add_theme_color_override("font_color", colore)
+	return l
+
+
+static func _bottone(t: String, quando: Callable, forte := false) -> Button:
+	var b := Button.new()
+	b.text = t
+	b.custom_minimum_size = Vector2(120, ALTO)
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.mouse_filter = Control.MOUSE_FILTER_PASS
+	b.focus_mode = Control.FOCUS_NONE
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	b.add_theme_font_size_override("font_size", 22)
+	for stato in [["normal", 0.0], ["hover", 0.06], ["pressed", -0.08]]:
+		var c := ARANCIO if forte else Color("2c3a49")
+		b.add_theme_stylebox_override(stato[0], _stile(c.lightened(stato[1]) if stato[1] >= 0.0 else c.darkened(-stato[1]), 12, 10))
+	b.add_theme_stylebox_override("disabled", _stile(Color("1c2530"), 12, 10))
+	for nome in ["font_color", "font_hover_color", "font_pressed_color"]:
+		b.add_theme_color_override(nome, Color("1a1206") if forte else TESTO)
+	b.pressed.connect(quando)
+	return b
+
+
+func _due_colonne() -> Array:
+	var riga := HBoxContainer.new()
+	riga.add_theme_constant_override("separation", 16)
+	_corpo.add_child(riga)
+	var due := []
+	for i in 2:
+		var v := VBoxContainer.new()
+		v.add_theme_constant_override("separation", 12)
+		v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		v.size_flags_stretch_ratio = 1.0
+		riga.add_child(v)
+		due.append(v)
+	return due
+
+
+# --- menu -----------------------------------------------------------------------------------------------------------
+
+func inizio() -> void:
+	var c_e := gioco.leggi()
+	_apri("inizio", "Officina Panda 169", Callable(), false)
+	_corpo.add_child(_testo("Impara a riparare la Fiat Panda 1.2, vite per vite.", CORPO, TENUE))
+	if c_e:
+		var c := gioco.carriera
+		_corpo.add_child(_bottone("Continua: giorno %d, %s" % [c.giorno, Listino.euro(c.soldi, false)], gioco.apri_officina, true))
+		if c.libero.get("vista", "") in gioco.visore.PEZZI:
+			_corpo.add_child(_bottone("Riprendi l'officina libera: %s, passo %d" % [gioco.visore.PEZZI[c.libero.vista][0], int(c.libero.passo) + 1], gioco.officina_libera.bind(true)))
+	_corpo.add_child(_bottone("Nuova partita", _chiedi_nuova if c_e else gioco.nuova_partita, not c_e))
+	_corpo.add_child(_bottone("Officina libera: guarda e smonta", gioco.officina_libera))
+	_corpo.add_child(_bottone("Guida per chi comincia", mostra_guida.bind(0)))
+	_corpo.add_child(_bottone("Opzioni", opzioni))
+	if not OS.has_feature("web"):
+		_corpo.add_child(_bottone("Esci", func() -> void:
+			gioco.salva()
+			get_tree().quit()))
+
+
+func _chiedi_nuova() -> void:
+	_apri("nuova", "Ricominciare?", inizio)
+	_corpo.add_child(_testo("La partita di adesso, giorno %d con %s e %d lavori fatti, va persa." % [gioco.carriera.giorno, Listino.euro(gioco.carriera.soldi, false), gioco.carriera.fatti]))
+	_piede.add_child(_bottone("No, torna indietro", inizio, true))
+	_piede.add_child(_bottone("Sì, ricomincia", gioco.nuova_partita))
+
+
+func mostra_guida(i: int) -> void:
+	_guida = i
+	var pagine: Array = guida().pagine
+	var torna := gioco.apri_officina if gioco.modo == "officina" else inizio
+	_apri("guida", pagine[i][0], torna)
+	_stato.visible = true
+	_stato.text = "%d di %d" % [i + 1, pagine.size()]
+	_corpo.add_child(_testo(pagine[i][1], 25))
+	_piede.add_child(_bottone("Indietro" if i > 0 else "Chiudi", mostra_guida.bind(i - 1) if i > 0 else torna))
+	_piede.add_child(_bottone("Avanti" if i < pagine.size() - 1 else "Ho capito", mostra_guida.bind(i + 1) if i < pagine.size() - 1 else torna, true))
+
+
+func opzioni() -> void:
+	_apri("opzioni", "Opzioni", inizio)
+	var leggera: bool = gioco.visore.officina.leggera
+	_corpo.add_child(_bottone("Grafica: %s" % ("leggera, più fluida" if leggera else "alta, più bella"), func() -> void:
+		gioco.visore.grafica.button_pressed = not leggera
+		opzioni()))
+	_corpo.add_child(_bottone("Testi: %s" % ("grandi" if testo_grande() else "normali"), func() -> void:
+		_applica_testo(not testo_grande(), true)
+		opzioni()))
+	_corpo.add_child(_testo("Testi grandi ingrandisce tutto il gioco: adatto ai telefoni.", CORPO, TENUE))
+	_piede.add_child(_bottone("Fatto", inizio, true))
+
+
+## Sul telefono parte coi testi grandi.
+static func testo_grande() -> bool:
+	var f := ConfigFile.new()
+	return f.get_value("testo", "grande", OS.has_feature("mobile")) if f.load(OPZIONI) == OK else OS.has_feature("mobile")
+
+
+func _applica_testo(grande: bool, ricorda := false) -> void:
+	get_window().content_scale_factor = 1.2 if grande else 1.0
+	if ricorda:
+		var f := ConfigFile.new()
+		f.load(OPZIONI)
+		f.set_value("testo", "grande", grande)
+		f.save(OPZIONI)
+
+
+# --- officina -------------------------------------------------------------------------------------------------------
+
+func officina() -> void:
+	var c := gioco.carriera
+	_apri("officina", "La tua officina", func() -> void:
+		gioco.salva()
+		gioco.apri_menu())
+	_soldi()
+	_consiglio("officina")
+	var due := _due_colonne()
+	due[0].add_child(_testo("Auto in officina", CORPO, TENUE))
+	if c.lavori.is_empty():
+		due[0].add_child(_testo("Nessuna. Prendi un cliente dalla fila."))
+	for l in c.lavori:
+		var r := _riquadro(due[0], ARANCIO)
+		r.add_child(_testo("%s: %s" % [l.nome, _dove_siamo(l)]))
+		r.add_child(_testo(_scadenza(l), 20, ROSSO if c.ritardo(l) else TENUE))
+		r.add_child(_bottone("Vai al lavoro", gioco.apri_lavoro.bind(l), true))
+	due[1].add_child(_testo("Clienti alla porta", CORPO, TENUE))
+	if c.clienti.is_empty():
+		due[1].add_child(_testo("Nessuno. Domani ne arrivano altri."))
+	for l in c.clienti:
+		var r := _riquadro(due[1])
+		r.add_child(_testo("%s, Panda %s del %d" % [l.nome, l.auto.colore, l.auto.anno], 20, TENUE))
+		r.add_child(_testo("\"%s\"" % Carriera.sintomo(l)))
+		var riga := HBoxContainer.new()
+		r.add_child(riga)
+		riga.add_child(_testo("Lunghezza " + "★".repeat(Carriera.stelle(l)) + "☆".repeat(5 - Carriera.stelle(l)), 20, ARANCIO))
+		var b := _bottone("Accetta", func() -> void:
+			c.accetta(l.id)
+			gioco.salva()
+			gioco.apri_lavoro(c.lavoro(l.id)))
+		b.disabled = c.lavori.size() >= Carriera.APERTI
+		riga.add_child(b)
+	_piede.add_child(_bottone("Chiudi la giornata", func() -> void:
+		c.domani()
+		gioco.salva()
+		officina()))
+	_piede.add_child(_bottone("Cassa", cassa))
+	_piede.add_child(_bottone("Guida", mostra_guida.bind(0)))
+	_piede.add_child(_bottone("Menu", indietro))
+
+
+func cassa() -> void:
+	var c := gioco.carriera
+	_apri("cassa", "Cassa", officina)
+	_soldi()
+	_corpo.add_child(_testo("Lavori consegnati: %d. Guadagno sui lavori: %s. Oggi chiedi %s l'ora." % [c.fatti, Listino.euro(c.guadagno), Listino.euro(snappedf(c.tariffa(), 0.01))]))
+	_corpo.add_child(_testo("Spese fisse: %s al giorno (stimate)." % Listino.euro(Listino.stimato("spese_giorno")), 20, TENUE))
+	var righe := c.movimenti.duplicate()
+	righe.reverse()
+	var r := _riquadro(_corpo)
+	if righe.is_empty():
+		r.add_child(_testo("Ancora nessun movimento."))
+	for m in righe:
+		_riga(r, "Giorno %d. %s" % [m[0], m[1]], m[2])
+	_piede.add_child(_bottone("Torna in officina", officina, true))
+
+
+func _riga(dove: Container, voce: String, euro: float, forte := false) -> void:
+	var h := HBoxContainer.new()
+	dove.add_child(h)
+	h.add_child(_testo(voce, 24 if forte else CORPO))
+	var x := _testo(Listino.euro(euro), 24 if forte else CORPO, ROSSO if euro < 0.0 else VERDE)
+	x.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	x.size_flags_stretch_ratio = 0.35
+	h.add_child(x)
+
+
+func _scadenza(l: Dictionary) -> String:
+	var g: int = l.entro - gioco.carriera.giorno
+	return "In ritardo di %d %s" % [-g, "giorno" if g == -1 else "giorni"] if g < 0 else "Da consegnare oggi" if g == 0 else "Da consegnare domani" if g == 1 else "Da consegnare entro il giorno %d" % l.entro
+
+
+func _dove_siamo(l: Dictionary) -> String:
+	if l.collaudato:
+		return "pronta da consegnare"
+	if l.montato and l.officina.is_empty():
+		return "da collaudare"
+	if l.officina:
+		return "smontata, passo %d" % (int(l.officina.passo) + 1)
+	if l.ordine:
+		return "pezzo arrivato" if gioco.carriera.arrivato(l) else "aspetta il pezzo"
+	return "diagnosi cominciata" if l.minuti else "da guardare"
+
+
+# --- un lavoro ------------------------------------------------------------------------------------------------------
+
+func lavoro(l: Dictionary) -> void:
+	var c := gioco.carriera
+	_apri("lavoro", "L'auto di %s" % l.nome, gioco.apri_officina)
+	_soldi()
+	var su := _riquadro(_corpo)
+	su.add_child(_testo("\"%s\"" % Carriera.sintomo(l), 24))
+	su.add_child(_testo("%s. %s" % ["%s, %d, %s km" % [String(l.auto.colore).capitalize(), l.auto.anno, Gioco._migliaia(l.auto.km)], _scadenza(l)], 20, ROSSO if c.ritardo(l) else TENUE))
+	if l.sbagliati:
+		su.add_child(_testo("Cambiati per niente: " + ", ".join(l.sbagliati.map(Carriera.nome_pezzo)), 20, ROSSO))
+	if l.collaudato:
+		_da_consegnare(l)
+	elif l.montato and l.officina.is_empty():
+		_da_collaudare(l)
+	elif l.ordine or l.officina:
+		_da_riparare(l)
+	else:
+		var r := _riquadro(_corpo, ARANCIO)
+		r.add_child(_testo("Trova il guasto", 24))
+		r.add_child(_testo("%d minuti e %d prove fino a qui." % [l.minuti, l.prove.size()] if l.minuti else "Fai le prove, leggi lo strumento, poi ordina il pezzo.", CORPO, TENUE))
+		_consiglio("diagnosi")
+		_piede.add_child(_bottone("Diagnosi", gioco.inizia_diagnosi.bind(l), true))
+	_piede.add_child(_bottone("Officina", gioco.apri_officina))
+	if not l.collaudato and not l.montato:
+		var via := _bottone("Rinuncia", _chiedi_rinuncia.bind(l))
+		via.size_flags_stretch_ratio = 0.5
+		_piede.add_child(via)
+
+
+func _da_riparare(l: Dictionary) -> void:
+	var c := gioco.carriera
+	var pezzo := gioco.pezzo_in_mano(l)
+	var r := _riquadro(_corpo, ARANCIO)
+	r.add_child(_testo(Carriera.nome_pezzo(pezzo), 24))
+	var strada := gioco.strada(l)
+	if l.ordine and not c.arrivato(l):
+		r.add_child(_testo("Pagato %s. Arriva %s alle %d:%02d." % [Listino.euro(l.ordine.euro), "oggi" if int(l.ordine.giorno) == c.giorno else "domani", l.ordine.minuto / 60, int(l.ordine.minuto) % 60]))
+	else:
+		r.add_child(_testo("È sul banco.", CORPO, VERDE))
+	if strada.is_empty():
+		r.add_child(_testo("Questo pezzo non ha ancora il suo smontaggio nel gioco: qui conta solo il tempo, %d minuti stimati." % Carriera.DIRETTA, 20, TENUE))
+		var b := _bottone("Smonta e monta il nuovo", gioco.ripara_diretta.bind(l), true)
+		b.disabled = not c.arrivato(l)
+		_piede.add_child(b)
+	else:
+		r.add_child(_testo("%d passi, %d viti da togliere e rimettere, circa %d minuti (stimati).%s" % [strada.passi.size() + 1, strada.viti, strada.minuti, " Sei al passo %d." % (int(l.officina.passo) + 1) if l.officina.get("passo", 0) else ""], 20, TENUE))
+		_consiglio("ripara")
+		_piede.add_child(_bottone("Riprendi" if l.officina.get("passo", 0) else "Lavora", gioco.inizia_riparazione.bind(l), true))
+	if l.ordine and not c.arrivato(l):
+		_piede.add_child(_bottone("Aspetta il pezzo", func() -> void:
+			c.aspetta(l)
+			gioco.salva()
+			lavoro(l)))
+	if l.ordine and not l.officina.get("passo", 0):
+		_piede.add_child(_bottone("Rendi il pezzo (%s)" % Listino.euro(l.ordine.euro * Listino.stimato("reso")), func() -> void:
+			c.rendi(l)
+			l.officina = {}
+			gioco.salva()
+			lavoro(l)))
+
+
+func _da_collaudare(l: Dictionary) -> void:
+	var r := _riquadro(_corpo, ARANCIO)
+	r.add_child(_testo("Tutto rimontato", 24))
+	r.add_child(_testo("Ora un giro di prova: il difetto è sparito davvero? Le viti tengono?", CORPO, TENUE))
+	_piede.add_child(_bottone("Collaudo (%d min)" % Carriera.COLLAUDO, func() -> void:
+		if not gioco.carriera.collauda(l):
+			gioco.avviso = "Il difetto c'è ancora. %s era buono: l'hai pagato tu. Torna alle prove: quale diceva che era lui?" % Carriera.nome_pezzo(l.sbagliati[-1])
+		gioco.salva()
+		lavoro(l), true))
+
+
+func _da_consegnare(l: Dictionary) -> void:
+	var c := gioco.carriera
+	var r := _riquadro(_corpo, VERDE)
+	r.add_child(_testo("Il difetto è sparito", 24, VERDE))
+	if l.viti_male:
+		var conto := {}
+		for v: Array in l.viti_male:
+			var t := "%s: %s" % [v[0], v[1]]
+			conto[t] = conto.get(t, 0) + 1
+		var m := _riquadro(_corpo, ROSSO)
+		m.add_child(_testo("Viti non a posto: %d" % l.viti_male.size(), 24, ROSSO))
+		for t: String in conto.keys().slice(0, 5):
+			m.add_child(_testo("- %s%s" % [t, " (x%d)" % conto[t] if conto[t] > 1 else ""], 20))
+		_piede.add_child(_bottone("Rifai le viti (%d min)" % (4 * l.viti_male.size()), func() -> void:
+			c.rifai_viti(l)
+			gioco.salva()
+			lavoro(l), true))
+	_conto(c.conto(l), l.costi)
+	_piede.add_child(_bottone("Consegna" if l.viti_male.is_empty() else "Consegna così", func() -> void:
+		var fine := c.consegna(l)
+		gioco.salva()
+		consegnata(l, fine), l.viti_male.is_empty()))
+
+
+func _conto(righe: Array, costi: float) -> void:
+	var r := _riquadro(_corpo)
+	r.add_child(_testo("Il conto", CORPO, TENUE))
+	var somma := 0.0
+	for x: Array in righe:
+		_riga(r, x[0], x[1])
+		somma += x[1]
+	_riga(r, "Il cliente paga", somma, true)
+	_riga(r, "Pezzi che hai pagato", -costi)
+	_riga(r, "Ti resta", somma - costi, true)
+
+
+func consegnata(l: Dictionary, fine: Dictionary) -> void:
+	var p := Paziente.new(l.guasto)
+	_apri("consegnata", "%s riparte contento" % l.nome if fine.reputazione > 0 else "%s riparte" % l.nome, gioco.apri_officina)
+	_soldi()
+	_corpo.add_child(_testo("Incassati %s, ti restano %s. Reputazione %+d." % [Listino.euro(fine.incasso), Listino.euro(fine.utile), fine.reputazione], 24, VERDE if fine.utile > 0.0 else ROSSO))
+	var r := _riquadro(_corpo)
+	r.add_child(_testo("Che cos'era: " + Carriera.nome_pezzo(p.guasto.colpevole), 24))
+	r.add_child(_testo(_spiegazione(p.guasto)))
+	var v := _riquadro(_corpo)
+	v.add_child(_testo("Le prove che lo dicono", CORPO, TENUE))
+	for i in p.guasto.chiave:
+		v.add_child(_testo("%s: %s" % [Paziente.scheda_prova(i).nome, p.prova(i)], 20, TESTO if i in l.prove else TENUE))
+	v.add_child(_testo("La tua diagnosi: %d minuti." % l.minuti, 20, TENUE))
+	_piede.add_child(_bottone("Torna in officina", gioco.apri_officina, true))
+
+
+static func _spiegazione(g: Dictionary) -> String:
+	if g.has("spiegazione"):
+		return g.spiegazione
+	for e in Circuito.dati().guasti:
+		if e.id == g.get("circuito", ""):
+			return e.spiegazione
+	return ""
+
+
+func _chiedi_rinuncia(l: Dictionary) -> void:
+	_apri("rinuncia", "Rinunciare al lavoro?", lavoro.bind(l))
+	_corpo.add_child(_testo("%s riporta via l'auto senza pagare e la reputazione scende di 8.%s" % [l.nome, " Il pezzo ordinato si rende." if l.ordine else ""]))
+	_piede.add_child(_bottone("No, continuo", lavoro.bind(l), true))
+	_piede.add_child(_bottone("Rinuncia", func() -> void:
+		gioco.carriera.rinuncia(l)
+		gioco.salva()
+		gioco.apri_officina()))

@@ -25,6 +25,9 @@ SCANSIONI = {
     "attrito": ("ambientcg", "Rubber001", 0.0, 0.0),
     "plastica": ("ambientcg", "Plastic010", 0.0, 0.0),
     "cemento": ("polyhaven", "garage_floor", 0.8, 0.0),
+    "legno": ("ambientcg", "Wood095", 0.9, 0.0),
+    "tessuto": ("ambientcg", "Fabric061", 0.0, 0.0),
+    "feltro": ("ambientcg", "Carpet012", 0.0, 0.0),
 }
 HDRI = ("autoshop_01", "2k")
 IMPORT = """[remap]

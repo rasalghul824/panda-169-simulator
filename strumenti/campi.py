@@ -3,7 +3,7 @@
 Sulla superficie piana vale 0,5; negli angoli interni di piu' (li' si fermano polvere, grasso e ruggine), sugli spigoli
 di meno (li' la vernice si consuma e lo spigolo va smussato). Legge i GLB esportati e non li modifica.
 R = raggio piccolo (smussi, spigoli), G = raggio grande (cavita').
-Uso: python3 strumenti/campi.py [id ...]   Da rilanciare quando cambia la forma di un pezzo.
+Uso: python3 strumenti/campi.py [id ...]   ("attrezzi" = tutta la cassetta)   Da rilanciare quando cambia la forma di un pezzo.
 """
 import hashlib
 import json
@@ -101,13 +101,16 @@ def pieno(m, passo, bordo):
 
 
 def campo(percorso, passo, piccolo, grande):
-    s = trimesh.load(percorso, force="mesh")
-    s.apply_scale(1000)
+    """percorso: il GLB del pezzo, oppure una mesh gia' in mm."""
+    s = percorso
+    if isinstance(percorso, Path):
+        s = trimesh.load(percorso, force="mesh")
+        s.apply_scale(1000)
     v, lo, n = pieno(s, passo, 2.2 * passo)
     f = [np.clip(gaussian_filter(v, r / passo) * 255, 0, 255).astype(np.uint8) for r in (piccolo, grande)]
     volume = v.sum() * passo ** 3
     if abs(volume / abs(s.volume) - 1) > 0.12:
-        print(f"  attenzione {percorso.name}: volume {volume:.0f} contro {abs(s.volume):.0f}")
+        print(f"  attenzione {getattr(percorso, 'name', 'attrezzo')}: volume {volume:.0f} contro {abs(s.volume):.0f}")
     return f, lo, n
 
 
@@ -134,35 +137,55 @@ def campo_guscio(percorso, passo, raggio):
     return [np.clip(np.where(pieno_, (griglie[j + 1] / m - centri[j]) / raggio, 0) * 127.5 + 127.5, 0, 255).astype(np.uint8) for j in range(3)], lo, n
 
 
+def attrezzi(indice, visti):
+    """Un volume piccolo per ogni oggetto di attrezzi.glb, nel sistema della sua mesh."""
+    scena = trimesh.load(GAME / "modelli/attrezzi.glb")
+    parti = {}
+    for nodo in scena.graph.nodes_geometry:  # chi ha piu' materiali e' diviso in figli: nome_1, nome_2...
+        padre = scena.graph.transforms.parents.get(nodo)
+        parti.setdefault(nodo if padre in (None, scena.graph.base_frame) else padre, []).append(scena.geometry[scena.graph[nodo][1]])
+    for nome, pezzi in sorted(parti.items()):
+        m = trimesh.util.concatenate([trimesh.Trimesh(p.vertices * 1000, p.faces, process=False) for p in pezzi])
+        lati = m.extents + 4
+        passo = round(max(0.4, min(lati) / 26, (float(np.prod(lati)) / 1.2e5) ** (1 / 3)), 2)
+        volumi, lo, n = campo(m, passo, passo, max(1.6, min(4 * passo, 6.0)))
+        salva(f"attrezzo_{nome}", volumi, lo, n, passo, passo, indice, visti)
+
+
+def salva(stelo, volumi, lo, n, passo, piccolo, indice, visti, guscio=False):
+    """Le fette del volume in un foglio solo. Se cambiano solo i materiali il volume e' lo stesso: ne basta uno."""
+    firma = hashlib.md5(b"".join(x.tobytes() for x in volumi)).hexdigest()
+    if firma not in visti:
+        col = int(np.ceil(np.sqrt(n[2] * n[1] / n[0])))
+        rig = int(np.ceil(n[2] / col))
+        foglio = np.zeros((rig * n[1], col * n[0], 3), np.uint8)
+        for k in range(n[2]):
+            y, x = k // col * n[1], k % col * n[0]
+            for canale, v in zip((2, 1, 0), volumi):
+                foglio[y:y + n[1], x:x + n[0], canale] = v[k]
+        cv2.imwrite(str(DEST / f"{stelo}.png"), foglio)
+        (DEST / f"{stelo}.png.import").write_text(IMPORT.format(col, rig))
+        visti[firma] = (stelo, col * rig)
+    indice[stelo] = {"file": visti[firma][0], "min_mm": [round(float(c), 4) for c in lo], "lati_mm": [round(float(c) * passo, 4) for c in (n[0], n[1], visti[firma][1])], "passo_mm": passo, "raggio_mm": piccolo, **({"guscio": True} if guscio else {})}
+    print("creato", stelo, "->", visti[firma][0], n)
+
+
 def main(scelti):
     DEST.mkdir(parents=True, exist_ok=True)
     indice = json.loads((DEST / "indice.json").read_text()) if (DEST / "indice.json").exists() else {}
     visti = {}
     for pezzo in scelti or ["".join(x) for x in libreria()]:
-        if pezzo in SENZA:
+        if pezzo in SENZA or pezzo == "attrezzi":
             continue
         varianti = json.loads((GAME / "dati/parti" / f"{pezzo}.json").read_text(encoding="utf-8"))["varianti"]
         modelli = sorted({v[k] for v in varianti.values() for k in ("modello", "modello_sx") if k in v})
         guscio = pezzo in GUSCI
         passo, piccolo, grande = (*GUSCI[pezzo], 0.0) if guscio else PEZZI.get(pezzo) or misure(GAME / modelli[0].removeprefix("res://"))
         for modello in modelli:
-            (r, g, *b), lo, n = campo_guscio(GAME / modello.removeprefix("res://"), passo, piccolo) if guscio else campo(GAME / modello.removeprefix("res://"), passo, piccolo, grande)
-            firma = hashlib.md5(r.tobytes() + g.tobytes() + b"".join(x.tobytes() for x in b)).hexdigest()
-            stelo = Path(modello).stem
-            if firma not in visti:  # cambiano solo i materiali: basta un volume
-                col = int(np.ceil(np.sqrt(n[2] * n[1] / n[0])))
-                rig = int(np.ceil(n[2] / col))
-                foglio = np.zeros((rig * n[1], col * n[0], 3), np.uint8)
-                for k in range(n[2]):
-                    y, x = k // col * n[1], k % col * n[0]
-                    foglio[y:y + n[1], x:x + n[0], 2], foglio[y:y + n[1], x:x + n[0], 1] = r[k], g[k]
-                    if b:
-                        foglio[y:y + n[1], x:x + n[0], 0] = b[0][k]
-                cv2.imwrite(str(DEST / f"{stelo}.png"), foglio)
-                (DEST / f"{stelo}.png.import").write_text(IMPORT.format(col, rig))
-                visti[firma] = (stelo, col * rig)
-            indice[stelo] = {"file": visti[firma][0], "min_mm": [round(float(c), 4) for c in lo], "lati_mm": [round(float(c) * passo, 4) for c in (n[0], n[1], visti[firma][1])], "passo_mm": passo, "raggio_mm": piccolo, **({"guscio": True} if guscio else {})}
-            print("creato", stelo, "->", visti[firma][0], n)
+            volumi, lo, n = campo_guscio(GAME / modello.removeprefix("res://"), passo, piccolo) if guscio else campo(GAME / modello.removeprefix("res://"), passo, piccolo, grande)
+            salva(Path(modello).stem, volumi, lo, n, passo, piccolo, indice, visti, guscio)
+    if not scelti or "attrezzi" in scelti:
+        attrezzi(indice, visti)
     (DEST / "indice.json").write_text(json.dumps(indice, indent=1))
 
 

@@ -11,6 +11,11 @@ var _vicini: Array = []      ## [TriangleMesh, trasformazione inversa]
 static var _solidi := {}
 
 
+## Cambiando vista: le mesh di prima non servono piu', e tenerle riempie la memoria (100 MB a vista).
+static func dimentica() -> void:
+	_solidi.clear()
+
+
 ## Raccoglie le mesh visibili attorno a un punto, meno i nodi della vite.
 func _init(radice: Node3D, punto: Vector3, esclusi: Array) -> void:
 	for m: MeshInstance3D in radice.find_children("*", "MeshInstance3D", true, false):

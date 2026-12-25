@@ -724,6 +724,7 @@ var sinistra := false  ## Mostra il lato sinistro: stesso gruppo, specchiato.
 var lavoro: Lavoro  ## I passi fatti con gli attrezzi, vite per vite.
 var attrezzi: Button
 var _mezza_altezza := 0.0  ## m: del pezzo singolo mostrato, perche' una fiancata non entri nel pavimento.
+var gioco: Gioco  ## Lavori su commissione. Senza, il visore e' l'officina libera di sempre.
 var _tira := false  ## Il dito sta tirando la leva: la camera non si muove.
 var _premuto := Vector2.INF  ## Dove e' cominciato il tocco: se non si sposta e' un tocco, non un trascinamento.
 
@@ -843,9 +844,11 @@ func _ambienta() -> void:
 	if si:
 		officina.applica(get_viewport(), officina.leggera)
 		LibreriaMateriali.vesti(contenuto, officina.leggera, vista in LibreriaMateriali.VISTE and variante == "usurati")
+		if contenuto is Cassetta:
+			contenuto.rivesti(officina.leggera, variante == "usurati")
 		if contenuto.has_method("rivestito"):
 			contenuto.rivestito()
-		officina.allarga({"sterzo": 1.7, "impianto_freni": 2.6, "raffreddamento": 1.3, "aria": 1.4, "impianto_elettrico": 2.3, "scocca": 2.4, "cellula": 2.7, "carrozzeria": 2.3, "porte": 2.7, "interni": 2.3, "plancia": 1.7, "alimentazione": 2.4, "scarico": 2.4}.get(vista, 1.0 if vista in AUTO else clampf(PEZZI[vista][1] / 1.25, 1.0, 2.6)))
+		officina.allarga({"sterzo": 1.7, "impianto_freni": 2.6, "raffreddamento": 1.3, "aria": 1.4, "impianto_elettrico": 2.3, "scocca": 2.4, "cellula": 2.7, "carrozzeria": 2.3, "porte": 2.7, "interni": 2.3, "plancia": 1.7, "alimentazione": 2.4, "scarico": 2.4, "cassetta": 1.7}.get(vista, 1.0 if vista in AUTO else clampf(PEZZI[vista][1] / 1.25, 1.0, 2.6)))
 		officina.specchia(0.0 if vista in VERNICIATE or parte and parte.dati.gruppo in VERNICIATE else 1.0)
 		officina.posa(_suolo())
 		for n: MeshInstance3D in contenuto.find_children("Terra", "MeshInstance3D", true, false):
@@ -868,6 +871,8 @@ func _suolo() -> float:
 		return (contenuto.transform * Vector3(0.289, 0, 0)).y
 	if vista in ["comandi", "posteriore", "sterzo", "impianto_freni"]:  # auto sul ponte, gomme a 10 cm da terra
 		return (contenuto.transform * Vector3(0.385, 0, 0)).y
+	if contenuto is Cassetta:
+		return contenuto.centro.x
 	return minf(-0.6, -_mezza_altezza - 0.05)
 
 
@@ -908,6 +913,8 @@ func _mostra_gruppo(g: String) -> void:
 
 ## I passi da fare nelle viste con piu' pezzi; vuoto per i pezzi singoli.
 func _passi() -> Array:
+	if gioco and gioco.passi():
+		return gioco.passi()
 	return {"montati": PASSI, "posteriore": PASSI_POSTERIORE, "sospensione_post": PASSI_ASSALE, "banco": PASSI_BANCO, "sterzo": Sterzo.PASSI, "impianto_freni": ImpiantoFreni.PASSI, "motore": Motore.PASSI, "cambio": Cambio.PASSI, "comandi": Comandi.PASSI, "raffreddamento": Raffreddamento.PASSI, "alimentazione": Alimentazione.PASSI, "scarico": Scarico.PASSI, "scocca": Scocca.PASSI, "carrozzeria": Carrozzeria.PASSI, "aria": Aria.PASSI, "plancia": Plancia.PASSI, "cellula": Cellula.PASSI, "porte": Porte.PASSI, "interni": Interni.PASSI, "impianto_elettrico": ImpiantoElettrico.PASSI, "schema_elettrico": contenuto.passi if contenuto is SchemaElettrico else SchemaElettrico.PASSI, "diagnosi": contenuto.passi if contenuto is DiagnosiAuto else DiagnosiAuto.PASSI, "cassetta": Cassetta.PASSI}.get(vista, [])
 
 
@@ -960,7 +967,7 @@ func apri(nome: String) -> void:
 		lati.visible = false
 		%Titolo.text = AUTO[nome][0]
 		%Info.text = AUTO[nome][1]
-		_pulsanti({"nuovi": "Tutto funziona", "usurati": "Trova il guasto"} if nome in ["schema_elettrico", "diagnosi"] else {} if nome == "cassetta" else {"nuovi": "Nuovi", "usurati": "Usurati"})
+		_pulsanti({"nuovi": "Tutto funziona", "usurati": "Trova il guasto"} if nome in ["schema_elettrico", "diagnosi"] else {"nuovi": "Nuovi", "usurati": "Usati"} if nome == "cassetta" else {"nuovi": "Nuovi", "usurati": "Usurati"})
 		mostra("nuovi")
 		return
 	lati.visible = nome in COMPLESSIVI or Parte.carica(nome).ha_lato()
@@ -1065,6 +1072,8 @@ func mostra(nome: String) -> void:
 		if contenuto is DiagnosiAuto:
 			contenuto.guarda_pezzo.connect(_guarda_pezzo)
 			contenuto.dove = _dove_diagnosi
+		if gioco:
+			contenuto = gioco.contenuto(contenuto)
 		contenuto.monta(nome == "usurati")
 		contenuto.basis = Basis(Vector3.DOWN, Vector3.BACK, Vector3.LEFT)
 		cursore.set_value_no_signal(Alimentazione.LITRI if vista == "alimentazione" else 0.0)
@@ -1123,9 +1132,13 @@ func _mostra_passo() -> void:
 	esito.modulate = Color.WHITE
 	if lavoro.attivo:
 		lavoro.prepara(p)
+	if gioco:
+		gioco.passo_mostrato()
 
 
 func _azione() -> void:
+	if gioco and not gioco.si_puo():
+		return
 	if _passi():
 		var p: Array = _passi()[passo]
 		if lavoro.attivo:
