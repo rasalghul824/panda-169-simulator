@@ -109,8 +109,6 @@ var _linea := []
 var _vert := []            ## Per ogni vertice della cinghia: [ascissa, distanza, y, normale (tangente, fuori, y)].
 var _arrays := []
 var _cinghia_a := INF
-var _veli := {}
-var _vestiti := {}         ## Materiali realistici dei pezzi che si velano: [mesh, superficie] -> materiale.
 var _gocce: MultiMeshInstance3D
 
 ## 0 = motore spento, 1 = l'olio in pressione ha raggiunto tutti i perni.
@@ -358,42 +356,17 @@ func _muovi_cinghia() -> void:
 
 # --- Vista in trasparenza ---------------------------------------------------------------------------------------------
 func _vela() -> void:
-	for m in _da_velare():
-		for i in m.mesh.get_surface_count():
-			m.set_surface_override_material(i, _vestiti.get([m, i]) if spaccato == 0.0 else _velo(m.mesh.surface_get_material(i), _vestiti.has([m, i])))
-		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if spaccato > 0.0 else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	_vela_mesh(_da_velare(), spaccato)
 
 
-func _da_velare() -> Array[MeshInstance3D]:
-	var out: Array[MeshInstance3D] = []
+func _da_velare() -> Array:
+	var out := []
 	for v in voci:
 		if v.id in VELATI and not v.materiale:
-			out.append_array(v.nodo.find_children("*", "MeshInstance3D", true, false))
-			if v.nodo is MeshInstance3D:
-				out.append(v.nodo)
+			out.append_array(mesh_di(v.nodo))
 	return out
 
 
-## Dopo LibreriaMateriali.vesti: ricorda i materiali, cosi' tornano quando finisce la trasparenza.
 func rivestito() -> void:
-	for m in _da_velare():
-		for i in m.mesh.get_surface_count():
-			_vestiti[[m, i]] = m.get_surface_override_material(i)
+	_ricorda(_da_velare())
 	_vela()
-
-
-func _velo(m: BaseMaterial3D, realistico := false) -> Material:
-	if realistico:
-		if not _veli.has("vetro"):
-			_veli.vetro = ShaderMaterial.new()
-			_veli.vetro.shader = load("res://materiali/shader/velo.gdshader")
-		_veli.vetro.set_shader_parameter("quanto", spaccato)
-		return _veli.vetro
-	if not _veli.has(m):
-		var c := m.duplicate() as BaseMaterial3D
-		c.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		c.metallic = 0.0
-		c.cull_mode = BaseMaterial3D.CULL_BACK
-		_veli[m] = c
-	_veli[m].albedo_color = Color(0.55, 0.65, 0.75, lerpf(1.0, 0.07, spaccato))
-	return _veli[m]

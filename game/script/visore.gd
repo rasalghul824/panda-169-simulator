@@ -852,9 +852,11 @@ func _suolo() -> float:
 		return lerpf(-0.559, -1.15, contenuto.estratto)
 	if contenuto is SospensionePosteriore:
 		return (contenuto.transform * Vector3(contenuto.suolo(), 0, 0)).y
+	if contenuto is Cambio:
+		return (contenuto.transform * Vector3(contenuto.suolo(), 0, 0)).y
 	if vista in ["raffreddamento", "aria", "impianto_elettrico"]:  # gomme a terra
 		return (contenuto.transform * Vector3(0.289, 0, 0)).y
-	if vista in ["posteriore", "sterzo", "impianto_freni"]:  # auto sul ponte, gomme a 10 cm da terra
+	if vista in ["comandi", "posteriore", "sterzo", "impianto_freni"]:  # auto sul ponte, gomme a 10 cm da terra
 		return (contenuto.transform * Vector3(0.385, 0, 0)).y
 	return -0.6
 

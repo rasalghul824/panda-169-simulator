@@ -66,5 +66,5 @@ def test_ogni_scheda_sta_in_un_gruppo_della_grafica():
     from grafica_mancante import stato
     in_elenco = [i for _, tutti, _ in stato().values() for i in tutti]
     assert sorted(in_elenco) == sorted(f.stem for f in (GAME / "dati/parti").glob("*.json"))
-    for n in (1, 2, 3, 4, 6, 8):
+    for n in (1, 2, 3, 4, 5, 6, 8):
         assert stato()[n][2] == [], f"il gruppo {n} e' finito"
