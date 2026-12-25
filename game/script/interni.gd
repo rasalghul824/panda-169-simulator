@@ -105,12 +105,12 @@ const PASSI := [
 const DAVANTI := [Vector3(-0.4, -0.68, 1.15), 3.2, Vector2(0.4, 0.3)]
 const SOTTO := [Vector3(-0.2, -0.4, 1.1), 2.2, Vector2(0.3, 0.18)]
 const PANCA := [Vector3(-0.5, -0.68, 1.85), 2.9, Vector2(0.55, 0.4)]
-const LATO := [Vector3(-0.55, -1.25, 2.1), 2.2, Vector2(0.15, 0.25)]
+const LATO := [Vector3(-0.68, -1.2, 2.5), 1.75, Vector2(-0.3, 0.35)]
 const SGUARDI := {
 	"tappeto_bagagliaio_tolto": [Vector3(-0.35, -0.68, 2.4), 2.4, Vector2(-0.7, 0.45)], "specchietto_tolto": [Vector3(-1.1, -0.68, 0.8), 1.0, Vector2(-0.4, 0.1)], "alette_tolte": [Vector3(-1.2, -0.68, 1.0), 1.7, Vector2(-0.45, -0.15)],
 	"maniglie_tolte": [Vector3(-1.15, -0.68, 1.4), 2.6, Vector2(0.2, 0.1)], "montanti_ant_tolti": [Vector3(-1.0, -0.68, 0.75), 2.3, Vector2(-0.35, 0.15)], "fibbie_tolte": [Vector3(-0.35, -0.68, 1.95), 1.2, Vector2(0.45, 0.6)],
-	"soglie_tolte": [Vector3(-0.1, -1.2, 0.95), 2.0, Vector2(0.15, 0.35)], "montanti_bassi_tolti": [Vector3(-0.25, -1.3, 1.35), 1.5, Vector2(0.1, 0.25)], "montanti_alti_tolti": [Vector3(-0.6, -1.3, 1.35), 1.8, Vector2(0.1, 0.2)],
-	"pannelli_post_tolti": LATO, "quarti_tolti": LATO, "fianchi_bagagliaio_tolti": [Vector3(-0.6, -1.25, 2.4), 1.9, Vector2(0.1, 0.25)], "cinture_post_tolte": [Vector3(-0.7, -1.25, 2.4), 1.9, Vector2(0.1, 0.2)],
+	"soglie_tolte": [Vector3(-0.1, -1.2, 1.1), 1.7, Vector2(0.1, 0.7)], "montanti_bassi_tolti": [Vector3(-0.25, -1.3, 1.35), 1.5, Vector2(0.1, 0.25)], "montanti_alti_tolti": [Vector3(-0.6, -1.3, 1.35), 1.8, Vector2(0.1, 0.2)],
+	"pannelli_post_tolti": LATO, "quarti_tolti": LATO, "fianchi_bagagliaio_tolti": LATO, "cinture_post_tolte": LATO,
 	"mensola_tolta": [Vector3(-0.7, -0.68, 2.4), 3.4, Vector2(-0.7, 0.3)], "cielo_tolto": [Vector3(-0.8, -0.68, 1.9), 4.4, Vector2(0.2, 0.3)],
 	"luce_bagagliaio_tolta": [Vector3(-0.65, -1.2, 2.4), 1.5, Vector2(-0.35, 0.25)], "plafoniera_tolta": [Vector3(-1.2, -0.68, 1.05), 1.1, Vector2(-0.5, -0.45)], "tappeto_tolto": [Vector3(-0.1, -0.68, 0.95), 2.9, Vector2(0.4, 0.6)],
 	"sedili": SOTTO, "viti_davanti_tolte": SOTTO, "viti_dietro_tolte": SOTTO, "sedili_tolti": DAVANTI,

@@ -17,7 +17,7 @@ def crea(variante="buono"):
     if t.w.dot(N_VETRO) < 0:
         t = Terna(PIASTRINA, -DX, su_vetro)         # w = verso l'abitacolo
     # Coda di rondine: stretta contro il vetro, larga fuori, e piu' stretta in alto.
-    cuneo = lambda a, giu, su: [(-13.0 - a, giu), (13.0 + a, giu), (11.0 + a, su), (-11.0 - a, su)]  # noqa: E731
+    cuneo = lambda a, giu, su: [(v * (12.0 - q / 16.0 + a), q) for v, q in ((-1, giu), (1, giu), (1, su), (-1, su))]  # noqa: E731
     piastrina = t.lastra(cuneo(-2.5, -16, 16), 0.0, 2.3, 0.1)
     fondi(piastrina, t.lastra(cuneo(0.0, -16, 16), 2.0, 4.0, 0.2))
     # Attacco: guscio aperto in basso, si infila dall'alto e si sfila in su.
