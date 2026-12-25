@@ -3,7 +3,7 @@ config_version=5
 [application]
 
 config/name="Panda 169 Simulator"
-run/main_scene="res://scene/visore.tscn"
+run/main_scene="res://scene/gioco.tscn"
 config/features=PackedStringArray("4.6", "Forward Plus")
 
 [display]

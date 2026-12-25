@@ -724,6 +724,7 @@ var sinistra := false  ## Mostra il lato sinistro: stesso gruppo, specchiato.
 var lavoro: Lavoro  ## I passi fatti con gli attrezzi, vite per vite.
 var attrezzi: Button
 var _mezza_altezza := 0.0  ## m: del pezzo singolo mostrato, perche' una fiancata non entri nel pavimento.
+var gioco: Gioco  ## Lavori su commissione. Senza, il visore e' l'officina libera di sempre.
 var _tira := false  ## Il dito sta tirando la leva: la camera non si muove.
 var _premuto := Vector2.INF  ## Dove e' cominciato il tocco: se non si sposta e' un tocco, non un trascinamento.
 
@@ -912,6 +913,8 @@ func _mostra_gruppo(g: String) -> void:
 
 ## I passi da fare nelle viste con piu' pezzi; vuoto per i pezzi singoli.
 func _passi() -> Array:
+	if gioco and gioco.passi():
+		return gioco.passi()
 	return {"montati": PASSI, "posteriore": PASSI_POSTERIORE, "sospensione_post": PASSI_ASSALE, "banco": PASSI_BANCO, "sterzo": Sterzo.PASSI, "impianto_freni": ImpiantoFreni.PASSI, "motore": Motore.PASSI, "cambio": Cambio.PASSI, "comandi": Comandi.PASSI, "raffreddamento": Raffreddamento.PASSI, "alimentazione": Alimentazione.PASSI, "scarico": Scarico.PASSI, "scocca": Scocca.PASSI, "carrozzeria": Carrozzeria.PASSI, "aria": Aria.PASSI, "plancia": Plancia.PASSI, "cellula": Cellula.PASSI, "porte": Porte.PASSI, "interni": Interni.PASSI, "impianto_elettrico": ImpiantoElettrico.PASSI, "schema_elettrico": contenuto.passi if contenuto is SchemaElettrico else SchemaElettrico.PASSI, "diagnosi": contenuto.passi if contenuto is DiagnosiAuto else DiagnosiAuto.PASSI, "cassetta": Cassetta.PASSI}.get(vista, [])
 
 
@@ -1069,6 +1072,8 @@ func mostra(nome: String) -> void:
 		if contenuto is DiagnosiAuto:
 			contenuto.guarda_pezzo.connect(_guarda_pezzo)
 			contenuto.dove = _dove_diagnosi
+		if gioco:
+			contenuto = gioco.contenuto(contenuto)
 		contenuto.monta(nome == "usurati")
 		contenuto.basis = Basis(Vector3.DOWN, Vector3.BACK, Vector3.LEFT)
 		cursore.set_value_no_signal(Alimentazione.LITRI if vista == "alimentazione" else 0.0)
@@ -1127,9 +1132,13 @@ func _mostra_passo() -> void:
 	esito.modulate = Color.WHITE
 	if lavoro.attivo:
 		lavoro.prepara(p)
+	if gioco:
+		gioco.passo_mostrato()
 
 
 func _azione() -> void:
+	if gioco and not gioco.si_puo():
+		return
 	if _passi():
 		var p: Array = _passi()[passo]
 		if lavoro.attivo:
