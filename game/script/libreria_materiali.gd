@@ -11,7 +11,7 @@ const CAMPI := "res://materiali/campi/"
 const BASI := {
 	"ghisa": {"t": "ghisa", "passo_mm": 60.0, "tinta": Color(0.60, 0.60, 0.61), "rilievo": 0.7, "ruvido_min": 0.40, "ruvido_max": 0.80, "metallo": 1.0, "smusso": 0.95},
 	"ghisa_zincata": {"t": "ghisa", "passo_mm": 60.0, "tinta": Color(0.80, 0.79, 0.75), "rilievo": 0.6, "ruvido_min": 0.36, "ruvido_max": 0.68, "metallo": 1.0, "smusso": 0.95},
-	"tornito": {"t": "alluminio", "passo_mm": 90.0, "tinta": Color(0.96, 0.96, 0.96), "rilievo": 0.3, "ruvido_min": 0.24, "ruvido_max": 0.68, "metallo": 1.0, "tornitura": 0.9, "anisotropia": 0.55},
+	"tornito": {"t": "alluminio", "passo_mm": 90.0, "tinta": Color(0.96, 0.96, 0.96), "rilievo": 0.3, "ruvido_min": 0.40, "ruvido_max": 0.52, "metallo": 1.0, "tornitura": 0.9, "anisotropia": 0.55},
 	"lavorato": {"t": "tornito", "passo_mm": 45.0, "tinta": Color(0.95, 0.95, 0.96), "rilievo": 0.7, "ruvido_min": 0.16, "ruvido_max": 0.60, "metallo": 1.0, "smusso": 0.6},
 	"zincato": {"t": "zincato", "passo_mm": 55.0, "tinta": Color(0.92, 0.90, 0.83), "rilievo": 1.0, "ruvido_min": 0.18, "ruvido_max": 0.52, "metallo": 1.0, "smusso": 0.9},
 	"acciaio": {"t": "alluminio", "passo_mm": 70.0, "tinta": Color(0.85, 0.85, 0.87), "rilievo": 0.5, "ruvido_min": 0.08, "ruvido_max": 0.45, "metallo": 1.0, "smusso": 0.6},
@@ -30,8 +30,8 @@ const PEZZI := {
 	"disco_freno_ant": {
 		"ghisa_tornita": ["tornito", {}, {}],
 		"ghisa_ossidata": ["ghisa", {}, {"ruggine": 0.80, "ruggine_viva": 0.24, "polvere": 0.86, "sporco_angoli": 0.70, "smusso": 0.0}],
-		"pista_frenante": ["tornito", {"tinta": Color(1.0, 0.985, 0.96), "tornitura": 0.45, "solchi": 0.05, "fasce": 0.06, "anisotropia": 0.6, "ruvido_min": 0.34, "ruvido_max": 0.72},
-			{"tinta": Color(1.0, 0.975, 0.94), "tornitura": 0.35, "solchi": 0.42, "fasce": 0.60, "anisotropia": 0.75, "ruvido_min": 0.14, "ruvido_max": 0.58, "polvere": 0.06}]},
+		"pista_frenante": ["tornito", {"tinta": Color(1.0, 0.985, 0.96), "tornitura": 0.45, "solchi": 0.05, "fasce": 0.06, "anisotropia": 0.6, "ruvido_min": 0.48, "ruvido_max": 0.58},
+			{"tinta": Color(1.0, 0.975, 0.94), "tornitura": 0.35, "solchi": 0.42, "fasce": 0.60, "anisotropia": 0.75, "ruvido_min": 0.30, "ruvido_max": 0.42, "polvere": 0.06}]},
 	"mozzo_ant": {
 		"tornito": ["tornito", {}, {"ruggine": 0.72, "ruggine_viva": 0.62, "polvere": 0.40, "sporco_angoli": 0.6}],
 		"lavorato": ["lavorato", {}, {"ruggine": 0.55, "ruggine_viva": 0.5, "grasso": 0.3, "sporco_angoli": 0.5}]},

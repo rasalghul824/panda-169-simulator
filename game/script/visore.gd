@@ -781,6 +781,9 @@ func _process(delta: float) -> void:
 		_scrivi_grafica()
 	if officina.visible and contenuto is FrenoAnteriore:
 		officina.posa(_suolo())
+		officina.appoggia(contenuto.transform * Vector3(0.28, 0.005, 0), contenuto.a_terra if contenuto.ruota.visible else 0.0)
+	elif officina.visible:
+		officina.appoggia(Vector3.ZERO, 0.0)
 
 
 func scegli_lato(s: bool) -> void:

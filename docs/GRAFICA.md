@@ -21,6 +21,10 @@ Stato: prova su freno anteriore e ruota, ramo `grafica-realistica`. In attesa di
 
 Le viste di tutta l'auto usano `Parte.separa`, che perde l'etichetta `pezzo`: andra' conservata quando si estende lo stile. I cavi e le molle deformabili si muovono dentro la proiezione: per loro servono le UV.
 
+## Confronti
+
+`docs/img/realistica_insieme.jpg`, `realistica_disco.jpg`, `realistica_pinza.jpg`, `realistica_schermo.jpg`.
+
 ## Che cosa resta poco realistico
 
 - Nella vista "Davanti" gamba, montante, braccio, semiasse col dado da 32, tubo freno e tratti arancioni di scocca hanno ancora i materiali di prima.
