@@ -497,6 +497,15 @@ func _luci_interne() -> String:
 	return testo[0].to_upper() + testo.substr(1).to_lower()
 
 
+func _presa_corrente() -> String:
+	metti("mar")
+	var c := circuito.comanda({"luci": 1})
+	var out := ["Tensione presente" if c.v("pb", "31D") > 11.0 else "Niente tensione", "anello acceso" if c.luce("LP50") > 0.5 else "anello spento"]
+	out.insert(1, "il pomello scalda e scatta fuori" if c.comanda({"accendisigari": 1}).ampere.ACC > 5.0 else "il pomello resta freddo")
+	c.comanda({"accendisigari": 0, "luci": 0})
+	return ", ".join(out)
+
+
 func _portellone() -> String:
 	metti("mar")
 	var c := circuito.comanda({"portellone": 1})

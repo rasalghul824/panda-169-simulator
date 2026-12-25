@@ -1,0 +1,87 @@
+{
+  "id": "accendisigari",
+  "nome": "Accendisigari",
+  "gruppo": "interni",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "acciaio e plastica",
+    "densita_kg_m3": 2500
+  },
+  "quote": {
+    "diametro_corpo": {
+      "valore": 20.8,
+      "unita": "mm",
+      "stato": "catalogo",
+      "nota": "Norma SAE J563, misura A: spina 20,73-20,88.",
+      "fonte": "norma"
+    },
+    "lunghezza_corpo": {
+      "valore": 31.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "diametro_pomello": {
+      "valore": 24.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "potenza": {
+      "valore": 120.0,
+      "unita": "W",
+      "stato": "stimato",
+      "nota": "Tipica: 10 A a 12 volt, metà della portata di F44."
+    }
+  },
+  "varianti": {
+    "buono": {
+      "etichetta": "Buono",
+      "modello": "res://modelli/accendisigari_buono.glb"
+    },
+    "bruciato": {
+      "etichetta": "Spirale rotta",
+      "modello": "res://modelli/accendisigari_bruciato.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Premi il pomello in MAR e conta i secondi.",
+    "azione": "Ispeziona",
+    "buono": {
+      "esito": 0,
+      "testo": "Premuto, due mollette lo trattengono e la spirale si arroventa. Dopo pochi secondi il bimetallo si apre e scatta fuori. Molte Panda hanno solo la presa col tappo"
+    },
+    "bruciato": {
+      "esito": 1,
+      "testo": "Spirale interrotta: resta freddo e non scatta fuori. La presa è buona se il caricatore funziona: si cambia solo il pomello"
+    }
+  },
+  "mostra": [
+    [
+      "Diametro del corpo",
+      "diametro_corpo"
+    ],
+    [
+      "Potenza",
+      "potenza"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "schema_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001393/2751499",
+    "funzione": "https://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753525",
+    "smontaggio": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753217",
+    "norma": "https://wikipedia.com/wiki/Car_lighter"
+  }
+}

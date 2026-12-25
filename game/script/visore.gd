@@ -454,6 +454,9 @@ const PEZZI := {
 	"lampada_p21w": ["P21W", 0.11, Vector2(0.6, 0.35)],
 	"plafoniera_ant": ["Plafoniera", 0.2, Vector2(0.5, -0.5)],
 	"plafoniera_bagagliaio": ["Luce bagagl.", 0.14, Vector2(0.9, 0.25)],
+	"mostrina_tunnel": ["Mostrina", 0.32, Vector2(0.6, 0.45)],
+	"presa_accendisigari": ["Presa 12 V", 0.17, Vector2(0.6, 0.5)],
+	"accendisigari": ["Accendisigari", 0.12, Vector2(0.6, -0.3)],
 	"tappeto_pavimento": ["Tappeto", 1.9, Vector2(0.6, 0.6)],
 	"freccia_laterale": ["Freccia lat.", 0.16, Vector2(0.4, 0.25)],
 	"lampada_wy5w": ["WY5W", 0.06, Vector2(0.6, 0.35)],
@@ -536,7 +539,7 @@ const GRUPPI := {
 	"Cellula": ["paratia", "tunnel_pianale", "sottoporta", "fiancata", "tetto", "passaruota_post", "pannello_coda"],
 	"Porte": ["porta_ant", "porta_post", "serratura_porta", "scontrino_porta", "alzacristallo_ant", "alzacristallo_post", "maniglia_interna", "manovella_vetro", "cablaggio_porta_ant", "cablaggio_porta_post", "vite_serratura_porta", "vite_scontrino", "dado_alzacristallo", "vetro_porta_ant", "vetro_porta_post", "vetro_laterale", "cerniera_porta", "maniglia_porta", "specchio_est", "parabrezza", "griglia_parabrezza", "paraurti_post", "sportello_benzina", "vite_cerniera_porta", "vite_paraurti_post"],
 	"Portell.": ["portellone", "serratura_portellone", "scontrino_portellone", "molla_gas_portellone", "perno_molla_gas", "motorino_tergilunotto", "braccio_tergilunotto", "cablaggio_portellone", "vite_portellone", "vite_scontrino_portellone", "dado_tergilunotto", "pannello_portellone", "bottone_portellone", "cerniera_portellone", "vite_cerniera_portellone", "dado_portellone", "guarnizione_portellone", "maniglia_portellone", "luce_targa", "lampada_c5w", "targa_post", "terzo_stop", "lampada_w5w", "lunotto"],
-	"Interni": ["sedile_ant", "guida_sedile", "poggiatesta", "sedile_post", "schienale_post", "cintura_ant", "pannello_porta_ant", "pannello_porta_post", "mobiletto", "cielo_tetto", "mensola_bagagli", "tappeto_pavimento", "plafoniera_ant", "plafoniera_bagagliaio", "vite_sedile", "vite_cintura"],
+	"Interni": ["sedile_ant", "guida_sedile", "poggiatesta", "sedile_post", "schienale_post", "cintura_ant", "pannello_porta_ant", "pannello_porta_post", "mobiletto", "cielo_tetto", "mensola_bagagli", "tappeto_pavimento", "plafoniera_ant", "plafoniera_bagagliaio", "mostrina_tunnel", "presa_accendisigari", "accendisigari", "vite_sedile", "vite_cintura"],
 	"Insieme": ["motore", "cambio", "comandi", "raffreddamento", "alimentazione", "scarico", "scocca", "cellula", "porte", "interni", "carrozzeria", "aria", "plancia", "impianto_elettrico", "schema_elettrico", "diagnosi", "cassetta", "montati", "posteriore", "sospensione_post", "banco", "sterzo", "impianto_freni"],
 }
 ## Sequenza di smontaggio: testo del pulsante, proprieta' animata, valore finale, spiegazione.

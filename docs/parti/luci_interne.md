@@ -18,7 +18,7 @@ Gruppo **Interni**; viste **Insieme > Interni**, **Elettrico** (circuito 17), **
 - **Lampade** (libretto): plafoniera C5W, bagagliaio W5W. Si tolgono facendo leva con un cacciavite piatto.
 - **I33** e' "sulla maniglia esterna del portellone": conferma la correzione fatta sul portellone.
 - **Terzo stop** (libretto): due viti, il connettore, una molletta, lampada a pressione. Nel modello mancavano le viti: aggiunte due M6.
-- **Dorso** (7040L20): tre dadi sotto due coperchietti, presa accendisigari P50. Il mobiletto del modello non li ha ancora.
+- **Dorso** (7040L20): tre dadi sotto due coperchietti, presa accendisigari P50 (ora c'è: `accendisigari.md`). Il mobiletto del modello non ha ancora i dadi.
 - **Tappeto**: nessuna procedura letta e nessuna misura.
 
 ## Guasti
