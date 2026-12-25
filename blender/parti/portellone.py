@@ -24,7 +24,7 @@ def crea(variante="buono"):
     meno(o, [scatola(s0, s1, M + d0, M + d1, z0, z1, 0)])
     # Borchie piane coi dadi saldati, mensoline delle molle a gas, passaggi di albero e fili.
     viti = []
-    for su, d in T.VITI_SERR_P + T.VITI_TERGI + T.VITI_PAN:
+    for su, d in T.VITI_SERR_P + T.VITI_TERGI + T.VITI_PAN + T.VITI_F40:
         fondi(o, asta(A(su, M + d, T.borchia(su, d)), A(su, M + d, T.dentro(su, d) + s * 0.6), 9.0, 40, 0.2))
         viti.append((T.sotto_testa(su, d), AV, "vite_portellone", T.STRETTO))
     s0, s1, d0, d1 = T.MENSOLA_MP

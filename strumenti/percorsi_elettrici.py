@@ -27,10 +27,23 @@ GRAFFA = 45.0           # oltre questa distanza dai pezzi il cavo non ha dove fi
 VUOTO = {"collettore_scarico": 55.0, "tubo_scarico": 60.0, "silenziatore": 60.0, "cinghia": 25.0, "elettroventola": 14.0, "radiatore": 12.0, "manicotto": 12.0, "tubo_acqua": 12.0, "puleggia": 22.0, "gomma": 40.0, "cerchio": 40.0, "semiasse": 25.0, "volante": 25.0, "pedale": 20.0, "pedale_frizione": 20.0}
 # Zone dove un cavo non deve passare. min, max.
 RISERVATE = {
+    "aria dell'abitacolo": ((-1236, -1236, 640), (-700, -120, 2500)), "davanti al parabrezza": ((-1236, -1236, 180), (-800, -120, 641)),
     "davanti al radiatore": ((-345, -960, -760), (90, -320, -545)),
     "fuori sotto": ((95, -1560, -760), (330, 200, 2960)),
     "ruota ant dx": ((-300, -150, -310), (330, 200, 310)), "ruota ant sx": ((-300, -1560, -310), (330, -1206, 310)),
     "ruota post dx": ((-290, -20, 1990), (330, 200, 2610)), "ruota post sx": ((-290, -1560, 1990), (330, -1336, 2610)),
+}
+
+# Primo tratto obbligato di un ramo, dal capo in la'. G10: tra cielo e tetto, sopra la porta e giu' lungo il montante, dove la griglia da 10 mm non vede i passaggi.
+GUIDE = {
+    "G10": [(-1270.0, -746.0, 1038.0), (-1269.5, -778.0, 1039.8), (-1268.9, -809.9, 1041.3), (-1268.1, -841.8, 1042.1), (-1267.0, -873.4, 1042.1), (-1265.5, -904.9, 1041.0),
+            (-1263.7, -936.2, 1038.7), (-1261.5, -967.4, 1035.4), (-1259.1, -998.4, 1031.2), (-1256.3, -1029.3, 1026.3), (-1253.4, -1060.1, 1020.7), (-1250.1, -1091.0, 1014.4),
+            (-1246.2, -1122.1, 1007.7), (-1242.1, -1153.6, 1001.8), (-1238.1, -1185.2, 995.9), (-1234.0, -1216.7, 990.0), (-1214.4, -1230.1, 970.5), (-1193.9, -1240.7, 948.9),
+            (-1173.4, -1251.0, 927.0), (-1152.9, -1260.8, 904.7), (-1132.4, -1270.0, 881.9), (-1111.9, -1278.6, 858.6), (-1091.5, -1286.5, 834.6), (-1071.1, -1293.8, 810.1),
+            (-1050.7, -1300.4, 785.1), (-1030.3, -1306.6, 759.7), (-1010.0, -1312.3, 733.9), (-989.6, -1317.7, 707.9), (-969.2, -1322.8, 681.6), (-948.9, -1327.7, 655.2),
+            (-928.5, -1332.5, 628.7), (-908.1, -1337.1, 602.2), (-888.1, -1354.1, 578.6), (-864.2, -1367.2, 561.7), (-829.6, -1367.8, 557.4), (-794.6, -1368.1, 553.7),
+            (-759.5, -1368.0, 550.5), (-724.0, -1367.5, 548.2), (-688.6, -1366.9, 545.9), (-653.2, -1366.4, 543.5), (-617.8, -1365.8, 541.2), (-584.2, -1364.2, 540.7),
+            (-562.0, -1364.2, 546.0)],
 }
 
 # Cavo -> rami (porta, fili), dal primo (la sorgente) in poi. "massa X" = occhiello, "+"/"-" = polo, gli altri sono i capicorda di blender/elettrico.py.
@@ -42,9 +55,9 @@ CABLAGGI = {
     "cablaggio_anteriore": (None, ["B1 X", ("M10 A", 14), ("massa C60", 3), ("M50", 14), ("F11 a", 3), ("F11 b", 2), ("N22", 2), ("F10 b", 2), ("F10 a", 3), ("N30", 2), ("N12", 3), ("K70 dx", 2), ("K70 sx", 2), ("A20 50", 1), ("A10 D", 1), ("I20", 2), ("N15", 4)]),
     "cablaggio_plancia": (None, ["M1 A", ("B1 Y", 16), ("H1", 5), ("H5", 10), ("E50", 8), ("I30", 2), ("M86", 6), ("massa C15", 3), ("N85", 2), ("O30", 4), ("H80", 5), ("massa C16", 3)]),
     "cablaggio_fendinebbia": (None, ["B1 Z", ("F16", 2), ("F15", 2), ("massa C11", 2)]),
-    "cablaggio_porte": (None, ["M1 M", ("D30", 8), ("H42", 3), ("H90", 2), ("massa C20", 5), ("D31", 6), ("H43", 3), ("D35", 4), ("D36", 4)]),
+    "cablaggio_porte": (None, ["M1 M", ("D30", 8), ("H42", 3), ("H90", 2), ("massa C20", 5), ("D31", 6), ("H43", 3), ("D35", 4), ("D36", 4), ("G10", 3)]),
     "cablaggio_frecce": (None, ["M1 F", ("PTL", 14), ("F21", 2), ("F20", 2)]),
-    "cablaggio_posteriore": (None, ["M1 C", ("I50", 3), ("I40", 1), ("N40", 4), ("massa C30", 2), ("K72 dx", 2), ("K72 sx", 2), ("F31", 6), ("F30", 6)]),
+    "cablaggio_posteriore": (None, ["M1 C", ("I50", 3), ("I40", 1), ("N40", 4), ("massa C30", 2), ("K72 dx", 2), ("K72 sx", 2), ("F31", 6), ("F30", 6), ("G40", 2)]),
 }
 
 
@@ -71,7 +84,7 @@ def segna(griglia, m):
 
 class Spazio:
     def __init__(self, da_stendere):
-        pieni = {**E.vicini(), **E.montati(senza=da_stendere), **E.in_moto(), **abitacolo()}
+        pieni = {**E.vicini(), **E.montati(senza=da_stendere), **E.in_moto(), **{f"{v} {k}": x for v in (-1.0, 1.0) for k, x in abitacolo(("interni",), sedili=v).items() if k.startswith("sedile_ant")}, **{k: x for k, x in abitacolo().items() if not k.startswith("tappeto")}}      # il tappeto si posa sopra i cavi
         base, gruppi = np.zeros(FORMA, bool), {}
         for k, m in pieni.items():
             mesh = m.to_mesh()
@@ -172,6 +185,9 @@ def stendi(spazio, nome, r_fisso, capi):
         r = r_fisso or raggio(fili if rami else tutti)
         p, v = estremo(capo)
         testa = np.array([p, p + v * 10, p + v * 20])
+        guida = np.array(GUIDE.get(capo, []), float).reshape(-1, 3)
+        if len(guida):
+            testa = guida[-3:]
         via = None
         for l in (r + 9, r + 7, r + 5, r + 3.5):
             via, k = spazio.percorso(testa[-1], fascio, l)
@@ -181,7 +197,9 @@ def stendi(spazio, nome, r_fisso, capi):
             raise RuntimeError(f"{nome}: nessuna strada per {capo}")
         linea = np.vstack([testa, via[1:-1], [fascio[k]]])
         linea = spazio.liscia(linea, l)
-        linea[0], linea[-1] = p, fascio[k]
+        linea[0], linea[-1] = testa[0], fascio[k]
+        if len(guida):
+            linea = np.vstack([[p], ricampiona(guida[:-2])[:-1], linea])
         rami.append((capo, fili, linea))
         fascio += [q for q in linea[2:-1]]
     return radice, rami

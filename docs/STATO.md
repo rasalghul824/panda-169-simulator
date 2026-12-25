@@ -173,9 +173,9 @@ Scheda unica: `docs/parti/alimentazione.md`. In tutto 61 quote da verificare.
 | Batteria, morsetti, cavi grossi, centralina fusibili, 35 fusibili e 8 relè | Fatto: 11 schede |
 | Centraline, presa di diagnosi, quadro, chiave, devioguida, luci, clacson, tergi, lavavetri, interruttori dei vetri, pulsantiera | Fatto: 14 schede |
 | Sensori e interruttori | Fatto: 10 schede, avvitati in fori veri |
-| Sette cablaggi con 66 connettori | Fatto: 7 schede, percorsi calcolati senza contatti |
-| Vista "Elettrico" | Fatto: sedici circuiti da seguire, smontaggio, 32 passi |
-| Vista "Schema" | Fatto: schema calcolato, tester, sedici tavole (anche presa di diagnosi, fendinebbia, retronebbia, alzacristalli, serrature, frecce, portellone, tergilunotto, targa e terzo stop), 48 guasti da trovare |
+| Sette cablaggi con 68 connettori | Fatto: 7 schede, percorsi calcolati senza contatti |
+| Vista "Elettrico" | Fatto: diciassette circuiti da seguire, smontaggio, 33 passi |
+| Vista "Schema" | Fatto: schema calcolato, tester, diciassette tavole (anche presa di diagnosi, fendinebbia, retronebbia, alzacristalli, serrature, frecce, portellone, tergilunotto, targa e terzo stop, luci interne), 53 guasti da trovare |
 
 Scheda unica: `docs/parti/elettrico.md`. In tutto 118 quote da verificare. Pompa, valvola dei vapori e interruttore inerziale sono quelli del gruppo Benzina: i cavi arrivano li'.
 
@@ -266,16 +266,17 @@ Schede: `docs/parti/porte.md` e `portellone.md`. 113 quote da verificare. Cernie
 | Sedili, guide, poggiatesta, schienale ribaltabile | Fatto: 5 schede |
 | Cinture davanti, pannelli porta, mobiletto, cielo, mensola | Fatto: 6 schede |
 | Viti di sedili e cinture | Fatto: 2 schede |
-| Vista "Interni" | Fatto: 24 passi, si arriva alla pompa della benzina |
+| Plafoniera, luce del bagagliaio, tappeto | Fatto: 3 schede. Scheda: `docs/parti/luci_interne.md` |
+| Vista "Interni" | Fatto: 30 passi, si arriva alla pompa della benzina e al pianale |
 
-Scheda unica: `docs/parti/interni.md`. 34 quote da verificare. Coppie dal manuale Fiat.
+Scheda unica: `docs/parti/interni.md`. 42 quote da verificare. Coppie dal manuale Fiat.
 
 ## Gruppo 21: diagnosi completa
 
 | Componente | Stato |
 |---|---|
 | Presa di diagnosi e tavola "Presa" nello schema | Fatto: 1 scheda, 4 guasti elettrici nuovi |
-| Vista "Diagnosi" | Fatto: 110 guasti su tutta l'auto, 65 prove, strumento con valori ed errori, giro guidato |
+| Vista "Diagnosi" | Fatto: 117 guasti su tutta l'auto, 67 prove, strumento con valori ed errori, giro guidato |
 
 Scheda unica: `docs/parti/diagnosi.md`. Compressione, codici P e posto della presa da confermare.
 
@@ -299,7 +300,7 @@ Scheda: `docs/parti/portellone.md` (insieme al portellone).
 
 Scheda: `docs/parti/attrezzi.md`. Forza delle leve, rottura e coppie usuali sono stimate. Da fare: lavori su commissione (cliente, soldi, tempo) che uniscono Diagnosi e Lavora, salvataggio, zampa di gallina, morsetti e raccordi della pompa freni come viti vere.
 
-**Prossimo**: luci interne (plafoniera, luce del bagagliaio, contatti delle porte) e tappeto; poi radio e altoparlanti, airbag.
+**Prossimo**: radio e altoparlanti (E35), presa accendisigari P50; poi airbag, soglie e cinture dietro.
 
 ## Lato
 
@@ -310,7 +311,7 @@ Codice pinza: Febi, Brembo e quasi tutti i rivenditori danno 77364842 a destra; 
 
 ## Gruppi successivi
 
-Luci interne, guarnizioni delle porte, cilindretti, tamponi del portellone, airbag, radio, tappeto, cinture dietro. Ogni circuito o pezzo nuovo porta anche i suoi guasti in `game/dati/diagnosi.json`.
+Guarnizioni delle porte, soglie, cilindretti, tamponi del portellone, airbag, radio, cinture dietro. Ogni circuito o pezzo nuovo porta anche i suoi guasti in `game/dati/diagnosi.json`.
 
 ## Questioni aperte
 
@@ -334,6 +335,7 @@ Luci interne, guarnizioni delle porte, cilindretti, tamponi del portellone, airb
 - **Carrozzeria**: superfici ipotizzate; servono foto di fronte e di fianco. Viti del paraurti in alto (3 o 4), viti e dadi del passaruota, lato dell'asta, sbalzo anteriore (700). Fari, fendinebbia e portatarga sono presi da due foto, in proporzione. Elenco in `docs/parti/carrozzeria.md`.
 - **Porte**: vetri dietro a manovella secondo il manuale, da guardare sull'auto. Posizione di serratura, maniglia interna, pulsantiera e innesti ipotizzata. F47 lato guida e F48 passeggero: ipotesi, controllare sulla legenda. Elenco in `docs/parti/porte.md`.
 - **Portellone e frecce**: il manuale non nomina il fusibile delle frecce; massa di F21, verso della pompa lavavetri, lato del soffietto e massa unica del portellone sono ipotesi. Da guardare: dove sta il terzo stop, forma di cerniere e maniglione, quante viti e bottoni ha il pannello, dove si agganciano le molle a gas e da che parte riposa la spazzola. Elenco in `docs/parti/portellone.md`.
+- **Luci interne e tappeto**: guardare se la luce del bagagliaio c'e' e dove, quanto e' grande la plafoniera, se il tappeto e' un pezzo solo. Elenco in `docs/parti/luci_interne.md`.
 - **Scocca**: sagome di traverse, puntoni, supporto batteria e pianale tutte ipotizzate. Coppia delle M8 della traversa superiore: 24 o 40 Nm secondo la pagina del manuale Fiat. Elenco in `docs/parti/scocca.md`.
 - **Litri dell'impianto di raffreddamento**: qui 4,5 (forum), il manuale Fiat (2752378) dice 6,5. Controllare a quale versione si riferisce, poi correggere `liquido_impianto`.
 - **Scarico**: percorso, forma del silenziatore, numero dei prigionieri, lato e posizione dei gommini sono ipotesi. La traversa ha ora un arco per farlo passare. Forma e viti della staffa del catalizzatore e del paracalore sotto il pavimento sono ipotesi. Elenco in `docs/parti/scarico.md`.

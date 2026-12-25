@@ -3,7 +3,7 @@
   "nome": "Lampada C5W",
   "gruppo": "porte",
   "veicolo": "Fiat Panda (169) 1.2 8v",
-  "quantita_per_auto": 2,
+  "quantita_per_auto": 3,
   "codici": {
     "oem": [],
     "equivalenti": []
@@ -50,7 +50,7 @@
     "azione": "Ispeziona",
     "nuova": {
       "esito": 0,
-      "testo": "5 watt, a siluro. Si toglie tirando un contatto di lato con l'unghia, mai col cacciavite: il vetro si spacca"
+      "testo": "5 watt, a siluro. Due alla targa, una nella plafoniera. Si toglie tirando un contatto di lato con l'unghia, mai col cacciavite: il vetro si spacca"
     },
     "bruciata": {
       "esito": 2,

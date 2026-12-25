@@ -177,6 +177,8 @@ func _stati() -> Dictionary:
 				var ok := _comandato(d)
 				for c in d.get("se", []):
 					ok = ok and volt[c[0]] - volt[c[1]] > c[2]
+				if d.has("uno"):  # ne basta una
+					ok = ok and d.uno.any(func(c: Array) -> bool: return volt[c[0]] - volt[c[1]] > c[2])
 				if d.get("fermo", false):
 					ok = not acceso or e.A10.get("spento", false)
 				if d.get("gira", false):

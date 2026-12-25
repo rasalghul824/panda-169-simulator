@@ -1,6 +1,6 @@
 # Diagnosi completa
 
-Vista **Insieme > Diagnosi**. Un'auto intera con un difetto: il cliente racconta, tu scegli le prove, leggi lo strumento e sostituisci il pezzo. 110 guasti, 65 prove, 122 pezzi tra cui scegliere.
+Vista **Insieme > Diagnosi**. Un'auto intera con un difetto: il cliente racconta, tu scegli le prove, leggi lo strumento e sostituisci il pezzo. 117 guasti, 67 prove, 128 pezzi tra cui scegliere.
 
 ![Il cliente](../img/diagnosi_auto.png)
 ![Lo strumento](../img/diagnosi_strumento.png)
@@ -46,6 +46,10 @@ Tredici guasti: due lampade delle frecce, leva, pulsante di emergenza, motorino 
 Secondo blocco, sette guasti: lampada e pulsante del retronebbia, lampada e filo delle luci targa, lampada del terzo stop, guarnizione tagliata, cerniera lasca. Due prove nuove: "Guarda la luce attorno al portellone" e "Foglio di carta e canna dell'acqua". La spia **avaria luci** ora vale per tutte le lampade che il body computer controlla davvero: posizioni, targa, tre stop, retronebbia e frecce (`CONTROLLATE`).
 
 ![Lampada del retronebbia](../img/diagnosi_retronebbia.png)
+
+## Luci interne e acqua in abitacolo
+
+Sette guasti e due prove: vedi `luci_interne.md`.
 
 ## Da dove vengono i numeri
 

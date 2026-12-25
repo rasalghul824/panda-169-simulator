@@ -107,6 +107,8 @@ class Circuito:
                 out[i] = self.acceso and not d.get("spento", False)
             elif t == "pilotato":
                 ok = self._comandato(d) and all(self.volt[a] - self.volt[b] > v for a, b, v in d.get("se", []))
+                if "uno" in d:              # ne basta una
+                    ok = ok and any(self.volt[a] - self.volt[b] > v for a, b, v in d["uno"])
                 if d.get("fermo"):
                     ok = not self.acceso or self.e["A10"].get("spento", False)
                 if d.get("gira"):

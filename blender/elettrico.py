@@ -165,6 +165,9 @@ F21 = Terna(V((-520.0, 109.55, 275.0)), DIETRO, SU)           # w = verso il mot
 F31_FRECCIA = 31.0                                              # altezza della freccia nel fanale, dal suo centro
 F11_FRECCIA = Terna(V((-568.0, 20.0, -468.0)), DX, SU)       # w = indietro; freccia davanti, dietro lo schermo arancione del faro
 H90 = Terna(V((-618.0, MEZZERIA, 618.75)), DX, V((-40.0, 0, 15.0)))    # mostrina dei pulsanti
+# Luci interne. G10: sotto il cielo, w = giu'. G40: sul fianco sinistro del bagagliaio, w = verso il centro (superfici in blender/superfici.py).
+G10 = Terna(V((-1258.2, MEZZERIA, 1040.0)), DX, V((-0.0938, 0, 1.0)))
+G40 = Terna(V((-660.0, -1380.4, 2470.0)), SU, V((0, 0.05, 1.0)))
 MASSE = {"C3": (V((-250.0, 2 * MEZZERIA + 40.0, -420.0)), SU), "C2": (V((-262.0, -985.0, 60.0)), SU), "C60": (V((-470.0, -330.0, 300.0)), AVANTI),
          "C15": (V((-330.0, -1370.0, 420.0)), DIETRO), "C16": (V((-470.0, -300.0, 320.0)), DIETRO), "C11": (V((-130.0, -150.9, -400.0)), DX), "C20": (V((-160.0, 19.5, 375.0)), SX), "C30": (V((-20.0, -1330.0, 1900.0)), SU)}
 
@@ -232,6 +235,8 @@ PORTE = {
     "M1 F": (M1.p(-30, -43, 26.2), AVANTI, 16, DX, None),
     "F21": (F21.p(0, 0, 36.2), F21.w, 2, DIETRO, None),
     "PTL": (V((-1150.0, MEZZERIA - 566.0, 2556.0)), GIU, 16, DIETRO, None),
+    "G10": (G10.p(-42.2, 0, -12.0), -G10.u, 4, DIETRO, None),
+    "G40": (G40.p(-18.2, 0, 9.5), GIU, 2, DIETRO, None),
     "K18": (M.SPINA_VALLE + MOTORE, M.SPINA_VALLE_VERSO, 4, DX, None),      # sonda a valle, in fondo al suo cavo
 }
 for _n, _s in (("F11 a", "F10 a"), ("F11 b", "F10 b"), ("F31", "F30"), ("F16", "F15"), ("D31", "D30"), ("D36", "D35"), ("F21", "F20")):   # il lato sinistro e' lo specchio

@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
-from cellula import A, M, MEZZO_TETTO, SU, TINTA, davanti_tetto, dietro_tetto, finito, fondi, genera, lin, meno, quote, tetto, tra  # noqa: E402
+from cellula import scatola, A, M, MEZZO_TETTO, SU, TINTA, davanti_tetto, dietro_tetto, finito, fondi, genera, lin, meno, quote, tetto, tra  # noqa: E402
 
 ID = "tetto"
 
@@ -26,6 +26,8 @@ def crea(variante="nuovo"):
         a, c = (lambda d, z=z: z - 22.8), (lambda d, z=z: z + 22.8)
         meno(centina, [tra(foglio(a, c, 4, s + 0.9), foglio(a, c, 4, s + 14.8))])
         dd = lin(-MEZZO_TETTO, MEZZO_TETTO, 41)
+        if z < 1000.0:                              # passaggio del filo della plafoniera, a sinistra
+            meno(centina, [scatola(1100.0, tetto(z, 480.0) - s - 1.2, M - 500.0, M - 460.0, 900.0, 1000.0, 0)])
         fondi(o, centina)
     # Rinforzi delle cerniere del portellone: scatolati, coi dadi saldati dentro.
     import portellone_comune as T

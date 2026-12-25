@@ -24,7 +24,7 @@ Di catalogo c'e' solo l'altezza dell'auto. Spessori, sagome e centine sono **ipo
 - `blender/superfici.py`: fiancata (`pelle`), tetto, parabrezza, portellone e contorni delle aperture. Lo usano anche porte e interni: cambiando un numero vanno rigenerati **tutti e tre i gruppi**.
 - `scatolato(superficie, contorno, profondita', spessore, gradini, fori, stretto)`: lamiera chiusa e vuota. Le profondita' sono di lato, non perpendicolari: cosi' le facce non si incrociano mai.
 - La paratia sta tra z 310,1 e 311,7: servofreno e pedaliera lasciano 2 mm.
-- Il foro nel passaruota segue `percorsi_elettrici.json` (`blender/cablaggi.py`): se si ristendono i cavi rigenerare `passaruota_post`.
+- Il foro nel passaruota segue `percorsi_elettrici.json` (`blender/cablaggi.py`): se si ristendono i cavi rigenerare `passaruota_post`. Oggi il fascio gli passa dietro e il foro non serve.
 
 ## Non modellati
 

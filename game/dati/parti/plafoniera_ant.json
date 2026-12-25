@@ -1,0 +1,81 @@
+{
+  "id": "plafoniera_ant",
+  "nome": "Plafoniera davanti",
+  "gruppo": "interni",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [
+      "735451740"
+    ],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "plastica",
+    "densita_kg_m3": 1150
+  },
+  "quote": {
+    "larghezza": {
+      "valore": 96.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Nessuna misura di catalogo trovata. Da misurare."
+    },
+    "profondita": {
+      "valore": 62.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "altezza": {
+      "valore": 33.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Con la lente. Tra cielo e tetto ci sono 21 mm nel modello."
+    }
+  },
+  "varianti": {
+    "buona": {
+      "etichetta": "Buona",
+      "modello": "res://modelli/plafoniera_ant_buona.glb"
+    },
+    "rotta": {
+      "etichetta": "Interruttore rotto",
+      "modello": "res://modelli/plafoniera_ant_rotta.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Premi la lente a destra, a sinistra e al centro.",
+    "azione": "Ispeziona",
+    "buona": {
+      "esito": 0,
+      "testo": "G10. La lente è un bilanciere: da una parte sempre accesa, dall'altra sempre spenta, al centro decide il body computer. Aprendo una porta sta accesa al massimo 3 minuti. Lasciala al centro. Lampada C5W"
+    },
+    "rotta": {
+      "esito": 2,
+      "testo": "Contatto del bilanciere incollato: resta accesa in tutte e tre le posizioni e di notte scarica la batteria. Per stasera togli la lampada, poi si cambia la plafoniera"
+    }
+  },
+  "mostra": [
+    [
+      "Larghezza",
+      "larghezza"
+    ],
+    [
+      "Profondità",
+      "profondita"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "elearn_luci": "http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753514",
+    "libretto": "https://aftersales.fiat.com/eLumData/IT/00/169_PANDA/00_169_PANDA_603.81.222_IT_01_07.07_L_LG/00_169_PANDA_603.81.222_IT_01_07.07_L_LG.pdf",
+    "ricambio": "https://www.ebay.it/itm/283146604284"
+  }
+}

@@ -170,6 +170,7 @@ PULSANTE = (28.0, 62.0)                             # d0, d1
 SPINA_MAN = A(757.0, M + 45.0, 2795.0)
 TARGA_P = (625.0, 735.0)
 F40 = (1159.0, 1183.0, 80.0)                        # su0, su1, mezza larghezza: dietro il lunotto, in alto
+VITI_F40 = [(1190.0, -60.0), (1190.0, 60.0)]          # dal libretto: due viti tengono il ricoprimento
 SPINA_F40 = A(1171.0, M - 50.0, dentro(1171.0, 50.0) - 9.0)
 FORO_F40 = A(1193.2, M - 104.0, dentro(1193.2, 104.0))
 

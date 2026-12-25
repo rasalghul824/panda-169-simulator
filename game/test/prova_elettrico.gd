@@ -43,6 +43,8 @@ func _circuito() -> void:
 	_ok(c.ampere.N16 > 2.0 and c.comanda({"retro": 0}).ampere.N16 < 0.01, "tergilunotto in retromarcia coi tergi accesi")
 	c = Circuito.new().comanda({"chiave": 1, "luci": 2, "retronebbia": 1, "freno": 1})
 	_ok(c.luce("LRN") > 0.85 and c.luce("S3") > 0.85 and c.luce("LTs") > 0.85 and c.comanda({"luci": 1}).luce("LRN") < 0.01, "retronebbia solo con gli anabbaglianti, terzo stop e targa")
+	c = Circuito.new().comanda({"porta": 4})
+	_ok(c.luce("LPI") > 0.85 and c.comanda({"porta": 0}).luce("LPI") < 0.01 and c.comanda({"plafoniera": 2}).luce("LPI") > 0.85 and c.comanda({"plafoniera": 1, "porta": 2}).luce("LPI") < 0.01, "plafoniera con una porta, a mano e spenta")
 	c = Circuito.new("corto_clacson").comanda({"clacson": 1})
 	c.cambia_fusibili()
 	_ok(c.bruciati.has("F10"), "col filo a massa anche il fusibile nuovo brucia")

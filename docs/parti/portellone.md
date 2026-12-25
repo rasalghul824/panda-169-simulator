@@ -40,6 +40,7 @@ Menu **Portell.** (portellone) e **Elettrico** (frecce); viste **Insieme > Porte
 - **Pannello** (2753118): viti e bottoni a pressione, numero non scritto: qui due e otto.
 - **Retronebbia** (E2031): pulsante sulla mostrina H90, massa C20, ingresso N7; uscita F13 al **solo fanale sinistro**, massa C30. Si accende con anabbaglianti o abbaglianti. Il body computer segnala la lampada bruciata. Nessun fusibile nominato.
 - **Luci targa** (E2010): F055, piedini F5 e F14, insieme alle posizioni. **Terzo stop** (E2021): F040, piedino **E6**, uscita sua. Tutte controllate.
+- **Terzo stop, dal libretto**: due viti tengono il ricoprimento, poi connettore e molletta.
 - **Lampade**: retronebbia e retromarcia P21W, terzo stop W5W, targa C5W (11 x 36 mm). Luce targa 70,6 x 32,8 x 16,5 mm, OEM 51800482.
 
 ## Come si muove

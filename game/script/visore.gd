@@ -452,6 +452,9 @@ const PEZZI := {
 	"terzo_stop": ["Terzo stop", 0.36, Vector2(-1.2, 0.3)],
 	"lampada_w5w": ["W5W", 0.06, Vector2(0.6, 0.35)],
 	"lampada_p21w": ["P21W", 0.11, Vector2(0.6, 0.35)],
+	"plafoniera_ant": ["Plafoniera", 0.2, Vector2(0.5, -0.5)],
+	"plafoniera_bagagliaio": ["Luce bagagl.", 0.14, Vector2(0.9, 0.25)],
+	"tappeto_pavimento": ["Tappeto", 1.9, Vector2(0.6, 0.6)],
 	"freccia_laterale": ["Freccia lat.", 0.16, Vector2(0.4, 0.25)],
 	"lampada_wy5w": ["WY5W", 0.06, Vector2(0.6, 0.35)],
 	"lampada_py21w": ["PY21W", 0.11, Vector2(0.6, 0.35)],
@@ -533,7 +536,7 @@ const GRUPPI := {
 	"Cellula": ["paratia", "tunnel_pianale", "sottoporta", "fiancata", "tetto", "passaruota_post", "pannello_coda"],
 	"Porte": ["porta_ant", "porta_post", "serratura_porta", "scontrino_porta", "alzacristallo_ant", "alzacristallo_post", "maniglia_interna", "manovella_vetro", "cablaggio_porta_ant", "cablaggio_porta_post", "vite_serratura_porta", "vite_scontrino", "dado_alzacristallo", "vetro_porta_ant", "vetro_porta_post", "vetro_laterale", "cerniera_porta", "maniglia_porta", "specchio_est", "parabrezza", "griglia_parabrezza", "paraurti_post", "sportello_benzina", "vite_cerniera_porta", "vite_paraurti_post"],
 	"Portell.": ["portellone", "serratura_portellone", "scontrino_portellone", "molla_gas_portellone", "perno_molla_gas", "motorino_tergilunotto", "braccio_tergilunotto", "cablaggio_portellone", "vite_portellone", "vite_scontrino_portellone", "dado_tergilunotto", "pannello_portellone", "bottone_portellone", "cerniera_portellone", "vite_cerniera_portellone", "dado_portellone", "guarnizione_portellone", "maniglia_portellone", "luce_targa", "lampada_c5w", "targa_post", "terzo_stop", "lampada_w5w", "lunotto"],
-	"Interni": ["sedile_ant", "guida_sedile", "poggiatesta", "sedile_post", "schienale_post", "cintura_ant", "pannello_porta_ant", "pannello_porta_post", "mobiletto", "cielo_tetto", "mensola_bagagli", "vite_sedile", "vite_cintura"],
+	"Interni": ["sedile_ant", "guida_sedile", "poggiatesta", "sedile_post", "schienale_post", "cintura_ant", "pannello_porta_ant", "pannello_porta_post", "mobiletto", "cielo_tetto", "mensola_bagagli", "tappeto_pavimento", "plafoniera_ant", "plafoniera_bagagliaio", "vite_sedile", "vite_cintura"],
 	"Insieme": ["motore", "cambio", "comandi", "raffreddamento", "alimentazione", "scarico", "scocca", "cellula", "porte", "interni", "carrozzeria", "aria", "plancia", "impianto_elettrico", "schema_elettrico", "diagnosi", "cassetta", "montati", "posteriore", "sospensione_post", "banco", "sterzo", "impianto_freni"],
 }
 ## Sequenza di smontaggio: testo del pulsante, proprieta' animata, valore finale, spiegazione.
@@ -684,7 +687,7 @@ const AUTO := {
 	"carrozzeria": ["Carrozzeria anteriore", "Cofano, serratura, griglia, paraurti, parafanghi: quasi tutto è avvitato e si toglie.\n\nAzzurro e nero: si smonta. Arancione: saldato.\n\nNumero e posto delle viti dai disegni Fiat, pesi dai cataloghi. Le superfici sono stimate."],
 	"cellula": ["Scocca dell'abitacolo", "Paratia, pianale, sottoporta, fiancate, tetto: è tutto saldato, i passi la aprono solo per vederla.\n\nArancione: struttura. Azzurro: lamiera a vista.\n\nAltezza, larghezza, lunghezza e passo dal libretto. Le sagome sono stimate."],
 	"porte": ["Porte e vetri", "Porte con serrature e alzacristalli, vetri, portellone e paraurti dietro.\n\nCerniere a 32 Nm, scontrini a 24, numero di viti e dadi dal manuale Fiat.\n\nMolle a gas di catalogo. Forme stimate. Portellone completo: cerniere a 30 Nm, dadi a 8. Mancano cilindretto della chiave e guarnizioni delle porte."],
-	"interni": ["Interni", "Sedili, cinture, mobiletto, cielo e mensola. Tetto e fiancata destra non sono disegnati, per guardare dentro.\n\nViti dei sedili 24 Nm, cinture 40 e 20 Nm dal manuale Fiat.\n\nForme e posizioni stimate. Mancano airbag, tappeto e cinture dietro."],
+	"interni": ["Interni", "Sedili, cinture, mobiletto, cielo e mensola. Tetto e fiancata destra non sono disegnati, per guardare dentro.\n\nViti dei sedili 24 Nm, cinture 40 e 20 Nm dal manuale Fiat.\n\nForme e posizioni stimate. Mancano airbag, soglie e cinture dietro."],
 	"plancia": ["Plancia", "Rivestimento, bocchette, condotti dell'aria e la traversa d'acciaio che regge tutto.\n\nPezzi e ordine dei lavori dal manuale Fiat, uscite dell'aria dal libretto.\n\nTutte le forme e il numero delle viti sono stimati. Mancano radio e airbag."],
 	"aria": ["Aria e riscaldamento", "Trascina il cursore: è la manopola della temperatura.\n\nLa plancia ha la sua vista. Grigio e ocra sull'auto sono neri.\n\nFiltro e radiatore di catalogo; sagome stimate."],
 }

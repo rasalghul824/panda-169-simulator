@@ -231,3 +231,24 @@ def test_tergilunotto():
     c = motore_acceso()
     davanti = c.comanda(lava=1).corrente("N22")
     assert davanti > 1 and c.comanda(lava=2).corrente("N22") == pytest.approx(-davanti, rel=0.05)
+
+
+def test_luci_interne():
+    """Basta una porta per accendere; la lente comanda di suo; ogni guasto si riconosce col tester."""
+    c = Circuito()
+    assert c.luce("LPI") < 0.01 and all(c.comanda(porta=k).luce("LPI") > 0.9 for k in (1, 2, 3, 4)) and c.comanda(porta=0).luce("LPI") < 0.01, "anche a chiave tolta"
+    assert c.comanda(plafoniera=2).luce("LPI") > 0.9 and c.comanda(plafoniera=1, porta=1).luce("LPI") < 0.01
+    c = Circuito().comanda(bagagliaio=1)
+    assert c.luce("LBA") > 0.9 and c.luce("LPI") < 0.01 and c.luce("E50p") < 0.01 and c.comanda(chiave=1).luce("E50p") > 0.8
+    c = Circuito("lampada_plafoniera").comanda(plafoniera=2)
+    assert c.luce("LPI") == 0 and c.v("pl", "31D") > 11.5
+    c = Circuito("plafoniera_incollata").comanda(chiave=1, plafoniera=1)
+    assert c.luce("LPI") > 0.9 and c.luce("E50p") < 0.01
+    c = Circuito("contatto_dietro_chiuso").comanda(chiave=1)
+    assert c.luce("LPI") > 0.9 and c.luce("E50p") > 0.8 and [c.v(n, "31") < 0.1 for n in ("h23", "h21", "g15", "g4")] == [False, False, True, False] and c.comanda(plafoniera=1).luce("LPI") < 0.01
+    c = Circuito("contatto_dietro_aperto").comanda(porta=4)
+    assert c.luce("LPI") < 0.01 and c.v("g4", "31") > 11 and c.comanda(porta=2).luce("LPI") > 0.9 and abs(c.comanda(porta=0, serrature=1).corrente("N56")) > 2
+    c = Circuito("fusibile_presa").comanda(plafoniera=2)
+    assert c.luce("LPI") < 0.01 and c.comanda(plafoniera=0, porta=1).luce("LPI") > 0.9
+    c = Circuito("massa_portellone").comanda(bagagliaio=1)
+    assert c.luce("LBA") > 0.9 and c.v("31T", "31") < 1, "il contatto trova massa attraverso le lampade della targa"

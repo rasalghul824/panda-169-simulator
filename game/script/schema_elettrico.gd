@@ -58,10 +58,15 @@ const PASSI := [
 	["Vai a targa e terzo stop", "tavola", 15.0, "Una lampada sola, a sinistra, con la massa del fanale. Spia accesa e lampada spenta: il pulsante è scagionato."],
 	["Premi il freno", "freno", 1.0, "Le due luci targa sono già accese: vanno con le posizioni. Tocca po e ptg, prima e dopo il soffietto."],
 	["Lascia il freno", "freno", 0.0, "Il terzo stop ha un'uscita sua: se manca solo lui, pedale e F37 sono buoni."],
-	["Spegni il retronebbia", "retronebbia", 0.0, "Tre lampade, una massa: 31T. Se la targa si accende fioca azionando il tergi, è quella massa che manca."],
+	["Vai alle luci interne", "tavola", 16.0, "Tre lampade, una massa: 31T. Se la targa si accende fioca azionando il tergi, è quella massa che manca."],
+	["Apri la porta dietro a sinistra", "porta", 3.0, "Tutto chiuso: h23, h21, g15 e g4 sono a 12 volt, la plafoniera è spenta."],
+	["Chiudila", "porta", 0.0, "g15 è a zero, ne basta uno: il body computer dà corrente a pl1. E si è accesa la spia delle porte."],
+	["Lente su 'sempre accesa'", "plafoniera", 2.0, "Sull'auto si spegne dopo una decina di secondi. Ora guarda da dove passa la corrente senza il body computer."],
+	["Lente al centro", "plafoniera", 0.0, "Arriva da F39, lo stesso della radio. Se la lampada non va nemmeno così, è lei."],
+	["Spegni il retronebbia", "retronebbia", 0.0, "Luce sempre accesa: premi la lente su spenta. Si spegne? È un contatto di porta. Resta accesa? È la plafoniera."],
 	["Spegni i fendinebbia", "fendinebbia", 0.0, "Il retronebbia si usa con nebbia fitta, sotto i 50 metri di visibilità: con l'aria limpida acceca chi segue."],
 	["Spegni le posizioni", "luci", 0.0, "I fendinebbia accesi con l'aria limpida abbagliano e si prende la multa."],
-	["Torna all'avviamento", "tavola", 0.0, "Sedici tavole, un metodo solo: positivo, comando, utilizzatore, massa."],
+	["Torna all'avviamento", "tavola", 0.0, "Diciassette tavole, un metodo solo: positivo, comando, utilizzatore, massa."],
 	["Spegni il motore", "chiave", 0.0, "Ora premi 'Trova il guasto' qui sopra: sintomo, comandi e tester, come con un cliente vero."],
 ]
 

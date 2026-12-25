@@ -356,6 +356,27 @@ class Paziente:
             male.append("radio")
         return male
 
+    def _luci_interne(self):
+        """Una porta alla volta, poi tutto chiuso con la lente nelle tre posizioni, poi il portellone."""
+        self.metti("mar")
+        c, male = self.circuito, []
+        buie = [n for k, n in enumerate(("guida", "passeggero", "dietro sinistra", "dietro destra"), 1) if c.comanda(porta=k).luce("LPI") < 0.5]
+        if len(buie) == 4:
+            male.append("nessuna porta la accende")
+        elif buie:
+            male.append("non si accende con: " + ", ".join(buie))
+        if c.comanda(porta=0).luce("LPI") > 0.5:
+            male.append("accesa a porte chiuse" + (", anche con la lente su spenta" if c.comanda(plafoniera=1).luce("LPI") > 0.5 else ""))
+        if c.comanda(plafoniera=2).luce("LPI") < 0.5:
+            male.append("spenta anche su 'sempre accesa'")
+        c.comanda(plafoniera=0)
+        if c.luce("E50p") > 0.5:
+            male.append("spia delle porte accesa a tutto chiuso")
+        if c.comanda(bagagliaio=1).luce("LBA") < 0.5:
+            male.append("bagagliaio buio, spia " + ("accesa" if c.luce("E50p") > 0.5 else "spenta"))
+        c.comanda(bagagliaio=0)
+        return "; ".join(male).capitalize() if male else "Ogni porta accende, tutto chiuso si spegne"
+
     def _portellone(self):
         self.metti("mar")
         c = self.circuito.comanda(portellone=1)

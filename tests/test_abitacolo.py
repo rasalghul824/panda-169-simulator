@@ -44,9 +44,9 @@ def test_solidi_chiusi(id_):
 @pytest.mark.parametrize("gruppo", B.GRUPPI)
 def test_quantita(gruppo):
     tutte = {f.stem for f in (GAME / "dati/parti").glob("*.json") if scheda(f.stem)["gruppo"] == gruppo}
-    assert tutte == set(B.IDS[gruppo])
-    for i in tutte:
-        assert sum(v["id"] == i for v in B.SEDI[gruppo].values()) == B.S[i]["quantita_per_auto"], i
+    assert tutte == {i for i in B.IDS[gruppo] if B.S[i]["gruppo"] == gruppo}
+    for i in tutte:             # le lampade stanno in piu' gruppi
+        assert sum(v["id"] == i for g in B.GRUPPI for v in B.SEDI[g].values()) == B.S[i]["quantita_per_auto"], i
 
 
 def test_pesi_plausibili():
@@ -131,7 +131,7 @@ def test_schienale(auto, a):
 VITI = [("vite_cerniera_porta scocca ant", "carrozzeria ossatura_parafango", "cerniera_porta ant"), ("vite_cerniera_porta scocca post", "fiancata", "cerniera_porta post"),
         ("vite_cerniera_porta porta ant", "porta_ant", "cerniera_porta ant"), ("vite_cerniera_porta porta post", "porta_post", "cerniera_porta post"),
         ("vite_serratura_portellone", "portellone carrozzeria", "serratura_portellone scatola"), ("vite_tergilunotto", "portellone carrozzeria", "motorino_tergilunotto cassa"),
-        ("vite_maniglia_portellone", "maniglia_portellone carrozzeria", "portellone carrozzeria"), ("vite_pannello_portellone", "portellone carrozzeria", "pannello_portellone"),
+        ("vite_maniglia_portellone", "maniglia_portellone carrozzeria", "portellone carrozzeria"), ("vite_terzo_stop", "portellone carrozzeria", "terzo_stop scatola"), ("vite_pannello_portellone", "portellone carrozzeria", "pannello_portellone"),
         ("vite_cerniera_portellone", "tetto", "cerniera_portellone"), ("dado_portellone", "portellone carrozzeria", "cerniera_portellone"), ("vite_scontrino_portellone", "pannello_coda", "scontrino_portellone"),
         ("perno_molla_gas portellone", "portellone carrozzeria", "portellone carrozzeria"), ("perno_molla_gas scocca", "fiancata", "fiancata"),
         ("vite_scontrino ant", "fiancata", "scontrino_porta ant"), ("vite_scontrino post", "fiancata", "scontrino_porta post"),
@@ -259,6 +259,8 @@ def test_smontaggio():
             assert urti({k: x.translate([float(c) for c in p]) for k, x in fuori.items()}, m) == {}, (nomi, p)
 
     esce(["mensola"], [(0, 0, d) for d in (5, 60, 420)])
+    esce(["plafoniera_ant", "lampada_c5w plafoniera"], [(d, 0, 0) for d in (2, 20, 190)])
+    esce(["plafoniera_bagagliaio", "lampada_w5w bagagliaio"], [(0, d, 0) for d in (2, 20, 190)])
     esce(["cielo"], [(3, 0, 0), (40, 0, 0), (40, 0, 60), (70, 0, 300), (110, 0, 700)])
     m = {k: x for k, x in m.items() if not k.startswith(("tetto", "vite_sedile davanti", "vite_sedile dietro"))}     # il sedile sull'auto esce dalla porta: nel gioco il tetto non c'e'
     for l, s in (("destro", -1), ("sinistro", 1)):
@@ -267,8 +269,9 @@ def test_smontaggio():
     esce(["sedile_post"], [(-3, 0, 0), (-30, 0, -30), (-120, 0, -120), (-420, 0, -200)])
     esce(["mobiletto"], [(-d, 0, 0) for d in (3, 40, 320)])
     m = {k: x for k, x in m.items() if not k.startswith(("vite_cintura", "vite_sedile cintura", "vite_paraurti", "vite_cerniera_porta porta"))}
-    esce(["cintura_ant destro"], [(0, -d, 0) for d in (2, 20, 200)])
-    esce(["cintura_ant sinistro"], [(0, d, 0) for d in (2, 20, 200)])
+    esce(["cintura_ant destro"], [(-d / 8, -d, 0) for d in (2, 20, 200)])
+    esce(["cintura_ant sinistro"], [(-d / 8, d, 0) for d in (2, 20, 200)])
+    esce(["tappeto"], [(-d, 0, 0) for d in (2, 20, 460)])
     esce(["paraurti_post"], [(0, 0, d) for d in (2, 20, 100, 400)])
     esce(["griglia_parabrezza"], [(-d, 0, -d / 4) for d in (1, 10, 100)])
     for l, s in (("destra", 1), ("sinistra", -1)):
@@ -388,3 +391,25 @@ def test_spazzola_di_catalogo():
     g = B.mesh("braccio_tergilunotto")["gomma"]
     p = g.vertices
     assert np.ptp(p @ np.array([0, 1, 0])) == pytest.approx(B.Q["braccio_tergilunotto"]["lunghezza_spazzola"], abs=1)
+
+
+# --- Luci interne e tappeto --------------------------------------------------------------------------------------------
+def test_luci_interne(fermo, auto):
+    """Le lampade sono dietro la lente, le spine infilate; la plafoniera sta nell'apertura del cielo e il bordo la copre."""
+    for luce, lampada, spina in (("plafoniera_ant", "lampada_c5w plafoniera", "cablaggio_porte spine"), ("plafoniera_bagagliaio", "lampada_w5w bagagliaio", "cablaggio_posteriore spine")):
+        v = fermo[f"{lampada} vetro"]
+        assert (v ^ (fermo[f"{luce} corpo"] + fermo[f"{luce} lente"]).hull()).volume() > 0.95 * v.volume(), luce
+        assert fermo[f"{luce} corpo"].min_gap(auto[spina], 5) < 0.3, luce
+    p, c = fermo["plafoniera_ant corpo"], fermo["cielo_tetto tessuto"]
+    assert tocca(p, c, -3, 0, 0) > 300, "la cornice si ferma contro il cielo"
+    assert fermo["plafoniera_bagagliaio corpo"].min_gap(fermo["fiancata sinistro carrozzeria"], 10) < 2.0
+
+
+def test_tappeto(fermo, auto):
+    """Appoggia vicino al pianale e copre i fasci che vanno dietro; ai piedi dei sedili ha le sue aperture."""
+    t = fermo["tappeto_pavimento moquette"]
+    assert 0 < t.min_gap(auto["scocca pianale"], 5) < 2
+    b = t.bounding_box()
+    assert b[2] < 340 and b[5] > 1490 and b[1] < -1315 and b[4] > -40
+    sotto = sum(tocca(t, m, d, 0, 0) for k, m in auto.items() if k.startswith("cablaggio_posteriore tratto") for d in (4,))
+    assert sotto > 1000, "il dosso segue il fascio"

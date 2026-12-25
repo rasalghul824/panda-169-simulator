@@ -468,6 +468,35 @@ func _servizi() -> Array:
 	return male
 
 
+## Una porta alla volta, poi tutto chiuso con la lente nelle tre posizioni, poi il portellone.
+func _luci_interne() -> String:
+	metti("mar")
+	var c := circuito
+	var male := []
+	var buie := []
+	for k in 4:
+		if c.comanda({"porta": k + 1}).luce("LPI") < 0.5:
+			buie.append(["guida", "passeggero", "dietro sinistra", "dietro destra"][k])
+	if buie.size() == 4:
+		male.append("nessuna porta la accende")
+	elif buie:
+		male.append("non si accende con: " + ", ".join(buie))
+	if c.comanda({"porta": 0}).luce("LPI") > 0.5:
+		male.append("accesa a porte chiuse" + (", anche con la lente su spenta" if c.comanda({"plafoniera": 1}).luce("LPI") > 0.5 else ""))
+	if c.comanda({"plafoniera": 2}).luce("LPI") < 0.5:
+		male.append("spenta anche su 'sempre accesa'")
+	c.comanda({"plafoniera": 0})
+	if c.luce("E50p") > 0.5:
+		male.append("spia delle porte accesa a tutto chiuso")
+	if c.comanda({"bagagliaio": 1}).luce("LBA") < 0.5:
+		male.append("bagagliaio buio, spia " + ("accesa" if c.luce("E50p") > 0.5 else "spenta"))
+	c.comanda({"bagagliaio": 0})
+	if male.is_empty():
+		return "Ogni porta accende, tutto chiuso si spegne"
+	var testo := "; ".join(male)
+	return testo[0].to_upper() + testo.substr(1).to_lower()
+
+
 func _portellone() -> String:
 	metti("mar")
 	var c := circuito.comanda({"portellone": 1})

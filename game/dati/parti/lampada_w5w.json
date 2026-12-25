@@ -3,7 +3,7 @@
   "nome": "Lampada W5W",
   "gruppo": "porte",
   "veicolo": "Fiat Panda (169) 1.2 8v",
-  "quantita_per_auto": 1,
+  "quantita_per_auto": 2,
   "codici": {
     "oem": [],
     "equivalenti": []
@@ -50,11 +50,11 @@
     "azione": "Ispeziona",
     "nuova": {
       "esito": 0,
-      "testo": "5 watt, trasparente: il rosso lo fa la lente. Si sfila dritta. Non è la WY5W, che è arancione"
+      "testo": "5 watt, trasparente: una nel terzo stop, dove il rosso lo fa la lente, e una nel bagagliaio. Si sfila dritta. Non è la WY5W, che è arancione"
     },
     "bruciata": {
       "esito": 2,
-      "testo": "Terzo stop spento e avaria luci accesa. Gli altri due vanno: pedale, F37 e body computer sono buoni"
+      "testo": "Terzo stop spento e avaria luci accesa, se è lei. Gli altri due vanno: pedale, F37 e body computer sono buoni"
     }
   },
   "mostra": [

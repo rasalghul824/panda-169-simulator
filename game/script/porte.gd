@@ -33,7 +33,7 @@ const MOSSE := {
 	"braccio_tolto": [["dado_tergilunotto", "dado", 0.0, 0.4], ["braccio_tergilunotto", SU * 200, 0.4, 1.0]],
 	"motorino_tolto": [["vite_tergilunotto", "vite", 0.0, 0.4], ["motorino_tergilunotto", -SU * 220, 0.4, 1.0]],
 	"pannello_tolto": [["vite_pannello_portellone", "vite", 0.0, 0.3], ["bottone_portellone", -SU * 200, 0.2, 1.0], ["pannello_portellone", -SU * 330, 0.5, 1.0]],
-	"terzo_stop_tolto": [["lampada_w5w", -SU * 260 + DIETRO * 60, 0.0, 1.0], ["terzo_stop", -SU * 200, 0.0, 1.0]],
+	"terzo_stop_tolto": [["vite_terzo_stop", "vite", 0.0, 0.35], ["lampada_w5w", -SU * 260 + DIETRO * 60, 0.35, 1.0], ["terzo_stop", -SU * 200, 0.35, 1.0]],
 	"luci_targa_tolte": [["luce_targa", DIETRO * 150, 0.0, 1.0], ["lampada_c5w", DIETRO * 200, 0.0, 1.0]],
 	"maniglia_tolta": [["targa_post", SU * 260, 0.0, 1.0], ["vite_maniglia_portellone", "vite", 0.0, 0.5], ["maniglia_portellone", SU * 200, 0.5, 1.0]],
 	"portellone_tolto": [["dado_portellone", "dado", 0.0, 0.3], ["portellone", DIETRO * 650, 0.3, 1.0], ["lunotto", DIETRO * 650, 0.3, 1.0], ["cablaggio_portellone fili", DIETRO * 650, 0.3, 1.0], ["cablaggio_portellone spina", DIETRO * 650, 0.3, 1.0], ["perno_molla_gas portellone", DIETRO * 650, 0.3, 1.0]],
@@ -51,7 +51,7 @@ const PASSI := [
 	["Aziona il tergilunotto", "tergilunotto", 1.0, "Il portellone resta su da solo? Allora le molle sono buone. Il motorino gira sempre nello stesso verso, è il riduttore che fa andare e tornare il braccio."],
 	["Fermalo", "tergilunotto", 0.0, "Un contatto dentro il motorino dice quando la spazzola è in basso: solo lì si ferma. Se si ferma a caso, è quel contatto."],
 	["Togli il pannello del portellone", "pannello_tolto", 1.0, "Prima le due viti, POI i bottoni a pressione: leva di plastica vicino al bottone, mai in mezzo. D'inverno la plastica si spacca. Qualche bottone si rompe: tienine di scorta."],
-	["Togli il terzo stop", "terzo_stop_tolto", 1.0, "Sta dietro il vetro, in alto. Una W5W senza ghiera: si tira e basta. Ha un'uscita sua nel body computer: per questo può spegnersi da solo."],
+	["Togli il terzo stop", "terzo_stop_tolto", 1.0, "Sta dietro il vetro, in alto. Dal libretto: due viti, il connettore, una molletta, e la lampada W5W si sfila tirando. Ha un'uscita sua nel body computer: per questo può spegnersi da solo."],
 	["Togli le luci targa", "luci_targa_tolte", 1.0, "Un cacciavite piatto di lato, viene fuori verso di te. Lampada a siluro C5W tra due contattini: se sono verdi si puliscono, la lampada nuova da sola non basta."],
 	["Togli il maniglione", "maniglia_tolta", 1.0, "Via la targa, poi due viti M6 da dentro e la spina del pulsante. Il pulsante di apertura è lì sotto: si apre solo a portellone sbloccato."],
 	["Sgancia le molle a gas", "molle_tolte", 1.0, "Il portellone lo regge un ALTRO, non un bastone. Col cacciavite allarga i fermagli senza toglierli, poi tira le testine dalle sfere. PERICOLO: sono in pressione, mai aprirle."],
@@ -115,7 +115,7 @@ const SGUARDI := {
 
 ## Pezzi che si muovono col portellone.
 const COL_PORTELLONE := ["portellone", "lunotto", "serratura_portellone", "vite_serratura_portellone", "motorino_tergilunotto", "vite_tergilunotto", "braccio_tergilunotto", "dado_tergilunotto", "cablaggio_portellone", "perno_molla_gas portellone",
-	"pannello_portellone", "vite_pannello_portellone", "bottone_portellone", "maniglia_portellone", "vite_maniglia_portellone", "targa_post", "luce_targa", "lampada_c5w", "terzo_stop", "lampada_w5w", "dado_portellone"]
+	"pannello_portellone", "vite_pannello_portellone", "bottone_portellone", "maniglia_portellone", "vite_maniglia_portellone", "targa_post", "luce_targa", "lampada_c5w destra", "lampada_c5w sinistra", "terzo_stop", "vite_terzo_stop", "lampada_w5w vetro", "dado_portellone"]
 
 var centro := Vector3(-0.5, -0.68, 1.1)
 var _soffietti: Array[Dictionary] = []

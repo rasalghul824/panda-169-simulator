@@ -11,7 +11,7 @@ GRUPPI = ("cellula", "porte", "interni")
 DATI = {g: json.loads((GAME / f"dati/{g}.json").read_text(encoding="utf-8")) for g in GRUPPI}
 SEDI = {g: {v["nome"]: v for v in d["sedi"]} for g, d in DATI.items()}
 IDS = {g: sorted({v["id"] for v in s.values()}) for g, s in SEDI.items()}
-TUTTI = [i for g in GRUPPI for i in IDS[g]]
+TUTTI = sorted({i for g in GRUPPI for i in IDS[g]})
 S = {i: scheda(i) for i in TUTTI}
 Q = {i: {k: v["valore"] for k, v in d["quote"].items()} for i, d in S.items()}
 MP, MI = DATI["porte"]["moti"], DATI["interni"]["moti"]
@@ -62,7 +62,7 @@ def giro_forchetta(quale, porta):
 
 
 COL_PORTELLONE = ("portellone", "lunotto", "serratura_portellone", "vite_serratura_portellone", "motorino_tergilunotto", "vite_tergilunotto", "braccio_tergilunotto", "dado_tergilunotto", "cablaggio_portellone", "perno_molla_gas portellone",
-                  "pannello_portellone", "vite_pannello_portellone", "bottone_portellone", "maniglia_portellone", "vite_maniglia_portellone", "targa_post", "luce_targa", "lampada_c5w", "terzo_stop", "lampada_w5w", "dado_portellone")
+                  "pannello_portellone", "vite_pannello_portellone", "bottone_portellone", "maniglia_portellone", "vite_maniglia_portellone", "targa_post", "luce_targa", "lampada_c5w destra", "lampada_c5w sinistra", "terzo_stop", "vite_terzo_stop", "lampada_w5w vetro", "dado_portellone")
 
 
 def giro_portellone(quanto):

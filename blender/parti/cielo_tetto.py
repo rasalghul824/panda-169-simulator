@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
-from interni import A, CHIARO, M, davanti_tetto, dietro_tetto, finito, genera, lin, quote, tetto, tra  # noqa: E402
+from interni import G10, A, CHIARO, M, davanti_tetto, dietro_tetto, finito, genera, lin, meno, quote, tetto, tra  # noqa: E402
 
 ID = "cielo_tetto"
 
@@ -20,7 +20,9 @@ def crea(variante="buono"):
             righe.append([A(tetto(z, d) - 21.0 - g - 10.0 * (d / 540.0) ** 4 - molle * 2.718 ** (-((z - 1700.0) ** 2 + d * d) / 60000.0), M + d, z) for z in zz])
         return righe
 
-    return finito(ID, [(tra(f(0.0), f(s)), "tessuto", CHIARO)], 40)
+    o = tra(f(0.0), f(s))
+    meno(o, [G10.box(-44.5, 44.5, -28.5, 28.5, -30.0, 60.0, 0)])      # apertura della plafoniera
+    return finito(ID, [(o, "tessuto", CHIARO)], 40)
 
 
 if __name__ == "__main__":

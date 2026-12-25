@@ -1,0 +1,67 @@
+{
+  "id": "tappeto_pavimento",
+  "nome": "Tappeto del pavimento",
+  "gruppo": "interni",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "moquette su feltro",
+    "densita_kg_m3": 220
+  },
+  "quote": {
+    "spessore": {
+      "valore": 5.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Compresso, senza il feltro sotto. Da misurare."
+    },
+    "altezza": {
+      "valore": 6.2,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Quanto sta sopra il pianale, sulle nervature. Da misurare."
+    }
+  },
+  "varianti": {
+    "asciutto": {
+      "etichetta": "Asciutto",
+      "modello": "res://modelli/tappeto_pavimento_asciutto.glb"
+    },
+    "bagnato": {
+      "etichetta": "Bagnato",
+      "modello": "res://modelli/tappeto_pavimento_bagnato.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Alzane un angolo e premi con la mano: sopra può essere asciutto.",
+    "azione": "Ispeziona",
+    "asciutto": {
+      "esito": 0,
+      "testo": "Un pezzo solo, dalla paratia al gradino, coi passaggi per leva, freno a mano e piedi dei sedili. Sotto corrono i fili che vanno dietro. Per toglierlo: sedili, mobiletto, soglie"
+    },
+    "bagnato": {
+      "esito": 1,
+      "testo": "Assaggia con le dita, non con la bocca: unto e dolce è il radiatore del riscaldamento, acqua pulita è pioggia. Va alzato e asciugato: sotto, in un inverno, il pianale marcisce e le spine si ossidano"
+    }
+  },
+  "mostra": [
+    [
+      "Spessore",
+      "spessore"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "ricambio": "https://www.ebay.de/itm/335960141930"
+  }
+}

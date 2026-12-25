@@ -13,9 +13,8 @@ def passaggio(largo=5.0):
     out = None
     for t in d:
         p = t["punti"]
-        su, z = [-q[0] for q in p], [q[2] for q in p]
-        if max(su) > 600 and max(z) > 2600:
-            q = [(x, y if y > M else 2 * M - y, w) for x, y, w in p if 300 < -x < 470]
+        q = [(x, y if y > M else 2 * M - y, w) for x, y, w in p if 300 < -x < 470 and w > 2300]
+        if len(q) > 3:                              # anche se la luce del bagagliaio lo divide in due tratti
             o = tubo(q, t["raggio"] + largo, 20)
             if out is None:
                 out = o

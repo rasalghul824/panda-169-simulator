@@ -7,6 +7,7 @@ const ATTORNO := {
 	"scocca": ["pianale"],
 	"plancia": ["rivestimento_plancia", "cornice_quadro", "cassetto_plancia", "vano_plancia", "bocchetta_plancia"],
 	"comandi": ["leva_cambio", "pedale_frizione"],
+	"elettrico": ["cablaggio_posteriore", "cablaggio_porte"],
 	"alimentazione": ["ghiera_pompa", "pompa_benzina", "interruttore_inerziale"],
 }
 const MOSSE := {
@@ -16,14 +17,19 @@ const MOSSE := {
 		["sedile_ant sinistro", SU * 620 + DX * 62, 0.0, 1.0], ["poggiatesta davanti sinistro", SU * 620 + DX * 62, 0.0, 1.0], ["guida_sedile sinistro", SU * 620 + DX * 62, 0.0, 1.0]],
 	"poggiatesta_tolti": [["poggiatesta dietro", SU * 320, 0.0, 1.0]],
 	"seduta_tolta": [["sedile_post", SU * 420, 0.0, 1.0]],
-	"cinture_tolte": [["vite_cintura", "vite", 0.0, 0.4], ["vite_sedile cintura", "vite", 0.0, 0.4], ["cintura_ant destro", -DX * 320, 0.4, 1.0], ["cintura_ant sinistro", DX * 320, 0.4, 1.0]],
+	"cinture_tolte": [["vite_cintura", "vite", 0.0, 0.4], ["vite_sedile cintura", "vite", 0.0, 0.4], ["cintura_ant destro", SU * 40 - DX * 320, 0.4, 1.0], ["cintura_ant sinistro", SU * 40 + DX * 320, 0.4, 1.0]],
 	"mobiletto_tolto": [["mobiletto", SU * 320, 0.0, 1.0]],
+	"plafoniera_tolta": [["plafoniera_ant", -SU * 190, 0.0, 1.0], ["lampada_c5w plafoniera", -SU * 260, 0.0, 1.0]],
+	"luce_bagagliaio_tolta": [["plafoniera_bagagliaio", DX * 190, 0.0, 1.0], ["lampada_w5w bagagliaio", DX * 260, 0.0, 1.0]],
+	"tappeto_tolto": [["tappeto_pavimento", SU * 460, 0.0, 1.0]],
 	"cielo_tolto": [["cielo_tetto", -SU * 90, 0.0, 0.4], ["cielo_tetto", DIETRO * 700, 0.2, 1.0]],
 	"mensola_tolta": [["mensola_bagagli", DIETRO * 420, 0.0, 1.0]],
 }
 const PASSI := [
 	["Sfila la mensola", "mensola_tolta", 1.0, "Stacca i due cordini e tira indietro. È la via per far uscire i pezzi lunghi."],
-	["Togli il cielo", "cielo_tolto", 1.0, "Prima alette, maniglie, plafoniera e guarnizioni delle porte. Esce dal portellone, in due, senza piegarlo."],
+	["Togli la luce del bagagliaio", "luce_bagagliaio_tolta", 1.0, "Cacciavite piatto di lato e viene via. Lampada W5W: si sfila tirando. Non tutti gli allestimenti ce l'hanno; il posto è da confermare."],
+	["Togli la plafoniera", "plafoniera_tolta", 1.0, "Si fa leva nel punto segnato sulla lente. Lampada C5W a siluro, poi la spina. Attento: i fili sono corti e tornano dentro il cielo, fermali col nastro."],
+	["Togli il cielo", "cielo_tolto", 1.0, "Plafoniera già via. Ora alette, maniglie e guarnizioni delle porte. Esce dal portellone, in due, senza piegarlo."],
 	["Sedili tutti indietro", "sedili", 1.0, "Così il manuale Fiat fa arrivare alle viti davanti. BATTERIA STACCATA da dieci minuti: sotto e nelle cinture ci sono cariche esplosive."],
 	["Togli le viti davanti", "viti_davanti_tolte", 1.0, "Due M8 per sedile, chiave 13. Il pianale ha il dado saldato: se gira a vuoto, fermati."],
 	["Sedili tutti avanti", "sedili", -1.0, "Ora si vedono le viti dietro."],
@@ -34,6 +40,8 @@ const PASSI := [
 	["Ribalta lo schienale", "schienale_giu", 1.0, "In avanti, sul pianale. Bagagliaio da 206 a 775 litri."],
 	["Togli il mobiletto", "mobiletto_tolto", 1.0, "Prima la cuffia della leva. Sotto: leva, cavi e mollette del cambio, vista 'Comandi'."],
 	["Togli le cinture", "cinture_tolte", 1.0, "PERICOLO: il pretensionatore è una carica. Mai colpirlo, mai il tester sulle sue spine. Due viti 7/16 e una M8 per lato."],
+	["Togli il tappeto", "tappeto_tolto", 1.0, "Prima le soglie e la leva del freno a mano tirata su. È un pezzo solo: si piega a metà e si passa dalla porta. Sotto ci sono i fili che vanno dietro: non tirare."],
+	["Rimetti il tappeto", "tappeto_tolto", 0.0, "Guarda la lamiera prima di coprirla: ruggine lungo il sottoporta, acqua contro la paratia. Se il feltro è bagnato va asciugato FUORI dall'auto, non sotto. Fili nelle loro pieghe."],
 	["Rimetti le cinture", "cinture_tolte", 0.0, "7/16 a 40 Nm, M8 in basso a 20 Nm, dal manuale Fiat. Nastro senza torsioni: tiralo tutto e dai uno strappo, deve bloccarsi."],
 	["Rimetti il mobiletto", "mobiletto_tolto", 0.0, "Prova tutte le marce prima di chiudere."],
 	["Rialza lo schienale", "schienale_giu", 0.0, "Tira forte: deve essere agganciato ai due lati."],
@@ -45,6 +53,8 @@ const PASSI := [
 	["Avvita davanti", "viti_davanti_tolte", 0.0, "24 Nm. Poi lascia la leva e spingi avanti e indietro: bloccato."],
 	["Sedili al centro", "sedili", 0.0, "Il sedile si regola solo da fermi."],
 	["Rimetti il cielo", "cielo_tolto", 0.0, "Mani pulite: le ditate non vengono più via."],
+	["Rimetti la plafoniera", "plafoniera_tolta", 0.0, "Pesca i fili, spina, prova una porta alla volta, poi premi fino allo scatto. Lascia la lente AL CENTRO, o domattina la batteria è scarica."],
+	["Rimetti la luce del bagagliaio", "luce_bagagliaio_tolta", 0.0, "Provala chiudendo la forchetta della serratura con un cacciavite: deve spegnersi. A portellone chiuso non lo vedresti."],
 	["Rimetti la mensola", "mensola_tolta", 0.0, "Ricollega la batteria e guarda la spia dell'airbag: deve spegnersi dopo qualche secondo. Se resta accesa serve la diagnosi."],
 ]
 const DAVANTI := [Vector3(-0.4, -0.68, 1.15), 3.2, Vector2(0.4, 0.3)]
@@ -52,6 +62,7 @@ const SOTTO := [Vector3(-0.2, -0.4, 1.1), 2.2, Vector2(0.3, 0.18)]
 const PANCA := [Vector3(-0.5, -0.68, 1.85), 2.9, Vector2(0.55, 0.4)]
 const SGUARDI := {
 	"mensola_tolta": [Vector3(-0.7, -0.68, 2.4), 3.4, Vector2(-0.7, 0.3)], "cielo_tolto": [Vector3(-0.8, -0.68, 1.9), 4.4, Vector2(0.2, 0.3)],
+	"luce_bagagliaio_tolta": [Vector3(-0.65, -1.2, 2.4), 1.5, Vector2(-0.35, 0.25)], "plafoniera_tolta": [Vector3(-1.2, -0.68, 1.05), 1.1, Vector2(-0.5, -0.45)], "tappeto_tolto": [Vector3(-0.1, -0.68, 0.95), 2.9, Vector2(0.4, 0.6)],
 	"sedili": SOTTO, "viti_davanti_tolte": SOTTO, "viti_dietro_tolte": SOTTO, "sedili_tolti": DAVANTI,
 	"poggiatesta_tolti": PANCA, "seduta_tolta": PANCA, "schienale_giu": PANCA,
 	"mobiletto_tolto": [Vector3(-0.25, -0.69, 0.75), 1.7, Vector2(-0.6, 0.45)], "cinture_tolte": [Vector3(-0.5, -1.2, 1.35), 2.4, Vector2(0.15, 0.2)],

@@ -1,6 +1,6 @@
 # Interni
 
-Gruppo **Interni**; vista **Insieme > Interni**: 13 schede, 35 pezzi montati, 24 passi. Tetto e fiancata destra non sono disegnati, per guardare dentro.
+Gruppo **Interni**; vista **Insieme > Interni**: 16 schede, 40 pezzi montati, 30 passi. Tetto e fiancata destra non sono disegnati, per guardare dentro.
 
 ![Interni](../img/interni_insieme.png)
 ![Viti dei sedili tolte](../img/interni_cinture.png)
@@ -29,7 +29,7 @@ I pannelli porta stanno 6 mm piu' in dentro, con un bordo contro la lamiera: ved
 
 ## Non modellati
 
-Airbag, tappeto, cinture e fibbie dietro, leva e meccanismo dei sedili, cuffia della leva del cambio, rivestimenti di montanti e bagagliaio, coperchio sopra la pompa, plafoniera, alette, maniglie, specchietto interno, radio.
+Airbag, soglie, cinture e fibbie dietro, leva e meccanismo dei sedili, cuffia della leva del cambio, rivestimenti di montanti e bagagliaio, coperchio sopra la pompa, alette, maniglie, specchietto interno, radio.
 
 ## Da verificare sull'auto
 
@@ -41,3 +41,5 @@ Airbag, tappeto, cinture e fibbie dietro, leva e meccanismo dei sedili, cuffia d
 
 - http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753222 (sedile), 2753313 (cintura)
 - https://cararac.com/spec/fiat/panda/hatchback-2004/
+
+Plafoniera, luce del bagagliaio e tappeto: `luci_interne.md`.

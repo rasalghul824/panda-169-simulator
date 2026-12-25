@@ -173,6 +173,7 @@ def sedi():
     su = (T.F40[0] + T.F40[1]) / 2
     viti += [("lampada_w5w", "lampada_w5w", A(su, M, T.z_portellone(su, 0.0) - 37.9), IND)]       # lo zoccolo sta nel portalampada di blender/parti/terzo_stop.py
     viti += [(f"vite_maniglia_portellone {k}", "vite_portellone", T.vite_maniglia(*p), AV) for k, p in enumerate(T.VITI_MAN)]
+    viti += [(f"vite_terzo_stop {k}", "vite_portellone", T.sotto_testa(*p), AV) for k, p in enumerate(T.VITI_F40)]
     viti += [(f"vite_pannello_portellone {k}", "vite_portellone", T.sotto_testa(*p), AV) for k, p in enumerate(T.VITI_PAN)]
     viti += [(f"bottone_portellone {k}", "bottone_portellone", T.sotto_bottone(*p), AV) for k, p in enumerate(T.BOTTONI)]
     viti += [(f"vite_serratura_portellone {k}", "vite_portellone", T.sotto_testa(*p), AV) for k, p in enumerate(T.VITI_SERR_P)]

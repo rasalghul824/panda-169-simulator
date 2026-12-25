@@ -3,7 +3,7 @@
   "nome": "Vite M6 del portellone",
   "gruppo": "porte",
   "veicolo": "Fiat Panda (169) 1.2 8v",
-  "quantita_per_auto": 10,
+  "quantita_per_auto": 12,
   "codici": {
     "oem": [],
     "equivalenti": []
@@ -61,7 +61,7 @@
     "azione": "Ispeziona",
     "nuova": {
       "esito": 0,
-      "testo": "Dieci: tre alla serratura, tre al motorino del tergilunotto, due al maniglione e due al pannello. Il manuale non dà la coppia: poca, si avvitano in dadi saldati alla lamiera o nella plastica"
+      "testo": "Dodici: tre alla serratura, tre al motorino del tergilunotto, due al maniglione, due al pannello e due al terzo stop. Il manuale non dà la coppia: poca, si avvitano in dadi saldati alla lamiera o nella plastica"
     }
   },
   "mostra": [
