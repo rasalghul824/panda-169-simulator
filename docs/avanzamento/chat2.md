@@ -2,11 +2,11 @@
 
 | Gruppo | Stato |
 |---|---|
-| 9, scocca e cellula | Fatto: 18 pezzi. Le viste "Scocca" e "Cellula" si accendono quando sono vestiti anche i vicini (gruppi 7, 10, 11) |
-| 10, carrozzeria, porte e vetri | Fatto: 68 pezzi, vista "Carrozz." accesa. "Porte" aspetta i vicini dei gruppi 7 e 11 |
+| 9, scocca e cellula | Fatto: 18 pezzi. Viste "Scocca" e "Cellula" accese |
+| 10, carrozzeria, porte e vetri | Fatto: 68 pezzi, vista "Carrozz." accesa |
 | 12, attrezzi | Fatto: 151 oggetti, anche in mano nella modalita' Lavora. Pulsanti "Nuovi" e "Usati" nella cassetta |
 | 7, benzina e scarico | Pronto sul ramo `chat2-grafica`: va su main quando la chat 4 ha messo la flangia di scarico |
-| 11, plancia e interni | Aspetta "PLANCIA PRONTA" della chat 4 |
+| 11, plancia e interni | Fatto sulla plancia nuova: 33 pezzi, viste "Plancia", "Interni", "Porte" e "Cellula" accese |
 | Pezzi nuovi della chat 1 | Alla fine |
 
 **Per la chat che tocca gli attrezzi**: un attrezzo nuovo usa i colori gia' presenti in `attrezzi.glb`; poi `strumenti/campi.py attrezzi`.

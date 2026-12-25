@@ -2,7 +2,7 @@
 
 importer="3d_texture"
 type="CompressedTexture3D"
-uid="uid://bv75p0lbbyoo2"
+uid="uid://cjlgq34ae31bg"
 path="res://.godot/imported/rivestimento_plancia_crepata.png-50eac281c0a61ca6f8974a8c73931846.ctex3d"
 metadata={
 "vram_texture": false
@@ -24,5 +24,5 @@ compress/hdr_compression=1
 compress/channel_pack=1
 mipmaps/generate=false
 mipmaps/limit=-1
-slices/horizontal=10
-slices/vertical=3
+slices/horizontal=12
+slices/vertical=4

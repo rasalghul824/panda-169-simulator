@@ -2,7 +2,7 @@
 
 importer="3d_texture"
 type="CompressedTexture3D"
-uid="uid://daj36w3h5hee0"
+uid="uid://bo7cuewd0qq0m"
 path="res://.godot/imported/traversa_plancia_buona.png-7ffe7b7b56ab087b08852d5a5e601aef.ctex3d"
 metadata={
 "vram_texture": false
@@ -24,5 +24,5 @@ compress/hdr_compression=1
 compress/channel_pack=1
 mipmaps/generate=false
 mipmaps/limit=-1
-slices/horizontal=12
+slices/horizontal=14
 slices/vertical=4

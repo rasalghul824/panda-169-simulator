@@ -2,7 +2,7 @@
 
 importer="3d_texture"
 type="CompressedTexture3D"
-uid="uid://cdqcav02mqjh4"
+uid="uid://bislgyfnjsjmi"
 path="res://.godot/imported/bocchetta_plancia_buona.png-e255f2a764f7b1e43fb0a8febacf037c.ctex3d"
 metadata={
 "vram_texture": false
@@ -25,4 +25,4 @@ compress/channel_pack=1
 mipmaps/generate=false
 mipmaps/limit=-1
 slices/horizontal=6
-slices/vertical=21
+slices/vertical=20

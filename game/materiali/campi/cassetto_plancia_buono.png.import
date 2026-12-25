@@ -2,7 +2,7 @@
 
 importer="3d_texture"
 type="CompressedTexture3D"
-uid="uid://d3da5gqrmu05"
+uid="uid://belbb88ve4ent"
 path="res://.godot/imported/cassetto_plancia_buono.png-f9fad7fd066e22db8c3785dad6769b4a.ctex3d"
 metadata={
 "vram_texture": false
@@ -25,4 +25,4 @@ compress/channel_pack=1
 mipmaps/generate=false
 mipmaps/limit=-1
 slices/horizontal=12
-slices/vertical=4
+slices/vertical=5

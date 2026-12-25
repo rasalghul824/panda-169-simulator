@@ -12634,62 +12634,62 @@
  "bocchetta_plancia_buona": {
   "file": "bocchetta_plancia_buona",
   "min_mm": [
-   -46.672,
-   -16.672,
-   -46.672
+   -39.496,
+   -16.496,
+   -39.496
   ],
   "lati_mm": [
-   93.48,
-   22.04,
-   95.76
+   79.56,
+   21.08,
+   81.6
   ],
-  "passo_mm": 0.76,
-  "raggio_mm": 0.76
+  "passo_mm": 0.68,
+  "raggio_mm": 0.68
  },
  "bocchetta_plancia_rotta": {
   "file": "bocchetta_plancia_rotta",
   "min_mm": [
-   -46.672,
-   -16.672,
-   -46.672
+   -39.496,
+   -16.496,
+   -39.496
   ],
   "lati_mm": [
-   93.48,
-   22.04,
-   95.76
+   79.56,
+   21.08,
+   81.6
   ],
-  "passo_mm": 0.76,
-  "raggio_mm": 0.76
+  "passo_mm": 0.68,
+  "raggio_mm": 0.68
  },
  "cassetto_plancia_buono": {
   "file": "cassetto_plancia_buono",
   "min_mm": [
-   -643.5841,
-   -390.584,
-   490.916
+   -611.0121,
+   -390.012,
+   549.4881
   ],
   "lati_mm": [
-   135.24,
-   354.2,
-   154.56
+   124.32,
+   352.24,
+   177.6
   ],
-  "passo_mm": 3.22,
-  "raggio_mm": 3.22
+  "passo_mm": 2.96,
+  "raggio_mm": 2.96
  },
  "cassetto_plancia_rotto": {
   "file": "cassetto_plancia_rotto",
   "min_mm": [
-   -643.5841,
-   -390.584,
-   490.916
+   -611.0121,
+   -390.012,
+   549.4881
   ],
   "lati_mm": [
-   135.24,
-   354.2,
-   177.1
+   124.32,
+   352.24,
+   142.08
   ],
-  "passo_mm": 3.22,
-  "raggio_mm": 3.22
+  "passo_mm": 2.96,
+  "raggio_mm": 2.96
  },
  "cielo_tetto_buono": {
   "file": "cielo_tetto_buono",
@@ -12724,47 +12724,50 @@
  "condotto_centrale_buono": {
   "file": "condotto_centrale_buono",
   "min_mm": [
-   -777.652,
-   -818.652,
-   566.648
+   -709.0,
+   -834.0,
+   559.3
   ],
   "lati_mm": [
-   147.74,
-   282.2,
-   59.76
+   125.0,
+   315.0,
+   200.0
   ],
-  "passo_mm": 1.66,
-  "raggio_mm": 1.66
+  "passo_mm": 5.0,
+  "raggio_mm": 8.0,
+  "guscio": true
  },
  "condotto_laterale_buono": {
   "file": "condotto_laterale_buono",
   "min_mm": [
-   -777.828,
-   -556.528,
-   586.172
+   -785.0,
+   -555.7,
+   579.0
   ],
   "lati_mm": [
-   139.2,
-   560.28,
-   52.2
+   180.0,
+   570.0,
+   135.0
   ],
-  "passo_mm": 1.74,
-  "raggio_mm": 1.74
+  "passo_mm": 5.0,
+  "raggio_mm": 8.0,
+  "guscio": true
  },
  "condotto_parabrezza_buono": {
   "file": "condotto_parabrezza_buono",
   "min_mm": [
-   -875.634,
-   -1011.6341,
-   418.366
+   -879.0,
+   -1015.0001,
+   394.0
   ],
   "lati_mm": [
-   194.32,
-   669.71,
-   180.44
+   200.0,
+   675.0,
+   220.0
   ],
-  "passo_mm": 3.47,
-  "raggio_mm": 3.47
+  "passo_mm": 5.0,
+  "raggio_mm": 8.0,
+  "guscio": true
  },
  "condotto_piedi_buono": {
   "file": "condotto_piedi_buono",
@@ -12786,7 +12789,7 @@
   "min_mm": [
    -849.0921,
    -1155.092,
-   572.958
+   630.958
   ],
   "lati_mm": [
    158.1,
@@ -12844,32 +12847,32 @@
  "mobiletto_buono": {
   "file": "mobiletto_buono",
   "min_mm": [
-   -370.29,
-   -825.09,
-   568.4101
+   -366.858,
+   -770.658,
+   580.342
   ],
   "lati_mm": [
-   273.7,
-   249.9,
-   333.2
+   263.4,
+   184.38,
+   351.2
   ],
-  "passo_mm": 5.95,
-  "raggio_mm": 5.95
+  "passo_mm": 4.39,
+  "raggio_mm": 4.39
  },
  "mobiletto_rotto": {
   "file": "mobiletto_rotto",
   "min_mm": [
-   -370.29,
-   -825.09,
-   568.4101
+   -366.858,
+   -770.658,
+   580.342
   ],
   "lati_mm": [
-   273.7,
-   249.9,
-   333.2
+   263.4,
+   184.38,
+   351.2
   ],
-  "passo_mm": 5.95,
-  "raggio_mm": 5.95
+  "passo_mm": 4.39,
+  "raggio_mm": 4.39
  },
  "montante_plancia_sano": {
   "file": "montante_plancia_sano",
@@ -12892,7 +12895,7 @@
   "min_mm": [
    -182.476,
    -762.476,
-   726.0241
+   590.024
   ],
   "lati_mm": [
    63.2,
@@ -12907,7 +12910,7 @@
   "min_mm": [
    -182.476,
    -762.476,
-   726.0241
+   590.024
   ],
   "lati_mm": [
    63.2,
@@ -12995,14 +12998,14 @@
  "rivestimento_plancia_buona": {
   "file": "rivestimento_plancia_buona",
   "min_mm": [
-   -895.7999,
+   -899.7999,
    -1377.7999,
-   382.2
+   377.2
   ],
   "lati_mm": [
-   441.0,
+   468.0,
    1404.0,
-   270.0
+   432.0
   ],
   "passo_mm": 9.0,
   "raggio_mm": 14.0,
@@ -13011,14 +13014,14 @@
  "rivestimento_plancia_crepata": {
   "file": "rivestimento_plancia_crepata",
   "min_mm": [
-   -895.7999,
+   -899.7999,
    -1377.7999,
-   382.2
+   377.2
   ],
   "lati_mm": [
-   441.0,
+   468.0,
    1404.0,
-   270.0
+   432.0
   ],
   "passo_mm": 9.0,
   "raggio_mm": 14.0,
@@ -13087,7 +13090,7 @@
  "tappeto_pavimento_asciutto": {
   "file": "tappeto_pavimento_asciutto",
   "min_mm": [
-   -85.38,
+   -85.59,
    -1343.8001,
    311.2
   ],
@@ -13103,7 +13106,7 @@
  "tappeto_pavimento_bagnato": {
   "file": "tappeto_pavimento_asciutto",
   "min_mm": [
-   -85.38,
+   -85.59,
    -1343.8001,
    311.2
   ],
@@ -13119,14 +13122,14 @@
  "traversa_plancia_buona": {
   "file": "traversa_plancia_buona",
   "min_mm": [
-   -888.3501,
+   -829.4001,
    -1418.4001,
    362.77
   ],
   "lati_mm": [
-   469.0,
+   413.0,
    1484.0,
-   336.0
+   392.0
   ],
   "passo_mm": 7.0,
   "raggio_mm": 11.0,
@@ -13135,14 +13138,14 @@
  "traversa_plancia_ruggine": {
   "file": "traversa_plancia_buona",
   "min_mm": [
-   -888.3501,
+   -829.4001,
    -1418.4001,
    362.77
   ],
   "lati_mm": [
-   469.0,
+   413.0,
    1484.0,
-   336.0
+   392.0
   ],
   "passo_mm": 7.0,
   "raggio_mm": 11.0,
@@ -13151,17 +13154,17 @@
  "vano_plancia_buono": {
   "file": "vano_plancia_buono",
   "min_mm": [
-   -902.64,
-   -838.64,
-   497.36
+   -816.938,
+   -785.938,
+   661.112
   ],
   "lati_mm": [
-   30.0,
-   321.6,
-   104.4
+   132.46,
+   216.59,
+   80.55
   ],
-  "passo_mm": 1.2,
-  "raggio_mm": 1.2
+  "passo_mm": 1.79,
+  "raggio_mm": 1.79
  },
  "vite_cintura_nuova": {
   "file": "vite_cintura_nuova",

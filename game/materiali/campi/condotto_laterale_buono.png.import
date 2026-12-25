@@ -2,7 +2,7 @@
 
 importer="3d_texture"
 type="CompressedTexture3D"
-uid="uid://b3wn3pwjgygnk"
+uid="uid://jjp4b67ybyeh"
 path="res://.godot/imported/condotto_laterale_buono.png-085022e598910102eba696019774051f.ctex3d"
 metadata={
 "vram_texture": false
@@ -24,5 +24,5 @@ compress/hdr_compression=1
 compress/channel_pack=1
 mipmaps/generate=false
 mipmaps/limit=-1
-slices/horizontal=10
+slices/horizontal=9
 slices/vertical=3

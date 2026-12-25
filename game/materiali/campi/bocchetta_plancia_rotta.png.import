@@ -2,7 +2,7 @@
 
 importer="3d_texture"
 type="CompressedTexture3D"
-uid="uid://bi5vh1f8tihur"
+uid="uid://dc2ou0enq3qhs"
 path="res://.godot/imported/bocchetta_plancia_rotta.png-e5584586317d289c5b03fa91880e0e06.ctex3d"
 metadata={
 "vram_texture": false
@@ -25,4 +25,4 @@ compress/channel_pack=1
 mipmaps/generate=false
 mipmaps/limit=-1
 slices/horizontal=6
-slices/vertical=21
+slices/vertical=20

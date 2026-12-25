@@ -2,9 +2,9 @@
 
 Aggiornato: 25 dicembre 2026
 
-## Grafica realistica: in corso, a gruppi
+## Grafica realistica: tutti i gruppi fatti
 
-Dodici gruppi, uno per chat: tabella in `docs/GRAFICA.md`, regole in `CLAUDE.md`. **Fatti i gruppi da 1 a 10 e 12**: avantreno, freno e assale posteriori, sterzo e impianto freni, motore, frizione con cambio e comandi, raffreddamento con aria e riscaldamento, impianto elettrico, scocca e cellula, carrozzeria con porte e vetri, attrezzi, benzina e scarico (viste "Davanti", "Al banco", "Freno dietro", "Assale dietro", "Sterzo", "Freni", "Motore", "Cambio", "Comandi", "Raffredd.", "Aria", "Elettrico", "Carrozz.", "Attrezzi", "Benzina", "Scarico", "Scocca"). **In corso** (chat 2, `docs/avanzamento/chat2.md`): gruppo 11. Ordine e pezzi mancanti: `python3 strumenti/grafica_mancante.py`.
+Dodici gruppi, uno per chat: tabella in `docs/GRAFICA.md`, regole in `CLAUDE.md`. **Fatti i gruppi da 1 a 12**: avantreno, freno e assale posteriori, sterzo e impianto freni, motore, frizione con cambio e comandi, raffreddamento con aria e riscaldamento, impianto elettrico, scocca e cellula, carrozzeria con porte e vetri, attrezzi, benzina e scarico, plancia e interni (viste "Davanti", "Al banco", "Freno dietro", "Assale dietro", "Sterzo", "Freni", "Motore", "Cambio", "Comandi", "Raffredd.", "Aria", "Elettrico", "Carrozz.", "Attrezzi", "Benzina", "Scarico", "Scocca", "Cellula", "Porte", "Plancia", "Interni"). Restano i pezzi nuovi, da vestire man mano (`docs/avanzamento/chat2.md`), e il colore vero dell'auto dalle foto. Ordine e pezzi mancanti: `python3 strumenti/grafica_mancante.py`.
 
 ## Decisioni prese
 
