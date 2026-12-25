@@ -95,6 +95,17 @@ var spaccato := 0.0:
 		cambio.spaccato = v
 
 
+## Le guaine tengono il colore che serve a seguirle, ma con la superficie della plastica vera.
+func rivestito() -> void:
+	cambio.rivestito()
+	for v in voci:
+		if v.materiale == "guaina":
+			var m: ShaderMaterial = v.nodo.get_surface_override_material(0).duplicate()
+			m.set_shader_parameter("tinta", TINTE[v.id])
+			v.nodo.set_surface_override_material(0, m)
+			v.nodo.material_override = null
+
+
 func _set(nome: StringName, v: Variant) -> bool:
 	var n := String(nome)
 	if n.begins_with("marcia_"):

@@ -10,7 +10,7 @@ Stato: stile approvato dall'utente. Dal 25 dicembre 2026 si estende a tutti i pe
 | 2 | Freno e assale posteriori | 28 | Freno dietro, Assale dietro | quasi niente: stessi materiali | **Fatto** |
 | 3 | Sterzo, impianto freni, freno a mano | 24 | Sterzo, Freni | pelle e gomma del volante, liquido, plastica trasparente | **Fatto** |
 | 4 | Motore | 65 | Motore | olio, incrostazioni, ceramica, rame; cilindri in trasparenza | **Fatto** |
-| 5 | Frizione, cambio e comandi | 65 | Cambio, Comandi | denti temprati, bronzo, velo d'olio | Da fare |
+| 5 | Frizione, cambio e comandi | 65 | Cambio, Comandi | denti temprati, bronzo, velo d'olio | **Fatto** |
 | 6 | Raffreddamento, aria e riscaldamento | 42 | Raffredd., Aria | alette, plastica nera goffrata, carta, liquido | Da fare |
 | 7 | Benzina e scarico | 30 | Benzina, Scarico | ruggine a caldo, lamiera alluminata, benzina | Da fare |
 | 8 | Impianto elettrico | 45 | Elettrico | plastica colorata, rame, vetro dei fari, guaine | Da fare |
@@ -26,6 +26,7 @@ Elenco dei pezzi che mancano: `python3 strumenti/grafica_mancante.py 2`.
 ![Gruppo 2](img/realistica_gruppo2.jpg)
 ![Gruppo 3](img/realistica_gruppo3.jpg)
 ![Gruppo 4, a sinistra da nuovo, a destra da usato](img/realistica_gruppo4.jpg)
+![Gruppo 5, a sinistra da nuovo, a destra da usato](img/realistica_gruppo5.jpg)
 
 ## Come e' fatta
 
@@ -58,7 +59,11 @@ Elenco dei pezzi che mancano: `python3 strumenti/grafica_mancante.py 2`.
 - **Pezzi grandi**: alzare `macchia_mm` (47 di base, circa 100), altrimenti le macchie si vedono ripetute.
 - I ritocchi da usato NON si sommano a quelli da nuovo: se serve la stessa tinta va ripetuta.
 - **Viste in trasparenza**: `velo.gdshader` (vetro che si legge sui bordi). La vista ha una funzione `rivestito()`, chiamata dopo `vesti`, che ricorda i materiali e li rimette quando si richiude: vedi `motore.gd`.
-- **Mesh rifatte a ogni fotogramma** (cinghia): partire da `LibreriaMateriali.a_riposo`, usare `FORMATO_RIPOSO` e mettere il meta `riposo`.
+- Velare e ricordare i materiali e' compito di `Montaggio` (`_vela_mesh`, `_ricorda`): la vista dice solo quali mesh, e se contiene un altro gruppo chiama anche il suo `rivestito()`. Esempi: `motore.gd`, `cambio.gd`, `comandi.gd`.
+- **Colori per spiegare** su un pezzo intero (guaine dei comandi): copiare il materiale realistico e cambiargli la `tinta`, come in `Comandi.rivestito`.
+- **Cambio e frizione**: `V_CAMBIO` (olio chiaro, niente ruggine), `V_FRIZIONE` (polvere nera e asciutta), `DENTI` per gli ingranaggi.
+- Nelle ricette un solo pezzo per riga: `campi.py` legge il nome a inizio riga.
+- **Mesh rifatte a ogni fotogramma** (cinghia, diaframma): partire da `LibreriaMateriali.a_riposo`, usare `FORMATO_RIPOSO` e mettere il meta `riposo`.
 
 ## Confronti
 

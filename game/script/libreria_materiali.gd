@@ -28,6 +28,8 @@ const BASI := {
 	"rame": {"t": "alluminio", "passo_mm": 60.0, "tinta": Color(0.90, 0.56, 0.40), "rilievo": 0.4, "ruvido_min": 0.16, "ruvido_max": 0.46, "metallo": 1.0, "smusso": 0.7},
 	"bronzo": {"t": "alluminio", "passo_mm": 60.0, "tinta": Color(0.80, 0.62, 0.36), "rilievo": 0.4, "ruvido_min": 0.20, "ruvido_max": 0.48, "metallo": 1.0, "smusso": 0.7},
 	"forgiato": {"t": "ghisa", "passo_mm": 40.0, "tinta": Color(0.50, 0.50, 0.52), "rilievo": 0.45, "ruvido_min": 0.34, "ruvido_max": 0.64, "metallo": 1.0, "smusso": 0.9},
+	"ottone": {"t": "alluminio", "passo_mm": 60.0, "tinta": Color(0.86, 0.73, 0.47), "rilievo": 0.4, "ruvido_min": 0.18, "ruvido_max": 0.44, "metallo": 1.0, "smusso": 0.7},
+	"cementato": {"t": "alluminio", "passo_mm": 46.0, "tinta": Color(0.68, 0.68, 0.70), "rilievo": 0.7, "ruvido_min": 0.24, "ruvido_max": 0.50, "metallo": 1.0, "smusso": 0.8},
 	"smalto_chiaro": {"t": "vernice", "passo_mm": 60.0, "tinta": Color(0.86, 0.86, 0.82), "rilievo": 0.4, "ruvido_min": 0.35, "ruvido_max": 0.60, "metallo": 0.0},
 	"incrostazione": {"t": "attrito", "passo_mm": 22.0, "tinta": Color(0.22, 0.17, 0.13), "rilievo": 1.0, "ruvido_min": 0.75, "ruvido_max": 1.0, "metallo": 0.0},
 	"olio": {"t": "vernice", "passo_mm": 60.0, "tinta": Color(0.20, 0.10, 0.03), "rilievo": 0.05, "ruvido_min": 0.05, "ruvido_max": 0.12, "metallo": 0.0},
@@ -45,12 +47,19 @@ const V_PLASTICA := {"polvere": 0.60, "sporco_angoli": 0.7}
 ## Motore: fuori calore, polvere e trasudi; dentro niente polvere di strada, solo olio invecchiato.
 const V_BLOCCO := {"tinta": Color(0.36, 0.35, 0.34), "ruvido_min": 0.52, "ruvido_max": 0.88, "macchia_mm": 105.0, "ruggine": 0.46, "ruggine_viva": 0.22, "polvere": 0.55, "sporco_angoli": 0.80, "grasso": 0.36}
 const V_GETTO := {"macchia_mm": 90.0, "tinta": Color(0.50, 0.49, 0.47), "ruvido_max": 0.80, "polvere": 0.58, "sporco_angoli": 0.80, "grasso": 0.26}
-const V_VITE_MOTORE := {"ruggine": 0.44, "ruggine_viva": 0.34, "polvere": 0.45, "sporco_angoli": 0.65}
+const V_VITE_MOTORE := {"tinta": Color(0.60, 0.57, 0.50), "ruggine": 0.44, "ruggine_viva": 0.34, "polvere": 0.45, "sporco_angoli": 0.65}
 const V_PLASTICA_GRANDE := {"polvere": 0.46, "sporco_angoli": 0.7, "macchia_mm": 120.0}
 const V_PIANO := {"olio": 0.45, "ruvido_max": 0.66}
 const V_OLIO := {"olio": 0.85}
 const VITE_MOTORE := {"zinco": ["zincato", {}, V_VITE_MOTORE]}
 const VITE_OLIO := {"zinco": ["fosfatato", {}, V_OLIO]}  ## Viti ad alta resistenza, brunite.
+## Cambio: l'olio non brucia, quindi resta chiaro. I denti lavorano lucidi, senza ruggine ne' polvere.
+const V_CAMBIO := {"tinta": Color(0.62, 0.62, 0.63), "olio": 0.62, "olio_colore": Color(0.90, 0.80, 0.62)}
+const V_FRIZIONE := {"polvere": 0.62, "polvere_colore": Color(0.13, 0.115, 0.10), "sporco_angoli": 0.8, "ruggine": 0.25, "ruggine_viva": 0.3}  ## Polvere del disco, nera e asciutta.
+const DENTI := {"acciaio": ["cementato", {}, V_CAMBIO, {"consumato": {"ruvido_min": 0.12, "ruvido_max": 0.36}, "rovinata": {"ruvido_max": 0.70, "rilievo": 1.3}}]}
+const FORGIATO_CAMBIO := {"acciaio": ["forgiato", {}, V_CAMBIO]}
+const VITE_CAMBIO := {"zinco": ["fosfatato", {}, {"olio": 0.6}]}
+const CUSCINETTO := {"anello_esterno": ["acciaio", {}, {"olio": 0.55}, {"rumoroso": {"ruvido_max": 0.6}}], "anello_interno": ["acciaio", {}, {"olio": 0.55}], "rulli": ["cromo", {}, {"olio": 0.5}, {"rumoroso": {"ruvido_max": 0.45, "calore": 0.3}}]}
 const TACCA := ["smalto_chiaro", {}, {"olio": 0.4, "polvere": 0.45}]
 const POLVERE_CASA := Color(0.36, 0.34, 0.31)  ## Polvere dell'abitacolo: chiara, di stoffa.
 const V_DENTRO := {"polvere": 0.42, "sporco_angoli": 0.5, "polvere_colore": POLVERE_CASA, "ruggine": 0.12, "ruggine_viva": 0.3}
@@ -361,11 +370,103 @@ const PEZZI := {
 	"sensore_fase": {"plastica": ["plastica", {}, V_PLASTICA]},
 	"supporto_motore": {"alluminio": ["alluminio", {}, V_GETTO], "gomma": ["gomma", {}, V_GOMMA], "nucleo": ["zincato", {}, V_ZINCO]},
 	"vite_accessori": VITE_MOTORE,
+	# --- Gruppo 5: frizione, cambio e comandi. Frizione
+	"disco_frizione": {
+		"attrito": ["attrito", {"tinta": Color(0.92, 0.88, 0.80)}, {"tinta": Color(0.52, 0.48, 0.43), "ruvido_min": 0.42, "ruvido_max": 0.85, "polvere": 0.30, "polvere_colore": Color(0.13, 0.115, 0.10)}, {"consumato": {"calore": 0.4}}],
+		"lamiera": ["fosfatato", {"tinta": Color(0.44, 0.44, 0.46)}, V_FRIZIONE],
+		"molle": ["vernice", {"tinta": Color(0.12, 0.22, 0.46), "ruvido_min": 0.25}, {"tinta": Color(0.12, 0.19, 0.36), "ruvido_max": 0.75, "polvere": 0.45, "polvere_colore": Color(0.13, 0.115, 0.10), "ruggine": 0.2}],
+		"mozzo": ["cementato", {}, {"ruggine": 0.30, "ruggine_viva": 0.35, "polvere": 0.35, "sporco_angoli": 0.6}]},
+	"spingidisco": {
+		"coperchio": ["fosfatato", {"tinta": Color(0.38, 0.38, 0.40)}, V_FRIZIONE],
+		"fulcro": ["acciaio", {}, V_FRIZIONE],
+		"piatto": ["tornito", {"tinta": Color(0.66, 0.66, 0.67), "tornitura": 0.7}, {"tinta": Color(0.62, 0.61, 0.60), "tornitura": 0.5, "ruvido_min": 0.28, "ruvido_max": 0.46, "calore": 0.35, "polvere": 0.18}],
+		"diaframma": ["acciaio", {"tinta": Color(0.44, 0.45, 0.49), "ruvido_min": 0.22}, {"tinta": Color(0.42, 0.42, 0.44), "polvere": 0.35, "polvere_colore": Color(0.13, 0.115, 0.10), "ruggine": 0.25, "ruggine_viva": 0.3}]},
+	"vite_spingidisco": {"zinco": ["fosfatato", {}, V_FRIZIONE]},
+	"reggispinta": {"anello": ["cromo", {}, {"ruvido_max": 0.40, "grasso": 0.35, "polvere": 0.25}], "guida": ["plastica", {}, {"polvere": 0.45, "grasso": 0.40}]},
+	"forcella_frizione": {"albero": ["zincato", {}, V_VITE_MOTORE], "forcella": ["forgiato", {}, V_FRIZIONE, {"secca": {"ruggine": 0.55}}]},
+	# Involucro
+	"campana_cambio": {"alluminio": ["alluminio", {}, V_GETTO, {"unta": {"grasso": 0.55}}], "lavorato": ["lavorato", {}, V_PIANO]},
+	"scatola_cambio": {"alluminio": ["alluminio", {}, V_GETTO, {"crepata": {"grasso": 0.42}}], "lavorato": ["lavorato", {}, V_PIANO]},
+	"coperchio_quinta": {"lamiera": ["vernice", SATINATA, V_VERNICE]},
+	"supporto_cambio": {"alluminio": ["alluminio", {}, V_GETTO], "gomma": ["gomma", {}, V_GOMMA], "staffa": ["vernice", SATINATA, V_VERNICE]},
+	"tappo_cambio": VITE_MOTORE,
+	"tappo_scatto": VITE_MOTORE,
+	"vite_cambio": VITE_MOTORE,
+	"vite_campana": VITE_MOTORE,
+	"vite_coperchio_quinta": VITE_MOTORE,
+	"vite_staffa_cavi": VITE_MOTORE,
+	"vite_supporto_cambio": VITE_MOTORE,
+	"vite_corona": VITE_CAMBIO,
+	"vite_telaio_forcelle": VITE_CAMBIO,
+	"dado_quinta": VITE_CAMBIO,
+	"paraolio_primario": {"gomma": ["gomma", {"tinta": Color(0.95, 0.42, 0.24)}, {"tinta": Color(0.55, 0.28, 0.18), "olio": 0.6}, {"perde": {"grasso": 0.45}}]},
+	"paraolio_semiasse": {"gomma": ["gomma", {"tinta": Color(0.95, 0.42, 0.24)}, {"tinta": Color(0.55, 0.28, 0.18), "olio": 0.6}, {"perde": {"grasso": 0.45}}]},
+	"sensore_velocita": {"ottone": ["ottone", {}, {"tinta": Color(0.66, 0.50, 0.28), "polvere": 0.45, "sporco_angoli": 0.7}, {"perde": {"grasso": 0.55}}], "punta": ["acciaio", {}, V_CAMBIO], "plastica": ["plastica", {}, V_PLASTICA]},
+	# Alberi, ingranaggi, sincronizzatori
+	"albero_primario": DENTI,
+	"albero_secondario": {"acciaio": ["cementato", {}, V_CAMBIO], "piste": ["acciaio", {}, {"tinta": Color(0.62, 0.58, 0.54), "ruvido_min": 0.35, "ruvido_max": 0.75, "rilievo": 1.6, "calore": 0.35, "olio": 0.3}]},
+	"ingranaggio_prima": DENTI,
+	"ingranaggio_seconda": DENTI,
+	"ingranaggio_terza": DENTI,
+	"ingranaggio_quarta": DENTI,
+	"ingranaggio_quinta": DENTI,
+	"ingranaggio_retro": DENTI,
+	"conduttore_quinta": DENTI,
+	"corona_differenziale": DENTI,
+	"planetario": DENTI,
+	"satellite": DENTI,
+	"manicotto_12": DENTI,
+	"manicotto_sincronizzatore": DENTI,
+	"mozzo_12": DENTI,
+	"mozzo_34": DENTI,
+	"mozzo_5": DENTI,
+	"anello_sincronizzatore": {"ottone": ["ottone", {}, {"tinta": Color(0.74, 0.62, 0.40), "olio": 0.6}, {"consumato": {"ruvido_min": 0.10, "ruvido_max": 0.32}}]},
+	"cuscinetto_primario": CUSCINETTO,
+	"cuscinetto_secondario": CUSCINETTO,
+	"cuscinetto_differenziale": CUSCINETTO,
+	"scatola_differenziale": {"ghisa": ["ghisa", {"tinta": Color(0.42, 0.42, 0.43)}, {"tinta": Color(0.40, 0.40, 0.40), "olio": 0.75}], "lavorato": ["lavorato", {}, {"olio": 0.55}]},
+	"perno_satelliti": {"acciaio": ["acciaio", {"ruvido_max": 0.24}, {"olio": 0.55}], "segni": ["acciaio", {}, {"tinta": Color(0.60, 0.55, 0.50), "ruvido_min": 0.35, "ruvido_max": 0.75, "rilievo": 1.6, "calore": 0.45}]},
+	"perno_retro": {"acciaio": ["acciaio", {"ruvido_max": 0.24}, {"olio": 0.55}]},
+	"anello_semiasse": {"acciaio": ["fosfatato", {}, {"olio": 0.5}]},
+	# Forcelle e selezione
+	"forcella_12": FORGIATO_CAMBIO,
+	"forcella_34": FORGIATO_CAMBIO,
+	"leva_retro": FORGIATO_CAMBIO,
+	"telaio_forcelle": FORGIATO_CAMBIO,
+	"forcella_5": {"acciaio": ["forgiato", {}, V_CAMBIO], "spina": ["acciaio", {}, V_CAMBIO]},
+	"asta_5r": {"acciaio": ["acciaio", {}, V_CAMBIO]},
+	"sfera_scatto": {"acciaio": ["cromo", {}, {"olio": 0.5}]},
+	"molla_scatto": {"acciaio": ["acciaio", {"tinta": Color(0.50, 0.50, 0.53)}, V_CAMBIO]},
+	"albero_comando": {
+		"acciaio": ["acciaio", {}, V_CAMBIO], "collare": ["lavorato", {}, V_VITE_MOTORE],
+		"leve": ["zincato", {}, V_VITE_MOTORE], "perni": ["acciaio", {}, {"ruggine": 0.35, "ruggine_viva": 0.35, "polvere": 0.35, "grasso": 0.30}]},
+	"rinvio_selezione": {"leva": ["zincato", {}, V_VITE_MOTORE, {"duro": {"ruggine": 0.60}}], "perno": ["acciaio", {}, {"ruggine": 0.40, "ruggine_viva": 0.35, "polvere": 0.35, "grasso": 0.30}]},
+	"staffa_cavi": VITE_MOTORE,
+	# Comandi
+	"pedale_frizione": {
+		"braccio": ["vernice", SATINATA, V_DENTRO], "gomma": ["gomma", {}, {"ruvido_min": 0.25, "ruvido_max": 0.6, "polvere": 0.55, "sporco_angoli": 0.8}],
+		"supporto": ["zincato", {}, V_DENTRO], "perno": ["acciaio", {}, V_DENTRO]},
+	"cavo_frizione": {
+		"guaina": ["plastica", {}, V_PLASTICA], "gommino": ["gomma", {}, V_GOMMA], "fune_pedale": ["acciaio", {}, V_ACCIAIO], "tirante": ["zincato", {}, V_VITE_MOTORE],
+		"capo_cambio": ["plastica", {}, V_PLASTICA], "capo_pedale": ["zincato", {}, V_DENTRO]},
+	"cavo_innesto": {
+		"guaina": ["plastica", {}, V_PLASTICA], "gommino": ["gomma", {}, V_GOMMA],
+		"capo_cambio": ["plastica", {}, V_PLASTICA], "terminale_cambio": ["plastica", {"tinta": Color(0.62, 0.60, 0.52)}, {"tinta": Color(0.54, 0.50, 0.41), "polvere": 0.45, "sporco_angoli": 0.7}], "stelo_cambio": ["acciaio", {}, V_VITE_MOTORE],
+		"capo_leva": ["plastica", {}, V_DENTRO], "terminale_leva": ["plastica", {"tinta": Color(0.62, 0.60, 0.52)}, {"tinta": Color(0.56, 0.53, 0.45), "polvere": 0.25, "sporco_angoli": 0.4}], "stelo_leva": ["acciaio", {}, V_DENTRO]},
+	"cavo_selezione": {
+		"guaina": ["plastica", {}, V_PLASTICA], "gommino": ["gomma", {}, V_GOMMA],
+		"capo_cambio": ["plastica", {}, V_PLASTICA], "terminale_cambio": ["plastica", {"tinta": Color(0.09, 0.13, 0.30)}, {"tinta": Color(0.09, 0.12, 0.25), "polvere": 0.45, "sporco_angoli": 0.7}], "stelo_cambio": ["acciaio", {}, V_VITE_MOTORE],
+		"capo_leva": ["plastica", {}, V_DENTRO], "terminale_leva": ["plastica", {"tinta": Color(0.09, 0.13, 0.30)}, {"tinta": Color(0.09, 0.12, 0.25), "polvere": 0.25, "sporco_angoli": 0.4}], "stelo_leva": ["acciaio", {}, V_DENTRO]},
+	"registro_frizione": {"bussola": ["plastica", {}, V_PLASTICA], "dado": ["zincato", {}, V_VITE_MOTORE]},
+	"molletta_cavo": {"acciaio": ["acciaio", {}, V_VITE_MOTORE]},
+	"leva_cambio": {
+		"leva": ["zincato", {"tinta": Color(0.84, 0.84, 0.85)}, V_DENTRO], "squadretta": ["zincato", {}, V_DENTRO], "perno": ["acciaio", {}, V_DENTRO], "telaio": ["plastica", {}, V_DENTRO],
+		"pomello": ["plastica", {"passo_mm": 34.0, "rilievo": 1.0, "ruvido_min": 0.42, "ruvido_max": 0.72}, {"passo_mm": 34.0, "rilievo": 0.4, "ruvido_min": 0.16, "ruvido_max": 0.42, "sporco_angoli": 0.35}]},
 }
 ## Inizio delle varianti che NON contano come pezzo vecchio. Il cerchio storto ha solo un difetto di forma.
-const FRESCHE := ["nuov", "buon", "san", "storto", "destro", "sinistro", "carica", "attrezzo"]
+const FRESCHE := ["nuov", "buon", "san", "storto", "destro", "sinistro", "carica", "attrezzo", "tappo", "sensore"]
 ## Viste con piu' pezzi rifatte per intero: usano l'officina. "usurati" li' invecchia tutto.
-const VISTE := ["montati", "banco", "posteriore", "sospensione_post", "sterzo", "impianto_freni", "motore"]
+const VISTE := ["montati", "banco", "posteriore", "sospensione_post", "sterzo", "impianto_freni", "motore", "cambio", "comandi"]
 
 ## Mesh che portano con se' punto e normale di partenza: vedi a_riposo.
 const FORMATO_RIPOSO := (Mesh.ARRAY_CUSTOM_RGB_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT) | (Mesh.ARRAY_CUSTOM_RGB_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM1_SHIFT)

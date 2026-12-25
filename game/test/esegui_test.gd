@@ -382,7 +382,8 @@ func _prova_materiali(visore: Node) -> void:
 		vestito = _mesh(visore.contenuto.corpo).get_surface_override_material(0)
 		verifica(vestito.get_shader_parameter("ruggine") > 0.5, "il disco usurato e' arrugginito")
 		_prova_motore_realistico(visore)
-		_premi_vista(visore, "spingidisco")
+		_prova_cambio_realistico(visore)
+		_premi_vista(visore, "radiatore")
 		verifica(not visore.officina.visible and visore.get_node("Luce").visible, "gli altri gruppi tengono la luce di prima")
 	visore.officina.leggera = false
 	var alti := []
@@ -421,6 +422,32 @@ func _prova_motore_realistico(visore: Node) -> void:
 	verifica((cinghia.get_surface_override_material(0) as ShaderMaterial).get_shader_parameter("riposo"), "cinghia vestita anche mentre gira")
 	m.estratto = 1.0
 	verifica(visore._suolo() < -1.1, "motore fuori: il pavimento e' piu' in basso")
+
+
+## Cambio e comandi: scatola di vetro e ritorno, diaframma che si piega con la sua grana, guaine colorate, ponte che si alza.
+func _prova_cambio_realistico(visore: Node) -> void:
+	_premi_vista(visore, "cambio")
+	visore.mostra("usurati")
+	var c: Cambio = visore.contenuto
+	var scatola := _mesh(c.pezzi["scatola_cambio"])
+	var prima := scatola.get_surface_override_material(0)
+	c.spaccato = 1.0
+	verifica((scatola.get_surface_override_material(0) as ShaderMaterial).shader.resource_path.ends_with("velo.gdshader"), "in trasparenza la scatola del cambio e' vetro")
+	verifica(_nudi(c).is_empty(), "cambio in trasparenza: niente materiali vecchi %s" % [_nudi(c)])
+	c.pedale = 1.0
+	var d: MeshInstance3D = c.pezzi["spingidisco diaframma"]
+	verifica(d.mesh.has_meta("riposo") and (d.get_surface_override_material(0) as ShaderMaterial).get_shader_parameter("riposo"), "il diaframma si piega con la sua grana")
+	c.pedale = 0.0
+	c.spaccato = 0.0
+	verifica(scatola.get_surface_override_material(0) == prima, "richiusa, la scatola riprende il suo materiale")
+	var basso: float = visore._suolo()
+	c.set("semiassi_tolte", 1.0)
+	verifica(visore._suolo() < basso - 0.5, "il ponte si alza prima di calare il cambio")
+	_premi_vista(visore, "comandi")
+	for id in Comandi.TINTE:
+		var g: MeshInstance3D = visore.contenuto.pezzi[id + " guaina"]
+		verifica(g.material_override == null and (g.get_surface_override_material(0) as ShaderMaterial).get_shader_parameter("tinta") == Comandi.TINTE[id], "guaina colorata, plastica vera: %s" % id)
+	verifica(visore.contenuto.cambio.pezzi.has("scatola_cambio"), "nei comandi c'e' il cambio")
 
 
 ## Pezzi rimasti coi materiali vecchi in una vista rifatta.

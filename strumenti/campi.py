@@ -45,7 +45,7 @@ def misure(percorso):
 
 
 # Tubi lunghi e sottili: un volume che li contiene sarebbe troppo grosso. Restano senza sporco negli angoli.
-SENZA = {"tubi_freno", "cavo_freno_mano"}
+SENZA = {"tubi_freno", "cavo_freno_mano", "cavo_frizione", "cavo_innesto", "cavo_selezione"}
 
 IMPORT = """[remap]
 
