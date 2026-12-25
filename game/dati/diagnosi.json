@@ -120,7 +120,9 @@
   {"id": "acqua_portellone", "area": "Portellone", "nome": "Foglio di carta e canna dell'acqua", "minuti": 10, "come": "Chiudi un foglio nel portellone e tira, un pezzo alla volta per tutto il giro. Poi acqua piano, dal basso verso l'alto, con un altro dentro con la torcia.", "sano": "Il foglio resta preso ovunque, dentro è asciutto"},
   {"id": "luci_interne", "area": "Elettrico", "nome": "Apri una porta alla volta", "minuti": 4, "come": "Lente al centro. Apri e chiudi le quattro porte e il portellone, UNA alla volta, e guarda la luce. Poi tutto chiuso, e prova la lente nelle altre due posizioni. In MAR guarda la spia delle porte.", "buono": "Ogni porta accende, tutto chiuso si spegne"},
   {"id": "presa_corrente", "area": "Elettrico", "nome": "Prova la presa accendisigari", "minuti": 3, "come": "Chiave in MAR e posizioni accese. Tester: rosso sul contatto in fondo, nero sul bordo, SENZA toccarli insieme. Poi premi il pomello e conta: deve scattare fuori da solo.", "buono": "Tensione presente, il pomello scalda e scatta fuori, anello acceso"},
-  {"id": "tappeto", "area": "Prime cose", "nome": "Alza il tappeto", "minuti": 5, "come": "Un angolo per volta, davanti e dietro. Premi la mano SOTTO, sul feltro: sopra può essere asciutto. Guarda il colore, tocca, annusa. Poi torcia sulla lamiera.", "sano": "Asciutto, lamiera pulita"}
+  {"id": "tappeto", "area": "Prime cose", "nome": "Alza il tappeto", "minuti": 5, "come": "Un angolo per volta, davanti e dietro. Premi la mano SOTTO, sul feltro: sopra può essere asciutto. Guarda il colore, tocca, annusa. Poi torcia sulla lamiera.", "sano": "Asciutto, lamiera pulita"},
+  {"id": "cinture", "area": "Prime cose", "nome": "Prova le quattro cinture", "minuti": 4, "come": "Una alla volta: tira fuori TUTTO il nastro e guarda i bordi, lascialo rientrare, dai uno strappo, aggancia, tira forte, sgancia. La revisione fa lo stesso.", "sano": "Bordi intatti, si bloccano, agganciano e rientrano"},
+  {"id": "plastiche", "area": "Prime cose", "nome": "Premi le plastiche in marcia", "minuti": 10, "come": "Guida un altro, su strada rotta. Tu premi una plastica alla volta: montanti, finestrini dietro, mensola, soglie. Quando il rumore smette, hai la mano sul pezzo.", "sano": "Premendo non cambia niente"}
 ],
 "sospetti": {
   "batteria": {"area": "Elettrico", "pezzo": "batteria", "variante": "scarica"},
@@ -253,7 +255,11 @@
   "pianale": {"area": "Prime cose", "pezzo": "pianale", "variante": "marcio", "nome": "Pianale bucato"},
   "presa_accendisigari": {"area": "Elettrico", "pezzo": "presa_accendisigari", "variante": "in_corto"},
   "accendisigari": {"area": "Elettrico", "pezzo": "accendisigari", "variante": "bruciato"},
-  "luce_presa": {"area": "Elettrico", "pezzo": "presa_accendisigari", "variante": "spenta", "nome": "Luce della presa accendisigari"}
+  "luce_presa": {"area": "Elettrico", "pezzo": "presa_accendisigari", "variante": "spenta", "nome": "Luce della presa accendisigari"},
+  "cintura_post": {"area": "Prime cose", "pezzo": "cintura_post", "variante": "sfilacciata"},
+  "fibbia_post": {"area": "Prime cose", "pezzo": "fibbia_post", "variante": "bloccata"},
+  "rivestimento_quarto": {"area": "Prime cose", "pezzo": "rivestimento_quarto", "variante": "rotto", "nome": "Appoggio della mensola"},
+  "rivestimento_montante_ant": {"area": "Prime cose", "pezzo": "rivestimento_montante_ant", "variante": "rotto", "nome": "Clip del montante anteriore"}
 },
 "guasti": [
   {"id": "batteria_scarica", "circuito": "batteria_scarica", "colpevole": "batteria", "chiave": ["batteria_riposo", "batteria_avvio"], "esclude": []},
@@ -375,6 +381,10 @@
   {"id": "pianale_bucato", "colpevole": "pianale", "sintomo": "Odore di muffa. Dopo le pozzanghere il tappeto è bagnato, anche se non piove.", "spiegazione": "Pianale bucato dalla ruggine vicino al sottoporta: l'acqua la buttano su le ruote. Sotto il parabrezza è asciutto e il livello è giusto. È struttura: lo salda il carrozziere, e così alla revisione non passa.", "chiave": ["tappeto"], "esclude": ["livello", "tenuta_acqua"], "esiti": {"tappeto": "Bagnato in basso, lungo il sottoporta. La lamiera è ruggine e si buca col dito"}},
   {"id": "presa_in_corto", "circuito": "presa_in_corto", "colpevole": "presa_accendisigari", "chiave": ["presa_corrente", "fusibili"], "esclude": ["giro_servizi", "rele"]},
   {"id": "accendisigari_rotto", "circuito": "accendisigari_rotto", "colpevole": "accendisigari", "chiave": ["presa_corrente"], "esclude": ["fusibili"]},
-  {"id": "luce_presa", "circuito": "luce_presa", "colpevole": "luce_presa", "chiave": ["presa_corrente"], "esclude": ["fusibili", "giro_luci"]}
+  {"id": "luce_presa", "circuito": "luce_presa", "colpevole": "luce_presa", "chiave": ["presa_corrente"], "esclude": ["fusibili", "giro_luci"]},
+  {"id": "cintura_dietro", "colpevole": "cintura_post", "sintomo": "Il revisore mi ha respinto l'auto per una cintura dietro, ma si aggancia benissimo.", "spiegazione": "Nastro tagliato sul bordo, nel tratto che di solito resta avvolto: si vede solo tirandolo fuori tutto. In un urto si strappa da lì. Si cambia la cintura intera, con le sue viti alla coppia del manuale: 40 Nm l'arrotolatore, 20 l'attacco basso.", "chiave": ["cinture"], "esclude": ["plastiche"], "esiti": {"cinture": "Dietro a destra il bordo è tagliato, nell'ultimo tratto del nastro"}},
+  {"id": "fibbia_dietro", "colpevole": "fibbia_post", "sintomo": "Dietro la cintura non resta agganciata: scatta e poi si apre da sola.", "spiegazione": "Fibbia sporca o rotta dentro. Prima si soffia e si prova con spray al silicone; se la linguetta esce ancora tirando, si cambia. Una vite M10 a 40 Nm sotto la seduta. Il nastro è buono, la cintura resta.", "chiave": ["cinture"], "esclude": ["plastiche"], "esiti": {"cinture": "Dietro a destra la linguetta esce tirando"}},
+  {"id": "mensola_batte", "colpevole": "rivestimento_quarto", "sintomo": "Sulle buche batte qualcosa dietro, a sinistra. Ho già fatto cambiare gli ammortizzatori.", "spiegazione": "Appoggio della mensola spezzato: a ogni buca lei cade e batte. Le luci attorno al portellone sono uguali e gli ammortizzatori dietro sono buoni. Prima di smontare le sospensioni si toglie la mensola e si rifà la strada: se il rumore sparisce hai finito.", "chiave": ["plastiche"], "esclude": ["luce_portellone", "molle_portellone"], "esiti": {"plastiche": "Tenendo su la mensola a sinistra il rumore sparisce", "strada": "Colpi secchi da dietro sulle buche piccole"}},
+  {"id": "montante_vibra", "colpevole": "rivestimento_montante_ant", "sintomo": "Vicino all'orecchio sinistro cigola e ronza, soprattutto col freddo.", "spiegazione": "Clip del rivestimento del montante spezzate, di solito dopo un lavoro fatto in fretta sull'autoradio o sull'antenna. Il plexiglas del quadro e lo specchio non c'entrano: premendo il montante smette. Clip nuove, pochi euro.", "chiave": ["plastiche"], "esclude": ["acqua_portellone"], "esiti": {"plastiche": "Premendo il montante sinistro il ronzio smette"}}
 ]
 }

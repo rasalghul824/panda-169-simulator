@@ -1,0 +1,61 @@
+{
+  "id": "tappeto_bagagliaio",
+  "nome": "Tappeto del bagagliaio",
+  "gruppo": "interni",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "feltro",
+    "densita_kg_m3": 350
+  },
+  "quote": {
+    "spessore": {
+      "valore": 5.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "asciutto": {
+      "etichetta": "Asciutto",
+      "modello": "res://modelli/tappeto_bagagliaio_asciutto.glb"
+    },
+    "bagnato": {
+      "etichetta": "Bagnato",
+      "modello": "res://modelli/tappeto_bagagliaio_bagnato.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Alzalo e guarda sotto.",
+    "azione": "Ispeziona",
+    "asciutto": {
+      "esito": 0,
+      "testo": "Solo appoggiato. È il primo pezzo da togliere per qualsiasi lavoro dietro"
+    },
+    "bagnato": {
+      "esito": 1,
+      "testo": "Acqua: portellone, fanale o passacavo. Asciuga FUORI dall'auto e fai la prova del foglio di carta"
+    }
+  },
+  "mostra": [
+    [
+      "Spessore",
+      "spessore"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "smontaggio": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753196"
+  }
+}

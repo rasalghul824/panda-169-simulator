@@ -123,8 +123,8 @@ def test_sedili(auto, a):
 
 @pytest.mark.parametrize("a", (0.1, 0.4, 0.7, 1.0))
 def test_schienale(auto, a):
-    assert libero(auto, ("sedile_post", "poggiatesta dietro"), ribaltato=a, sedili=-1.0) == {}
-    assert libero(auto, ("sedile_ant", "guida", "poggiatesta", "sedile_post", "vite_sedile d", "mobiletto"), ribaltato=a) == {}, "coi sedili gia' tolti, come nel gioco"
+    assert libero(auto, ("sedile_post", "poggiatesta dietro", "fibbia_post", "vite_cintura_post fibbia"), ribaltato=a, sedili=-1.0) == {}
+    assert libero(auto, ("sedile_ant", "guida", "poggiatesta", "sedile_post", "vite_sedile d", "mobiletto", "fibbia_post", "vite_cintura_post fibbia"), ribaltato=a) == {}, "coi sedili gia' tolti, come nel gioco"
 
 
 # Vite, dove si avvita, che cosa stringe.
@@ -137,7 +137,9 @@ VITI = [("vite_cerniera_porta scocca ant", "carrozzeria ossatura_parafango", "ce
         ("vite_scontrino ant", "fiancata", "scontrino_porta ant"), ("vite_scontrino post", "fiancata", "scontrino_porta post"),
         ("vite_serratura_porta ant", "serratura_porta ant", "porta_ant"), ("vite_serratura_porta post", "serratura_porta post", "porta_post"),
         ("vite_paraurti_post sopra", "pannello_coda", "paraurti_post"), ("vite_paraurti_post sotto", "pannello_coda", "paraurti_post"), ("vite_paraurti_post lato", "paraurti_post", "pannello_coda"),
-        ("vite_sedile davanti", "scocca pianale", "guida_sedile"), ("vite_sedile dietro", "scocca pianale", "guida_sedile"), ("vite_sedile cintura", "fiancata", "cintura_ant"), ("vite_cintura", "fiancata", "cintura_ant")]
+        ("vite_sedile davanti", "scocca pianale", "guida_sedile"), ("vite_sedile dietro", "scocca pianale", "guida_sedile"), ("vite_sedile cintura destro", "fiancata", "cintura_ant"), ("vite_sedile cintura sinistro", "fiancata", "cintura_ant"), ("vite_cintura destro", "fiancata", "cintura_ant"), ("vite_cintura sinistro", "fiancata", "cintura_ant"),
+        ("vite_cintura_post arrotolatore", "fiancata", "cintura_post"), ("vite_cintura_post fibbia", "scocca pianale", "fibbia_post"), ("vite_sedile cintura_post", "fiancata", "cintura_post"), ("vite_rivestimento maniglia", "fiancata", "maniglia_tetto"),
+        ("vite_rivestimento aletta", "tetto", "aletta_parasole"), ("vite_rivestimento pannello", "fiancata", "pannello_laterale_post"), ("vite_rivestimento montante", "fiancata", "rivestimento_montante_inf"), ("vite_rivestimento soglia", "sottoporta", "soglia"), ("vite_rivestimento raccordo", "sottoporta", "raccordo_soglia")]
 
 
 @pytest.mark.parametrize("vite,femmina,stretto", VITI)
@@ -261,15 +263,32 @@ def test_smontaggio():
     esce(["mensola"], [(0, 0, d) for d in (5, 60, 420)])
     esce(["plafoniera_ant", "lampada_c5w plafoniera"], [(d, 0, 0) for d in (2, 20, 190)])
     esce(["plafoniera_bagagliaio", "lampada_w5w bagagliaio"], [(0, d, 0) for d in (2, 20, 190)])
+    esce(["specchietto_int attacco", "specchietto_int corpo", "specchietto_int specchio"], [(-6, 0, 8), (-24, 0, 33), (-10, 0, 70)])       # in su lungo il vetro, poi indietro
+    esce(["vite_rivestimento aletta"], [(d, 0, 0) for d in (27, 60)])
+    esce(["aletta_parasole"], [(d, 0, 0) for d in (2, 20, 160)])
+    m = {k: x for k, x in m.items() if not k.startswith("vite_rivestimento")}
+    for n, s in (("ant destra", -1), ("post destra", -1), ("post sinistra", 1)):
+        esce([f"maniglia_tetto {n}"], [(0, s * d, 0) for d in (2, 20, 120)])
+    for l, s in (("destro", -1), ("sinistro", 1)):
+        esce([f"rivestimento_montante_ant {l}"], [(0, s * d, d * 90 / 240) for d in (2, 20, 120)])
     esce(["cielo"], [(3, 0, 0), (40, 0, 0), (40, 0, 60), (70, 0, 300), (110, 0, 700)])
     m = {k: x for k, x in m.items() if not k.startswith(("tetto", "vite_sedile davanti", "vite_sedile dietro"))}     # il sedile sull'auto esce dalla porta: nel gioco il tetto non c'e'
     for l, s in (("destro", -1), ("sinistro", 1)):
         esce([f"sedile_ant {l}", f"guida_sedile {l}", f"poggiatesta davanti {l}"], [(-d, s * d / 10, 0) for d in (3, 40, 200, 620)])
     esce(["poggiatesta dietro"], [(-d, 0, 0) for d in (3, 40, 320)])
     esce(["sedile_post"], [(-3, 0, 0), (-30, 0, -30), (-120, 0, -120), (-420, 0, -200)])
+    m = {k: x for k, x in m.items() if not k.startswith(("vite_cintura_post", "vite_sedile cintura_post"))}
+    esce(["fibbia_post"], [(-d, 0, 0) for d in (2, 20, 360)])
+    esce(["tappeto_bagagliaio"], [(-d, 0, 0) for d in (2, 20, 60)])
     esce(["accendisigari", "presa_accendisigari", "mostrina_tunnel"], [(-d, 0, 0) for d in (2, 20, 480)])
     esce(["mobiletto"], [(-d, 0, 0) for d in (3, 40, 320)])
     m = {k: x for k, x in m.items() if not k.startswith(("vite_cintura", "vite_sedile cintura", "vite_paraurti", "vite_cerniera_porta porta"))}
+    m = {k: x for k, x in m.items() if not (k.startswith("cintura") and k.endswith("nastro")) and not k.startswith("schienale_post")}      # il nastro e' morbido: si scosta con la mano
+    for l, s in (("destro", -1), ("sinistro", 1)):
+        esce([f"raccordo_soglia {l}"], [(-8, 0, 0), (-18, 0, 0), (-18, s * 20, 0), (-18, s * 200, 0)])       # prima su: il piede sta sotto il bordo del tappeto
+        esce([f"soglia {l}"], [(-d, 0, 0) for d in (2, 20, 200)])
+        for i in ("rivestimento_montante_inf", "pannello_laterale_post", "rivestimento_quarto", "rivestimento_bagagliaio", "cintura_post", "rivestimento_montante_sup"):
+            esce([f"{i} {l}"], [(0, s * d, 0) for d in (2, 20, 200)])
     esce(["cintura_ant destro"], [(-d / 8, -d, 0) for d in (2, 20, 200)])
     esce(["cintura_ant sinistro"], [(-d / 8, d, 0) for d in (2, 20, 200)])
     esce(["tappeto"], [(-d, 0, 0) for d in (2, 20, 460)])
@@ -434,3 +453,47 @@ def test_presa_accendisigari(fermo, auto):
     corto = B.mesh("presa_accendisigari", 1)
     m = B.corpi("presa_accendisigari", 1)
     assert set(corto) - set(B.mesh("presa_accendisigari")) == {"moneta"} and m["moneta"].min_gap(m["bicchiere"], 5) < 0.3 and m["moneta"].min_gap(m["contatto"], 5) < 0.3
+
+
+# --- Rivestimenti, cinture dietro, soglie, alette, maniglie, specchietto ----------------------------------------------
+def test_cinture_dietro(fermo):
+    """Il nastro esce dalla fessura, passa davanti ai rivestimenti e arriva all'attacco; la fibbia sbuca tra seduta e schienale."""
+    for l in ("destro", "sinistro"):
+        n, q = fermo[f"cintura_post {l} nastro"], fermo[f"rivestimento_quarto {l} plastica"]
+        assert n.min_gap(fermo[f"cintura_post {l} arrotolatore"], 5) < 1.0 and n.min_gap(fermo[f"cintura_post {l} attacco"], 5) < 1.0
+        s = 1 if l == "destro" else -1
+        assert tocca(n, q, 0, 0, 12) > 1 and tocca(n, q, 0, 0, -12) > 1 and tocca(n, q, 16, 0, 0) > 1, "la fessura gli sta attorno"
+        fuori = [k for k in (f"pannello_laterale_post {l} plastica", f"rivestimento_bagagliaio {l} feltro") if tocca(n, fermo[k], 0, 60 * s, 0) > 5]
+        assert len(fuori) == 2, "corre dalla parte dell'abitacolo"
+        t, c, d = (fermo[k].bounding_box() for k in (f"fibbia_post {l} tasto", "sedile_post tessuto", "schienale_post tessuto"))
+        assert -t[0] > -c[0] + 40, "il pulsante sta sopra la seduta"
+        assert B.mesh("cintura_post")["nastro"].volume > B.mesh("cintura_post", 1)["nastro"].volume
+
+
+def test_specchietto(fermo, auto):
+    """La piastrina e' contro il vetro; l'attacco la abbraccia ed esce solo verso l'alto."""
+    p, a, v = fermo["specchietto_int piastrina"], fermo["specchietto_int attacco"], fermo["parabrezza vetro"]
+    assert p.min_gap(v, 5) < 0.5
+    assert tocca(a, p, 0, 2, 0) > 5 and tocca(a, p, 0, -2, 0) > 5 and tocca(a, p, 1.5 * 0.807, 0, 1.5 * 0.59) > 5, "di lato e in fuori non esce"
+    s = B.mesh("specchietto_int")["specchio"]
+    assert s.extents[1] == pytest.approx(B.Q["specchietto_int"]["larghezza"], abs=10)
+
+
+def test_maniglie_e_alette(fermo):
+    for n in ("ant destra", "post destra", "post sinistra"):
+        assert fermo[f"maniglia_tetto {n} plastica"].min_gap(fermo[f"fiancata {'destro' if 'destra' in n else 'sinistro'} carrozzeria"], 9) < 2.5, n
+    m = B.mesh("aletta_parasole")["tavoletta"]
+    assert m.extents[1] == pytest.approx(B.Q["aletta_parasole"]["larghezza"], abs=0.5) and m.extents[2] == pytest.approx(B.Q["aletta_parasole"]["altezza"], abs=0.5)
+    for l in ("destro", "sinistro"):
+        assert fermo[f"aletta_parasole {l} tavoletta"].min_gap(fermo["cielo_tetto tessuto"], 20) < 14, "ripiegata contro il cielo"
+
+
+def test_rivestimenti_coprono(fermo, auto):
+    """L'arrotolatore davanti e quello dietro non si vedono dall'abitacolo; la mensola ha il suo appoggio; i fili stanno dietro la plastica."""
+    for l, s in (("destro", 1), ("sinistro", -1)):
+        for arr, riv in ((f"cintura_ant {l} arrotolatore", f"rivestimento_montante_inf {l} plastica"), (f"cintura_post {l} arrotolatore", f"rivestimento_quarto {l} plastica")):
+            b, c = fermo[arr].bounding_box(), fermo[riv].bounding_box()
+            assert c[0] < b[0] and b[3] < c[3] and c[2] < b[2] and b[5] < c[5] and (c[1] < b[1] if s > 0 else c[4] > b[4]), (arr, riv)
+        assert tocca(fermo["mensola_bagagli feltro"], fermo[f"rivestimento_quarto {l} plastica"], 3, 0, 0) > 50, "la mensola appoggia"
+    g = fermo["rivestimento_montante_ant sinistro plastica"].hull()
+    assert sum((g ^ x).volume() for k, x in auto.items() if k.startswith("cablaggio_porte tratto")) > 1000, "il filo della plafoniera"
