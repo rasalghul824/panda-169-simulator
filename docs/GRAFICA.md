@@ -10,10 +10,10 @@ Stato: stile approvato dall'utente. Dal 25 dicembre 2026 si estende a tutti i pe
 | 2 | Freno e assale posteriori | 28 | Freno dietro, Assale dietro | quasi niente: stessi materiali | **Fatto** |
 | 3 | Sterzo, impianto freni, freno a mano | 24 | Sterzo, Freni | pelle e gomma del volante, liquido, plastica trasparente | **Fatto** |
 | 4 | Motore | 65 | Motore | olio, incrostazioni, ceramica, rame; cilindri in trasparenza | **Fatto** |
-| 5 | Frizione, cambio e comandi | 65 | Cambio, Comandi | denti temprati, bronzo, velo d'olio | Da fare |
-| 6 | Raffreddamento, aria e riscaldamento | 42 | Raffredd., Aria | alette, plastica nera goffrata, carta, liquido | Da fare |
+| 5 | Frizione, cambio e comandi | 65 | Cambio, Comandi | denti temprati, bronzo, velo d'olio | **Fatto** |
+| 6 | Raffreddamento, aria e riscaldamento | 42 | Raffredd., Aria | alette, plastica nera goffrata, carta, liquido | **Fatto** |
 | 7 | Benzina e scarico | 30 | Benzina, Scarico | ruggine a caldo, lamiera alluminata, benzina | Da fare |
-| 8 | Impianto elettrico | 46 | Elettrico | plastica colorata, rame, vetro dei fari, guaine | Da fare |
+| 8 | Impianto elettrico | 46 | Elettrico | plastica colorata, rame, vetro dei fari, guaine | **Fatto** |
 | 9 | Scocca e cellula | 18 | Scocca, Cellula | vernice dell'auto, sigillante, antirombo | Da fare |
 | 10 | Carrozzeria, porte e vetri | 68 | Carrozz., Porte, Portell. | vernice metallizzata, vetro, specchio. Prima servono le foto dell'auto | Da fare |
 | 11 | Plancia e interni | 30 | Plancia, Interni | plastica goffrata, tessuto, feltro | Da fare |
@@ -26,6 +26,9 @@ Elenco dei pezzi che mancano: `python3 strumenti/grafica_mancante.py 2`.
 ![Gruppo 2](img/realistica_gruppo2.jpg)
 ![Gruppo 3](img/realistica_gruppo3.jpg)
 ![Gruppo 4, a sinistra da nuovo, a destra da usato](img/realistica_gruppo4.jpg)
+![Gruppo 5, a sinistra da nuovo, a destra da usato](img/realistica_gruppo5.jpg)
+![Gruppo 6: nuovo, usato, in trasparenza](img/realistica_gruppo6.jpg)
+![Gruppo 8: vano motore, circuiti, faro nuovo e opaco](img/realistica_gruppo8.jpg)
 
 ## Come e' fatta
 
@@ -50,6 +53,15 @@ Elenco dei pezzi che mancano: `python3 strumenti/grafica_mancante.py 2`.
 - **Luce di spiegazione** (circuiti in pressione, gas, corrente): mai `material_override`, che nasconde il materiale vero. Usare `material_overlay` con un materiale che somma luce, come in `ImpiantoFreni`.
 - Viste grandi: `allarga` in `_ambienta` (visore.gd) allontana le luci; `_suolo` mette il pavimento sotto le gomme. Le lastre di terra si chiamano `Terra` e spariscono da sole.
 - Lamiere sottili: se compaiono strisce il campo e' troppo grosso, dare un passo a mano (`assale_post`). Tubi lunghissimi: `SENZA`.
+- **Alette**: `"lamelle_mm": 1.25` disegna una lama ogni tanti mm lungo Y, buio in mezzo e qualcuna storta. Da lontano diventa grigio, senza sfarfallare.
+- **Plastica nera delle scatole**: `GOFFRATA`, `V_GOFFRATA`, `V_GOFFRATA_DENTRO`. Manicotti: `V_MANICOTTO`, piu' `UNTO` se gonfi d'olio. Fascette: `INOX`.
+- **Velo che deve dire qualcosa** (manicotto caldo o freddo): alzare `fondo` di `velo.gdshader`. Facce grandi e piane: abbassare `lucido`, o abbagliano.
+- **Colori di spiegazione** (sportelli ocra): il pezzo resta del colore vero, il segno e' un `material_overlay` che c'e' solo in trasparenza.
+- **Tanti materiali con lo stesso inizio** (`tratto_0`, `tratto_1`...): nella ricetta basta `"tratto"`. Vedi `ricetta`.
+- **Ogni `material_overlay` passa da `LibreriaMateriali.strato`**, che lo gonfia di 0,3 mm: senza, in OpenGL il colore esce a macchie.
+- **Vetri e lenti**: `VETRO`, `LENTE_ROSSA`, `AMBRA` e le versioni vecchie; parabole `PARABOLA`; ampolle bruciate `V_AMPOLLA`.
+- **Colore dell'auto**: `VERNICE_AUTO`, un posto solo. E' da confermare con le foto, la usa gia' la maniglia del portellone.
+- Diversi pezzi dei gruppi 7 e 10 sono gia' vestiti perche' si vedono in "Elettrico": pompa benzina, valvola vapori, inerziale, serrature, alzacristalli, motorino e cavi del portellone, luci targa, terzo stop, fendinebbia.
 - Le varianti che non cominciano come in `FRESCHE` contano come vecchie.
 - `Parte.separa` conserva l'etichetta `pezzo`, quindi anche i pezzi che si muovono a parti si vestono da soli.
 - **Pezzi che si piegano** (ossa o forme chiave): `a_riposo` salva punto e normale di partenza in CUSTOM0 e CUSTOM1, cosi' la grana non scivola. E' automatico.
@@ -58,7 +70,11 @@ Elenco dei pezzi che mancano: `python3 strumenti/grafica_mancante.py 2`.
 - **Pezzi grandi**: alzare `macchia_mm` (47 di base, circa 100), altrimenti le macchie si vedono ripetute.
 - I ritocchi da usato NON si sommano a quelli da nuovo: se serve la stessa tinta va ripetuta.
 - **Viste in trasparenza**: `velo.gdshader` (vetro che si legge sui bordi). La vista ha una funzione `rivestito()`, chiamata dopo `vesti`, che ricorda i materiali e li rimette quando si richiude: vedi `motore.gd`.
-- **Mesh rifatte a ogni fotogramma** (cinghia): partire da `LibreriaMateriali.a_riposo`, usare `FORMATO_RIPOSO` e mettere il meta `riposo`.
+- Velare e ricordare i materiali e' compito di `Montaggio` (`_vela_mesh`, `_ricorda`): la vista dice solo quali mesh, e se contiene un altro gruppo chiama anche il suo `rivestito()`. Esempi: `motore.gd`, `cambio.gd`, `comandi.gd`.
+- **Colori per spiegare** su un pezzo intero (guaine dei comandi): copiare il materiale realistico e cambiargli la `tinta`, come in `Comandi.rivestito`.
+- **Cambio e frizione**: `V_CAMBIO` (olio chiaro, niente ruggine), `V_FRIZIONE` (polvere nera e asciutta), `DENTI` per gli ingranaggi.
+- Nelle ricette un solo pezzo per riga: `campi.py` legge il nome a inizio riga.
+- **Mesh rifatte a ogni fotogramma** (cinghia, diaframma): partire da `LibreriaMateriali.a_riposo`, usare `FORMATO_RIPOSO` e mettere il meta `riposo`.
 
 ## Confronti
 

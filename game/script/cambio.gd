@@ -134,7 +134,6 @@ var _agganciato := false
 var _sec_da := 0.0
 var _sec_a := 0.0
 var _stato_passi := {}
-var _veli := {}
 var _diaframma: MeshInstance3D
 var _arrays := []
 var _a_riposo: PackedVector3Array
@@ -237,6 +236,7 @@ func monta(usato: bool, con_motore := true) -> void:
 				fermo.add_child(parti[n])
 	_monta_semiassi(usato)
 	_diaframma = pezzi["spingidisco diaframma"]
+	_diaframma.mesh = LibreriaMateriali.a_riposo(_diaframma.mesh)
 	_arrays = _diaframma.mesh.surface_get_arrays(0)
 	_a_riposo = _arrays[Mesh.ARRAY_VERTEX]
 	for k in VICINO:
@@ -373,8 +373,9 @@ func _fletti() -> void:
 	_arrays[Mesh.ARRAY_VERTEX] = punti
 	var mat := _diaframma.mesh.surface_get_material(0)
 	var m := ArrayMesh.new()
-	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, _arrays)
+	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, _arrays, [], {}, LibreriaMateriali.FORMATO_RIPOSO)
 	m.surface_set_material(0, mat)
+	m.set_meta("riposo", true)
 	_diaframma.mesh = m
 
 
@@ -484,21 +485,24 @@ func _posa() -> void:
 
 # --- Vista in trasparenza ---------------------------------------------------------------------------------------------
 func _vela() -> void:
+	_vela_mesh(_da_velare(), spaccato)
+
+
+func _da_velare() -> Array:
+	var out := []
 	for v in voci:
-		if not v.id in VELATI:
-			continue
-		for m: MeshInstance3D in v.nodo.find_children("*", "MeshInstance3D", true, false) + ([v.nodo] if v.nodo is MeshInstance3D else []):
-			for i in m.mesh.get_surface_count():
-				m.set_surface_override_material(i, null if spaccato == 0.0 else _velo(m.mesh.surface_get_material(i)))
-			m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if spaccato > 0.0 else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		if v.id in VELATI:
+			out.append_array(mesh_di(v.nodo))
+	return out
 
 
-func _velo(m: BaseMaterial3D) -> Material:
-	if not _veli.has(m):
-		var c := m.duplicate() as BaseMaterial3D
-		c.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		c.metallic = 0.0
-		c.cull_mode = BaseMaterial3D.CULL_BACK
-		_veli[m] = c
-	_veli[m].albedo_color = Color(0.55, 0.65, 0.75, lerpf(1.0, 0.07, spaccato))
-	return _veli[m]
+func rivestito() -> void:
+	_ricorda(_da_velare())
+	_vela()
+	if motore:
+		motore.rivestito()
+
+
+## Altezza del pavimento, m verso il basso dal centro ruota: auto sul ponte, che si alza quando il cambio deve scendere.
+func suolo() -> float:
+	return 0.385 + 0.55 * maxf(al_banco, float(_stato_passi.get("semiassi_tolte", 0.0)))

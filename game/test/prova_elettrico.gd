@@ -61,11 +61,11 @@ func _impianto() -> void:
 		_ok(e.voci.all(func(v: Dictionary) -> bool: return v.nodo.visible and v.nodo.transform.origin.distance_to(v.sede.origin / 1000.0) < 1e-5), "%d parti in sede" % e.voci.size())
 		for k in range(1, Circuito.dati().tavole.size() + 1):
 			e.circuito = k
-			var accesi := e.voci.filter(func(v: Dictionary) -> bool: return v.nodo.material_override == e._acceso)
+			var accesi := e.voci.filter(func(v: Dictionary) -> bool: return v.nodo.material_overlay == e._acceso)
 			var pezzi := e.voci.filter(func(v: Dictionary) -> bool: return v.nodo.material_overlay != null)
 			_ok(accesi.size() > 2 and pezzi.size() > 3, "tavola %d, %d tratti di cavo e %d parti in evidenza" % [k, accesi.size(), pezzi.size()])
 		e.circuito = 0.0
-		_ok(e.voci.all(func(v: Dictionary) -> bool: return v.nodo.material_override == v.colore and v.nodo.material_overlay == null), "colori ripristinati")
+		_ok(e.voci.all(func(v: Dictionary) -> bool: return v.nodo.material_override == null and v.nodo.material_overlay == v.colore), "colori ripristinati")
 		var fatti := []
 		for p in ImpiantoElettrico.PASSI:
 			if ImpiantoElettrico.MOSSE.has(p[1]):

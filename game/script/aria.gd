@@ -320,6 +320,8 @@ func _scorri() -> void:
 
 func _vela() -> void:
 	for v in voci:
+		if v.id in ["sportello_miscela", "sportelli_aria"]:
+			v.nodo.material_overlay = _segna() if spaccato > 0.0 else null
 		if not v.id in VELATI:
 			continue
 		var n: MeshInstance3D = v.nodo
@@ -330,9 +332,18 @@ func _vela() -> void:
 
 func _velo() -> Material:
 	if not _veli.has("velo"):
-		var c := StandardMaterial3D.new()
-		c.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		c.roughness = 0.5
-		_veli["velo"] = c
-	_veli["velo"].albedo_color = Color(Color(0.6, 0.68, 0.76), lerpf(1.0, 0.17, spaccato))
+		_veli["velo"] = ShaderMaterial.new()
+		_veli["velo"].shader = load("res://materiali/shader/velo.gdshader")
+	_veli["velo"].set_shader_parameter("quanto", spaccato)
 	return _veli["velo"]
+
+
+## Gli sportelli veri sono neri: in trasparenza una luce ocra li fa vedere.
+func _segna() -> Material:
+	if not _veli.has("ocra"):
+		var c := StandardMaterial3D.new()
+		c.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		c.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+		_veli["ocra"] = LibreriaMateriali.strato(c)
+	_veli["ocra"].albedo_color = Color(0.30, 0.17, 0.02) * spaccato
+	return _veli["ocra"]

@@ -96,10 +96,10 @@ var sfondo: Node3D
 var _tavole: Array = Circuito.dati().tavole
 var _cavi := {}
 var _acceso := StandardMaterial3D.new()
-var _spento := StandardMaterial3D.new()
 var _alone := StandardMaterial3D.new()
 var _stato_passi := {}
 var _poli := {}
+var _tinte := {}
 var _pieghe := {}      ## nodo -> {maglia originale, polo}
 
 ## 0 = nessuno, poi le tavole dello schema nell'ordine.
@@ -122,15 +122,14 @@ func _get(nome: StringName) -> Variant:
 
 
 func monta(usato: bool) -> void:
-	_acceso.albedo_color = Color("ff9a1f")
-	_acceso.emission_enabled = true
-	_acceso.emission = Color("ff8a00")
-	_acceso.emission_energy_multiplier = 1.4
-	_spento.albedo_color = Color(0.17, 0.18, 0.2)
-	_spento.roughness = 0.8
+	_acceso.albedo_color = Color(1.5, 0.62, 0.05)  # luce sommata al cavo vero
+	_acceso.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_acceso.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 	_alone.albedo_color = Color(1.0, 0.55, 0.05, 0.45)
 	_alone.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	_alone.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	LibreriaMateriali.strato(_acceso)
+	LibreriaMateriali.strato(_alone)
 	_monta_sfondo()
 	var dati: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://dati/elettrico.json"))
 	_cavi = JSON.parse_string(FileAccess.get_file_as_string("res://dati/percorsi_elettrici.json")).cablaggi
@@ -161,34 +160,50 @@ func _voce(s: Dictionary, origine: Vector3, stato: String) -> void:
 	for m in parti:
 		var nome := "%s %s" % [s.nome, m]
 		_metti(nome, parti[m], dove)
-		if m == "corpo" and s.has("ampere"):
-			var tinta := StandardMaterial3D.new()
-			tinta.albedo_color = COLORI_FUSIBILI[float(s.ampere)]
-			tinta.roughness = 0.3
-			parti[m].material_override = tinta
+		var colore: Material = null
 		if TINTA_CAVI.has(s.id) and String(m).begins_with("tratto"):
-			var guaina := StandardMaterial3D.new()
-			guaina.albedo_color = TINTA_CAVI[s.id]
-			guaina.roughness = 0.7
-			parti[m].material_override = guaina
+			colore = _tinta_cavo(s.id)
+			parti[m].material_overlay = colore
 		var mosse := []
 		for passo in MOSSE:
 			for x in MOSSE[passo]:
 				if nome.begins_with(x[0]):
 					mosse.append([passo] + x)
 		if s.id in ["cavo_positivo", "cavo_massa"]:
-			_pieghe[parti[m]] = {"maglia": parti[m].mesh, "polo": "+" if s.id == "cavo_positivo" else "-"}
-		voci.append({"nome": nome, "gruppo": s.nome, "id": s.id, "materiale": m, "nodo": parti[m], "sede": dove, "mosse": mosse, "colore": parti[m].material_override})
+			_pieghe[parti[m]] = {"maglia": LibreriaMateriali.a_riposo(parti[m].mesh), "polo": "+" if s.id == "cavo_positivo" else "-"}
+		voci.append({"nome": nome, "gruppo": s.nome, "id": s.id, "materiale": m, "nodo": parti[m], "sede": dove, "mosse": mosse, "colore": colore, "ampere": s.get("ampere", 0.0) if m == "corpo" else 0.0})
+
+
+## I fasci veri sono tutti neri: il colore che dice quale cablaggio e' si somma al nastro.
+func _tinta_cavo(id: String) -> Material:
+	if not _tinte.has(id):
+		var m := StandardMaterial3D.new()
+		var c: Color = TINTA_CAVI[id]
+		m.albedo_color = Color(pow(c.r, 1.9), pow(c.g, 1.9), pow(c.b, 1.9))  # piu' pieno: sommato al nastro sbiadisce
+		m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+		m.metallic_specular = 0.0
+		m.roughness = 1.0
+		_tinte[id] = LibreriaMateriali.strato(m)
+	return _tinte[id]
+
+
+## Dopo LibreriaMateriali.vesti: ogni fusibile prende il colore dei suoi ampere.
+func rivestito() -> void:
+	for v in voci:
+		if v.ampere:
+			var m: ShaderMaterial = v.nodo.get_surface_override_material(0).duplicate()
+			m.set_shader_parameter("tinta", COLORI_FUSIBILI[float(v.ampere)])
+			v.nodo.set_surface_override_material(0, m)
 
 
 func _monta_sfondo() -> void:
 	sfondo = Node3D.new()
 	sfondo.name = "Sfondo"
 	add_child(sfondo)
-	var vetro := StandardMaterial3D.new()
-	vetro.albedo_color = Color(0.62, 0.7, 0.8, 0.13)
-	vetro.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	vetro.roughness = 0.6
+	var vetro := ShaderMaterial.new()
+	vetro.shader = load("res://materiali/shader/velo.gdshader")
+	vetro.set_shader_parameter("fondo", 0.04)
+	vetro.set_shader_parameter("lucido", 0.0)
 	var motore := Punti.punto("motore")
 	var dietro := Punti.punto("posteriore")
 	var posti := []
@@ -241,11 +256,9 @@ func _evidenzia(k: int) -> void:
 		if _cavi.has(v.id):
 			var m := String(v.materiale)
 			if k == 0:
-				n.material_override = v.colore
-			elif m.begins_with("tratto"):
-				n.material_override = _acceso if int(m.trim_prefix("tratto_")) in tratti_di(k - 1, v.id) else _spento
-			else:
-				n.material_override = _spento
+				n.material_overlay = v.colore
+			else:  # gli altri fasci tornano neri
+				n.material_overlay = _acceso if m.begins_with("tratto") and int(m.trim_prefix("tratto_")) in tratti_di(k - 1, v.id) else null
 		else:
 			n.material_overlay = _alone if pezzi_accesi.has(v.gruppo) else null
 
@@ -273,13 +286,14 @@ func _piega(n: MeshInstance3D, d: Dictionary, k: float) -> void:
 		return
 	var via := SU * 0.06 * k
 	var polo: Vector3 = _poli[d.polo] / 1000.0
-	var a: Array = d.maglia.surface_get_arrays(0)
+	var a: Array = d.maglia.surface_get_arrays(0)  # CUSTOM0 e CUSTOM1 restano quelli di partenza
 	var punti: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
 	for i in punti.size():
 		var s := 1.0 - smoothstep(0.03, PIEGA / 1000.0, punti[i].distance_to(polo))
 		punti[i] += via * s
 	a[Mesh.ARRAY_VERTEX] = punti
 	var m := ArrayMesh.new()
-	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, [], {}, LibreriaMateriali.FORMATO_RIPOSO)
+	m.set_meta("riposo", true)
 	m.surface_set_material(0, d.maglia.surface_get_material(0))
 	n.mesh = m
