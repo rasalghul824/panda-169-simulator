@@ -1,6 +1,6 @@
 # Diagnosi completa
 
-Vista **Insieme > Diagnosi**. Un'auto intera con un difetto: il cliente racconta, tu scegli le prove, leggi lo strumento e sostituisci il pezzo. 117 guasti, 67 prove, 128 pezzi tra cui scegliere.
+Vista **Insieme > Diagnosi**. Un'auto intera con un difetto: il cliente racconta, tu scegli le prove, leggi lo strumento e sostituisci il pezzo. 120 guasti, 68 prove, 131 pezzi tra cui scegliere.
 
 ![Il cliente](../img/diagnosi_auto.png)
 ![Lo strumento](../img/diagnosi_strumento.png)

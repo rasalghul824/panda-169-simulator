@@ -11,7 +11,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve
 from superfici import *  # noqa: E402,F401,F403
 from superfici import A, DX, GIOCO, IND, M, SU, SX, Vector, pelle, quote, verso_y  # noqa: E402
 from scocca import PIEDI_SEDILE, SU_PIEDE, VITI_SEDILE  # noqa: E402
-from elettrico import G10, G40  # noqa: E402
+from elettrico import G10, G40, P50  # noqa: E402
 from cellula import scrivi  # noqa: E402
 
 TESSUTO = ((0.10, 0.12, 0.17), 0.0, 0.95)
@@ -52,7 +52,7 @@ def specchio(p):
 def sedi():
     zero = Vector((0, 0, 0))
     lati = (("destro", False), ("sinistro", True))
-    out = [(i, i, zero, None, False) for i in ("schienale_post", "sedile_post", "mobiletto", "cielo_tetto", "mensola_bagagli", "plafoniera_ant", "plafoniera_bagagliaio", "tappeto_pavimento")]
+    out = [(i, i, zero, None, False) for i in ("schienale_post", "sedile_post", "mobiletto", "cielo_tetto", "mensola_bagagli", "plafoniera_ant", "plafoniera_bagagliaio", "tappeto_pavimento", "mostrina_tunnel", "presa_accendisigari", "accendisigari")]
     x = G10.v                                       # siluro lungo da destra a sinistra
     out += [("lampada_c5w plafoniera", "lampada_c5w", G10.p(0, 0, -6.0), (x, DX, x.cross(DX)), False)]
     out += [("lampada_w5w bagagliaio", "lampada_w5w", G40.p(0, -22.0, 9.0), (SU, G40.v, SU.cross(G40.v)), False)]

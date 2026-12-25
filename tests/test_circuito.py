@@ -30,7 +30,7 @@ def test_avviamento_e_ricarica():
 
 
 def test_ogni_comando_accende_il_suo():
-    for comando, valore, elemento in (("luci", 2, "LDa"), ("luci", 3, "LDb"), ("luci", 1, "PD"), ("freno", 1, "SD"), ("retro", 1, "RD"), ("freno", 1, "S3"), ("luci", 1, "LTs"), ("luci", 1, "LTd"), ("clacson", 1, "N30"), ("tergi", 1, "N15a"), ("tergi", 2, "N15b"), ("lava", 1, "N22"), ("lava", 2, "N22"), ("tergilunotto", 1, "N16"), ("frecce", 1, "LSf"), ("frecce", 2, "F21"), ("emergenza", 1, "F20"), ("portellone", 1, "N57"), ("bagagliaio", 1, "LBA"),
+    for comando, valore, elemento in (("luci", 2, "LDa"), ("luci", 3, "LDb"), ("luci", 1, "PD"), ("freno", 1, "SD"), ("retro", 1, "RD"), ("freno", 1, "S3"), ("luci", 1, "LTs"), ("luci", 1, "LTd"), ("clacson", 1, "N30"), ("tergi", 1, "N15a"), ("tergi", 2, "N15b"), ("lava", 1, "N22"), ("lava", 2, "N22"), ("tergilunotto", 1, "N16"), ("frecce", 1, "LSf"), ("frecce", 2, "F21"), ("emergenza", 1, "F20"), ("portellone", 1, "N57"), ("bagagliaio", 1, "LBA"), ("accendisigari", 1, "ACC"),
                                       ("lunotto", 1, "LUN"), ("motore_caldo", 1, "N12a"), ("motore_caldo", 2, "N12b"), ("sterzo", 1, "M86s"), ("ventola", 1, "N85"), ("ventola", 4, "N85")):
         c = motore_acceso()
         prima = c.corrente(elemento)
@@ -39,7 +39,7 @@ def test_ogni_comando_accende_il_suo():
 
 
 def test_tutto_acceso_non_brucia_niente():
-    c = motore_acceso().comanda(luci=3, freno=1, retro=1, clacson=1, tergi=2, lava=1, lunotto=1, motore_caldo=2, sterzo=1, ventola=4, fendinebbia=1, retronebbia=1, vetro_guida=1, vetro_pass=2, serrature=1, frecce=1, emergenza=1, portellone=1, bagagliaio=1, tergilunotto=1)
+    c = motore_acceso().comanda(luci=3, freno=1, retro=1, clacson=1, tergi=2, lava=1, lunotto=1, motore_caldo=2, sterzo=1, ventola=4, accendisigari=1, fendinebbia=1, retronebbia=1, vetro_guida=1, vetro_pass=2, serrature=1, frecce=1, emergenza=1, portellone=1, bagagliaio=1, tergilunotto=1)
     assert c.bruciati == set() and c.v("30", "31") > 12
     for i, d in c.e.items():
         if d["tipo"] == "fusibile":
@@ -88,9 +88,9 @@ def test_massa_del_fanale():
     assert sano.luce("PD") < 1e-3 and sano.v("rd", "31") < 0.1
 
 
-@pytest.mark.parametrize("g,comando,f", [("corto_clacson", {"clacson": 1}, "F10"), ("tergi_bloccato", {"tergi": 1}, "F43"), ("ventola_bloccata", {"ventola": 4}, "F08")])
+@pytest.mark.parametrize("g,comando,f", [("corto_clacson", {"clacson": 1}, "F10"), ("tergi_bloccato", {"tergi": 1}, "F43"), ("presa_in_corto", {"chiave": 1}, "F44"), ("ventola_bloccata", {"ventola": 4}, "F08")])
 def test_il_fusibile_ribrucia(g, comando, f):
-    c = Circuito(g).comanda(chiave=1)
+    c = Circuito(g).comanda(chiave=0 if "chiave" in comando else 1)
     assert c.bruciati == set()
     c.comanda(**comando)
     assert c.bruciati == {f}
@@ -111,7 +111,7 @@ def test_ventola_abitacolo():
     c = Circuito("massa_ventola").comanda(chiave=1, ventola=4)
     assert c.v("31C", "31") > 5 and 5 < c.corrente("N85") < 9 and c.v("q2", "31") > 11.5
     c = Circuito("rele_ventola").comanda(chiave=1, ventola=4)
-    assert c.v("q1", "31") > 12 and c.v("q2", "31") < 0.1 and c.v("q8", "31") > 12
+    assert c.v("30", "31") > 12 and c.v("q1", "31") < 0.1 and c.v("q8", "31") > 12 and c.v("pb", "31D") < 0.1, "T08 serve anche la presa"
 
 
 def test_testi():
@@ -252,3 +252,20 @@ def test_luci_interne():
     assert c.luce("LPI") < 0.01 and c.comanda(plafoniera=0, porta=1).luce("LPI") > 0.9
     c = Circuito("massa_portellone").comanda(bagagliaio=1)
     assert c.luce("LBA") > 0.9 and c.v("31T", "31") < 1, "il contatto trova massa attraverso le lampade della targa"
+
+
+def test_presa_accendisigari():
+    """T08 la accende solo in MAR; F44 e' suo, F08 e' della ventola; ogni guasto si riconosce col tester."""
+    c = Circuito()
+    assert abs(c.v("pb", "31D")) < 0.01 and c.comanda(chiave=1).v("pb", "31D") > 12, "a chiave tolta e' spenta"
+    assert abs(Circuito("fusibile_pompa").comanda(chiave=2).v("pb", "31D")) < 0.2, "in AVV T08 si apre"
+    assert 8 < c.comanda(accendisigari=1).corrente("ACC") < 12 and c.corrente("F44") == pytest.approx(c.corrente("ACC"), abs=0.01) and abs(c.corrente("F08")) < 0.01
+    assert c.luce("LP50") < 0.01 and c.comanda(luci=1).luce("LP50") > 0.85
+    c = Circuito("ventola_bloccata").comanda(chiave=1, ventola=4)
+    assert c.bruciati == {"F08"} and c.v("pb", "31D") > 12
+    c = Circuito("presa_in_corto").comanda(chiave=1, ventola=4)
+    assert c.bruciati == {"F44"} and c.corrente("N85") > 12 and c.v("q1", "31") > 11.5 and c.v("pa", "31") < 0.1
+    c = Circuito("accendisigari_rotto").comanda(chiave=1, accendisigari=1)
+    assert c.v("pc", "31D") > 12 and c.corrente("ACC") == 0
+    c = Circuito("luce_presa").comanda(chiave=1, luci=1)
+    assert c.v("pe7", "31D") > 11 and c.luce("LP50") == 0

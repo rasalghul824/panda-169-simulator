@@ -9700,6 +9700,81 @@
   "passo_mm": 0.42,
   "raggio_mm": 0.42
  },
+ "presa_accendisigari_buona": {
+  "file": "presa_accendisigari_buona",
+  "min_mm": [
+   -184.552,
+   -701.552,
+   741.4481
+  ],
+  "lati_mm": [
+   63.8,
+   45.24,
+   48.72
+  ],
+  "passo_mm": 1.16,
+  "raggio_mm": 1.16
+ },
+ "presa_accendisigari_in_corto": {
+  "file": "presa_accendisigari_in_corto",
+  "min_mm": [
+   -184.552,
+   -701.552,
+   741.4481
+  ],
+  "lati_mm": [
+   63.8,
+   45.24,
+   48.72
+  ],
+  "passo_mm": 1.16,
+  "raggio_mm": 1.16
+ },
+ "presa_accendisigari_spenta": {
+  "file": "presa_accendisigari_buona",
+  "min_mm": [
+   -184.552,
+   -701.552,
+   741.4481
+  ],
+  "lati_mm": [
+   63.8,
+   45.24,
+   48.72
+  ],
+  "passo_mm": 1.16,
+  "raggio_mm": 1.16
+ },
+ "accendisigari_bruciato": {
+  "file": "accendisigari_bruciato",
+  "min_mm": [
+   -195.028,
+   -692.628,
+   750.372
+  ],
+  "lati_mm": [
+   45.88,
+   27.38,
+   29.6
+  ],
+  "passo_mm": 0.74,
+  "raggio_mm": 0.74
+ },
+ "accendisigari_buono": {
+  "file": "accendisigari_bruciato",
+  "min_mm": [
+   -195.028,
+   -692.628,
+   750.372
+  ],
+  "lati_mm": [
+   45.88,
+   27.38,
+   29.6
+  ],
+  "passo_mm": 0.74,
+  "raggio_mm": 0.74
+ },
  "attrezzo_avvitatore": {
   "file": "attrezzo_avvitatore",
   "min_mm": [
