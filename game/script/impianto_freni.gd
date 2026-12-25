@@ -166,7 +166,7 @@ func monta(usato: bool) -> void:
 		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 		m.disable_fog = true
-		_luci[c] = m
+		_luci[c] = LibreriaMateriali.strato(m)
 	for s in 2:
 		_monta_lato(s == 1, usato)
 	bottiglia = Parte.carica("bottiglia_spurgo").modello("attrezzo")

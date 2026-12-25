@@ -673,7 +673,7 @@ const AUTO := {
 	"motore": ["Motore 1.2 8v", "Tutto il motore, con le misure vere dove ci sono: alesaggio 70,8 e corsa 78,86 mm.\n\nTrascina il cursore per girare l'albero motore: due giri fanno un ciclo.\n\nForme dei getti e posizione nell'auto sono stimate."],
 	"cambio": ["Frizione e cambio", "Cambio C514 a cinque marce, coi rapporti veri della 1.2 8v: i denti si contano.\n\nTrascina il cursore per girare il motore: col pedale giù o in folle le ruote stanno ferme.\n\nForme dei getti e disposizione interna sono stimate."],
 	"comandi": ["Comandi del cambio", "Pedale e leva, tre cavi, cambio. Ogni cavo ha la sua lunghezza vera: quello che entra da un lato esce dall'altro.\n\nArancione: frizione. Giallo: innesto. Azzurro: selezione. Sull'auto sono neri.\n\nMotore non disegnato. Posizioni e percorso delle guaine sono stimati."],
-	"impianto_elettrico": ["Impianto elettrico", "Batteria, fusibili, centraline, sensori e tutti i cavi. Ogni fascio è più grosso dove passano più fili.\n\nVerde: motore. Azzurro: anteriore. Viola: plancia. Rosa: posteriore. Giallo: fendinebbia. Turchese: porte. Arancione: frecce e portellone.\n\nFusibili e codici sono del manuale Fiat; posizioni e percorsi sono stimati."],
+	"impianto_elettrico": ["Impianto elettrico", "Batteria, fusibili, centraline, sensori e tutti i cavi. I fasci veri sono neri: qui un colore dice quale è.\n\nVerde: motore. Azzurro: anteriore. Viola: plancia. Rosa: posteriore. Giallo: fendinebbia. Turchese: porte. Arancione: frecce e portellone.\n\nFusibili e codici sono del manuale Fiat; posizioni e percorsi sono stimati."],
 	"schema_elettrico": ["Schema elettrico", "Tocca un filo per misurarlo, un simbolo per sapere cos'è. Nero e rosso sono i puntali del tester.\n\nPercorsi principali e fusibili dal manuale Fiat; schema semplificato, resistenze stimate."],
 	"diagnosi": ["Diagnosi", "Un'auto intera con un difetto: sintomo, spie, strumento, prove a mano. Trova il pezzo.\n\nPressioni, temperature e ohm dal manuale Fiat. Minuti e valori dei guasti sono stimati."],
 	"cassetta": ["Cassetta degli attrezzi", "Tutti gli attrezzi del meccanico: tocca un pezzo per sapere a cosa serve.\n\nPer usarli apri una vista di 'Insieme' e premi 'Lavora', in alto.\n\nMisure di bussole, leve e chiavi da catalogo dove ci sono, le altre stimate."],
@@ -836,7 +836,7 @@ func _ambienta() -> void:
 		LibreriaMateriali.vesti(contenuto, officina.leggera, vista in LibreriaMateriali.VISTE and variante == "usurati")
 		if contenuto.has_method("rivestito"):
 			contenuto.rivestito()
-		officina.allarga({"sterzo": 1.7, "impianto_freni": 2.6, "raffreddamento": 1.3, "aria": 1.4}.get(vista, 1.0))
+		officina.allarga({"sterzo": 1.7, "impianto_freni": 2.6, "raffreddamento": 1.3, "aria": 1.4, "impianto_elettrico": 2.3}.get(vista, 1.0))
 		officina.posa(_suolo())
 		for n: MeshInstance3D in contenuto.find_children("Terra", "MeshInstance3D", true, false):
 			n.layers = 0  # al suo posto c'e' il pavimento dell'officina
@@ -852,7 +852,7 @@ func _suolo() -> float:
 		return lerpf(-0.559, -1.15, contenuto.estratto)
 	if contenuto is SospensionePosteriore:
 		return (contenuto.transform * Vector3(contenuto.suolo(), 0, 0)).y
-	if vista in ["raffreddamento", "aria"]:  # gomme a terra
+	if vista in ["raffreddamento", "aria", "impianto_elettrico"]:  # gomme a terra
 		return (contenuto.transform * Vector3(0.289, 0, 0)).y
 	if vista in ["posteriore", "sterzo", "impianto_freni"]:  # auto sul ponte, gomme a 10 cm da terra
 		return (contenuto.transform * Vector3(0.385, 0, 0)).y

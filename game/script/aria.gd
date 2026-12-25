@@ -344,6 +344,6 @@ func _segna() -> Material:
 		var c := StandardMaterial3D.new()
 		c.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		c.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-		_veli["ocra"] = c
+		_veli["ocra"] = LibreriaMateriali.strato(c)
 	_veli["ocra"].albedo_color = Color(0.30, 0.17, 0.02) * spaccato
 	return _veli["ocra"]

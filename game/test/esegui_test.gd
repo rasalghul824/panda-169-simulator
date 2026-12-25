@@ -352,7 +352,7 @@ func _prova_materiali(visore: Node) -> void:
 		for v in p.dati.varianti:
 			var m := _mesh(p.modello(v))
 			for i in m.mesh.get_surface_count():
-				if not LibreriaMateriali.PEZZI[id].has(m.mesh.surface_get_material(i).resource_name):
+				if LibreriaMateriali.ricetta(id, m.mesh.surface_get_material(i).resource_name).is_empty():
 					mancano.append([id, v, m.mesh.surface_get_material(i).resource_name])
 	verifica(mancano.is_empty(), "ogni materiale dei pezzi rifatti ha la sua ricetta %s" % [mancano])
 	for leggera in [false, true]:
@@ -385,6 +385,7 @@ func _prova_materiali(visore: Node) -> void:
 		verifica(vestito.get_shader_parameter("ruggine") > 0.5, "il disco usurato e' arrugginito")
 		_prova_motore_realistico(visore)
 		_prova_acqua_e_aria_realistiche(visore)
+		_prova_elettrico_realistico(visore)
 		_premi_vista(visore, "spingidisco")
 		verifica(not visore.officina.visible and visore.get_node("Luce").visible, "gli altri gruppi tengono la luce di prima")
 	visore.officina.leggera = false
@@ -398,6 +399,28 @@ func _prova_materiali(visore: Node) -> void:
 			alti.append([g, p.get_combined_minimum_size()])
 	verifica(alti.is_empty(), "il menu dei pezzi sta nello schermo %s" % [alti])
 	visore._apri_menu(false)
+
+
+## Impianto elettrico: fasci neri col colore sommato, fusibili del colore dei loro ampere, cavo che si piega con la sua grana.
+func _prova_elettrico_realistico(visore: Node) -> void:
+	_premi_vista(visore, "impianto_elettrico")
+	visore.mostra("nuovi")
+	var e: ImpiantoElettrico = visore.contenuto
+	var fascio: MeshInstance3D = e.pezzi["cablaggio_motore tratto_0"]
+	verifica(fascio.get_surface_override_material(0) is ShaderMaterial and fascio.material_overlay != null, "il fascio e' di nastro nero, col suo colore sopra")
+	var colori := {}
+	for v in e.voci:
+		if v.ampere:
+			colori[float(v.ampere)] = (v.nodo.get_surface_override_material(0) as ShaderMaterial).get_shader_parameter("tinta")
+	verifica(colori.size() > 5 and colori.keys().all(func(a: float) -> bool: return colori[a] == ImpiantoElettrico.COLORI_FUSIBILI[a]), "fusibili: un colore per ogni taglia, %d taglie" % colori.size())
+	e.circuito = 1.0
+	verifica(fascio.material_overlay == null or fascio.material_overlay == e._acceso, "seguendo un circuito gli altri fasci restano neri")
+	e.circuito = 0.0
+	e.negativo_staccato = 1.0
+	var cavo: MeshInstance3D = e.pezzi["cavo_massa tratto_0"]
+	verifica(cavo.mesh.has_meta("riposo") and cavo.get_surface_override_material(0) is ShaderMaterial, "il cavo di massa si piega e resta vestito")
+	verifica(LibreriaMateriali.ricetta("cablaggio_motore", "tratto_12") == LibreriaMateriali.NASTRO and LibreriaMateriali.ricetta("cablaggio_motore", "boh").is_empty(), "un nome solo vale per tutti i tratti")
+	e.negativo_staccato = 0.0
 
 
 ## Raffreddamento e aria: alette dallo shader, manicotti che prendono il colore dell'acqua, sportelli neri segnati in ocra.

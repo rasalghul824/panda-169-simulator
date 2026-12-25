@@ -74,6 +74,27 @@ const DENTRO_ZINCO := {"zinco": ["zincato", {}, V_DENTRO]}
 const TUBO_RIGIDO := ["fosfatato", {"tinta": Color(0.17, 0.21, 0.185)}, {"tinta": Color(0.22, 0.24, 0.21), "ruggine": 0.55, "ruggine_viva": 0.35, "polvere": 0.6}]
 const ZINCO := {"zinco": ["zincato", {}, V_ZINCO]}
 
+## Impianto elettrico. Fasci: nastro di tela nero, opaco. Lenti e vetri: la plastica trasparente dello shader.
+const NASTRO := ["gomma", {"passo_mm": 24.0, "tinta": Color(0.40, 0.40, 0.41), "rilievo": 0.8, "ruvido_min": 0.45, "ruvido_max": 0.85}, {"passo_mm": 24.0, "tinta": Color(0.50, 0.49, 0.47), "rilievo": 0.7, "ruvido_min": 0.55, "ruvido_max": 0.95, "polvere": 0.45}]
+const GUAINA_ROSSA := ["plastica", {"tinta": Color(0.46, 0.014, 0.012), "rilievo": 0.3}, {"tinta": Color(0.32, 0.035, 0.028), "ruvido_min": 0.45, "ruvido_max": 0.85, "polvere": 0.5}]
+const OCCHIELLO := ["zincato", {}, V_VANO]
+const STAGNATO := ["zincato", {"tinta": Color(0.90, 0.90, 0.90)}, {"tinta": Color(0.66, 0.65, 0.62), "ruvido_max": 0.7}]
+const OTTONE := ["bronzo", {"tinta": Color(0.92, 0.72, 0.34)}, {"tinta": Color(0.58, 0.44, 0.22), "ruvido_min": 0.35, "ruvido_max": 0.8, "polvere": 0.4, "sporco_angoli": 0.6}]
+const OSSIDO := ["smalto_chiaro", {"tinta": Color(0.60, 0.80, 0.74), "rilievo": 1.0, "ruvido_min": 0.85, "ruvido_max": 1.0}, {"tinta": Color(0.60, 0.80, 0.74), "rilievo": 1.0, "ruvido_min": 0.85, "ruvido_max": 1.0}]
+const GRIGIA := {"tinta": Color(0.20, 0.21, 0.22)}
+const GRIGIA_GOMMA := {"tinta": Color(0.70, 0.71, 0.73)}
+const TOCCATA := {"ruvido_min": 0.14, "ruvido_max": 0.40, "rilievo": 0.3, "sporco_angoli": 0.45, "polvere_colore": POLVERE_CASA}  ## Lucida dove passano le dita.
+const INGRASSATO := {"grasso": 0.45, "polvere": 0.3, "polvere_colore": POLVERE_CASA, "ruggine": 0.15}
+const PARABOLA := ["cromo", {}, {"ruvido_min": 0.08, "ruvido_max": 0.30, "tinta": Color(0.86, 0.84, 0.78), "polvere": 0.10}]
+const VETRO := {"tinta": Color(0.86, 0.89, 0.91), "opaco": 0.08, "rilievo": 0.0, "ruvido_min": 0.03, "ruvido_max": 0.07, "smusso": 0.0}
+const V_AMPOLLA := {"tinta": Color(0.16, 0.15, 0.14), "opaco": 0.55, "rilievo": 0.0, "ruvido_min": 0.06, "ruvido_max": 0.25, "smusso": 0.0}
+const AMBRA := {"tinta": Color(0.90, 0.36, 0.02), "opaco": 0.42, "rilievo": 0.0, "ruvido_min": 0.03, "ruvido_max": 0.08, "smusso": 0.0}
+const V_AMBRA := {"tinta": Color(0.34, 0.16, 0.05), "opaco": 0.66, "rilievo": 0.0, "ruvido_min": 0.06, "ruvido_max": 0.25, "smusso": 0.0}
+const LENTE_ROSSA := {"tinta": Color(0.50, 0.006, 0.008), "opaco": 0.84, "rilievo": 0.0, "ruvido_min": 0.05, "ruvido_max": 0.12}
+const V_LENTE_ROSSA := {"tinta": Color(0.38, 0.018, 0.016), "opaco": 0.88, "rilievo": 0.1, "ruvido_min": 0.18, "ruvido_max": 0.42, "polvere": 0.28}
+## Colore dell'auto, da confermare con le foto: un posto solo per tutta la carrozzeria.
+const VERNICE_AUTO := ["vernice", {"tinta": Color(0.16, 0.24, 0.33), "ruvido_min": 0.05, "ruvido_max": 0.16, "rilievo": 0.15}, {"tinta": Color(0.16, 0.235, 0.32), "ruvido_min": 0.10, "ruvido_max": 0.34, "rilievo": 0.25, "polvere": 0.28}]
+
 ## id -> materiale del GLB -> [base, ritocchi da nuovo, ritocchi da usato, {variante: altri ritocchi}]
 const PEZZI := {
 	"disco_freno_ant": {
@@ -321,6 +342,91 @@ const PEZZI := {
 		"cassa": ["plastica", {}, V_VANO_PLASTICA], "coperchio": ["plastica", {"tinta": Color(0.085, 0.085, 0.09)}, V_VANO_PLASTICA],
 		"spia": ["plastica", {"tinta": Color(0.02, 0.42, 0.06), "rilievo": 0.0, "ruvido_min": 0.05, "ruvido_max": 0.12}, {"tinta": Color(0.01, 0.012, 0.01), "rilievo": 0.0, "ruvido_min": 0.05, "ruvido_max": 0.2}],
 		"polo_positivo": ["alluminio", {"tinta": Color(0.42, 0.43, 0.45)}, {"tinta": Color(0.34, 0.35, 0.36), "polvere": 0.4}], "polo_negativo": ["alluminio", {"tinta": Color(0.42, 0.43, 0.45)}, {"tinta": Color(0.34, 0.35, 0.36), "polvere": 0.4}]},
+	# --- Gruppo 8: impianto elettrico. "tratto" vale per tratto_0, tratto_1...
+	"cablaggio_motore": {"tratto": NASTRO, "spine": ["plastica", {"tinta": Color(0.085, 0.085, 0.09)}, V_VANO_PLASTICA], "occhielli": OCCHIELLO},
+	"cablaggio_anteriore": {"tratto": NASTRO, "spine": ["plastica", {"tinta": Color(0.085, 0.085, 0.09)}, V_VANO_PLASTICA], "occhielli": OCCHIELLO},
+	"cablaggio_plancia": {"tratto": NASTRO, "spine": ["plastica", {"tinta": Color(0.085, 0.085, 0.09)}, V_VANO_PLASTICA], "occhielli": OCCHIELLO},
+	"cablaggio_posteriore": {"tratto": NASTRO, "spine": ["plastica", {"tinta": Color(0.085, 0.085, 0.09)}, V_VANO_PLASTICA], "occhielli": OCCHIELLO},
+	"cablaggio_fendinebbia": {"tratto": NASTRO, "spine": ["plastica", {"tinta": Color(0.085, 0.085, 0.09)}, V_VANO_PLASTICA], "occhielli": OCCHIELLO},
+	"cablaggio_porte": {"tratto": NASTRO, "spine": ["plastica", {"tinta": Color(0.085, 0.085, 0.09)}, V_VANO_PLASTICA], "occhielli": OCCHIELLO},
+	"cablaggio_frecce": {"tratto": NASTRO, "spine": ["plastica", {"tinta": Color(0.085, 0.085, 0.09)}, V_VANO_PLASTICA], "occhielli": OCCHIELLO},
+	"cavo_positivo": {"tratto": GUAINA_ROSSA, "occhielli": OCCHIELLO},
+	"cavo_alternatore": {"tratto": GUAINA_ROSSA, "occhielli": OCCHIELLO},
+	"cavo_massa": {"tratto": ["gomma", {}, V_GOMMA], "occhielli": ["zincato", {}, V_VANO, {"ossidato": {"ruggine": 0.62, "ruggine_viva": 0.4}}]},
+	"morsetto_positivo": {"ottone": OTTONE, "vite": ["zincato", {}, V_VANO], "ossido": OSSIDO},
+	"morsetto_negativo": {"ottone": OTTONE, "vite": ["zincato", {}, V_VANO], "ossido": OSSIDO},
+	"vaschetta_batteria": {"lamiera": ["vernice", SATINATA, V_VERNICE, {"corrosa": {"ruggine": 0.66, "ruggine_viva": 0.45, "ruggine_angoli": 0.5}}]},
+	"fusibile": {"corpo": ["plastica", {"tinta": Color(0.75, 0.62, 0.03), "opaco": 0.62, "rilievo": 0.1, "ruvido_min": 0.10, "ruvido_max": 0.25}, {"tinta": Color(0.62, 0.52, 0.05), "opaco": 0.72, "rilievo": 0.2, "ruvido_min": 0.2, "ruvido_max": 0.5, "polvere": 0.25}], "lame": STAGNATO, "filo": ["zincato", {}, {"carbone": 0.6}]},
+	"maxifusibile": {"corpo": ["plastica", {"tinta": Color(0.75, 0.30, 0.02), "opaco": 0.62, "rilievo": 0.1, "ruvido_min": 0.10, "ruvido_max": 0.25}, {"tinta": Color(0.62, 0.27, 0.04), "opaco": 0.72, "rilievo": 0.2, "ruvido_min": 0.2, "ruvido_max": 0.5, "polvere": 0.25}], "lame": STAGNATO, "ponte": ["zincato", {}, {"carbone": 0.6}]},
+	"rele": {"base": ["plastica", GRIGIA, V_VANO_PLASTICA], "cappa": ["plastica", {}, V_VANO_PLASTICA], "lame": STAGNATO},
+	"centralina_vano_motore": {"scatola": ["plastica", GOFFRATA, V_GOFFRATA], "prese": ["plastica", GRIGIA, V_VANO_PLASTICA], "coperchio": ["plastica", GOFFRATA, V_GOFFRATA], "ossido": OSSIDO},
+	"centralina_motore": {"cassa": ["alluminio", {}, V_VANO], "prese": ["plastica", {}, V_VANO_PLASTICA]},
+	"body_computer": {"cassa": ["plastica", GOFFRATA, V_GOFFRATA_DENTRO], "prese": ["plastica", GRIGIA, V_DENTRO], "targhetta": ["smalto_chiaro", {}, {"polvere": 0.4, "polvere_colore": POLVERE_CASA}]},
+	"presa_diagnosi": {"corpo": ["plastica", {}, V_DENTRO], "lame": ["bronzo", {"tinta": Color(0.92, 0.72, 0.34)}, {"tinta": Color(0.40, 0.58, 0.42), "ruvido_min": 0.5, "ruvido_max": 0.9}]},
+	"quadro_strumenti": {
+		"cassa": ["plastica", GOFFRATA, V_GOFFRATA_DENTRO], "prese": ["plastica", GRIGIA, V_DENTRO], "cornice": ["plastica", GOFFRATA, V_GOFFRATA_DENTRO],
+		"fondo": ["plastica", {"tinta": Color(0.020, 0.020, 0.024), "rilievo": 0.2, "ruvido_min": 0.45, "ruvido_max": 0.6}, {"tinta": Color(0.024, 0.024, 0.027), "rilievo": 0.2, "ruvido_min": 0.45, "ruvido_max": 0.7, "polvere": 0.12, "polvere_colore": POLVERE_CASA}],
+		"segni": ["smalto_chiaro", {"tinta": Color(0.92, 0.92, 0.90)}, {"tinta": Color(0.80, 0.80, 0.76)}],
+		"lancette": ["plastica", {"tinta": Color(0.80, 0.09, 0.02), "rilievo": 0.0}, {"tinta": Color(0.68, 0.12, 0.04), "rilievo": 0.0}],
+		"spie": ["plastica", {"tinta": Color(0.55, 0.05, 0.02), "rilievo": 0.0}, {"tinta": Color(0.42, 0.05, 0.03), "rilievo": 0.0}]},
+	"blocchetto_accensione": {"zama": ["alluminio", {}, V_DENTRO], "chiave": ["plastica", {}, {"ruvido_min": 0.16, "ruvido_max": 0.42, "rilievo": 0.3}], "prese": ["plastica", {}, V_DENTRO]},
+	"devioguida": {"corpo": ["plastica", GOFFRATA, V_GOFFRATA_DENTRO], "spirale": ["plastica", GRIGIA, V_DENTRO], "prese": ["plastica", GRIGIA, V_DENTRO], "leve": ["plastica", GOFFRATA, TOCCATA]},
+	"pulsantiera_plancia": {"corpo": ["plastica", GOFFRATA, V_GOFFRATA_DENTRO], "fendinebbia": ["plastica", {"tinta": Color(0.12, 0.12, 0.125)}, TOCCATA], "tasti": ["plastica", {"tinta": Color(0.085, 0.085, 0.09)}, TOCCATA], "segni": ["smalto_chiaro", {"tinta": Color(0.25, 0.75, 0.35)}, {"tinta": Color(0.24, 0.55, 0.30)}]},
+	"interruttore_alzacristallo": {"corpo": ["plastica", GRIGIA, V_DENTRO], "cornice": ["plastica", GOFFRATA, V_GOFFRATA_DENTRO], "tasto": ["plastica", {"tinta": Color(0.085, 0.085, 0.09)}, TOCCATA]},
+	"interruttore_freno_mano": {"pulsante": ["zincato", {}, V_DENTRO], "corpo": ["plastica", {}, V_DENTRO]},
+	"interruttore_stop": {"pulsante": ["plastica", {"tinta": Color(0.70, 0.69, 0.64)}, {"tinta": Color(0.60, 0.55, 0.44), "polvere": 0.35, "polvere_colore": POLVERE_CASA}], "corpo": ["plastica", {}, V_DENTRO], "staffa": ["zincato", {}, V_DENTRO]},
+	"interruttore_retromarcia": {"ottone": OTTONE, "plastica": ["plastica", {}, V_VANO_PLASTICA]},
+	"attuatore_minimo": {"flangia": ["alluminio", {}, V_VANO], "corpo": ["plastica", {}, V_VANO_PLASTICA], "punta": ["plastica", GRIGIA, {"tinta": Color(0.20, 0.21, 0.22), "carbone": 0.72}]},
+	"pressostato_olio": {"acciaio": ["zincato", {}, V_VANO, {"perde": {"grasso": 0.55}}], "plastica": ["plastica", {}, V_VANO_PLASTICA, {"perde": {"grasso": 0.55}}]},
+	"sensore_abs_post": {"plastica": ["plastica", {}, V_PLASTICA]},
+	"sensore_detonazione": {"plastica": ["plastica", {}, V_VANO_PLASTICA], "boccola": OTTONE, "vite": ["zincato", {}, V_VANO]},
+	"sensore_farfalla": {"plastica": ["plastica", {}, V_VANO_PLASTICA], "viti": ["zincato", {}, V_VANO]},
+	"sensore_pressione": {"plastica": ["plastica", {}, V_VANO_PLASTICA], "becco": ["plastica", GRIGIA, {"tinta": Color(0.20, 0.21, 0.22), "carbone": 0.62}], "vite": ["zincato", {}, V_VANO]},
+	"sensore_temperatura": {"ottone": OTTONE, "plastica": ["plastica", {"tinta": Color(0.035, 0.20, 0.06)}, {"tinta": Color(0.05, 0.16, 0.06), "polvere": 0.5, "sporco_angoli": 0.7}]},
+	"clacson": {"tromba": ["plastica", GOFFRATA, V_GOFFRATA], "presa": ["plastica", GRIGIA, V_VANO_PLASTICA], "staffa": ["zincato", {}, V_ZINCO]},
+	"pompa_lavavetri": {"corpo": ["plastica", {}, V_VANO_PLASTICA], "bocca": ["gomma", {}, V_GOMMA]},
+	"motorino_tergicristallo": {"motore": ["vernice", SATINATA, V_VANO], "cassa": ["alluminio", {}, V_VANO], "perno": ["acciaio", {}, V_VANO], "manovella": ["zincato", {}, V_ZINCO]},
+	# Luci
+	"faro_ant": {  # l'opaco e' il policarbonato bruciato dal sole
+		"scatola": ["plastica", {"passo_mm": 34.0, "rilievo": 0.9, "ruvido_min": 0.42, "ruvido_max": 0.76, "smusso": 0.15}, V_GOFFRATA],
+		"vetro": ["plastica", VETRO, VETRO, {"opaco": {"tinta": Color(0.58, 0.53, 0.40), "opaco": 0.44, "ruvido_min": 0.45, "ruvido_max": 0.85, "rilievo": 0.4, "polvere": 0.2}}],
+		"riflettore": PARABOLA, "maschera": ["cromo", {"tinta": Color(0.72, 0.73, 0.75), "ruvido_min": 0.18, "ruvido_max": 0.34}, {"tinta": Color(0.58, 0.58, 0.57), "ruvido_min": 0.25, "ruvido_max": 0.5, "polvere": 0.2}],
+		"freccia": ["plastica", {"tinta": Color(0.85, 0.24, 0.01), "opaco": 0.72, "rilievo": 0.0, "ruvido_min": 0.08, "ruvido_max": 0.18}, {"tinta": Color(0.72, 0.28, 0.05), "opaco": 0.78, "rilievo": 0.1, "ruvido_min": 0.2, "ruvido_max": 0.4}]},
+	"fendinebbia": {"plastica": ["plastica", GOFFRATA, V_GOFFRATA], "riflettore": PARABOLA, "vetro": ["plastica", VETRO, {"tinta": Color(0.70, 0.72, 0.70), "opaco": 0.24, "rilievo": 0.1, "ruvido_min": 0.08, "ruvido_max": 0.35, "polvere": 0.45, "smusso": 0.0}]},
+	"fanale_post": {
+		"scatola": ["plastica", GRIGIA, V_VANO_PLASTICA],
+		"stop": ["plastica", LENTE_ROSSA, V_LENTE_ROSSA], "nebbia": ["plastica", LENTE_ROSSA, V_LENTE_ROSSA],
+		"freccia": ["plastica", {"tinta": Color(0.85, 0.26, 0.01), "opaco": 0.80, "rilievo": 0.0, "ruvido_min": 0.06, "ruvido_max": 0.14}, {"tinta": Color(0.66, 0.24, 0.03), "opaco": 0.84, "rilievo": 0.1, "ruvido_min": 0.18, "ruvido_max": 0.42, "polvere": 0.28}],
+		"retro": ["plastica", {"tinta": Color(0.86, 0.87, 0.88), "opaco": 0.62, "rilievo": 0.0, "ruvido_min": 0.06, "ruvido_max": 0.14}, {"tinta": Color(0.72, 0.68, 0.58), "opaco": 0.70, "rilievo": 0.1, "ruvido_min": 0.18, "ruvido_max": 0.42, "polvere": 0.28}],
+		"contatto": ["bronzo", {"tinta": Color(0.92, 0.72, 0.34)}, {"tinta": Color(0.40, 0.58, 0.42), "ruvido_min": 0.5, "ruvido_max": 0.9}]},
+	"freccia_laterale": {"lente": ["plastica", {"tinta": Color(0.92, 0.66, 0.36), "opaco": 0.45, "rilievo": 0.0, "ruvido_min": 0.06, "ruvido_max": 0.14}, {"tinta": Color(0.76, 0.52, 0.26), "opaco": 0.58, "rilievo": 0.1, "ruvido_min": 0.2, "ruvido_max": 0.45, "polvere": 0.3}], "corpo": ["plastica", GRIGIA, V_VANO_PLASTICA]},
+	"terzo_stop": {"scatola": ["plastica", GOFFRATA, V_GOFFRATA], "lente": ["plastica", LENTE_ROSSA, V_LENTE_ROSSA]},
+	"luce_targa": {"corpo": ["plastica", GRIGIA, V_PLASTICA], "lente": ["plastica", VETRO, {"tinta": Color(0.70, 0.66, 0.54), "opaco": 0.42, "rilievo": 0.1, "ruvido_min": 0.2, "ruvido_max": 0.5, "polvere": 0.35, "smusso": 0.0}]},
+	# Lampade: bruciata = filamento evaporato, vetro annerito
+	"lampada_h4": {"base": ["zincato", {}, {"polvere": 0.2}], "lame": ["bronzo", {"tinta": Color(0.92, 0.72, 0.34)}, {"polvere": 0.2}], "vetro": ["plastica", VETRO, V_AMPOLLA]},
+	"lampada_p21w": {"base": ["bronzo", {"tinta": Color(0.92, 0.72, 0.34)}, {"ruvido_max": 0.7}], "vetro": ["plastica", VETRO, V_AMPOLLA]},
+	"lampada_py21w": {"base": ["bronzo", {"tinta": Color(0.92, 0.72, 0.34)}, {"ruvido_max": 0.7}], "vetro": ["plastica", AMBRA, V_AMBRA]},
+	"lampada_wy5w": {"vetro": ["plastica", AMBRA, V_AMBRA]},
+	"lampada_w5w": {"vetro": ["plastica", VETRO, V_AMPOLLA]},
+	"lampada_c5w": {"capo_a": ["zincato", {}, {"ruggine": 0.3, "ruggine_viva": 0.3}], "capo_b": ["zincato", {}, {"ruggine": 0.3, "ruggine_viva": 0.3}], "vetro": ["plastica", VETRO, V_AMPOLLA]},
+	# Dei gruppi 7 e 10, si vedono nella vista Elettrico
+	"pompa_benzina": {
+		"flangia": ["plastica", {}, V_PLASTICA], "cestello": ["plastica", {"tinta": Color(0.42, 0.42, 0.39)}, {"tinta": Color(0.40, 0.33, 0.20)}],
+		"colonne": ["acciaio", {}, {}], "molle": ["acciaio", {}, {}], "motore": ["zincato", {}, {"ruvido_max": 0.65}],
+		"filtro": ["smalto_chiaro", {"tinta": Color(0.74, 0.74, 0.68), "ruvido_min": 0.8, "ruvido_max": 1.0}, {"tinta": Color(0.32, 0.25, 0.15), "ruvido_min": 0.8, "ruvido_max": 1.0}],
+		"tubetto": ["plastica", {}, {}], "leva": ["acciaio", {}, {}], "galleggiante": ["plastica", {}, {}]},
+	"valvola_vapori": {"plastica": ["plastica", {}, V_VANO_PLASTICA], "morchia": ["incrostazione", {}, {}]},
+	"interruttore_inerziale": {"scatola": ["plastica", {}, V_DENTRO], "pulsante": ["plastica", {"tinta": Color(0.62, 0.06, 0.02)}, {"tinta": Color(0.50, 0.07, 0.03), "polvere": 0.3, "polvere_colore": POLVERE_CASA}]},
+	"serratura_porta": {"scatola": ["plastica", {}, V_DENTRO], "forchetta": ["zincato", {}, INGRASSATO], "asta": ["zincato", {}, V_DENTRO], "cavo": ["plastica", {}, V_DENTRO]},
+	"serratura_portellone": {"scatola": ["plastica", {}, V_DENTRO], "forchetta": ["zincato", {}, INGRASSATO]},
+	"alzacristallo_ant": {
+		"guida": ["zincato", {}, INGRASSATO], "riduttore": ["plastica", {}, V_DENTRO], "motorino": ["zincato", {}, V_DENTRO], "guaina_alta": ["plastica", {}, V_DENTRO], "guaina_bassa": ["plastica", {}, V_DENTRO],
+		"corsoio": ["plastica", {"tinta": Color(0.76, 0.75, 0.70)}, {"tinta": Color(0.66, 0.58, 0.42), "grasso": 0.3}], "cavetto": ["acciaio", {}, INGRASSATO]},
+	"motorino_tergilunotto": {"cassa": ["alluminio", {}, V_DENTRO], "motore": ["vernice", SATINATA, V_DENTRO], "albero": ["acciaio", {}, V_DENTRO], "gommino": ["gomma", {}, V_GOMMA]},
+	"maniglia_portellone": {"carrozzeria": VERNICE_AUTO, "interruttore": ["plastica", {}, V_DENTRO], "pulsante": ["gomma", {}, V_GOMMA]},
+	"cablaggio_porta_ant": {"innesto": ["gomma", GRIGIA_GOMMA, V_GOMMA], "fili": NASTRO, "spina": ["plastica", {"tinta": Color(0.085, 0.085, 0.09)}, V_DENTRO]},
+	"cablaggio_porta_post": {"innesto": ["gomma", GRIGIA_GOMMA, V_GOMMA], "fili": NASTRO, "spina": ["plastica", {"tinta": Color(0.085, 0.085, 0.09)}, V_DENTRO]},
+	"cablaggio_portellone": {"innesto": ["gomma", GRIGIA_GOMMA, V_GOMMA], "fili": NASTRO, "spina": ["plastica", {"tinta": Color(0.085, 0.085, 0.09)}, V_DENTRO]},
 	"bullone_ruota": {"zinco": ["zincato", {}, {"ruggine": 0.62, "ruggine_viva": 0.42, "polvere": 0.50, "sporco_angoli": 0.65}]},
 	# --- Gruppo 4: motore. Basamento e manovellismo
 	"blocco_motore": {
@@ -435,7 +541,7 @@ const PEZZI := {
 ## Inizio delle varianti che NON contano come pezzo vecchio. Il cerchio storto ha solo un difetto di forma.
 const FRESCHE := ["nuov", "buon", "san", "storto", "destro", "sinistro", "carica", "attrezzo"]
 ## Viste con piu' pezzi rifatte per intero: usano l'officina. "usurati" li' invecchia tutto.
-const VISTE := ["montati", "banco", "posteriore", "sospensione_post", "sterzo", "impianto_freni", "motore", "raffreddamento", "aria"]
+const VISTE := ["montati", "banco", "posteriore", "sospensione_post", "sterzo", "impianto_freni", "motore", "raffreddamento", "aria", "impianto_elettrico"]
 
 ## Mesh che portano con se' punto e normale di partenza: vedi a_riposo.
 const FORMATO_RIPOSO := (Mesh.ARRAY_CUSTOM_RGB_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT) | (Mesh.ARRAY_CUSTOM_RGB_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM1_SHIFT)
@@ -446,6 +552,18 @@ static var _pronti := {}
 
 static func conosce(id: String) -> bool:
 	return PEZZI.has(id) or id in VISTE
+
+
+## Per i materiali messi in material_overlay: gonfiati di 0,3 mm, altrimenti in OpenGL lo strato di sotto li buca a macchie.
+static func strato(m: StandardMaterial3D) -> StandardMaterial3D:
+	m.grow = true
+	m.grow_amount = 0.0003
+	return m
+
+
+## Ricetta di un materiale del GLB. Se il nome intero non c'e' vale l'inizio: "tratto" per tratto_0, tratto_1...
+static func ricetta(id: String, nome: String) -> Array:
+	return PEZZI[id].get(nome, PEZZI[id].get(nome.get_slice("_", 0), []))
 
 
 static func e_vecchia(variante: String) -> bool:
@@ -483,7 +601,7 @@ static func vesti(radice: Node3D, leggera := false, vecchio := false) -> int:
 				m.mesh = a_riposo(m.mesh)
 			for i in m.mesh.get_surface_count():
 				var nome := m.mesh.surface_get_material(i).resource_name
-				if PEZZI[p[0]].has(nome):
+				if not ricetta(p[0], nome).is_empty():
 					m.set_surface_override_material(i, materiale(p[0], nome, p[2], vecchio or e_vecchia(p[1]), leggera, quanti % 4, molle))
 		quanti += 1
 	return quanti
@@ -494,11 +612,11 @@ static func materiale(id: String, nome: String, modello: String, vecchio: bool, 
 	var chiave := "%s|%s|%s|%s|%s|%d|%s" % [id, nome, modello, vecchio, leggera, copia, molle]
 	if _pronti.has(chiave):
 		return _pronti[chiave]
-	var ricetta: Array = PEZZI[id][nome]
-	var v: Dictionary = BASI[ricetta[0]].duplicate()
-	v.merge(ricetta[2 if vecchio else 1], true)
-	if ricetta.size() > 3:
-		v.merge(ricetta[3].get(modello.trim_prefix(id + "_").trim_suffix("_sx"), {}), true)
+	var r := ricetta(id, nome)
+	var v: Dictionary = BASI[r[0]].duplicate()
+	v.merge(r[2 if vecchio else 1], true)
+	if r.size() > 3:
+		v.merge(r[3].get(modello.trim_prefix(id + "_").trim_suffix("_sx"), {}), true)
 	var m := ShaderMaterial.new()
 	m.resource_name = nome
 	m.shader = load("res://materiali/shader/superficie%s%s.gdshader" % ["_trasparente" if v.has("opaco") else "", "_leggera" if leggera else ""])
