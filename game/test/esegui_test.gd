@@ -382,7 +382,7 @@ func _prova_materiali(visore: Node) -> void:
 		vestito = _mesh(visore.contenuto.corpo).get_surface_override_material(0)
 		verifica(vestito.get_shader_parameter("ruggine") > 0.5, "il disco usurato e' arrugginito")
 		_prova_motore_realistico(visore)
-		_premi_vista(visore, "tamburo_post")
+		_premi_vista(visore, "spingidisco")
 		verifica(not visore.officina.visible and visore.get_node("Luce").visible, "gli altri gruppi tengono la luce di prima")
 	visore.officina.leggera = false
 	var alti := []
@@ -427,7 +427,7 @@ func _prova_motore_realistico(visore: Node) -> void:
 func _nudi(radice: Node) -> Array:
 	var out := []
 	for m: MeshInstance3D in radice.find_children("*", "MeshInstance3D", true, false):
-		if m.layers == 0 or m.mesh == null:
+		if m.layers == 0 or m.mesh == null or m.material_override != null:  # veli e tubetti di spiegazione
 			continue
 		for i in m.mesh.get_surface_count():
 			if not m.get_surface_override_material(i) is ShaderMaterial:

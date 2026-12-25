@@ -822,9 +822,10 @@ func _ambienta() -> void:
 		LibreriaMateriali.vesti(contenuto, officina.leggera, vista in LibreriaMateriali.VISTE and variante == "usurati")
 		if contenuto.has_method("rivestito"):
 			contenuto.rivestito()
+		officina.allarga({"sterzo": 1.7, "impianto_freni": 2.6}.get(vista, 1.0))
 		officina.posa(_suolo())
-		if contenuto is FrenoAnteriore:
-			contenuto.terra.layers = 0  # al suo posto c'e' il pavimento dell'officina
+		for n: MeshInstance3D in contenuto.find_children("Terra", "MeshInstance3D", true, false):
+			n.layers = 0  # al suo posto c'e' il pavimento dell'officina
 	else:
 		officina.spegni(get_viewport())
 
@@ -835,6 +836,10 @@ func _suolo() -> float:
 		return (contenuto.transform * Vector3(contenuto.terra.position.x - 0.01, 0, 0)).y
 	if contenuto is Motore:  # le gomme toccano terra; fuori dall'auto il motore pende dalla gru e si guarda anche da sotto
 		return lerpf(-0.559, -1.15, contenuto.estratto)
+	if contenuto is SospensionePosteriore:
+		return (contenuto.transform * Vector3(contenuto.suolo(), 0, 0)).y
+	if vista in ["posteriore", "sterzo", "impianto_freni"]:  # auto sul ponte, gomme a 10 cm da terra
+		return (contenuto.transform * Vector3(0.385, 0, 0)).y
 	return -0.6
 
 
@@ -846,6 +851,10 @@ func _process(delta: float) -> void:
 	if officina.visible and contenuto is FrenoAnteriore:
 		officina.posa(_suolo())
 		officina.appoggia(contenuto.transform * Vector3(0.28, 0.005, 0), contenuto.a_terra if contenuto.ruota.visible else 0.0)
+	elif officina.visible and contenuto is SospensionePosteriore:
+		officina.posa(_suolo())
+		var gomma: Vector3 = contenuto.impronta()
+		officina.appoggia(contenuto.transform * gomma, contenuto.a_terra if contenuto.freno.ruota.visible else 0.0)
 	elif officina.visible:
 		officina.posa(_suolo())
 		if contenuto is Motore:
@@ -937,7 +946,7 @@ func apri(nome: String) -> void:
 	if nome == "sospensione_post":
 		parte = null
 		%Titolo.text = "Sospensione posteriore"
-		%Info.text = "Un solo assale lega le due ruote e gira sulle boccole davanti.\n\nLa molla regge il peso, l'ammortizzatore frena i rimbalzi: qui sono separati.\n\nArancione: tratto di scocca."
+		%Info.text = "Un solo assale lega le due ruote e gira sulle boccole davanti.\n\nLa molla regge il peso, l'ammortizzatore frena i rimbalzi: qui sono separati.\n\nGrigio opaco: tratto di scocca."
 		_pulsanti({"nuovi": "Nuovi", "usurati": "Usurati"})
 		mostra("nuovi")
 		return

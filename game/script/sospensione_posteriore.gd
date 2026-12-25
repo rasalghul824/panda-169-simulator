@@ -165,6 +165,16 @@ func monta(usato: bool, sinistra := false) -> void:
 	_posa()
 
 
+## Altezza della faccia di sopra del pavimento (m, verso il basso).
+func suolo() -> float:
+	return _terra.position.x - 0.01
+
+
+## Dove la gomma tocca terra (m).
+func impronta() -> Vector3:
+	return _terra.position - Vector3(0.01, 0, 0)
+
+
 ## Rotazione dell'assale attorno alle boccole, in mm. Positiva = la ruota sale.
 func _giro(gradi: float) -> Transform3D:
 	var b := Basis(Vector3.UP, -deg_to_rad(gradi))

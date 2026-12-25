@@ -162,15 +162,11 @@ func monta(usato: bool) -> void:
 	for n in 2:
 		_aggiungi("Dado pompa %d" % n, "dado_pompa_freni", usato, Transform3D(Basis(Vector3.RIGHT, PI / 2.0), servo + Vector3(0, (2 * n - 1) * j, -FLANGIA_POMPA - FACCIA_DADO_POMPA)))
 	for c in CIRCUITI:
-		var m := StandardMaterial3D.new()
-		m.albedo_color = Color(0.10, 0.12, 0.11) if not usato else Color(0.33, 0.17, 0.09)
-		m.metallic = 0.4
-		m.roughness = 0.45
-		m.emission_enabled = true
-		m.emission = TINTE[c]
+		var m := StandardMaterial3D.new()  # luce sommata al tubo vero, solo quando c'e' pressione
+		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+		m.disable_fog = true
 		_luci[c] = m
-		for n in CIRCUITI[c]:
-			(pezzi["tubi " + n] as MeshInstance3D).material_override = m
 	for s in 2:
 		_monta_lato(s == 1, usato)
 	bottiglia = Parte.carica("bottiglia_spurgo").modello("attrezzo")
@@ -240,7 +236,9 @@ func _posa() -> void:
 	avanzamento = [(corsa + LUCE_PISTONI if rotto else corsa) * forza, corsa * forza]
 	pressione = {"a": forza, "b": 0.0 if rotto else forza}
 	for c in _luci:
-		_luci[c].emission_energy_multiplier = 1.6 * pressione[c]
+		_luci[c].albedo_color = TINTE[c] * 1.6 * pressione[c]
+		for n in CIRCUITI[c]:
+			(pezzi["tubi " + n] as MeshInstance3D).material_overlay = _luci[c] if pressione[c] > 0.01 else null
 	var via_pompa := Avantreno.lungo([Vector3.ZERO, Vector3(0, 0, -0.14), Vector3(-0.35, 0, -0.14)], clampf(pompa_tolta * 2.0 - 1.0, 0.0, 1.0))
 	var via_servo := Avantreno.lungo([Vector3.ZERO, Vector3(0, 0, -0.16), Vector3(-0.4, 0, -0.16)], servofreno_tolto)
 	for n in ["pompa alluminio", "serbatoio plastica", "serbatoio tappo", "serbatoio gommino_a", "serbatoio gommino_b", "serbatoio liquido", "pompa pistone_a", "pompa pistone_b"]:
