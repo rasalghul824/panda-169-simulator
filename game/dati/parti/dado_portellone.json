@@ -1,0 +1,82 @@
+{
+  "id": "dado_portellone",
+  "nome": "Dado M6 del portellone",
+  "gruppo": "porte",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 4,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "acciaio zincato",
+    "densita_kg_m3": 7850
+  },
+  "quote": {
+    "diametro_filetto": {
+      "valore": 6.0,
+      "unita": "mm",
+      "stato": "catalogo",
+      "nota": "Manuale Fiat: M6.",
+      "fonte": "elearn_regola_portellone"
+    },
+    "passo_filetto": {
+      "valore": 1.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Passo usuale per M6. Da misurare."
+    },
+    "altezza": {
+      "valore": 5.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "chiave": {
+      "valore": 10.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "nuovo": {
+      "etichetta": "Nuovo",
+      "modello": "res://modelli/dado_portellone_nuovo.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Guarda se il segno del contorno combacia ancora.",
+    "azione": "Ispeziona",
+    "nuovo": {
+      "esito": 0,
+      "testo": "Quattro, due per cerniera: 8 Nm dal manuale Fiat. Prima segna il contorno della cerniera col pennarello, poi allenta: le asole sono la regolazione del portellone"
+    }
+  },
+  "mostra": [
+    [
+      "Filetto",
+      "diametro_filetto"
+    ],
+    [
+      "Chiave",
+      "chiave"
+    ]
+  ],
+  "serraggi": {
+    "portellone": {
+      "valore": 8,
+      "unita": "Nm",
+      "stato": "catalogo",
+      "fonte": "elearn_regola_portellone",
+      "nota": "0,8 daNm nel manuale."
+    }
+  },
+  "montaggio": {
+    "origine": "faccia d'appoggio",
+    "asse_godot": "dado verso -Y"
+  },
+  "fonti": {
+    "elearn_regola_portellone": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753120"
+  }
+}

@@ -1,6 +1,6 @@
 # Diagnosi completa
 
-Vista **Insieme > Diagnosi**. Un'auto intera con un difetto: il cliente racconta, tu scegli le prove, leggi lo strumento e sostituisci il pezzo. 103 guasti, 63 prove, 115 pezzi tra cui scegliere.
+Vista **Insieme > Diagnosi**. Un'auto intera con un difetto: il cliente racconta, tu scegli le prove, leggi lo strumento e sostituisci il pezzo. 110 guasti, 65 prove, 122 pezzi tra cui scegliere.
 
 ![Il cliente](../img/diagnosi_auto.png)
 ![Lo strumento](../img/diagnosi_strumento.png)
@@ -42,6 +42,10 @@ Nove guasti: rele' T14, lampada e massa C11 dei fendinebbia, massa C20, fili nel
 Tredici guasti: due lampade delle frecce, leva, pulsante di emergenza, motorino e contatti della serratura del portellone, massa nel soffietto, tergilunotto bloccato, fine corsa, leva del tergi, molle a gas, braccio spanato. Due prove nuove, "Prova la serratura" e "Lascialo a metà corsa"; il giro delle luci conta le frecce, quello dei servizi prova il tergilunotto anche in retromarcia. Spia nuova: **avaria luci**, perché il body computer controlla le frecce da solo.
 
 ![La massa del portellone](../img/diagnosi_portellone.png)
+
+Secondo blocco, sette guasti: lampada e pulsante del retronebbia, lampada e filo delle luci targa, lampada del terzo stop, guarnizione tagliata, cerniera lasca. Due prove nuove: "Guarda la luce attorno al portellone" e "Foglio di carta e canna dell'acqua". La spia **avaria luci** ora vale per tutte le lampade che il body computer controlla davvero: posizioni, targa, tre stop, retronebbia e frecce (`CONTROLLATE`).
+
+![Lampada del retronebbia](../img/diagnosi_retronebbia.png)
 
 ## Da dove vengono i numeri
 

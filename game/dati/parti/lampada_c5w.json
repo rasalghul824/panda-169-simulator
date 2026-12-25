@@ -1,0 +1,82 @@
+{
+  "id": "lampada_c5w",
+  "nome": "Lampada C5W",
+  "gruppo": "porte",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "vetro",
+    "densita_kg_m3": 2300
+  },
+  "quote": {
+    "diametro": {
+      "valore": 11.0,
+      "unita": "mm",
+      "stato": "catalogo",
+      "nota": "Tubo di vetro.",
+      "fonte": "lampada_targa"
+    },
+    "lunghezza": {
+      "valore": 36.0,
+      "unita": "mm",
+      "stato": "catalogo",
+      "nota": "Totale. Altri cataloghi: 35, 38 e 39.",
+      "fonte": "lampada_targa"
+    },
+    "potenza": {
+      "valore": 5,
+      "unita": "W",
+      "stato": "catalogo",
+      "nota": "A siluro, attacco SV8,5.",
+      "fonte": "lampada_targa"
+    }
+  },
+  "varianti": {
+    "nuova": {
+      "etichetta": "Buona",
+      "modello": "res://modelli/lampada_c5w_nuova.glb"
+    },
+    "bruciata": {
+      "etichetta": "Bruciata",
+      "modello": "res://modelli/lampada_c5w_bruciata.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Guardala controluce.",
+    "azione": "Ispeziona",
+    "nuova": {
+      "esito": 0,
+      "testo": "5 watt, a siluro. Si toglie tirando un contatto di lato con l'unghia, mai col cacciavite: il vetro si spacca"
+    },
+    "bruciata": {
+      "esito": 2,
+      "testo": "Filamento rotto o vetro nero. Se dura poco, guarda i contatti: laschi e ossidati scaldano"
+    }
+  },
+  "mostra": [
+    [
+      "Diametro",
+      "diametro"
+    ],
+    [
+      "Lunghezza",
+      "lunghezza"
+    ],
+    [
+      "Potenza",
+      "potenza"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "centro della lampada",
+    "asse_godot": "lunga lungo Y"
+  },
+  "fonti": {
+    "lampada_targa": "https://www.auto-doc.it/pezzi-di-ricambio/luce-targa-10564/fiat/panda/panda-169"
+  }
+}

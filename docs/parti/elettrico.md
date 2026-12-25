@@ -1,6 +1,6 @@
 # Impianto elettrico
 
-Gruppi **Batteria**, **Elettrico**, **Sensori**; viste **Insieme > Elettrico** (tutta l'auto, 30 passi) e **Insieme > Schema** (schema calcolato, tester, 14 tavole, 43 guasti da trovare). In tutto 45 schede, 32 metri di fasci e cavi, 66 connettori, piu' i fili dentro le porte.
+Gruppi **Batteria**, **Elettrico**, **Sensori**; viste **Insieme > Elettrico** (tutta l'auto, 32 passi) e **Insieme > Schema** (schema calcolato, tester, 16 tavole, 48 guasti da trovare). In tutto 46 schede, 32 metri di fasci e cavi, 66 connettori, piu' i fili dentro le porte.
 
 Pompa benzina (N40), elettrovalvola dei vapori (L10) e interruttore inerziale (I50) sono nel gruppo Benzina; le sonde lambda (K17, K18) nel gruppo Motore.
 
@@ -61,6 +61,7 @@ Pompa benzina (N40), elettrovalvola dei vapori (L10) e interruttore inerziale (I
 | Freccia laterale | larghezza 65, altezza 28, profondità 18 | 0 su 3 |
 | Lampada WY5W | diametro 10,3, altezza 26,8, potenza 5 | 0 su 3 |
 | Lampada PY21W | potenza 21 | 2 su 3 |
+| Lampada P21W (retronebbia a sinistra, retromarcia a destra) | potenza 21 | 2 su 3 |
 
 **Sensori**
 
@@ -86,7 +87,7 @@ Pompa benzina (N40), elettrovalvola dei vapori (L10) e interruttore inerziale (I
 - **Fendinebbia** (E2030): il pulsante sulla mostrina H90 manda una massa (C20) al piedino O11 del body computer; con le posizioni accese questo chiude T14 (bobina da F31, sotto chiave). La corrente arriva ai faretti **F15 (sinistro) e F16 (destro)**, massa C11. **F15 e F16 sono sigle dei faretti, non fusibili**: il fusibile e' F30 da 15 A. Nello schema il destro si chiama F16d, perche' F16 e' gia' il fusibile dell'iniezione.
 - **Alzacristalli** (E3050): H42 e H43 mandano solo segnali di massa; i rele' sono dentro il body computer, che inverte i due fili del motorino. F47 e F48 da 20 A: quale sia il lato guida il manuale non lo dice, qui F47.
 - **Chiusura centralizzata** (E3040): comandano i contatti nella serratura di chi guida (N50) o il telecomando; F38. Con una porta aperta non chiude.
-- **Frecce, portellone, tergilunotto** (E2020, E3040, E3021): `portellone.md`.
+- **Frecce, portellone, tergilunotto, retronebbia, targa e terzo stop** (E2020, E3040, E3021, E2031, E2010, E2021): `portellone.md`.
 - **Codici corretti**: il motorino del tergicristallo e' **N15** e la pompa lavavetri **N22** (E3020). Prima qui si chiamavano N50 e N52, ma N50 e' la serratura.
 - **Lampade**: H4 60/55 W, P21/5W, P21W, W5W, dal libretto.
 - **Batteria a sinistra**, lato guidatore: visto sull'auto. Il libretto la mette a destra coi fusibili accanto: qui i fusibili l'hanno seguita, davanti alla batteria: visto anche questo sull'auto.
@@ -138,7 +139,7 @@ Solidi chiusi, quote, quantità; **nessun contatto tra cavi, pezzi nuovi e tutto
 
 ## Non modellati
 
-Luci targa, retronebbia, radio, airbag, presa diagnosi, fermagli dei cavi, molletta e cappuccio della H4.
+Radio, airbag, fermagli dei cavi, molletta e cappuccio della H4.
 
 ## Fonti
 

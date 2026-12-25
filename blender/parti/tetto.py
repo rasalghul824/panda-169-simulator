@@ -27,6 +27,24 @@ def crea(variante="nuovo"):
         meno(centina, [tra(foglio(a, c, 4, s + 0.9), foglio(a, c, 4, s + 14.8))])
         dd = lin(-MEZZO_TETTO, MEZZO_TETTO, 41)
         fondi(o, centina)
+    # Rinforzi delle cerniere del portellone: scatolati, coi dadi saldati dentro.
+    import portellone_comune as T
+    from cellula import GIU, Vector, dado_saldato, filettato
+    d0, d1, z0, z1 = T.RINFORZO
+    b = T.SOTTO_TETTO
+    viti = []
+    for v in (1, -1):
+        def blocco(a, su, giu):
+            dd = lin(v * (d0 + a), v * (d1 - a), 5)
+            zz = lin(z0 + a, z1 - a, 6)
+            return tra([[A(su, M + d, z) for z in zz] for d in dd], [[A(tetto(z, d) - giu, M + d, z) for z in zz] for d in dd])  # noqa: B023
+        r = blocco(0.0, b, s - 0.3)
+        meno(r, [blocco(1.2, b + 1.2, s + 0.2)])
+        fondi(o, r)
+        viti += [(p if v > 0 else Vector((p.x, 2 * M - p.y, p.z)), GIU, "vite_cerniera_portellone", T.STRETTO_CERN) for p in T.VITI_CERN_P]
+    for q in viti:
+        fondi(o, dado_saldato(*q))
+    meno(o, [filettato(*q[:3]) for q in viti])
     return finito(ID, [(o, "carrozzeria", TINTA)], 40)
 
 

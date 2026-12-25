@@ -1,0 +1,77 @@
+{
+  "id": "terzo_stop",
+  "nome": "Terzo stop",
+  "gruppo": "porte",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "plastica",
+    "densita_kg_m3": 1150
+  },
+  "quote": {
+    "larghezza": {
+      "valore": 160.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "altezza": {
+      "valore": 24.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "profondita": {
+      "valore": 35.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "buono": {
+      "etichetta": "Buono",
+      "modello": "res://modelli/terzo_stop_buono.glb"
+    },
+    "spaccato": {
+      "etichetta": "Spaccato",
+      "modello": "res://modelli/terzo_stop_spaccato.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Un aiutante frena: tre luci, non due.",
+    "azione": "Ispeziona",
+    "buono": {
+      "esito": 0,
+      "testo": "F40, con un filo tutto suo dal body computer (piedino E6). Lampada W5W. Qui sta dietro il lunotto, in alto: posizione da confermare sull'auto"
+    },
+    "spaccato": {
+      "esito": 1,
+      "testo": "Lente rotta: dietro si vede luce bianca, che di notte sembra una retromarcia. Si cambia tutta la luce"
+    }
+  },
+  "mostra": [
+    [
+      "Larghezza",
+      "larghezza"
+    ],
+    [
+      "Altezza",
+      "altezza"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "elearn_stop": "http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753509"
+  }
+}

@@ -53,15 +53,15 @@
     }
   },
   "ispezione": {
-    "invito": "Portellone APERTO: chiudi la forchetta con un cacciavite e premi la maniglia. Deve scattare.",
+    "invito": "Portellone APERTO: chiudi la forchetta con un cacciavite e premi il pulsante sotto il maniglione. Deve scattare.",
     "azione": "Ispeziona",
     "buona": {
       "esito": 0,
-      "testo": "Due spine: due fili al motorino N57, tre ai contatti I33. Il motorino libera la forchetta, le guarnizioni spingono fuori il portellone. Un contatto dice al body computer che è aperto"
+      "testo": "Due spine: due fili al motorino N57, l'altra al contatto 'portellone aperto' di I33. Il motorino libera la forchetta, le guarnizioni spingono fuori il portellone. Il comando arriva dal pulsante sotto il maniglione"
     },
     "guasta": {
       "esito": 2,
-      "testo": "Premi la maniglia, arrivano 12 volt e non scatta: motorino N57 aperto. Per uscirne ribalta i sedili e sgancia la forchetta da dentro. Si cambia la serratura intera"
+      "testo": "Premi il pulsante, arrivano 12 volt e non scatta: motorino N57 aperto. Per uscirne ribalta i sedili e sgancia la forchetta da dentro. Si cambia la serratura intera"
     }
   },
   "mostra": [

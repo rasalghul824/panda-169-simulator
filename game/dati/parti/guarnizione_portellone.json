@@ -1,0 +1,80 @@
+{
+  "id": "guarnizione_portellone",
+  "nome": "Guarnizione del portellone",
+  "gruppo": "porte",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [
+      "51761920"
+    ],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "gomma",
+    "densita_kg_m3": 600
+  },
+  "quote": {
+    "larghezza": {
+      "valore": 9.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Sezione semplificata. Da misurare."
+    },
+    "altezza": {
+      "valore": 9.7,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Sezione semplificata. Da misurare."
+    },
+    "larghezza_alto": {
+      "valore": 5.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Sotto il tetto resta meno spazio; davanti alle cerniere fa una deviazione ipotizzata. Da misurare."
+    }
+  },
+  "varianti": {
+    "buona": {
+      "etichetta": "Buona",
+      "modello": "res://modelli/guarnizione_portellone_buona.glb"
+    },
+    "strappata": {
+      "etichetta": "Strappata",
+      "modello": "res://modelli/guarnizione_portellone_strappata.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Chiudi un foglio di carta nel portellone e tira.",
+    "azione": "Ispeziona",
+    "buona": {
+      "esito": 0,
+      "testo": "Un anello solo, a incastro. Il riferimento va messo davanti allo scontrino, dal manuale Fiat. Si infila partendo da lì, senza tirarla: tirata, dopo un mese si ritira e lascia un buco"
+    },
+    "strappata": {
+      "esito": 1,
+      "testo": "Taglio in basso: acqua nel vano della ruota di scorta e fumi di scarico in abitacolo. Prova col foglio di carta: chiuso, non deve sfilarsi"
+    }
+  },
+  "mostra": [
+    [
+      "Larghezza",
+      "larghezza"
+    ],
+    [
+      "Altezza",
+      "altezza"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "elearn_guarnizione": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753123",
+    "guarnizione": "https://www.ebay.it/p/16029192773"
+  }
+}
