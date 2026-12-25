@@ -4,6 +4,13 @@ Simulatore didattico di una sola auto: Fiat Panda (169) 1.2 8v. L'utente impara 
 
 **All'inizio di ogni chat leggere `docs/STATO.md`.** Una chat = un componente.
 
+## Estetica: rimandata, poi su TUTTI i pezzi
+
+Deciso dall'utente il 25 dicembre 2026. Lo stile realistico provato su freno anteriore e ruota (ramo `grafica-realistica`) **e' approvato**, ma prima si finiscono tutte le parti tecniche.
+
+- **Fino ad allora**: solo parti tecniche. Non estendere lo stile, non proporlo a ogni chat. I pezzi nuovi usano i materiali semplici di sempre, con nomi chiari (`ghisa`, `zinco`, `gomma`...): serviranno a scegliere il materiale vero.
+- **Quando l'utente lo chiede**: va rifatta l'estetica di OGNI pezzo del gioco, nessuno escluso, compresi quelli aggiunti dopo la prova. Metodo, ordine dei gruppi e foto da chiedere: `docs/GRAFICA.md` nel ramo `grafica-realistica`. Il lavoro e' finito solo quando nessun pezzo ha piu' i materiali vecchi.
+
 ## Procedura per ogni componente
 
 1. Cercare quote e foto su cataloghi ricambi. Mai inventare: ogni quota ha uno stato.

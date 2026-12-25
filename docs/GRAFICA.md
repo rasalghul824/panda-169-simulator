@@ -1,6 +1,6 @@
 # Grafica realistica
 
-Stato: prova su freno anteriore e ruota, ramo `grafica-realistica`. In attesa di approvazione.
+Stato: stile approvato dall'utente il 25 dicembre 2026, provato su freno anteriore e ruota (ramo `grafica-realistica`). Il resto si fa quando lo chiede, dopo le parti tecniche: allora vanno rifatti TUTTI i pezzi, anche quelli aggiunti nel frattempo.
 
 ## Come e' fatta
 

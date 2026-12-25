@@ -2,9 +2,9 @@
 
 Aggiornato: 24 dicembre 2026
 
-## Grafica realistica (ramo `grafica-realistica`, IN ATTESA DI APPROVAZIONE)
+## Grafica realistica: stile approvato, lavoro rimandato
 
-Prova fatta solo su freno anteriore e ruota (vista "Davanti" e pezzi singoli del gruppo). Gli altri gruppi hanno i materiali di prima. Tutto in `docs/GRAFICA.md`: com'e' fatta, difetti rimasti, piano per il resto dell'auto, foto da chiedere all'utente. **Non estenderla finche' l'utente non approva.**
+Il 25 dicembre 2026 l'utente ha approvato lo stile della prova (freno anteriore e ruota, ramo `grafica-realistica`). Prima si completano le parti tecniche; **quando lo chiede, si rifa' l'estetica di ogni pezzo**. Regola in `CLAUDE.md`, metodo e piano in `docs/GRAFICA.md`.
 
 ## Decisioni prese
 
