@@ -14,9 +14,9 @@ const SFONDO_AUTO := ["volante", "servofreno", "pedale_freno", "leva_freno_mano"
 ## Pezzi elettrici gia' modellati con altri gruppi.
 const DEL_MOTORE := ["alternatore", "motorino_avviamento", "bobina_accensione", "rampa_iniettori", "sensore_giri", "sensore_fase", "sonda_lambda", "sonda_valle", "candela"]
 const DELL_AUTO := ["centralina_abs", "piantone_sterzo", "elettroventola", "pompa_benzina", "valvola_vapori", "interruttore_inerziale", "ventola_abitacolo", "resistenza_ventola", "comandi_riscaldatore"]
-const TINTA_CAVI := {"cablaggio_motore": Color("2f9e6e"), "cablaggio_anteriore": Color("2b6fb5"), "cablaggio_plancia": Color("8a5bc4"), "cablaggio_posteriore": Color("c2507c"), "cablaggio_fendinebbia": Color("d0a02a"), "cablaggio_porte": Color("2fa3a0")}
+const TINTA_CAVI := {"cablaggio_motore": Color("2f9e6e"), "cablaggio_anteriore": Color("2b6fb5"), "cablaggio_plancia": Color("8a5bc4"), "cablaggio_posteriore": Color("c2507c"), "cablaggio_fendinebbia": Color("d0a02a"), "cablaggio_porte": Color("2fa3a0"), "cablaggio_frecce": Color("e07b39")}
 ## Pezzi elettrici di carrozzeria e porte: file -> id.
-const DI_ALTRI := {"carrozzeria": ["fendinebbia"], "porte": ["serratura_porta", "alzacristallo_ant", "cablaggio_porta_ant", "cablaggio_porta_post"]}
+const DI_ALTRI := {"carrozzeria": ["fendinebbia"], "porte": ["serratura_porta", "alzacristallo_ant", "cablaggio_porta_ant", "cablaggio_porta_post", "serratura_portellone", "motorino_tergilunotto", "cablaggio_portellone"]}
 const USATI := ["fusibile F22", "rele T09"]  ## Nello stato usurato tra tanti fusibili se ne brucia uno.
 const PIEGA := 190.0  ## mm di cavo che si piegano alzando un morsetto.
 ## Pezzi che si muovono, per ogni passo: [inizio del nome del pezzo, spostamento mm, da, a, resta in vista?].
@@ -26,7 +26,7 @@ const MOSSE := {
 	"batteria_tolta": [["batteria", SU * 420, 0.0, 1.0], ["vaschetta_batteria", SU * 420, 0.5, 1.0]],
 	"centralina_aperta": [["centralina_vano_motore coperchio", SU * 130 + DIETRO * 60, 0.0, 1.0]],
 	"fusibili_tolti": [["fusibile F", "estrai", 0.0, 0.7, true], ["rele ", "estrai", 0.3, 1.0, true]],
-	"lampade_tolte": [["lampada_h4", DIETRO * 120, 0.0, 1.0, true]],
+	"lampade_tolte": [["lampada_h4", DIETRO * 120, 0.0, 1.0, true], ["lampada_py21w davanti", DIETRO * 90, 0.1, 1.0, true], ["lampada_wy5w destra", -DX * 70, 0.1, 1.0, true], ["lampada_wy5w sinistra", DX * 70, 0.1, 1.0, true]],
 	"sensori_staccati": [["sensore_temperatura", SU * 90, 0.0, 1.0], ["sensore_pressione", SU * 90, 0.0, 1.0], ["sensore_farfalla", SU * 90, 0.1, 1.0], ["attuatore_minimo", DIETRO * 90, 0.1, 1.0], ["pressostato_olio", DIETRO * 90, 0.2, 1.0], ["sensore_detonazione", DIETRO * 90, 0.2, 1.0],
 		["sensore_giri", DIETRO * 90, 0.0, 1.0], ["sensore_fase", SU * 90, 0.0, 1.0], ["sonda_lambda", SU * 90, 0.2, 1.0], ["sonda_valle", -DX * 90, 0.2, 1.0]],
 }
@@ -42,13 +42,16 @@ const PASSI := [
 	["Segui i fendinebbia", "circuito", 9.0, "La presa è sul body computer, sotto la plancia a sinistra. Le centraline parlano con lui sulla rete, e lui parla con lo strumento."],
 	["Segui gli alzacristalli", "circuito", 10.0, "Fendinebbia: il pulsante H90 parla col body computer, T14 e F30 mandano la corrente. F15 è il faretto sinistro, F16 il destro, massa C11."],
 	["Segui le serrature", "circuito", 11.0, "Alzacristalli: interruttori sulla plancia, relè nel body computer, F47 e F48. I fili entrano nella porta accanto alla cerniera: è lì che si spezzano."],
-	["Rivedi tutto", "circuito", 0.0, "Chiusura centralizzata: comanda la serratura di chi guida, il body computer aziona tutte e quattro. Un fusibile solo, F38."],
+	["Segui le frecce", "circuito", 12.0, "Chiusura centralizzata: comanda la serratura di chi guida, il body computer aziona tutte e quattro. Un fusibile solo, F38."],
+	["Segui il portellone", "circuito", 13.0, "Frecce: tre per lato. Faro e fanale hanno i loro fili; le due laterali, F20 e F21, un ramo a parte che passa la paratia a sinistra."],
+	["Segui il tergilunotto", "circuito", 14.0, "Portellone: il fascio sale a sinistra fin sotto il tetto ed entra col soffietto. Motorino N57 e contatti I33 sono nella serratura, massa C30."],
+	["Rivedi tutto", "circuito", 0.0, "Tergilunotto: N16, fusibile F52, comando dalla leva H5. Stesso soffietto della serratura: se muoiono insieme, il filo rotto è lì."],
 	["Stacca il negativo", "negativo_staccato", 1.0, "Quadro spento, chiave in tasca, aspetta qualche minuto che le centraline si addormentino. SEMPRE prima il meno: se la chiave da 10 tocca la scocca non succede nulla."],
 	["Stacca il positivo", "positivo_staccato", 1.0, "Allarga il morsetto e sfilalo dritto, senza fare leva sul polo. Ora il positivo. Per l'airbag aspetta il tempo scritto sul manuale."],
 	["Togli la batteria", "batteria_tolta", 1.0, "Prima la fascia che la ferma: una vite da 13, vista 'Scocca'. Pesa una dozzina di chili e contiene acido: dritta, con guanti e occhiali."],
 	["Apri la centralina", "centralina_aperta", 1.0, "Sgancia la molletta e le linguette: coperchio via. Sotto c'è la legenda, tienila davanti."],
 	["Estrai fusibili e relè", "fusibili_tolti", 1.0, "Con la pinzetta di plastica, uno alla volta. Fotografa prima. Il colore dice gli ampere: 5 beige, 7,5 marrone, 10 rosso, 15 azzurro, 20 giallo, 30 verde."],
-	["Togli le lampade", "lampade_tolte", 1.0, "Spina, cappuccio, molletta: la H4 esce all'indietro. Non toccare il vetro con le dita."],
+	["Togli le lampade", "lampade_tolte", 1.0, "Spina, cappuccio, molletta: la H4 esce all'indietro. La freccia si gira e si sfila col portalampada. Non toccare il vetro con le dita."],
 	["Smonta i sensori", "sensori_staccati", 1.0, "Si preme la linguetta e si tira la spina, MAI i fili. Quello di temperatura fa uscire acqua: motore freddo."],
 	["Rimonta i sensori", "sensori_staccati", 0.0, "Sedi pulite. La vite del sensore di detonazione va stretta alla coppia giusta: cercala sul manuale d'officina."],
 	["Rimetti le lampade", "lampade_tolte", 0.0, "Le tre alette hanno larghezze diverse: entra in un verso solo. Poi controlla l'altezza dei fari."],
@@ -69,6 +72,9 @@ const SGUARDI := {
 	"circuito 9": [Vector3(-0.35, -0.6, -0.2), 2.4, Vector2(2.4, 0.4)],
 	"circuito 10": [Vector3(-0.45, -0.68, 0.7), 2.9, Vector2(-0.6, 0.45)],
 	"circuito 11": [Vector3(-0.4, -0.68, 1.1), 3.6, Vector2(-0.6, 0.5)],
+	"circuito 12": [Vector3(-0.5, -0.68, 1.0), 4.4, Vector2(2.3, 0.45)],
+	"circuito 13": [Vector3(-0.85, -0.8, 2.3), 2.4, Vector2(-0.7, 0.3)],
+	"circuito 14": [Vector3(-0.85, -0.8, 2.3), 2.4, Vector2(-0.7, 0.3)],
 	"negativo_staccato": [Vector3(-0.44, -0.89, -0.12), 0.75, Vector2(2.55, 0.6)],
 	"positivo_staccato": [Vector3(-0.44, -0.89, -0.12), 0.75, Vector2(2.55, 0.6)],
 	"batteria_tolta": [Vector3(-0.48, -0.89, -0.1), 1.2, Vector2(2.55, 0.45)],

@@ -73,6 +73,13 @@ def crea(variante="sana", sinistra=False):
     viti += [(p + Vector((0, 0, DZ)), IND, "vite_cerniera_porta", ala + 2 * GIOCO + 2.0) for p in VITI_CERNIERE]
     viti += [(sulla_cintura(su, z, SOTTO_VITE), SX, "vite_cintura", SOTTO_VITE - PROF + s) for su, z in VITI_CINTURA]
     viti += [(sulla_cintura(*VITE_BASSA, SOTTO_VITE), SX, "vite_sedile", SOTTO_VITE - PROF + s)]
+    # Mensolina del perno della molla a gas.
+    import portellone_comune as T
+    s0, s1, d0, d1 = T.MENSOLA_MS
+    c = T.ATTACCO_S.z
+    fondi(o, scatola(s0, s1, M + d0, M + d1 - 18.0, c - 18.0, c + 18.0, 1.0))
+    meno(o, [scatola(s0 + 2.0, s1 - 2.0, M + d0 + 2.0, M + d1 - 24.0, c - 16.0, c + 16.0, 0.3)])
+    viti.append((T.ATTACCO_S + DX * T.SFERA, SX, "perno_molla_gas", 2.0))
     for v in viti:
         fondi(o, dado_saldato(*v))
     meno(o, [filettato(*v[:3]) for v in viti])

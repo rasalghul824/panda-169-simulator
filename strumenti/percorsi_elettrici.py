@@ -22,7 +22,7 @@ from abitacolo import montati as abitacolo  # noqa: E402
 H = 10.0
 INIZIO, FINE = np.array([-1000.0, -1560.0, -760.0]), np.array([330.0, 200.0, 2960.0])
 FORMA = np.ceil((FINE - INIZIO) / H).astype(int)
-PARATIA, PASSAGGI = 310.0, [(-330.0, -1190.0), (-300.0, -640.0)]   # fori nella paratia: x, y
+PARATIA, PASSAGGI = 310.0, [(-330.0, -1190.0), (-300.0, -640.0), (-460.0, -1305.0)]   # fori nella paratia: x, y
 GRAFFA = 45.0           # oltre questa distanza dai pezzi il cavo non ha dove fissarsi: costa di piu'
 VUOTO = {"collettore_scarico": 55.0, "tubo_scarico": 60.0, "silenziatore": 60.0, "cinghia": 25.0, "elettroventola": 14.0, "radiatore": 12.0, "manicotto": 12.0, "tubo_acqua": 12.0, "puleggia": 22.0, "gomma": 40.0, "cerchio": 40.0, "semiasse": 25.0, "volante": 25.0, "pedale": 20.0, "pedale_frizione": 20.0}
 # Zone dove un cavo non deve passare. min, max.
@@ -43,6 +43,7 @@ CABLAGGI = {
     "cablaggio_plancia": (None, ["M1 A", ("B1 Y", 16), ("H1", 5), ("H5", 10), ("E50", 8), ("I30", 2), ("M86", 6), ("massa C15", 3), ("N85", 2), ("O30", 4), ("H80", 5), ("massa C16", 3)]),
     "cablaggio_fendinebbia": (None, ["B1 Z", ("F16", 2), ("F15", 2), ("massa C11", 2)]),
     "cablaggio_porte": (None, ["M1 M", ("D30", 8), ("H42", 3), ("H90", 2), ("massa C20", 5), ("D31", 6), ("H43", 3), ("D35", 4), ("D36", 4)]),
+    "cablaggio_frecce": (None, ["M1 F", ("PTL", 9), ("F21", 2), ("F20", 2)]),
     "cablaggio_posteriore": (None, ["M1 C", ("I50", 3), ("I40", 1), ("N40", 4), ("massa C30", 2), ("K72 dx", 2), ("K72 sx", 2), ("F31", 6), ("F30", 6)]),
 }
 

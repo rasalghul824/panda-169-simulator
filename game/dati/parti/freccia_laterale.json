@@ -1,0 +1,86 @@
+{
+  "id": "freccia_laterale",
+  "nome": "Freccia laterale",
+  "gruppo": "elettrico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "lato": "destro; il sinistro e' lo specchio",
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "plastica",
+    "densita_kg_m3": 1150
+  },
+  "quote": {
+    "larghezza": {
+      "valore": 65.0,
+      "unita": "mm",
+      "stato": "catalogo",
+      "nota": "Catalogo ricambi: 65 x 28 x 18.",
+      "fonte": "freccia"
+    },
+    "altezza": {
+      "valore": 28.0,
+      "unita": "mm",
+      "stato": "catalogo",
+      "nota": "Catalogo ricambi: 65 x 28 x 18.",
+      "fonte": "freccia"
+    },
+    "profondita": {
+      "valore": 18.0,
+      "unita": "mm",
+      "stato": "catalogo",
+      "nota": "Catalogo ricambi: 65 x 28 x 18, senza portalampada.",
+      "fonte": "freccia"
+    }
+  },
+  "varianti": {
+    "nuova": {
+      "etichetta": "Buona",
+      "modello": "res://modelli/freccia_laterale_nuova.glb"
+    },
+    "ossidata": {
+      "etichetta": "Ossidata",
+      "modello": "res://modelli/freccia_laterale_ossidata.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Accendi le frecce e guarda le sei luci: tre per lato.",
+    "azione": "Ispeziona",
+    "nuova": {
+      "esito": 0,
+      "testo": "F20 a sinistra, F21 a destra, sul parafango. A incastro: si spinge di lato e si fa leva dietro con una spatola di plastica, poi si gira il portalampada. Lampada WY5W"
+    },
+    "ossidata": {
+      "esito": 1,
+      "testo": "Verde sui contatti: è entrata acqua dalla lente. Pulisci il portalampada e cambia la guarnizione, altrimenti la lampada nuova dura poco"
+    }
+  },
+  "mostra": [
+    [
+      "Larghezza",
+      "larghezza"
+    ],
+    [
+      "Altezza",
+      "altezza"
+    ],
+    [
+      "Profondità",
+      "profondita"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "freccia": "https://www.tuttoautoricambi.it/marca-automobilistica/pezzi-di-ricambio-fiat/panda-169/17628/10563/indicatore-direzione.html",
+    "elearn_frecce": "http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753508"
+  }
+}

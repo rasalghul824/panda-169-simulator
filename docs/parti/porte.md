@@ -1,6 +1,6 @@
 # Porte, serrature, alzacristalli, vetri, portellone, paraurti posteriore
 
-Gruppo **Porte**; vista **Insieme > Porte**: 27 schede, 118 pezzi montati, 30 passi.
+Gruppo **Porte**; vista **Insieme > Porte**: 37 schede, 138 pezzi montati, 40 passi.
 
 ![Dentro le porte, in trasparenza](../img/porte_dentro.png)
 ![Scontrino e soffietto dei fili](../img/porte_scontrino.png)
@@ -53,7 +53,9 @@ Tutto il resto e' **ipotizzato**: contorni, vetri, cerniere, specchi. Non e' una
 
 ## Non modellati
 
-Cilindretto della chiave con la sua asta, dente d'arresto e leveraggi dentro la serratura, serratura del portellone (N57), guida posteriore del vetro, altoparlanti, telo, guarnizioni, tiranti delle porte, molle a gas e cerniere del portellone, tergilunotto, luci targa, frecce laterali, targa, pannello del portellone.
+Cilindretto della chiave con la sua asta, dente d'arresto e leveraggi dentro la serratura, guida posteriore del vetro, altoparlanti, telo, guarnizioni, tiranti delle porte, cerniere del portellone, luci targa, targa, pannello del portellone.
+
+Serratura del portellone, molle a gas, tergilunotto e frecce laterali: `portellone.md`.
 
 ## Circuiti
 

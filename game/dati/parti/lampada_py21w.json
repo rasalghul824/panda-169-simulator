@@ -1,0 +1,81 @@
+{
+  "id": "lampada_py21w",
+  "nome": "Lampada PY21W",
+  "gruppo": "elettrico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 4,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "vetro e ottone",
+    "densita_kg_m3": 2500
+  },
+  "quote": {
+    "diametro": {
+      "valore": 25.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Misura usuale di questo tipo di lampada. Da misurare."
+    },
+    "altezza": {
+      "valore": 50.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "potenza": {
+      "valore": 21,
+      "unita": "W",
+      "stato": "catalogo",
+      "nota": "Frecce davanti e dietro. Quella davanti è da confermare sull'auto.",
+      "fonte": "libretto"
+    }
+  },
+  "varianti": {
+    "nuova": {
+      "etichetta": "Buona",
+      "modello": "res://modelli/lampada_py21w_nuova.glb"
+    },
+    "bruciata": {
+      "etichetta": "Bruciata",
+      "modello": "res://modelli/lampada_py21w_bruciata.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Guardala controluce, e guarda se il contatto è annerito.",
+    "azione": "Ispeziona",
+    "nuova": {
+      "esito": 0,
+      "testo": "21 watt, arancione. Attacco a baionetta: premi e gira. I due pernetti sono sfalsati, così non si scambia con la P21W bianca di stop e retromarcia"
+    },
+    "bruciata": {
+      "esito": 2,
+      "testo": "Filamento rotto. Il quadro accende la spia dell'avaria luci e l'altro lato va bene: il confronto tra destra e sinistra dice già quale cambiare"
+    }
+  },
+  "mostra": [
+    [
+      "Diametro",
+      "diametro"
+    ],
+    [
+      "Altezza",
+      "altezza"
+    ],
+    [
+      "Potenza",
+      "potenza"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "fondo dello zoccolo",
+    "asse_godot": "bulbo verso +Y"
+  },
+  "fonti": {
+    "libretto": "https://aftersales.fiat.com/eLumData/IT/00/169_PANDA/00_169_PANDA_603.81.222_IT_01_07.07_L_LG/00_169_PANDA_603.81.222_IT_01_07.07_L_LG.pdf",
+    "elearn_frecce": "http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753508"
+  }
+}

@@ -47,6 +47,8 @@ L'utente ha approvato lo stile realistico e il 25 dicembre 2026 ha chiesto di es
 - Filtro aria e riscaldamento: come sopra, con `blender/aria.py` e `game/dati/aria.json`.
 - Plancia, condotti e traversa: come sopra, con `blender/plancia.py` e `game/dati/plancia.json`. Il pezzo si chiama `rivestimento_plancia`.
 - Scocca dell'abitacolo, porte e interni: come sopra, con `blender/cellula.py`, `porte.py`, `interni.py` e i loro json; superfici comuni in `blender/superfici.py`. Pannelli di lamiera con `scatolato`.
+- Portellone (serratura, molle a gas, tergilunotto, fili): posizioni in `blender/portellone_comune.py`, montate da `porte.py`.
+- Schema elettrico: i nomi dei nodi valgono per tutte le tavole, mai riusarne uno per sbaglio.
 - Diagnosi: guasti e prove in `game/dati/diagnosi.json`, conti in `paziente.gd` e `tests/paziente.py` (cambiarli insieme). Ogni pezzo o circuito nuovo che si guasta va aggiunto anche li'. Dopo, cancellare `game/test/attesi_diagnosi.json` e rilanciare `tests/test_diagnosi.py`.
 - Materiali realistici: `game/script/libreria_materiali.gd` sceglie texture e usura dal nome del materiale nel GLB. Mai mettere texture nuove nei GLB. Cambiata la forma di un pezzo gia' rifatto, rilanciare `strumenti/campi.py <id>`. Regole in `docs/GRAFICA.md`.
 - Importare `bpy` prima di `bmesh`.

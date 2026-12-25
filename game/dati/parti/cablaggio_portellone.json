@@ -1,0 +1,62 @@
+{
+  "id": "cablaggio_portellone",
+  "nome": "Fili del portellone",
+  "gruppo": "porte",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "rame e plastica",
+    "densita_kg_m3": 2500
+  },
+  "quote": {
+    "diametro_fascio": {
+      "valore": 8.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Medio, col nastro. Da misurare."
+    }
+  },
+  "varianti": {
+    "buono": {
+      "etichetta": "Buono",
+      "modello": "res://modelli/cablaggio_portellone_buono.glb"
+    },
+    "rovinato": {
+      "etichetta": "Filo spezzato",
+      "modello": "res://modelli/cablaggio_portellone_rovinato.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Apri e chiudi piano mentre qualcuno aziona il tergi: se va a tratti, il filo è rotto nel soffietto.",
+    "azione": "Ispeziona",
+    "buono": {
+      "esito": 0,
+      "testo": "Dal tetto entra nel portellone in un soffietto, a sinistra, scende accanto al lunotto e arriva a tergilunotto e serratura. A ogni apertura il soffietto si piega"
+    },
+    "rovinato": {
+      "esito": 1,
+      "testo": "Difetto classico delle auto col portellone: il rame si rompe nel soffietto. Se tergi, serratura e luce muoiono insieme è la massa comune. Si salda un pezzo di filo nuovo con la guaina termorestringente"
+    }
+  },
+  "mostra": [
+    [
+      "Fascio",
+      "diametro_fascio"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "elearn_centralizzata": "http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753522",
+    "elearn_tergilunotto": "http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753518"
+  }
+}

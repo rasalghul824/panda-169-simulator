@@ -161,6 +161,9 @@ N22 = Terna(V((-90.0, 5.0, -500.0)), DX, DIETRO)
 # Comandi sulla faccia della plancia: w = verso chi guida, v segue la pendenza della faccia (PELLE in blender/plancia.py).
 H42 = Terna(V((-565.0, -811.0, 610.9)), DX, V((-120.0, 0, 4.0)))      # alzacristallo di chi guida; H43, del passeggero, e' lo specchio
 H43 = Terna(V((-565.0, 2 * MEZZERIA + 811.0, 610.9)), DX, V((-120.0, 0, 4.0)))
+F21 = Terna(V((-520.0, 109.55, 275.0)), DIETRO, SU)           # w = verso il motore; freccia laterale destra, sulla pelle del parafango (`fianco` in blender/carrozzeria.py)
+F31_FRECCIA = 31.0                                              # altezza della freccia nel fanale, dal suo centro
+F11_FRECCIA = Terna(V((-568.0, 20.0, -468.0)), DX, SU)       # w = indietro; freccia davanti, dietro lo schermo arancione del faro
 H90 = Terna(V((-618.0, MEZZERIA, 618.75)), DX, V((-40.0, 0, 15.0)))    # mostrina dei pulsanti
 MASSE = {"C3": (V((-250.0, 2 * MEZZERIA + 40.0, -420.0)), SU), "C2": (V((-262.0, -985.0, 60.0)), SU), "C60": (V((-470.0, -330.0, 300.0)), AVANTI),
          "C15": (V((-330.0, -1370.0, 420.0)), DIETRO), "C16": (V((-470.0, -300.0, 320.0)), DIETRO), "C11": (V((-130.0, -150.9, -400.0)), DX), "C20": (V((-160.0, 19.5, 375.0)), SX), "C30": (V((-20.0, -1330.0, 1900.0)), SU)}
@@ -225,9 +228,13 @@ PORTE = {
     "H90": (H90.p(-80.2, 0, -14), SX, 4, SU, None),
     "D31": (V((-75.0, 7.8, 375.0)), SX, 8, DIETRO, None),
     "D36": (V((-230.0, 45.0, 1374.2)), DIETRO, 4, SU, None),
+    # Frecce laterali e portellone. PTL e' una sigla nostra: l'innesto sotto il tetto (INNESTO_P in blender/portellone_comune.py).
+    "M1 F": (M1.p(-30, -43, 26.2), AVANTI, 16, DX, None),
+    "F21": (F21.p(0, 0, 36.2), F21.w, 2, DIETRO, None),
+    "PTL": (V((-1150.0, MEZZERIA - 566.0, 2556.0)), GIU, 8, DIETRO, None),
     "K18": (M.SPINA_VALLE + MOTORE, M.SPINA_VALLE_VERSO, 4, DX, None),      # sonda a valle, in fondo al suo cavo
 }
-for _n, _s in (("F11 a", "F10 a"), ("F11 b", "F10 b"), ("F31", "F30"), ("F16", "F15"), ("D31", "D30"), ("D36", "D35")):   # il lato sinistro e' lo specchio
+for _n, _s in (("F11 a", "F10 a"), ("F11 b", "F10 b"), ("F31", "F30"), ("F16", "F15"), ("D31", "D30"), ("D36", "D35"), ("F21", "F20")):   # il lato sinistro e' lo specchio
     _p, _v, _k, _l, _e = PORTE[_n]
     PORTE[_s] = (V((_p.x, 2 * MEZZERIA - _p.y, _p.z)), V((_v[0], -_v[1], _v[2])), _k, _l, _e)
 
@@ -268,11 +275,17 @@ def sedi():
                "blocchetto_accensione", "devioguida", "sensore_temperatura", "sensore_pressione", "pressostato_olio", "sensore_detonazione", "sensore_farfalla", "attuatore_minimo", "interruttore_retromarcia", "interruttore_stop",
                "interruttore_freno_mano", "clacson", "motorino_tergicristallo", "pompa_lavavetri",
                "cablaggio_motore", "cablaggio_anteriore", "cablaggio_plancia", "cablaggio_posteriore",
-               "cablaggio_fendinebbia", "cablaggio_porte", "pulsantiera_plancia"]
+               "cablaggio_fendinebbia", "cablaggio_porte", "cablaggio_frecce", "pulsantiera_plancia"]
     out = [(i, i, zero, None, False) for i in in_sede]
-    for i in ("faro_ant", "lampada_h4", "fanale_post", "sensore_abs_post"):
+    for i in ("faro_ant", "lampada_h4", "fanale_post", "sensore_abs_post", "freccia_laterale"):
         out += [(f"{i} destro", i, zero, None, False), (f"{i} sinistro", i, zero, None, True)]
     out += [(f"interruttore_alzacristallo {n}", "interruttore_alzacristallo", t.o, (t.u, t.v, t.w), False) for n, t in (("guida", H42), ("passeggero", H43))]
+    # Lampade delle frecce: +Y del pezzo = verso il bulbo.
+    fondo = quote("fanale_post")["profondita"] / 2 - 11.0
+    for i, p, v in (("lampada_py21w davanti", F11_FRECCIA.o, AVANTI), ("lampada_py21w dietro", F31.p(0, F31_FRECCIA, -fondo + 0.05), DIETRO), ("lampada_wy5w", F21.p(0, 0, 25.0), -F21.w)):
+        x = SU
+        base = (x, V(v), x.cross(V(v)))
+        out += [(f"{i} {n}", i.split()[0], p, base, s) for n, s in (("destra", False), ("sinistra", True))]
     for n in FILE_MINI + FILE_PLANCIA:
         out.append((f"fusibile {n}", "fusibile", *sede_fusibile(n), False))
     out += [(f"fusibile {n}", "maxifusibile", *sede_fusibile(n), False) for n in MAXI]

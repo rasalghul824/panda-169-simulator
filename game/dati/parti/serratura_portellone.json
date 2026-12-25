@@ -1,0 +1,92 @@
+{
+  "id": "serratura_portellone",
+  "nome": "Serratura del portellone",
+  "gruppo": "porte",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [
+      "65006100"
+    ],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "plastica e acciaio",
+    "densita_kg_m3": 1800
+  },
+  "quote": {
+    "altezza": {
+      "valore": 54.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "larghezza": {
+      "valore": 84.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "vie_motorino": {
+      "valore": 2,
+      "unita": "n",
+      "stato": "catalogo",
+      "nota": "Annuncio di un ricambio usato: 3 piedini più 2 dell'attuatore.",
+      "fonte": "serratura"
+    },
+    "vie_contatti": {
+      "valore": 3,
+      "unita": "n",
+      "stato": "catalogo",
+      "nota": "Annuncio di un ricambio usato: 3 piedini, comando, contatto e massa.",
+      "fonte": "serratura"
+    }
+  },
+  "varianti": {
+    "buona": {
+      "etichetta": "Buona",
+      "modello": "res://modelli/serratura_portellone_buona.glb"
+    },
+    "guasta": {
+      "etichetta": "Motorino bruciato",
+      "modello": "res://modelli/serratura_portellone_guasta.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Portellone APERTO: chiudi la forchetta con un cacciavite e premi la maniglia. Deve scattare.",
+    "azione": "Ispeziona",
+    "buona": {
+      "esito": 0,
+      "testo": "Due spine: due fili al motorino N57, tre ai contatti I33. Il motorino libera la forchetta, le guarnizioni spingono fuori il portellone. Un contatto dice al body computer che è aperto"
+    },
+    "guasta": {
+      "esito": 2,
+      "testo": "Premi la maniglia, arrivano 12 volt e non scatta: motorino N57 aperto. Per uscirne ribalta i sedili e sgancia la forchetta da dentro. Si cambia la serratura intera"
+    }
+  },
+  "mostra": [
+    [
+      "Altezza",
+      "altezza"
+    ],
+    [
+      "Spina motorino",
+      "vie_motorino"
+    ],
+    [
+      "Spina contatti",
+      "vie_contatti"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "serratura": "https://zizaricambi.it/products/serratura-elettrica-portellone-posteriore-fiat-panda-169-2004-650061-00-3-2-pin",
+    "elearn_centralizzata": "http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753522"
+  }
+}

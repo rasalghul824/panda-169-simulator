@@ -1,0 +1,74 @@
+{
+  "id": "braccio_tergilunotto",
+  "nome": "Braccio e spazzola del tergilunotto",
+  "gruppo": "porte",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [
+      "46835901"
+    ],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "acciaio e gomma",
+    "densita_kg_m3": 4000
+  },
+  "quote": {
+    "lunghezza_spazzola": {
+      "valore": 330.0,
+      "unita": "mm",
+      "stato": "catalogo",
+      "nota": "Uguale in tutti i cataloghi letti.",
+      "fonte": "spazzola"
+    },
+    "spazzolata": {
+      "valore": 75.0,
+      "unita": "gradi",
+      "stato": "stimato",
+      "nota": "Quanto permette il vetro del modello. Sull'auto è probabilmente di più."
+    }
+  },
+  "varianti": {
+    "nuovo": {
+      "etichetta": "Buono",
+      "modello": "res://modelli/braccio_tergilunotto_nuovo.glb"
+    },
+    "consumato": {
+      "etichetta": "Consumato",
+      "modello": "res://modelli/braccio_tergilunotto_consumato.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Tieni fermo il braccio con un dito mentre parte: se il perno gira a vuoto, è spanato.",
+    "azione": "Ispeziona",
+    "nuovo": {
+      "esito": 0,
+      "testo": "Spazzola da 330 mm. Alza il braccio per pulire la gomma. Prima di toglierlo segna col nastro dove riposa: è infilato su un millerighe e può tornare in cento posizioni"
+    },
+    "consumato": {
+      "esito": 1,
+      "testo": "Gomma tagliata e millerighe spanato: il motorino gira e il braccio resta fermo, o striscia. Il ricambio è braccio con spazzola. Mai azionarlo sul vetro asciutto o gelato"
+    }
+  },
+  "mostra": [
+    [
+      "Spazzola",
+      "lunghezza_spazzola"
+    ],
+    [
+      "Spazzolata",
+      "spazzolata"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "spazzola": "https://www.btricambi.it/spazzola-tergi-lunotto-posteriore-per-fiat-panda-169-dal-2003-con-braccio/"
+  }
+}

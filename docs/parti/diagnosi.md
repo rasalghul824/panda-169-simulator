@@ -1,6 +1,6 @@
 # Diagnosi completa
 
-Vista **Insieme > Diagnosi**. Un'auto intera con un difetto: il cliente racconta, tu scegli le prove, leggi lo strumento e sostituisci il pezzo. 90 guasti, 61 prove, 104 pezzi tra cui scegliere.
+Vista **Insieme > Diagnosi**. Un'auto intera con un difetto: il cliente racconta, tu scegli le prove, leggi lo strumento e sostituisci il pezzo. 103 guasti, 63 prove, 115 pezzi tra cui scegliere.
 
 ![Il cliente](../img/diagnosi_auto.png)
 ![Lo strumento](../img/diagnosi_strumento.png)
@@ -36,6 +36,12 @@ Pezzo `presa_diagnosi` (R10, 16 vie), tavola "Presa" (E8010) nello schema, circu
 ## Fendinebbia, vetri e serrature
 
 Nove guasti: rele' T14, lampada e massa C11 dei fendinebbia, massa C20, fili nel soffietto della porta, interruttore e alzacristallo del passeggero, serratura dietro, contatto "porta aperta". Il giro delle luci prova anche i fendinebbia, quello dei servizi anche vetri e chiusura nei due versi: un verso solo morto dice "comando", tutti e due dicono "filo o motorino".
+
+## Portellone e frecce
+
+Tredici guasti: due lampade delle frecce, leva, pulsante di emergenza, motorino e contatti della serratura del portellone, massa nel soffietto, tergilunotto bloccato, fine corsa, leva del tergi, molle a gas, braccio spanato. Due prove nuove, "Prova la serratura" e "Lascialo a metà corsa"; il giro delle luci conta le frecce, quello dei servizi prova il tergilunotto anche in retromarcia. Spia nuova: **avaria luci**, perché il body computer controlla le frecce da solo.
+
+![La massa del portellone](../img/diagnosi_portellone.png)
 
 ## Da dove vengono i numeri
 

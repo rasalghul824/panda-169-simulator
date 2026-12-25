@@ -29,6 +29,8 @@ def crea(variante="nuovo"):
     fondi(corpo, scatola(TAGLIO + 0.4, 346, 56, fianco(Z_UNIONE, 330) - 0.3, Z_UNIONE, Z_UNIONE + SPESSO, 0))
     r = quote("vite_carrozzeria_m6")["diametro_filetto"] / 2 + 0.6
     meno(corpo, [foro(p, v, r, 6) for p, v in VITI_P])
+    from elettrico import F21, tondo                # finestra della freccia laterale
+    meno(corpo, [F21.lastra(tondo(27.5, 11.5, 8), -8, 8, 0)])
     return finito(ID, [(corpo, "carrozzeria", TINTA)], 40)
 
 

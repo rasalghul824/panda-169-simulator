@@ -173,11 +173,11 @@ Scheda unica: `docs/parti/alimentazione.md`. In tutto 61 quote da verificare.
 | Batteria, morsetti, cavi grossi, centralina fusibili, 35 fusibili e 8 relè | Fatto: 11 schede |
 | Centraline, presa di diagnosi, quadro, chiave, devioguida, luci, clacson, tergi, lavavetri, interruttori dei vetri, pulsantiera | Fatto: 14 schede |
 | Sensori e interruttori | Fatto: 10 schede, avvitati in fori veri |
-| Sei cablaggi con 62 connettori | Fatto: 6 schede, percorsi calcolati senza contatti |
-| Vista "Elettrico" | Fatto: undici circuiti da seguire, smontaggio, 27 passi |
-| Vista "Schema" | Fatto: schema calcolato, tester, undici tavole (anche presa di diagnosi, fendinebbia, alzacristalli, serrature), 32 guasti da trovare |
+| Sette cablaggi con 66 connettori | Fatto: 7 schede, percorsi calcolati senza contatti |
+| Vista "Elettrico" | Fatto: quattordici circuiti da seguire, smontaggio, 30 passi |
+| Vista "Schema" | Fatto: schema calcolato, tester, quattordici tavole (anche presa di diagnosi, fendinebbia, alzacristalli, serrature, frecce, portellone, tergilunotto), 43 guasti da trovare |
 
-Scheda unica: `docs/parti/elettrico.md`. In tutto 112 quote da verificare. Pompa, valvola dei vapori e interruttore inerziale sono quelli del gruppo Benzina: i cavi arrivano li'.
+Scheda unica: `docs/parti/elettrico.md`. In tutto 116 quote da verificare. Pompa, valvola dei vapori e interruttore inerziale sono quelli del gruppo Benzina: i cavi arrivano li'.
 
 ## Gruppo 14: scocca anteriore e pianale
 
@@ -250,11 +250,12 @@ Scheda unica: `docs/parti/cellula.md`. 8 quote da verificare, tutte le sagome so
 | Quattro porte con vetri, cerniere, maniglie, specchi | Fatto: 7 schede |
 | Serrature, scontrini, maniglie interne, fili delle porte | Fatto: 7 schede |
 | Alzacristalli: elettrici davanti, a manovella dietro | Fatto: 4 schede |
+| Serratura del portellone (N57, I33), scontrino, molle a gas, tergilunotto, fili | Fatto: 10 schede, 31 quote da verificare. Scheda: `docs/parti/portellone.md` |
 | Portellone, lunotto, parabrezza, vetrini, coperchio alla base del vetro | Fatto: 5 schede |
 | Paraurti posteriore, sportello benzina, viti | Fatto: 4 schede |
-| Vista "Porte" | Fatto: auto intera, porte in trasparenza, vetri, serrature e portellone si muovono; 30 passi |
+| Vista "Porte" | Fatto: auto intera, porte in trasparenza, vetri, serrature, portellone, molle a gas e spazzola si muovono; 40 passi |
 
-Scheda unica: `docs/parti/porte.md`. 56 quote da verificare. Cerniere, scontrini, paraurti, numero di viti e dadi dal manuale Fiat.
+Schede: `docs/parti/porte.md` e `portellone.md`. 87 quote da verificare. Cerniere, scontrini, paraurti, numero di viti e dadi dal manuale Fiat.
 
 ## Gruppo 20: interni
 
@@ -272,11 +273,21 @@ Scheda unica: `docs/parti/interni.md`. 34 quote da verificare. Coppie dal manual
 | Componente | Stato |
 |---|---|
 | Presa di diagnosi e tavola "Presa" nello schema | Fatto: 1 scheda, 4 guasti elettrici nuovi |
-| Vista "Diagnosi" | Fatto: 90 guasti su tutta l'auto, 61 prove, strumento con valori ed errori, giro guidato |
+| Vista "Diagnosi" | Fatto: 103 guasti su tutta l'auto, 63 prove, strumento con valori ed errori, giro guidato |
 
 Scheda unica: `docs/parti/diagnosi.md`. Compressione, codici P e posto della presa da confermare.
 
-**Prossimo**: serratura del portellone, molle a gas e tergilunotto coi loro circuiti (N57, I33, E3021), poi le frecce.
+## Gruppo 22: frecce
+
+| Componente | Stato |
+|---|---|
+| Frecce laterali F20 e F21, lampade PY21W (4) e WY5W (2) | Fatto: 3 schede |
+| Cablaggio di frecce laterali e portellone | Fatto: 1 scheda, foro nuovo nella paratia |
+| Tavola "Frecce" nello schema | Fatto: leva, emergenza, sei lampade; 4 guasti, anche in Diagnosi |
+
+Scheda: `docs/parti/portellone.md` (insieme al portellone).
+
+**Prossimo**: pannello, cerniere e guarnizione del portellone, luci targa e terzo stop; poi retronebbia (E2031).
 
 ## Lato
 
@@ -287,7 +298,7 @@ Codice pinza: Febi, Brembo e quasi tutti i rivenditori danno 77364842 a destra; 
 
 ## Gruppi successivi
 
-Portellone completo (serratura, molle, tergilunotto), frecce laterali e circuito delle frecce, retronebbia, airbag, radio, tappeto, cinture dietro. Ogni circuito o pezzo nuovo porta anche i suoi guasti in `game/dati/diagnosi.json`.
+Pannello, cerniere, guarnizione e maniglia esterna del portellone, luci targa, terzo stop, retronebbia, airbag, radio, tappeto, cinture dietro. Ogni circuito o pezzo nuovo porta anche i suoi guasti in `game/dati/diagnosi.json`.
 
 ## Questioni aperte
 
@@ -310,6 +321,7 @@ Portellone completo (serratura, molle, tergilunotto), frecce laterali e circuito
 - **Vaschetta**: qui e' separata, ma molte 1.2 l'hanno attaccata al radiatore. Guardare per prima cosa: vedi 'Le cinque domande'. Indizio: nel disegno Fiat 1048A10 si vede un tappo rotondo davanti a destra, accanto alla traversa. Un proprietario di una 169 su FiatForum la mostra di fianco al radiatore (https://www.fiatforum.com/threads/oil-cap.489678/post-4614278). Posizioni e soglie della ventola sono stimate, il tubo di ferro viene da una foto: elenco in `docs/parti/raffreddamento.md`.
 - **Carrozzeria**: superfici ipotizzate; servono foto di fronte e di fianco. Viti del paraurti in alto (3 o 4), viti e dadi del passaruota, lato dell'asta, sbalzo anteriore (700). Fari, fendinebbia e portatarga sono presi da due foto, in proporzione. Elenco in `docs/parti/carrozzeria.md`.
 - **Porte**: vetri dietro a manovella secondo il manuale, da guardare sull'auto. Posizione di serratura, maniglia interna, pulsantiera e innesti ipotizzata. F47 lato guida e F48 passeggero: ipotesi, controllare sulla legenda. Elenco in `docs/parti/porte.md`.
+- **Portellone e frecce**: il manuale non nomina il fusibile delle frecce; massa di F21, verso della pompa lavavetri, I33 dentro la serratura e lato del soffietto sono ipotesi. Da guardare: dove si agganciano le molle a gas e da che parte riposa la spazzola. Elenco in `docs/parti/portellone.md`.
 - **Scocca**: sagome di traverse, puntoni, supporto batteria e pianale tutte ipotizzate. Coppia delle M8 della traversa superiore: 24 o 40 Nm secondo la pagina del manuale Fiat. Elenco in `docs/parti/scocca.md`.
 - **Litri dell'impianto di raffreddamento**: qui 4,5 (forum), il manuale Fiat (2752378) dice 6,5. Controllare a quale versione si riferisce, poi correggere `liquido_impianto`.
 - **Scarico**: percorso, forma del silenziatore, numero dei prigionieri, lato e posizione dei gommini sono ipotesi. La traversa ha ora un arco per farlo passare. Forma e viti della staffa del catalizzatore e del paracalore sotto il pavimento sono ipotesi. Elenco in `docs/parti/scarico.md`.
@@ -438,6 +450,13 @@ Il freno posteriore e' a tamburo.
 - Il parabrezza parte da z 222: piu' avanti lo tocca il cofano che si apre. Verso l'abitacolo ci sono pochi millimetri dalla plancia: e' lo stesso dubbio della profondita' della plancia.
 - `sinistra` conta solo per la fiancata: a destra c'e' il vano della benzina (`modello_sx`).
 - Prove veloci: `pytest tests/test_abitacolo.py` (due minuti) e `solo_abitacolo.gd` (un minuto).
+
+## Come e' fatto il portellone
+
+- Posizioni e conti in `blender/portellone_comune.py`; `porte.py` monta i pezzi e scrive i moti. Molle, forchetta e spazzola: stessi conti in `tests/abitacolo.py` e `porte.gd`.
+- Si muove col portellone cio' che comincia con un nome di `COL_PORTELLONE`, tranne l'innesto dei fili.
+- Nello schema i nomi dei nodi valgono per TUTTE le tavole: prima di aggiungerne uno controllare che non esista gia' (`t2` era dei fari, e i due circuiti si univano).
+- Il cablaggio nuovo e' `cablaggio_frecce`; rilanciando i percorsi degli altri cablaggi ricontrollare i fori della paratia.
 
 ## Come sono fatti i comandi
 
