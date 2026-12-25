@@ -267,6 +267,7 @@ def test_smontaggio():
         esce([f"sedile_ant {l}", f"guida_sedile {l}", f"poggiatesta davanti {l}"], [(-d, s * d / 40, 0) for d in (3, 40, 200, 620)])
     esce(["poggiatesta dietro"], [(-d, 0, 0) for d in (3, 40, 320)])
     esce(["sedile_post"], [(-3, 0, 0), (-30, 0, -30), (-120, 0, -120), (-420, 0, -200)])
+    esce(["accendisigari", "presa_accendisigari", "mostrina_tunnel"], [(-d, 0, 0) for d in (2, 20, 480)])
     esce(["mobiletto"], [(-d, 0, 0) for d in (3, 40, 320)])
     m = {k: x for k, x in m.items() if not k.startswith(("vite_cintura", "vite_sedile cintura", "vite_paraurti", "vite_cerniera_porta porta"))}
     esce(["cintura_ant destro"], [(-d / 8, -d, 0) for d in (2, 20, 200)])
@@ -413,3 +414,23 @@ def test_tappeto(fermo, auto):
     assert b[2] < 340 and b[5] > 1490 and b[1] < -1315 and b[4] > -40
     sotto = sum(tocca(t, m, d, 0, 0) for k, m in auto.items() if k.startswith("cablaggio_posteriore tratto") for d in (4,))
     assert sotto > 1000, "il dosso segue il fascio"
+
+
+def test_presa_accendisigari(fermo, auto):
+    """Norma SAE J563: la spina standard entra, tocca il fondo e non il bordo opposto; mostrina sul mobiletto, presa nella mostrina, spina infilata."""
+    q, a = B.Q["presa_accendisigari"], B.Q["accendisigari"]
+    s = {k: B.mesh("presa_accendisigari")[k] for k in ("bicchiere", "contatto", "anello")}
+    c = s["bicchiere"].bounds.mean(0)
+    r = np.linalg.norm((s["bicchiere"].vertices - c)[:, 1:], axis=1)
+    assert 2 * r[r > 8].min() == pytest.approx(q["diametro_interno"], abs=0.02) and 20.93 <= q["diametro_interno"] <= 21.01
+    assert 20.73 <= a["diametro_corpo"] <= 20.88 and B.mesh("accendisigari")["corpo"].extents[1] == pytest.approx(a["diametro_corpo"], abs=0.05)
+    assert s["anello"].extents[1] == pytest.approx(q["diametro_anello"], abs=0.05)
+    p, acc = (lambda m: fermo[f"presa_accendisigari {m}"]), fermo["accendisigari corpo"]
+    assert p("bicchiere").min_gap(p("contatto"), 5) > 1.5, "positivo e massa separati"
+    assert tocca(acc, p("bicchiere"), 0, 0.3, 0) > 1 and tocca(acc, p("contatto"), 8, 0, 0) < 0.01 < tocca(fermo["accendisigari spirale"], p("contatto"), 12, 0, 0), "premuto, la spirale arriva al contatto"
+    assert tocca(fermo["mostrina_tunnel plastica"], fermo["mobiletto plastica"], 1.5, 0, 0) > 50, "appoggia sul bordo"
+    assert tocca(p("anello"), fermo["mostrina_tunnel plastica"], 0.5, 0, 0) > 50
+    assert p("corpo").min_gap(auto["cablaggio_porte spine"], 5) < 0.3
+    corto = B.mesh("presa_accendisigari", 1)
+    m = B.corpi("presa_accendisigari", 1)
+    assert set(corto) - set(B.mesh("presa_accendisigari")) == {"moneta"} and m["moneta"].min_gap(m["bicchiere"], 5) < 0.3 and m["moneta"].min_gap(m["contatto"], 5) < 0.3

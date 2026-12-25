@@ -16,7 +16,7 @@
   "scocca": {"scarico_tolto": ["leva", "leva"], "serbatoio_tolto": ["cric_cambio", "cric_cambio"]},
   "carrozzeria": {"ruote_tolte": ["chiave_17", "chiave_17"], "parafanghi_tolti": ["raschietto", ""], "griglia_tolta": ["leva_plastica", ""]},
   "porte": {"molle_tolte": ["cacciavite_piatto", ""], "griglia_tolta": ["leva_plastica", ""], "pannelli_tolti": ["leva_plastica", ""], "specchi_tolti": ["cacciavite_croce", "cacciavite_croce"], "pannello_tolto": ["leva_plastica", ""], "luci_targa_tolte": ["cacciavite_piatto", ""]},
-  "interni": {"mobiletto_tolto": ["cacciavite_croce", "cacciavite_croce"], "cielo_tolto": ["leva_plastica", ""], "plafoniera_tolta": ["cacciavite_piatto", ""], "luce_bagagliaio_tolta": ["cacciavite_piatto", ""], "seduta_tolta": ["leva_plastica", ""]},
+  "interni": {"presa_tolta": ["leva_plastica", ""], "mobiletto_tolto": ["cacciavite_croce", "cacciavite_croce"], "cielo_tolto": ["leva_plastica", ""], "plafoniera_tolta": ["cacciavite_piatto", ""], "luce_bagagliaio_tolta": ["cacciavite_piatto", ""], "seduta_tolta": ["leva_plastica", ""]},
   "plancia": {"volante_tolto": ["cacciavite_croce", ""], "quadro_tolto": ["leva_plastica", ""], "bocchette_tolte": ["leva_plastica", ""], "cassetto_tolto": ["cacciavite_croce", "cacciavite_croce"], "vano_tolto": ["leva_plastica", ""], "comandi_tolti": ["cacciavite_croce", "cacciavite_croce"]},
   "aria": {"tubi_aria_tolti": ["pinza_fascette", "pinza_fascette"], "manicotti_tolti": ["pinza_fascette", "pinza_fascette"], "scatola_aperta": ["cacciavite_piatto", ""]},
   "impianto_elettrico": {"negativo_staccato": ["chiave_10", "chiave_10"], "positivo_staccato": ["chiave_10", "chiave_10"], "fusibili_tolti": ["pinzetta_fusibili", "pinzetta_fusibili"], "centralina_aperta": ["cacciavite_piatto", ""]}

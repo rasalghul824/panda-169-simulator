@@ -62,7 +62,7 @@ Il volante e' stato spostato con lo stesso criterio: il disegno quotato Fiat (27
 ## Ipotesi
 
 - **Numero e posto di tutte le viti**: quattro per la plancia (due dietro il vano della radio, due nei fianchi; il disegno 2047151 ne mostra nove, piu' due da sotto), due per montante, due per il riscaldatore, due e due per il piantone.
-- Ohm della resistenza (0,45 + 0,75 + 1,5) e della ventola (0,8, dai 180 W di un ricambio), e il fusibile F08 prima di T08: come sulla Doblo.
+- Ohm della resistenza (0,45 + 0,75 + 1,5) e della ventola (0,8, dai 180 W di un ricambio); come sulla Doblo. F08 sta DOPO T08 (disegno Fiat E6010): vedi `accendisigari.md`.
 - Il selettore H80 sta dietro i comandi; la massa C16 vicino alla paratia, a destra.
 - La scatola del riscaldatore e' profonda 215 mm; quella vera, in foto con la spugna come riferimento, circa 450. E' rimasta com'era: dietro la consolle ora c'e' posto per rifarla.
 - Il condotto dei piedi e' ancora schiacciato contro la scatola, ma ora la leva e' lontana: si puo' allargare.

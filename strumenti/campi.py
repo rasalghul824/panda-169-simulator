@@ -31,6 +31,13 @@ PEZZI = {
     "coppa_olio": (1.0, 1.0, 4.0), "guarnizione_testata": (0.4, 0.4, 1.6),
     "duomo_ant": (1.0, 1.0, 4.0), "traversa_ant": (1.4, 1.4, 5.0), "piatto_post": (1.1, 1.1, 5.0), "servofreno": (1.6, 1.6, 6.0), "assale_post": (2.6, 2.6, 7.0), "scocca_post": (2.6, 2.6, 7.0),
 }
+# Lamiere sottili e grandi: il volume pieno non le vede. Il campo tiene invece il verso in cui la lamiera si piega. id: (passo mm, raggio mm)
+GUSCI = {
+    "fiancata": (11.0, 17.0), "tetto": (10.0, 16.0), "pianale": (10.0, 16.0), "paratia": (8.0, 14.0), "pannello_coda": (9.0, 15.0), "sottoporta": (6.0, 11.0), "passaruota_post": (6.0, 11.0), "tunnel_pianale": (4.0, 9.0),
+    "longherone_ant": (4.5, 8.0), "traversa_rinforzo_ant": (6.0, 9.0),
+    "cofano_ant": (9.0, 14.0), "parafango_ant": (8.0, 13.0), "ossatura_parafango": (8.0, 13.0), "paraurti_ant": (9.0, 14.0), "paraurti_post": (9.0, 14.0), "porta_ant": (9.0, 14.0), "porta_post": (9.0, 14.0), "portellone": (9.0, 14.0),
+    "passaruota_ant": (7.0, 11.0), "alzacristallo_post": (2.5, 5.0), "pannello_portellone": (6.0, 10.0),
+}
 CELLE = 0.45e6    # tetto per volume: oltre, il passo cresce
 
 
@@ -46,8 +53,9 @@ def misure(percorso):
     return passo, passo, max(1.6, min(4 * passo, 6.0))
 
 
-# Tubi lunghi e sottili: un volume che li contiene sarebbe troppo grosso. Restano senza sporco negli angoli.
-SENZA = {"tubi_freno", "cavo_freno_mano", "cavo_frizione", "cavo_innesto", "cavo_selezione", "cavi_riscaldatore",
+# Vetri e tubi lunghi e sottili: un volume che li contiene sarebbe troppo grosso. Restano senza sporco negli angoli.
+SENZA = {"parabrezza", "lunotto", "vetro_porta_ant", "vetro_porta_post", "vetro_laterale", "guarnizione_portellone", "cavo_cofano", "targa_ant", "targa_post",
+         "tubi_freno", "cavo_freno_mano", "cavo_frizione", "cavo_innesto", "cavo_selezione", "cavi_riscaldatore",
          "cablaggio_motore", "cablaggio_anteriore", "cablaggio_plancia", "cablaggio_posteriore", "cablaggio_fendinebbia", "cablaggio_porte", "cablaggio_frecce", "cablaggio_porta_ant", "cablaggio_porta_post", "cablaggio_portellone", "cavo_positivo", "cavo_alternatore", "cavo_massa"}
 
 IMPORT = """[remap]
@@ -103,6 +111,29 @@ def campo(percorso, passo, piccolo, grande):
     return f, lo, n
 
 
+def campo_guscio(percorso, passo, raggio):
+    """In ogni cella dove stanno, in media, i punti vicini della lamiera: (media - cella) / raggio, da -1 a 1 scritto 0-255."""
+    s = trimesh.load(percorso, force="mesh")
+    s.apply_scale(1000)
+    lo = s.bounds[0] - 2.2 * passo
+    n = np.ceil((s.bounds[1] + 2.2 * passo - lo) / passo).astype(int)
+    p, _ = trimesh.sample.sample_surface(s, int(min(s.area / passo ** 2 * 60, 6e6)), seed=1)
+    q = (p - lo) / passo - 0.5
+    base = np.floor(q).astype(int)
+    griglie = np.zeros((4, n[2], n[1], n[0]))
+    for d in np.ndindex(2, 2, 2):  # ogni punto si divide fra le otto celle attorno
+        c = base + d
+        peso = np.prod(1 - np.abs(q - c), axis=1)
+        dove = np.ravel_multi_index((c[:, 2], c[:, 1], c[:, 0]), tuple(n[::-1]))
+        for k, v in enumerate((peso, *(peso * p[:, j] for j in range(3)))):
+            griglie[k] += np.bincount(dove, v, minlength=int(np.prod(n))).reshape(tuple(n[::-1]))
+    griglie = [gaussian_filter(g, raggio / passo, mode="constant") for g in griglie]
+    centri = np.meshgrid(*(lo[j] + (np.arange(n[j]) + 0.5) * passo for j in (2, 1, 0)), indexing="ij")[::-1]
+    m = np.maximum(griglie[0], 1e-3)
+    pieno_ = griglie[0] > 1e-3
+    return [np.clip(np.where(pieno_, (griglie[j + 1] / m - centri[j]) / raggio, 0) * 127.5 + 127.5, 0, 255).astype(np.uint8) for j in range(3)], lo, n
+
+
 def main(scelti):
     DEST.mkdir(parents=True, exist_ok=True)
     indice = json.loads((DEST / "indice.json").read_text()) if (DEST / "indice.json").exists() else {}
@@ -112,10 +143,11 @@ def main(scelti):
             continue
         varianti = json.loads((GAME / "dati/parti" / f"{pezzo}.json").read_text(encoding="utf-8"))["varianti"]
         modelli = sorted({v[k] for v in varianti.values() for k in ("modello", "modello_sx") if k in v})
-        passo, piccolo, grande = PEZZI.get(pezzo) or misure(GAME / modelli[0].removeprefix("res://"))
+        guscio = pezzo in GUSCI
+        passo, piccolo, grande = (*GUSCI[pezzo], 0.0) if guscio else PEZZI.get(pezzo) or misure(GAME / modelli[0].removeprefix("res://"))
         for modello in modelli:
-            (r, g), lo, n = campo(GAME / modello.removeprefix("res://"), passo, piccolo, grande)
-            firma = hashlib.md5(r.tobytes() + g.tobytes()).hexdigest()
+            (r, g, *b), lo, n = campo_guscio(GAME / modello.removeprefix("res://"), passo, piccolo) if guscio else campo(GAME / modello.removeprefix("res://"), passo, piccolo, grande)
+            firma = hashlib.md5(r.tobytes() + g.tobytes() + b"".join(x.tobytes() for x in b)).hexdigest()
             stelo = Path(modello).stem
             if firma not in visti:  # cambiano solo i materiali: basta un volume
                 col = int(np.ceil(np.sqrt(n[2] * n[1] / n[0])))
@@ -124,10 +156,12 @@ def main(scelti):
                 for k in range(n[2]):
                     y, x = k // col * n[1], k % col * n[0]
                     foglio[y:y + n[1], x:x + n[0], 2], foglio[y:y + n[1], x:x + n[0], 1] = r[k], g[k]
+                    if b:
+                        foglio[y:y + n[1], x:x + n[0], 0] = b[0][k]
                 cv2.imwrite(str(DEST / f"{stelo}.png"), foglio)
                 (DEST / f"{stelo}.png.import").write_text(IMPORT.format(col, rig))
                 visti[firma] = (stelo, col * rig)
-            indice[stelo] = {"file": visti[firma][0], "min_mm": [round(float(c), 4) for c in lo], "lati_mm": [round(float(c) * passo, 4) for c in (n[0], n[1], visti[firma][1])], "passo_mm": passo, "raggio_mm": piccolo}
+            indice[stelo] = {"file": visti[firma][0], "min_mm": [round(float(c), 4) for c in lo], "lati_mm": [round(float(c) * passo, 4) for c in (n[0], n[1], visti[firma][1])], "passo_mm": passo, "raggio_mm": piccolo, **({"guscio": True} if guscio else {})}
             print("creato", stelo, "->", visti[firma][0], n)
     (DEST / "indice.json").write_text(json.dumps(indice, indent=1))
 

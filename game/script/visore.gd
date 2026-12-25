@@ -454,6 +454,9 @@ const PEZZI := {
 	"lampada_p21w": ["P21W", 0.11, Vector2(0.6, 0.35)],
 	"plafoniera_ant": ["Plafoniera", 0.2, Vector2(0.5, -0.5)],
 	"plafoniera_bagagliaio": ["Luce bagagl.", 0.14, Vector2(0.9, 0.25)],
+	"mostrina_tunnel": ["Mostrina", 0.32, Vector2(0.6, 0.45)],
+	"presa_accendisigari": ["Presa 12 V", 0.17, Vector2(0.6, 0.5)],
+	"accendisigari": ["Accendisigari", 0.12, Vector2(0.6, -0.3)],
 	"tappeto_pavimento": ["Tappeto", 1.9, Vector2(0.6, 0.6)],
 	"freccia_laterale": ["Freccia lat.", 0.16, Vector2(0.4, 0.25)],
 	"lampada_wy5w": ["WY5W", 0.06, Vector2(0.6, 0.35)],
@@ -536,7 +539,7 @@ const GRUPPI := {
 	"Cellula": ["paratia", "tunnel_pianale", "sottoporta", "fiancata", "tetto", "passaruota_post", "pannello_coda"],
 	"Porte": ["porta_ant", "porta_post", "serratura_porta", "scontrino_porta", "alzacristallo_ant", "alzacristallo_post", "maniglia_interna", "manovella_vetro", "cablaggio_porta_ant", "cablaggio_porta_post", "vite_serratura_porta", "vite_scontrino", "dado_alzacristallo", "vetro_porta_ant", "vetro_porta_post", "vetro_laterale", "cerniera_porta", "maniglia_porta", "specchio_est", "parabrezza", "griglia_parabrezza", "paraurti_post", "sportello_benzina", "vite_cerniera_porta", "vite_paraurti_post"],
 	"Portell.": ["portellone", "serratura_portellone", "scontrino_portellone", "molla_gas_portellone", "perno_molla_gas", "motorino_tergilunotto", "braccio_tergilunotto", "cablaggio_portellone", "vite_portellone", "vite_scontrino_portellone", "dado_tergilunotto", "pannello_portellone", "bottone_portellone", "cerniera_portellone", "vite_cerniera_portellone", "dado_portellone", "guarnizione_portellone", "maniglia_portellone", "luce_targa", "lampada_c5w", "targa_post", "terzo_stop", "lampada_w5w", "lunotto"],
-	"Interni": ["sedile_ant", "guida_sedile", "poggiatesta", "sedile_post", "schienale_post", "cintura_ant", "pannello_porta_ant", "pannello_porta_post", "mobiletto", "cielo_tetto", "mensola_bagagli", "tappeto_pavimento", "plafoniera_ant", "plafoniera_bagagliaio", "vite_sedile", "vite_cintura"],
+	"Interni": ["sedile_ant", "guida_sedile", "poggiatesta", "sedile_post", "schienale_post", "cintura_ant", "pannello_porta_ant", "pannello_porta_post", "mobiletto", "cielo_tetto", "mensola_bagagli", "tappeto_pavimento", "plafoniera_ant", "plafoniera_bagagliaio", "mostrina_tunnel", "presa_accendisigari", "accendisigari", "vite_sedile", "vite_cintura"],
 	"Insieme": ["motore", "cambio", "comandi", "raffreddamento", "alimentazione", "scarico", "scocca", "cellula", "porte", "interni", "carrozzeria", "aria", "plancia", "impianto_elettrico", "schema_elettrico", "diagnosi", "cassetta", "montati", "posteriore", "sospensione_post", "banco", "sterzo", "impianto_freni"],
 }
 ## Sequenza di smontaggio: testo del pulsante, proprieta' animata, valore finale, spiegazione.
@@ -691,6 +694,8 @@ const AUTO := {
 	"plancia": ["Plancia", "Rivestimento, bocchette, condotti dell'aria e la traversa d'acciaio che regge tutto.\n\nPezzi e ordine dei lavori dal manuale Fiat, uscite dell'aria dal libretto.\n\nTutte le forme e il numero delle viti sono stimati. Mancano radio e airbag."],
 	"aria": ["Aria e riscaldamento", "Trascina il cursore: è la manopola della temperatura.\n\nLa plancia ha la sua vista. In trasparenza gli sportelli sono segnati in ocra: quelli veri sono neri.\n\nFiltro e radiatore di catalogo; sagome stimate."],
 }
+## Viste e gruppi con la vernice lucida dell'auto.
+const VERNICIATE := ["cellula", "carrozzeria", "porte", "interni"]
 ## Con la ruota montata, o con il duomo in vista, la camera arretra.
 const LONTANO := 1.95
 const LONTANO_ASSALE := 1.2
@@ -718,6 +723,7 @@ var _ambiente_grigio: Environment
 var sinistra := false  ## Mostra il lato sinistro: stesso gruppo, specchiato.
 var lavoro: Lavoro  ## I passi fatti con gli attrezzi, vite per vite.
 var attrezzi: Button
+var _mezza_altezza := 0.0  ## m: del pezzo singolo mostrato, perche' una fiancata non entri nel pavimento.
 var _tira := false  ## Il dito sta tirando la leva: la camera non si muove.
 var _premuto := Vector2.INF  ## Dove e' cominciato il tocco: se non si sposta e' un tocco, non un trascinamento.
 
@@ -839,7 +845,8 @@ func _ambienta() -> void:
 		LibreriaMateriali.vesti(contenuto, officina.leggera, vista in LibreriaMateriali.VISTE and variante == "usurati")
 		if contenuto.has_method("rivestito"):
 			contenuto.rivestito()
-		officina.allarga({"sterzo": 1.7, "impianto_freni": 2.6, "raffreddamento": 1.3, "aria": 1.4, "impianto_elettrico": 2.3}.get(vista, 1.0))
+		officina.allarga({"sterzo": 1.7, "impianto_freni": 2.6, "raffreddamento": 1.3, "aria": 1.4, "impianto_elettrico": 2.3, "scocca": 2.4, "cellula": 2.7, "carrozzeria": 2.3, "porte": 2.7, "interni": 2.3, "plancia": 1.7, "alimentazione": 2.4, "scarico": 2.4}.get(vista, 1.0 if vista in AUTO else clampf(PEZZI[vista][1] / 1.25, 1.0, 2.6)))
+		officina.specchia(0.0 if vista in VERNICIATE or parte and parte.dati.gruppo in VERNICIATE else 1.0)
 		officina.posa(_suolo())
 		for n: MeshInstance3D in contenuto.find_children("Terra", "MeshInstance3D", true, false):
 			n.layers = 0  # al suo posto c'e' il pavimento dell'officina
@@ -857,11 +864,11 @@ func _suolo() -> float:
 		return (contenuto.transform * Vector3(contenuto.suolo(), 0, 0)).y
 	if contenuto is Cambio:
 		return (contenuto.transform * Vector3(contenuto.suolo(), 0, 0)).y
-	if vista in ["raffreddamento", "aria", "impianto_elettrico"]:  # gomme a terra
+	if vista in ["raffreddamento", "aria", "impianto_elettrico", "scocca", "cellula", "carrozzeria", "porte", "interni", "plancia"]:  # gomme a terra
 		return (contenuto.transform * Vector3(0.289, 0, 0)).y
 	if vista in ["comandi", "posteriore", "sterzo", "impianto_freni"]:  # auto sul ponte, gomme a 10 cm da terra
 		return (contenuto.transform * Vector3(0.385, 0, 0)).y
-	return -0.6
+	return minf(-0.6, -_mezza_altezza - 0.05)
 
 
 func _process(delta: float) -> void:
@@ -1266,6 +1273,7 @@ func _centra() -> void:
 		tutto = a if primo else tutto.merge(a)
 		primo = false
 	contenuto.position = -(contenuto.basis * tutto.get_center())
+	_mezza_altezza = (Transform3D(contenuto.basis) * tutto).size.y / 2.0
 
 
 func _unhandled_input(evento: InputEvent) -> void:

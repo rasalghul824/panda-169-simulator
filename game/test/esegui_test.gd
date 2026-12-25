@@ -387,6 +387,7 @@ func _prova_materiali(visore: Node) -> void:
 		_prova_cambio_realistico(visore)
 		_prova_acqua_e_aria_realistiche(visore)
 		_prova_elettrico_realistico(visore)
+		_prova_carrozzeria_realistica(visore)
 		_premi_vista(visore, "silenziatore_post")
 		verifica(not visore.officina.visible and visore.get_node("Luce").visible, "gli altri gruppi tengono la luce di prima")
 	visore.officina.leggera = false
@@ -400,6 +401,24 @@ func _prova_materiali(visore: Node) -> void:
 			alti.append([g, p.get_combined_minimum_size()])
 	verifica(alti.is_empty(), "il menu dei pezzi sta nello schermo %s" % [alti])
 	visore._apri_menu(false)
+
+
+## Carrozzeria: vernice col trasparente, campo delle lamiere sottili, targa col suo disegno, vetri che si vedono attraverso.
+func _prova_carrozzeria_realistica(visore: Node) -> void:
+	_premi_vista(visore, "carrozzeria")
+	visore.mostra("nuovi")
+	var trovati := {}
+	for v in visore.contenuto.voci:
+		if v.id in ["cofano_ant", "targa_ant"]:
+			trovati[v.id] = _mesh(v.nodo).get_surface_override_material(0)
+	var cofano: ShaderMaterial = trovati.cofano_ant
+	verifica(cofano.shader.resource_path.contains("carrozzeria") and cofano.get_shader_parameter("lacca") == 1.0 and cofano.get_shader_parameter("guscio"), "cofano: vernice metallizzata, trasparente e campo da lamiera sottile")
+	verifica(trovati.targa_ant.get_shader_parameter("t_figura") is Texture2D, "la targa tiene il disegno del suo modello")
+	verifica(not visore.officina.sonda.visible and visore.officina.luci[0].light_specular == 0.0, "sulla vernice si specchiano i neon, non le lampade")
+	_premi_vista(visore, "parabrezza")
+	verifica((_mesh(visore.contenuto).get_surface_override_material(0) as ShaderMaterial).shader.resource_path.contains("trasparente"), "il parabrezza e' di vetro")
+	_premi_vista(visore, "motore")
+	verifica(visore.officina.luci[0].light_specular == 0.5, "nelle altre viste le lampade si specchiano ancora")
 
 
 ## Impianto elettrico: fasci neri col colore sommato, fusibili del colore dei loro ampere, cavo che si piega con la sua grana.

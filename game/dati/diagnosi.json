@@ -119,6 +119,7 @@
   {"id": "luce_portellone", "area": "Portellone", "nome": "Guarda la luce attorno al portellone", "minuti": 3, "come": "Chiuso: confronta la fessura a destra e a sinistra, e il filo coi fanali. Poi aprilo a metà, prendilo per un angolo e muovilo in su e in giù.", "sano": "Uguale ai due lati, nessun gioco"},
   {"id": "acqua_portellone", "area": "Portellone", "nome": "Foglio di carta e canna dell'acqua", "minuti": 10, "come": "Chiudi un foglio nel portellone e tira, un pezzo alla volta per tutto il giro. Poi acqua piano, dal basso verso l'alto, con un altro dentro con la torcia.", "sano": "Il foglio resta preso ovunque, dentro è asciutto"},
   {"id": "luci_interne", "area": "Elettrico", "nome": "Apri una porta alla volta", "minuti": 4, "come": "Lente al centro. Apri e chiudi le quattro porte e il portellone, UNA alla volta, e guarda la luce. Poi tutto chiuso, e prova la lente nelle altre due posizioni. In MAR guarda la spia delle porte.", "buono": "Ogni porta accende, tutto chiuso si spegne"},
+  {"id": "presa_corrente", "area": "Elettrico", "nome": "Prova la presa accendisigari", "minuti": 3, "come": "Chiave in MAR e posizioni accese. Tester: rosso sul contatto in fondo, nero sul bordo, SENZA toccarli insieme. Poi premi il pomello e conta: deve scattare fuori da solo.", "buono": "Tensione presente, il pomello scalda e scatta fuori, anello acceso"},
   {"id": "tappeto", "area": "Prime cose", "nome": "Alza il tappeto", "minuti": 5, "come": "Un angolo per volta, davanti e dietro. Premi la mano SOTTO, sul feltro: sopra può essere asciutto. Guarda il colore, tocca, annusa. Poi torcia sulla lamiera.", "sano": "Asciutto, lamiera pulita"}
 ],
 "sospetti": {
@@ -249,7 +250,10 @@
   "serratura_dietro_sx": {"area": "Elettrico", "pezzo": "serratura_porta", "variante": "guasta", "nome": "Serratura dietro a sinistra"},
   "lampada_bagagliaio": {"area": "Portellone", "pezzo": "lampada_w5w", "variante": "bruciata", "nome": "Lampada del bagagliaio"},
   "paratia": {"area": "Prime cose", "pezzo": "paratia", "variante": "marcia", "nome": "Paratia bucata sotto il parabrezza"},
-  "pianale": {"area": "Prime cose", "pezzo": "pianale", "variante": "marcio", "nome": "Pianale bucato"}
+  "pianale": {"area": "Prime cose", "pezzo": "pianale", "variante": "marcio", "nome": "Pianale bucato"},
+  "presa_accendisigari": {"area": "Elettrico", "pezzo": "presa_accendisigari", "variante": "in_corto"},
+  "accendisigari": {"area": "Elettrico", "pezzo": "accendisigari", "variante": "bruciato"},
+  "luce_presa": {"area": "Elettrico", "pezzo": "presa_accendisigari", "variante": "spenta", "nome": "Luce della presa accendisigari"}
 },
 "guasti": [
   {"id": "batteria_scarica", "circuito": "batteria_scarica", "colpevole": "batteria", "chiave": ["batteria_riposo", "batteria_avvio"], "esclude": []},
@@ -269,15 +273,15 @@
   {"id": "tergi_bloccato", "circuito": "tergi_bloccato", "colpevole": "motorino_tergicristallo", "chiave": ["fusibili", "giro_servizi"], "esclude": []},
   {"id": "termofusibile", "circuito": "termofusibile", "colpevole": "resistenza_ventola", "chiave": ["giro_servizi"], "esclude": []},
   {"id": "massa_ventola", "circuito": "massa_ventola", "colpevole": "massa_riscaldamento", "chiave": ["masse"], "esclude": []},
-  {"id": "rele_ventola", "circuito": "rele_ventola", "colpevole": "T08", "chiave": ["rele", "giro_servizi"], "esclude": []},
-  {"id": "ventola_bloccata", "circuito": "ventola_bloccata", "colpevole": "ventola_abitacolo", "chiave": ["fusibili", "giro_servizi"], "esclude": []},
+  {"id": "rele_ventola", "circuito": "rele_ventola", "colpevole": "T08", "chiave": ["rele", "giro_servizi", "presa_corrente"], "esclude": []},
+  {"id": "ventola_bloccata", "circuito": "ventola_bloccata", "colpevole": "ventola_abitacolo", "chiave": ["fusibili", "giro_servizi"], "esclude": ["presa_corrente"]},
   {"id": "fusibile_presa", "circuito": "fusibile_presa", "colpevole": "F39", "chiave": ["fusibili", "giro_servizi"], "esclude": []},
   {"id": "fusibile_sonde", "circuito": "fusibile_sonde", "colpevole": "F11", "chiave": ["fusibili"], "esclude": []},
   {"id": "rete_can", "circuito": "rete_can", "colpevole": "rete_can", "chiave": ["avviamento", "scintilla"], "esclude": []},
   {"id": "rele_fendinebbia", "circuito": "rele_fendinebbia", "colpevole": "T14", "chiave": ["rele", "giro_luci"], "esclude": []},
   {"id": "massa_fendinebbia", "circuito": "massa_fendinebbia", "colpevole": "massa_fendinebbia", "chiave": ["giro_luci", "masse"], "esclude": []},
   {"id": "lampada_fendinebbia", "circuito": "lampada_fendinebbia", "colpevole": "lampada_fendinebbia", "chiave": ["giro_luci"], "esclude": ["masse"]},
-  {"id": "massa_plancia", "circuito": "massa_plancia", "colpevole": "massa_plancia", "chiave": ["masse", "giro_luci", "giro_servizi", "luci_interne"], "esclude": ["fusibili"]},
+  {"id": "massa_plancia", "circuito": "massa_plancia", "colpevole": "massa_plancia", "chiave": ["masse", "giro_luci", "giro_servizi", "luci_interne", "presa_corrente"], "esclude": ["fusibili"]},
   {"id": "filo_soffietto", "circuito": "filo_soffietto", "colpevole": "filo_soffietto", "chiave": ["giro_servizi"], "esclude": ["fusibili"]},
   {"id": "interruttore_vetro", "circuito": "interruttore_vetro", "colpevole": "interruttore_vetro", "chiave": ["giro_servizi"], "esclude": ["fusibili"]},
   {"id": "vetro_bloccato", "circuito": "vetro_bloccato", "colpevole": "alzacristallo_pass", "chiave": ["fusibili", "giro_servizi"], "esclude": []},
@@ -368,6 +372,9 @@
   {"id": "contatto_dietro_aperto", "circuito": "contatto_dietro_aperto", "colpevole": "serratura_dietro", "chiave": ["luci_interne"], "esclude": ["giro_servizi"]},
   {"id": "lampada_bagagliaio", "circuito": "lampada_bagagliaio", "colpevole": "lampada_bagagliaio", "chiave": ["luci_interne"], "esclude": ["giro_luci"]},
   {"id": "acqua_paratia", "colpevole": "paratia", "sintomo": "Quando piove mi si bagnano i piedi. Con il sole è tutto asciutto.", "spiegazione": "Foglie sotto la griglia del parabrezza: gli scarichi si chiudono, l'acqua resta sul ripiano della paratia e la buca. L'acqua è pulita e il livello del radiatore è giusto: il riscaldamento non c'entra. Si puliscono gli scarichi e il carrozziere salda.", "chiave": ["tappeto"], "esclude": ["livello", "tenuta_acqua"], "esiti": {"tappeto": "Bagnato in alto, contro la paratia: acqua pulita", "sotto_cofano": "Foglie marce sotto la griglia del parabrezza"}},
-  {"id": "pianale_bucato", "colpevole": "pianale", "sintomo": "Odore di muffa. Dopo le pozzanghere il tappeto è bagnato, anche se non piove.", "spiegazione": "Pianale bucato dalla ruggine vicino al sottoporta: l'acqua la buttano su le ruote. Sotto il parabrezza è asciutto e il livello è giusto. È struttura: lo salda il carrozziere, e così alla revisione non passa.", "chiave": ["tappeto"], "esclude": ["livello", "tenuta_acqua"], "esiti": {"tappeto": "Bagnato in basso, lungo il sottoporta. La lamiera è ruggine e si buca col dito"}}
+  {"id": "pianale_bucato", "colpevole": "pianale", "sintomo": "Odore di muffa. Dopo le pozzanghere il tappeto è bagnato, anche se non piove.", "spiegazione": "Pianale bucato dalla ruggine vicino al sottoporta: l'acqua la buttano su le ruote. Sotto il parabrezza è asciutto e il livello è giusto. È struttura: lo salda il carrozziere, e così alla revisione non passa.", "chiave": ["tappeto"], "esclude": ["livello", "tenuta_acqua"], "esiti": {"tappeto": "Bagnato in basso, lungo il sottoporta. La lamiera è ruggine e si buca col dito"}},
+  {"id": "presa_in_corto", "circuito": "presa_in_corto", "colpevole": "presa_accendisigari", "chiave": ["presa_corrente", "fusibili"], "esclude": ["giro_servizi", "rele"]},
+  {"id": "accendisigari_rotto", "circuito": "accendisigari_rotto", "colpevole": "accendisigari", "chiave": ["presa_corrente"], "esclude": ["fusibili"]},
+  {"id": "luce_presa", "circuito": "luce_presa", "colpevole": "luce_presa", "chiave": ["presa_corrente"], "esclude": ["fusibili", "giro_luci"]}
 ]
 }

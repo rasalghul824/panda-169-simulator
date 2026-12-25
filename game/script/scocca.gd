@@ -70,7 +70,7 @@ const SGUARDI := {
 var centro := Vector3(-0.1, -0.68, 0.75)
 var voci: Array[Dictionary] = []
 var _stato_passi := {}
-var _velo := StandardMaterial3D.new()
+var _velo := ShaderMaterial.new()
 ## 1 = pianale in trasparenza.
 var spaccato := 0.0:
 	set(v):
@@ -91,8 +91,10 @@ func _get(nome: StringName) -> Variant:
 
 
 func monta(usato: bool) -> void:
-	_velo.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	_velo.roughness = 0.5
+	_velo.shader = load("res://materiali/shader/velo.gdshader")
+	_velo.set_shader_parameter("tinta", Color(0.95, 0.55, 0.25))
+	_velo.set_shader_parameter("lucido", 0.1)
+	_velo.set_shader_parameter("fondo", 0.10)
 	for s in _sedi("scocca"):
 		_voce(s, usato)
 	for file in APPESI:
@@ -152,7 +154,7 @@ func _posa() -> void:
 
 
 func _vela() -> void:
-	_velo.albedo_color = Color(Color(0.95, 0.5, 0.2), lerpf(1.0, 0.2, spaccato))
+	_velo.set_shader_parameter("quanto", spaccato)
 	for v in voci:
 		if v.id == "pianale":
 			v.nodo.material_override = _velo if spaccato > 0.0 else null

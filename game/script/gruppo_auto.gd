@@ -10,7 +10,7 @@ const DIETRO := Vector3(0, 0, 1)
 var voci: Array[Dictionary] = []
 var moti := {}
 var _stato_passi := {}
-var _velo := StandardMaterial3D.new()
+var _velo := ShaderMaterial.new()
 
 
 ## Nome del json col gruppo proprio.
@@ -55,8 +55,9 @@ func _get(nome: StringName) -> Variant:
 
 
 func monta(usato: bool) -> void:
-	_velo.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	_velo.albedo_color = Color(0.45, 0.6, 0.75, 0.16)
+	_velo.shader = load("res://materiali/shader/velo.gdshader")
+	_velo.set_shader_parameter("lucido", 0.15)
+	_velo.set_shader_parameter("fondo", 0.05)
 	var dati := _dati(file())
 	moti = dati.moti
 	for s in dati.sedi:
@@ -127,6 +128,7 @@ func vela(nomi: Array, quanto: float) -> void:
 	for v in voci:
 		if nomi.any(func(n): return v.nome.begins_with(n)):
 			v.nodo.material_override = _velo if quanto > 0.5 else null
+			v.nodo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if quanto > 0.5 else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 
 
 func _posa() -> void:

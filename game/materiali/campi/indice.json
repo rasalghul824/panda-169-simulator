@@ -8113,5 +8113,1666 @@
   ],
   "passo_mm": 0.69,
   "raggio_mm": 0.69
+ },
+ "longherone_ant_nuovo": {
+  "file": "longherone_ant_nuovo",
+  "min_mm": [
+   -361.9,
+   -311.2,
+   -601.0
+  ],
+  "lati_mm": [
+   315.0,
+   171.0,
+   346.5
+  ],
+  "passo_mm": 4.5,
+  "raggio_mm": 8.0,
+  "guscio": true
+ },
+ "longherone_ant_nuovo_sx": {
+  "file": "longherone_ant_nuovo_sx",
+  "min_mm": [
+   -361.9,
+   -315.9,
+   -601.0
+  ],
+  "lati_mm": [
+   315.0,
+   175.5,
+   675.0
+  ],
+  "passo_mm": 4.5,
+  "raggio_mm": 8.0,
+  "guscio": true
+ },
+ "traversa_rinforzo_ant_arrugginita": {
+  "file": "traversa_rinforzo_ant_arrugginita",
+  "min_mm": [
+   -173.2,
+   -1218.2,
+   -653.2
+  ],
+  "lati_mm": [
+   252.0,
+   1086.0,
+   216.0
+  ],
+  "passo_mm": 6.0,
+  "raggio_mm": 9.0,
+  "guscio": true
+ },
+ "traversa_rinforzo_ant_nuova": {
+  "file": "traversa_rinforzo_ant_arrugginita",
+  "min_mm": [
+   -173.2,
+   -1218.2,
+   -653.2
+  ],
+  "lati_mm": [
+   252.0,
+   1086.0,
+   216.0
+  ],
+  "passo_mm": 6.0,
+  "raggio_mm": 9.0,
+  "guscio": true
+ },
+ "staffa_radiatore_nuova": {
+  "file": "staffa_radiatore_nuova",
+  "min_mm": [
+   -389.2,
+   -25.2,
+   -552.1501
+  ],
+  "lati_mm": [
+   71.0,
+   39.0,
+   48.0
+  ],
+  "passo_mm": 1.0,
+  "raggio_mm": 1.0
+ },
+ "staffa_vaschetta_nuova": {
+  "file": "staffa_vaschetta_nuova",
+  "min_mm": [
+   -356.646,
+   -1202.696,
+   -347.696
+  ],
+  "lati_mm": [
+   120.96,
+   255.36,
+   84.0
+  ],
+  "passo_mm": 1.68,
+  "raggio_mm": 1.68
+ },
+ "supporto_batteria_corroso": {
+  "file": "supporto_batteria_corroso",
+  "min_mm": [
+   -308.278,
+   -1112.9282,
+   -183.928
+  ],
+  "lati_mm": [
+   73.92,
+   338.24,
+   246.4
+  ],
+  "passo_mm": 2.24,
+  "raggio_mm": 2.24
+ },
+ "supporto_batteria_nuovo": {
+  "file": "supporto_batteria_corroso",
+  "min_mm": [
+   -308.278,
+   -1112.9282,
+   -183.928
+  ],
+  "lati_mm": [
+   73.92,
+   338.24,
+   246.4
+  ],
+  "passo_mm": 2.24,
+  "raggio_mm": 2.24
+ },
+ "staffa_batteria_nuova": {
+  "file": "staffa_batteria_nuova",
+  "min_mm": [
+   -482.768,
+   -940.6681,
+   -179.168
+  ],
+  "lati_mm": [
+   188.64,
+   34.56,
+   233.28
+  ],
+  "passo_mm": 1.44,
+  "raggio_mm": 1.44
+ },
+ "staffa_batteria_strappata": {
+  "file": "staffa_batteria_strappata",
+  "min_mm": [
+   -482.768,
+   -940.6681,
+   -179.168
+  ],
+  "lati_mm": [
+   188.64,
+   34.56,
+   233.28
+  ],
+  "passo_mm": 1.44,
+  "raggio_mm": 1.44
+ },
+ "pianale_marcio": {
+  "file": "pianale_marcio",
+  "min_mm": [
+   -278.2,
+   -1350.0001,
+   298.0
+  ],
+  "lati_mm": [
+   300.0,
+   1350.0,
+   2310.0
+  ],
+  "passo_mm": 10.0,
+  "raggio_mm": 16.0,
+  "guscio": true
+ },
+ "pianale_nuovo": {
+  "file": "pianale_nuovo",
+  "min_mm": [
+   -278.2,
+   -1350.0001,
+   298.0
+  ],
+  "lati_mm": [
+   300.0,
+   1350.0,
+   2310.0
+  ],
+  "passo_mm": 10.0,
+  "raggio_mm": 16.0,
+  "guscio": true
+ },
+ "vite_scocca_m6_nuova": {
+  "file": "vite_scocca_m6_nuova",
+  "min_mm": [
+   -8.034,
+   -17.034,
+   -8.034
+  ],
+  "lati_mm": [
+   16.45,
+   24.44,
+   18.8
+  ],
+  "passo_mm": 0.47,
+  "raggio_mm": 0.47
+ },
+ "vite_scocca_m8_nuova": {
+  "file": "vite_scocca_m8_nuova",
+  "min_mm": [
+   -10.276,
+   -21.276,
+   -10.276
+  ],
+  "lati_mm": [
+   20.88,
+   30.74,
+   23.2
+  ],
+  "passo_mm": 0.58,
+  "raggio_mm": 0.58
+ },
+ "vite_scocca_m10_nuova": {
+  "file": "vite_scocca_m10_nuova",
+  "min_mm": [
+   -11.952,
+   -26.452,
+   -11.952
+  ],
+  "lati_mm": [
+   24.42,
+   38.28,
+   26.4
+  ],
+  "passo_mm": 0.66,
+  "raggio_mm": 0.66
+ },
+ "paratia_marcia": {
+  "file": "paratia_marcia",
+  "min_mm": [
+   -790.6,
+   -1345.5999,
+   206.4
+  ],
+  "lati_mm": [
+   792.0,
+   1336.0,
+   144.0
+  ],
+  "passo_mm": 8.0,
+  "raggio_mm": 14.0,
+  "guscio": true
+ },
+ "paratia_nuova": {
+  "file": "paratia_nuova",
+  "min_mm": [
+   -790.6,
+   -1345.5999,
+   206.4
+  ],
+  "lati_mm": [
+   792.0,
+   1336.0,
+   144.0
+  ],
+  "passo_mm": 8.0,
+  "raggio_mm": 14.0,
+  "guscio": true
+ },
+ "tunnel_pianale_unica": {
+  "file": "tunnel_pianale_unica",
+  "min_mm": [
+   -122.75,
+   -822.8,
+   461.2
+  ],
+  "lati_mm": [
+   116.0,
+   248.0,
+   448.0
+  ],
+  "passo_mm": 4.0,
+  "raggio_mm": 9.0,
+  "guscio": true
+ },
+ "sottoporta_marcio": {
+  "file": "sottoporta_marcio",
+  "min_mm": [
+   -25.2,
+   -39.7,
+   388.8
+  ],
+  "lati_mm": [
+   84.0,
+   84.0,
+   1632.0
+  ],
+  "passo_mm": 6.0,
+  "raggio_mm": 11.0,
+  "guscio": true
+ },
+ "sottoporta_sano": {
+  "file": "sottoporta_sano",
+  "min_mm": [
+   -25.2,
+   -39.7,
+   388.8
+  ],
+  "lati_mm": [
+   84.0,
+   84.0,
+   1632.0
+  ],
+  "passo_mm": 6.0,
+  "raggio_mm": 11.0,
+  "guscio": true
+ },
+ "passaruota_post_unico": {
+  "file": "passaruota_post_unico",
+  "min_mm": [
+   -407.2,
+   -313.2,
+   2078.8835
+  ],
+  "lati_mm": [
+   96.0,
+   354.0,
+   510.0
+  ],
+  "passo_mm": 6.0,
+  "raggio_mm": 11.0,
+  "guscio": true
+ },
+ "pannello_coda_marcio": {
+  "file": "pannello_coda_marcio",
+  "min_mm": [
+   -602.1001,
+   -1409.8,
+   2561.2001
+  ],
+  "lati_mm": [
+   477.0,
+   1467.0,
+   270.0
+  ],
+  "passo_mm": 9.0,
+  "raggio_mm": 15.0,
+  "guscio": true
+ },
+ "pannello_coda_nuovo": {
+  "file": "pannello_coda_nuovo",
+  "min_mm": [
+   -602.1001,
+   -1409.8,
+   2561.2001
+  ],
+  "lati_mm": [
+   477.0,
+   1467.0,
+   270.0
+  ],
+  "passo_mm": 9.0,
+  "raggio_mm": 15.0,
+  "guscio": true
+ },
+ "fiancata_arrugginita": {
+  "file": "fiancata_arrugginita",
+  "min_mm": [
+   -1301.884,
+   -137.0488,
+   301.7999
+  ],
+  "lati_mm": [
+   1375.0,
+   275.0,
+   2541.0
+  ],
+  "passo_mm": 11.0,
+  "raggio_mm": 17.0,
+  "guscio": true
+ },
+ "fiancata_arrugginita_sx": {
+  "file": "fiancata_arrugginita_sx",
+  "min_mm": [
+   -1301.884,
+   -137.0488,
+   301.7999
+  ],
+  "lati_mm": [
+   1375.0,
+   275.0,
+   2541.0
+  ],
+  "passo_mm": 11.0,
+  "raggio_mm": 17.0,
+  "guscio": true
+ },
+ "fiancata_sana": {
+  "file": "fiancata_sana",
+  "min_mm": [
+   -1301.884,
+   -137.0488,
+   301.7999
+  ],
+  "lati_mm": [
+   1375.0,
+   275.0,
+   2541.0
+  ],
+  "passo_mm": 11.0,
+  "raggio_mm": 17.0,
+  "guscio": true
+ },
+ "fiancata_sana_sx": {
+  "file": "fiancata_sana_sx",
+  "min_mm": [
+   -1301.884,
+   -137.0488,
+   301.7999
+  ],
+  "lati_mm": [
+   1375.0,
+   275.0,
+   2541.0
+  ],
+  "passo_mm": 11.0,
+  "raggio_mm": 17.0,
+  "guscio": true
+ },
+ "tetto_ammaccato": {
+  "file": "tetto_ammaccato",
+  "min_mm": [
+   -1325.9801,
+   -1290.0,
+   847.0
+  ],
+  "lati_mm": [
+   140.0,
+   1230.0,
+   2050.0
+  ],
+  "passo_mm": 10.0,
+  "raggio_mm": 16.0,
+  "guscio": true
+ },
+ "tetto_nuovo": {
+  "file": "tetto_nuovo",
+  "min_mm": [
+   -1325.9821,
+   -1290.0,
+   847.0
+  ],
+  "lati_mm": [
+   140.0,
+   1230.0,
+   2050.0
+  ],
+  "passo_mm": 10.0,
+  "raggio_mm": 16.0,
+  "guscio": true
+ },
+ "alzacristallo_post_buono": {
+  "file": "alzacristallo_post_buono",
+  "min_mm": [
+   -845.9958,
+   34.2882,
+   1460.5001
+  ],
+  "lati_mm": [
+   412.5,
+   55.0,
+   210.0
+  ],
+  "passo_mm": 2.5,
+  "raggio_mm": 5.0,
+  "guscio": true
+ },
+ "alzacristallo_post_rotto": {
+  "file": "alzacristallo_post_rotto",
+  "min_mm": [
+   -845.9958,
+   34.2882,
+   1460.5001
+  ],
+  "lati_mm": [
+   412.5,
+   55.0,
+   210.0
+  ],
+  "passo_mm": 2.5,
+  "raggio_mm": 5.0,
+  "guscio": true
+ },
+ "asta_cofano_nuova": {
+  "file": "asta_cofano_nuova",
+  "min_mm": [
+   -668.5016,
+   -105.328,
+   -443.3801
+  ],
+  "lati_mm": [
+   137.46,
+   34.8,
+   591.6
+  ],
+  "passo_mm": 1.74,
+  "raggio_mm": 1.74
+ },
+ "bottone_portellone_nuovo": {
+  "file": "bottone_portellone_nuovo",
+  "min_mm": [
+   -10.21,
+   -15.21,
+   -10.21
+  ],
+  "lati_mm": [
+   20.9,
+   19.25,
+   23.1
+  ],
+  "passo_mm": 0.55,
+  "raggio_mm": 0.55
+ },
+ "braccio_tergilunotto_consumato": {
+  "file": "braccio_tergilunotto_consumato",
+  "min_mm": [
+   -886.5688,
+   -692.322,
+   2779.2159
+  ],
+  "lati_mm": [
+   84.56,
+   394.11,
+   58.89
+  ],
+  "passo_mm": 1.51,
+  "raggio_mm": 1.51
+ },
+ "braccio_tergilunotto_nuovo": {
+  "file": "braccio_tergilunotto_nuovo",
+  "min_mm": [
+   -886.5688,
+   -692.322,
+   2779.2159
+  ],
+  "lati_mm": [
+   84.56,
+   394.11,
+   58.89
+  ],
+  "passo_mm": 1.51,
+  "raggio_mm": 1.51
+ },
+ "cerniera_cofano_arrugginita": {
+  "file": "cerniera_cofano_arrugginita",
+  "min_mm": [
+   -743.6714,
+   -80.772,
+   48.1853
+  ],
+  "lati_mm": [
+   60.48,
+   50.4,
+   229.32
+  ],
+  "passo_mm": 1.26,
+  "raggio_mm": 1.26
+ },
+ "cerniera_cofano_nuova": {
+  "file": "cerniera_cofano_arrugginita",
+  "min_mm": [
+   -743.6714,
+   -80.772,
+   48.1853
+  ],
+  "lati_mm": [
+   60.48,
+   50.4,
+   229.32
+  ],
+  "passo_mm": 1.26,
+  "raggio_mm": 1.26
+ },
+ "cerniera_porta_buona": {
+  "file": "cerniera_porta_buona",
+  "min_mm": [
+   -31.476,
+   30.524,
+   395.774
+  ],
+  "lati_mm": [
+   63.2,
+   75.84,
+   99.54
+  ],
+  "passo_mm": 1.58,
+  "raggio_mm": 1.58
+ },
+ "cerniera_porta_consumata": {
+  "file": "cerniera_porta_consumata",
+  "min_mm": [
+   -31.476,
+   30.524,
+   395.774
+  ],
+  "lati_mm": [
+   63.2,
+   75.84,
+   99.54
+  ],
+  "passo_mm": 1.58,
+  "raggio_mm": 1.58
+ },
+ "cerniera_portellone_buona": {
+  "file": "cerniera_portellone_buona",
+  "min_mm": [
+   -1267.0857,
+   -336.586,
+   2594.414
+  ],
+  "lati_mm": [
+   65.2,
+   78.24,
+   102.69
+  ],
+  "passo_mm": 1.63,
+  "raggio_mm": 1.63
+ },
+ "cerniera_portellone_consumata": {
+  "file": "cerniera_portellone_consumata",
+  "min_mm": [
+   -1267.0857,
+   -336.586,
+   2594.414
+  ],
+  "lati_mm": [
+   65.2,
+   78.24,
+   102.69
+  ],
+  "passo_mm": 1.63,
+  "raggio_mm": 1.63
+ },
+ "cofano_ant_ammaccato": {
+  "file": "cofano_ant_ammaccato",
+  "min_mm": [
+   -787.8,
+   -1342.8001,
+   -659.8
+  ],
+  "lati_mm": [
+   315.0,
+   1332.0,
+   900.0
+  ],
+  "passo_mm": 9.0,
+  "raggio_mm": 14.0,
+  "guscio": true
+ },
+ "cofano_ant_nuovo": {
+  "file": "cofano_ant_nuovo",
+  "min_mm": [
+   -787.8,
+   -1342.8001,
+   -659.8
+  ],
+  "lati_mm": [
+   315.0,
+   1332.0,
+   900.0
+  ],
+  "passo_mm": 9.0,
+  "raggio_mm": 14.0,
+  "guscio": true
+ },
+ "cornice_fendinebbia_nuova": {
+  "file": "cornice_fendinebbia_nuova",
+  "min_mm": [
+   -120.596,
+   -283.596,
+   -690.143
+  ],
+  "lati_mm": [
+   93.22,
+   233.64,
+   42.48
+  ],
+  "passo_mm": 1.18,
+  "raggio_mm": 1.18
+ },
+ "cornice_fendinebbia_rotta": {
+  "file": "cornice_fendinebbia_rotta",
+  "min_mm": [
+   -120.596,
+   -283.596,
+   -690.143
+  ],
+  "lati_mm": [
+   93.22,
+   233.64,
+   42.48
+  ],
+  "passo_mm": 1.18,
+  "raggio_mm": 1.18
+ },
+ "dado_alzacristallo_nuovo": {
+  "file": "dado_alzacristallo_nuovo",
+  "min_mm": [
+   -6.5435,
+   -5.77,
+   -5.77
+  ],
+  "lati_mm": [
+   13.3,
+   6.65,
+   12.25
+  ],
+  "passo_mm": 0.35,
+  "raggio_mm": 0.35
+ },
+ "dado_portellone_nuovo": {
+  "file": "dado_portellone_nuovo",
+  "min_mm": [
+   -6.5435,
+   -5.77,
+   -5.77
+  ],
+  "lati_mm": [
+   13.3,
+   6.65,
+   12.25
+  ],
+  "passo_mm": 0.35,
+  "raggio_mm": 0.35
+ },
+ "dado_tergilunotto_nuovo": {
+  "file": "dado_tergilunotto_nuovo",
+  "min_mm": [
+   -8.2756,
+   -6.77,
+   -7.27
+  ],
+  "lati_mm": [
+   16.8,
+   7.7,
+   15.75
+  ],
+  "passo_mm": 0.35,
+  "raggio_mm": 0.35
+ },
+ "griglia_ant_nuova": {
+  "file": "griglia_ant_nuova",
+  "min_mm": [
+   -572.578,
+   -1124.578,
+   -667.5181
+  ],
+  "lati_mm": [
+   152.49,
+   894.01,
+   134.55
+  ],
+  "passo_mm": 2.99,
+  "raggio_mm": 2.99
+ },
+ "griglia_ant_rotta": {
+  "file": "griglia_ant_rotta",
+  "min_mm": [
+   -572.578,
+   -1124.578,
+   -667.5181
+  ],
+  "lati_mm": [
+   152.49,
+   894.01,
+   134.55
+  ],
+  "passo_mm": 2.99,
+  "raggio_mm": 2.99
+ },
+ "griglia_parabrezza_buona": {
+  "file": "griglia_parabrezza_buona",
+  "min_mm": [
+   -773.2241,
+   -1267.224,
+   163.776
+  ],
+  "lati_mm": [
+   51.84,
+   1178.88,
+   107.52
+  ],
+  "passo_mm": 1.92,
+  "raggio_mm": 1.92
+ },
+ "griglia_parabrezza_rotta": {
+  "file": "griglia_parabrezza_rotta",
+  "min_mm": [
+   -773.2241,
+   -1267.224,
+   163.776
+  ],
+  "lati_mm": [
+   51.84,
+   1178.88,
+   107.52
+  ],
+  "passo_mm": 1.92,
+  "raggio_mm": 1.92
+ },
+ "maniglia_interna_buona": {
+  "file": "maniglia_interna_buona",
+  "min_mm": [
+   -658.3419,
+   43.9801,
+   973.658
+  ],
+  "lati_mm": [
+   56.73,
+   16.47,
+   98.21
+  ],
+  "passo_mm": 0.61,
+  "raggio_mm": 0.61
+ },
+ "maniglia_interna_rotta": {
+  "file": "maniglia_interna_rotta",
+  "min_mm": [
+   -658.3419,
+   43.9801,
+   973.658
+  ],
+  "lati_mm": [
+   56.73,
+   16.47,
+   98.21
+  ],
+  "passo_mm": 0.61,
+  "raggio_mm": 0.61
+ },
+ "maniglia_porta_buona": {
+  "file": "maniglia_porta_buona",
+  "min_mm": [
+   -744.5739,
+   88.1216,
+   1127.4259
+  ],
+  "lati_mm": [
+   57.33,
+   45.63,
+   167.31
+  ],
+  "passo_mm": 1.17,
+  "raggio_mm": 1.17
+ },
+ "maniglia_porta_rotta": {
+  "file": "maniglia_porta_rotta",
+  "min_mm": [
+   -744.5739,
+   88.1216,
+   1127.4259
+  ],
+  "lati_mm": [
+   57.33,
+   45.63,
+   167.31
+  ],
+  "passo_mm": 1.17,
+  "raggio_mm": 1.17
+ },
+ "manovella_vetro_buona": {
+  "file": "manovella_vetro_buona",
+  "min_mm": [
+   -482.738,
+   16.6002,
+   1495.2621
+  ],
+  "lati_mm": [
+   82.95,
+   35.55,
+   31.6
+  ],
+  "passo_mm": 0.79,
+  "raggio_mm": 0.79
+ },
+ "manovella_vetro_rotta": {
+  "file": "manovella_vetro_rotta",
+  "min_mm": [
+   -482.738,
+   33.6002,
+   1495.2621
+  ],
+  "lati_mm": [
+   42.66,
+   18.96,
+   31.6
+  ],
+  "passo_mm": 0.79,
+  "raggio_mm": 0.79
+ },
+ "molla_gas_portellone_nuova": {
+  "file": "molla_gas_portellone_nuova",
+  "min_mm": [
+   -1089.0879,
+   -111.2175,
+   2556.0553
+  ],
+  "lati_mm": [
+   324.69,
+   97.17,
+   113.76
+  ],
+  "passo_mm": 2.37,
+  "raggio_mm": 2.37
+ },
+ "molla_gas_portellone_scarica": {
+  "file": "molla_gas_portellone_nuova",
+  "min_mm": [
+   -1089.0879,
+   -111.2175,
+   2556.0553
+  ],
+  "lati_mm": [
+   324.69,
+   97.17,
+   113.76
+  ],
+  "passo_mm": 2.37,
+  "raggio_mm": 2.37
+ },
+ "ossatura_parafango_nuova": {
+  "file": "ossatura_parafango_nuova",
+  "min_mm": [
+   -742.3946,
+   -97.6,
+   -502.3945
+  ],
+  "lati_mm": [
+   808.0,
+   216.0,
+   960.0
+  ],
+  "passo_mm": 8.0,
+  "raggio_mm": 13.0,
+  "guscio": true
+ },
+ "pannello_portellone_buono": {
+  "file": "pannello_portellone_buono",
+  "min_mm": [
+   -889.2,
+   -1277.2001,
+   2680.8002
+  ],
+  "lati_mm": [
+   300.0,
+   1200.0,
+   108.0
+  ],
+  "passo_mm": 6.0,
+  "raggio_mm": 10.0,
+  "guscio": true
+ },
+ "pannello_portellone_rotto": {
+  "file": "pannello_portellone_rotto",
+  "min_mm": [
+   -889.2,
+   -1277.2001,
+   2680.8002
+  ],
+  "lati_mm": [
+   300.0,
+   1200.0,
+   108.0
+  ],
+  "passo_mm": 6.0,
+  "raggio_mm": 10.0,
+  "guscio": true
+ },
+ "parafango_ant_ammaccato": {
+  "file": "parafango_ant_ammaccato",
+  "min_mm": [
+   -821.0,
+   -82.6,
+   -517.6
+  ],
+  "lati_mm": [
+   888.0,
+   216.0,
+   960.0
+  ],
+  "passo_mm": 8.0,
+  "raggio_mm": 13.0,
+  "guscio": true
+ },
+ "parafango_ant_nuovo": {
+  "file": "parafango_ant_nuovo",
+  "min_mm": [
+   -821.0,
+   -82.6,
+   -517.6
+  ],
+  "lati_mm": [
+   888.0,
+   216.0,
+   960.0
+  ],
+  "passo_mm": 8.0,
+  "raggio_mm": 13.0,
+  "guscio": true
+ },
+ "paraurti_ant_crepato": {
+  "file": "paraurti_ant_crepato",
+  "min_mm": [
+   -611.5119,
+   -1483.8778,
+   -718.8877
+  ],
+  "lati_mm": [
+   684.0,
+   1620.0,
+   585.0
+  ],
+  "passo_mm": 9.0,
+  "raggio_mm": 14.0,
+  "guscio": true
+ },
+ "paraurti_ant_nuovo": {
+  "file": "paraurti_ant_nuovo",
+  "min_mm": [
+   -611.5119,
+   -1483.8778,
+   -718.8877
+  ],
+  "lati_mm": [
+   684.0,
+   1620.0,
+   585.0
+  ],
+  "passo_mm": 9.0,
+  "raggio_mm": 14.0,
+  "guscio": true
+ },
+ "paraurti_post_buono": {
+  "file": "paraurti_post_buono",
+  "min_mm": [
+   -607.4,
+   -1475.571,
+   2546.0097
+  ],
+  "lati_mm": [
+   486.0,
+   1602.0,
+   396.0
+  ],
+  "passo_mm": 9.0,
+  "raggio_mm": 14.0,
+  "guscio": true
+ },
+ "paraurti_post_rotto": {
+  "file": "paraurti_post_rotto",
+  "min_mm": [
+   -607.4,
+   -1475.571,
+   2546.0097
+  ],
+  "lati_mm": [
+   486.0,
+   1602.0,
+   396.0
+  ],
+  "passo_mm": 9.0,
+  "raggio_mm": 14.0,
+  "guscio": true
+ },
+ "passaruota_ant_nuovo": {
+  "file": "passaruota_ant_nuovo",
+  "min_mm": [
+   -400.3993,
+   -155.4,
+   -355.3989
+  ],
+  "lati_mm": [
+   469.0,
+   280.0,
+   728.0
+  ],
+  "passo_mm": 7.0,
+  "raggio_mm": 11.0,
+  "guscio": true
+ },
+ "passaruota_ant_strappato": {
+  "file": "passaruota_ant_strappato",
+  "min_mm": [
+   -400.3993,
+   -155.4,
+   -355.3989
+  ],
+  "lati_mm": [
+   469.0,
+   280.0,
+   728.0
+  ],
+  "passo_mm": 7.0,
+  "raggio_mm": 11.0,
+  "guscio": true
+ },
+ "perno_molla_gas_consumato": {
+  "file": "perno_molla_gas_consumato",
+  "min_mm": [
+   -8.6056,
+   -13.1,
+   -8.6
+  ],
+  "lati_mm": [
+   17.5,
+   36.0,
+   18.0
+  ],
+  "passo_mm": 0.5,
+  "raggio_mm": 0.5
+ },
+ "perno_molla_gas_nuovo": {
+  "file": "perno_molla_gas_nuovo",
+  "min_mm": [
+   -8.6056,
+   -13.1,
+   -8.6
+  ],
+  "lati_mm": [
+   17.5,
+   37.5,
+   18.0
+  ],
+  "passo_mm": 0.5,
+  "raggio_mm": 0.5
+ },
+ "porta_ant_buona": {
+  "file": "porta_ant_buona",
+  "min_mm": [
+   -1235.743,
+   -84.3811,
+   389.1999
+  ],
+  "lati_mm": [
+   1233.0,
+   216.0,
+   990.0
+  ],
+  "passo_mm": 9.0,
+  "raggio_mm": 14.0,
+  "guscio": true
+ },
+ "porta_ant_marcia": {
+  "file": "porta_ant_marcia",
+  "min_mm": [
+   -1235.743,
+   -84.3811,
+   389.1999
+  ],
+  "lati_mm": [
+   1233.0,
+   216.0,
+   990.0
+  ],
+  "passo_mm": 9.0,
+  "raggio_mm": 14.0,
+  "guscio": true
+ },
+ "porta_post_buona": {
+  "file": "porta_post_buona",
+  "min_mm": [
+   -1236.969,
+   -84.8093,
+   1318.1999
+  ],
+  "lati_mm": [
+   1233.0,
+   216.0,
+   792.0
+  ],
+  "passo_mm": 9.0,
+  "raggio_mm": 14.0,
+  "guscio": true
+ },
+ "porta_post_marcia": {
+  "file": "porta_post_marcia",
+  "min_mm": [
+   -1236.969,
+   -84.8093,
+   1318.1999
+  ],
+  "lati_mm": [
+   1233.0,
+   216.0,
+   792.0
+  ],
+  "passo_mm": 9.0,
+  "raggio_mm": 14.0,
+  "guscio": true
+ },
+ "portatarga_ant_crepato": {
+  "file": "portatarga_ant_crepato",
+  "min_mm": [
+   -250.222,
+   -866.222,
+   -708.5398
+  ],
+  "lati_mm": [
+   125.24,
+   376.73,
+   12.12
+  ],
+  "passo_mm": 1.01,
+  "raggio_mm": 1.01
+ },
+ "portatarga_ant_nuovo": {
+  "file": "portatarga_ant_nuovo",
+  "min_mm": [
+   -250.222,
+   -866.222,
+   -708.5398
+  ],
+  "lati_mm": [
+   125.24,
+   376.73,
+   12.12
+  ],
+  "passo_mm": 1.01,
+  "raggio_mm": 1.01
+ },
+ "portellone_arrugginito": {
+  "file": "portellone_arrugginito",
+  "min_mm": [
+   -1245.8563,
+   -1327.8,
+   2613.2001
+  ],
+  "lati_mm": [
+   675.0,
+   1305.0,
+   252.0
+  ],
+  "passo_mm": 9.0,
+  "raggio_mm": 14.0,
+  "guscio": true
+ },
+ "portellone_buono": {
+  "file": "portellone_buono",
+  "min_mm": [
+   -1245.8563,
+   -1327.8,
+   2613.2001
+  ],
+  "lati_mm": [
+   675.0,
+   1305.0,
+   252.0
+  ],
+  "passo_mm": 9.0,
+  "raggio_mm": 14.0,
+  "guscio": true
+ },
+ "scontrino_porta_buono": {
+  "file": "scontrino_porta_buono",
+  "min_mm": [
+   -398.848,
+   62.152,
+   1291.1521
+  ],
+  "lati_mm": [
+   57.96,
+   31.92,
+   45.36
+  ],
+  "passo_mm": 0.84,
+  "raggio_mm": 0.84
+ },
+ "scontrino_porta_segnato": {
+  "file": "scontrino_porta_segnato",
+  "min_mm": [
+   -398.848,
+   62.152,
+   1291.1521
+  ],
+  "lati_mm": [
+   57.96,
+   31.92,
+   45.36
+  ],
+  "passo_mm": 0.84,
+  "raggio_mm": 0.84
+ },
+ "scontrino_portellone_buono": {
+  "file": "scontrino_portellone_buono",
+  "min_mm": [
+   -651.6958,
+   -711.696,
+   2702.3041
+  ],
+  "lati_mm": [
+   73.92,
+   68.88,
+   94.08
+  ],
+  "passo_mm": 1.68,
+  "raggio_mm": 1.68
+ },
+ "scontrino_portellone_segnato": {
+  "file": "scontrino_portellone_segnato",
+  "min_mm": [
+   -651.6958,
+   -711.696,
+   2702.3041
+  ],
+  "lati_mm": [
+   73.92,
+   68.88,
+   94.08
+  ],
+  "passo_mm": 1.68,
+  "raggio_mm": 1.68
+ },
+ "serratura_cofano_nuova": {
+  "file": "serratura_cofano_nuova",
+  "min_mm": [
+   -558.354,
+   -748.3541,
+   -628.354
+  ],
+  "lati_mm": [
+   104.86,
+   141.24,
+   42.8
+  ],
+  "passo_mm": 1.07,
+  "raggio_mm": 1.07
+ },
+ "serratura_cofano_secca": {
+  "file": "serratura_cofano_nuova",
+  "min_mm": [
+   -558.354,
+   -748.3541,
+   -628.354
+  ],
+  "lati_mm": [
+   104.86,
+   141.24,
+   42.8
+  ],
+  "passo_mm": 1.07,
+  "raggio_mm": 1.07
+ },
+ "specchio_est_buono": {
+  "file": "specchio_est_buono",
+  "min_mm": [
+   -978.048,
+   63.2486,
+   481.952
+  ],
+  "lati_mm": [
+   136.16,
+   213.44,
+   82.8
+  ],
+  "passo_mm": 1.84,
+  "raggio_mm": 1.84
+ },
+ "specchio_est_rotto": {
+  "file": "specchio_est_rotto",
+  "min_mm": [
+   -978.048,
+   63.2486,
+   481.952
+  ],
+  "lati_mm": [
+   136.16,
+   213.44,
+   82.8
+  ],
+  "passo_mm": 1.84,
+  "raggio_mm": 1.84
+ },
+ "sportello_benzina_buono": {
+  "file": "sportello_benzina_buono",
+  "min_mm": [
+   -710.5399,
+   101.3978,
+   2062.4597
+  ],
+  "lati_mm": [
+   127.4,
+   9.1,
+   128.8
+  ],
+  "passo_mm": 0.7,
+  "raggio_mm": 0.7
+ },
+ "tampone_cofano_consumato": {
+  "file": "tampone_cofano_consumato",
+  "min_mm": [
+   -592.896,
+   -248.276,
+   -588.276
+  ],
+  "lati_mm": [
+   60.32,
+   20.88,
+   20.88
+  ],
+  "passo_mm": 0.58,
+  "raggio_mm": 0.58
+ },
+ "tampone_cofano_nuovo": {
+  "file": "tampone_cofano_nuovo",
+  "min_mm": [
+   -592.896,
+   -248.276,
+   -588.276
+  ],
+  "lati_mm": [
+   64.38,
+   20.88,
+   20.88
+  ],
+  "passo_mm": 0.58,
+  "raggio_mm": 0.58
+ },
+ "vite_autofilettante_nuova": {
+  "file": "vite_autofilettante_nuova",
+  "min_mm": [
+   -6.924,
+   -16.924,
+   -6.924
+  ],
+  "lati_mm": [
+   13.86,
+   22.68,
+   16.8
+  ],
+  "passo_mm": 0.42,
+  "raggio_mm": 0.42
+ },
+ "vite_carrozzeria_m6_nuova": {
+  "file": "vite_carrozzeria_m6_nuova",
+  "min_mm": [
+   -8.034,
+   -17.034,
+   -8.034
+  ],
+  "lati_mm": [
+   16.45,
+   24.44,
+   18.8
+  ],
+  "passo_mm": 0.47,
+  "raggio_mm": 0.47
+ },
+ "vite_cerniera_m8_nuova": {
+  "file": "vite_cerniera_m8_nuova",
+  "min_mm": [
+   -9.71,
+   -21.21,
+   -9.71
+  ],
+  "lati_mm": [
+   19.8,
+   30.8,
+   22.0
+  ],
+  "passo_mm": 0.55,
+  "raggio_mm": 0.55
+ },
+ "vite_cerniera_porta_nuova": {
+  "file": "vite_cerniera_porta_nuova",
+  "min_mm": [
+   -10.276,
+   -21.276,
+   -10.276
+  ],
+  "lati_mm": [
+   20.88,
+   30.74,
+   23.2
+  ],
+  "passo_mm": 0.58,
+  "raggio_mm": 0.58
+ },
+ "vite_cerniera_portellone_nuova": {
+  "file": "vite_cerniera_portellone_nuova",
+  "min_mm": [
+   -8.6056,
+   -15.1,
+   -8.6
+  ],
+  "lati_mm": [
+   17.5,
+   21.0,
+   17.5
+  ],
+  "passo_mm": 0.5,
+  "raggio_mm": 0.5
+ },
+ "vite_paraurti_nuova": {
+  "file": "vite_paraurti_nuova",
+  "min_mm": [
+   -9.166,
+   -19.166,
+   -9.166
+  ],
+  "lati_mm": [
+   18.55,
+   25.44,
+   18.55
+  ],
+  "passo_mm": 0.53,
+  "raggio_mm": 0.53
+ },
+ "vite_paraurti_post_nuova": {
+  "file": "vite_paraurti_post_nuova",
+  "min_mm": [
+   -10.276,
+   -19.276,
+   -10.276
+  ],
+  "lati_mm": [
+   20.88,
+   26.68,
+   24.36
+  ],
+  "passo_mm": 0.58,
+  "raggio_mm": 0.58
+ },
+ "vite_portellone_nuova": {
+  "file": "vite_portellone_nuova",
+  "min_mm": [
+   -6.924,
+   -16.924,
+   -6.924
+  ],
+  "lati_mm": [
+   13.86,
+   22.68,
+   16.8
+  ],
+  "passo_mm": 0.42,
+  "raggio_mm": 0.42
+ },
+ "vite_scontrino_nuova": {
+  "file": "vite_cerniera_portellone_nuova",
+  "min_mm": [
+   -8.6056,
+   -15.1,
+   -8.6
+  ],
+  "lati_mm": [
+   17.5,
+   21.0,
+   17.5
+  ],
+  "passo_mm": 0.5,
+  "raggio_mm": 0.5
+ },
+ "vite_scontrino_portellone_nuova": {
+  "file": "vite_scontrino_portellone_nuova",
+  "min_mm": [
+   -6.924,
+   -14.924,
+   -6.924
+  ],
+  "lati_mm": [
+   13.86,
+   20.58,
+   14.7
+  ],
+  "passo_mm": 0.42,
+  "raggio_mm": 0.42
+ },
+ "vite_serratura_porta_nuova": {
+  "file": "vite_serratura_porta_nuova",
+  "min_mm": [
+   -6.924,
+   -14.924,
+   -6.924
+  ],
+  "lati_mm": [
+   13.86,
+   20.16,
+   14.7
+  ],
+  "passo_mm": 0.42,
+  "raggio_mm": 0.42
+ },
+ "presa_accendisigari_buona": {
+  "file": "presa_accendisigari_buona",
+  "min_mm": [
+   -184.552,
+   -701.552,
+   605.448
+  ],
+  "lati_mm": [
+   63.8,
+   45.24,
+   48.72
+  ],
+  "passo_mm": 1.16,
+  "raggio_mm": 1.16
+ },
+ "presa_accendisigari_in_corto": {
+  "file": "presa_accendisigari_in_corto",
+  "min_mm": [
+   -184.552,
+   -701.552,
+   605.448
+  ],
+  "lati_mm": [
+   63.8,
+   45.24,
+   48.72
+  ],
+  "passo_mm": 1.16,
+  "raggio_mm": 1.16
+ },
+ "presa_accendisigari_spenta": {
+  "file": "presa_accendisigari_buona",
+  "min_mm": [
+   -184.552,
+   -701.552,
+   605.448
+  ],
+  "lati_mm": [
+   63.8,
+   45.24,
+   48.72
+  ],
+  "passo_mm": 1.16,
+  "raggio_mm": 1.16
+ },
+ "accendisigari_bruciato": {
+  "file": "accendisigari_bruciato",
+  "min_mm": [
+   -195.028,
+   -692.628,
+   614.372
+  ],
+  "lati_mm": [
+   45.88,
+   27.38,
+   29.6
+  ],
+  "passo_mm": 0.74,
+  "raggio_mm": 0.74
+ },
+ "accendisigari_buono": {
+  "file": "accendisigari_bruciato",
+  "min_mm": [
+   -195.028,
+   -692.628,
+   614.372
+  ],
+  "lati_mm": [
+   45.88,
+   27.38,
+   29.6
+  ],
+  "passo_mm": 0.74,
+  "raggio_mm": 0.74
  }
 }

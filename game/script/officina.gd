@@ -154,6 +154,14 @@ func allarga(k: float) -> void:
 	_scala = k
 
 
+## Quanto le lampade si specchiano nei pezzi: sulla vernice lucida di una fiancata il loro riflesso abbaglia: al suo posto i neon lunghi del cielo.
+func specchia(quanto: float) -> void:
+	for i in luci.size():
+		luci[i].light_specular = [0.5, 0.5, 0.45][i] * quanto
+	_cielo.set_shader_parameter("pannelli", 1.0 - quanto)
+	sonda.visible = sonda.visible and quanto > 0.5  # la sonda copre il riflesso del cielo nel trasparente della vernice
+
+
 ## Ombra di contatto sotto la gomma: punto in metri, forza da 0 (ruota alzata o tolta) a 1.
 func appoggia(dove: Vector3, forza: float) -> void:
 	(pavimento.mesh.surface_get_material(0) as ShaderMaterial).set_shader_parameter("contatto", Vector3(dove.x, dove.z, forza))
