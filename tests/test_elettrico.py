@@ -69,7 +69,7 @@ def test_quote():
     assert ingombro("faro_ant", "vetro")[:2] == pytest.approx([f["altezza"], f["larghezza"]], abs=4)
     f = Q["freccia_laterale"]
     assert ingombro("freccia_laterale", "lente")[[0, 2]] == pytest.approx([f["altezza"], f["larghezza"]], abs=0.2)
-    for i in ("lampada_wy5w", "lampada_py21w"):
+    for i in ("lampada_wy5w", "lampada_py21w", "lampada_p21w"):
         assert ingombro(i)[1] == pytest.approx(Q[i]["altezza"], abs=0.1), i
     p = Q["fanale_post"]
     assert ingombro("fanale_post", "scatola")[:2] == pytest.approx([p["altezza"], p["larghezza"]], abs=0.1)
@@ -266,3 +266,11 @@ def test_schema_e_pezzi():
 
 def test_corpi_in_memoria():
     assert corpi("fusibile") is corpi("fusibile")
+
+
+def test_lampade_dei_fanali(tutto):
+    """Retronebbia solo a sinistra, retromarcia solo a destra: ogni lampada dentro il suo fanale, dietro la lente."""
+    for n, l in (("retronebbia", "sinistro"), ("retromarcia", "destro")):
+        v = tutto[f"lampada_p21w {n} vetro"]
+        dentro = tutto[f"fanale_post {l} scatola"].hull()
+        assert (v ^ dentro).volume() > 0.5 * v.volume(), n

@@ -30,7 +30,7 @@ def test_avviamento_e_ricarica():
 
 
 def test_ogni_comando_accende_il_suo():
-    for comando, valore, elemento in (("luci", 2, "LDa"), ("luci", 3, "LDb"), ("luci", 1, "PD"), ("freno", 1, "SD"), ("retro", 1, "RD"), ("clacson", 1, "N30"), ("tergi", 1, "N15a"), ("tergi", 2, "N15b"), ("lava", 1, "N22"), ("lava", 2, "N22"), ("tergilunotto", 1, "N16"), ("frecce", 1, "LSf"), ("frecce", 2, "F21"), ("emergenza", 1, "F20"), ("portellone", 1, "N57"), ("bagagliaio", 1, "LBA"),
+    for comando, valore, elemento in (("luci", 2, "LDa"), ("luci", 3, "LDb"), ("luci", 1, "PD"), ("freno", 1, "SD"), ("retro", 1, "RD"), ("freno", 1, "S3"), ("luci", 1, "LTs"), ("luci", 1, "LTd"), ("clacson", 1, "N30"), ("tergi", 1, "N15a"), ("tergi", 2, "N15b"), ("lava", 1, "N22"), ("lava", 2, "N22"), ("tergilunotto", 1, "N16"), ("frecce", 1, "LSf"), ("frecce", 2, "F21"), ("emergenza", 1, "F20"), ("portellone", 1, "N57"), ("bagagliaio", 1, "LBA"),
                                       ("lunotto", 1, "LUN"), ("motore_caldo", 1, "N12a"), ("motore_caldo", 2, "N12b"), ("sterzo", 1, "M86s"), ("ventola", 1, "N85"), ("ventola", 4, "N85")):
         c = motore_acceso()
         prima = c.corrente(elemento)
@@ -39,7 +39,7 @@ def test_ogni_comando_accende_il_suo():
 
 
 def test_tutto_acceso_non_brucia_niente():
-    c = motore_acceso().comanda(luci=3, freno=1, retro=1, clacson=1, tergi=2, lava=1, lunotto=1, motore_caldo=2, sterzo=1, ventola=4, fendinebbia=1, vetro_guida=1, vetro_pass=2, serrature=1, frecce=1, emergenza=1, portellone=1, bagagliaio=1, tergilunotto=1)
+    c = motore_acceso().comanda(luci=3, freno=1, retro=1, clacson=1, tergi=2, lava=1, lunotto=1, motore_caldo=2, sterzo=1, ventola=4, fendinebbia=1, retronebbia=1, vetro_guida=1, vetro_pass=2, serrature=1, frecce=1, emergenza=1, portellone=1, bagagliaio=1, tergilunotto=1)
     assert c.bruciati == set() and c.v("30", "31") > 12
     for i, d in c.e.items():
         if d["tipo"] == "fusibile":
@@ -83,7 +83,7 @@ def test_cosa_dice_il_tester():
 def test_massa_del_fanale():
     """Senza massa lo stop destro si spegne e la corrente torna dalle posizioni, che si accendono fioche."""
     c = Circuito("massa_fanale").comanda(chiave=1, freno=1)
-    assert c.v("rd", "31") > 5 and c.luce("SD") < 0.3 and 0.1 < c.luce("PD") < 0.7 and 0.05 < c.luce("LPd") < 0.3 and c.luce("SS") > 0.9 and c.luce("PS") > 0.01
+    assert c.v("rd", "31") > 5 and c.luce("SD") < 0.3 and 0.1 < c.luce("PD") < 0.7 and 0.05 < c.luce("LPd") < 0.3 and c.luce("SS") > 0.9 and c.luce("PS") > 0.005
     sano = Circuito().comanda(chiave=1, freno=1)
     assert sano.luce("PD") < 1e-3 and sano.v("rd", "31") < 0.1
 
@@ -213,7 +213,8 @@ def test_portellone():
     assert c.v("tp2", "31T") < 0.1 and c.v("g5", "31") > 11
     assert Circuito("portellone_aperto").luce("LBA") > 0.9
     c = Circuito("massa_portellone").comanda(chiave=1, portellone=1, tergilunotto=1)
-    assert abs(c.corrente("N57")) < 0.01 and abs(c.corrente("N16")) < 0.01 and c.v("31T", "31") > 11 and c.bruciati == set()
+    assert abs(c.corrente("N57")) < 0.6 and abs(c.corrente("N16")) < 0.6 and c.v("31T", "31") > 10 and c.bruciati == set(), "i motorini non girano"
+    assert 0.2 < c.luce("LTs") < 0.6 and 0.05 < c.luce("PD") < 0.2, "la corrente torna dalle luci targa e dalle posizioni"
 
 
 def test_tergilunotto():

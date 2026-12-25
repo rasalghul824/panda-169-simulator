@@ -429,16 +429,29 @@ const PEZZI := {
 	"pulsantiera_plancia": ["Pulsantiera", 0.28, Vector2(0.25, 0.3)],
 	"cablaggio_fendinebbia": ["Fendinebbia", 1.6, Vector2(2.4, 0.5)],
 	"cablaggio_porte": ["Porte", 2.3, Vector2(-0.5, 0.5)],
-	"serratura_portellone": ["Serr. portell.", 0.26, Vector2(2.7, 0.3)],
-	"scontrino_portellone": ["Scontr. port.", 0.2, Vector2(2.3, 0.35)],
+	"serratura_portellone": ["Serratura", 0.26, Vector2(2.7, 0.3)],
+	"scontrino_portellone": ["Scontrino", 0.2, Vector2(2.3, 0.35)],
 	"vite_scontrino_portellone": ["Vite scontr.", 0.07, Vector2(0.6, 0.35)],
-	"vite_portellone": ["Vite M6 port.", 0.07, Vector2(0.6, 0.35)],
+	"vite_portellone": ["Vite M6", 0.07, Vector2(0.6, 0.35)],
 	"molla_gas_portellone": ["Molla a gas", 0.6, Vector2(-0.6, 0.15)],
 	"perno_molla_gas": ["Perno a sfera", 0.08, Vector2(0.6, 0.3)],
 	"motorino_tergilunotto": ["Tergilunotto", 0.36, Vector2(2.6, 0.3)],
 	"braccio_tergilunotto": ["Spazzola", 0.62, Vector2(-1.4, 0.25)],
 	"dado_tergilunotto": ["Dado tergi", 0.05, Vector2(0.6, 0.6)],
-	"cablaggio_portellone": ["Fili portell.", 1.3, Vector2(2.5, 0.25)],
+	"cablaggio_portellone": ["Fili", 1.3, Vector2(2.5, 0.25)],
+	"pannello_portellone": ["Pannello", 1.3, Vector2(2.4, 0.2)],
+	"bottone_portellone": ["Bottone", 0.05, Vector2(0.6, 0.35)],
+	"cerniera_portellone": ["Cerniera", 0.2, Vector2(-0.8, 0.35)],
+	"vite_cerniera_portellone": ["Vite M8", 0.07, Vector2(0.6, 0.35)],
+	"dado_portellone": ["Dado M6", 0.04, Vector2(0.6, 0.6)],
+	"guarnizione_portellone": ["Guarnizione", 1.7, Vector2(-0.8, 0.25)],
+	"maniglia_portellone": ["Maniglione", 0.6, Vector2(-1.3, -0.35)],
+	"luce_targa": ["Luce targa", 0.14, Vector2(-1.2, -0.5)],
+	"lampada_c5w": ["C5W", 0.07, Vector2(0.6, 0.35)],
+	"targa_post": ["Targa post.", 0.7, Vector2(-1.3, 0.15)],
+	"terzo_stop": ["Terzo stop", 0.36, Vector2(-1.2, 0.3)],
+	"lampada_w5w": ["W5W", 0.06, Vector2(0.6, 0.35)],
+	"lampada_p21w": ["P21W", 0.11, Vector2(0.6, 0.35)],
 	"freccia_laterale": ["Freccia lat.", 0.16, Vector2(0.4, 0.25)],
 	"lampada_wy5w": ["WY5W", 0.06, Vector2(0.6, 0.35)],
 	"lampada_py21w": ["PY21W", 0.11, Vector2(0.6, 0.35)],
@@ -505,7 +518,7 @@ const GRUPPI := {
 	"Marce": ["albero_primario", "albero_secondario", "ingranaggio_prima", "ingranaggio_seconda", "ingranaggio_terza", "ingranaggio_quarta", "ingranaggio_quinta", "conduttore_quinta", "mozzo_12", "mozzo_34", "mozzo_5", "manicotto_12", "manicotto_sincronizzatore", "anello_sincronizzatore", "ingranaggio_retro", "perno_retro", "cuscinetto_primario", "cuscinetto_secondario", "paraolio_primario", "dado_quinta"],
 	"Differenz.": ["corona_differenziale", "scatola_differenziale", "planetario", "satellite", "perno_satelliti", "vite_corona", "cuscinetto_differenziale", "paraolio_semiasse", "anello_semiasse", "sensore_velocita"],
 	"Batteria": ["batteria", "vaschetta_batteria", "morsetto_positivo", "morsetto_negativo", "cavo_positivo", "cavo_massa", "cavo_alternatore", "centralina_vano_motore", "fusibile", "maxifusibile", "rele", "cablaggio_motore", "cablaggio_anteriore", "cablaggio_plancia", "cablaggio_posteriore", "cablaggio_fendinebbia", "cablaggio_porte", "cablaggio_frecce"],
-	"Elettrico": ["centralina_motore", "body_computer", "presa_diagnosi", "quadro_strumenti", "blocchetto_accensione", "devioguida", "faro_ant", "lampada_h4", "fanale_post", "freccia_laterale", "lampada_py21w", "lampada_wy5w", "clacson", "motorino_tergicristallo", "pompa_lavavetri", "interruttore_alzacristallo", "pulsantiera_plancia"],
+	"Elettrico": ["centralina_motore", "body_computer", "presa_diagnosi", "quadro_strumenti", "blocchetto_accensione", "devioguida", "faro_ant", "lampada_h4", "fanale_post", "freccia_laterale", "lampada_py21w", "lampada_p21w", "lampada_wy5w", "clacson", "motorino_tergicristallo", "pompa_lavavetri", "interruttore_alzacristallo", "pulsantiera_plancia"],
 	"Sensori": ["sensore_temperatura", "sensore_pressione", "pressostato_olio", "sensore_detonazione", "sensore_farfalla", "attuatore_minimo", "interruttore_retromarcia", "interruttore_stop", "interruttore_freno_mano", "sensore_abs_post", "sonda_valle"],
 	"Raffredd.": ["radiatore", "elettroventola", "vite_ventola", "vite_spurgo_radiatore", "gommino_radiatore", "manicotto_superiore", "manicotto_inferiore", "tubo_acqua", "vite_tubo_acqua",
 		"vaschetta_acqua", "tappo_vaschetta", "tubo_vaschetta", "tubo_sfiato", "fascetta_grande", "fascetta_media", "fascetta_piccola"],
@@ -518,7 +531,8 @@ const GRUPPI := {
 	"Riscald.": ["radiatore_riscaldamento", "tubi_riscaldamento", "riparo_tubi", "guarnizione_paratia", "mezza_scatola_dx", "mezza_scatola_sx", "sportello_miscela", "sportelli_aria", "ventola_abitacolo", "resistenza_ventola", "comandi_riscaldatore", "cavi_riscaldatore", "manicotto_riscaldamento", "manicotto_ritorno", "fascetta_riscaldamento", "vite_riscaldatore", "vite_spurgo_riscaldamento"],
 	"Plancia": ["rivestimento_plancia", "cornice_quadro", "cassetto_plancia", "vano_plancia", "bocchetta_plancia", "condotto_centrale", "condotto_laterale", "condotto_parabrezza", "condotto_piedi", "traversa_plancia", "montante_plancia", "vite_traversa_plancia", "dado_piantone", "vite_plancia"],
 	"Cellula": ["paratia", "tunnel_pianale", "sottoporta", "fiancata", "tetto", "passaruota_post", "pannello_coda"],
-	"Porte": ["porta_ant", "porta_post", "serratura_porta", "scontrino_porta", "alzacristallo_ant", "alzacristallo_post", "maniglia_interna", "manovella_vetro", "cablaggio_porta_ant", "cablaggio_porta_post", "vite_serratura_porta", "vite_scontrino", "dado_alzacristallo", "vetro_porta_ant", "vetro_porta_post", "vetro_laterale", "cerniera_porta", "maniglia_porta", "specchio_est", "portellone", "serratura_portellone", "scontrino_portellone", "molla_gas_portellone", "perno_molla_gas", "motorino_tergilunotto", "braccio_tergilunotto", "cablaggio_portellone", "vite_portellone", "vite_scontrino_portellone", "dado_tergilunotto", "lunotto", "parabrezza", "griglia_parabrezza", "paraurti_post", "sportello_benzina", "vite_cerniera_porta", "vite_paraurti_post"],
+	"Porte": ["porta_ant", "porta_post", "serratura_porta", "scontrino_porta", "alzacristallo_ant", "alzacristallo_post", "maniglia_interna", "manovella_vetro", "cablaggio_porta_ant", "cablaggio_porta_post", "vite_serratura_porta", "vite_scontrino", "dado_alzacristallo", "vetro_porta_ant", "vetro_porta_post", "vetro_laterale", "cerniera_porta", "maniglia_porta", "specchio_est", "parabrezza", "griglia_parabrezza", "paraurti_post", "sportello_benzina", "vite_cerniera_porta", "vite_paraurti_post"],
+	"Portell.": ["portellone", "serratura_portellone", "scontrino_portellone", "molla_gas_portellone", "perno_molla_gas", "motorino_tergilunotto", "braccio_tergilunotto", "cablaggio_portellone", "vite_portellone", "vite_scontrino_portellone", "dado_tergilunotto", "pannello_portellone", "bottone_portellone", "cerniera_portellone", "vite_cerniera_portellone", "dado_portellone", "guarnizione_portellone", "maniglia_portellone", "luce_targa", "lampada_c5w", "targa_post", "terzo_stop", "lampada_w5w", "lunotto"],
 	"Interni": ["sedile_ant", "guida_sedile", "poggiatesta", "sedile_post", "schienale_post", "cintura_ant", "pannello_porta_ant", "pannello_porta_post", "mobiletto", "cielo_tetto", "mensola_bagagli", "vite_sedile", "vite_cintura"],
 	"Insieme": ["motore", "cambio", "comandi", "raffreddamento", "alimentazione", "scarico", "scocca", "cellula", "porte", "interni", "carrozzeria", "aria", "plancia", "impianto_elettrico", "schema_elettrico", "diagnosi", "cassetta", "montati", "posteriore", "sospensione_post", "banco", "sterzo", "impianto_freni"],
 }
@@ -669,10 +683,10 @@ const AUTO := {
 	"scocca": ["Scocca anteriore e pianale", "Chi regge che cosa: traverse, staffe, supporto della batteria, pianale.\n\nArancione: saldato. Nero: si svita.\n\nViti e coppie delle traverse dal manuale Fiat. Sagome e misure delle lamiere sono stimate."],
 	"carrozzeria": ["Carrozzeria anteriore", "Cofano, serratura, griglia, paraurti, parafanghi: quasi tutto è avvitato e si toglie.\n\nAzzurro e nero: si smonta. Arancione: saldato.\n\nNumero e posto delle viti dai disegni Fiat, pesi dai cataloghi. Le superfici sono stimate."],
 	"cellula": ["Scocca dell'abitacolo", "Paratia, pianale, sottoporta, fiancate, tetto: è tutto saldato, i passi la aprono solo per vederla.\n\nArancione: struttura. Azzurro: lamiera a vista.\n\nAltezza, larghezza, lunghezza e passo dal libretto. Le sagome sono stimate."],
-	"porte": ["Porte e vetri", "Porte con serrature e alzacristalli, vetri, portellone e paraurti dietro.\n\nCerniere a 32 Nm, scontrini a 24, numero di viti e dadi dal manuale Fiat.\n\nMolle a gas di catalogo. Forme stimate. Mancano pannello del portellone, cilindretto della chiave e guarnizioni."],
+	"porte": ["Porte e vetri", "Porte con serrature e alzacristalli, vetri, portellone e paraurti dietro.\n\nCerniere a 32 Nm, scontrini a 24, numero di viti e dadi dal manuale Fiat.\n\nMolle a gas di catalogo. Forme stimate. Portellone completo: cerniere a 30 Nm, dadi a 8. Mancano cilindretto della chiave e guarnizioni delle porte."],
 	"interni": ["Interni", "Sedili, cinture, mobiletto, cielo e mensola. Tetto e fiancata destra non sono disegnati, per guardare dentro.\n\nViti dei sedili 24 Nm, cinture 40 e 20 Nm dal manuale Fiat.\n\nForme e posizioni stimate. Mancano airbag, tappeto e cinture dietro."],
 	"plancia": ["Plancia", "Rivestimento, bocchette, condotti dell'aria e la traversa d'acciaio che regge tutto.\n\nPezzi e ordine dei lavori dal manuale Fiat, uscite dell'aria dal libretto.\n\nTutte le forme e il numero delle viti sono stimati. Mancano radio e airbag."],
-	"aria": ["Aria e riscaldamento", "Trascina il cursore: è la manopola della temperatura.\n\nLa plancia ha la sua vista. Grigio e ocra sull'auto sono neri.\n\nFiltro e radiatore di catalogo; sagome stimate."],
+	"aria": ["Aria e riscaldamento", "Trascina il cursore: è la manopola della temperatura.\n\nLa plancia ha la sua vista. In trasparenza gli sportelli sono segnati in ocra: quelli veri sono neri.\n\nFiltro e radiatore di catalogo; sagome stimate."],
 }
 ## Con la ruota montata, o con il duomo in vista, la camera arretra.
 const LONTANO := 1.95
@@ -822,7 +836,7 @@ func _ambienta() -> void:
 		LibreriaMateriali.vesti(contenuto, officina.leggera, vista in LibreriaMateriali.VISTE and variante == "usurati")
 		if contenuto.has_method("rivestito"):
 			contenuto.rivestito()
-		officina.allarga({"sterzo": 1.7, "impianto_freni": 2.6}.get(vista, 1.0))
+		officina.allarga({"sterzo": 1.7, "impianto_freni": 2.6, "raffreddamento": 1.3, "aria": 1.4}.get(vista, 1.0))
 		officina.posa(_suolo())
 		for n: MeshInstance3D in contenuto.find_children("Terra", "MeshInstance3D", true, false):
 			n.layers = 0  # al suo posto c'e' il pavimento dell'officina
@@ -840,6 +854,8 @@ func _suolo() -> float:
 		return (contenuto.transform * Vector3(contenuto.suolo(), 0, 0)).y
 	if contenuto is Cambio:
 		return (contenuto.transform * Vector3(contenuto.suolo(), 0, 0)).y
+	if vista in ["raffreddamento", "aria"]:  # gomme a terra
+		return (contenuto.transform * Vector3(0.289, 0, 0)).y
 	if vista in ["comandi", "posteriore", "sterzo", "impianto_freni"]:  # auto sul ponte, gomme a 10 cm da terra
 		return (contenuto.transform * Vector3(0.385, 0, 0)).y
 	return -0.6

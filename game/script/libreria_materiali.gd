@@ -66,6 +66,15 @@ const V_DENTRO := {"polvere": 0.42, "sporco_angoli": 0.5, "polvere_colore": POLV
 const V_VANO := {"polvere": 0.62, "sporco_angoli": 0.75, "grasso": 0.22, "ruggine": 0.22, "ruggine_viva": 0.35}  ## Vano motore: polvere impastata d'olio.
 const V_VANO_PLASTICA := {"polvere": 0.62, "sporco_angoli": 0.75, "ruvido_max": 0.8}
 const V_TAMBURO := {"polvere": 0.80, "polvere_colore": Color(0.115, 0.095, 0.080), "sporco_angoli": 0.85, "ruggine": 0.42, "ruggine_viva": 0.35}  ## Dentro il tamburo la polvere delle ganasce resta.
+## Plastica nera goffrata delle scatole: grana fitta e opaca.
+const GOFFRATA := {"passo_mm": 34.0, "rilievo": 0.9, "ruvido_min": 0.42, "ruvido_max": 0.76, "macchia_mm": 90.0}
+const V_GOFFRATA := {"passo_mm": 34.0, "rilievo": 0.9, "ruvido_min": 0.42, "ruvido_max": 0.82, "macchia_mm": 130.0, "polvere": 0.42, "sporco_angoli": 0.75}
+const V_GOFFRATA_DENTRO := {"passo_mm": 34.0, "rilievo": 0.9, "ruvido_min": 0.42, "ruvido_max": 0.82, "macchia_mm": 170.0, "polvere": 0.26, "sporco_angoli": 0.7, "polvere_colore": POLVERE_CASA}
+## Manicotti: da vecchi la gomma schiarisce e si opacizza; vicino all'olio si gonfia e luccica.
+const V_MANICOTTO := {"polvere": 0.52, "sporco_angoli": 0.75, "tinta": Color(0.55, 0.54, 0.52), "macchia_mm": 90.0}
+const UNTO := {"grasso": 0.50, "ruvido_max": 0.6}
+const INOX := {"acciaio": ["acciaio", {}, {"ruggine": 0.24, "ruggine_viva": 0.35, "polvere": 0.45, "sporco_angoli": 0.7}]}
+const ANTIGELO := {"tinta": Color(0.56, 0.008, 0.035), "rilievo": 0.0, "ruvido_min": 0.05, "ruvido_max": 0.1, "smusso": 0.0}
 const SATINATA := {"ruvido_min": 0.30, "ruvido_max": 0.60}  ## Vernice a polvere: meno lucida di quella dei cerchi.
 const SCOCCA := {"vernice_scocca": ["fondo_grigio", {}, {"polvere": 0.72, "sporco_angoli": 0.8, "ruggine": 0.24, "ruggine_spigoli": 0.08, "ruggine_viva": 0.4}]}
 const TAMBURO_ZINCO := {"zinco": ["zincato", {}, V_TAMBURO]}
@@ -260,6 +269,67 @@ const PEZZI := {
 		"vaso": ["plastica", {"tinta": Color(0.88, 0.90, 0.92), "opaco": 0.30, "rilievo": 0.2}, {"tinta": Color(0.88, 0.90, 0.92), "opaco": 0.36, "rilievo": 0.2, "polvere": 0.2}],
 		"liquido": ["plastica", {"tinta": Color(0.42, 0.24, 0.06), "rilievo": 0.0, "ruvido_min": 0.05, "ruvido_max": 0.1, "smusso": 0.0}, {"tinta": Color(0.30, 0.16, 0.04), "rilievo": 0.0, "ruvido_min": 0.05, "ruvido_max": 0.1, "smusso": 0.0}],
 		"tappo": ["plastica", {}, V_DENTRO]},
+	# --- Gruppo 6: raffreddamento, aria e riscaldamento
+	"radiatore": {  # davanti prende moscerini e terra
+		"tubi": ["alluminio", {"tinta": Color(0.74, 0.74, 0.75)}, {"tinta": Color(0.50, 0.49, 0.47), "macchia_mm": 90.0, "polvere": 0.62, "sporco_angoli": 0.7}],
+		"alette": ["alluminio", {"tinta": Color(0.86, 0.86, 0.87), "lamelle_mm": 1.25, "smusso": 0.0}, {"tinta": Color(0.52, 0.49, 0.45), "lamelle_mm": 1.25, "smusso": 0.0, "macchia_mm": 105.0, "polvere": 0.78}],
+		"vaschette": ["plastica", GOFFRATA, V_GOFFRATA],
+		"crosta": ["incrostazione", {"tinta": Color(0.85, 0.42, 0.46)}, {"tinta": Color(0.85, 0.42, 0.46)}]},
+	"elettroventola": {
+		"telaio": ["plastica", GOFFRATA, V_GOFFRATA], "girante": ["plastica", {}, V_VANO_PLASTICA],
+		"motore": ["zincato", {}, V_VANO, {"bruciata": {"calore": 0.55, "ruggine": 0.40}}]},
+	"gommino_radiatore": {"gomma": ["gomma", {}, V_GOMMA]},
+	"manicotto_superiore": {"gomma": ["gomma", {}, V_MANICOTTO, {"gonfio": UNTO}]},
+	"manicotto_inferiore": {"gomma": ["gomma", {}, V_MANICOTTO]},
+	"manicotto_riscaldamento": {"gomma": ["gomma", {}, V_MANICOTTO, {"gonfio": UNTO}]},
+	"manicotto_ritorno": {"gomma": ["gomma", {}, V_MANICOTTO]},
+	"tubo_vaschetta": {"gomma": ["gomma", {}, V_MANICOTTO]},
+	"tubo_sfiato": {"gomma": ["gomma", {}, V_MANICOTTO]},
+	"fascetta_grande": INOX, "fascetta_media": INOX, "fascetta_piccola": INOX, "fascetta_riscaldamento": INOX,
+	"tubo_acqua": {"ferro": ["zincato", {}, V_VANO, {"arrugginito": {"ruggine": 0.80, "ruggine_viva": 0.45}}], "guarnizione": ["gomma", {}, V_GOMMA]},
+	"tappo_vaschetta": {"tappo": ["plastica", {"tinta": Color(0.025, 0.09, 0.34)}, {"tinta": Color(0.07, 0.13, 0.30), "ruvido_min": 0.45, "ruvido_max": 0.85, "polvere": 0.5, "sporco_angoli": 0.75}], "guarnizione": ["gomma", {}, V_GOMMA], "valvola": ["plastica", {}, V_PLASTICA]},
+	"vaschetta_acqua": {  # ingiallisce: da vecchia il livello si legge male
+		"plastica": ["plastica", {"tinta": Color(0.80, 0.81, 0.78), "opaco": 0.20, "rilievo": 0.3}, {"tinta": Color(0.70, 0.56, 0.30), "opaco": 0.55, "rilievo": 0.4, "polvere": 0.40, "sporco_angoli": 0.55}],
+		"liquido": ["plastica", ANTIGELO, {"tinta": Color(0.36, 0.12, 0.045), "rilievo": 0.0, "ruvido_min": 0.05, "ruvido_max": 0.1, "smusso": 0.0}]},
+	"vite_ventola": VANO_ZINCO, "vite_tubo_acqua": ZINCO, "vite_filtro_aria": VANO_ZINCO, "vite_riscaldatore": DENTRO_ZINCO,
+	"vite_spurgo_radiatore": {"zinco": ["plastica", {}, V_VANO_PLASTICA]},  # di plastica, il nome nel modello inganna
+	"vite_spurgo_riscaldamento": {"plastica": ["plastica", {"tinta": Color(0.50, 0.025, 0.02)}, {"tinta": Color(0.42, 0.05, 0.035), "polvere": 0.45, "sporco_angoli": 0.6}]},
+	"scatola_filtro": {"plastica": ["plastica", GOFFRATA, V_GOFFRATA]},
+	"coperchio_filtro": {"plastica": ["plastica", GOFFRATA, V_GOFFRATA]},
+	"presa_aria": {"plastica": ["plastica", GOFFRATA, V_GOFFRATA]},
+	"manicotto_aria": {"gomma": ["gomma", {"tinta": Color(0.50, 0.50, 0.50)}, V_MANICOTTO]},
+	"filtro_aria": {
+		"bordo": ["schiuma", {"tinta": Color(3.0, 1.45, 0.22), "passo_mm": 40.0, "rilievo": 0.3}, {"tinta": Color(1.6, 0.95, 0.28), "passo_mm": 40.0, "rilievo": 0.4, "polvere": 0.40, "sporco_angoli": 0.6}],
+		"carta": ["smalto_chiaro", {"tinta": Color(0.86, 0.77, 0.56), "ruvido_min": 0.82, "ruvido_max": 1.0, "smusso": 0.0}, {"tinta": Color(0.30, 0.26, 0.20), "ruvido_min": 0.85, "ruvido_max": 1.0, "smusso": 0.0, "polvere": 0.85, "polvere_colore": Color(0.060, 0.052, 0.044), "sporco_angoli": 0.9}]},
+	"gancio_filtro": {"acciaio": ["zincato", {}, V_VANO]},
+	"guarnizione_farfalla": {"gomma": ["gomma", {}, V_GOMMA]},
+	"tubo_vapori_olio": {"gomma": ["gomma", {}, V_MANICOTTO, {"tappato": UNTO}], "morchia": ["incrostazione", {}, {"tinta": Color(0.62, 0.48, 0.26), "ruvido_min": 0.15, "ruvido_max": 0.42}]},
+	"tubi_riscaldamento": {"plastica": ["plastica", {}, V_VANO_PLASTICA]},
+	"radiatore_riscaldamento": {"alette": ["alluminio", {"tinta": Color(0.80, 0.80, 0.81), "smusso": 0.0}, {"tinta": Color(0.52, 0.51, 0.49), "smusso": 0.0, "polvere": 0.62, "polvere_colore": POLVERE_CASA}, {"perde": {"tinta": Color(0.44, 0.52, 0.46)}}], "vaschetta": ["plastica", GOFFRATA, V_GOFFRATA_DENTRO]},
+	"mezza_scatola_dx": {"plastica": ["plastica", GOFFRATA, V_GOFFRATA_DENTRO]},
+	"mezza_scatola_sx": {"plastica": ["plastica", GOFFRATA, V_GOFFRATA_DENTRO]},
+	"riparo_tubi": {"plastica": ["plastica", GOFFRATA, V_GOFFRATA_DENTRO]},
+	"sportello_miscela": {"plastica": ["plastica", GOFFRATA, V_GOFFRATA_DENTRO]},
+	"sportelli_aria": {"alto": ["plastica", GOFFRATA, V_GOFFRATA_DENTRO], "piedi": ["plastica", GOFFRATA, V_GOFFRATA_DENTRO], "ricircolo": ["plastica", GOFFRATA, V_GOFFRATA_DENTRO]},
+	"guarnizione_paratia": {"spugna": ["schiuma", {"tinta": Color(0.30, 0.30, 0.31), "passo_mm": 16.0}, {"tinta": Color(0.50, 0.47, 0.42), "passo_mm": 16.0, "polvere": 0.5, "sporco_angoli": 0.6}]},
+	"ventola_abitacolo": {"girante": ["plastica", {}, {"polvere": 0.72, "polvere_colore": POLVERE_CASA, "sporco_angoli": 0.9}], "corpo": ["plastica", GOFFRATA, V_GOFFRATA_DENTRO], "motore": ["zincato", {}, V_DENTRO, {"bruciata": {"calore": 0.60}}]},
+	"resistenza_ventola": {"plastica": ["plastica", {"tinta": Color(0.34, 0.30, 0.21), "ruvido_min": 0.4, "ruvido_max": 0.7}, {"tinta": Color(0.30, 0.26, 0.18), "ruvido_min": 0.4, "ruvido_max": 0.8, "carbone": 0.58, "polvere": 0.3}]},
+	"comandi_riscaldatore": {  # le manopole usate sono lucide
+		"pannello": ["plastica", GOFFRATA, V_GOFFRATA_DENTRO],
+		"manopola_temperatura": ["plastica", GOFFRATA, {"ruvido_min": 0.16, "ruvido_max": 0.40, "rilievo": 0.3, "sporco_angoli": 0.45, "polvere_colore": POLVERE_CASA}],
+		"manopola_ventola": ["plastica", GOFFRATA, {"ruvido_min": 0.16, "ruvido_max": 0.40, "rilievo": 0.3, "sporco_angoli": 0.45, "polvere_colore": POLVERE_CASA}],
+		"manopola_aria": ["plastica", GOFFRATA, {"ruvido_min": 0.16, "ruvido_max": 0.40, "rilievo": 0.3, "sporco_angoli": 0.45, "polvere_colore": POLVERE_CASA}],
+		"cursore": ["plastica", GOFFRATA, {"ruvido_min": 0.16, "ruvido_max": 0.40, "rilievo": 0.3, "sporco_angoli": 0.45, "polvere_colore": POLVERE_CASA}]},
+	"cavi_riscaldatore": {
+		"miscela": ["plastica", {"tinta": Color(0.04, 0.17, 0.50)}, {"tinta": Color(0.06, 0.16, 0.38), "polvere": 0.4, "polvere_colore": POLVERE_CASA}],
+		"direzione": ["plastica", {"tinta": Color(0.62, 0.42, 0.03)}, {"tinta": Color(0.50, 0.36, 0.06), "polvere": 0.4, "polvere_colore": POLVERE_CASA}],
+		"ricircolo": ["plastica", {"tinta": Color(0.03, 0.26, 0.06)}, {"tinta": Color(0.05, 0.22, 0.07), "polvere": 0.4, "polvere_colore": POLVERE_CASA}]},
+	# Dei gruppi 9 e 8, si vedono nella vista Aria
+	"traversa_superiore_ant": {"vernice": ["vernice", SATINATA, V_VERNICE]},
+	"batteria": {
+		"cassa": ["plastica", {}, V_VANO_PLASTICA], "coperchio": ["plastica", {"tinta": Color(0.085, 0.085, 0.09)}, V_VANO_PLASTICA],
+		"spia": ["plastica", {"tinta": Color(0.02, 0.42, 0.06), "rilievo": 0.0, "ruvido_min": 0.05, "ruvido_max": 0.12}, {"tinta": Color(0.01, 0.012, 0.01), "rilievo": 0.0, "ruvido_min": 0.05, "ruvido_max": 0.2}],
+		"polo_positivo": ["alluminio", {"tinta": Color(0.42, 0.43, 0.45)}, {"tinta": Color(0.34, 0.35, 0.36), "polvere": 0.4}], "polo_negativo": ["alluminio", {"tinta": Color(0.42, 0.43, 0.45)}, {"tinta": Color(0.34, 0.35, 0.36), "polvere": 0.4}]},
 	"bullone_ruota": {"zinco": ["zincato", {}, {"ruggine": 0.62, "ruggine_viva": 0.42, "polvere": 0.50, "sporco_angoli": 0.65}]},
 	# --- Gruppo 4: motore. Basamento e manovellismo
 	"blocco_motore": {
@@ -466,7 +536,7 @@ const PEZZI := {
 ## Inizio delle varianti che NON contano come pezzo vecchio. Il cerchio storto ha solo un difetto di forma.
 const FRESCHE := ["nuov", "buon", "san", "storto", "destro", "sinistro", "carica", "attrezzo", "tappo", "sensore"]
 ## Viste con piu' pezzi rifatte per intero: usano l'officina. "usurati" li' invecchia tutto.
-const VISTE := ["montati", "banco", "posteriore", "sospensione_post", "sterzo", "impianto_freni", "motore", "cambio", "comandi"]
+const VISTE := ["montati", "banco", "posteriore", "sospensione_post", "sterzo", "impianto_freni", "motore", "cambio", "comandi", "raffreddamento", "aria"]
 
 ## Mesh che portano con se' punto e normale di partenza: vedi a_riposo.
 const FORMATO_RIPOSO := (Mesh.ARRAY_CUSTOM_RGB_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT) | (Mesh.ARRAY_CUSTOM_RGB_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM1_SHIFT)

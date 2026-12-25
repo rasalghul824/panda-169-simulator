@@ -1,0 +1,81 @@
+{
+  "id": "lampada_p21w",
+  "nome": "Lampada P21W",
+  "gruppo": "elettrico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "vetro e ottone",
+    "densita_kg_m3": 2500
+  },
+  "quote": {
+    "diametro": {
+      "valore": 25.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Misura usuale di questo tipo. Da misurare."
+    },
+    "altezza": {
+      "valore": 50.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "potenza": {
+      "valore": 21,
+      "unita": "W",
+      "stato": "catalogo",
+      "nota": "Retronebbia e retromarcia.",
+      "fonte": "lampada_nebbia"
+    }
+  },
+  "varianti": {
+    "nuova": {
+      "etichetta": "Buona",
+      "modello": "res://modelli/lampada_p21w_nuova.glb"
+    },
+    "bruciata": {
+      "etichetta": "Bruciata",
+      "modello": "res://modelli/lampada_p21w_bruciata.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Guardala controluce.",
+    "azione": "Ispeziona",
+    "nuova": {
+      "esito": 0,
+      "testo": "21 watt, trasparente. Una nel fanale sinistro per il retronebbia, una nel destro per la retromarcia. I due pernetti sono opposti: la PY21W arancione non entra"
+    },
+    "bruciata": {
+      "esito": 2,
+      "testo": "Filamento rotto. Il retronebbia è uno solo, a sinistra: spento quello, nella nebbia da dietro non ti vedono"
+    }
+  },
+  "mostra": [
+    [
+      "Diametro",
+      "diametro"
+    ],
+    [
+      "Altezza",
+      "altezza"
+    ],
+    [
+      "Potenza",
+      "potenza"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "fondo dello zoccolo",
+    "asse_godot": "bulbo verso +Y"
+  },
+  "fonti": {
+    "lampada_nebbia": "https://www.auto-doc.it/pezzi-di-ricambio/lampadina-fendinebbia-10547/fiat/panda/panda-169/17628-1-2-169-axb11-169-axb1a",
+    "elearn_retronebbia": "http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753512"
+  }
+}

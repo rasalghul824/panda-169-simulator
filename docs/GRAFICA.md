@@ -11,11 +11,11 @@ Stato: stile approvato dall'utente. Dal 25 dicembre 2026 si estende a tutti i pe
 | 3 | Sterzo, impianto freni, freno a mano | 24 | Sterzo, Freni | pelle e gomma del volante, liquido, plastica trasparente | **Fatto** |
 | 4 | Motore | 65 | Motore | olio, incrostazioni, ceramica, rame; cilindri in trasparenza | **Fatto** |
 | 5 | Frizione, cambio e comandi | 65 | Cambio, Comandi | denti temprati, bronzo, velo d'olio | **Fatto** |
-| 6 | Raffreddamento, aria e riscaldamento | 42 | Raffredd., Aria | alette, plastica nera goffrata, carta, liquido | Da fare |
+| 6 | Raffreddamento, aria e riscaldamento | 42 | Raffredd., Aria | alette, plastica nera goffrata, carta, liquido | **Fatto** |
 | 7 | Benzina e scarico | 30 | Benzina, Scarico | ruggine a caldo, lamiera alluminata, benzina | Da fare |
-| 8 | Impianto elettrico | 45 | Elettrico | plastica colorata, rame, vetro dei fari, guaine | Da fare |
+| 8 | Impianto elettrico | 46 | Elettrico | plastica colorata, rame, vetro dei fari, guaine | Da fare |
 | 9 | Scocca e cellula | 18 | Scocca, Cellula | vernice dell'auto, sigillante, antirombo | Da fare |
-| 10 | Carrozzeria, porte e vetri | 56 | Carrozz., Porte | vernice metallizzata, vetro, specchio. Prima servono le foto dell'auto | Da fare |
+| 10 | Carrozzeria, porte e vetri | 68 | Carrozz., Porte, Portell. | vernice metallizzata, vetro, specchio. Prima servono le foto dell'auto | Da fare |
 | 11 | Plancia e interni | 27 | Plancia, Interni | plastica goffrata, tessuto, feltro | Da fare |
 | 12 | Attrezzi e cassetta (`attrezzi.glb`) | 145 | Attrezzi, Lavora | cromo-vanadio, acciaio brunito, impugnature. Non sono in `dati/parti`: vanno contati a mano | Da fare |
 
@@ -27,6 +27,7 @@ Elenco dei pezzi che mancano: `python3 strumenti/grafica_mancante.py 2`.
 ![Gruppo 3](img/realistica_gruppo3.jpg)
 ![Gruppo 4, a sinistra da nuovo, a destra da usato](img/realistica_gruppo4.jpg)
 ![Gruppo 5, a sinistra da nuovo, a destra da usato](img/realistica_gruppo5.jpg)
+![Gruppo 6: nuovo, usato, in trasparenza](img/realistica_gruppo6.jpg)
 
 ## Come e' fatta
 
@@ -51,6 +52,10 @@ Elenco dei pezzi che mancano: `python3 strumenti/grafica_mancante.py 2`.
 - **Luce di spiegazione** (circuiti in pressione, gas, corrente): mai `material_override`, che nasconde il materiale vero. Usare `material_overlay` con un materiale che somma luce, come in `ImpiantoFreni`.
 - Viste grandi: `allarga` in `_ambienta` (visore.gd) allontana le luci; `_suolo` mette il pavimento sotto le gomme. Le lastre di terra si chiamano `Terra` e spariscono da sole.
 - Lamiere sottili: se compaiono strisce il campo e' troppo grosso, dare un passo a mano (`assale_post`). Tubi lunghissimi: `SENZA`.
+- **Alette**: `"lamelle_mm": 1.25` disegna una lama ogni tanti mm lungo Y, buio in mezzo e qualcuna storta. Da lontano diventa grigio, senza sfarfallare.
+- **Plastica nera delle scatole**: `GOFFRATA`, `V_GOFFRATA`, `V_GOFFRATA_DENTRO`. Manicotti: `V_MANICOTTO`, piu' `UNTO` se gonfi d'olio. Fascette: `INOX`.
+- **Velo che deve dire qualcosa** (manicotto caldo o freddo): alzare `fondo` di `velo.gdshader`. Facce grandi e piane: abbassare `lucido`, o abbagliano.
+- **Colori di spiegazione** (sportelli ocra): il pezzo resta del colore vero, il segno e' un `material_overlay` che c'e' solo in trasparenza.
 - Le varianti che non cominciano come in `FRESCHE` contano come vecchie.
 - `Parte.separa` conserva l'etichetta `pezzo`, quindi anche i pezzi che si muovono a parti si vestono da soli.
 - **Pezzi che si piegano** (ossa o forme chiave): `a_riposo` salva punto e normale di partenza in CUSTOM0 e CUSTOM1, cosi' la grana non scivola. E' automatico.

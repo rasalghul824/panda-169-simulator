@@ -21,6 +21,9 @@ uniform float tornitura = 0.0;
 uniform float tornitura_passo_mm = 26.0;
 uniform float anisotropia = 0.0;
 
+group_uniforms lamelle;
+uniform float lamelle_mm = 0.0;          // alette del radiatore: una lama ogni tanti mm lungo Y, buio in mezzo
+
 group_uniforms pista;                   // solchi delle pastiglie
 uniform sampler2D t_righe : filter_linear_mipmap, repeat_enable;
 uniform float solchi = 0.0;
@@ -193,6 +196,16 @@ void fragment() {
 		ruv = clamp(ruv + fasce * (0.28 * (1.0 - f) + 0.25 * a.b), 0.05, 1.0);
 	}
 
+	float lama = 1.0;
+	if (lamelle_mm > 0.0) {
+		float y = pos.y / lamelle_mm + 0.5 * (m1.r - 0.5) + 0.16 * (m2.g - 0.5);  // qualche aletta storta
+		float fw = (abs(dx.y) + abs(dy.y)) / lamelle_mm;
+		lama = smoothstep(0.42 - fw, 0.78 + fw, abs(fract(y) - 0.5) * 2.0);
+		lama = mix(lama, 0.40, smoothstep(0.35, 0.9, fw));  // da lontano diventa un grigio medio, senza sfarfallio
+		colore *= mix(0.035, 1.0, lama);
+		ruv = mix(0.8, ruv, lama);
+	}
+
 	float schiarita = 0.0;
 	if (fianco) {
 		bool fuori = pos.y > mezzeria_mm;
@@ -286,7 +299,7 @@ void fragment() {
 		float k = polvere * clamp(0.25 + 0.55 * su * su + 0.55 * (m1.g - 0.35) + 0.25 * (m2.r - 0.5), 0.0, 1.0);
 		k = max(k, sporco_angoli * cavo * (0.55 + 0.6 * m2.r));
 		k *= 1.0 - 0.6 * spigolo - 0.35 * schiarita;
-		k = clamp(k, 0.0, 0.94);
+		k = clamp(k, 0.0, 0.94) * mix(0.35, 1.0, lama);
 		colore = mix(colore, polvere_colore * (0.6 + 0.55 * m2.g), k);
 		met *= 1.0 - k;
 		ruv = mix(ruv, 0.94, k);

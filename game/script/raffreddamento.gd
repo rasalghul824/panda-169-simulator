@@ -15,7 +15,8 @@ const TINTA_CALDA := Color(0.95, 0.2, 0.08)
 ## In trasparenza la ventola si schiarisce, per vederla girare dietro il radiatore.
 const CHIARI := ["elettroventola girante", "elettroventola motore"]
 ## Pezzi che diventano trasparenti: "id materiale".
-const VELATI := ["radiatore vaschette", "radiatore tubi", "radiatore alette", "elettroventola telaio", "vaschetta_acqua plastica", "manicotto_superiore gomma", "manicotto_inferiore gomma", "tubo_vaschetta gomma", "tubo_sfiato gomma", "tubo_acqua ferro"]
+## La vaschetta e' gia' di plastica trasparente: il livello si legge sempre da fuori.
+const VELATI := ["radiatore vaschette", "radiatore tubi", "radiatore alette", "elettroventola telaio", "manicotto_superiore gomma", "manicotto_inferiore gomma", "tubo_vaschetta gomma", "tubo_sfiato gomma", "tubo_acqua ferro"]
 ## Per ogni passo: [inizio del nome, "vite" o spostamento in mm, da, a].
 const MOSSE := {
 	"tappo_tolto": [["tappo_vaschetta", SU * 130, 0.0, 1.0]],
@@ -165,7 +166,7 @@ func monta(usato: bool, con_auto := true) -> void:
 		n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(n)
 		bolle.append(n)
-	_chiaro.albedo_color = Color(0.82, 0.84, 0.86)
+	_chiaro.albedo_color = Color(0.42, 0.44, 0.46)
 	_chiaro.roughness = 0.5
 	temperatura = FREDDO
 
@@ -268,7 +269,7 @@ func _posa() -> void:
 
 
 # --- Vista in trasparenza ---------------------------------------------------------------------------------------------
-## La vaschetta e' sempre un po' trasparente: il livello si legge da fuori.
+## I manicotti trasparenti prendono il colore dell'acqua che ci passa.
 func _vela() -> void:
 	for v in voci:
 		var chi := "%s %s" % [v.id, v.materiale]
@@ -277,27 +278,26 @@ func _vela() -> void:
 		if not chi in VELATI:
 			continue
 		var n: MeshInstance3D = v.nodo
-		if spaccato == 0.0 and v.id != "vaschetta_acqua":
+		if spaccato == 0.0:
 			n.material_override = null
 			n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 			continue
 		if not _veli.has(v.nome):
-			var c := n.mesh.surface_get_material(0).duplicate() as BaseMaterial3D
-			c.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-			c.cull_mode = BaseMaterial3D.CULL_BACK
-			_veli[v.nome] = [c, c.albedo_color]
-		var m: BaseMaterial3D = _veli[v.nome][0]
-		var opaco := 0.3 if v.id.begins_with("manicotto") or v.id == "tubo_acqua" else 0.16
-		var tinta: Color = _veli[v.nome][1].lerp(Color(0.6, 0.68, 0.76), 0.7)
+			_veli[v.nome] = ShaderMaterial.new()
+			_veli[v.nome].shader = load("res://materiali/shader/velo.gdshader")
+		var m: ShaderMaterial = _veli[v.nome]
 		var caldo := clampf((temperatura - FREDDO) / 75.0, 0.0, 1.0)
-		match v.id:
-			"vaschetta_acqua":
-				tinta = _veli[v.nome][1]
-				opaco = 0.38
-			"manicotto_superiore":  # freddo finche' il termostato non apre
-				tinta = TINTA_FREDDA.lerp(TINTA_CALDA, caldo * minf(1.0, apertura() * 4.0))
-			"manicotto_inferiore", "tubo_acqua":
-				tinta = TINTA_FREDDA
-		m.albedo_color = Color(tinta, opaco if v.id == "vaschetta_acqua" else lerpf(1.0, opaco, spaccato))
+		m.set_shader_parameter("quanto", spaccato)
+		if v.id == "radiatore":
+			m.set_shader_parameter("lucido", 0.02)
+		if v.id in ["manicotto_superiore", "manicotto_inferiore", "tubo_acqua"]:  # quello alto e' freddo finche' il termostato non apre
+			m.set_shader_parameter("tinta", TINTA_FREDDA.lerp(TINTA_CALDA, caldo * minf(1.0, apertura() * 4.0)) if v.id == "manicotto_superiore" else TINTA_FREDDA)
+			m.set_shader_parameter("fondo", 0.24)
 		n.material_override = m
 		n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+## Dopo LibreriaMateriali.vesti: il motore ha la sua trasparenza da rimettere.
+func rivestito() -> void:
+	motore.rivestito()
+	_vela()

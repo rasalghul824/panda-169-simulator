@@ -1,0 +1,98 @@
+{
+  "id": "vite_cerniera_portellone",
+  "nome": "Vite M8 della cerniera del portellone",
+  "gruppo": "porte",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 4,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "acciaio zincato",
+    "densita_kg_m3": 7850
+  },
+  "quote": {
+    "diametro_filetto": {
+      "valore": 8.0,
+      "unita": "mm",
+      "stato": "catalogo",
+      "nota": "Manuale Fiat: M8.",
+      "fonte": "elearn_regola_portellone"
+    },
+    "passo_filetto": {
+      "valore": 1.25,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Passo usuale per M8. Da misurare."
+    },
+    "lunghezza": {
+      "valore": 14.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "chiave": {
+      "valore": 13.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "altezza_testa": {
+      "valore": 4.5,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "diametro_flangia": {
+      "valore": 15.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "nuova": {
+      "etichetta": "Nuova",
+      "modello": "res://modelli/vite_cerniera_portellone_nuova.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Guarda se la vernice attorno alla cerniera è crepata.",
+    "azione": "Ispeziona",
+    "nuova": {
+      "esito": 0,
+      "testo": "Quattro nel modello, due per cerniera: 30 Nm dal manuale Fiat. Si avvitano da sotto, tolto il cielo. Accostale tutte, centra il portellone, poi stringi"
+    }
+  },
+  "mostra": [
+    [
+      "Filetto",
+      "diametro_filetto"
+    ],
+    [
+      "Lunghezza",
+      "lunghezza"
+    ],
+    [
+      "Chiave",
+      "chiave"
+    ]
+  ],
+  "serraggi": {
+    "cerniera": {
+      "valore": 30,
+      "unita": "Nm",
+      "stato": "catalogo",
+      "fonte": "elearn_regola_portellone",
+      "nota": "3,0 daNm nel manuale."
+    }
+  },
+  "montaggio": {
+    "origine": "sotto la testa",
+    "asse_godot": "gambo verso -Y"
+  },
+  "fonti": {
+    "elearn_regola_portellone": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753120"
+  }
+}

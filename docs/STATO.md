@@ -4,7 +4,7 @@ Aggiornato: 25 dicembre 2026
 
 ## Grafica realistica: in corso, a gruppi
 
-Dodici gruppi, uno per chat: tabella in `docs/GRAFICA.md`, regole in `CLAUDE.md`. **Fatti i gruppi da 1 a 5**: avantreno, freno e assale posteriori, sterzo e impianto freni, motore, cambio e comandi (viste "Davanti", "Al banco", "Freno dietro", "Assale dietro", "Sterzo", "Freni", "Motore", "Cambio", "Comandi"). **Prossimo: gruppo 6**, raffreddamento, aria e riscaldamento. Ordine e pezzi mancanti: `python3 strumenti/grafica_mancante.py`.
+Dodici gruppi, uno per chat: tabella in `docs/GRAFICA.md`, regole in `CLAUDE.md`. **Fatti i gruppi da 1 a 6**: avantreno, freno e assale posteriori, sterzo e impianto freni, motore, frizione con cambio e comandi, raffreddamento con aria e riscaldamento (viste "Davanti", "Al banco", "Freno dietro", "Assale dietro", "Sterzo", "Freni", "Motore", "Cambio", "Comandi", "Raffredd.", "Aria"). **Prossimo: gruppo 7**, benzina e scarico. Ordine e pezzi mancanti: `python3 strumenti/grafica_mancante.py`.
 
 ## Decisioni prese
 
@@ -174,10 +174,10 @@ Scheda unica: `docs/parti/alimentazione.md`. In tutto 61 quote da verificare.
 | Centraline, presa di diagnosi, quadro, chiave, devioguida, luci, clacson, tergi, lavavetri, interruttori dei vetri, pulsantiera | Fatto: 14 schede |
 | Sensori e interruttori | Fatto: 10 schede, avvitati in fori veri |
 | Sette cablaggi con 66 connettori | Fatto: 7 schede, percorsi calcolati senza contatti |
-| Vista "Elettrico" | Fatto: quattordici circuiti da seguire, smontaggio, 30 passi |
-| Vista "Schema" | Fatto: schema calcolato, tester, quattordici tavole (anche presa di diagnosi, fendinebbia, alzacristalli, serrature, frecce, portellone, tergilunotto), 43 guasti da trovare |
+| Vista "Elettrico" | Fatto: sedici circuiti da seguire, smontaggio, 32 passi |
+| Vista "Schema" | Fatto: schema calcolato, tester, sedici tavole (anche presa di diagnosi, fendinebbia, retronebbia, alzacristalli, serrature, frecce, portellone, tergilunotto, targa e terzo stop), 48 guasti da trovare |
 
-Scheda unica: `docs/parti/elettrico.md`. In tutto 116 quote da verificare. Pompa, valvola dei vapori e interruttore inerziale sono quelli del gruppo Benzina: i cavi arrivano li'.
+Scheda unica: `docs/parti/elettrico.md`. In tutto 118 quote da verificare. Pompa, valvola dei vapori e interruttore inerziale sono quelli del gruppo Benzina: i cavi arrivano li'.
 
 ## Gruppo 14: scocca anteriore e pianale
 
@@ -251,11 +251,13 @@ Scheda unica: `docs/parti/cellula.md`. 8 quote da verificare, tutte le sagome so
 | Serrature, scontrini, maniglie interne, fili delle porte | Fatto: 7 schede |
 | Alzacristalli: elettrici davanti, a manovella dietro | Fatto: 4 schede |
 | Serratura del portellone (N57, I33), scontrino, molle a gas, tergilunotto, fili | Fatto: 10 schede, 31 quote da verificare. Scheda: `docs/parti/portellone.md` |
+| Pannello, bottoni, cerniere con viti e dadi, guarnizione, maniglione col pulsante I33 | Fatto: 7 schede, nel portellone e nel tetto borchie, prigionieri e dadi saldati |
+| Luci targa, terzo stop, targa, lampade C5W e W5W | Fatto: 5 schede. Retronebbia: lampada P21W nel gruppo elettrico |
 | Portellone, lunotto, parabrezza, vetrini, coperchio alla base del vetro | Fatto: 5 schede |
 | Paraurti posteriore, sportello benzina, viti | Fatto: 4 schede |
-| Vista "Porte" | Fatto: auto intera, porte in trasparenza, vetri, serrature, portellone, molle a gas e spazzola si muovono; 40 passi |
+| Vista "Porte" | Fatto: auto intera, porte in trasparenza, vetri, serrature, portellone, molle a gas e spazzola si muovono, il portellone si smonta fino alle cerniere; 54 passi |
 
-Schede: `docs/parti/porte.md` e `portellone.md`. 87 quote da verificare. Cerniere, scontrini, paraurti, numero di viti e dadi dal manuale Fiat.
+Schede: `docs/parti/porte.md` e `portellone.md`. 113 quote da verificare. Cerniere, scontrini, paraurti, numero di viti e dadi dal manuale Fiat.
 
 ## Gruppo 20: interni
 
@@ -273,7 +275,7 @@ Scheda unica: `docs/parti/interni.md`. 34 quote da verificare. Coppie dal manual
 | Componente | Stato |
 |---|---|
 | Presa di diagnosi e tavola "Presa" nello schema | Fatto: 1 scheda, 4 guasti elettrici nuovi |
-| Vista "Diagnosi" | Fatto: 103 guasti su tutta l'auto, 63 prove, strumento con valori ed errori, giro guidato |
+| Vista "Diagnosi" | Fatto: 110 guasti su tutta l'auto, 65 prove, strumento con valori ed errori, giro guidato |
 
 Scheda unica: `docs/parti/diagnosi.md`. Compressione, codici P e posto della presa da confermare.
 
@@ -297,7 +299,7 @@ Scheda: `docs/parti/portellone.md` (insieme al portellone).
 
 Scheda: `docs/parti/attrezzi.md`. Forza delle leve, rottura e coppie usuali sono stimate. Da fare: lavori su commissione (cliente, soldi, tempo) che uniscono Diagnosi e Lavora, salvataggio, zampa di gallina, morsetti e raccordi della pompa freni come viti vere.
 
-**Prossimo**: pannello, cerniere e guarnizione del portellone, luci targa e terzo stop; poi retronebbia (E2031).
+**Prossimo**: luci interne (plafoniera, luce del bagagliaio, contatti delle porte) e tappeto; poi radio e altoparlanti, airbag.
 
 ## Lato
 
@@ -308,7 +310,7 @@ Codice pinza: Febi, Brembo e quasi tutti i rivenditori danno 77364842 a destra; 
 
 ## Gruppi successivi
 
-Pannello, cerniere, guarnizione e maniglia esterna del portellone, luci targa, terzo stop, retronebbia, airbag, radio, tappeto, cinture dietro. Ogni circuito o pezzo nuovo porta anche i suoi guasti in `game/dati/diagnosi.json`.
+Luci interne, guarnizioni delle porte, cilindretti, tamponi del portellone, airbag, radio, tappeto, cinture dietro. Ogni circuito o pezzo nuovo porta anche i suoi guasti in `game/dati/diagnosi.json`.
 
 ## Questioni aperte
 
@@ -331,7 +333,7 @@ Pannello, cerniere, guarnizione e maniglia esterna del portellone, luci targa, t
 - **Vaschetta**: qui e' separata, ma molte 1.2 l'hanno attaccata al radiatore. Guardare per prima cosa: vedi 'Le cinque domande'. Indizio: nel disegno Fiat 1048A10 si vede un tappo rotondo davanti a destra, accanto alla traversa. Un proprietario di una 169 su FiatForum la mostra di fianco al radiatore (https://www.fiatforum.com/threads/oil-cap.489678/post-4614278). Posizioni e soglie della ventola sono stimate, il tubo di ferro viene da una foto: elenco in `docs/parti/raffreddamento.md`.
 - **Carrozzeria**: superfici ipotizzate; servono foto di fronte e di fianco. Viti del paraurti in alto (3 o 4), viti e dadi del passaruota, lato dell'asta, sbalzo anteriore (700). Fari, fendinebbia e portatarga sono presi da due foto, in proporzione. Elenco in `docs/parti/carrozzeria.md`.
 - **Porte**: vetri dietro a manovella secondo il manuale, da guardare sull'auto. Posizione di serratura, maniglia interna, pulsantiera e innesti ipotizzata. F47 lato guida e F48 passeggero: ipotesi, controllare sulla legenda. Elenco in `docs/parti/porte.md`.
-- **Portellone e frecce**: il manuale non nomina il fusibile delle frecce; massa di F21, verso della pompa lavavetri, I33 dentro la serratura e lato del soffietto sono ipotesi. Da guardare: dove si agganciano le molle a gas e da che parte riposa la spazzola. Elenco in `docs/parti/portellone.md`.
+- **Portellone e frecce**: il manuale non nomina il fusibile delle frecce; massa di F21, verso della pompa lavavetri, lato del soffietto e massa unica del portellone sono ipotesi. Da guardare: dove sta il terzo stop, forma di cerniere e maniglione, quante viti e bottoni ha il pannello, dove si agganciano le molle a gas e da che parte riposa la spazzola. Elenco in `docs/parti/portellone.md`.
 - **Scocca**: sagome di traverse, puntoni, supporto batteria e pianale tutte ipotizzate. Coppia delle M8 della traversa superiore: 24 o 40 Nm secondo la pagina del manuale Fiat. Elenco in `docs/parti/scocca.md`.
 - **Litri dell'impianto di raffreddamento**: qui 4,5 (forum), il manuale Fiat (2752378) dice 6,5. Controllare a quale versione si riferisce, poi correggere `liquido_impianto`.
 - **Scarico**: percorso, forma del silenziatore, numero dei prigionieri, lato e posizione dei gommini sono ipotesi. La traversa ha ora un arco per farlo passare. Forma e viti della staffa del catalizzatore e del paracalore sotto il pavimento sono ipotesi. Elenco in `docs/parti/scarico.md`.

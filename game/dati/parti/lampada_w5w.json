@@ -1,0 +1,83 @@
+{
+  "id": "lampada_w5w",
+  "nome": "Lampada W5W",
+  "gruppo": "porte",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "vetro",
+    "densita_kg_m3": 2500
+  },
+  "quote": {
+    "diametro": {
+      "valore": 10.3,
+      "unita": "mm",
+      "stato": "catalogo",
+      "nota": "Bulbo.",
+      "fonte": "lampada_laterale"
+    },
+    "altezza": {
+      "valore": 26.8,
+      "unita": "mm",
+      "stato": "catalogo",
+      "nota": "Totale.",
+      "fonte": "lampada_laterale"
+    },
+    "potenza": {
+      "valore": 5,
+      "unita": "W",
+      "stato": "catalogo",
+      "nota": "Tutta vetro, trasparente.",
+      "fonte": "lampada_stop"
+    }
+  },
+  "varianti": {
+    "nuova": {
+      "etichetta": "Buona",
+      "modello": "res://modelli/lampada_w5w_nuova.glb"
+    },
+    "bruciata": {
+      "etichetta": "Bruciata",
+      "modello": "res://modelli/lampada_w5w_bruciata.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Guardala controluce.",
+    "azione": "Ispeziona",
+    "nuova": {
+      "esito": 0,
+      "testo": "5 watt, trasparente: il rosso lo fa la lente. Si sfila dritta. Non è la WY5W, che è arancione"
+    },
+    "bruciata": {
+      "esito": 2,
+      "testo": "Terzo stop spento e avaria luci accesa. Gli altri due vanno: pedale, F37 e body computer sono buoni"
+    }
+  },
+  "mostra": [
+    [
+      "Diametro",
+      "diametro"
+    ],
+    [
+      "Altezza",
+      "altezza"
+    ],
+    [
+      "Potenza",
+      "potenza"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "fondo dello zoccolo",
+    "asse_godot": "bulbo verso +Y"
+  },
+  "fonti": {
+    "lampada_laterale": "https://www.autoparti.it/fiat/panda-169/30755/10598/indicatore-direzione-lampadina",
+    "lampada_stop": "https://www.espertoautoricambi.it/fiat-ricambi/panda-169/17628/10596/luce-posteriore-di-stop-lampadina"
+  }
+}

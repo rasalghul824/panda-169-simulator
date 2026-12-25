@@ -1,0 +1,77 @@
+{
+  "id": "targa_post",
+  "nome": "Targa posteriore",
+  "gruppo": "porte",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "alluminio",
+    "densita_kg_m3": 2700
+  },
+  "quote": {
+    "larghezza": {
+      "valore": 360.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Formato lungo, uguale davanti. Dietro esiste anche quella quadrata."
+    },
+    "altezza": {
+      "valore": 110.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Formato lungo."
+    },
+    "spessore": {
+      "valore": 1.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "nuova": {
+      "etichetta": "Buona",
+      "modello": "res://modelli/targa_post_nuova.glb"
+    },
+    "piegata": {
+      "etichetta": "Rovinata",
+      "modello": "res://modelli/targa_post_piegata.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Guardala di notte da venti metri.",
+    "azione": "Ispeziona",
+    "nuova": {
+      "esito": 0,
+      "testo": "La sigla è inventata. Deve leggersi di notte: per questo ha due luci sue. Se si perde: denuncia entro 48 ore, poi reimmatricolazione"
+    },
+    "piegata": {
+      "esito": 1,
+      "testo": "Sbiadita o piegata non si legge: è una multa e alla revisione non passa. Non si ripassa con la vernice"
+    }
+  },
+  "mostra": [
+    [
+      "Larghezza",
+      "larghezza"
+    ],
+    [
+      "Altezza",
+      "altezza"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "elearn_posizioni_targa": "http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753505"
+  }
+}

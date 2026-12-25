@@ -16,7 +16,7 @@ const DEL_MOTORE := ["alternatore", "motorino_avviamento", "bobina_accensione", 
 const DELL_AUTO := ["centralina_abs", "piantone_sterzo", "elettroventola", "pompa_benzina", "valvola_vapori", "interruttore_inerziale", "ventola_abitacolo", "resistenza_ventola", "comandi_riscaldatore"]
 const TINTA_CAVI := {"cablaggio_motore": Color("2f9e6e"), "cablaggio_anteriore": Color("2b6fb5"), "cablaggio_plancia": Color("8a5bc4"), "cablaggio_posteriore": Color("c2507c"), "cablaggio_fendinebbia": Color("d0a02a"), "cablaggio_porte": Color("2fa3a0"), "cablaggio_frecce": Color("e07b39")}
 ## Pezzi elettrici di carrozzeria e porte: file -> id.
-const DI_ALTRI := {"carrozzeria": ["fendinebbia"], "porte": ["serratura_porta", "alzacristallo_ant", "cablaggio_porta_ant", "cablaggio_porta_post", "serratura_portellone", "motorino_tergilunotto", "cablaggio_portellone"]}
+const DI_ALTRI := {"carrozzeria": ["fendinebbia"], "porte": ["serratura_porta", "alzacristallo_ant", "cablaggio_porta_ant", "cablaggio_porta_post", "serratura_portellone", "motorino_tergilunotto", "cablaggio_portellone", "maniglia_portellone", "luce_targa", "lampada_c5w", "terzo_stop", "lampada_w5w"]}
 const USATI := ["fusibile F22", "rele T09"]  ## Nello stato usurato tra tanti fusibili se ne brucia uno.
 const PIEGA := 190.0  ## mm di cavo che si piegano alzando un morsetto.
 ## Pezzi che si muovono, per ogni passo: [inizio del nome del pezzo, spostamento mm, da, a, resta in vista?].
@@ -44,8 +44,10 @@ const PASSI := [
 	["Segui le serrature", "circuito", 11.0, "Alzacristalli: interruttori sulla plancia, relè nel body computer, F47 e F48. I fili entrano nella porta accanto alla cerniera: è lì che si spezzano."],
 	["Segui le frecce", "circuito", 12.0, "Chiusura centralizzata: comanda la serratura di chi guida, il body computer aziona tutte e quattro. Un fusibile solo, F38."],
 	["Segui il portellone", "circuito", 13.0, "Frecce: tre per lato. Faro e fanale hanno i loro fili; le due laterali, F20 e F21, un ramo a parte che passa la paratia a sinistra."],
-	["Segui il tergilunotto", "circuito", 14.0, "Portellone: il fascio sale a sinistra fin sotto il tetto ed entra col soffietto. Motorino N57 e contatti I33 sono nella serratura, massa C30."],
-	["Rivedi tutto", "circuito", 0.0, "Tergilunotto: N16, fusibile F52, comando dalla leva H5. Stesso soffietto della serratura: se muoiono insieme, il filo rotto è lì."],
+	["Segui il tergilunotto", "circuito", 14.0, "Portellone: il fascio sale a sinistra fin sotto il tetto ed entra col soffietto. Motorino N57 e contatto di portellone aperto sono nella serratura, il pulsante I33 sotto il maniglione. Massa C30."],
+	["Segui il retronebbia", "circuito", 15.0, "Tergilunotto: N16, fusibile F52, comando dalla leva H5. Stesso soffietto della serratura: se muoiono insieme, il filo rotto è lì."],
+	["Segui terzo stop e targa", "circuito", 16.0, "Retronebbia: pulsante sulla mostrina, body computer, poi un filo solo fino al fanale sinistro. A destra c'è la retromarcia."],
+	["Rivedi tutto", "circuito", 0.0, "Terzo stop e luci targa: tre lampade da 5 watt in cima al fascio del portellone. Stesso soffietto e stessa massa di tergi e serratura."],
 	["Stacca il negativo", "negativo_staccato", 1.0, "Quadro spento, chiave in tasca, aspetta qualche minuto che le centraline si addormentino. SEMPRE prima il meno: se la chiave da 10 tocca la scocca non succede nulla."],
 	["Stacca il positivo", "positivo_staccato", 1.0, "Allarga il morsetto e sfilalo dritto, senza fare leva sul polo. Ora il positivo. Per l'airbag aspetta il tempo scritto sul manuale."],
 	["Togli la batteria", "batteria_tolta", 1.0, "Prima la fascia che la ferma: una vite da 13, vista 'Scocca'. Pesa una dozzina di chili e contiene acido: dritta, con guanti e occhiali."],
@@ -75,6 +77,8 @@ const SGUARDI := {
 	"circuito 12": [Vector3(-0.5, -0.68, 1.0), 4.4, Vector2(2.3, 0.45)],
 	"circuito 13": [Vector3(-0.85, -0.8, 2.3), 2.4, Vector2(-0.7, 0.3)],
 	"circuito 14": [Vector3(-0.85, -0.8, 2.3), 2.4, Vector2(-0.7, 0.3)],
+	"circuito 15": [Vector3(-0.5, -0.68, 1.4), 4.2, Vector2(-0.6, 0.45)],
+	"circuito 16": [Vector3(-0.95, -0.7, 2.6), 2.2, Vector2(-0.7, 0.25)],
 	"negativo_staccato": [Vector3(-0.44, -0.89, -0.12), 0.75, Vector2(2.55, 0.6)],
 	"positivo_staccato": [Vector3(-0.44, -0.89, -0.12), 0.75, Vector2(2.55, 0.6)],
 	"batteria_tolta": [Vector3(-0.48, -0.89, -0.1), 1.2, Vector2(2.55, 0.45)],

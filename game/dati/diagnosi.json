@@ -66,7 +66,7 @@
   {"id": "masse", "area": "Elettrico", "nome": "Cadute sulle altre masse", "minuti": 15, "come": "Tutto acceso. Rosso sul punto di massa, nero sul polo negativo.", "buono": "Nessuna sopra 0,3 V"},
   {"id": "fusibili", "area": "Elettrico", "nome": "Controlla tutti i fusibili", "minuti": 10, "come": "Uno per uno, dopo aver provato i servizi. Se uno è saltato, prima di cambiarlo chiediti perché.", "buono": "Tutti interi"},
   {"id": "rele", "area": "Elettrico", "nome": "Prova i relè", "minuti": 10, "come": "Bobina alimentata: deve scattare E far passare corrente. Il clic da solo non basta.", "buono": "Tutti chiudono"},
-  {"id": "giro_luci", "area": "Elettrico", "nome": "Giro delle luci", "minuti": 4, "come": "Posizione, anabbaglianti, abbaglianti, stop, retro, fendinebbia, frecce nei due versi, emergenza. Conta tre frecce per lato. Un muro davanti e uno dietro bastano.", "buono": "Tutte accese"},
+  {"id": "giro_luci", "area": "Elettrico", "nome": "Giro delle luci", "minuti": 4, "come": "Posizioni e targa, anabbaglianti, abbaglianti, i tre stop, retro, fendinebbia, retronebbia con gli anabbaglianti accesi, frecce nei due versi, emergenza. Il retronebbia è uno solo, a sinistra. Un muro davanti e uno dietro bastano.", "buono": "Tutte accese"},
   {"id": "giro_servizi", "area": "Elettrico", "nome": "Giro dei servizi", "minuti": 4, "come": "Clacson, tergi e lavavetri davanti e dietro, tergilunotto anche in retromarcia, lunotto, ventola interna a tutte le velocità, radio, vetri e chiusura centralizzata nei due versi.", "buono": "Tutto funziona"},
   {"id": "pompa", "area": "Elettrico", "nome": "Ascolta la pompa in MAR", "minuti": 1, "come": "Orecchio al serbatoio, un altro gira la chiave su MAR.", "buono": "Ronza circa 3 secondi, poi tace"},
   {"id": "inerziale", "area": "Elettrico", "nome": "Interruttore inerziale", "minuti": 2, "come": "Scatta dopo un urto e toglie corrente alla pompa. Prima di premerlo cerca odore di benzina.", "buono": "Premuto, a posto"},
@@ -114,8 +114,10 @@
   {"id": "scarico", "area": "Trasmissione", "nome": "Scarico, visto da sotto", "minuti": 8, "come": "Motore freddo appena avviato: mano vicina alle giunzioni, senza toccare.", "sano": "Nessun soffio, gommini interi"},
   {"id": "contropressione", "area": "Trasmissione", "nome": "Contropressione allo scarico", "minuti": 25, "come": "Manometro al posto della sonda a monte, 3000 giri.", "sano": "Circa 0,1 bar (da confermare)"},
   {"id": "sterzo_aiuto", "area": "Trasmissione", "nome": "Sterza da fermo", "minuti": 2, "come": "Motore acceso, asfalto asciutto.", "sano": "Leggero nei due versi"},
-  {"id": "portellone", "area": "Portellone", "nome": "Prova la serratura", "minuti": 6, "come": "Premi la maniglia e ascolta il clic. Se tace, tester sulla spina a due vie mentre un altro preme. Poi chiudi la forchetta con un cacciavite: la luce deve spegnersi.", "buono": "Scatta. Da chiuso la luce è spenta"},
-  {"id": "molle_portellone", "area": "Portellone", "nome": "Lascialo a metà corsa", "minuti": 2, "come": "Tieni la mano pronta e la testa fuori. Apri a metà e lascia piano, poi guarda gli steli.", "sano": "Sale da solo e resta su, steli asciutti"}
+  {"id": "portellone", "area": "Portellone", "nome": "Prova la serratura", "minuti": 6, "come": "Premi il pulsante sotto il maniglione e ascolta il clic. Se tace, tester sulla spina a due vie mentre un altro preme. Poi chiudi la forchetta con un cacciavite: la luce deve spegnersi.", "buono": "Scatta. Da chiuso la luce è spenta"},
+  {"id": "molle_portellone", "area": "Portellone", "nome": "Lascialo a metà corsa", "minuti": 2, "come": "Tieni la mano pronta e la testa fuori. Apri a metà e lascia piano, poi guarda gli steli.", "sano": "Sale da solo e resta su, steli asciutti"},
+  {"id": "luce_portellone", "area": "Portellone", "nome": "Guarda la luce attorno al portellone", "minuti": 3, "come": "Chiuso: confronta la fessura a destra e a sinistra, e il filo coi fanali. Poi aprilo a metà, prendilo per un angolo e muovilo in su e in giù.", "sano": "Uguale ai due lati, nessun gioco"},
+  {"id": "acqua_portellone", "area": "Portellone", "nome": "Foglio di carta e canna dell'acqua", "minuti": 10, "come": "Chiudi un foglio nel portellone e tira, un pezzo alla volta per tutto il giro. Poi acqua piano, dal basso verso l'alto, con un altro dentro con la torcia.", "sano": "Il foglio resta preso ovunque, dentro è asciutto"}
 ],
 "sospetti": {
   "batteria": {"area": "Elettrico", "pezzo": "batteria", "variante": "scarica"},
@@ -232,7 +234,14 @@
   "motorino_tergilunotto": {"area": "Portellone", "pezzo": "motorino_tergilunotto", "variante": "bloccato"},
   "braccio_tergilunotto": {"area": "Portellone", "pezzo": "braccio_tergilunotto", "variante": "consumato"},
   "molla_gas_portellone": {"area": "Portellone", "pezzo": "molla_gas_portellone", "variante": "scarica", "nome": "Molle a gas del portellone"},
-  "scontrino_portellone": {"area": "Portellone", "pezzo": "scontrino_portellone", "variante": "segnato"}
+  "scontrino_portellone": {"area": "Portellone", "pezzo": "scontrino_portellone", "variante": "segnato"},
+  "maniglia_portellone": {"area": "Portellone", "pezzo": "maniglia_portellone", "variante": "rotta"},
+  "guarnizione_portellone": {"area": "Portellone", "pezzo": "guarnizione_portellone", "variante": "strappata"},
+  "cerniera_portellone": {"area": "Portellone", "pezzo": "cerniera_portellone", "variante": "consumata", "nome": "Cerniere del portellone"},
+  "lampada_targa": {"area": "Portellone", "pezzo": "lampada_c5w", "variante": "bruciata", "nome": "Lampada della targa, sinistra"},
+  "luce_targa": {"area": "Portellone", "pezzo": "luce_targa", "variante": "ossidata", "nome": "Contatti delle luci targa"},
+  "lampada_terzo_stop": {"area": "Portellone", "pezzo": "lampada_w5w", "variante": "bruciata", "nome": "Lampada del terzo stop"},
+  "lampada_retronebbia": {"area": "Elettrico", "pezzo": "lampada_p21w", "variante": "bruciata", "nome": "Lampada del retronebbia"}
 },
 "guasti": [
   {"id": "batteria_scarica", "circuito": "batteria_scarica", "colpevole": "batteria", "chiave": ["batteria_riposo", "batteria_avvio"], "esclude": []},
@@ -330,13 +339,20 @@
   {"id": "leva_frecce", "circuito": "leva_frecce", "colpevole": "devioguida", "chiave": ["giro_luci"], "esclude": ["masse", "fusibili"]},
   {"id": "pulsante_emergenza", "circuito": "pulsante_emergenza", "colpevole": "pulsantiera_plancia", "chiave": ["giro_luci"], "esclude": ["masse"]},
   {"id": "serratura_portellone", "circuito": "serratura_portellone", "colpevole": "serratura_portellone", "chiave": ["portellone"], "esclude": ["fusibili", "masse"]},
-  {"id": "comando_portellone", "circuito": "comando_portellone", "colpevole": "serratura_portellone", "chiave": ["portellone"], "esclude": ["fusibili", "masse"]},
+  {"id": "comando_portellone", "circuito": "comando_portellone", "colpevole": "maniglia_portellone", "chiave": ["portellone"], "esclude": ["fusibili", "masse"]},
   {"id": "portellone_aperto", "circuito": "portellone_aperto", "colpevole": "serratura_portellone", "chiave": ["portellone"], "esclude": []},
-  {"id": "massa_portellone", "circuito": "massa_portellone", "colpevole": "fili_portellone", "chiave": ["masse", "portellone", "giro_servizi"], "esclude": ["fusibili"]},
+  {"id": "massa_portellone", "circuito": "massa_portellone", "colpevole": "fili_portellone", "chiave": ["masse", "portellone", "giro_servizi", "giro_luci"], "esclude": ["fusibili"]},
   {"id": "tergilunotto_bloccato", "circuito": "tergilunotto_bloccato", "colpevole": "motorino_tergilunotto", "chiave": ["fusibili", "giro_servizi"], "esclude": ["portellone"]},
   {"id": "tergilunotto_finecorsa", "circuito": "tergilunotto_finecorsa", "colpevole": "motorino_tergilunotto", "chiave": ["giro_servizi"], "esclude": ["fusibili"]},
   {"id": "leva_tergilunotto", "circuito": "leva_tergilunotto", "colpevole": "devioguida", "chiave": ["giro_servizi"], "esclude": ["fusibili"]},
   {"id": "molle_portellone", "colpevole": "molla_gas_portellone", "sintomo": "Il portellone mi è caduto in testa. Con il freddo è peggio.", "spiegazione": "Molle a gas scariche: olio sullo stelo e portellone che cala. A freddo il gas spinge meno, per questo d'inverno si nota prima. Si cambiano in coppia, con un'altra persona che regge il portellone.", "chiave": ["molle_portellone"], "esclude": [], "esiti": {"molle_portellone": "Cala da solo da metà corsa. Stelo destro unto"}},
-  {"id": "braccio_tergilunotto", "colpevole": "braccio_tergilunotto", "sintomo": "Il tergilunotto fa rumore ma la spazzola non si muove.", "spiegazione": "Millerighe del braccio spanato, o dado lento: l'albero gira e il braccio resta fermo. Il motorino è buono, si sente. Non serve il tester: basta tenere il braccio con un dito.", "chiave": ["giro_servizi"], "esclude": ["fusibili", "portellone"], "esiti": {"giro_servizi": "Non vanno: tergilunotto (il motorino gira, la spazzola no)"}}
+  {"id": "braccio_tergilunotto", "colpevole": "braccio_tergilunotto", "sintomo": "Il tergilunotto fa rumore ma la spazzola non si muove.", "spiegazione": "Millerighe del braccio spanato, o dado lento: l'albero gira e il braccio resta fermo. Il motorino è buono, si sente. Non serve il tester: basta tenere il braccio con un dito.", "chiave": ["giro_servizi"], "esclude": ["fusibili", "portellone"], "esiti": {"giro_servizi": "Non vanno: tergilunotto (il motorino gira, la spazzola no)"}},
+  {"id": "lampada_retronebbia", "circuito": "lampada_retronebbia", "colpevole": "lampada_retronebbia", "chiave": ["giro_luci"], "esclude": ["masse"]},
+  {"id": "pulsante_retronebbia", "circuito": "pulsante_retronebbia", "colpevole": "pulsantiera_plancia", "chiave": ["giro_luci"], "esclude": ["masse"]},
+  {"id": "lampada_targa", "circuito": "lampada_targa", "colpevole": "lampada_targa", "chiave": ["giro_luci"], "esclude": ["masse"]},
+  {"id": "filo_targa", "circuito": "filo_targa", "colpevole": "fili_portellone", "chiave": ["giro_luci"], "esclude": ["masse", "portellone"]},
+  {"id": "lampada_terzo_stop", "circuito": "lampada_terzo_stop", "colpevole": "lampada_terzo_stop", "chiave": ["giro_luci"], "esclude": ["masse", "fusibili"]},
+  {"id": "guarnizione_portellone", "colpevole": "guarnizione_portellone", "sintomo": "Acqua nel vano della ruota di scorta, e in coda si sente odore di scarico.", "spiegazione": "Guarnizione del portellone tagliata in basso: entra acqua e, col vuoto che si forma dietro l'auto, anche i gas di scarico. Il foglio di carta trova il punto in un minuto. Le luci attorno sono giuste: il portellone non c'entra.", "chiave": ["acqua_portellone"], "esclude": ["luce_portellone"], "esiti": {"acqua_portellone": "In basso il foglio si sfila e l'acqua entra", "strada": "Odore di scarico coi finestrini aperti"}},
+  {"id": "cerniera_portellone", "colpevole": "cerniera_portellone", "sintomo": "Il portellone batte sulle buche e da un lato sfiora il tetto.", "spiegazione": "Foro di una cerniera ovale: il portellone pende da un lato. Registrare lo scontrino non basta, perché il gioco è in alto: si sente muovendolo con la mano a metà corsa. Cerniera nuova: due M8 sotto il tetto, due dadi M6 sul portellone, e la luce si rifà nelle asole.", "chiave": ["luce_portellone"], "esclude": ["acqua_portellone", "molle_portellone"], "esiti": {"luce_portellone": "Più stretta a destra. A metà corsa si muove su e giù", "strada": "Colpi da dietro sulle buche"}}
 ]
 }

@@ -1,7 +1,7 @@
 {
 "nota": "Schema elettrico calcolabile, scritto a mano. Un ramo e' una fila: nodo, elemento, nodo, elemento... Nodi: 0 = polo negativo, 30 = batteria, 15 = sotto chiave, 31 = scocca, 31M = motore, 31E = massa centralina motore, 31R = massa dietro, 30P = plancia, 31C = massa del riscaldamento, 31A = massa davanti a destra, 31D = massa della plancia lato passeggero, 31T = massa dentro il portellone. I 'richiami' di una tavola sono rami di un'altra, disegnati anche li' ma calcolati una volta sola. Lo risolvono game/script/circuito.gd e tests/circuito.py.",
-"attendibilita": "Codici, fusibili, rele' e percorsi principali: manuale Fiat e libretto; iniezione anche dalla Lancia Ypsilon con lo stesso motore. Resistenze e potenze non delle lampade: stimate. Le masse di fari e fanali e i comandi del body computer sono semplificati. Fendinebbia, alzacristalli e chiusura: codici, fusibili, piedini e masse dal manuale Fiat; che F47 sia il lato guida e F48 il passeggero e' un'ipotesi. Frecce, portellone e tergilunotto: codici, piedini, F38, F52, F53 e masse C20 e C30 dal manuale Fiat; il fusibile delle frecce non e' indicato, la massa di F21 e il verso della pompa lavavetri sono ipotesi. Le frecce qui restano accese, per poterle misurare.",
-"fonti": {"elearn_e5010": "http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753536", "elearn_e5030": "https://4cardata.info/elearn/169/2/2009000/2000901/2001393/169002432", "elearn_fusibili": "https://4cardata.info/elearn/169/2/2009000/2000900/2001390/2750957", "ventola_abitacolo": "https://portal-diagnostov.com/7475363-fiat-panda-1-2-8v-heater-wiring-diagram-location-components-operationa", "ventola_resistenza": "https://www.fiatforum.com/threads/how-to-change-heater-control-resistor.504216", "fendinebbia": "http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753511", "alzacristalli": "http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753523", "chiusura": "http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753522", "tergi": "http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2751467", "frecce": "http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753508", "tergilunotto": "http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753518", "ypsilon": "https://portal-diagnostov.com/en/2022/01/13/7507059-lancia-ypsilon-1-2-8v-petrol-engine-electronic-management-wiring-diagr/"},
+"attendibilita": "Codici, fusibili, rele' e percorsi principali: manuale Fiat e libretto; iniezione anche dalla Lancia Ypsilon con lo stesso motore. Resistenze e potenze non delle lampade: stimate. Le masse di fari e fanali e i comandi del body computer sono semplificati. Fendinebbia, alzacristalli e chiusura: codici, fusibili, piedini e masse dal manuale Fiat; che F47 sia il lato guida e F48 il passeggero e' un'ipotesi. Frecce, portellone e tergilunotto: codici, piedini, F38, F52, F53 e masse C20 e C30 dal manuale Fiat; il fusibile delle frecce non e' indicato, la massa di F21 e il verso della pompa lavavetri sono ipotesi. Le frecce qui restano accese, per poterle misurare. Retronebbia, luci targa e terzo stop: piedini, masse e consensi dal manuale Fiat; che la massa del portellone sia una sola per tutti e' un'ipotesi.",
+"fonti": {"elearn_e5010": "http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753536", "elearn_e5030": "https://4cardata.info/elearn/169/2/2009000/2000901/2001393/169002432", "elearn_fusibili": "https://4cardata.info/elearn/169/2/2009000/2000900/2001390/2750957", "ventola_abitacolo": "https://portal-diagnostov.com/7475363-fiat-panda-1-2-8v-heater-wiring-diagram-location-components-operationa", "ventola_resistenza": "https://www.fiatforum.com/threads/how-to-change-heater-control-resistor.504216", "fendinebbia": "http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753511", "alzacristalli": "http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753523", "chiusura": "http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753522", "tergi": "http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2751467", "frecce": "http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753508", "tergilunotto": "http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753518", "ypsilon": "https://portal-diagnostov.com/en/2022/01/13/7507059-lancia-ypsilon-1-2-8v-petrol-engine-electronic-management-wiring-diagr/", "retronebbia": "http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753512", "posizioni": "http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753505", "stop": "http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753509"},
 "elementi": {
   "A1": {"nome": "Batteria", "tipo": "batteria", "pezzo": "batteria", "volt": 12.65, "r": 0.008, "r_carica": 0.07},
   "MP": {"nome": "Morsetto positivo", "tipo": "filo", "pezzo": "morsetto_positivo", "r": 0.0003},
@@ -76,11 +76,11 @@
   "M1st": {"nome": "Body computer: luci di stop", "tipo": "pilotato", "pezzo": "body_computer", "se": [["s2", "31", 6]]},
   "SD": {"nome": "Stop destro (21 W)", "tipo": "carico", "pezzo": "fanale_post destro", "watt": 21, "lampada": true},
   "SS": {"nome": "Stop sinistro (21 W)", "tipo": "carico", "pezzo": "fanale_post sinistro", "watt": 21, "lampada": true},
-  "S3": {"nome": "Terzo stop (5 W)", "tipo": "carico", "watt": 5, "lampada": true},
+  "S3": {"nome": "Terzo stop (5 W)", "tipo": "carico", "pezzo": "lampada_w5w", "watt": 5, "lampada": true},
   "GRD": {"nome": "Massa del fanale destro", "tipo": "filo", "pezzo": "fanale_post destro", "r": 0.006},
   "GRS": {"nome": "Massa del fanale sinistro", "tipo": "filo", "pezzo": "fanale_post sinistro", "r": 0.006},
   "I20": {"nome": "Interruttore della retromarcia", "tipo": "interruttore", "pezzo": "interruttore_retromarcia", "quando": {"retro": [1]}},
-  "RD": {"nome": "Luce di retromarcia (21 W)", "tipo": "carico", "pezzo": "fanale_post destro", "watt": 21, "lampada": true},
+  "RD": {"nome": "Luce di retromarcia (21 W)", "tipo": "carico", "pezzo": "lampada_p21w retromarcia", "watt": 21, "lampada": true},
   "M1po": {"nome": "Body computer: posizioni", "tipo": "pilotato", "pezzo": "body_computer", "quando": {"luci": [1, 2, 3]}},
   "PD": {"nome": "Posizione dietro destra (5 W)", "tipo": "carico", "pezzo": "fanale_post destro", "watt": 5, "lampada": true},
   "PS": {"nome": "Posizione dietro sinistra (5 W)", "tipo": "carico", "pezzo": "fanale_post sinistro", "watt": 5, "lampada": true},
@@ -196,9 +196,9 @@
   "E90": {"nome": "Spia rossa nel pulsante di emergenza (P3)", "tipo": "carico", "pezzo": "pulsantiera_plancia", "watt": 1, "lampada": true},
   "M1le": {"nome": "Body computer: spia dell'emergenza", "tipo": "pilotato", "pezzo": "body_computer", "se": [["30P", "pe", 6]], "quando": {"emergenza": [1]}},
   "F52": {"nome": "Fusibile F52: tergilunotto", "tipo": "fusibile", "pezzo": "fusibile F52", "ampere": 15},
-  "D40": {"nome": "Fili nel soffietto del portellone: positivi", "tipo": "filo", "pezzo": "cablaggio_portellone", "r": 0.02},
+  "D40": {"nome": "Fili nel soffietto del portellone: positivo di N57", "tipo": "filo", "pezzo": "cablaggio_portellone", "r": 0.02},
   "D40m": {"nome": "Fili nel soffietto del portellone: massa comune", "tipo": "filo", "pezzo": "cablaggio_portellone", "r": 0.02},
-  "I33a": {"nome": "Interruttore I33: comando di apertura, dalla maniglia", "tipo": "interruttore", "pezzo": "serratura_portellone", "quando": {"portellone": [1]}},
+  "I33a": {"nome": "Interruttore I33: pulsante di apertura, sotto il maniglione", "tipo": "interruttore", "pezzo": "maniglia_portellone", "quando": {"portellone": [1]}},
   "I33b": {"nome": "Interruttore I33: contatto 'portellone aperto'", "tipo": "interruttore", "pezzo": "serratura_portellone", "quando": {"bagagliaio": [1]}},
   "M1g5": {"nome": "Body computer: ingresso comando di apertura (G5)", "tipo": "carico", "pezzo": "body_computer", "ohm": 1000},
   "M1g3": {"nome": "Body computer: ingresso portellone aperto (G13)", "tipo": "carico", "pezzo": "body_computer", "ohm": 1000},
@@ -215,7 +215,18 @@
   "M1f6": {"nome": "Body computer: ingresso del fine corsa (F6)", "tipo": "carico", "pezzo": "body_computer", "ohm": 1000},
   "M1lp": {"nome": "Body computer: lavalunotto, corrente invertita", "tipo": "pilotato", "pezzo": "body_computer", "se": [["e1", "31", 6]], "quando": {"lava": [2]}},
   "M1lm": {"nome": "Body computer: secondo filo della pompa a massa", "tipo": "pilotato", "pezzo": "body_computer", "quando": {"lava": [0, 1]}},
-  "M1ln": {"nome": "Body computer: primo filo della pompa a massa", "tipo": "pilotato", "pezzo": "body_computer", "quando": {"lava": [0, 2]}}
+  "M1ln": {"nome": "Body computer: primo filo della pompa a massa", "tipo": "pilotato", "pezzo": "body_computer", "quando": {"lava": [0, 2]}},
+  "H90r": {"nome": "Pulsante del retronebbia, sulla mostrina", "tipo": "interruttore", "pezzo": "pulsantiera_plancia", "quando": {"retronebbia": [1]}},
+  "M1fr": {"nome": "Body computer: ingresso del pulsante (N7)", "tipo": "carico", "pezzo": "body_computer", "ohm": 1000},
+  "M1rn": {"nome": "Body computer: retronebbia (F13), solo con anabbaglianti o abbaglianti", "tipo": "pilotato", "pezzo": "body_computer", "se": [["30P", "n7", 6], ["e1", "31", 6]], "quando": {"luci": [2, 3]}},
+  "LRN": {"nome": "Retronebbia, solo a sinistra (21 W)", "tipo": "carico", "pezzo": "lampada_p21w retronebbia", "watt": 21, "lampada": true},
+  "E50r": {"nome": "Spia del retronebbia", "tipo": "carico", "pezzo": "quadro_strumenti", "watt": 2, "lampada": true},
+  "M1sr": {"nome": "Body computer: spia del retronebbia, via rete CAN", "tipo": "pilotato", "pezzo": "body_computer", "se": [["30P", "n7", 6], ["e1", "31", 6]], "quando": {"luci": [2, 3]}},
+  "M1s3": {"nome": "Body computer: terzo stop (E6)", "tipo": "pilotato", "pezzo": "body_computer", "se": [["s2", "31", 6]]},
+  "D40s": {"nome": "Fili nel soffietto del portellone: terzo stop", "tipo": "filo", "pezzo": "cablaggio_portellone", "r": 0.02},
+  "D40t": {"nome": "Fili nel soffietto del portellone: luci targa", "tipo": "filo", "pezzo": "cablaggio_portellone", "r": 0.02},
+  "LTs": {"nome": "Luce targa sinistra (5 W)", "tipo": "carico", "pezzo": "lampada_c5w sinistra", "watt": 5, "lampada": true},
+  "LTd": {"nome": "Luce targa destra (5 W)", "tipo": "carico", "pezzo": "lampada_c5w destra", "watt": 5, "lampada": true}
 },
 "tavole": [
   {"id": "avviamento", "codice": "E5010", "nome": "Avviamento e ricarica", "breve": "Avviamento", "testo": "La chiave manda corrente piccola all'elettromagnete, che chiude il contatto grande: quasi 200 ampere dalla batteria al motorino. A motore acceso la corrente fa la strada al contrario, dall'alternatore alla batteria, passando dal motorino.",
@@ -263,7 +274,6 @@
    "rami": [
     "15 F37 s1 I30 s2 M1st s3 SD rd GRD 31",
     "s3 SS rs GRS 31",
-    "s3 S3 31",
     "15 F31 r1 I20 r2 RD rd",
     "30P M1po po PD rd",
     "po PS rs",
@@ -309,7 +319,9 @@
     "30P F39 o1 R10i o2 R10 31",
     "o1 RAD 31"
    ]},
-  {"id": "fendinebbia", "codice": "E2030", "nome": "Fendinebbia", "breve": "Fendinebbia", "testo": "Il pulsante non porta la corrente dei fari: manda una massa al body computer, che chiude T14 solo con le posizioni accese. Un fusibile e una massa per tutti e due: se se ne spegne uno solo, è la sua lampada o la sua spina. F15 e F16d sono i faretti, sinistro e destro: sigle del manuale, non fusibili.", "cablaggi": {"cablaggio_fendinebbia": "tutti", "cablaggio_porte": ["H90", "massa C20"], "cablaggio_plancia": ["B1 Y"]}, "richiami": ["15 F31 r1"],
+  {"id": "fendinebbia", "codice": "E2030", "nome": "Fendinebbia", "breve": "Fendinebbia", "testo": "Il pulsante non porta la corrente dei fari: manda una massa al body computer, che chiude T14 solo con le posizioni accese. Un fusibile e una massa per tutti e due: se se ne spegne uno solo, è la sua lampada o la sua spina. F15 e F16d sono i faretti, sinistro e destro: sigle del manuale, non fusibili.",
+   "cablaggi": {"cablaggio_fendinebbia": "tutti", "cablaggio_porte": ["H90", "massa C20"], "cablaggio_plancia": ["B1 Y"]},
+   "richiami": ["15 F31 r1"],
    "rami": [
     "r1 T14b nb2 M1fn 31",
     "30 F30 nb1 T14 nb3 F15 31A C11 31",
@@ -317,7 +329,9 @@
     "30P M1o o11 H90 31D C20 31",
     "30P E50n nb5 M1sn 31"
    ]},
-  {"id": "alzacristalli", "codice": "E3050", "nome": "Alzacristalli davanti", "breve": "Alzacristalli", "testo": "A riposo i due fili del motorino sono tutti e due a massa. Per alzare il body computer ne porta uno al positivo, per abbassare l'altro: la corrente si inverte e il motorino gira al contrario. Gli interruttori mandano solo un segnale di massa. Funziona in MAR.", "cablaggi": {"cablaggio_porte": ["H42", "H43", "D30", "D31", "massa C20"]}, "richiami": ["31D C20 31"],
+  {"id": "alzacristalli", "codice": "E3050", "nome": "Alzacristalli davanti", "breve": "Alzacristalli", "testo": "A riposo i due fili del motorino sono tutti e due a massa. Per alzare il body computer ne porta uno al positivo, per abbassare l'altro: la corrente si inverte e il motorino gira al contrario. Gli interruttori mandano solo un segnale di massa. Funziona in MAR.",
+   "cablaggi": {"cablaggio_porte": ["H42", "H43", "D30", "D31", "massa C20"]},
+   "richiami": ["31D C20 31"],
    "rami": [
     "30P F47 vg1 M1gs vg2 D30 vg3 N60 vg4 M1gn 31",
     "vg1 M1gg vg4",
@@ -330,7 +344,9 @@
     "30P M1pa vps H43s 31D",
     "30P M1pb vpg H43g 31D"
    ]},
-  {"id": "chiusura", "codice": "E3040", "nome": "Chiusura centralizzata", "breve": "Serrature", "testo": "Due fili come per i vetri: il verso della corrente decide se chiude o apre. I quattro motorini sono in parallelo. Il comando parte dai contatti nella serratura di chi guida, o dal telecomando. Con la porta aperta non chiude. Sull'auto l'impulso dura meno di un secondo: qui resta, per poter misurare. Il portellone, N57, ha lo stesso fusibile ma un comando suo: tavola 'Portellone'.", "cablaggi": {"cablaggio_porte": ["D30", "D31", "D35", "D36", "massa C20"]}, "richiami": ["31D C20 31"],
+  {"id": "chiusura", "codice": "E3040", "nome": "Chiusura centralizzata", "breve": "Serrature", "testo": "Due fili come per i vetri: il verso della corrente decide se chiude o apre. I quattro motorini sono in parallelo. Il comando parte dai contatti nella serratura di chi guida, o dal telecomando. Con la porta aperta non chiude. Sull'auto l'impulso dura meno di un secondo: qui resta, per poter misurare. Il portellone, N57, ha lo stesso fusibile ma un comando suo: tavola 'Portellone'.",
+   "cablaggi": {"cablaggio_porte": ["D30", "D31", "D35", "D36", "massa C20"]},
+   "richiami": ["31D C20 31"],
    "rami": [
     "30P F38 c5 M1cs c6 N50 c7 M1cn 31",
     "c6 N51 c7",
@@ -343,7 +359,8 @@
     "30P M1h3 h23 N50p 31D"
    ]},
   {"id": "frecce", "codice": "E2020", "nome": "Frecce ed emergenza", "breve": "Frecce", "testo": "Il devioguida manda solo una massa: è il body computer che fa lampeggiare e controlla le lampade. Sei luci, tre per lato, e per l'emergenza tutte insieme, anche a chiave tolta. Qui restano accese fisse, per poterle misurare. Ogni lampada torna a massa col suo faro o fanale: F20 su C30.",
-   "cablaggi": {"cablaggio_frecce": ["F20", "F21"], "cablaggio_anteriore": ["F11 a", "F10 a"], "cablaggio_posteriore": ["F31", "F30"], "cablaggio_plancia": ["H5"], "cablaggio_porte": ["H90", "massa C20"]}, "richiami": ["fs GS 31", "rs GRS 31", "31R C30 31", "fd GD 31", "rd GRD 31", "31A C11 31", "31D C20 31"],
+   "cablaggi": {"cablaggio_frecce": ["F20", "F21"], "cablaggio_anteriore": ["F11 a", "F10 a"], "cablaggio_posteriore": ["F31", "F30"], "cablaggio_plancia": ["H5"], "cablaggio_porte": ["H90", "massa C20"]},
+   "richiami": ["fs GS 31", "rs GRS 31", "31R C30 31", "fd GD 31", "rd GRD 31", "31A C11 31", "31D C20 31"],
    "rami": [
     "30P M1ds dl LSf fs",
     "dl LPs rs",
@@ -358,8 +375,9 @@
     "30P M1fi p8 H5s 31D",
     "30P M1fj p9 H5d 31D"
    ]},
-  {"id": "portellone", "codice": "E3040", "nome": "Portellone: serratura", "breve": "Portellone", "testo": "La maniglia non tira niente: chiude il contatto I33, il body computer lo sente al piedino G5 e dà corrente a N57 con F38, lo stesso delle porte. Un secondo contatto dice che il portellone è aperto e accende la luce. Tutto passa nel soffietto, e la massa dentro il portellone è una sola: C30.",
-   "cablaggi": {"cablaggio_frecce": ["PTL"], "cablaggio_posteriore": ["massa C30"]}, "richiami": ["30P F38 c5", "31R C30 31"],
+  {"id": "portellone", "codice": "E3040", "nome": "Portellone: serratura", "breve": "Portellone", "testo": "La maniglia non tira niente: sotto il maniglione c'è un pulsante. Chiude I33, il body computer lo sente al piedino G5 e dà corrente a N57 con F38, lo stesso delle porte. Un secondo contatto, dentro la serratura, dice che il portellone è aperto e accende la luce. Tutto passa nel soffietto, e la massa dentro il portellone è una sola: C30.",
+   "cablaggi": {"cablaggio_frecce": ["PTL"], "cablaggio_posteriore": ["massa C30"]},
+   "richiami": ["30P F38 c5", "31R C30 31"],
    "rami": [
     "c5 M1pt tp1 D40 tp2 N57 31T D40m 31R",
     "30P M1g5 g5 I33a 31T",
@@ -367,12 +385,29 @@
     "30P LBA lb1 M1lb 31"
    ]},
   {"id": "tergilunotto", "codice": "E3021", "nome": "Tergilunotto", "breve": "Tergilunotto", "testo": "Due modi per farlo partire: la leva del devioguida, oppure la retromarcia se i tergi davanti stanno lavorando. Il filo di fine corsa dice al body computer quando la spazzola è in basso: solo allora toglie corrente. Senza quel contatto si ferma dove capita.",
-   "cablaggi": {"cablaggio_frecce": ["PTL"], "cablaggio_plancia": ["H5"], "cablaggio_porte": ["massa C20"], "cablaggio_anteriore": ["I20"]}, "richiami": ["31D C20 31", "31T D40m 31R", "31R C30 31", "15 F31 r1 I20 r2"],
+   "cablaggi": {"cablaggio_frecce": ["PTL"], "cablaggio_plancia": ["H5"], "cablaggio_porte": ["massa C20"], "cablaggio_anteriore": ["I20"]},
+   "richiami": ["31D C20 31", "31T D40m 31R", "31R C30 31", "15 F31 r1 I20 r2"],
    "rami": [
     "30P F52 y1 M1tl y2 N16 31T",
     "y1 M1tr y2",
     "30P M1hl b2 H5l 31D",
     "30P M1f6 f6 N16c 31T"
+   ]},
+  {"id": "retronebbia", "codice": "E2031", "nome": "Retronebbia", "breve": "Retronebbia", "testo": "Una lampada sola, nel fanale sinistro: non è un guasto. Il pulsante manda una massa al piedino N7; il body computer accende da F13 solo con anabbaglianti o abbaglianti. Niente relè. Se la lampada si brucia se ne accorge da solo e lo scrive sul quadro.",
+   "cablaggi": {"cablaggio_porte": ["H90", "massa C20"], "cablaggio_posteriore": ["F30", "massa C30"]},
+   "richiami": ["rs GRS 31", "31D C20 31"],
+   "rami": [
+    "30P M1rn rn LRN rs",
+    "30P M1fr n7 H90r 31D",
+    "30P E50r nr M1sr 31"
+   ]},
+  {"id": "luci_portellone", "codice": "E2010", "nome": "Terzo stop e luci targa", "breve": "Stop alto e targa", "testo": "Il terzo stop ha un'uscita tutta sua nel body computer: può spegnersi da solo, o restare l'unico acceso. Le due luci targa vanno insieme alle posizioni. Tutte tornano a 31T, la massa del portellone: se si spezza quel filo, si spengono insieme a serratura e tergilunotto.",
+   "cablaggi": {"cablaggio_frecce": ["PTL"], "cablaggio_plancia": ["I30"], "cablaggio_posteriore": ["massa C30"]},
+   "richiami": ["15 F37 s1 I30 s2", "30P M1po po", "31T D40m 31R", "31R C30 31"],
+   "rami": [
+    "s2 M1s3 s4 D40s s5 S3 31T",
+    "po D40t ptg LTs 31T",
+    "ptg LTd 31T"
    ]}
 ],
 "comandi": [
@@ -389,6 +424,7 @@
   {"id": "ventola", "nome": "Ventola abitacolo", "valori": ["0", "1", "2", "3", "4"]},
   {"id": "strumento", "nome": "Strumento", "valori": ["no", "collegato"]},
   {"id": "fendinebbia", "nome": "Fendinebbia", "valori": ["spenti", "premuto"]},
+  {"id": "retronebbia", "nome": "Retronebbia", "valori": ["spento", "premuto"]},
   {"id": "vetro_guida", "nome": "Vetro guida", "valori": ["fermo", "alza", "abbassa"]},
   {"id": "vetro_pass", "nome": "Vetro passeggero", "valori": ["fermo", "alza", "abbassa"]},
   {"id": "serrature", "nome": "Serrature", "valori": ["ferme", "chiudi", "apri"]},
@@ -426,7 +462,7 @@
   {"id": "rele_fendinebbia", "colpevole": "T14", "effetto": {"r": 1000000000.0}, "sintomo": "I fendinebbia non si accendono, ma la spia sul quadro sì. Dal cofano si sente un clic.", "spiegazione": "T14 col contatto bruciato: la bobina lavora, 12 volt entrano e non escono. Il pulsante è scagionato dalla spia: il body computer lo ha sentito."},
   {"id": "massa_fendinebbia", "colpevole": "C11", "effetto": {"r": 1.2}, "sintomo": "Tutti e due i fendinebbia fanno una luce gialla e debole.", "spiegazione": "Massa C11 ossidata, comune ai due faretti: tra il punto 31A e la scocca misuri volt che non dovrebbero esserci. Due lampade fioche insieme = si cerca ciò che hanno in comune."},
   {"id": "lampada_fendinebbia", "colpevole": "F15", "effetto": {"r": 1000000000.0}, "sintomo": "Un fendinebbia acceso e uno no.", "spiegazione": "Lampada del sinistro bruciata. Fusibile, relè, pulsante e massa sono in comune con l'altro, che funziona: resta solo lei, o la sua spina."},
-  {"id": "massa_plancia", "colpevole": "C20", "effetto": {"r": 1000000000.0}, "sintomo": "Fendinebbia, vetri davanti, frecce, tergilunotto e chiusura centralizzata: morti tutti insieme. Fusibili buoni.", "spiegazione": "Massa C20 staccata, ai piedi del passeggero. I pulsanti non trovano massa e il body computer non sente nessun comando. Tanti guasti insieme sono quasi sempre un guasto solo: si cerca il punto comune."},
+  {"id": "massa_plancia", "colpevole": "C20", "effetto": {"r": 1000000000.0}, "sintomo": "Fendinebbia, retronebbia, vetri davanti, frecce, tergilunotto e chiusura centralizzata: morti tutti insieme. Fusibili buoni.", "spiegazione": "Massa C20 staccata, ai piedi del passeggero. I pulsanti non trovano massa e il body computer non sente nessun comando. Tanti guasti insieme sono quasi sempre un guasto solo: si cerca il punto comune."},
   {"id": "filo_soffietto", "colpevole": "D30", "effetto": {"r": 1000000000.0}, "sintomo": "Il vetro di chi guida è fermo nei due versi. Muovendo la porta a volte riparte.", "spiegazione": "Filo spezzato nel soffietto tra montante e porta: il body computer dà tensione, al motorino non arriva. È il difetto classico delle porte. Si salda un pezzo di filo nuovo, non si torce."},
   {"id": "interruttore_vetro", "colpevole": "H43s", "effetto": {"r": 1000000000.0}, "sintomo": "Il vetro del passeggero scende ma non risale.", "spiegazione": "Contatto 'alza' rotto. Il motorino è buono: nell'altro verso gira. Premendo 'alza' l'ingresso H15 resta a 12 volt invece di andare a zero. Prova del nove: scambia i due interruttori."},
   {"id": "vetro_bloccato", "colpevole": "F48", "effetto": {"cambia": ["N61"], "ohm": 0.35}, "sintomo": "Vetro del passeggero: un ronzio, poi più niente. Il fusibile nuovo è saltato subito.", "spiegazione": "Guida bloccata o cavetto accavallato: il motorino fermo assorbe troppo e F48 salta. Il fusibile è l'effetto: smonta il pannello e libera il meccanismo."},
@@ -437,11 +473,16 @@
   {"id": "leva_frecce", "colpevole": "H5d", "effetto": {"r": 1000000000.0}, "sintomo": "La freccia destra non va. La sinistra sì, e con l'emergenza lampeggiano tutte.", "spiegazione": "Contatto della leva rotto. L'emergenza accende le stesse lampade destre: lampade, fili e body computer sono assolti senza smontare niente. Con la leva a destra l'ingresso P9 resta a 12 volt invece di andare a zero."},
   {"id": "pulsante_emergenza", "colpevole": "H90e", "effetto": {"r": 1000000000.0}, "sintomo": "Le frecce vanno nei due versi, ma il triangolo rosso non fa niente.", "spiegazione": "Pulsante di emergenza rotto: l'ingresso resta a 12 volt anche premendo. Lampade e massa C20 sono buone, perché le frecce con la leva funzionano. Riparalo subito: serve quando sei fermo in strada."},
   {"id": "serratura_portellone", "colpevole": "N57", "effetto": {"r": 1000000000.0}, "sintomo": "Il portellone non si apre più. Premo la maniglia e non sento il clic.", "spiegazione": "Motorino N57 interrotto: premendo la maniglia arrivano 12 volt ai suoi capi e non passa corrente. F38 è buono, le porte vanno. Si entra dai sedili dietro per sganciarla, poi si cambia la serratura."},
-  {"id": "comando_portellone", "colpevole": "I33a", "effetto": {"r": 1000000000.0}, "sintomo": "Il portellone non si apre dalla maniglia. Le porte chiudono e aprono bene.", "spiegazione": "Contatto I33 rotto: premendo, l'ingresso G5 resta a 12 volt e il body computer non sa niente. Al motorino non arriva tensione: per questo si misura PRIMA di dargli la colpa. Il contatto è nella serratura."},
+  {"id": "comando_portellone", "colpevole": "I33a", "effetto": {"r": 1000000000.0}, "sintomo": "Il portellone non si apre dalla maniglia. Le porte chiudono e aprono bene.", "spiegazione": "Pulsante I33 rotto: premendo, l'ingresso G5 resta a 12 volt e il body computer non sa niente. Al motorino non arriva tensione: per questo si misura PRIMA di dargli la colpa. Il pulsante è sotto il maniglione, nell'acqua e nel sale."},
   {"id": "portellone_aperto", "colpevole": "I33b", "effetto": {"quando": {}}, "sintomo": "Ogni mattina la batteria è più fiacca, e di notte dal bagagliaio filtra luce.", "spiegazione": "Contatto 'portellone aperto' rimasto chiuso: per il body computer il bagagliaio è sempre aperto e la luce resta accesa. Cinque watt per una notte non fermano una batteria sana, per una settimana sì."},
-  {"id": "massa_portellone", "colpevole": "D40m", "effetto": {"r": 1000000000.0}, "sintomo": "Tergilunotto fermo e portellone che non si apre, tutti e due dalla stessa mattina.", "spiegazione": "Filo di massa spezzato nel soffietto del portellone. Motorino, serratura e contatti tornano tutti da lì: il punto 31T sale a 12 volt. Prima di comprare due pezzi si cerca il filo che hanno in comune."},
+  {"id": "massa_portellone", "colpevole": "D40m", "effetto": {"r": 1000000000.0}, "sintomo": "Tergilunotto fermo, portellone che non si apre, targa e terzo stop spenti: tutto dalla stessa mattina.", "spiegazione": "Filo di massa spezzato nel soffietto del portellone. Motorino, serratura, contatti e tre lampade tornano tutti da lì: il punto 31T va in tensione. Azionando il tergi la targa si accende fioca: la corrente cerca un'altra strada. Prima di comprare cinque pezzi si cerca il filo che hanno in comune."},
   {"id": "tergilunotto_bloccato", "colpevole": "F52", "effetto": {"cambia": ["N16"], "ohm": 0.3}, "sintomo": "Il tergilunotto ha ronzato e si è fermato. Il fusibile nuovo è saltato subito.", "spiegazione": "Albero grippato nella boccola: il motorino fermo assorbe troppo e F52 salta. Il fusibile è l'effetto. Quasi sempre è acqua entrata dal gommino: sblocca, pulisci e ingrassa, o cambia il motorino."},
   {"id": "tergilunotto_finecorsa", "colpevole": "N16c", "effetto": {"r": 1000000000.0}, "sintomo": "Spengo il tergilunotto e la spazzola si ferma a metà vetro, ogni volta in un punto diverso.", "spiegazione": "Contatto di fine corsa rotto: a spazzola in basso l'ingresso F6 resta a 12 volt. Il motorino gira bene, è il segnale che manca. Il contatto è dentro il motorino e si cambia con lui."},
-  {"id": "leva_tergilunotto", "colpevole": "H5l", "effetto": {"r": 1000000000.0}, "sintomo": "Il tergilunotto dalla leva non va. Però ieri, sotto la pioggia, in retromarcia è partito da solo.", "spiegazione": "In retromarcia lo comanda il body computer da solo: motorino, F52 e fili sono buoni. Manca il segnale della leva: l'ingresso B2 resta a 12 volt. È il contatto del devioguida."}
+  {"id": "leva_tergilunotto", "colpevole": "H5l", "effetto": {"r": 1000000000.0}, "sintomo": "Il tergilunotto dalla leva non va. Però ieri, sotto la pioggia, in retromarcia è partito da solo.", "spiegazione": "In retromarcia lo comanda il body computer da solo: motorino, F52 e fili sono buoni. Manca il segnale della leva: l'ingresso B2 resta a 12 volt. È il contatto del devioguida."},
+  {"id": "lampada_retronebbia", "colpevole": "LRN", "effetto": {"r": 1000000000.0}, "sintomo": "Nebbia: premo il pulsante e la spia si accende, ma sul quadro compare anche l'avaria luci.", "spiegazione": "Lampada P21W del fanale sinistro bruciata. La spia scagiona il pulsante, l'avaria luci dice che il body computer non sente assorbimento. Prima di cercarla a destra: il retronebbia è uno solo, a sinistra."},
+  {"id": "pulsante_retronebbia", "colpevole": "H90r", "effetto": {"r": 1000000000.0}, "sintomo": "Il retronebbia non si accende e nemmeno la sua spia. I fendinebbia davanti vanno.", "spiegazione": "Contatto del pulsante rotto: premendo, n7 resta a 12 volt. La massa C20 è buona, perché il pulsante accanto dei fendinebbia usa la stessa. Prima però si accendono gli anabbaglianti: senza, il body computer lo ignora."},
+  {"id": "lampada_targa", "colpevole": "LTs", "effetto": {"r": 1000000000.0}, "sintomo": "Mi hanno fermato: la targa di notte si vede a metà. Sul quadro c'è l'avaria luci.", "spiegazione": "Lampada C5W sinistra bruciata. L'altra è accesa, con lo stesso filo e la stessa massa: restano la lampada e i suoi due contattini, che si ossidano perché stanno all'aperto."},
+  {"id": "filo_targa", "colpevole": "D40t", "effetto": {"r": 1000000000.0}, "sintomo": "Targa tutta buia. Ho già cambiato le due lampadine e non è cambiato niente.", "spiegazione": "Filo spezzato nel soffietto: 12 volt nel punto po, zero in ptg. Due lampade non si bruciano la stessa sera. Le posizioni vanno e il terzo stop pure: comando e massa sono buoni, resta il pezzo di filo che si piega a ogni apertura."},
+  {"id": "lampada_terzo_stop", "colpevole": "S3", "effetto": {"r": 1000000000.0}, "sintomo": "Freno: i due stop in basso vanno, quello in alto no. Avaria luci sul quadro.", "spiegazione": "Lampada W5W del terzo stop bruciata. Pedale e F37 sono buoni, gli altri due stop si accendono; la massa del portellone è buona, la targa è illuminata. Si apre il portellone e si toglie il coperchio dietro il vetro."}
 ]
 }
