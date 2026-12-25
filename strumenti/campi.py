@@ -7,6 +7,7 @@ Uso: python3 strumenti/campi.py [id ...]   Da rilanciare quando cambia la forma 
 """
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -17,6 +18,7 @@ from scipy.ndimage import gaussian_filter
 
 GAME = Path(__file__).resolve().parent.parent / "game"
 DEST = GAME / "materiali" / "campi"
+# Tutti i pezzi della libreria hanno un campo. Qui solo quelli con misure scelte a mano; per gli altri vedi misure().
 # id: (passo mm, raggio piccolo mm, raggio grande mm)
 PEZZI = {
     "disco_freno_ant": (1.4, 1.4, 5.0), "pastiglia_freno_ant": (0.7, 0.6, 3.0), "pinza_freno_ant": (0.9, 1.0, 5.0),
@@ -24,7 +26,23 @@ PEZZI = {
     "vite_supporto_ant": (0.35, 0.35, 1.6), "perno_inferiore_pinza_ant": (0.35, 0.35, 1.6), "mozzo_ant": (1.0, 0.8, 4.0),
     "cuscinetto_ruota_ant": (0.7, 0.6, 2.5), "vite_spina_disco_ant": (0.35, 0.35, 1.6), "vite_disco_ant": (0.3, 0.3, 1.4),
     "cerchio_ant": (2.0, 1.8, 7.0), "pneumatico_ant": (2.8, 2.4, 6.0), "bullone_ruota": (0.4, 0.4, 2.0),
+    "duomo_ant": (1.0, 1.0, 4.0), "traversa_ant": (1.4, 1.4, 5.0),
 }
+CELLE = 0.45e6    # tetto per volume: oltre, il passo cresce
+
+
+def libreria():
+    testo = (GAME / "script/libreria_materiali.gd").read_text(encoding="utf-8")
+    testo = testo[testo.index("const PEZZI"):testo.index("static var")]
+    return re.findall(r'^\t"(\w+)": |(?<=ZINCO, )"(\w+)": |(?<=SCOCCA, )"(\w+)": ', testo, re.M)
+
+
+def misure(percorso):
+    lati = trimesh.load(percorso, force="mesh").extents * 1000 + 4
+    passo = round(max(0.35, min(lati) / 38, (float(np.prod(lati)) / CELLE) ** (1 / 3)), 2)
+    return passo, passo, max(1.6, min(4 * passo, 6.0))
+
+
 IMPORT = """[remap]
 
 importer="3d_texture"
@@ -82,15 +100,15 @@ def main(scelti):
     DEST.mkdir(parents=True, exist_ok=True)
     indice = json.loads((DEST / "indice.json").read_text()) if (DEST / "indice.json").exists() else {}
     visti = {}
-    for pezzo in scelti or PEZZI:
-        passo, piccolo, grande = PEZZI[pezzo]
+    for pezzo in scelti or ["".join(x) for x in libreria()]:
         varianti = json.loads((GAME / "dati/parti" / f"{pezzo}.json").read_text(encoding="utf-8"))["varianti"]
-        for nome, dati in varianti.items():
-            (r, g), lo, n = campo(GAME / dati["modello"].removeprefix("res://"), passo, piccolo, grande)
+        modelli = sorted({v[k] for v in varianti.values() for k in ("modello", "modello_sx") if k in v})
+        passo, piccolo, grande = PEZZI.get(pezzo) or misure(GAME / modelli[0].removeprefix("res://"))
+        for modello in modelli:
+            (r, g), lo, n = campo(GAME / modello.removeprefix("res://"), passo, piccolo, grande)
             firma = hashlib.md5(r.tobytes() + g.tobytes()).hexdigest()
-            stelo = f"{pezzo}_{nome}"
+            stelo = Path(modello).stem
             if firma not in visti:  # cambiano solo i materiali: basta un volume
-                visti[firma] = stelo
                 col = int(np.ceil(np.sqrt(n[2] * n[1] / n[0])))
                 rig = int(np.ceil(n[2] / col))
                 foglio = np.zeros((rig * n[1], col * n[0], 3), np.uint8)
@@ -99,9 +117,9 @@ def main(scelti):
                     foglio[y:y + n[1], x:x + n[0], 2], foglio[y:y + n[1], x:x + n[0], 1] = r[k], g[k]
                 cv2.imwrite(str(DEST / f"{stelo}.png"), foglio)
                 (DEST / f"{stelo}.png.import").write_text(IMPORT.format(col, rig))
-                indice_col = [col, rig]
-            indice[stelo] = {"file": visti[firma], "min_mm": [round(float(c), 4) for c in lo], "lati_mm": [round(float(c) * passo, 4) for c in (n[0], n[1], indice_col[0] * indice_col[1])], "passo_mm": passo, "raggio_mm": piccolo}
-            print("creato", stelo, "->", visti[firma], n)
+                visti[firma] = (stelo, col * rig)
+            indice[stelo] = {"file": visti[firma][0], "min_mm": [round(float(c), 4) for c in lo], "lati_mm": [round(float(c) * passo, 4) for c in (n[0], n[1], visti[firma][1])], "passo_mm": passo, "raggio_mm": piccolo}
+            print("creato", stelo, "->", visti[firma][0], n)
     (DEST / "indice.json").write_text(json.dumps(indice, indent=1))
 
 

@@ -53,14 +53,30 @@ uniform bool fianco = false;
 uniform sampler2D t_fianco : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float mezzeria_mm = -35.0;
 
+uniform bool riposo = false;             // pezzo che si piega: CUSTOM0 e CUSTOM1 tengono punto e normale di partenza
+
 varying vec3 pos;    // mm, sistema del pezzo
 varying vec3 nor;
 varying vec3 alto;   // il verso del cielo visto dal pezzo
+varying vec3 piegata;  // normale vera, dopo la piega
+
+// Ruota v di quanto serve a portare a su b (versori).
+vec3 _porta(vec3 v, vec3 a, vec3 b) {
+	vec3 c = cross(a, b);
+	float d = dot(a, b);
+	return d < -0.999 ? -v : v * d + cross(c, v) + c * dot(c, v) / (1.0 + d);
+}
 
 void vertex() {
 	pos = VERTEX * 1000.0;
 	nor = NORMAL;
 	alto = normalize(transpose(mat3(MODEL_MATRIX)) * vec3(0.0, 1.0, 0.0));
+	piegata = NORMAL;
+	if (riposo) {
+		pos = CUSTOM0.xyz * 1000.0;
+		nor = CUSTOM1.xyz;
+		alto = _porta(alto, normalize(NORMAL), normalize(nor));
+	}
 }
 
 vec3 _pesi(vec3 n) {
@@ -240,6 +256,9 @@ void fragment() {
 	ruv *= 1.0 - 0.14 * schiarita;
 
 	n = normalize(n + pend - nor * dot(pend, normalize(nor)));
+	vec3 partenza = normalize(nor), arrivo = normalize(piegata);
+	if (riposo)
+		n = normalize(_porta(n, partenza, arrivo));
 	mat3 alla_vista = mat3(VIEW_MATRIX) * mat3(MODEL_MATRIX);
 	NORMAL = normalize(alla_vista * n);
 	ALBEDO = colore;
@@ -249,6 +268,8 @@ void fragment() {
 	AO_LIGHT_AFFECT = 0.25;
 #ifndef LEGGERA
 	// La direzione delle righe deve stare sulla superficie; dove il giro la attraversa se ne prende un'altra.
+	if (riposo)
+		giro = _porta(giro, partenza, arrivo);
 	vec3 riga = abs(dot(n, giro)) < 0.9 ? giro : vec3(0.0, 1.0, 0.0);
 	TANGENT = normalize(alla_vista * (riga - n * dot(n, riga)));
 	BINORMAL = normalize(cross(NORMAL, TANGENT));

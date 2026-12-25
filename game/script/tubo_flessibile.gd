@@ -41,6 +41,7 @@ func prepara(parte: Parte, variante: String, rigido := 40.0) -> void:
 		a[Mesh.ARRAY_WEIGHTS] = pesi
 		nuova.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
 		nuova.surface_set_material(sup, m.surface_get_material(sup))
+	_mesh.set_meta("pezzo", origine.get_meta("pezzo"))
 	origine.free()
 	_mesh.mesh = nuova
 	add_child(_scheletro)

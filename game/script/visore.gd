@@ -779,7 +779,7 @@ func _scegli_grafica(leggera: bool) -> void:
 
 ## Vero se la vista ha gia' i materiali realistici.
 func _realistica() -> bool:
-	return vista == "montati" or LibreriaMateriali.conosce(vista)
+	return LibreriaMateriali.conosce(vista)
 
 
 ## Sceglie ambiente e materiali. Le viste non ancora rifatte restano con la luce di prima.
@@ -791,7 +791,7 @@ func _ambienta() -> void:
 	$Ambiente.environment = officina.ambiente if si else _ambiente_grigio
 	if si:
 		officina.applica(get_viewport(), officina.leggera)
-		LibreriaMateriali.vesti(contenuto, officina.leggera, vista == "montati" and variante == "usurati")
+		LibreriaMateriali.vesti(contenuto, officina.leggera, vista in LibreriaMateriali.VISTE and variante == "usurati")
 		officina.posa(_suolo())
 		if contenuto is FrenoAnteriore:
 			contenuto.terra.layers = 0  # al suo posto c'e' il pavimento dell'officina
@@ -891,7 +891,7 @@ func apri(nome: String) -> void:
 	if nome == "montati":
 		parte = null
 		%Titolo.text = "Ruota anteriore"
-		%Info.text = "La pinza sta davanti all'asse.\n\nIl montante porta mozzo e pinza. In alto lo tiene la gamba, in basso il braccio, dietro lo sterzo. La semiasse lo attraversa.\n\nArancione: tratti di scocca."
+		%Info.text = "La pinza sta davanti all'asse.\n\nIl montante porta mozzo e pinza. In alto lo tiene la gamba, in basso il braccio, dietro lo sterzo. La semiasse lo attraversa.\n\nGrigio opaco: tratti di scocca."
 		_pulsanti({"nuovi": "Nuovi", "usurati": "Usurati"})
 		mostra("nuovi")
 		return

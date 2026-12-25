@@ -21,11 +21,25 @@ const BASI := {
 	"gomma": {"t": "gomma", "passo_mm": 60.0, "tinta": Color(0.42, 0.42, 0.42), "rilievo": 0.55, "ruvido_min": 0.42, "ruvido_max": 0.95, "metallo": 0.0, "smusso": 0.8},
 	"plastica": {"t": "plastica", "passo_mm": 60.0, "tinta": Color(0.045, 0.045, 0.047), "rilievo": 0.6, "ruvido_min": 0.25, "ruvido_max": 0.62, "metallo": 0.0, "smusso": 0.8},
 	"attrito": {"t": "attrito", "passo_mm": 42.0, "tinta": Color(1.0, 0.97, 0.92), "rilievo": 0.8, "ruvido_min": 0.6, "ruvido_max": 1.0, "metallo": 0.0, "smusso": 0.5},
+	"alluminio": {"t": "ghisa", "passo_mm": 48.0, "tinta": Color(0.60, 0.60, 0.61), "rilievo": 0.45, "ruvido_min": 0.38, "ruvido_max": 0.68, "metallo": 1.0, "smusso": 0.95},
+	"schiuma": {"t": "gomma", "passo_mm": 26.0, "tinta": Color(2.6, 2.2, 1.35), "rilievo": 0.9, "ruvido_min": 0.8, "ruvido_max": 1.0, "metallo": 0.0, "smusso": 0.6},
+	"fondo_grigio": {"t": "vernice", "passo_mm": 120.0, "tinta": Color(0.30, 0.31, 0.32), "rilievo": 0.6, "ruvido_min": 0.34, "ruvido_max": 0.62, "metallo": 0.0, "smusso": 0.8},
 }
 
 const POLVERE := Color(0.205, 0.180, 0.155)  ## Polvere dei freni con lo sporco della strada: grigio-bruna, non rossa.
 
-## id -> materiale del GLB -> [base, ritocchi da nuovo, ritocchi da usato]
+## Invecchiamenti comuni, per non ripeterli a ogni pezzo.
+const V_ZINCO := {"ruggine": 0.60, "ruggine_viva": 0.42, "polvere": 0.50, "sporco_angoli": 0.65}
+const V_GOMMA := {"polvere": 0.62, "sporco_angoli": 0.75, "tinta": Color(0.50, 0.49, 0.47)}
+const V_FUSIONE := {"tinta": Color(0.42, 0.40, 0.38), "ruggine": 0.64, "ruggine_viva": 0.30, "polvere": 0.78, "sporco_angoli": 0.85}
+const V_VERNICE := {"ruvido_min": 0.32, "ruvido_max": 0.80, "ruggine": 0.30, "ruggine_angoli": 0.25, "ruggine_spigoli": 0.22, "ruggine_viva": 0.38, "polvere": 0.70, "sporco_angoli": 0.80}
+const V_ACCIAIO := {"ruggine": 0.55, "ruggine_viva": 0.40, "polvere": 0.45, "sporco_angoli": 0.6}
+const V_PLASTICA := {"polvere": 0.60, "sporco_angoli": 0.7}
+const SATINATA := {"ruvido_min": 0.30, "ruvido_max": 0.60}  ## Vernice a polvere: meno lucida di quella dei cerchi.
+const SCOCCA := {"vernice_scocca": ["fondo_grigio", {}, {"polvere": 0.72, "sporco_angoli": 0.8, "ruggine": 0.20, "ruggine_spigoli": 0.5, "ruggine_viva": 0.4}]}
+const ZINCO := {"zinco": ["zincato", {}, V_ZINCO]}
+
+## id -> materiale del GLB -> [base, ritocchi da nuovo, ritocchi da usato, {variante: altri ritocchi}]
 const PEZZI := {
 	"disco_freno_ant": {
 		"ghisa_tornita": ["tornito", {}, {}],
@@ -66,17 +80,91 @@ const PEZZI := {
 	"pneumatico_ant": {
 		"battistrada": ["gomma", {"smusso": 0.0}, {"smusso": 0.0, "polvere": 0.45, "sporco_angoli": 0.8, "tinta": Color(0.55, 0.54, 0.52)}],
 		"fianco": ["gomma", {"fianco": true, "smusso": 0.0, "ruvido_min": 0.30, "ruvido_max": 0.85, "rilievo": 0.22}, {"fianco": true, "smusso": 0.0, "rilievo": 0.35, "polvere": 0.48, "polvere_colore": Color(0.17, 0.155, 0.135), "tinta": Color(0.60, 0.585, 0.56)}]},
+	# --- Gruppo 1: avantreno
+	"anello_cuscinetto_ant": {"acciaio_molle": ["fosfatato", {}, V_ACCIAIO]},
+	"montante_ant": {"fusione": ["ghisa", {}, V_FUSIONE], "lavorato": ["lavorato", {}, {"ruggine": 0.68, "ruggine_viva": 0.42, "polvere": 0.40, "sporco_angoli": 0.7}]},
+	"bullone_montante_ant": ZINCO, "dado_montante_ant": ZINCO,
+	"ammortizzatore_ant": {
+		"vernice": ["vernice", SATINATA, V_VERNICE, {"trasudante": {"grasso": 0.72, "ruggine": 0.25}, "scarico": {"grasso": 0.35}}],
+		"zinco": ["zincato", {}, V_ZINCO],
+		"cromo": ["cromo", {}, {"ruvido_max": 0.32, "polvere": 0.20, "grasso": 0.25}]},
+	"molla_ant": {"vernice": ["vernice", SATINATA, V_VERNICE]},
+	"piattello_superiore_ant": ZINCO,
+	"cuscinetto_ammortizzatore_ant": {"acciaio": ["acciaio", {}, V_ACCIAIO], "sfere": ["cromo", {}, {"ruggine": 0.55, "ruggine_viva": 0.5, "grasso": 0.4}]},
+	"supporto_ammortizzatore_ant": {"gomma": ["gomma", {}, V_GOMMA], "acciaio": ["zincato", {}, V_ZINCO]},
+	"tampone_ant": {"poliuretano": ["schiuma", {}, {"tinta": Color(1.5, 1.15, 0.65), "polvere": 0.45, "sporco_angoli": 0.6}], "plastica": ["plastica", {}, V_PLASTICA]},
+	"cuffia_ammortizzatore_ant": {"gomma": ["gomma", {}, V_GOMMA]},
+	"dado_stelo_ant": ZINCO, "dado_duomo_ant": ZINCO,
+	"scodellino_duomo_ant": {"gomma": ["gomma", {}, V_GOMMA]},
+	"duomo_ant": SCOCCA, "culla_ant": SCOCCA,
+	"braccio_ant": {
+		"ghisa": ["ghisa", {"tinta": Color(0.34, 0.34, 0.35)}, V_FUSIONE],
+		"canotti": ["zincato", {}, V_ZINCO],
+		"gomma": ["gomma", {}, V_GOMMA],
+		"perno": ["lavorato", {}, V_ACCIAIO],
+		"cuffia": ["gomma", {}, V_GOMMA, {"usurato": {"grasso": 0.6}}]},
+	"bullone_sfera_ant": ZINCO, "dado_sfera_ant": ZINCO, "bullone_braccio_ant": ZINCO, "bullone_braccio_ant_post": ZINCO,
+	"bielletta_ant": {"vernice": ["vernice", SATINATA, V_VERNICE], "gomma": ["gomma", {}, V_GOMMA], "perno_alto": ["zincato", {}, V_ZINCO], "perno_basso": ["zincato", {}, V_ZINCO]},
+	"dado_bielletta_ant": ZINCO,
+	"barra_stabilizzatrice_ant": {"vernice": ["vernice", SATINATA, V_VERNICE], "gomma": ["gomma", {}, V_GOMMA], "zinco": ["zincato", {}, V_ZINCO]},
+	"testina_sterzo_ant": {"fusione": ["ghisa", {"tinta": Color(0.40, 0.40, 0.42)}, V_FUSIONE], "perno": ["lavorato", {}, V_ACCIAIO], "cuffia": ["gomma", {}, V_GOMMA, {"usurata": {"grasso": 0.6}}]},
+	"dado_testina_ant": ZINCO,
+	"tirante_sterzo_ant": {"asta": ["acciaio", {}, V_ACCIAIO], "snodo": ["lavorato", {}, V_ACCIAIO], "zinco": ["zincato", {}, V_ZINCO]},
+	"cuffia_sterzo_ant": {"soffietto": ["gomma", {}, V_GOMMA], "fascetta_scatola": ["zincato", {}, V_ZINCO], "fascetta_tirante": ["zincato", {}, V_ZINCO]},
+	"scatola_sterzo_ant": {
+		"alluminio": ["alluminio", {}, {"polvere": 0.72, "sporco_angoli": 0.85, "ruvido_max": 0.8, "grasso": 0.2}],
+		"cremagliera": ["lavorato", {}, {"grasso": 0.55, "polvere": 0.2}],
+		"pignone": ["lavorato", {}, V_ACCIAIO],
+		"tappo": ["plastica", {}, V_PLASTICA]},
+	"vite_scatola_sterzo": ZINCO,
+	"traversa_ant": {"vernice": ["vernice", SATINATA, V_VERNICE]},
+	"semiasse_ant": {
+		"giunto": ["lavorato", {"tinta": Color(0.72, 0.72, 0.74)}, {"ruggine": 0.66, "ruggine_viva": 0.38, "polvere": 0.45, "sporco_angoli": 0.7}, {"strappata": {"grasso": 0.4}}],
+		"albero": ["vernice", SATINATA, V_VERNICE],
+		"interno": ["lavorato", {"tinta": Color(0.72, 0.72, 0.74)}, {"ruggine": 0.60, "ruggine_viva": 0.35, "polvere": 0.45, "sporco_angoli": 0.7}],
+		"gomma": ["gomma", {}, V_GOMMA, {"strappata": {"grasso": 0.62}}],
+		"gomma_cambio": ["gomma", {}, V_GOMMA]},
+	"dado_semiasse_ant": ZINCO,
+	"sensore_abs_ant": {"plastica": ["plastica", {}, V_PLASTICA], "cavo": ["gomma", {}, V_GOMMA], "connettore": ["plastica", {}, V_PLASTICA], "limatura": ["ghisa", {}, {"ruggine": 0.3}]},
+	"vite_sensore_ant": ZINCO,
+	"tubo_freno_ant": {"gomma": ["gomma", {}, V_GOMMA], "zinco": ["zincato", {}, V_ZINCO]},
+	"raccordo_tubo_freno_ant": {"zinco": ["zincato", {}, V_ZINCO], "tubo_rigido": ["fosfatato", {}, V_ZINCO]},
 	"bullone_ruota": {"zinco": ["zincato", {}, {"ruggine": 0.62, "ruggine_viva": 0.42, "polvere": 0.50, "sporco_angoli": 0.65}]},
 }
-## Varianti che contano come pezzo vecchio. Le altre (per esempio il cerchio storto) hanno solo un difetto di forma.
-const VECCHIE := ["usurato", "usurata", "usata", "arrugginito", "bloccato", "grippato", "corroso", "consumato", "bordi", "centro", "al_limite", "spaccato"]
+## Inizio delle varianti che NON contano come pezzo vecchio. Il cerchio storto ha solo un difetto di forma.
+const FRESCHE := ["nuov", "buon", "san", "storto", "destro", "sinistro", "carica"]
+## Viste con piu' pezzi rifatte per intero: usano l'officina. "usurati" li' invecchia tutto.
+const VISTE := ["montati", "banco"]
 
 static var _indice := {}
 static var _pronti := {}
 
 
 static func conosce(id: String) -> bool:
-	return PEZZI.has(id)
+	return PEZZI.has(id) or id in VISTE
+
+
+static func e_vecchia(variante: String) -> bool:
+	return not FRESCHE.any(func(f: String) -> bool: return variante.begins_with(f))
+
+
+## Copia della mesh che ricorda dov'era ogni punto prima di piegarsi: senza, texture e ruggine scivolano su cuffie, tubi e molle.
+static func a_riposo(mesh: Mesh) -> ArrayMesh:
+	if mesh.has_meta("riposo"):
+		return mesh
+	var out := ArrayMesh.new()
+	for i in mesh.get_blend_shape_count():
+		out.add_blend_shape((mesh as ArrayMesh).get_blend_shape_name(i))
+	out.blend_shape_mode = (mesh as ArrayMesh).blend_shape_mode
+	var formato := (Mesh.ARRAY_CUSTOM_RGB_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT) | (Mesh.ARRAY_CUSTOM_RGB_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM1_SHIFT)
+	for s in mesh.get_surface_count():
+		var a := mesh.surface_get_arrays(s)
+		a[Mesh.ARRAY_CUSTOM0] = (a[Mesh.ARRAY_VERTEX] as PackedVector3Array).to_byte_array().to_float32_array()
+		a[Mesh.ARRAY_CUSTOM1] = (a[Mesh.ARRAY_NORMAL] as PackedVector3Array).to_byte_array().to_float32_array()
+		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, mesh.surface_get_blend_shape_arrays(s), {}, formato)
+		out.surface_set_material(s, mesh.surface_get_material(s))
+	out.set_meta("riposo", true)
+	return out
 
 
 ## Veste i pezzi conosciuti sotto `radice`; gli altri restano com'erano. `vecchio` invecchia anche i pezzi che hanno un solo modello.
@@ -87,22 +175,27 @@ static func vesti(radice: Node3D, leggera := false, vecchio := false) -> int:
 			continue
 		var p: Array = n.get_meta("pezzo")
 		for m: MeshInstance3D in ([n] if n is MeshInstance3D else []) + n.find_children("*", "MeshInstance3D", true, false):
+			var molle: bool = m.skin != null or m.mesh.get_blend_shape_count() > 0
+			if molle:
+				m.mesh = a_riposo(m.mesh)
 			for i in m.mesh.get_surface_count():
 				var nome := m.mesh.surface_get_material(i).resource_name
 				if PEZZI[p[0]].has(nome):
-					m.set_surface_override_material(i, materiale(p[0], nome, p[2], vecchio or p[1] in VECCHIE, leggera, quanti % 4))
+					m.set_surface_override_material(i, materiale(p[0], nome, p[2], vecchio or e_vecchia(p[1]), leggera, quanti % 4, molle))
 		quanti += 1
 	return quanti
 
 
 ## Uno per pezzo, materiale e stato. `copia` sposta le macchie: quattro bulloni uguali non devono avere la stessa ruggine.
-static func materiale(id: String, nome: String, modello: String, vecchio: bool, leggera: bool, copia := 0) -> ShaderMaterial:
-	var chiave := "%s|%s|%s|%s|%s|%d" % [id, nome, modello, vecchio, leggera, copia]
+static func materiale(id: String, nome: String, modello: String, vecchio: bool, leggera: bool, copia := 0, molle := false) -> ShaderMaterial:
+	var chiave := "%s|%s|%s|%s|%s|%d|%s" % [id, nome, modello, vecchio, leggera, copia, molle]
 	if _pronti.has(chiave):
 		return _pronti[chiave]
 	var ricetta: Array = PEZZI[id][nome]
 	var v: Dictionary = BASI[ricetta[0]].duplicate()
 	v.merge(ricetta[2 if vecchio else 1], true)
+	if ricetta.size() > 3:
+		v.merge(ricetta[3].get(modello.trim_prefix(id + "_").trim_suffix("_sx"), {}), true)
 	var m := ShaderMaterial.new()
 	m.resource_name = nome
 	m.shader = load("res://materiali/shader/superficie%s.gdshader" % ("_leggera" if leggera else ""))
@@ -122,6 +215,7 @@ static func materiale(id: String, nome: String, modello: String, vecchio: bool, 
 	v.erase("t")
 	for k in v:
 		m.set_shader_parameter(k, v[k])
+	m.set_shader_parameter("riposo", molle)
 	m.set_shader_parameter("seme", Vector3(37.0, 11.0, 23.0) * copia + Vector3(id.hash() % 200, 0, id.hash() % 170))
 	_metti_campo(m, modello)
 	_pronti[chiave] = m

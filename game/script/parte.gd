@@ -45,6 +45,8 @@ static func separa(modello_: Node3D) -> Dictionary:
 		var n := MeshInstance3D.new()
 		n.mesh = m
 		n.name = origine.mesh.surface_get_material(sup).resource_name
+		if modello_.has_meta("pezzo"):
+			n.set_meta("pezzo", modello_.get_meta("pezzo"))
 		parti[String(n.name)] = n
 	modello_.free()
 	return parti

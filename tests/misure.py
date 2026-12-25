@@ -15,7 +15,11 @@ def scheda(id_parte):
 
 def solidi(d, variante):
     """{nome materiale: mesh}, un solido chiuso per ogni materiale."""
-    scena = trimesh.load(GAME / d["varianti"][variante]["modello"].removeprefix("res://"))
+    return solidi_di(GAME / d["varianti"][variante]["modello"].removeprefix("res://"))
+
+
+def solidi_di(percorso):
+    scena = trimesh.load(percorso)
     out = {}
     for nodo in scena.graph.nodes_geometry:
         t, g = scena.graph[nodo]

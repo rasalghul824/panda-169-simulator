@@ -2,9 +2,9 @@
 
 Aggiornato: 25 dicembre 2026
 
-## Grafica realistica: stile approvato, lavoro rimandato
+## Grafica realistica: in corso, a gruppi
 
-Il 25 dicembre 2026 l'utente ha approvato lo stile della prova (freno anteriore e ruota, ramo `grafica-realistica`, ora unito in `main`). Prima si completano le parti tecniche; **quando lo chiede, si rifa' l'estetica di ogni pezzo**. Regola in `CLAUDE.md`, metodo e piano in `docs/GRAFICA.md`.
+Undici gruppi, uno per chat: tabella in `docs/GRAFICA.md`, regole in `CLAUDE.md`. **Fatto il gruppo 1, avantreno** (viste "Davanti" e "Al banco"). **Prossimo: gruppo 2**, freno e assale posteriori. Ordine e pezzi mancanti: `python3 strumenti/grafica_mancante.py`.
 
 ## Decisioni prese
 

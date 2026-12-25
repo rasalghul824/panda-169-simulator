@@ -360,7 +360,16 @@ func _prova_materiali(visore: Node) -> void:
 		verifica(vestito != null and vestito.shader.resource_path.contains("leggera") == leggera, "disco vestito, grafica leggera: %s" % leggera)
 		verifica(disco.mesh.surface_get_material(0).resource_name == "ghisa_tornita", "il nome del materiale nel GLB resta quello")
 		verifica(vestito.get_shader_parameter("ruggine") == null, "il disco nuovo non ha ruggine")
-		verifica(_mesh(f.get_node("Montante")).get_surface_override_material(0) == null, "il montante non e' ancora stato rifatto")
+		for vista in LibreriaMateriali.VISTE:
+			_premi_vista(visore, vista)
+			for stato in ["nuovi", "usurati"]:
+				visore.mostra(stato)
+				verifica(_nudi(visore.contenuto).is_empty(), "vista %s, %s: tutto rifatto %s" % [vista, stato, _nudi(visore.contenuto)])
+		_premi_vista(visore, "montati")
+		f = visore.contenuto
+		var tubo := f.flessibile.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
+		verifica(tubo.mesh.has_meta("riposo") and (tubo.get_surface_override_material(0) as ShaderMaterial).get_shader_parameter("riposo"), "sul tubo piegato la grana segue la gomma")
+		disco = _mesh(f.corpo)
 		verifica(visore.officina.visible and not visore.get_node("Luce").visible, "vista Davanti: luci dell'officina")
 		var a_terra: float = visore.officina.pavimento.position.y
 		f.a_terra = 0.0
@@ -383,6 +392,18 @@ func _prova_materiali(visore: Node) -> void:
 			alti.append([g, p.get_combined_minimum_size()])
 	verifica(alti.is_empty(), "il menu dei pezzi sta nello schermo %s" % [alti])
 	visore._apri_menu(false)
+
+
+## Pezzi rimasti coi materiali vecchi in una vista rifatta.
+func _nudi(radice: Node) -> Array:
+	var out := []
+	for m: MeshInstance3D in radice.find_children("*", "MeshInstance3D", true, false):
+		if m.layers == 0 or m.mesh == null:
+			continue
+		for i in m.mesh.get_surface_count():
+			if not m.get_surface_override_material(i) is ShaderMaterial:
+				out.append("%s %d" % [radice.get_path_to(m), i])
+	return out
 
 
 ## Tutto il testo deve stare nello schermo, in ogni vista, stato e passo.
