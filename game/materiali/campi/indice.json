@@ -10513,32 +10513,32 @@
  "attrezzo_cacciavite_croce": {
   "file": "attrezzo_cacciavite_croce",
   "min_mm": [
-   -8.882,
-   -2.882,
-   -17.882
+   -8.794,
+   -1.8302,
+   -18.394
   ],
   "lati_mm": [
-   218.77,
-   36.68,
-   39.3
+   218.44,
+   34.29,
+   38.1
   ],
-  "passo_mm": 1.31,
-  "raggio_mm": 1.31
+  "passo_mm": 1.27,
+  "raggio_mm": 1.27
  },
  "attrezzo_cacciavite_piatto": {
   "file": "attrezzo_cacciavite_piatto",
   "min_mm": [
-   -11.904,
-   -2.904,
-   -17.904
+   -12.882,
+   -1.9182,
+   -18.482
   ],
   "lati_mm": [
-   240.24,
-   36.96,
-   39.6
+   242.35,
+   34.06,
+   39.3
   ],
-  "passo_mm": 1.32,
-  "raggio_mm": 1.32
+  "passo_mm": 1.31,
+  "raggio_mm": 1.31
  },
  "attrezzo_carrello_cassetto_0": {
   "file": "attrezzo_carrello_cassetto_0",
@@ -11428,17 +11428,17 @@
  "attrezzo_leva": {
   "file": "attrezzo_leva",
   "min_mm": [
-   -3.234,
-   -3.234,
-   -17.234
+   -10.5871,
+   -5.596,
+   -18.696
   ],
   "lati_mm": [
-   546.84,
-   24.99,
-   35.28
+   567.84,
+   33.6,
+   40.32
   ],
-  "passo_mm": 1.47,
-  "raggio_mm": 1.47
+  "passo_mm": 1.68,
+  "raggio_mm": 1.68
  },
  "attrezzo_leva_plastica": {
   "file": "attrezzo_leva_plastica",
@@ -11533,32 +11533,32 @@
  "attrezzo_martello": {
   "file": "attrezzo_martello",
   "min_mm": [
-   -17.4,
-   -3.4,
-   -52.4
+   -20.62,
+   -4.02,
+   -62.62
   ],
   "lati_mm": [
-   302.0,
-   36.0,
-   114.0
+   323.4,
+   37.8,
+   119.7
   ],
-  "passo_mm": 2.0,
-  "raggio_mm": 2.0
+  "passo_mm": 2.1,
+  "raggio_mm": 2.1
  },
  "attrezzo_mazzuolo": {
   "file": "attrezzo_mazzuolo",
   "min_mm": [
-   -33.5,
-   -5.5,
-   -55.5
+   -35.874,
+   -5.374,
+   -57.874
   ],
   "lati_mm": [
-   310.0,
-   67.5,
-   120.0
+   341.76,
+   72.09,
+   117.48
   ],
-  "passo_mm": 2.5,
-  "raggio_mm": 2.5
+  "passo_mm": 2.67,
+  "raggio_mm": 2.67
  },
  "attrezzo_pannello_forato": {
   "file": "attrezzo_pannello_forato",
@@ -11593,47 +11593,47 @@
  "attrezzo_pinza_anelli": {
   "file": "attrezzo_pinza_anelli",
   "min_mm": [
-   -2.442,
-   -4.442,
-   -31.442
+   -9.7279,
+   -5.7388,
+   -34.904
   ],
   "lati_mm": [
-   156.51,
-   18.87,
-   63.27
+   165.77,
+   20.57,
+   72.6
   ],
-  "passo_mm": 1.11,
-  "raggio_mm": 1.11
+  "passo_mm": 1.21,
+  "raggio_mm": 1.21
  },
  "attrezzo_pinza_becchi": {
   "file": "attrezzo_pinza_becchi",
   "min_mm": [
-   -2.618,
-   -4.618,
-   -30.618
+   -10.4592,
+   -5.9588,
+   -34.124
   ],
   "lati_mm": [
-   202.3,
-   19.04,
-   64.26
+   212.22,
+   20.96,
+   70.74
   ],
-  "passo_mm": 1.19,
-  "raggio_mm": 1.19
+  "passo_mm": 1.31,
+  "raggio_mm": 1.31
  },
  "attrezzo_pinza_fascette": {
   "file": "attrezzo_pinza_fascette",
   "min_mm": [
-   -3.08,
-   -5.08,
-   -37.08
+   -11.5661,
+   -6.3328,
+   -40.498
   ],
   "lati_mm": [
-   177.8,
-   29.4,
-   75.6
+   186.48,
+   29.6,
+   84.36
   ],
-  "passo_mm": 1.4,
-  "raggio_mm": 1.4
+  "passo_mm": 1.48,
+  "raggio_mm": 1.48
  },
  "attrezzo_pinzetta_fusibili": {
   "file": "attrezzo_pinzetta_fusibili",
@@ -11743,17 +11743,17 @@
  "attrezzo_raschietto": {
   "file": "attrezzo_raschietto",
   "min_mm": [
-   -2.376,
-   -2.376,
-   -22.376
+   -2.64,
+   -4.08,
+   -24.14
   ],
   "lati_mm": [
-   174.96,
-   21.6,
-   45.36
+   177.6,
+   26.4,
+   50.4
   ],
-  "passo_mm": 1.08,
-  "raggio_mm": 1.08
+  "passo_mm": 1.2,
+  "raggio_mm": 1.2
  },
  "attrezzo_sbloccante": {
   "file": "attrezzo_sbloccante",
@@ -11848,17 +11848,17 @@
  "attrezzo_tester": {
   "file": "attrezzo_tester",
   "min_mm": [
-   -127.9957,
-   -6.028,
-   -86.028
+   -50.474,
+   -6.474,
+   -130.8912
   ],
   "lati_mm": [
-   268.52,
-   52.06,
-   246.6
+   138.84,
+   77.43,
+   277.68
   ],
-  "passo_mm": 2.74,
-  "raggio_mm": 2.74
+  "passo_mm": 2.67,
+  "raggio_mm": 2.67
  },
  "attrezzo_torx_14_20": {
   "file": "attrezzo_torx_14_20",
@@ -11938,17 +11938,17 @@
  "attrezzo_ventosa": {
   "file": "attrezzo_ventosa",
   "min_mm": [
-   -35.412,
-   -5.412,
-   -35.412
+   -36.588,
+   -5.588,
+   -36.588
   ],
   "lati_mm": [
-   71.34,
-   132.84,
-   78.72
+   73.66,
+   137.16,
+   81.28
   ],
-  "passo_mm": 2.46,
-  "raggio_mm": 2.46
+  "passo_mm": 2.54,
+  "raggio_mm": 2.54
  },
  "guarnizione_pompa_gonfia": {
   "file": "guarnizione_pompa_gonfia",
@@ -14543,5 +14543,80 @@
   ],
   "passo_mm": 0.42,
   "raggio_mm": 0.42
+ },
+ "attrezzo_multimetro": {
+  "file": "attrezzo_multimetro",
+  "min_mm": [
+   -48.868,
+   -4.268,
+   -96.268
+  ],
+  "lati_mm": [
+   98.94,
+   56.26,
+   201.76
+  ],
+  "passo_mm": 1.94,
+  "raggio_mm": 1.94
+ },
+ "attrezzo_multimetro_manopola": {
+  "file": "attrezzo_multimetro_manopola",
+  "min_mm": [
+   -25.7023,
+   38.806,
+   -3.7023
+  ],
+  "lati_mm": [
+   51.59,
+   20.02,
+   55.44
+  ],
+  "passo_mm": 0.77,
+  "raggio_mm": 0.77
+ },
+ "attrezzo_oscilloscopio": {
+  "file": "attrezzo_oscilloscopio",
+  "min_mm": [
+   -172.304,
+   -8.304,
+   -116.304
+  ],
+  "lati_mm": [
+   345.28,
+   73.04,
+   225.76
+  ],
+  "passo_mm": 3.32,
+  "raggio_mm": 3.32
+ },
+ "attrezzo_pinza_amperometrica": {
+  "file": "attrezzo_pinza_amperometrica",
+  "min_mm": [
+   -88.2942,
+   -4.664,
+   -56.5079
+  ],
+  "lati_mm": [
+   254.4,
+   55.12,
+   101.76
+  ],
+  "passo_mm": 2.12,
+  "raggio_mm": 2.12
+ },
+ "attrezzo_scanner": {
+  "file": "attrezzo_scanner",
+  "min_mm": [
+   -156.534,
+   -6.534,
+   -104.534
+  ],
+  "lati_mm": [
+   341.55,
+   47.52,
+   273.24
+  ],
+  "passo_mm": 2.97,
+  "raggio_mm": 2.97
  }
 }

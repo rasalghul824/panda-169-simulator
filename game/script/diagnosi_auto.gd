@@ -11,17 +11,20 @@ const TENUE := Color("9fb0c0")
 const PIENO := Color("ffb340")
 const BUONO := Color("6fcf97")
 const ROSSO := Color("ff7b72")
-const PAGINE := ["Auto", "Strumento", "Prove", "Quaderno", "Sostituisci"]
+const PAGINE := ["Auto", "Scanner", "Prove", "Quaderno", "Sostituisci", "Multimetro", "Oscilloscopio"]
+const IN_FILA := [0, 1, 5, 6, 2, 3, 4]  ## Ordine delle linguette: gli strumenti stanno insieme.
 const TUTTI := "Tutta l'auto"
 const COLLEGA := 5         ## Minuti per collegare lo strumento.
 const SPIE := {"batteria": ROSSO, "motore": PIENO, "olio": ROSSO, "temperatura": ROSSO, "chiave": PIENO, "ABS": PIENO, "servosterzo": ROSSO, "avaria luci": PIENO, "airbag": ROSSO, "freni": ROSSO}
 const PASSI := [
 	["Avvia e ascolta", "fai_prova", "avviamento", "Quest'auto è sana: serve a imparare come si comporta. Una diagnosi comincia SEMPRE da qui: sentire il cliente, poi provare di persona."],
-	["Collega lo strumento", "pagina", 1.0, "La prima domanda è una sola: gira? parte? Se il motorino non gira si cerca in batteria, morsetti, masse. Se gira e non parte: pompa, scintilla, benzina."],
+	["Collega lo scanner", "pagina", 1.0, "La prima domanda è una sola: gira? parte? Se il motorino non gira si cerca in batteria, morsetti, masse. Se gira e non parte: pompa, scintilla, benzina."],
 	["Avvia, leggi al minimo", "motore_a", "minimo", "Presa sotto la plancia a sinistra, sulla scatola dei fusibili. A chiave in MAR lo strumento legge già batteria, temperatura e pressione dell'aria."],
 	["Porta a 3000 giri", "motore_a", "alto", "Guarda la correzione: vicino a zero. Positiva = la centralina aggiunge benzina, qualcosa smagrisce. Negativa = ne toglie."],
 	["Guarda a motore freddo", "freddo", 1.0, "Un difetto che c'è solo al minimo ha di solito a che fare con l'aria. Uno che cresce coi giri, con la benzina o lo scarico."],
-	["Passa alle prove", "pagina", 2.0, "A freddo la sonda è ferma e la centralina non corregge: è normale. Per giudicare la miscela il motore dev'essere caldo."],
+	["Apri il multimetro", "pagina", 5.0, "A freddo la sonda è ferma e la centralina non corregge: è normale. Per giudicare la miscela il motore dev'essere caldo."],
+	["Apri l'oscilloscopio", "pagina", 6.0, "Gira la manopola su V e tocca un filo dello schema: leggi i volt verso la scocca. Prima e dopo ogni fusibile. Per gli ohm: chiave via e batteria staccata."],
+	["Passa alle prove", "pagina", 2.0, "Metti la sonda sul sensore di giri e premi 'Al minimo': un'onda per dente, e un buco dove ne mancano due. Il tasto BUONA disegna in grigio l'auto sana: serve quando avrai un guasto."],
 	["Fai la compressione", "fai_prova", "compressione", "Ogni prova costa minuti. Prima quelle gratis: occhi, orecchie, mani. Poi lo strumento. Smontare viene per ultimo."],
 	["Guarda il quaderno", "pagina", 3.0, "Qui conta il confronto: quattro cilindri vicini tra loro valgono più del numero esatto. Uno basso, due vicini bassi, tutti bassi: tre malattie diverse."],
 	["Torna all'inizio", "pagina", 0.0, "Il quaderno tiene i risultati con accanto il valore buono. Un codice di errore dice DOVE guardare, non quale pezzo comprare.\n\nOra premi 'Trova il guasto'."],
@@ -49,6 +52,13 @@ var _codici := []
 var _altre := []
 var _spie := []
 var _conto: Label
+var appunti := {}            ## Quello che si segna dagli strumenti: titolo -> valore.
+var misurati := {}           ## Misure gia' pagate in minuti.
+var scanner: Scanner
+var multimetro: Multimetro
+var oscilloscopio: Oscilloscopio
+var _nuova := {}             ## Strumenti da azzerare: l'auto e' cambiata.
+var _linguette := []
 var _schede: HBoxContainer
 var _corpo: VBoxContainer
 var _messaggio := ""
@@ -73,6 +83,7 @@ var motore_a := "":
 		if _corpo and v != "":
 			mostra_pagina(1)
 			accendi(v, true)
+			scanner.vai("valori")
 var indizio := 0.0
 var soluzione := 0.0:
 	set(v):
@@ -102,10 +113,12 @@ func monta(guasto: bool) -> void:
 	fondo.add_child(colonna)
 	_schede = HBoxContainer.new()
 	colonna.add_child(_schede)
-	for i in PAGINE.size():
-		var b := _bottone(PAGINE[i], func() -> void: mostra_pagina(i), 36)
+	_linguette.resize(PAGINE.size())
+	for i: int in IN_FILA:
+		var b := _bottone(PAGINE[i], func() -> void: mostra_pagina(i), 40)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		_schede.add_child(b)
+		_linguette[i] = b
 	_conto = _testo("", 14, TENUE)
 	colonna.add_child(_conto)
 	_corpo = VBoxContainer.new()
@@ -143,6 +156,9 @@ func _visita() -> void:
 	minuti = 0
 	sbagliati = []
 	quaderno = {}
+	appunti = {}
+	misurati = {}
+	_nuova = {1: true, 5: true, 6: true}
 	collegato = false
 	cancellati = false
 	letti = false
@@ -195,6 +211,31 @@ func prova(i: String) -> String:
 	return quaderno[i]
 
 
+## Una misura nuova costa minuti, rifarla no.
+func spendi(misura: String, quanti: int) -> void:
+	if not misurati.has(misura):
+		misurati[misura] = true
+		minuti += quanti
+		_scrivi_conto()
+
+
+## Una riga nel quaderno.
+func annota(titolo: String, valore: String) -> void:
+	appunti[titolo] = valore
+	_scrivi_conto()
+
+
+func cancella_errori() -> void:
+	cancellati = true
+	mostra_pagina(1)
+
+
+func giro_di_prova() -> void:
+	cancellati = false
+	minuti += int(Paziente.scheda_prova("strada").minuti)
+	mostra_pagina(1)
+
+
 func accendi(stato: String, a_caldo: bool) -> void:
 	_stato = stato
 	_caldo = a_caldo
@@ -220,13 +261,18 @@ func mostra_pagina(i: int) -> void:
 	if int(pagina) != i:
 		pagina = i  # torna qui dal setter
 		return
-	for k in _schede.get_child_count():
-		(_schede.get_child(k) as Button).modulate = BUONO if k == i else Color.WHITE
+	for k in _linguette.size():
+		(_linguette[k] as Button).modulate = BUONO if k == i else Color.WHITE
 	for n in _corpo.get_children():
 		_corpo.remove_child(n)
-		n.queue_free()
-	(_schede.get_child(4) as Button).disabled = not esercizio or risolto
-	[_pagina_auto, _pagina_strumento, _pagina_prove, _pagina_quaderno, _pagina_pezzi][i].call()
+		if not n in [scanner, multimetro, oscilloscopio]:  # gli strumenti restano com'erano
+			n.queue_free()
+	(_linguette[4] as Button).disabled = not esercizio or risolto
+	[_pagina_auto, _pagina_strumento, _pagina_prove, _pagina_quaderno, _pagina_pezzi, _pagina_multimetro, _pagina_oscilloscopio][i].call()
+	_scrivi_conto()
+
+
+func _scrivi_conto() -> void:
 	_conto.text = "Officina: %d minuti   |   prove fatte: %d   |   pezzi cambiati per niente: %d" % [minuti, quaderno.size(), sbagliati.size()] if esercizio else "Auto sana, per confronto   |   %d minuti" % minuti
 
 
@@ -292,61 +338,39 @@ func _pagina_strumento() -> void:
 	if not collegato:
 		collegato = true
 		minuti += COLLEGA
-	var barra := HFlowContainer.new()
-	_corpo.add_child(barra)
-	for x in [["mar", "Chiave in MAR"], ["minimo", "Motore al minimo"], ["alto", "3000 giri"]]:
-		var b := _bottone(x[1], func() -> void: accendi(x[0], _caldo))
-		b.modulate = BUONO if x[0] == _stato else Color.WHITE
-		barra.add_child(b)
-	barra.add_child(_bottone("Motore caldo" if _caldo else "Motore freddo", func() -> void: accendi(_stato, not _caldo)))
-	paziente.metti(_stato, _caldo)
-	if not paziente.strumento():
-		_riquadro().add_child(_testo("Lo strumento non si accende. Prende corrente dalla presa: pin 16 positivo, 4 e 5 masse.", 18, PIENO))
-		paziente.metti("fermo")
-		return
-	var valori := paziente.parametri()
-	var fermo: bool = _stato != "mar" and not paziente.acceso
-	paziente.metti("fermo")
-	var r := _riquadro()
-	if valori.is_empty():
-		r.add_child(_testo("La centralina motore non risponde.", 18, PIENO))
-	else:
-		if fermo:
-			r.add_child(_testo("Il motore non parte: questi sono i valori a chiave in MAR.", 14, PIENO))
-		var g := GridContainer.new()
-		g.columns = 3
-		g.add_theme_constant_override("h_separation", 24)
-		g.add_theme_constant_override("v_separation", 1)
-		r.add_child(g)
-		for t in ["Parametro", "Adesso", "Buono"]:
-			g.add_child(_cella(t, 13, TENUE))
-		for d in Paziente.dati().parametri:
-			g.add_child(_cella(d.nome, 15))
-			g.add_child(_cella(("%s %s" % [valori[d.id], d.unita]).strip_edges() if valori[d.id] != "-" else "-", 15, PIENO if valori[d.id] != "-" else TENUE))
-			g.add_child(_cella(d.buono, 13, TENUE))
-	var e := _riquadro()
-	var su := HBoxContainer.new()
-	e.add_child(su)
-	su.add_child(_bottone("Leggi gli errori", func() -> void:
-		letti = true
-		mostra_pagina(1)))
-	if letti and not _codici.is_empty() and not cancellati:
-		su.add_child(_bottone("Cancella", func() -> void:
-			cancellati = true
-			mostra_pagina(1)))
-	if letti:
-		var righe: Array = [] if cancellati else _codici.map(func(k: String) -> String: return "%s  %s" % [k, Paziente.dati().codici[k]])
-		righe += _altre
-		if cancellati:
-			righe.append("Cancellati. Se il difetto c'è ancora, tornano dopo un giro di prova: rifallo e rileggi.")
-		elif righe.is_empty():
-			righe.append("Nessun errore in memoria. Non vuol dire che l'auto è sana." if not valori.is_empty() else "Nessuna risposta.")
-		e.add_child(_testo("\n".join(righe), 15))
-	if cancellati:
-		su.add_child(_bottone("Giro di prova", func() -> void:
-			cancellati = false
-			minuti += int(Paziente.scheda_prova("strada").minuti)
-			mostra_pagina(1)))
+	if scanner == null:
+		scanner = Scanner.new(self)
+	if _nuova.get(1, false):
+		_nuova.erase(1)
+		scanner.nuovo()
+	_corpo.add_child(scanner)
+	scanner.aggiorna()
+
+
+func _pagina_multimetro() -> void:
+	if multimetro == null:
+		multimetro = Multimetro.new(self)
+	_corpo.add_child(multimetro)
+	if _nuova.get(5, false):
+		_nuova.erase(5)
+		multimetro.nuovo()
+
+
+func _pagina_oscilloscopio() -> void:
+	if oscilloscopio == null:
+		oscilloscopio = Oscilloscopio.new(self)
+	_corpo.add_child(oscilloscopio)
+	if _nuova.get(6, false):
+		_nuova.erase(6)
+		oscilloscopio.nuovo()
+
+
+## Gli strumenti tolti dalla pagina non hanno piu' un padre: vanno liberati a mano.
+func _notification(che: int) -> void:
+	if che == NOTIFICATION_PREDELETE:
+		for s: Node in [scanner, multimetro, oscilloscopio]:
+			if is_instance_valid(s) and s.get_parent() == null:
+				s.free()
 
 
 func _pagina_prove() -> void:
@@ -385,8 +409,8 @@ static func buono(d: Dictionary) -> String:
 
 
 func _pagina_quaderno() -> void:
-	if quaderno.is_empty():
-		_corpo.add_child(_testo("Ancora vuoto: qui restano i risultati delle prove.", 16, TENUE))
+	if quaderno.is_empty() and appunti.is_empty():
+		_corpo.add_child(_testo("Ancora vuoto: qui restano i risultati delle prove e quello che segni dagli strumenti.", 16, TENUE))
 		return
 	var s := ScrollContainer.new()
 	s.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -395,6 +419,10 @@ func _pagina_quaderno() -> void:
 	var v := VBoxContainer.new()
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	s.add_child(v)
+	for i: String in appunti:
+		v.add_child(_testo(i, 13, TENUE))
+		v.add_child(_testo(appunti[i], 17, PIENO))
+		v.add_child(HSeparator.new())
 	for i in quaderno:
 		var d := Paziente.scheda_prova(i)
 		v.add_child(_testo(d.nome, 13, TENUE))

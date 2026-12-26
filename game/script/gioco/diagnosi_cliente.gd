@@ -23,12 +23,15 @@ func scegli_guasto(_id := "") -> void:
 	paziente = Paziente.new(lavoro.guasto)
 	esercizio = true
 	_visita()
-	(_schede.get_child(4) as Button).text = "Ordina"
+	(_linguette[4] as Button).text = "Ordina"
 	for i in lavoro.prove:
 		quaderno[i] = paziente.prova(i)
 	collegato = lavoro.collegato
 	letti = lavoro.letti
 	sbagliati = lavoro.sbagliati.duplicate()
+	appunti = lavoro.get("appunti", {}).duplicate()  # i salvataggi vecchi non li hanno
+	for k: String in lavoro.get("misurati", []):
+		misurati[k] = true
 	minuti = lavoro.minuti
 	var nomi: Array = paziente.guasto.chiave.map(func(i: String) -> String: return Paziente.scheda_prova(i).nome)
 	passi = [
@@ -47,6 +50,8 @@ func mostra_pagina(i: int) -> void:
 
 ## Testi piu' grandi, e la pagina scorre: i pezzi elettrici sono cinquanta. Ogni pagina ricorda dov'era.
 func _da_telefono(i: int) -> void:
+	if i in [1, 5, 6]:
+		return  # gli strumenti hanno le loro misure
 	if _corpo.get_child(0) is ScrollContainer:
 		return  # gia' fatto: cambiando pagina si passa di qui due volte
 	for c: Control in _corpo.find_children("*", "Label", true, false) + _corpo.find_children("*", "Button", true, false):
@@ -81,12 +86,20 @@ func _da_telefono(i: int) -> void:
 var _scorsi := {}
 
 
+func _scrivi_conto() -> void:
+	super()
+	if lavoro and _corpo.get_child_count() > 0:
+		_segna_tutto()
+
+
 ## Il tempo speso passa sull'orologio dell'officina, e il resto finisce nel salvataggio.
 func _segna_tutto() -> void:
 	var nuovi: int = minuti - lavoro.minuti
 	lavoro.minuti = minuti
 	lavoro.prove = quaderno.keys()
 	lavoro.collegato = collegato
+	lavoro.appunti = appunti.duplicate()
+	lavoro.misurati = misurati.keys()
 	lavoro.letti = letti
 	_conto.text = "%s, ore %s   |   diagnosi: %d minuti   |   prove fatte: %d" % ["Giorno %d" % gioco.carriera.giorno, gioco.carriera.ora(), minuti, quaderno.size()]
 	if nuovi > 0:

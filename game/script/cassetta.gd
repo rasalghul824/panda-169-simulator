@@ -20,8 +20,8 @@ const DENTRO := [
 	["chiave_8", "chiave_1", "chiave_2", "chiave_3", "chiave_raccordi"],
 	["cacciavite_", "pinza_", "brugola_4", "brugola_5", "brugola_6", "brugola_7", "brugola_8", "leva_plastica", "pinzetta_fusibili", "cacciaspine", "raschietto", "dime", "centradisco", "goniometro", "estrattore_viti"],
 ]
-const APPESI := ["dinamo_340", "snodato_12", "leva", "dinamo_200", "dinamo_100", "dinamo_50", "dinamo_25", "compressore_molle", "compressore_valvole", "mazzuolo", "martello", "estrattore", "estrattore_testine", "chiave_ghiera", "avvitatore"]
-const SOPRA := [["sbloccante", "spurgo", "imbuto", "fascia_segmenti"], ["pasta", "tester", "ventosa"]]
+const APPESI := ["dinamo_340", "snodato_12", "leva", "dinamo_200", "dinamo_100", "dinamo_50", "dinamo_25", "compressore_molle", "compressore_valvole", "mazzuolo", "martello", "estrattore", "estrattore_testine", "chiave_ghiera", "avvitatore", "oscilloscopio", "scanner"]
+const SOPRA := [["sbloccante", "spurgo", "imbuto", "fascia_segmenti"], ["pasta", "ventosa", "pinza_amperometrica"], ["tester"]]
 const TERRA := {"cric": Vector3(-1.05, 0, 0.35), "cavalletti": Vector3(0.85, 0, 0.45), "gru": Vector3(1.65, 0, -0.55), "cric_cambio": Vector3(-1.25, 0, -0.45), "vaschetta": Vector3(-0.62, 0, 0.62)}
 const SGUARDI := {
 	"cassetto_0": [Vector3(-0.63, 0.40, 0), 0.92, Vector2(0.0, 0.95)], "cassetto_1": [Vector3(-0.53, 0.40, 0), 0.92, Vector2(0.0, 0.95)],
@@ -71,7 +71,7 @@ func monta(_usato: bool) -> void:
 	pannello.position = Vector3(0, 0.86, -0.36)
 	banco.add_child(pannello)
 	var tutti := Serraggio.attrezzi().keys().filter(func(k: String) -> bool: return k != "mani")
-	var messi := {}
+	var messi := {"pinza_amperometrica": true}  # sta sopra il carrello, non fra le pinze
 	for i in DENTRO.size():
 		var c := Node3D.new()
 		var vuoto: MeshInstance3D = prendi.call("carrello_cassetto_%d" % i)

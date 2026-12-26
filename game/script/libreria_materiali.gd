@@ -158,6 +158,9 @@ const ATTREZZI := {
 	"blu": ["plastica", {"tinta": Color(0.03, 0.14, 0.44), "rilievo": 0.4, "ruvido_min": 0.22, "ruvido_max": 0.42}, {"tinta": Color(0.04, 0.13, 0.36), "rilievo": 0.6, "ruvido_min": 0.24, "ruvido_max": 0.55, "grasso": 0.24, "sporco_angoli": 0.6, "polvere": 0.12}],
 	"giallo": ["plastica", {"tinta": Color(0.88, 0.58, 0.035), "rilievo": 0.4, "ruvido_min": 0.25, "ruvido_max": 0.45}, {"tinta": Color(0.74, 0.50, 0.06), "rilievo": 0.6, "ruvido_min": 0.26, "ruvido_max": 0.58, "grasso": 0.24, "sporco_angoli": 0.65, "polvere": 0.15}],
 	"gomma": ["gomma", {"passo_mm": 40.0}, {"passo_mm": 40.0, "ruvido_min": 0.30, "ruvido_max": 0.75, "grasso": 0.20, "polvere": 0.20, "sporco_angoli": 0.6}],
+	"arancio": ["gomma", {"tinta": Color(3.6, 0.95, 0.10), "passo_mm": 34.0, "ruvido_min": 0.45, "ruvido_max": 0.80}, {"tinta": Color(3.1, 0.86, 0.12), "passo_mm": 34.0, "ruvido_min": 0.38, "ruvido_max": 0.78, "grasso": 0.16, "sporco_angoli": 0.6, "polvere": 0.10}],
+	"grigio": ["plastica", {"tinta": Color(0.30, 0.31, 0.33), "rilievo": 0.5}, {"tinta": Color(0.27, 0.275, 0.285), "rilievo": 0.6, "grasso": 0.12, "sporco_angoli": 0.6, "polvere": 0.12}],
+	"schermo": ["plastica", {"tinta": Color(0.008, 0.010, 0.013), "rilievo": 0.05, "ruvido_min": 0.03, "ruvido_max": 0.08, "smusso": 0.0}, {"tinta": Color(0.010, 0.012, 0.015), "rilievo": 0.08, "ruvido_min": 0.05, "ruvido_max": 0.16, "smusso": 0.0}],
 	"bianco": ["smalto_chiaro", {}, {"tinta": Color(0.76, 0.75, 0.69), "polvere": 0.15, "sporco_angoli": 0.5}],
 	"legno": ["legno", {}, {"tinta": Color(0.70, 0.60, 0.50), "ruvido_min": 0.24, "ruvido_max": 0.55, "grasso": 0.26, "polvere": 0.12}],
 	"ottone": ["ottone", {}, {"tinta": Color(0.70, 0.55, 0.30), "sporco_angoli": 0.5}],
@@ -169,7 +172,9 @@ const ATTREZZI_DIVERSI := {
 	"carrello nero": ["vernice", SATINATA, {"ruvido_min": 0.32, "ruvido_max": 0.70, "polvere": 0.22, "sporco_angoli": 0.6, "macchia_mm": 110.0}], "pannello_forato nero": ["vernice", SATINATA, {"ruvido_min": 0.32, "ruvido_max": 0.70, "polvere": 0.22}],
 	"pannello_forato acciaio": ["fondo_grigio", {"tinta": Color(0.40, 0.41, 0.42), "uniforme": 0.8, "smusso": 0.0}, {"tinta": Color(0.36, 0.365, 0.37), "uniforme": 0.5, "smusso": 0.0, "macchia_mm": 160.0, "chiazza_mm": 700.0, "polvere": 0.25}],
 	"cric nero": ["vernice", SATINATA, V_VERNICE], "gru nero": ["vernice", SATINATA, V_VERNICE],
-	"avvitatore nero": NERA, "centradisco nero": NERA, "tester nero": NERA, "vaschetta nero": ["plastica", {"smusso": 0.0, "ruvido_min": 0.35, "ruvido_max": 0.65}, {"smusso": 0.0, "ruvido_min": 0.30, "ruvido_max": 0.70, "grasso": 0.42, "polvere": 0.20}], "goniometro nero": NERA, "dinamo nero": NERA, "cacciaspine nero": BRUNITO,
+	"avvitatore nero": NERA, "centradisco nero": NERA, "tester nero": NERA, "multimetro nero": NERA, "oscilloscopio nero": NERA, "scanner nero": NERA, "pinza_amperometrica nero": NERA,
+	"oscilloscopio blu": ["gomma", {"tinta": Color(0.14, 0.62, 2.1), "passo_mm": 34.0}, {"tinta": Color(0.15, 0.56, 1.8), "passo_mm": 34.0, "ruvido_max": 0.78, "grasso": 0.14, "sporco_angoli": 0.6, "polvere": 0.10}], "scanner rosso": ["gomma", {"tinta": Color(2.7, 0.14, 0.09), "passo_mm": 34.0}, {"tinta": Color(2.3, 0.16, 0.10), "passo_mm": 34.0, "ruvido_max": 0.78, "grasso": 0.14, "sporco_angoli": 0.6, "polvere": 0.10}],
+	 "vaschetta nero": ["plastica", {"smusso": 0.0, "ruvido_min": 0.35, "ruvido_max": 0.65}, {"smusso": 0.0, "ruvido_min": 0.30, "ruvido_max": 0.70, "grasso": 0.42, "polvere": 0.20}], "goniometro nero": NERA, "dinamo nero": NERA, "cacciaspine nero": BRUNITO,
 }
 
 ## id -> materiale del GLB -> [base, ritocchi da nuovo, ritocchi da usato, {variante: altri ritocchi}]

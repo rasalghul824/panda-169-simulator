@@ -59,7 +59,11 @@ func _init(id_guasto := "") -> void:
 		tutti[r[2]] = true
 	tutti.erase("0")
 	_nodi = tutti.keys()
-	_nodi.sort()
+	var fili := {}
+	for r in rami:
+		for n in [r[1], r[2]]:
+			fili[n] = fili.get(n, 0) + 1
+	_nodi.sort_custom(func(a: String, b: String) -> bool: return fili[a] < fili[b] if fili[a] != fili[b] else a < b)
 	for i in _nodi.size():
 		_indice[_nodi[i]] = i
 	calcola()
@@ -88,6 +92,8 @@ func _resistenza(i: String) -> float:
 		"filo":
 			return d.r
 		"carico":
+			if d.has("ohm_riposo") and comandi.chiave == 0:  # a chiave tolta le centraline dormono
+				return d.ohm_riposo
 			return d.ohm if d.has("ohm") else 144.0 / d.watt
 		"fusibile":
 			return 0.05 / d.ampere
@@ -117,28 +123,7 @@ func _risolvi() -> void:
 			g[a][n] += q[2] * s
 			if q[1] != "0":
 				g[a][_indice[q[1]]] -= y
-	# Eliminazione di Gauss: la matrice ha la diagonale dominante, non serve scambiare righe. Quasi tutti gli zeri si saltano.
-	for k in n:
-		var pk: PackedFloat64Array = g[k]
-		var usati := []
-		for c in range(k + 1, n + 1):
-			if pk[c] != 0.0:
-				usati.append(c)
-		for i in range(k + 1, n):
-			var ri: PackedFloat64Array = g[i]
-			if ri[k] != 0.0:
-				var m := ri[k] / pk[k]
-				for c in usati:
-					ri[c] -= m * pk[c]
-				g[i] = ri
-	var x := PackedFloat64Array()
-	x.resize(n)
-	for k in range(n - 1, -1, -1):
-		var somma: float = g[k][n]
-		for c in range(k + 1, n):
-			if g[k][c] != 0.0:
-				somma -= g[k][c] * x[c]
-		x[k] = somma / g[k][k]
+	var x := _gauss(g)
 	volt = {"0": 0.0}
 	for i in n:
 		volt[_nodi[i]] = x[i]
@@ -146,6 +131,72 @@ func _risolvi() -> void:
 	for r in rami:
 		var o := _resistenza(r[0])
 		ampere[r[0]] = (volt[r[1]] - volt[r[2]] + _spinta(r[0])) / o if o < APERTO else 0.0
+
+
+## Sistema lineare: ogni riga ha i coefficienti e, in fondo, il termine noto.
+static func _gauss(g: Array) -> PackedFloat64Array:
+	var n := g.size()
+	# Eliminazione di Gauss: la diagonale domina, non serve scambiare righe. Se una riga ha un numero in una colonna, anche la simmetrica ce l'ha:
+	# si guardano solo quelle. I nodi con pochi fili vengono prima (vedi _init), cosi' la matrice resta quasi vuota.
+	var colonne := []
+	for k in n:
+		var pk: PackedFloat64Array = g[k]
+		var usati := PackedInt32Array()
+		for c in range(k + 1, n):
+			if pk[c] != 0.0:
+				usati.append(c)
+		colonne.append(usati)
+		var perno := pk[k]
+		var noto := pk[n]
+		for i in usati:
+			var ri: PackedFloat64Array = g[i]
+			g[i] = null  # senza un secondo proprietario la riga non viene copiata a ogni scrittura
+			var m := ri[k] / perno
+			for c in usati:
+				ri[c] -= m * pk[c]
+			ri[n] -= m * noto
+			g[i] = ri
+	var x := PackedFloat64Array()
+	x.resize(n)
+	for k in range(n - 1, -1, -1):
+		var pk: PackedFloat64Array = g[k]
+		var somma := pk[n]
+		for c: int in colonne[k]:
+			somma -= pk[c] * x[c]
+		x[k] = somma / pk[k]
+	return x
+
+
+## Ohm tra due punti a batteria staccata: comandi elettronici e rele' sono aperti, le altre strade in parallelo contano, come nella realta'.
+## `veri` corregge gli elementi che il circuito tratta con un valore medio. INF = interrotto. Solo per il multimetro: tests/circuito.py non l'ha.
+func ohm(a: String, b: String, veri := {}) -> float:
+	if a == b:
+		return 0.0
+	var n := _nodi.size()
+	var g := []
+	for i in n:
+		var riga := PackedFloat64Array()
+		riga.resize(n + 1)
+		riga[i] = PERDITA * 0.01
+		g.append(riga)
+	for r in rami:
+		var d: Dictionary = e[r[0]]
+		var o := APERTO
+		if d.tipo in ["filo", "interruttore", "fusibile", "carico"] and d.get("r", 0.0) < APERTO:
+			o = _resistenza(r[0])
+			if d.tipo == "carico" and o < APERTO:
+				o = veri.get(r[0], d.ohm if d.has("ohm") else 144.0 / d.watt * (veri.get("lampada", 1.0) if d.get("lampada", false) else 1.0))
+		for q in [[r[1], r[2]], [r[2], r[1]]]:
+			if q[0] != "0":
+				g[_indice[q[0]]][_indice[q[0]]] += 1.0 / o
+				if q[1] != "0":
+					g[_indice[q[0]]][_indice[q[1]]] -= 1.0 / o
+	for q in [[a, 1.0], [b, -1.0]]:
+		if q[0] != "0":
+			g[_indice[q[0]]][n] += q[1]
+	var x := _gauss(g)
+	var o := absf((x[_indice[a]] if a != "0" else 0.0) - (x[_indice[b]] if b != "0" else 0.0))
+	return o if o < 4e7 else INF
 
 
 func _comandato(d: Dictionary) -> bool:

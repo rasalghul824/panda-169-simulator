@@ -1,6 +1,6 @@
 # Diagnosi completa
 
-Vista **Insieme > Diagnosi**. Un'auto intera con un difetto: il cliente racconta, tu scegli le prove, leggi lo strumento e sostituisci il pezzo. 124 guasti, 70 prove, 135 pezzi tra cui scegliere.
+Vista **Insieme > Diagnosi**. Un'auto intera con un difetto: il cliente racconta, tu scegli le prove, leggi lo strumento e sostituisci il pezzo. 158 guasti, 91 prove, 163 pezzi tra cui scegliere.
 
 ![Il cliente](../img/diagnosi_auto.png)
 ![Lo strumento](../img/diagnosi_strumento.png)
@@ -9,11 +9,12 @@ Vista **Insieme > Diagnosi**. Un'auto intera con un difetto: il cliente racconta
 ![Trovato](../img/diagnosi_trovato.png)
 
 - **Auto**: sintomo e spie. "Allenati su" limita i guasti a un gruppo.
-- **Strumento**: 13 valori con accanto quello buono, a chiave in MAR, al minimo, a 3000 giri, a caldo e a freddo; errori da leggere e cancellare (tornano dopo un giro di prova).
+- **Scanner, Multimetro, Oscilloscopio**: vedi `docs/STRUMENTI.md`.
+- **Valori dello scanner**: 13 valori con accanto quello buono, a chiave in MAR, al minimo, a 3000 giri, a caldo e a freddo; errori da leggere e cancellare (tornano dopo un giro di prova).
 - **Prove**: come si fa, risultato, valore buono. Il giudizio resta a chi gioca. Ogni prova costa minuti, una volta sola.
 - **Quaderno**: tutti i risultati raccolti.
 - **Sostituisci**: un pezzo sbagliato si conta, e il difetto resta. Quello giusto apre la spiegazione e il pezzo rovinato in 3D.
-- "Tutto funziona" e' un'auto sana con un giro guidato di 9 passi.
+- "Tutto funziona" e' un'auto sana con un giro guidato di 11 passi.
 
 ## Come e' fatta
 
@@ -23,7 +24,7 @@ Vista **Insieme > Diagnosi**. Un'auto intera con un difetto: il cliente racconta
 - `DiagnosiAuto` (diagnosi_auto.gd) disegna le pagine. `Diagnosi` (diagnosi.gd) e' un'altra cosa: le regole d'usura dei pezzi misurati.
 - `game/test/attesi_diagnosi.json`: tutti i risultati calcolati da Python, il gioco li confronta. Cambiando dati o conti cancellarlo e rilanciare `pytest tests/test_diagnosi.py`.
 - I test controllano che nessun guasto sia uguale a un altro, e che prove chiave, strumento e spie bastino a distinguere il pezzo.
-- Prove veloci: `pytest tests/test_diagnosi.py` (un minuto) e `solo_diagnosi.gd` (due minuti).
+- Prove veloci: `pytest tests/test_diagnosi.py` (un minuto) e `solo_diagnosi.gd` (tre minuti).
 - Foto: `--guasto=bobina --prova=scintilla --motore=minimo --cambia=candela --pagina=3`.
 
 ## Presa di diagnosi

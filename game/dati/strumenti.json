@@ -1,0 +1,636 @@
+{
+ "nota": "Strumenti elettronici della Diagnosi: punti da misurare e misure degli apparecchi. Segnali in game/script/strumenti/segnali.gd. Guida: docs/STRUMENTI.md.",
+ "fonti": {
+  "iniezione": "http://4cardata.info/elearn/169/2/2009000/2000901/2001390/2753459",
+  "abs_attivo": "https://www.auto-doc.it/febi-bilstein/14360011"
+ },
+ "minuti": {
+  "nota": "Stimati.",
+  "oscilloscopio": 4,
+  "multimetro": 1,
+  "attuatore": 2
+ },
+ "ohm_veri": {
+  "nota": "Quello che legge davvero l'ohmmetro, dove il circuito usa un valore medio: la bobina lavora a impulsi, le lampade fredde hanno un decimo dell'ohm che hanno accese (stimato).",
+  "A30": 0.57,
+  "N70": 3.6,
+  "A20m": 0.02,
+  "N40": 1.2,
+  "lampada": 0.1
+ },
+ "codici": {
+  "P0105": "Confronta il valore a motore fermo con la pressione dell'aria: circa 1013 mbar. Se è sbagliato già lì, sensore o fili. Oscilloscopio: «Pressione nel collettore».",
+  "P0115": "Confronta la temperatura letta con quella vera. -20 °C = filo interrotto. Poi gli ohm del sensore a spina staccata.",
+  "P0120": "Oscilloscopio sulla farfalla e «Muovi il gas»: cerca i denti verso il basso. Il multimetro spesso non li vede.",
+  "P0130": "Sonda piatta: guarda prima se il riscaldatore riceve corrente, poi il segnale con l'oscilloscopio.",
+  "P0133": "La sonda è lenta. Confronta i fronti con un'auto sana, tasto BUONA.",
+  "P0135": "Prima il fusibile F11, che alimenta anche l'altra sonda e i vapori. Poi gli ohm del riscaldatore.",
+  "P0141": "Come P0135. Tutti e due insieme: quasi certamente F11.",
+  "P0171": "Magra: o entra aria in più, o arriva poca benzina. Se peggiora al minimo cerca aria falsa, se peggiora coi giri misura la pressione della benzina.",
+  "P0172": "Ricca: vapori sempre aperti, iniettore che gocciola, pressione del collettore o temperatura lette male.",
+  "P0201": "Circuito dell'iniettore 1. Ohm a spina staccata, poi oscilloscopio: senza picco in chiusura la bobina è interrotta.",
+  "P0202": "Circuito dell'iniettore 2. Ohm a spina staccata, poi oscilloscopio.",
+  "P0203": "Circuito dell'iniettore 3. Ohm a spina staccata, poi oscilloscopio.",
+  "P0204": "Circuito dell'iniettore 4. Ohm a spina staccata, poi oscilloscopio.",
+  "P0300": "Mancano colpi su più cilindri: cerca una cosa comune. Una coppia 1-4 o 2-3 fa pensare alla bobina, tutti a candele o benzina.",
+  "P0301": "Un cilindro solo. Scintilla, iniettore, compressione, in quest'ordine: dalla prova più svelta alla più lunga.",
+  "P0302": "Un cilindro solo. Scintilla, iniettore, compressione, in quest'ordine.",
+  "P0303": "Un cilindro solo. Scintilla, iniettore, compressione, in quest'ordine.",
+  "P0304": "Un cilindro solo. Scintilla, iniettore, compressione, in quest'ordine.",
+  "P0325": "Sensore di detonazione: ohm a spina staccata e coppia della sua vite, che conta davvero.",
+  "P0335": "Nessun giro letto, o a tratti. Gli ohm possono essere buoni e il segnale debole: guardalo in avviamento con l'oscilloscopio.",
+  "P0340": "Sensore di fase: alimentazione, poi l'onda quadra insieme al sensore di giri.",
+  "P0420": "Prima escludi mancate accensioni e perdite di scarico. Poi confronta le due sonde sull'oscilloscopio: a valle deve stare ferma.",
+  "P0443": "Fusibile F11, poi ohm della valvola dei vapori.",
+  "P0505": "Comanda l'attuatore dallo scanner. Se gli impulsi arrivano e i giri non cambiano, è lui o la sua sede sporca.",
+  "P0560": "Tensione fuori posto: batteria, morsetti, alternatore. Misura a riposo, in avviamento e a motore acceso."
+ },
+ "apparecchi": {
+  "nota": "Misure in mm dal centro del corpo, x a destra e y in alto. Le leggono blender/strumenti.py e game/script/strumenti/.",
+  "multimetro": {
+   "nodo": "multimetro",
+   "largo": 92,
+   "alto": 190,
+   "schermo": [
+    -34,
+    34,
+    38,
+    80
+   ],
+   "manopola": [
+    0,
+    -22,
+    25
+   ],
+   "giro": {
+    "V": -60,
+    "V~": -30,
+    "Hz": 0,
+    "ohm": 30,
+    "bip": 60,
+    "A": 90,
+    "OFF": -90
+   },
+   "scritte": {
+    "V": "V⎓",
+    "V~": "V~",
+    "Hz": "Hz",
+    "ohm": "Ω",
+    "bip": "•))",
+    "A": "10A",
+    "OFF": "OFF"
+   },
+   "tasti": {
+    "hold": [
+     -25,
+     24,
+     16,
+     9,
+     "HOLD"
+    ],
+    "minmax": [
+     0,
+     24,
+     18,
+     9,
+     "MIN MAX"
+    ],
+    "luce": [
+     25,
+     24,
+     16,
+     9,
+     "☼"
+    ]
+   },
+   "boccole": [
+    [
+     -27,
+     -76
+    ],
+    [
+     0,
+     -76
+    ],
+    [
+     27,
+     -76
+    ]
+   ],
+   "nomi_boccole": [
+    "10A",
+    "COM",
+    "VΩ"
+   ]
+  },
+  "oscilloscopio": {
+   "nodo": "oscilloscopio",
+   "largo": 330,
+   "alto": 206,
+   "schermo": [
+    -152,
+    92,
+    -88,
+    88
+   ],
+   "tasti": {
+    "ch1": [
+     112,
+     72,
+     22,
+     15,
+     "CH 1"
+    ],
+    "ch2": [
+     142,
+     72,
+     22,
+     15,
+     "CH 2"
+    ],
+    "v_piu": [
+     112,
+     46,
+     22,
+     15,
+     "V +"
+    ],
+    "v_meno": [
+     142,
+     46,
+     22,
+     15,
+     "V -"
+    ],
+    "t_piu": [
+     112,
+     22,
+     22,
+     15,
+     "ms +"
+    ],
+    "t_meno": [
+     142,
+     22,
+     22,
+     15,
+     "ms -"
+    ],
+    "su": [
+     112,
+     -2,
+     22,
+     15,
+     "▲"
+    ],
+    "giu": [
+     142,
+     -2,
+     22,
+     15,
+     "▼"
+    ],
+    "auto": [
+     112,
+     -28,
+     22,
+     15,
+     "AUTO"
+    ],
+    "buona": [
+     142,
+     -28,
+     22,
+     15,
+     "BUONA"
+    ],
+    "cursori": [
+     112,
+     -54,
+     22,
+     15,
+     "CURS."
+    ],
+    "foto": [
+     142,
+     -54,
+     22,
+     15,
+     "FOTO"
+    ],
+    "ferma": [
+     127,
+     -82,
+     52,
+     18,
+     "FERMA"
+    ]
+   }
+  },
+  "scanner": {
+   "nodo": "scanner",
+   "largo": 300,
+   "alto": 196,
+   "schermo": [
+    -124,
+    124,
+    -80,
+    80
+   ],
+   "tasti": {
+    "casa": [
+     137,
+     30,
+     14,
+     18,
+     "⌂"
+    ],
+    "indietro": [
+     137,
+     0,
+     14,
+     18,
+     "◀"
+    ],
+    "foto": [
+     137,
+     -30,
+     14,
+     18,
+     "●"
+    ]
+   }
+  }
+ },
+ "punti": [
+  {
+   "id": "giri",
+   "nome": "Sensore di giri",
+   "gruppo": "Rotazione",
+   "dove": "Spina del sensore vicino alla puleggia, due fili. Sonda su uno, massa sull'altro.",
+   "unita": "V",
+   "vdiv": 5,
+   "tdiv": 10,
+   "cerca": "Un'onda per ogni dente. Dopo 58 denti ne mancano due: è il segno con cui la centralina sa dove sono i pistoni. L'altezza cresce coi giri.",
+   "buono": "Denti tutti alti uguali, un buco solo per giro. In avviamento almeno 1 volt.",
+   "stato": "Ruota da 60 denti meno 2, 1134-1386 ohm: manuale Fiat. Altezza stimata.",
+   "ohm": 1260,
+   "ac": true,
+   "soglia": 1.5
+  },
+  {
+   "id": "fase",
+   "nome": "Sensore di fase",
+   "gruppo": "Rotazione",
+   "dove": "Spina del sensore sulla testata, lato distribuzione. Filo centrale.",
+   "unita": "V",
+   "vdiv": 2,
+   "tdiv": 50,
+   "cerca": "Onda quadra: quattro riscontri sulla puleggia della camma, un ciclo intero ogni due giri di motore. Mettila insieme al sensore di giri: se la cinghia salta un dente, le due tracce si spostano tra loro.",
+   "buono": "Quattro impulsi ogni due giri, sempre nello stesso posto rispetto al buco dei denti.",
+   "stato": "Effetto Hall e quattro riscontri: manuale Fiat. Larghezza degli impulsi e 5 volt stimati.",
+   "soglia": 2.5
+  },
+  {
+   "id": "bobina14",
+   "nome": "Bobina 1-4, primario",
+   "gruppo": "Accensione",
+   "dove": "Spina della bobina, filo comandato dalla centralina. SOLO con sonda attenuata: sono centinaia di volt.",
+   "unita": "V",
+   "vdiv": 50,
+   "tdiv": 2,
+   "cerca": "La centralina tira a massa e la bobina si carica. Quando lascia, picco altissimo, poi un gradino: è la scintilla che brucia. Alla fine qualche ondina.",
+   "buono": "Picco sui 300 volt, scintilla di 1-1,5 ms. Le due bobine uguali.",
+   "stato": "Primario 0,52-0,62 ohm e scintilla persa 1-4 e 2-3: manuale Fiat. Volt e tempi stimati.",
+   "ohm": 0.57,
+   "soglia": 30
+  },
+  {
+   "id": "bobina23",
+   "nome": "Bobina 2-3, primario",
+   "gruppo": "Accensione",
+   "dove": "Come la 1-4, sull'altro comando.",
+   "unita": "V",
+   "vdiv": 50,
+   "tdiv": 2,
+   "cerca": "Confronta con la 1-4. Una coppia intera muta: bobina. Picco diverso: candele o cavi di quella coppia.",
+   "buono": "Uguale alla 1-4.",
+   "stato": "Come la 1-4.",
+   "ohm": 0.57,
+   "soglia": 30
+  },
+  {
+   "id": "carica14",
+   "nome": "Corrente nella bobina 1-4",
+   "gruppo": "Accensione",
+   "dove": "Pinza per piccole correnti attorno al filo positivo della bobina.",
+   "unita": "A",
+   "vdiv": 2,
+   "tdiv": 2,
+   "cerca": "Una rampa che sale curva: è il campo magnetico che si forma. Se sale di colpo, diritta, la bobina è in corto.",
+   "buono": "Rampa curva fino a 6-9 A, poi zero netto.",
+   "stato": "Stimato dal primario del manuale Fiat.",
+   "soglia": 3
+  },
+  {
+   "id": "detonazione",
+   "nome": "Sensore di detonazione",
+   "gruppo": "Accensione",
+   "dove": "Spina del sensore sul basamento, due fili.",
+   "unita": "mV",
+   "vdiv": 50,
+   "tdiv": 5,
+   "cerca": "È un microfono avvitato al motore: un ronzio breve a ogni scoppio.",
+   "buono": "Ronzii brevi e regolari, più forti coi giri.",
+   "stato": "Piezoelettrico, 532-588 ohm: manuale Fiat. Altezza stimata.",
+   "ohm": 560,
+   "ac": true,
+   "soglia": 15
+  },
+  {
+   "id": "iniettore1",
+   "nome": "Iniettore 1",
+   "gruppo": "Iniezione",
+   "dove": "Spina dell'iniettore 1, filo comandato dalla centralina.",
+   "unita": "V",
+   "vdiv": 10,
+   "tdiv": 2,
+   "cerca": "14 volt a riposo, zero mentre è aperto: la durata dello zero è il tempo di iniezione. Alla chiusura picco verso l'alto, con una piccola gobba: è lo spillo che torna in sede.",
+   "buono": "Tempo uguale sui quattro, picco oltre 50 volt.",
+   "stato": "Uno per volta, ordine 1-3-4-2, 13,8-15,2 ohm: manuale Fiat. Picco stimato.",
+   "ohm": 14.5,
+   "soglia": 7,
+   "discesa": true
+  },
+  {
+   "id": "iniettore2",
+   "nome": "Iniettore 2",
+   "gruppo": "Iniezione",
+   "dove": "Spina dell'iniettore 2, filo comandato dalla centralina.",
+   "unita": "V",
+   "vdiv": 10,
+   "tdiv": 2,
+   "cerca": "14 volt a riposo, zero mentre è aperto: la durata dello zero è il tempo di iniezione. Alla chiusura picco verso l'alto, con una piccola gobba: è lo spillo che torna in sede.",
+   "buono": "Tempo uguale sui quattro, picco oltre 50 volt.",
+   "stato": "Uno per volta, ordine 1-3-4-2, 13,8-15,2 ohm: manuale Fiat. Picco stimato.",
+   "ohm": 14.5,
+   "soglia": 7,
+   "discesa": true
+  },
+  {
+   "id": "iniettore3",
+   "nome": "Iniettore 3",
+   "gruppo": "Iniezione",
+   "dove": "Spina dell'iniettore 3, filo comandato dalla centralina.",
+   "unita": "V",
+   "vdiv": 10,
+   "tdiv": 2,
+   "cerca": "14 volt a riposo, zero mentre è aperto: la durata dello zero è il tempo di iniezione. Alla chiusura picco verso l'alto, con una piccola gobba: è lo spillo che torna in sede.",
+   "buono": "Tempo uguale sui quattro, picco oltre 50 volt.",
+   "stato": "Uno per volta, ordine 1-3-4-2, 13,8-15,2 ohm: manuale Fiat. Picco stimato.",
+   "ohm": 14.5,
+   "soglia": 7,
+   "discesa": true
+  },
+  {
+   "id": "iniettore4",
+   "nome": "Iniettore 4",
+   "gruppo": "Iniezione",
+   "dove": "Spina dell'iniettore 4, filo comandato dalla centralina.",
+   "unita": "V",
+   "vdiv": 10,
+   "tdiv": 2,
+   "cerca": "14 volt a riposo, zero mentre è aperto: la durata dello zero è il tempo di iniezione. Alla chiusura picco verso l'alto, con una piccola gobba: è lo spillo che torna in sede.",
+   "buono": "Tempo uguale sui quattro, picco oltre 50 volt.",
+   "stato": "Uno per volta, ordine 1-3-4-2, 13,8-15,2 ohm: manuale Fiat. Picco stimato.",
+   "ohm": 14.5,
+   "soglia": 7,
+   "discesa": true
+  },
+  {
+   "id": "pompa",
+   "nome": "Corrente della pompa benzina",
+   "gruppo": "Iniezione",
+   "dove": "Pinza sul filo del fusibile F22.",
+   "unita": "A",
+   "vdiv": 2,
+   "tdiv": 1,
+   "cerca": "Una gobba per ogni lamella del collettore elettrico. Se una è più bassa delle altre, e torna a ogni giro, quella lamella è consumata.",
+   "buono": "Gobbe tutte uguali.",
+   "stato": "Corrente dallo schema del gioco, gobbe stimate.",
+   "soglia": 6
+  },
+  {
+   "id": "vapori",
+   "nome": "Valvola dei vapori",
+   "gruppo": "Iniezione",
+   "dove": "Spina dell'elettrovalvola, filo comandato.",
+   "unita": "V",
+   "vdiv": 5,
+   "tdiv": 50,
+   "cerca": "La centralina la apre a colpetti: più dura lo zero, più vapori passano.",
+   "buono": "Onda quadra pulita tra zero e 14 volt, a motore caldo.",
+   "stato": "Frequenza stimata.",
+   "soglia": 7
+  },
+  {
+   "id": "sonda_monte",
+   "nome": "Sonda lambda a monte",
+   "gruppo": "Aria e gas",
+   "dove": "Spina della sonda prima del catalizzatore, filo del segnale. Motore caldo.",
+   "unita": "V",
+   "vdiv": 0.2,
+   "tdiv": 500,
+   "cerca": "Salta tra 0,1 (magra) e 0,8 (ricca): è la centralina che toglie e aggiunge benzina. Guarda quanto sono ripidi i salti.",
+   "buono": "Salti ripidi, circa uno al secondo al minimo, di più a 3000 giri.",
+   "stato": "Valori usuali delle sonde allo zirconio.",
+   "soglia": 0.45
+  },
+  {
+   "id": "sonda_valle",
+   "nome": "Sonda lambda a valle",
+   "gruppo": "Aria e gas",
+   "dove": "Spina della sonda dopo il catalizzatore.",
+   "unita": "V",
+   "vdiv": 0.2,
+   "tdiv": 500,
+   "cerca": "Deve essere pigra. Se copia quella a monte, il catalizzatore non lavora più.",
+   "buono": "Quasi ferma verso 0,65 volt.",
+   "stato": "Valori usuali.",
+   "soglia": 0.45
+  },
+  {
+   "id": "map",
+   "nome": "Pressione nel collettore",
+   "gruppo": "Aria e gas",
+   "dove": "Sensore sul collettore di aspirazione, filo del segnale.",
+   "unita": "V",
+   "vdiv": 1,
+   "tdiv": 50,
+   "cerca": "Una piccola gobba per ogni cilindro che aspira. Una diversa dalle altre: quel cilindro non aspira come gli altri.",
+   "buono": "4,6 volt a motore fermo, 1,5-1,9 al minimo, gobbe uguali.",
+   "stato": "Alimentato a 5 volt: manuale Fiat. Scala in volt stimata.",
+   "soglia": 1.6
+  },
+  {
+   "id": "farfalla",
+   "nome": "Posizione della farfalla",
+   "gruppo": "Aria e gas",
+   "dove": "Sensore sul corpo farfallato, filo del segnale. Quadro acceso.",
+   "unita": "V",
+   "vdiv": 1,
+   "tdiv": 500,
+   "cerca": "Premi «Muovi il gas»: la linea deve salire e scendere liscia. Un dente verso il basso è un punto consumato della pista: un tester non fa in tempo a vederlo.",
+   "buono": "Da 0,5 a 4,5 volt, senza buchi.",
+   "stato": "5 volt e 1200 ohm: manuale Fiat. Estremi stimati.",
+   "ohm": 1200,
+   "soglia": 2
+  },
+  {
+   "id": "minimo",
+   "nome": "Attuatore del minimo",
+   "gruppo": "Aria e gas",
+   "dove": "Uno dei quattro fili del motorino passo-passo.",
+   "unita": "V",
+   "vdiv": 5,
+   "tdiv": 20,
+   "cerca": "Un treno di impulsi ogni volta che la centralina sposta lo spillo. Se gli impulsi arrivano e i giri non cambiano, la centralina è innocente: è bloccato lui.",
+   "buono": "Qualche impulso ogni tanto a motore regolare.",
+   "stato": "Due avvolgimenti, passo-passo: manuale Fiat. Impulsi stimati.",
+   "soglia": 6
+  },
+  {
+   "id": "can_h",
+   "nome": "Rete CAN, filo alto",
+   "gruppo": "Reti e ruote",
+   "dove": "Spina della centralina motore, fili intrecciati. Massa sulla batteria.",
+   "unita": "V",
+   "vdiv": 0.5,
+   "tdiv": 0.05,
+   "cerca": "A riposo 2,5 volt, quando parla sale a 3,5. Il filo basso fa lo specchio esatto. Stringi il tempo fino a vedere i singoli bit.",
+   "buono": "I due fili a specchio, fronti netti.",
+   "stato": "Volt dalla norma. 500 kbit/s da confermare.",
+   "soglia": 3
+  },
+  {
+   "id": "can_l",
+   "nome": "Rete CAN, filo basso",
+   "gruppo": "Reti e ruote",
+   "dove": "L'altro filo della coppia.",
+   "unita": "V",
+   "vdiv": 0.5,
+   "tdiv": 0.05,
+   "cerca": "A riposo 2,5 volt, quando parla scende a 1,5.",
+   "buono": "Specchio del filo alto.",
+   "stato": "Come sopra.",
+   "soglia": 2,
+   "discesa": true
+  },
+  {
+   "id": "linea_k",
+   "nome": "Presa di diagnosi, pin 7",
+   "gruppo": "Reti e ruote",
+   "dove": "Presa sotto la plancia: pin 7, massa al 4.",
+   "unita": "V",
+   "vdiv": 5,
+   "tdiv": 2,
+   "cerca": "12 volt a riposo. Quando lo scanner fa una domanda scende a zero a colpi, poi risponde la centralina.",
+   "buono": "Fronti netti tra 0 e 12 volt.",
+   "stato": "Pin 7 motore: manuale Fiat. Velocità stimata.",
+   "soglia": 6,
+   "discesa": true
+  },
+  {
+   "id": "abs_ad",
+   "nome": "Ruota davanti destra",
+   "gruppo": "Reti e ruote",
+   "dove": "Spina del sensore ABS. Quadro acceso, ruota alzata: la giri a mano.",
+   "unita": "V",
+   "vdiv": 0.5,
+   "tdiv": 20,
+   "cerca": "Sensore attivo: non fa volt da solo, cambia la corrente. Due livelli netti, alti uguali a ogni velocità. In ohm NON si misura.",
+   "buono": "Onda quadra regolare tra 0,75 e 1,5 volt, senza buchi.",
+   "stato": "Sensore attivo a due fili: cataloghi ricambi. Volt stimati.",
+   "soglia": 1.1
+  },
+  {
+   "id": "abs_as",
+   "nome": "Ruota davanti sinistra",
+   "gruppo": "Reti e ruote",
+   "dove": "Spina del sensore ABS. Quadro acceso, ruota alzata: la giri a mano.",
+   "unita": "V",
+   "vdiv": 0.5,
+   "tdiv": 20,
+   "cerca": "Sensore attivo: non fa volt da solo, cambia la corrente. Due livelli netti, alti uguali a ogni velocità. In ohm NON si misura.",
+   "buono": "Onda quadra regolare tra 0,75 e 1,5 volt, senza buchi.",
+   "stato": "Sensore attivo a due fili: cataloghi ricambi. Volt stimati.",
+   "soglia": 1.1
+  },
+  {
+   "id": "abs_pd",
+   "nome": "Ruota dietro destra",
+   "gruppo": "Reti e ruote",
+   "dove": "Spina del sensore ABS. Quadro acceso, ruota alzata: la giri a mano.",
+   "unita": "V",
+   "vdiv": 0.5,
+   "tdiv": 20,
+   "cerca": "Sensore attivo: non fa volt da solo, cambia la corrente. Due livelli netti, alti uguali a ogni velocità. In ohm NON si misura.",
+   "buono": "Onda quadra regolare tra 0,75 e 1,5 volt, senza buchi.",
+   "stato": "Sensore attivo a due fili: cataloghi ricambi. Volt stimati.",
+   "soglia": 1.1
+  },
+  {
+   "id": "abs_ps",
+   "nome": "Ruota dietro sinistra",
+   "gruppo": "Reti e ruote",
+   "dove": "Spina del sensore ABS. Quadro acceso, ruota alzata: la giri a mano.",
+   "unita": "V",
+   "vdiv": 0.5,
+   "tdiv": 20,
+   "cerca": "Sensore attivo: non fa volt da solo, cambia la corrente. Due livelli netti, alti uguali a ogni velocità. In ohm NON si misura.",
+   "buono": "Onda quadra regolare tra 0,75 e 1,5 volt, senza buchi.",
+   "stato": "Sensore attivo a due fili: cataloghi ricambi. Volt stimati.",
+   "soglia": 1.1
+  },
+  {
+   "id": "batteria",
+   "nome": "Batteria",
+   "gruppo": "Corrente e batteria",
+   "dove": "Sui poli.",
+   "unita": "V",
+   "vdiv": 2,
+   "tdiv": 100,
+   "cerca": "Avviando scende e ondeggia: ogni compressione frena il motorino.",
+   "buono": "12,6 a riposo, sopra 9,6 in avviamento, circa 14 a motore acceso.",
+   "stato": "Regole usuali.",
+   "soglia": 11
+  },
+  {
+   "id": "ondulazione",
+   "nome": "Alternatore, solo l'ondulazione",
+   "gruppo": "Corrente e batteria",
+   "dove": "Sui poli della batteria, accoppiamento AC: si vede solo quello che balla.",
+   "unita": "V",
+   "vdiv": 0.2,
+   "tdiv": 0.5,
+   "cerca": "Sei gobbe per ogni giro elettrico, tutte uguali. Un diodo morto ne fa mancare una ogni tre e lascia un pozzo profondo.",
+   "buono": "Gobbe piccole e uguali, meno di 0,1 volt.",
+   "stato": "Regola usuale. Frequenza stimata.",
+   "ac": true,
+   "soglia": 0.0
+  },
+  {
+   "id": "avvio",
+   "nome": "Corrente del motorino",
+   "gruppo": "Corrente e batteria",
+   "dove": "Pinza grande sul cavo della batteria. Premi «Avviamento»: l'iniezione è scollegata, il motore non parte.",
+   "unita": "A",
+   "vdiv": 50,
+   "tdiv": 100,
+   "cerca": "Ogni compressione è una gobba, nell'ordine 1-3-4-2. Una bassa: quel cilindro perde. Tutte basse e uguali NON si riconoscono da qui.",
+   "buono": "Quattro gobbe uguali.",
+   "stato": "Metodo della compressione relativa. Ampere dallo schema del gioco.",
+   "soglia": 150
+  }
+ ]
+}

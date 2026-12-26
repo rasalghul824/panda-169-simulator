@@ -9,13 +9,14 @@ import math
 from comune import MODELLI, RADICE, chiudi, cilindro, estruso, fondi, materiale, posa, rettangolo, rifinisci, scena_vuota, sottrai, tornito, unisci, vesti
 
 import bpy  # noqa: E402
+import strumenti as S  # noqa: E402
 from mathutils import Euler  # noqa: E402
 
 DATI = json.loads((RADICE / "game/dati/attrezzi.json").read_text(encoding="utf-8"))["attrezzi"]
 QUADRO = {"1/4": 6.35, "3/8": 9.525, "1/2": 12.7}
 COLORI = {"cromo": ((0.72, 0.73, 0.75), 1.0, 0.22), "nero": ((0.045, 0.045, 0.05), 0.6, 0.5), "gomma": ((0.03, 0.03, 0.033), 0.0, 0.8), "rosso": ((0.55, 0.03, 0.02), 0.0, 0.4), "blu": ((0.02, 0.10, 0.34), 0.0, 0.4),
           "giallo": ((0.80, 0.52, 0.03), 0.0, 0.45), "acciaio": ((0.45, 0.45, 0.46), 1.0, 0.4), "legno": ((0.45, 0.27, 0.12), 0.0, 0.7), "ottone": ((0.72, 0.50, 0.18), 1.0, 0.35), "bianco": ((0.75, 0.75, 0.72), 0.0, 0.5),
-          "trasparente": ((0.62, 0.74, 0.78), 0.0, 0.15)}
+          "arancio": ((0.80, 0.22, 0.02), 0.0, 0.6), "grigio": ((0.30, 0.31, 0.33), 0.0, 0.5), "schermo": ((0.01, 0.012, 0.015), 0.0, 0.06), "trasparente": ((0.62, 0.74, 0.78), 0.0, 0.15)}
 MAT = {}
 
 
@@ -163,21 +164,53 @@ def tondo(punti, r, colore):
     return [cil(a, b, r, colore, 20) for a, b in zip(punti, punti[1:])]
 
 
+def manico_curvo(punti, raggi, colore, **k):
+    return m(S.tubo(S.liscia(punti, 9), raggi, 24, **k), colore, 50)
+
+
 def pinza(L, becco, colore, apri=4):
+    """Due leve incrociate sul perno: ganasce zigrinate, manici curvi rivestiti di plastica col fermo per il pollice."""
     out = []
+    p = L * 0.62
     for s in (-1, 1):
-        out.append(m(posa(estruso("ganascia", [(0, s * 1), (becco, s * 0.6), (becco, s * 3), (8, s * 9), (0, s * 10)], 0, 9, 1), (L * 0.62, 0, 0)), "acciaio"))
-        out.append(m(estruso("manico", [(L * 0.62 + 2, s * 9), (L * 0.55, s * 4), (0, s * (16 + apri)), (0, s * (26 + apri)), (L * 0.5, s * 16)], -1, 10, 2), colore))
-    return out + [cil((L * 0.62 - 2, 0, -2), (L * 0.62 - 2, 0, 11), 7, "acciaio")]
+        g = estruso("ganascia", [q[:2] for q in S.liscia([(p + becco, s * 0.5), (p + becco, s * 3.2), (p + becco * 0.55, s * 6.4), (p + 10, s * 11.5), (p - 4, s * 13), (p - 15, s * 9)], 7)] + [(p - 13, s * 1.0)], 0, 9, 1.1)
+        for k in range(int(becco * 0.5 / 2.4)):     # denti
+            x = p + becco - 3 - k * 2.4
+            sottrai(g, estruso("dente", [(x - 0.7, -0.2 * s), (x, s * 1.35), (x + 0.7, -0.2 * s)], -1, 10))
+        out.append(m(g, "acciaio", 25))
+        out.append(manico_curvo([(p - 6, -s * 8, 4.5), (p - 22, -s * 11, 4.5), (p - 44, -s * (16 + apri), 4.5), (L * 0.22, -s * (22 + apri), 4.5), (0, -s * (19 + apri), 4.5)], [4.6, 5.0, 4.6, 4.4, 4.0], "acciaio", schiaccia=0.8))
+        out.append(manico_curvo([(p - 26, -s * 12, 4.5), (p - 32, -s * 13.4, 4.5), (p - 44, -s * (16 + apri), 4.5), (L * 0.22, -s * (22 + apri), 4.5), (2, -s * (19.4 + apri), 4.5), (-6, -s * (18 + apri), 4.5)], [6.0, 9.4, 7.0, 7.6, 7.0, 7.2, 4.0], colore, schiaccia=0.82))
+    return out + [girato([(0, -1.4), (6.4, -1.4), (7.6, -0.2), (7.6, 9.2), (6.4, 10.4), (0, 10.4)], "acciaio", 40, (p, 0, 0))]
 
 
 def cacciavite(L, r, punta):
-    s = [cil((0, 0, r), (L * 0.58, 0, r), 3.2, "cromo"), girato([(0, 0), (r * 0.7, 0), (r, 6), (r * 0.82, 26), (r, 46), (r, L * 0.42 - 10), (r * 0.6, L * 0.42), (0, L * 0.42)], "rosso", 8, (L * 0.56, 0, r), (0, 90, 0))]
+    """Manico a sei scanalature di due plastiche, stelo tondo, punta lavorata."""
+    x0 = L * 0.56
+    lungo = L * 0.42
+    s = [cil((0 if punta == "croce" else 8, 0, r), (x0 + 8, 0, r), 3.2, "cromo"), m(S.tubo([(x0 + k * lungo, 0, r) for k in (0, 0.03, 0.10, 0.18, 0.30)], [r * 0.45, r * 0.62, r * 0.66, r * 0.60, r * 0.92], 48), "gomma", 40),
+         m(S.tubo([(x0 + k * lungo, 0, r) for k in (0.28, 0.36, 0.5, 0.66, 0.80, 0.92, 0.98, 1.0)], [r * 0.90, r * 1.0, r * 1.04, r * 1.0, r * 0.97, r * 0.90, r * 0.70, r * 0.45], 72, lobi=6, fondo=0.17), "rosso", 40)]
     if punta == "taglio":
-        s.append(scatola(-9, 2, -3.2, 3.2, r - 0.6, r + 0.6, "acciaio", 0.2))
+        s.append(m(estruso("lama", [(-10, -3.6), (-1, -3.9), (9, -3.0), (9, 3.0), (-1, 3.9), (-10, 3.6)], r - 0.55, r + 0.55, 0.25), "acciaio", 20))
+        s.append(girato([(0, 0), (1.0, 0), (3.1, 9), (3.1, 12), (0, 12)], "acciaio", 24, (-3, 0, r), (0, 90, 0)))
     else:
-        s.append(girato([(0, 0), (1, 0), (3.1, 6), (0, 6)], "acciaio", 4, (-6, 0, r), (0, 90, 0)))
+        o = posa(tornito("croce", [(0, 0), (1.1, 0), (3.15, 5.5), (3.15, 12), (0, 12)], 32), (-6, 0, r), Euler((0, math.radians(90), 0)))
+        for a in range(4):
+            t = math.radians(45 + 90 * a)
+            sottrai(o, posa(estruso("gola", rettangolo(-8, 3.5, -1.15, 1.15), 0, 6), (0, 0.75 * math.cos(t) + 0, r + 0.75 * math.sin(t)), Euler((t - math.pi / 2, 0, 0))))
+        s.append(m(o, "acciaio", 20))
     return s
+
+
+def martello():
+    """Martello da meccanico: bocca tonda bombata, collo, occhio, penna a cuneo; manico di legno ovale con la presa ingrossata."""
+    testa = [girato([(0, 0), (10.5, 0), (13, 1.6), (13.4, 4), (13.4, 13), (11.6, 17), (10.2, 24), (11, 30), (0, 30)], "acciaio", 48, (0, 58, 14), (90, 0, 0)), scatola(-11.5, 11.5, -10, 30, 2.5, 25.5, "acciaio", 3.5),
+             m(posa(estruso("penna", [(-10, 3), (-10, 25), (-4, 27), (22, 16.5), (44, 15), (44, 13), (22, 11.5), (-4, 1)], -11, 11, 1.6), (0, -8, 0), Euler((math.radians(90), 0, math.radians(-90)))), "acciaio", 25)]
+    return testa + [manico_curvo([(-14, 8, 14), (0, 8, 14), (40, 8, 14), (110, 8, 14), (190, 8, 14), (250, 8, 14), (290, 8, 14), (298, 8, 14)], [7.5, 8, 7.8, 8.6, 10.5, 12, 12.5, 11.8, 7], "legno", schiaccia=0.72), scatola(-16, -12, 6.6, 9.4, 9, 19, "acciaio", 0.4)]
+
+
+def mazzuolo():
+    return [manico_curvo([(-30, 0, 30), (0, 0, 30), (60, 0, 30), (150, 0, 30), (230, 0, 30), (290, 0, 30), (300, 0, 30)], [9.5, 9.5, 9, 10.5, 12.5, 13.5, 12.5, 7], "legno", schiaccia=0.85),
+            girato([(0, 0), (24, 0), (28, 3), (29.5, 8), (29.5, 24), (27.6, 28), (27.6, 76), (29.5, 80), (29.5, 96), (28, 101), (24, 104), (0, 104)], "gomma", 56, (0, 52, 30), (90, 0, 0))]
 
 
 SPECIALI = {
@@ -194,10 +227,10 @@ SPECIALI = {
     "compressore_molle": lambda: [p for y in (-55, 55) for p in [cil((0, y, 14), (330, y, 14), 8, "acciaio"), girato([(0, 0), (13, 0), (13, 16), (0, 16)], "acciaio", 6, (326, y, 14), (0, 90, 0)), *[q for x in (40, 230) for q in (scatola(x, x + 34, y - 18, y + 18, 0, 30, "rosso", 4), scatola(x + 6, x + 28, y - 30 if y < 0 else y + 16, y - 16 if y < 0 else y + 30, 0, 46, "rosso", 4))]]],
     "compressore_valvole": lambda: [*tondo([(0, 0, 9), (0, 120, 9), (190, 120, 9), (190, 0, 9)], 9, "acciaio"), cil((150, 0, 9), (290, 0, 9), 7, "acciaio"), *tondo([(280, -40, 9), (280, 40, 9)], 5, "acciaio"), cil((-2, 0, 9), (30, 0, 9), 13, "nero")],
     "estrattore": lambda: [cil((-60, 0, 20), (120, 0, 20), 8, "acciaio"), cil((40, 0, 20), (62, 0, 20), 24, "nero"), *[p for a in (90, 210, 330) for p in tondo([(52, 20 * math.cos(math.radians(a)), 20 + 20 * math.sin(math.radians(a))), (40, 48 * math.cos(math.radians(a)), 20 + 48 * math.sin(math.radians(a))), (-70, 52 * math.cos(math.radians(a)), 20 + 52 * math.sin(math.radians(a)))], 6, "nero")]],
-    "mazzuolo": lambda: [cil((0, 0, 28), (270, 0, 28), 11, "legno"), cil((0, -50, 28), (0, 50, 28), 28, "gomma")],
-    "martello": lambda: [cil((0, 0, 14), (280, 0, 14), 10, "legno"), scatola(-13, 13, -10, 48, 1, 27, "acciaio", 2), m(estruso("penna", [(-13, -10), (13, -10), (3, -55), (-3, -55)], 1, 27, 1), "acciaio")],
+    "mazzuolo": mazzuolo,
+    "martello": martello,
     "cacciaspine": lambda: [cil((0, y, 6), (70, y, 6), r, "acciaio") for y, r in ((0, 1.5), (18, 2.5), (36, 3.5))] + [cil((68, y, 6), (140, y, 6), 6, "nero", 6) for y in (0, 18, 36)],
-    "leva": lambda: [m(estruso("lama", [(0, -10), (30, -11), (420, -9), (420, 9), (30, 11), (0, 10)], 2, 10, 1.5), "acciaio"), scatola(400, 540, -14, 14, 0, 18, "gomma", 4)],
+    "leva": lambda: [m(S.tubo(S.liscia([(-6, 0, 16), (14, 0, 9), (40, 0, 6), (120, 0, 7), (300, 0, 8), (420, 0, 10)], 10), [7, 11, 11, 9, 8.4, 8], 6, 0.42), "acciaio", 25), m(S.tubo([(x, 0, 11) for x in (395, 402, 412, 440, 480, 520, 540, 546)], [9, 13, 15, 13, 15, 14, 15, 9], 48, 0.86, 8, 0.10), "rosso", 40), cil((544, 0, 11), (552, 0, 11), 8, "acciaio")],
     "leva_plastica": lambda: [m(estruso("a", [(0, -4), (12, -12), (180, -10), (200, -16), (200, 16), (180, 10), (12, 12), (0, 4)], y0, y0 + 6, 1.5), "blu") for y0 in (0,)] + [m(posa(estruso("b", [(0, -3), (10, -9), (190, -7), (190, 7), (10, 9), (0, 3)], 0, 6, 1.5), (0, 34, 0)), "blu")],
     "cacciavite_piatto": lambda: cacciavite(230, 15, "taglio"),
     "cacciavite_croce": lambda: cacciavite(210, 15, "croce"),
@@ -211,11 +244,13 @@ SPECIALI = {
     "dime": lambda: [scatola(0, 120, -14, 14, 0, 12, "acciaio", 1.5), scatola(20, 44, -30, 30, 0, 12, "acciaio", 1.5), cil((60, 40, 8), (150, 40, 8), 8, "acciaio"), cil((40, 40, 8), (62, 40, 8), 12, "rosso")],
     "centradisco": lambda: [girato([(0, 0), (7, 0), (7, 25), (10, 28), (10, 60), (13, 64), (13, 150), (0, 150)], "nero", 32, (0, 0, 13), (0, 90, 0))],
     "fascia_segmenti": lambda: [m((lambda o: (sottrai(o, tornito("v", [(0, -2), (39, -2), (39, 90), (0, 90)], 48)), o)[1])(tornito("f", [(0, 0), (41, 0), (41, 80), (0, 80)], 48)), "acciaio"), cil((44, 0, 0), (44, 0, 105), 5, "nero")],
-    "ventosa": lambda: [girato([(0, 0), (30, 0), (27, 6), (9, 14), (9, 24), (0, 24)], "gomma", 36), cil((0, 0, 20), (0, 0, 120), 9, "legno")],
-    "raschietto": lambda: [scatola(0, 60, -20, 20, 7, 8.2, "acciaio", 0.2), scatola(52, 170, -13, 13, 0, 16, "rosso", 4)],
+    "ventosa": lambda: [girato([(0, 0), (24, 1.2), (30, 0), (31, 0.8), (27, 6), (17, 11), (10, 17), (9, 24), (0, 24)], "gomma", 56), m(S.tubo([(0, 0, z) for z in (20, 26, 40, 80, 118, 124)], [8, 9.4, 8.2, 9.2, 8.4, 5], 32), "legno", 40)],
+    "raschietto": lambda: [m(estruso("lama", [(0, -21), (3, -21.5), (40, -13), (70, -7), (70, 7), (40, 13), (3, 21.5), (0, 21)], 8.4, 9.6, 0.3), "acciaio", 20), m(S.tubo([(x, 0, 9) for x in (58, 64, 80, 110, 145, 165, 172)], [6, 9.5, 11, 13, 14.5, 12, 7], 40, 0.72), "legno", 40), cil((54, 0, 9), (66, 0, 9), 6.6, "ottone")],
     "spurgo": lambda: [girato([(0, 0), (32, 0), (32, 100), (14, 122), (14, 136), (0, 136)], "trasparente", 36), *tondo([(0, 0, 130), (0, 0, 175), (60, 0, 190), (110, 0, 120), (115, 0, 10)], 4, "trasparente")],
-    "tester": lambda: [scatola(-42, 42, -80, 80, 0, 32, "giallo", 6), scatola(-32, 32, 20, 64, 31, 33.5, "bianco", 0.5), cil((0, -20, 30), (0, -20, 38), 20, "nero"), *tondo([(-14, -70, 28), (-14, -110, 10), (-60, -130, 6)], 2.5, "nero"), *tondo([(14, -70, 28), (14, -115, 10), (70, -140, 6)], 2.5, "rosso"),
-                       cil((-60, -130, 6), (-120, -100, 6), 5, "nero"), cil((70, -140, 6), (130, -105, 6), 5, "rosso")],
+    "tester": lambda: S.multimetro(m) + S.manopola(m) + S.cavi(m),
+    "oscilloscopio": lambda: S.oscilloscopio(m),
+    "scanner": lambda: S.scanner(m) + [m(S.tubo(S.liscia([(-60, -96, 16), (-60, -118, 14), (-20, -132, 8), (70, -128, 7), (120, -138, 9)], 10), [4.2] * 3, 16), "gomma"), scatola(118, 168, -152, -124, 0, 22, "nero", 4), scatola(166, 176, -148, -128, 4, 18, "grigio", 1)],
+    "pinza_amperometrica": lambda: S.pinza_amperometrica(m),
     "sbloccante": lambda: [girato([(0, 0), (31, 0), (32, 4), (32, 165), (22, 182), (0, 182)], "blu", 40), girato([(0, 181), (10, 181), (9, 198), (0, 198)], "rosso", 24), cil((8, 0, 192), (90, 0, 196), 1.6, "rosso")],
     "goniometro": lambda: [girato([(8, 0), (52, 0), (52, 3), (8, 3)], "bianco", 60), girato([(8, 3), (16, 3), (16, 22), (8, 22)], "nero", 32), *tondo([(-50, 0, 4), (-95, 0, 10), (-120, 0, 60)], 2.2, "acciaio"), m(posa(estruso("ago", [(0, -2), (34, 0), (0, 2)], 3.2, 4.6), (12, 0, 0)), "rosso")],
     "estrattore_viti": lambda: [girato([(0, 0), (11, 0), (12, 2), (12, 28), (0, 28)], "nero", 40, (0, y, 0)) for y in (0, 30, 60)],
@@ -250,6 +285,8 @@ def crea():
             continue
         p = bussola(v) if f in ("bussole", "inserti") else leva(i, v) if f == "leve" else prolunga(v) if f == "prolunghe" else chiave(v) if f == "chiavi" else SPECIALI[i]()
         oggetti.append(unisci(p, i))
+    for n, p in {"multimetro": S.multimetro(m), "multimetro_manopola": S.manopola(m)}.items():       # visti da vicino nella Diagnosi, con la manopola che gira
+        oggetti.append(unisci(p, n))
     for n, p in carrello()[0].items():
         oggetti.append(unisci(p, n))
     return oggetti

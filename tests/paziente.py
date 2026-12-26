@@ -55,7 +55,7 @@ class Paziente:
 
     def mancano(self):
         """Cilindri che non scoppiano, da 1 a 4. Le candele consumate cedono solo sotto sforzo."""
-        return [i + 1 for i in range(4) if not self.p["scintilla"][i] or self.p["compressione"][i] < 5]
+        return [i + 1 for i in range(4) if not self.p["scintilla"][i] or not self.p["iniettori"][i] or self.p["candela_crepata"] == i + 1 or self.p["compressione"][i] < 5]
 
     def temperatura(self):
         return float(self.p["temperatura"]) if self.caldo else 20.0
@@ -100,7 +100,7 @@ class Paziente:
             correzione += 20.0
         if p["crepa"]:
             correzione += 5.0 if alto else 14.0
-        sonda = p["sonda"] == "oscilla" and self.caldo and self.circuito.ampere["K17"] > 0.3
+        sonda = p["sonda"] != "ferma" and self.caldo and self.circuito.ampere["K17"] > 0.3
         correzione = max(-LIMITE, min(LIMITE, correzione)) if sonda else 0.0
         tempo = 3.2 * letto / COLLETTORE * (1.0 + correzione / 100.0) * (1.4 if self.letta() < 40 else 1.0)
         return {"giri": giri, "passi": 150.0 if p["attuatore_bloccato"] else 120.0 if alto else passi, "collettore": letto, "correzione": correzione, "chiusa": sonda, "tempo": tempo}
@@ -121,7 +121,7 @@ class Paziente:
         out = {"giri": "0", "giri_avvio": "-", "batteria": virgola(c.v("30", "31")), "acqua": "%d" % round(self.letta()), "collettore": "%d" % round(1013 + p["map_piu"]), "farfalla": "0", "passi": "-", "anticipo": "-",
                "iniezione": "-", "correzione": "-", "sonda_monte": "-", "sonda_valle": "-", "fase": "-"}
         if self.stato in ("minimo", "alto"):
-            out["giri_avvio"] = "0" if c.e["K46"].get("muto", False) or not self.gira else "250"
+            out["giri_avvio"] = "250 a tratti" if self.gira and p["segnale_giri"] < 0.3 else "0" if c.e["K46"].get("muto", False) or not self.gira else "250"
         if p["farfalla_salta"]:
             out["farfalla"] = "0, poi salta aprendo piano"
         if not self.acceso:
@@ -135,7 +135,7 @@ class Paziente:
         out["anticipo"] = "%d" % ((28 if alto else 8) - (6 if p["battito_muto"] else 0))
         out["iniezione"] = virgola(m["tempo"])
         out["correzione"] = "%+d" % round(m["correzione"]) if m["chiusa"] else "ferma: non corregge"
-        out["sonda_monte"] = "oscilla 0,1 - 0,8" if m["chiusa"] else "ferma a 0,45"
+        out["sonda_monte"] = "oscilla piano 0,3 - 0,6" if m["chiusa"] and p["sonda"] == "lenta" else "oscilla 0,1 - 0,8" if m["chiusa"] else "ferma a 0,45"
         out["sonda_valle"] = "ferma a 0,45" if not self.caldo or c.ampere["K18"] < 0.3 else "oscilla come a monte" if p["valle"] == "oscilla" else "ferma a 0,65"
         out["fase"] = "assente" if p["fase_muta"] else "presente"
         return out
@@ -145,7 +145,7 @@ class Paziente:
         prima = (self.stato, self.caldo)
         p, c, out = self.p, self.circuito, set()
         self.metti("minimo")
-        if c.e["K46"].get("muto", False) and self.gira:
+        if (c.e["K46"].get("muto", False) or p["segnale_giri"] < 0.3) and self.gira:
             out.add("P0335")
         if c.v("30", "31") < (12.9 if self.acceso else 10.5):
             out.add("P0560")
@@ -154,12 +154,13 @@ class Paziente:
         if self.acceso:
             manca = self.mancano()
             out |= {"P030%d" % i for i in manca}
+            out |= {"P020%d" % (i + 1) for i in range(4) if not p["iniettori"][i]}
             if len(manca) > 1 or p["scintilla_debole"]:
                 out.add("P0300")
             for i, k in (("K17", "P0135"), ("K18", "P0141"), ("L10", "P0443")):
                 if c.ampere[i] < 0.1:
                     out.add(k)
-            for v, k in ((p["farfalla_salta"], "P0120"), (p["sonda"] != "oscilla", "P0130"), (p["battito_muto"], "P0325"), (p["fase_muta"], "P0340"), (p["valle"] == "oscilla", "P0420"), (p["attuatore_bloccato"], "P0505"), (abs(p["map_piu"]) > 60, "P0105")):
+            for v, k in ((p["farfalla_salta"], "P0120"), (p["sonda"] == "ferma", "P0130"), (p["sonda"] == "lenta", "P0133"), (p["battito_muto"], "P0325"), (p["fase_muta"], "P0340"), (p["valle"] == "oscilla", "P0420"), (p["attuatore_bloccato"], "P0505"), (abs(p["map_piu"]) > 60, "P0105")):
                 if v:
                     out.add(k)
             for s in ("minimo", "alto"):
@@ -446,6 +447,54 @@ class Paziente:
         self.metti("fermo")
         self.circuito.comanda(chiave=2)
         return self._bar("compressione") if self.circuito.gira or self.circuito.acceso else "Non si può fare: il motorino non gira"
+
+    def _ohm_iniettori(self):
+        return " - ".join("14,5" if x else "interrotto" for x in self.p["iniettori"]) + " ohm"
+
+    def _relativa(self):
+        """Compressione relativa: si confrontano i cilindri tra loro, quindi quattro cilindri bassi uguali sembrano buoni."""
+        if "bar" not in self._compressione():
+            return "Non si può fare: il motorino non gira"
+        k = self.p["compressione"]
+        if sum(k) < 8:
+            return "Corrente piatta: nessuna compressione"
+        bassi = [str(i + 1) for i in range(4) if k[i] < 0.8 * max(k)]
+        return "Picchi bassi su: " + ", ".join(bassi) if bassi else "Quattro picchi uguali"
+
+    def _onda_giri(self):
+        self.metti("fermo")
+        c = self.circuito.comanda(chiave=2)
+        if not (c.gira or c.acceso):
+            return "Non si può fare: il motorino non gira"
+        return virgola(0.0 if c.e["K46"].get("muto", False) else 1.9 * self.p["segnale_giri"]) + " V"
+
+    def _ondulazione(self):
+        if not self.metti("minimo").acceso:
+            return "Non si può fare: il motore non parte"
+        x = self.p["ondulazione"]
+        return "Meno di 0,1 V" if x < 0.1 or self.circuito.e["A10"].get("spento", False) else virgola(x) + " V"
+
+    def assorbe(self):
+        """Ampere che escono dalla batteria a chiave tolta, senza lo strumento collegato."""
+        self.metti("fermo")
+        x = abs(self.circuito.comanda(strumento=0).ampere["A1"])
+        self.circuito.comanda(strumento=1)
+        return x
+
+    def _assorbimento(self):
+        return "%d mA" % (round(self.assorbe() * 100) * 10)
+
+    def _togli_fusibili(self):
+        """Il ramo che consuma: quello che da solo fa piu' di 50 mA."""
+        self.metti("fermo")
+        c = self.circuito.comanda(strumento=0)
+        chi = sorted(i for i, d in c.e.items() if d["tipo"] == "fusibile" and abs(c.ampere[i]) > 0.05 and i != "F01")
+        tanto = abs(c.ampere["A1"]) > 0.05
+        c.comanda(strumento=1)
+        return "Crolla sfilando " + ", ".join(chi) if chi else "Crolla sfilando F01: tutta la plancia" if tanto else "Nessuno la cambia"
+
+    def _ohm_can(self):
+        return "120 ohm" if self.circuito.e["CANc"].get("muto", False) else "60 ohm"
 
     def _compressione_olio(self):
         return self._bar("compressione_olio") if "bar" in self._compressione() else "Non si può fare: il motorino non gira"

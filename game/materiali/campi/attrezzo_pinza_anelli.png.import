@@ -2,7 +2,7 @@
 
 importer="3d_texture"
 type="CompressedTexture3D"
-uid="uid://de4fflhm8sd1i"
+uid="uid://c5hwvurv0x4ew"
 path="res://.godot/imported/attrezzo_pinza_anelli.png-dff551f513f621765d10fdc7b4b21494.ctex3d"
 metadata={
 "vram_texture": false
@@ -25,4 +25,4 @@ compress/channel_pack=1
 mipmaps/generate=false
 mipmaps/limit=-1
 slices/horizontal=3
-slices/vertical=19
+slices/vertical=20

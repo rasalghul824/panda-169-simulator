@@ -42,7 +42,7 @@
   "E50s": {"nome": "Spia della ricarica", "tipo": "carico", "pezzo": "quadro_strumenti", "watt": 2, "lampada": true},
   "A10d": {"nome": "Morsetto D+ dell'alternatore", "tipo": "pilotato", "pezzo": "alternatore", "fermo": true},
   "E50": {"nome": "Quadro strumenti", "tipo": "carico", "pezzo": "quadro_strumenti", "watt": 6},
-  "M10a": {"nome": "Centralina motore, memoria (F18)", "tipo": "carico", "pezzo": "centralina_motore", "watt": 3},
+  "M10a": {"nome": "Centralina motore, memoria (F18)", "tipo": "carico", "pezzo": "centralina_motore", "watt": 3, "ohm_riposo": 6000},
   "M10b": {"nome": "Centralina motore, sotto chiave (F16)", "tipo": "carico", "pezzo": "centralina_motore", "watt": 3},
   "C60": {"nome": "Massa della centralina motore (C60)", "tipo": "filo", "pezzo": "cablaggio_anteriore", "r": 0.004},
   "T09b": {"nome": "Relè T09, bobina", "tipo": "carico", "pezzo": "rele T09", "ohm": 90},
@@ -106,8 +106,8 @@
   "M10g": {"nome": "Centralina motore: comando di T07", "tipo": "pilotato", "pezzo": "centralina_motore", "se": [["m18", "31E", 6], ["m16", "31E", 6]], "quando": {"motore_caldo": [2]}},
   "N12a": {"nome": "Elettroventola, lenta", "tipo": "carico", "pezzo": "elettroventola", "watt": 60},
   "N12b": {"nome": "Elettroventola, veloce", "tipo": "carico", "pezzo": "elettroventola", "watt": 85},
-  "M50": {"nome": "Centralina ABS", "tipo": "carico", "pezzo": "centralina_abs", "watt": 10},
-  "M86": {"nome": "Servosterzo a riposo", "tipo": "carico", "pezzo": "piantone_sterzo", "watt": 15},
+  "M50": {"nome": "Centralina ABS", "tipo": "carico", "pezzo": "centralina_abs", "watt": 10, "ohm_riposo": 6000},
+  "M86": {"nome": "Servosterzo a riposo", "tipo": "carico", "pezzo": "piantone_sterzo", "watt": 15, "ohm_riposo": 6000},
   "M86s": {"nome": "Servosterzo sotto sforzo", "tipo": "carico", "pezzo": "piantone_sterzo", "watt": 420},
   "M86c": {"nome": "Servosterzo: comando", "tipo": "pilotato", "pezzo": "piantone_sterzo", "acceso": true, "quando": {"sterzo": [1]}},
   "M1ve": {"nome": "Body computer: comando di T08, spento in AVV", "tipo": "pilotato", "pezzo": "body_computer", "se": [["e1", "31", 6]], "quando": {"chiave": [1]}},
@@ -125,7 +125,7 @@
   "C16": {"nome": "Massa del riscaldamento (C16)", "tipo": "filo", "pezzo": "cablaggio_plancia", "r": 0.004},
   "R10i": {"nome": "Presa di diagnosi (R10): pin 16, positivo", "tipo": "interruttore", "pezzo": "presa_diagnosi", "quando": {"strumento": [1]}},
   "R10": {"nome": "Strumento di diagnosi, masse ai pin 4 e 5", "tipo": "carico", "pezzo": "presa_diagnosi", "watt": 5},
-  "RAD": {"nome": "Autoradio M94: memoria, sempre alimentata (A7)", "tipo": "carico", "pezzo": "autoradio", "watt": 1},
+  "RAD": {"nome": "Autoradio M94: memoria, sempre alimentata (A7)", "tipo": "carico", "pezzo": "autoradio", "watt": 1, "ohm_riposo": 1500},
   "F35": {"nome": "Fusibile F35: accensione della radio, sotto chiave", "tipo": "fusibile", "pezzo": "fusibile F35", "ampere": 7.5},
   "RADc": {"nome": "Autoradio M94: consenso della chiave (A4)", "tipo": "carico", "pezzo": "autoradio", "ohm": 200},
   "RADf": {"nome": "Autoradio M94: finale, a radio accesa", "tipo": "pilotato", "pezzo": "autoradio", "quando": {"radio": [1]}, "se": [["o1", "31D", 6], ["ra1", "31D", 6]]},
@@ -597,6 +597,7 @@
   {"id": "interruttore_airbag", "colpevole": "H75a", "effetto": {"cambia": ["H75a", "H75b"], "r": 1000000000.0}, "sintomo": "Spia airbag accesa. Giro la chiave nel cassetto per il seggiolino e la spia gialla non si accende.", "spiegazione": "Interruttore H75 coi contatti ossidati: la centralina non trova nessuna delle due resistenze e non sa se il passeggero è attivo. Finché è così il seggiolino girato all'indietro NON va messo davanti. Non si ponticella: si cambia l'interruttore."},
   {"id": "altoparlante", "colpevole": "P36", "effetto": {"r": 1000000000.0}, "sintomo": "L'altoparlante davanti a destra prima gracchiava, adesso è muto. Gli altri tre suonano.", "spiegazione": "Bobina di P36 interrotta: il segnale arriva fino a ra6 e non passa corrente. Uno solo muto assolve radio, fusibili e massa. Prima di montare quello nuovo guarda il telo della porta: un cono bagnato si rompe di nuovo."},
   {"id": "filo_altoparlante", "colpevole": "D30r", "effetto": {"r": 1000000000.0}, "sintomo": "L'altoparlante di guida va e viene quando apro la porta. Oggi non torna più.", "spiegazione": "Filo spezzato nel soffietto della porta: segnale in ra3, niente in ra4. Il difetto è nato aprendo la porta, e lì i fili si piegano ogni volta. Provare l'altoparlante con uno buono costa un minuto e lo assolve."},
-  {"id": "fusibile_radio", "colpevole": "F35", "effetto": {"r": 1000000000.0}, "sintomo": "La radio non si accende. Però lo strumento di diagnosi, nella presa, funziona.", "spiegazione": "F35 bruciato: manca il consenso della chiave. La memoria arriva da F39, lo stesso della presa di diagnosi, che infatti va. Due fusibili per una radio sola: se ne controlla uno e si dà la colpa alla radio."}
+  {"id": "fusibile_radio", "colpevole": "F35", "effetto": {"r": 1000000000.0}, "sintomo": "La radio non si accende. Però lo strumento di diagnosi, nella presa, funziona.", "spiegazione": "F35 bruciato: manca il consenso della chiave. La memoria arriva da F39, lo stesso della presa di diagnosi, che infatti va. Due fusibili per una radio sola: se ne controlla uno e si dà la colpa alla radio."},
+  {"id": "radio_sveglia", "colpevole": "RAD", "effetto": {"ohm_riposo": 38}, "sintomo": "Dopo due notti ferma la batteria è a terra. Ricaricata, tutto funziona.", "spiegazione": "La radio non si addormenta: a chiave tolta la memoria deve prendere pochi milliampere, qui ne prende centinaia. Si trova con l'amperometro in serie al polo negativo, togliendo un fusibile alla volta finché la corrente crolla: F39. Su F39 c'è anche la presa di diagnosi: staccata la spina della radio, il consumo sparisce."}
 ]
 }

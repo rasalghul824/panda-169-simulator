@@ -107,7 +107,7 @@ func _muto(i: String) -> bool:
 
 ## Cilindri che non scoppiano, da 1 a 4. Le candele consumate cedono solo sotto sforzo.
 func mancano() -> Array:
-	return range(1, 5).filter(func(i: int) -> bool: return p.scintilla[i - 1] == 0 or p.compressione[i - 1] < 5)
+	return range(1, 5).filter(func(i: int) -> bool: return p.scintilla[i - 1] == 0 or p.iniettori[i - 1] == 0 or p.candela_crepata == i or p.compressione[i - 1] < 5)
 
 
 func temperatura() -> float:
@@ -156,7 +156,7 @@ func motore() -> Dictionary:
 		correzione += 20.0
 	if p.crepa:
 		correzione += 5.0 if alto else 14.0
-	var sonda: bool = p.sonda == "oscilla" and caldo and circuito.ampere.K17 > 0.3
+	var sonda: bool = p.sonda != "ferma" and caldo and circuito.ampere.K17 > 0.3
 	correzione = clampf(correzione, -LIMITE, LIMITE) if sonda else 0.0
 	var tempo := 3.2 * letto / COLLETTORE * (1.0 + correzione / 100.0) * (1.4 if letta() < 40.0 else 1.0)
 	return {"giri": giri, "passi": 150.0 if p.attuatore_bloccato else 120.0 if alto else passi, "collettore": letto, "correzione": correzione, "chiusa": sonda, "tempo": tempo}
@@ -179,7 +179,7 @@ func parametri() -> Dictionary:
 	var out := {"giri": "0", "giri_avvio": "-", "batteria": virgola(c.v("30", "31")), "acqua": "%d" % roundi(letta()), "collettore": "%d" % roundi(1013 + p.map_piu), "farfalla": "0", "passi": "-", "anticipo": "-",
 		"iniezione": "-", "correzione": "-", "sonda_monte": "-", "sonda_valle": "-", "fase": "-"}
 	if stato in ["minimo", "alto"]:
-		out.giri_avvio = "0" if _muto("K46") or not gira else "250"
+		out.giri_avvio = "250 a tratti" if gira and p.segnale_giri < 0.3 else "0" if _muto("K46") or not gira else "250"
 	if p.farfalla_salta:
 		out.farfalla = "0, poi salta aprendo piano"
 	if not acceso:
@@ -194,7 +194,7 @@ func parametri() -> Dictionary:
 	out.anticipo = "%d" % ((28 if alto else 8) - (6 if p.battito_muto else 0))
 	out.iniezione = virgola(m.tempo)
 	out.correzione = "%+d" % roundi(m.correzione) if m.chiusa else "ferma: non corregge"
-	out.sonda_monte = "oscilla 0,1 - 0,8" if m.chiusa else "ferma a 0,45"
+	out.sonda_monte = "oscilla piano 0,3 - 0,6" if m.chiusa and p.sonda == "lenta" else "oscilla 0,1 - 0,8" if m.chiusa else "ferma a 0,45"
 	out.sonda_valle = "ferma a 0,45" if not caldo or c.ampere.K18 < 0.3 else "oscilla come a monte" if p.valle == "oscilla" else "ferma a 0,65"
 	out.fase = "assente" if p.fase_muta else "presente"
 	return out
@@ -210,7 +210,7 @@ func codici() -> Array:
 	var c := circuito
 	var out := {}
 	metti("minimo")
-	if _muto("K46") and gira:
+	if (_muto("K46") or p.segnale_giri < 0.3) and gira:
 		out["P0335"] = true
 	if c.v("30", "31") < (12.9 if acceso else 10.5):
 		out["P0560"] = true
@@ -220,12 +220,15 @@ func codici() -> Array:
 		var manca := mancano()
 		for i in manca:
 			out["P030%d" % i] = true
+		for i in 4:
+			if p.iniettori[i] == 0:
+				out["P020%d" % (i + 1)] = true
 		if manca.size() > 1 or p.scintilla_debole:
 			out["P0300"] = true
 		for x in [["K17", "P0135"], ["K18", "P0141"], ["L10", "P0443"]]:
 			if c.ampere[x[0]] < 0.1:
 				out[x[1]] = true
-		for x in [[p.farfalla_salta, "P0120"], [p.sonda != "oscilla", "P0130"], [p.battito_muto, "P0325"], [p.fase_muta, "P0340"], [p.valle == "oscilla", "P0420"], [p.attuatore_bloccato, "P0505"], [absf(p.map_piu) > 60.0, "P0105"]]:
+		for x in [[p.farfalla_salta, "P0120"], [p.sonda == "ferma", "P0130"], [p.sonda == "lenta", "P0133"], [p.battito_muto, "P0325"], [p.fase_muta, "P0340"], [p.valle == "oscilla", "P0420"], [p.attuatore_bloccato, "P0505"], [absf(p.map_piu) > 60.0, "P0105"]]:
 			if x[0]:
 				out[x[1]] = true
 		for s in ["minimo", "alto"]:
@@ -585,6 +588,62 @@ func _compressione() -> String:
 	metti("fermo")
 	circuito.comanda({"chiave": 2})
 	return _bar("compressione") if circuito.gira or circuito.acceso else NON_GIRA
+
+
+func _ohm_iniettori() -> String:
+	return " - ".join(p.iniettori.map(func(x: float) -> String: return "14,5" if x else "interrotto")) + " ohm"
+
+
+## Compressione relativa: si confrontano i cilindri tra loro, quindi quattro cilindri bassi uguali sembrano buoni.
+func _relativa() -> String:
+	if not "bar" in _compressione():
+		return NON_GIRA
+	var k: Array = p.compressione
+	if _somma(k) < 8.0:
+		return "Corrente piatta: nessuna compressione"
+	var bassi := range(1, 5).filter(func(i: int) -> bool: return k[i - 1] < 0.8 * k.max())
+	return "Picchi bassi su: " + ", ".join(bassi) if bassi else "Quattro picchi uguali"
+
+
+func _onda_giri() -> String:
+	metti("fermo")
+	var c := circuito.comanda({"chiave": 2})
+	if not (c.gira or c.acceso):
+		return NON_GIRA
+	return virgola(0.0 if _muto("K46") else 1.9 * p.segnale_giri) + " V"
+
+
+func _ondulazione() -> String:
+	if not metti("minimo").acceso:
+		return NON_PARTE
+	return "Meno di 0,1 V" if p.ondulazione < 0.1 or circuito.e.A10.get("spento", false) else virgola(p.ondulazione) + " V"
+
+
+## Ampere che escono dalla batteria a chiave tolta, senza lo strumento collegato.
+func assorbe() -> float:
+	metti("fermo")
+	var x := absf(circuito.comanda({"strumento": 0}).ampere.A1)
+	circuito.comanda({"strumento": 1})
+	return x
+
+
+func _assorbimento() -> String:
+	return "%d mA" % (roundi(assorbe() * 100.0) * 10)
+
+
+## Il ramo che consuma: quello che da solo fa piu' di 50 mA.
+func _togli_fusibili() -> String:
+	metti("fermo")
+	var c := circuito.comanda({"strumento": 0})
+	var chi := c.e.keys().filter(func(i: String) -> bool: return c.e[i].tipo == "fusibile" and absf(c.ampere[i]) > 0.05 and i != "F01")
+	chi.sort()
+	var tanto := absf(c.ampere.A1) > 0.05
+	c.comanda({"strumento": 1})
+	return "Crolla sfilando " + ", ".join(chi) if chi else "Crolla sfilando F01: tutta la plancia" if tanto else "Nessuno la cambia"
+
+
+func _ohm_can() -> String:
+	return "120 ohm" if _muto("CANc") else "60 ohm"
 
 
 func _compressione_olio() -> String:

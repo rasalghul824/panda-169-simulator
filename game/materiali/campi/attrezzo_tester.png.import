@@ -2,7 +2,7 @@
 
 importer="3d_texture"
 type="CompressedTexture3D"
-uid="uid://wxxyyvp2cb6w"
+uid="uid://bol0vnsvjdwy6"
 path="res://.godot/imported/attrezzo_tester.png-fd7cb6e89904901dd4ee4f6fcb1d36c4.ctex3d"
 metadata={
 "vram_texture": false
@@ -24,5 +24,5 @@ compress/hdr_compression=1
 compress/channel_pack=1
 mipmaps/generate=false
 mipmaps/limit=-1
-slices/horizontal=5
-slices/vertical=18
+slices/horizontal=8
+slices/vertical=13

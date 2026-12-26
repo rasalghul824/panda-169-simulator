@@ -222,8 +222,19 @@ func servi(g: Gioco, guasto: String, a_meta := false, sbaglia := "") -> Array:
 		d.prova(p)
 	for i in 5:
 		d.mostra_pagina(i)
-		if d._corpo.get_child(0).find_children("*", "ScrollContainer", true, false) or d._corpo.find_children("*", "Button", true, false).is_empty() and d._corpo.find_children("*", "Label", true, false).is_empty():
+		if i != 1 and d._corpo.get_child(0).find_children("*", "ScrollContainer", true, false) or d._corpo.find_children("*", "Button", true, false).is_empty() and d._corpo.find_children("*", "Label", true, false).is_empty():
 			guai.append("%s: pagina %d vuota" % [guasto, i])
+	var spesi: int = l.minuti
+	d.mostra_pagina(5)
+	d.multimetro.gira("V")
+	d.multimetro.foglio.tocca("30")
+	d.multimetro.segna()
+	d.mostra_pagina(6)
+	d.oscilloscopio.collega(0, "batteria")
+	g.inizia_diagnosi(l)  # si esce e si rientra: quello che si e' misurato resta
+	d = g.visore.contenuto
+	if l.minuti != spesi + 5 or l.appunti.size() != 1 or d.appunti != l.appunti or d.misurati.size() != 2:
+		guai.append("%s: misure degli strumenti non tenute" % guasto)
 	if l.minuti == 0 or l.prove.size() != Carriera.guasto(guasto).chiave.size():
 		guai.append("%s: prove non segnate" % guasto)
 	for pezzo: String in ([sbaglia] if sbaglia else []) + [Carriera.guasto(guasto).colpevole]:

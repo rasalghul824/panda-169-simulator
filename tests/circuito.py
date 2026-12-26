@@ -62,6 +62,8 @@ class Circuito:
             if t == "batteria" and self.chiusi.get(i):
                 return d["r_carica"]
             return d["r"] if t != "generatore" or self.chiusi.get(i) else APERTO
+        if t == "carico" and "ohm_riposo" in d and self.comandi["chiave"] == 0:      # a chiave tolta le centraline dormono
+            return d["ohm_riposo"]
         if t == "carico":
             return d["ohm"] if "ohm" in d else 144.0 / d["watt"]
         if t == "fusibile":

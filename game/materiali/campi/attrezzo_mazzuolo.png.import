@@ -2,7 +2,7 @@
 
 importer="3d_texture"
 type="CompressedTexture3D"
-uid="uid://burrmaw41ivxs"
+uid="uid://gj0tit5aowfu"
 path="res://.godot/imported/attrezzo_mazzuolo.png-546e14cbb73ff46945f480b7bcf23a95.ctex3d"
 metadata={
 "vram_texture": false
@@ -25,4 +25,4 @@ compress/channel_pack=1
 mipmaps/generate=false
 mipmaps/limit=-1
 slices/horizontal=4
-slices/vertical=12
+slices/vertical=11

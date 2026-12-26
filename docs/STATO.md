@@ -8,6 +8,12 @@ Fatto: 44 lezioni in tre modi (guarda, fallo tu, mettiti alla prova). Guida: `do
 
 Corretto il 26 dicembre: l'albero dello sterzo attraversava il servofreno. Il giunto alto del piantone sta 16 mm piu' in basso e l'albero passa a 5 mm dal guscio (quota stimata, `piantone_basso` in `game/dati/impianto.json`).
 
+## Strumenti elettronici
+
+Fatto: scanner, multimetro e oscilloscopio a due canali nella Diagnosi e nella carriera, con segnali calcolati dal guasto. Guida: `docs/STRUMENTI.md`. Prove: `solo_strumenti.gd`. Sei guasti elettronici nuovi e sette prove nuove: in tutto 158 guasti e 91 prove. Il calcolo del circuito e' 13 volte piu' veloce.
+
+Attrezzi: rifatte le forme di pinze, cacciaviti, martello, mazzuolo, leva, raschietto, ventosa e multimetro. **Ancora semplici**: cric, cavalletti, gru, cric da cambi, estrattori, compressori, avvitatore, dime.
+
 ## Grafica realistica: tutti i gruppi fatti
 
 Dodici gruppi, uno per chat: tabella in `docs/GRAFICA.md`, regole in `CLAUDE.md`. **Fatti i gruppi da 1 a 12**: avantreno, freno e assale posteriori, sterzo e impianto freni, motore, frizione con cambio e comandi, raffreddamento con aria e riscaldamento, impianto elettrico, scocca e cellula, carrozzeria con porte e vetri, attrezzi, benzina e scarico, plancia e interni (viste "Davanti", "Al banco", "Freno dietro", "Assale dietro", "Sterzo", "Freni", "Motore", "Cambio", "Comandi", "Raffredd.", "Aria", "Elettrico", "Carrozz.", "Attrezzi", "Benzina", "Scarico", "Scocca", "Cellula", "Porte", "Plancia", "Interni"). Restano i pezzi nuovi, da vestire man mano (`docs/avanzamento/chat2.md`), e il colore vero dell'auto dalle foto. Ordine e pezzi mancanti: `python3 strumenti/grafica_mancante.py`.
