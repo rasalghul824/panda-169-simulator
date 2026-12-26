@@ -22,10 +22,11 @@
   },
   "mostra": [["Filetto", "diametro_filetto"], ["Esagono", "chiave_esagonale"]],
   "serraggi": {
-    "sensore_abs": {"valore": 7, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_cuscinetto"}
+    "sensore_abs": {"valore": 7, "unita": "Nm", "stato": "catalogo", "fonte": "procedura_abs", "nota": "Manuale Fiat, procedura 3340A30: M6, 0,7 daNm."}
   },
   "montaggio": {"origine": "sotto la testa", "asse_godot": "gambo verso -Y"},
   "fonti": {
+    "procedura_abs": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752757",
     "guida_cuscinetto": "https://club.autodoc.co.uk/manuals/how-to-change-front-wheel-bearing-on-fiat-panda-169-replacement-guide-10248"
   }
 }

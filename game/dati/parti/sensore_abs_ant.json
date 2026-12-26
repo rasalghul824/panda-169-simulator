@@ -29,10 +29,11 @@
   },
   "mostra": [["Cavo", "lunghezza"], ["Profondità", "profondita_montaggio"]],
   "serraggi": {
-    "sensore_abs": {"valore": 7, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_cuscinetto", "nota": "Un'altra guida riporta 4 Nm."}
+    "sensore_abs": {"valore": 7, "unita": "Nm", "stato": "catalogo", "fonte": "procedura_abs", "nota": "Manuale Fiat, procedura 3340A30: M6, 0,7 daNm."}
   },
   "montaggio": {"origine": "uscita del cavo", "sonda_godot": "+X", "cavo_godot": "+Y"},
   "fonti": {
+    "procedura_abs": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752757",
     "triscan": "https://www.auto-doc.it/pezzi-di-ricambio/sensore-abs-10138/fiat/panda/panda-169/1498-1-3-jtd-multijet-4x4-169axg1a-169axg2a",
     "ridex": "https://www.auto-doc.it/pezzi-di-ricambio/sensore-abs-10138/fiat/panda/panda-169/17627-1-1-169-axa1a",
     "topautoricambi": "https://www.topautoricambi.it/pezzi-di-ricambio/sensore-abs/10138/fiat-panda-169",

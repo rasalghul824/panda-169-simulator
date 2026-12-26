@@ -47,10 +47,11 @@
     "montante_ammortizzatore": {"valore": 75, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: dado M10x1,25, 7,5 daNm."},
     "testa_sferica": {"valore": 32, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: dado della testa sferica, 3,2 daNm. Li' il dado e' M8, qui M10 stimato: da misurare."},
     "testina_sterzo": {"valore": 40, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: dado M10x1,25, 4 daNm."},
-    "sensore_abs": {"valore": 7, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_cuscinetto", "nota": "Esagono incassato 5. Un'altra guida riporta 4 Nm."}
+    "sensore_abs": {"valore": 7, "unita": "Nm", "stato": "catalogo", "fonte": "procedura_abs", "nota": "Manuale Fiat, procedura 3340A30: M6, 0,7 daNm."}
   },
   "montaggio": {"origine": "asse ruota, faccia interna del disco nuovo", "lato_ruota": "+Y", "alto_godot": "-X", "avanti_godot": "-Z", "smontare_prima": ["disco_freno_ant", "dado_semiasse_ant", "sensore_abs_ant", "bullone_montante_ant", "testina_sterzo_ant", "bullone_sfera_ant"]},
   "fonti": {
+    "procedura_abs": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752757",
     "braccio": "https://www.autodoc.de/talosa/9683970",
     "testina": "https://www.pezzidiricambio24.it/ricambios/testine-sterzo/fiat/panda-169",
     "testina_moog": "https://www.motordoctor.it/testine-sterzo/fiat/panda",

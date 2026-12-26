@@ -1016,8 +1016,26 @@ static func materiale(id: String, nome: String, modello: String, vecchio: bool, 
 	v.merge(r[2 if vecchio else 1], true)
 	if r.size() > 3:
 		v.merge(r[3].get(modello.trim_prefix(id + "_").trim_suffix("_sx"), {}), true)
-	var m := ShaderMaterial.new()
+	var m := _fai(v, leggera)
 	m.resource_name = nome
+	m.set_shader_parameter("riposo", molle)
+	m.set_shader_parameter("seme", Vector3(37.0, 11.0, 23.0) * copia + Vector3(id.hash() % 200, 0, id.hash() % 170))
+	_metti_campo(m, modello)
+	_pronti[chiave] = m
+	return m
+
+
+## Un materiale pulito con le sue modifiche, per oggetti di scena che non sono ricambi (il banco).
+static func di_base(base: String, modifiche: Dictionary, leggera: bool, seme: Vector3) -> ShaderMaterial:
+	var v: Dictionary = BASI[base].duplicate()
+	v.merge(modifiche, true)
+	var m := _fai(v, leggera)
+	m.set_shader_parameter("seme", seme)
+	return m
+
+
+static func _fai(v: Dictionary, leggera: bool) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
 	var tipo := "_trasparente" if v.has("opaco") else "_carrozzeria" if CARROZZERIA.any(func(k: String) -> bool: return v.has(k)) else ""
 	m.shader = load("res://materiali/shader/superficie%s%s.gdshader" % [tipo, "_leggera" if leggera else ""])
 	for t in ["colore", "orm", "normale"]:
@@ -1033,13 +1051,11 @@ static func materiale(id: String, nome: String, modello: String, vecchio: bool, 
 		m.set_shader_parameter("t_fianco", load(TEXTURE % ["fianco", "dati"]))
 	if not v.has("polvere_colore"):
 		v.polvere_colore = POLVERE
+	if not v.has("colature"):  # dove c'e' ruggine l'acqua la porta giu'
+		v.colature = 0.7 * smoothstep(0.35, 0.8, v.get("ruggine", 0.0))
 	v.erase("t")
 	for k in v:
 		m.set_shader_parameter(k, v[k])
-	m.set_shader_parameter("riposo", molle)
-	m.set_shader_parameter("seme", Vector3(37.0, 11.0, 23.0) * copia + Vector3(id.hash() % 200, 0, id.hash() % 170))
-	_metti_campo(m, modello)
-	_pronti[chiave] = m
 	return m
 
 
