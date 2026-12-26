@@ -177,6 +177,13 @@ func ordina(l: Dictionary, sospetto: String) -> void:
 	apri_lavoro(l)
 
 
+## Il filo malato e' stato rifatto sull'auto, durante la diagnosi: resta il collaudo.
+func filo_rifatto(l: Dictionary, euro: float) -> void:
+	carriera.giunta(l, euro)
+	salva()
+	apri_lavoro(l)
+
+
 # --- diagnosi -------------------------------------------------------------------------------------------------------
 
 func inizia_diagnosi(l: Dictionary) -> void:

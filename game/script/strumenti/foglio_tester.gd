@@ -6,6 +6,7 @@ signal cambiato
 
 const GROSSI := {"30": "30, positivo della batteria", "15": "15, positivo sotto chiave", "30P": "30P, positivo in abitacolo", "87": "87, uscita del relè T09", "31": "31, la scocca", "31M": "31M, il motore", "31E": "31E, massa delle centraline", "a1": "a1, polo più della batteria", "0": "0, polo meno della batteria", "50": "50, comando del motorino"}
 
+var ponte := []              ## I due nodi uniti da un filo volante.
 var mostra_dove: Array = []  ## Nodi e pezzi da toccare adesso: li segna il tutorial.
 
 
@@ -27,6 +28,10 @@ func apparecchia(c: Circuito) -> Control:
 
 func _disegna() -> void:
 	super()
+	if ponte and _nodi.has(ponte[0]) and _nodi.has(ponte[1]):
+		var a := _punto_del_nodo(ponte[0], false)
+		var b := _punto_del_nodo(ponte[1], true)
+		foglio.draw_polyline(PackedVector2Array([a, a.lerp(b, 0.3) + Vector2(26, -14), a.lerp(b, 0.7) + Vector2(26, 14), b]), Color("7ce0ff"), 3.0, true)
 	for x: String in mostra_dove:
 		if _nodi.has(x):
 			var n: Array = _nodi[x]

@@ -8,15 +8,19 @@ Fatto: 44 lezioni in tre modi (guarda, fallo tu, mettiti alla prova). Guida: `do
 
 Corretto il 26 dicembre: l'albero dello sterzo attraversava il servofreno. Il giunto alto del piantone sta 16 mm piu' in basso e l'albero passa a 5 mm dal guscio (quota stimata, `piantone_basso` in `game/dati/impianto.json`).
 
+## Cavi
+
+Fatto: caduta di tensione su fili con resistenza vera, taglio e giunta in 3D, ponte volante, tre guasti sui fili, sei attrezzi da cavi. Guida: `docs/CAVI.md`. Prove: `solo_cavi.gd`. Da verificare sull'auto: sezioni e colori dei fili.
+
 ## Impara: diagnosi elettronica
 
-Fatto: 21 lezioni guidate dallo schema, con multimetro e oscilloscopio, e per ognuna un guasto da trovare da soli. Guida: `docs/IMPARA.md`. Prove: `solo_elettrica.gd`. Le spine dei sensori sono disegnate coi piedini e i colori dello schema Fiat E5030. Guasto nuovo: la massa comune dei sensori (A54). Corretta la rete del motore: e' la B-CAN lenta.
+Fatto: 23 lezioni guidate dallo schema, con multimetro e oscilloscopio, e per ognuna un guasto da trovare da soli. Guida: `docs/IMPARA.md`. Prove: `solo_elettrica.gd`. Le spine dei sensori sono disegnate coi piedini e i colori dello schema Fiat E5030. Guasto nuovo: la massa comune dei sensori (A54). Corretta la rete del motore: e' la B-CAN lenta.
 
 Da verificare sull'auto: volt di alimentazione dei sensori (5 stimati), resistenza interna del circuito acqua (2200 ohm stimati), velocita' della rete, quale bobina e' la 1-4.
 
 ## Strumenti elettronici
 
-Fatto: scanner, multimetro e oscilloscopio a due canali nella Diagnosi e nella carriera, con segnali calcolati dal guasto. Guida: `docs/STRUMENTI.md`. Prove: `solo_strumenti.gd`. Sei guasti elettronici nuovi e sette prove nuove: in tutto 159 guasti e 92 prove. Il calcolo del circuito e' 13 volte piu' veloce.
+Fatto: scanner, multimetro e oscilloscopio a due canali nella Diagnosi e nella carriera, con segnali calcolati dal guasto. Guida: `docs/STRUMENTI.md`. Prove: `solo_strumenti.gd`. Sei guasti elettronici nuovi e sette prove nuove: in tutto 162 guasti e 95 prove. Il calcolo del circuito e' 13 volte piu' veloce.
 
 Attrezzi: rifatte tutte le forme che erano semplici. Quelli grossi (cric, cavalletti, gru, cric da cambi, estrattori, compressori, avvitatore, dime, cacciaspine, chiave per ghiera, vaschetta) stanno in `blender/attrezzi_grandi.py`; misure stimate.
 

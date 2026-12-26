@@ -11,8 +11,8 @@ const TENUE := Color("9fb0c0")
 const PIENO := Color("ffb340")
 const BUONO := Color("6fcf97")
 const ROSSO := Color("ff7b72")
-const PAGINE := ["Auto", "Scanner", "Prove", "Quaderno", "Sostituisci", "Multimetro", "Oscilloscopio"]
-const IN_FILA := [0, 1, 5, 6, 2, 3, 4]  ## Ordine delle linguette: gli strumenti stanno insieme.
+const PAGINE := ["Auto", "Scanner", "Prove", "Quaderno", "Sostituisci", "Multimetro", "Oscilloscopio", "Cavi"]
+const IN_FILA := [0, 1, 5, 6, 7, 2, 3, 4]  ## Ordine delle linguette: gli strumenti stanno insieme.
 const TUTTI := "Tutta l'auto"
 const COLLEGA := 5         ## Minuti per collegare lo strumento.
 const SPIE := {"batteria": ROSSO, "motore": PIENO, "olio": ROSSO, "temperatura": ROSSO, "chiave": PIENO, "ABS": PIENO, "servosterzo": ROSSO, "avaria luci": PIENO, "airbag": ROSSO, "freni": ROSSO}
@@ -57,6 +57,8 @@ var misurati := {}           ## Misure gia' pagate in minuti.
 var scanner: Scanner
 var multimetro: Multimetro
 var oscilloscopio: Oscilloscopio
+var banco: BancoCavi
+var riparati := {}           ## Fili tagliati o rifatti: id -> ohm.
 var _nuova := {}             ## Strumenti da azzerare: l'auto e' cambiata.
 var _linguette := []
 var a_lezione := false       ## Il guasto lo sceglie Impara: niente «Allenati su».
@@ -169,7 +171,8 @@ func _visita() -> void:
 	quaderno = {}
 	appunti = {}
 	misurati = {}
-	_nuova = {1: true, 5: true, 6: true}
+	_nuova = {1: true, 5: true, 6: true, 7: true}
+	riparati = {}
 	collegato = false
 	cancellati = false
 	letti = false
@@ -276,10 +279,10 @@ func mostra_pagina(i: int) -> void:
 		(_linguette[k] as Button).modulate = BUONO if k == i else Color.WHITE
 	for n in _corpo.get_children():
 		_corpo.remove_child(n)
-		if not n in [scanner, multimetro, oscilloscopio]:  # gli strumenti restano com'erano
+		if not n in [scanner, multimetro, oscilloscopio, banco]:  # gli strumenti restano com'erano
 			n.queue_free()
 	(_linguette[4] as Button).disabled = not esercizio or risolto
-	[_pagina_auto, _pagina_strumento, _pagina_prove, _pagina_quaderno, _pagina_pezzi, _pagina_multimetro, _pagina_oscilloscopio][i].call()
+	[_pagina_auto, _pagina_strumento, _pagina_prove, _pagina_quaderno, _pagina_pezzi, _pagina_multimetro, _pagina_oscilloscopio, _pagina_cavi][i].call()
 	_scrivi_conto()
 
 
@@ -376,10 +379,39 @@ func _pagina_oscilloscopio() -> void:
 		oscilloscopio.nuovo()
 
 
+func _pagina_cavi() -> void:
+	if banco == null:
+		banco = BancoCavi.new(self)
+	_corpo.add_child(banco)
+	if _nuova.get(7, false):
+		_nuova.erase(7)
+		banco.nuovo()
+	else:
+		banco._scrivi()
+	if _messaggio:
+		banco.add_child(_testo(_messaggio, 17, PIENO))
+		_messaggio = ""
+
+
+## Un filo e' stato giuntato bene. Se era lui il malato l'auto e' guarita, se no si e' tagliato un filo sano.
+func filo_rifatto(c: Dictionary, malato: bool, _euro: float) -> void:
+	annota("Filo rifatto: " + c.nome, "giunta buona")
+	if malato and esercizio and not risolto:
+		accusa(paziente.guasto.colpevole)
+		return
+	if esercizio and not risolto and not malato:
+		_messaggio = "%s: la giunta è buona, ma il difetto resta uguale. Quel filo era sano: quale misura diceva che era lui?" % c.nome
+		if c.sospetti and not c.sospetti[0] in sbagliati:
+			sbagliati.append(c.sospetti[0])
+	mostra_pagina(7)
+
+
 ## Gli strumenti tolti dalla pagina non hanno piu' un padre: vanno liberati a mano.
 func _notification(che: int) -> void:
 	if che == NOTIFICATION_PREDELETE:
-		for s: Node in [scanner, multimetro, oscilloscopio]:
+		if is_instance_valid(banco) and is_instance_valid(banco.scena) and banco.scena.get_parent() == null:
+			banco.scena.free()
+		for s: Node in [scanner, multimetro, oscilloscopio, banco]:
 			if is_instance_valid(s) and s.get_parent() == null:
 				s.free()
 

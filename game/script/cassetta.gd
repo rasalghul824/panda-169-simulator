@@ -4,7 +4,7 @@ extends Montaggio
 ## Dentro `banco` le coordinate sono quelle di Godot: y in alto, z verso chi guarda.
 
 const PASSI := [
-	["Apri il primo cassetto", "cassetto_0", 1.0, "Cricchetti e prolunghe. Il quadro dice la forza: 1/4 per le M6, 3/8 per quasi tutto, 1/2 per ruote e sospensioni."],
+	["Apri il primo cassetto", "cassetto_0", 1.0, "Cricchetti, prolunghe e gli attrezzi da cavi. Il quadro dice la forza: 1/4 per le M6, 3/8 per quasi tutto, 1/2 per ruote e sospensioni."],
 	["Apri il secondo", "cassetto_1", 1.0, "Bussole piccole e medie, inserti esagonali e Torx. Sulla Panda girano sempre le stesse: 8, 10, 13, 15, 17 e 19."],
 	["Apri il terzo", "cassetto_2", 1.0, "Bussole da 1/2. Quelle nere, più spesse, sono le UNICHE che vanno sull'avvitatore. Quelle lunghe servono dove sporge il filetto."],
 	["Apri il quarto", "cassetto_3", 1.0, "Chiavi combinate. Spesso servono a tenere fermo il dado dall'altra parte. Quella tagliata è per i raccordi dei freni."],
@@ -14,14 +14,14 @@ const PASSI := [
 	["Chiudi tutto", "chiusi", 1.0, "Un attrezzo mancante a fine lavoro è un attrezzo rimasto nel motore: prima di avviare si contano."],
 ]
 const DENTRO := [
-	["cricchetto_", "giravite_14", "prolunga_12_255", "prolunga_12_125", "prolunga_38_150", "prolunga_38_75", "prolunga_14_150", "prolunga_14_50", "snodo_12", "snodo_38", "snodo_14"],
+	["cricchetto_", "giravite_14", "prolunga_12_255", "prolunga_12_125", "prolunga_38_150", "prolunga_38_75", "prolunga_14_150", "prolunga_14_50", "snodo_12", "snodo_38", "snodo_14", "tronchesina", "spelafili", "saldatore", "goniometro"],
 	["bussola_38_", "bussola_14_", "bussola_candele", "brugola_38_", "torx_14_"],
 	["bussola_12_", "impatto_12_", "lunga_12_", "bussola_sonda"],
 	["chiave_8", "chiave_1", "chiave_2", "chiave_3", "chiave_raccordi"],
-	["cacciavite_", "pinza_", "brugola_4", "brugola_5", "brugola_6", "brugola_7", "brugola_8", "leva_plastica", "pinzetta_fusibili", "cacciaspine", "raschietto", "dime", "centradisco", "goniometro", "estrattore_viti"],
+	["cacciavite_", "pinza_", "brugola_4", "brugola_5", "brugola_6", "brugola_7", "brugola_8", "leva_plastica", "pinzetta_fusibili", "cacciaspine", "raschietto", "dime", "centradisco", "estrattore_viti"],
 ]
-const APPESI := ["dinamo_340", "snodato_12", "leva", "dinamo_200", "dinamo_100", "dinamo_50", "dinamo_25", "compressore_molle", "compressore_valvole", "mazzuolo", "martello", "estrattore", "estrattore_testine", "chiave_ghiera", "avvitatore", "oscilloscopio", "scanner"]
-const SOPRA := [["sbloccante", "spurgo", "imbuto", "fascia_segmenti"], ["pasta", "ventosa", "pinza_amperometrica"], ["tester"]]
+const APPESI := ["dinamo_340", "snodato_12", "leva", "dinamo_200", "dinamo_100", "dinamo_50", "dinamo_25", "compressore_molle", "compressore_valvole", "mazzuolo", "martello", "estrattore", "estrattore_testine", "chiave_ghiera", "crimpatrice", "avvitatore", "oscilloscopio", "scanner", "pistola_calda"]
+const SOPRA := [["sbloccante", "spurgo", "imbuto", "fascia_segmenti"], ["pasta", "ventosa", "giunti", "pinza_amperometrica"], ["tester"]]
 const TERRA := {"cric": Vector3(-1.05, 0, 0.35), "cavalletti": Vector3(0.85, 0, 0.45), "gru": Vector3(1.65, 0, -0.55), "cric_cambio": Vector3(-1.25, 0, -0.45), "vaschetta": Vector3(-0.62, 0, 0.62)}
 const SGUARDI := {
 	"cassetto_0": [Vector3(-0.63, 0.40, 0), 0.92, Vector2(0.0, 0.95)], "cassetto_1": [Vector3(-0.53, 0.40, 0), 0.92, Vector2(0.0, 0.95)],

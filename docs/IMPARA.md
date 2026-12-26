@@ -18,7 +18,7 @@ Uscendo si riprende dallo stesso passo. Da un lavoro di un cliente c'e' il pulsa
 
 ## Diagnosi elettronica
 
-L'ultimo gruppo di Impara: 21 lezioni, 171 passi, un componente alla volta, dal multimetro alla rete tra le centraline.
+L'ultimo gruppo di Impara: 23 lezioni, 195 passi, un componente alla volta, dal multimetro alla rete tra le centraline.
 
 ![Lo schema](img/impara_schema.jpg)
 ![La spina](img/impara_spina.jpg)

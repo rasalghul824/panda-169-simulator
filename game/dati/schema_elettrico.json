@@ -96,6 +96,11 @@
   "N15b": {"nome": "Motorino del tergicristallo, veloce", "tipo": "carico", "pezzo": "motorino_tergicristallo", "watt": 95},
   "M1la": {"nome": "Body computer: lavavetri", "tipo": "pilotato", "pezzo": "body_computer", "se": [["e1", "31", 6]], "quando": {"lava": [1]}},
   "N22": {"nome": "Pompa lavavetri", "tipo": "carico", "pezzo": "pompa_lavavetri", "watt": 30},
+  "W22": {"nome": "Filo: positivo della pompa benzina", "tipo": "filo", "pezzo": "cablaggio_posteriore", "r": 0.0239},
+  "W12": {"nome": "Filo: anabbagliante destro", "tipo": "filo", "pezzo": "cablaggio_anteriore", "r": 0.033},
+  "W06": {"nome": "Filo: elettroventola del radiatore", "tipo": "filo", "pezzo": "cablaggio_anteriore", "r": 0.0056},
+  "W03": {"nome": "Filo: clacson", "tipo": "filo", "pezzo": "cablaggio_anteriore", "r": 0.0087},
+  "W40": {"nome": "Filo: lunotto termico", "tipo": "filo", "pezzo": "cablaggio_frecce", "r": 0.0146},
   "M1lu": {"nome": "Body computer: lunotto termico", "tipo": "pilotato", "pezzo": "body_computer", "se": [["e1", "31", 6]], "quando": {"lunotto": [1]}},
   "LUN": {"nome": "Lunotto termico", "tipo": "carico", "watt": 150},
   "T06b": {"nome": "Relè T06, bobina", "tipo": "carico", "pezzo": "rele T06", "ohm": 90},
@@ -308,14 +313,14 @@
     "87 F11 k1 K17 k2 M10l 31E",
     "k1 K18 k4 M10w 31E",
     "k1 L10 k3 M10v 31E",
-    "87 F22 p1 N40 p2 I50 31R C30 31",
+    "87 F22 p1 W22 p3 N40 p2 I50 31R C30 31",
     "31E C60 31"
    ]},
   {"id": "fari", "codice": "E2011", "nome": "Fari", "breve": "Fari", "testo": "Anabbaglianti dal body computer, un fusibile per lato: se se ne spegne uno solo, non è il comando. Abbaglianti dal relè T02, con un fusibile per tutti e due.",
    "cablaggi": {"cablaggio_anteriore": ["F11 a", "F11 b", "F10 a", "F10 b"], "cablaggio_plancia": ["B1 Y", "H5"]},
    "rami": [
     "30 F01 30P",
-    "30P M1an la F12 ld LDa fd GD 31",
+    "30P M1an la F12 ld W12 lq LDa fd GD 31",
     "la F13 ls LSa fs GS 31",
     "30 T02b x2 M1ab 31",
     "30 T02 t2 F14 lb LDb fd",
@@ -335,20 +340,20 @@
   {"id": "servizi", "codice": "E3000", "nome": "Clacson, tergi e lunotto", "breve": "Clacson e tergi", "testo": "Circuiti semplici: fusibile, comando, utilizzatore, massa. I più adatti per imparare a usare il tester. La pompa lavavetri è una sola per davanti e dietro: il body computer inverte la corrente e l'acqua cambia strada.",
    "cablaggi": {"cablaggio_anteriore": ["N30", "N15", "N22"], "cablaggio_plancia": ["H5"]},
    "rami": [
-    "30 F10 c1 T03 c2 N30 31",
+    "30 F10 c1 T03 c2 W03 c4 N30 31",
     "30 T03b c3 M1cl 31",
     "30P F43 w0 M1t1 w1 N15a 31",
     "w0 M1t2 w2 N15b 31",
     "30P F53 w5 M1la w6 N22 w7 M1lm 31",
     "w5 M1lp w7",
     "w6 M1ln 31",
-    "30P F40 u1 M1lu u2 LUN 31"
+    "30P F40 u1 M1lu u2 W40 u3 LUN 31"
    ]},
   {"id": "grandi", "codice": "E5020", "nome": "Ventola, ABS e servosterzo", "breve": "Grandi consumi", "testo": "I grandi consumatori hanno il loro fusibile maxi. Il servosterzo da solo può chiedere più corrente di tutti i fari insieme: con la batteria debole è il primo a dare spie.",
    "cablaggi": {"cablaggio_anteriore": ["N12", "M50", "K70 dx", "K70 sx"], "cablaggio_plancia": ["M86"], "cablaggio_posteriore": ["K72 dx", "K72 sx"]},
    "rami": [
     "30 T06b v3 M10f 31E",
-    "30 T06 v1 F06 v2 N12a 31",
+    "30 T06 v1 F06 v2 W06 v8 N12a 31",
     "30 T07b v6 M10g 31E",
     "30 T07 v4 F07 v5 N12b 31",
     "30 F04 a4 M50 31",
@@ -598,6 +603,9 @@
   {"id": "altoparlante", "colpevole": "P36", "effetto": {"r": 1000000000.0}, "sintomo": "L'altoparlante davanti a destra prima gracchiava, adesso è muto. Gli altri tre suonano.", "spiegazione": "Bobina di P36 interrotta: il segnale arriva fino a ra6 e non passa corrente. Uno solo muto assolve radio, fusibili e massa. Prima di montare quello nuovo guarda il telo della porta: un cono bagnato si rompe di nuovo."},
   {"id": "filo_altoparlante", "colpevole": "D30r", "effetto": {"r": 1000000000.0}, "sintomo": "L'altoparlante di guida va e viene quando apro la porta. Oggi non torna più.", "spiegazione": "Filo spezzato nel soffietto della porta: segnale in ra3, niente in ra4. Il difetto è nato aprendo la porta, e lì i fili si piegano ogni volta. Provare l'altoparlante con uno buono costa un minuto e lo assolve."},
   {"id": "fusibile_radio", "colpevole": "F35", "effetto": {"r": 1000000000.0}, "sintomo": "La radio non si accende. Però lo strumento di diagnosi, nella presa, funziona.", "spiegazione": "F35 bruciato: manca il consenso della chiave. La memoria arriva da F39, lo stesso della presa di diagnosi, che infatti va. Due fusibili per una radio sola: se ne controlla uno e si dà la colpa alla radio."},
-  {"id": "radio_sveglia", "colpevole": "RAD", "effetto": {"ohm_riposo": 38}, "sintomo": "Dopo due notti ferma la batteria è a terra. Ricaricata, tutto funziona.", "spiegazione": "La radio non si addormenta: a chiave tolta la memoria deve prendere pochi milliampere, qui ne prende centinaia. Si trova con l'amperometro in serie al polo negativo, togliendo un fusibile alla volta finché la corrente crolla: F39. Su F39 c'è anche la presa di diagnosi: staccata la spina della radio, il consumo sparisce."}
+  {"id": "radio_sveglia", "colpevole": "RAD", "effetto": {"ohm_riposo": 38}, "sintomo": "Dopo due notti ferma la batteria è a terra. Ricaricata, tutto funziona.", "spiegazione": "La radio non si addormenta: a chiave tolta la memoria deve prendere pochi milliampere, qui ne prende centinaia. Si trova con l'amperometro in serie al polo negativo, togliendo un fusibile alla volta finché la corrente crolla: F39. Su F39 c'è anche la presa di diagnosi: staccata la spina della radio, il consumo sparisce."},
+  {"id": "filo_pompa", "colpevole": "W22", "effetto": {"r": 0.9}, "sintomo": "In salita si siede e strappa. Le hanno già cambiato la pompa, e non è cambiato niente.", "spiegazione": "Il filo positivo della pompa è marcio dentro, in una vecchia giunta sotto il tappeto. A circuito fermo si leggono 12 volt e sembra buono: mentre la pompa gira se ne perdono quasi 4 lungo il filo, e lei gira piano. Solo la caduta di tensione, misurata col circuito in funzione, lo dice."},
+  {"id": "filo_faro", "colpevole": "W12", "effetto": {"r": 1000000000.0}, "sintomo": "Un anabbagliante spento. La lampadina nuova non si accende.", "spiegazione": "Il filo è tranciato dietro il parafango: il fusibile è buono, la tensione parte ma non arriva alla lampada. Si taglia fino al rame lucido e si giunta un pezzo nuovo."},
+  {"id": "filo_ventola", "colpevole": "W06", "effetto": {"r": 0.8}, "sintomo": "In coda d'estate la temperatura sale, anche se la ventola gira.", "spiegazione": "La ventola gira, ma piano. Il filo è ossidato e si mangia più di 3 volt. Un orecchio attento lo sente; il tester, messo ai due capi del filo mentre la ventola gira, lo dimostra."}
 ]
 }

@@ -1,0 +1,304 @@
+{
+ "nota": "Fili che si possono provare, tagliare e giuntare. r del filo = lunghezza x mohm_m[sezione]. Lunghezze: dal percorso nel modello 3D, stimate. Sezioni e colori: stimati, tranne dove `stato_colore` dice altro. Le vere stanno sullo schema d'officina.",
+ "fonti": {
+  "mohm_m": "https://www.rrkabel.com/products/flyy/ (ISO 6722, massimo a 20 gradi; 4 e 6 mm2 da https://static.rapidonline.com/pdf/12-2390_v1.pdf)",
+  "limiti": "https://alldata.com/ca/en/support/tech-assist/article/voltage-drop-testing",
+  "giunti": "https://www.dsgcanusa.com/product/heat-shrink-insulated-connectors-crimpseal-ii/",
+  "metodo": "https://service.tesla.com/docs/BodyRepair/Body_Repair_Procedures/Model_3/HTML/en-us/GUID-AE516273-769B-43F6-A5AE-36C8942AEBED.html"
+ },
+ "mohm_m": {
+  "0.5": 37.1,
+  "0.75": 24.7,
+  "1": 18.5,
+  "1.5": 12.7,
+  "2.5": 7.6,
+  "4": 4.71,
+  "6": 3.1
+ },
+ "limiti": {
+  "nota": "Massimi indicativi, a circuito in funzione.",
+  "collegamento": 0.0,
+  "filo": 0.2,
+  "interruttore": 0.3,
+  "massa": 0.1
+ },
+ "giunti": {
+  "rosso": [
+   0.5,
+   1.5
+  ],
+  "blu": [
+   1.5,
+   2.5
+  ],
+  "giallo": [
+   4,
+   6
+  ]
+ },
+ "spelatura_mm": [
+  7.5,
+  10
+ ],
+ "gioco": {
+  "nota": "Numeri di gioco, stimati: ohm di ogni giunzione, minuti, euro dei materiali.",
+  "ohm": {
+   "buono": 0.0015,
+   "stagno": 0.001,
+   "largo": 0.18,
+   "schiacciato_male": 0.12,
+   "attorcigliato": 0.05,
+   "verde": 0.35,
+   "fili_tagliati": 0.03,
+   "corto_di_spelatura": 0.1
+  },
+  "minuti": 25,
+  "minuti_intero": 70,
+  "euro": 4.0,
+  "euro_intero": 9.0,
+  "verde_mm": 28
+ },
+ "cavi": [
+  {
+   "id": "W22",
+   "nome": "Positivo della pompa benzina",
+   "tavola": "iniezione",
+   "nodi": [
+    "p1",
+    "p3"
+   ],
+   "sezione": 2.5,
+   "lunghezza": 3.15,
+   "colore": [
+    "Z",
+    "G"
+   ],
+   "comandi": {
+    "chiave": 1
+   },
+   "pezzo": "cablaggio_posteriore",
+   "dove": "Dal fusibile F22, nel cofano, sotto il tappeto fino al serbatoio. Il punto debole è il passaggio nel pianale, dove arriva l'acqua.",
+   "sospetti": [
+    "filo_pompa"
+   ],
+   "stato_colore": "Schema Fiat E5030"
+  },
+  {
+   "id": "W12",
+   "nome": "Anabbagliante destro",
+   "tavola": "fari",
+   "nodi": [
+    "ld",
+    "lq"
+   ],
+   "sezione": 1.5,
+   "lunghezza": 2.6,
+   "colore": [
+    "H",
+    "N"
+   ],
+   "comandi": {
+    "chiave": 1,
+    "luci": 2
+   },
+   "pezzo": "cablaggio_anteriore",
+   "dove": "Dal fusibile F12 al faro destro, dietro il parafango. Vicino al faro lo mangiano i roditori e lo cuoce il calore.",
+   "sospetti": [
+    "filo_faro"
+   ]
+  },
+  {
+   "id": "W06",
+   "nome": "Elettroventola del radiatore",
+   "tavola": "grandi",
+   "nodi": [
+    "v2",
+    "v8"
+   ],
+   "sezione": 2.5,
+   "lunghezza": 0.74,
+   "colore": [
+    "R",
+    "N"
+   ],
+   "comandi": {
+    "chiave": 1,
+    "motore_caldo": 1
+   },
+   "pezzo": "cablaggio_anteriore",
+   "dove": "Dal fusibile F06 alla ventola, davanti al motore: acqua, sale e vibrazioni.",
+   "sospetti": [
+    "filo_ventola"
+   ]
+  },
+  {
+   "id": "W03",
+   "nome": "Clacson",
+   "tavola": "servizi",
+   "nodi": [
+    "c2",
+    "c4"
+   ],
+   "sezione": 1,
+   "lunghezza": 0.47,
+   "colore": [
+    "V",
+    "N"
+   ],
+   "comandi": {
+    "chiave": 1,
+    "clacson": 1
+   },
+   "pezzo": "cablaggio_anteriore",
+   "dove": "Dal relè T03 al clacson, dietro il paraurti. Sfrega contro la lamiera e va a massa.",
+   "sospetti": [
+    "filo_clacson"
+   ],
+   "corto": "F10"
+  },
+  {
+   "id": "W40",
+   "nome": "Lunotto termico",
+   "tavola": "servizi",
+   "nodi": [
+    "u2",
+    "u3"
+   ],
+   "sezione": 4,
+   "lunghezza": 3.1,
+   "colore": [
+    "N",
+    "R"
+   ],
+   "comandi": {
+    "chiave": 1,
+    "lunotto": 1
+   },
+   "pezzo": "cablaggio_frecce",
+   "dove": "Dal body computer al lunotto, nel montante e nel soffietto del portellone. Dodici ampere: è il filo che perde di più.",
+   "sospetti": []
+  },
+  {
+   "id": "D30",
+   "nome": "Alzacristallo di guida, nel soffietto",
+   "tavola": "alzacristalli",
+   "nodi": [
+    "vg2",
+    "vg3"
+   ],
+   "sezione": 1.5,
+   "lunghezza": 0.55,
+   "colore": [
+    "B",
+    "R"
+   ],
+   "comandi": {
+    "chiave": 1,
+    "vetro_guida": 1
+   },
+   "pezzo": "cablaggio_porta_ant",
+   "dove": "Nel soffietto tra montante e porta: si piega ogni volta che apri.",
+   "sospetti": [
+    "filo_soffietto"
+   ],
+   "piega": true
+  },
+  {
+   "id": "D30r",
+   "nome": "Altoparlante di guida, nel soffietto",
+   "tavola": "radio",
+   "nodi": [
+    "ra3",
+    "ra4"
+   ],
+   "sezione": 0.75,
+   "lunghezza": 0.55,
+   "colore": [
+    "R",
+    "H"
+   ],
+   "comandi": {
+    "chiave": 1,
+    "radio": 1
+   },
+   "pezzo": "cablaggio_porta_ant",
+   "dove": "Nello stesso soffietto dell'alzacristallo.",
+   "sospetti": [
+    "filo_altoparlante"
+   ],
+   "piega": true
+  },
+  {
+   "id": "D40m",
+   "nome": "Massa del portellone, nel soffietto",
+   "tavola": "portellone",
+   "nodi": [
+    "31T",
+    "31R"
+   ],
+   "sezione": 1.5,
+   "lunghezza": 0.6,
+   "colore": [
+    "N",
+    ""
+   ],
+   "comandi": {
+    "chiave": 1,
+    "portellone": 1
+   },
+   "pezzo": "cablaggio_portellone",
+   "dove": "Nel soffietto in alto: ogni apertura è una piega. È la massa di serratura, tergilunotto e luci targa.",
+   "sospetti": [
+    "fili_portellone"
+   ],
+   "piega": true
+  },
+  {
+   "id": "D40t",
+   "nome": "Luci targa, nel soffietto",
+   "tavola": "luci_portellone",
+   "nodi": [
+    "po",
+    "ptg"
+   ],
+   "sezione": 0.75,
+   "lunghezza": 0.6,
+   "colore": [
+    "G",
+    "N"
+   ],
+   "comandi": {
+    "chiave": 1,
+    "luci": 1
+   },
+   "pezzo": "cablaggio_portellone",
+   "dove": "Nello stesso soffietto della massa.",
+   "sospetti": [
+    "fili_portellone"
+   ],
+   "piega": true
+  },
+  {
+   "id": "A54",
+   "nome": "Massa comune dei sensori",
+   "tavola": "",
+   "nodi": [],
+   "sezione": 0.5,
+   "lunghezza": 1.2,
+   "colore": [
+    "V",
+    ""
+   ],
+   "comandi": {
+    "chiave": 1
+   },
+   "pezzo": "cablaggio_motore",
+   "dove": "Dal piedino A54 della centralina motore si divide verso farfalla, fase, acqua e pressione. Vicino allo scarico la guaina si cuoce.",
+   "sospetti": [
+    "massa_sensori"
+   ],
+   "ampere": 0.02,
+   "sano_volt": 0.01
+  }
+ ]
+}

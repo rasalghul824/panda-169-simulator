@@ -499,6 +499,20 @@ class Paziente:
             return "0,0 V e 0,0 V: la centralina motore è spenta"
         return "0,0 V e 5,0 V" if self.circuito.e["CANc"].get("muto", False) else "0,4 V e 4,6 V"
 
+    def _caduta(self, comandi, a, b):
+        x = abs(self.metti("mar").circuito.comanda(**comandi).v(a, b))
+        return "Meno di 0,3 V" if x < 0.3 else virgola(x) + " V"
+
+    def _caduta_pompa(self):
+        return self._caduta({}, "p1", "p3")
+
+    def _caduta_ventola(self):
+        return self._caduta({"motore_caldo": 1}, "v2", "v8")
+
+    def _volt_faro(self):
+        x = self.metti("mar").circuito.comanda(luci=2).v("lq", "fd")
+        return "Più di 11 V" if x > 11 else virgola(x) + " V"
+
     def _massa_sensori(self):
         return "Meno di 0,1 V" if self.p["massa_sensori"] else "4,7 V"
 

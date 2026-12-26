@@ -208,6 +208,13 @@ func condizioni(x: Dictionary) -> Array:
 		if d.oscilloscopio == null or d._nuova.get(6, false):
 			return out
 		_dell_oscilloscopio(v, out)
+	elif v.get("pagina", "") == "Cavi":
+		var b := d.banco
+		if b == null or d._nuova.get(7, false):
+			return out
+		out.append(["Filo: %s" % RiparaFilo.scheda(v.cavo).nome, func() -> bool: return b.cavo == v.cavo, func() -> void: b.scegli(v.cavo), []])
+		if v.has("fin_qui"):
+			out.append([BancoCavi.TITOLI[v.fin_qui], func() -> bool: return b.arrivato(v.fin_qui), func() -> void: b.fai_bene(v.fin_qui), []])
 	elif v.has("errori"):
 		out.append(["Leggi gli errori della centralina motore", func() -> bool: return d.letti, func() -> void: d.scanner.vai("errori"), []])
 	return out
@@ -261,6 +268,8 @@ func _del_multimetro(v: Dictionary, out: Array) -> void:
 			out.append(["Puntale nero: %s" % _detto_filo(v.sensore, v.nero), func() -> bool: return m.puntali()[1] == n, func() -> void: m.tocca_filo(n, true), [n]])
 		else:
 			out.append(["Puntale nero: %s" % FoglioTester.nome_nodo(v.nero), func() -> bool: return m.foglio.nero == v.nero, func() -> void: m.foglio.tocca(v.nero, true), [v.nero]])
+	if v.has("ponte"):
+		out.append(["Ponte 10 A tra i due puntali", func() -> bool: return v.ponte == m.foglio.ponte, m.ponte, []])
 	if v.has("pezzo"):
 		out.append(["Tocca il simbolo %s" % v.pezzo, func() -> bool: return m.foglio.scelto == v.pezzo, func() -> void:
 			m.foglio.scelto = v.pezzo
@@ -352,6 +361,8 @@ func lettura() -> String:
 			return "" if diagnosi.multimetro == null or is_nan(diagnosi.multimetro.valore) else diagnosi.multimetro.scritto()
 		"Oscilloscopio":
 			return diagnosi.oscilloscopio.letture[0] if diagnosi.oscilloscopio else ""
+		"Cavi":
+			return Paziente.virgola(diagnosi.banco.caduta(), 2) + " V di caduta" if diagnosi.banco and diagnosi.banco.fase() == "collauda" else ""
 		"Scanner":
 			return ", ".join(diagnosi._codici) if diagnosi._codici else "Nessun errore"
 	return ""

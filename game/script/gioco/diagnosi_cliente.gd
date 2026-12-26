@@ -50,7 +50,7 @@ func mostra_pagina(i: int) -> void:
 
 ## Testi piu' grandi, e la pagina scorre: i pezzi elettrici sono cinquanta. Ogni pagina ricorda dov'era.
 func _da_telefono(i: int) -> void:
-	if i in [1, 5, 6]:
+	if i in [1, 5, 6, 7]:
 		return  # gli strumenti hanno le loro misure
 	if _corpo.get_child(0) is ScrollContainer:
 		return  # gia' fatto: cambiando pagina si passa di qui due volte
@@ -111,6 +111,16 @@ func accusa(sospetto: String) -> bool:
 	if lavoro and Paziente.dati().sospetti.has(sospetto):
 		gioco.ordina(lavoro, sospetto)
 	return false
+
+
+## Il filo si rifa' qui, sull'auto: niente pezzo da ordinare.
+func filo_rifatto(c: Dictionary, malato: bool, euro: float) -> void:
+	annota("Filo rifatto: " + c.nome, "giunta buona")
+	if malato and not lavoro.ordine and not lavoro.montato:
+		gioco.filo_rifatto(lavoro, euro)
+		return
+	_messaggio = "%s: la giunta è buona, ma il difetto resta uguale. Quel filo era sano." % c.nome if not malato else "Hai già ordinato un pezzo: rendilo, poi consegna il filo rifatto."
+	mostra_pagina(7)
 
 
 func _pagina_auto() -> void:

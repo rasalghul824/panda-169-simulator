@@ -656,6 +656,28 @@ func _volt_can() -> String:
 	return "0,0 V e 5,0 V" if _muto("CANc") else "0,4 V e 4,6 V"
 
 
+func _caduta(comandi: Dictionary, a: String, b: String) -> String:
+	metti("mar")
+	circuito.comanda(comandi)
+	var x := absf(circuito.v(a, b))
+	return "Meno di 0,3 V" if x < 0.3 else virgola(x) + " V"
+
+
+func _caduta_pompa() -> String:
+	return _caduta({}, "p1", "p3")
+
+
+func _caduta_ventola() -> String:
+	return _caduta({"motore_caldo": 1}, "v2", "v8")
+
+
+func _volt_faro() -> String:
+	metti("mar")
+	circuito.comanda({"luci": 2})
+	var x := circuito.v("lq", "fd")
+	return "Più di 11 V" if x > 11.0 else virgola(x) + " V"
+
+
 func _massa_sensori() -> String:
 	return "Meno di 0,1 V" if p.massa_sensori else "4,7 V"
 

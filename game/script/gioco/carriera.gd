@@ -118,7 +118,7 @@ static func _lavoro(x: Variant) -> Dictionary:
 static func _bianco(id_guasto: String) -> Dictionary:
 	return {"id": 0, "guasto": id_guasto, "nome": "", "auto": {}, "giorno": 1, "entro": 1, "standard": 60,
 		"minuti": 0, "prove": [], "collegato": false, "letti": false,      # diagnosi
-		"ordine": {}, "montato": "", "guarito": false, "sbagliati": [], "costi": 0.0,  # pezzi
+		"ordine": {}, "montato": "", "guarito": false, "sbagliati": [], "costi": 0.0, "giuntato": 0.0,  # pezzi; giuntato = euro di materiale, se si e' rifatto il filo invece di cambiare il cablaggio
 		"officina": {}, "viti_male": [], "rotte": 0, "collaudato": false}   # smontaggio in corso e collaudo
 
 
@@ -302,6 +302,15 @@ func monta(l: Dictionary) -> void:
 	l.ordine = {}
 
 
+## Il filo malato e' stato giuntato durante la diagnosi: niente ricambio, solo un po' di materiale. Resta il collaudo.
+func giunta(l: Dictionary, euro: float) -> void:
+	l.montato = guasto(l.guasto).colpevole
+	l.guarito = true
+	l.giuntato = euro
+	l.costi += euro
+	_segna("Filo, giunti e guaina, per %s" % l.nome, -euro)
+
+
 # --- fine lavoro ----------------------------------------------------------------------------------------------------
 
 ## Smontaggio finito. `viti`: [nome, giudizio] di quelle non a posto; `rotte`: quante si sono spezzate o rovinate.
@@ -341,8 +350,10 @@ func ritardo(l: Dictionary) -> int:
 ## Le righe del conto: [voce, euro]. La somma e' quello che entra; i pezzi sono gia' stati pagati al ricambista.
 func conto(l: Dictionary) -> Array:
 	var pezzo: float = Listino.prezzo(Paziente.dati().sospetti[guasto(l.guasto).colpevole].pezzo).euro
+	if l.giuntato:
+		pezzo = snappedf(l.giuntato * 2.0, 0.01)
 	var ore: float = l.standard / 60.0
-	var righe := [["Manodopera, %s ore a %s" % [Paziente.virgola(ore), Listino.euro(snappedf(tariffa(), 0.01))], snappedf(ore * tariffa(), 0.01)], [nome_pezzo(guasto(l.guasto).colpevole), pezzo]]
+	var righe := [["Manodopera, %s ore a %s" % [Paziente.virgola(ore), Listino.euro(snappedf(tariffa(), 0.01))], snappedf(ore * tariffa(), 0.01)], ["Filo rifatto: materiale" if l.giuntato else nome_pezzo(guasto(l.guasto).colpevole), pezzo]]
 	var tardi := mini(ritardo(l), 3)
 	if tardi:
 		righe.append(["Sconto per %d %s di ritardo" % [ritardo(l), "giorno" if ritardo(l) == 1 else "giorni"], -snappedf((righe[0][1] + pezzo) * 0.1 * tardi, 0.01)])

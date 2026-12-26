@@ -104,6 +104,10 @@ func _misura(x: Dictionary, dove: String) -> void:
 			return
 		verifica(alto >= x.atteso[0] and alto <= x.atteso[1], "%s: arriva a %.3f, atteso %s" % [dove, alto, x.atteso])
 		return
+	if x.vuole.pagina == "Cavi":
+		var c := e.diagnosi.banco.caduta()
+		verifica(c >= x.atteso[0] and c <= x.atteso[1] and e.diagnosi.banco.buono(), "%s: caduta %.3f, atteso %s" % [dove, c, x.atteso])
+		return
 	var m := e.diagnosi.multimetro
 	if x.atteso is String:
 		verifica(is_inf(m.valore), "%s: %s" % [dove, m.scritto()])

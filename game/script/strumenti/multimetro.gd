@@ -72,6 +72,8 @@ func _init(di: DiagnosiAuto) -> void:
 ## Un'altra auto sul ponte.
 func nuovo() -> void:
 	circuito = Circuito.new(diagnosi.paziente.guasto.get("circuito", ""))
+	RiparaFilo.applica(circuito, diagnosi.riparati)
+	foglio.ponte = []
 	batteria = true
 	bruciato = false
 	modo = "OFF"
@@ -186,6 +188,7 @@ func _scelte() -> void:
 			batteria = not batteria
 			_scelte()
 			leggi(), not batteria)
+		_pulsante(_sotto, "Togli il ponte" if foglio.ponte else "Ponte 10 A", ponte, foglio.ponte != [])
 	else:
 		_foglio_sensore()
 		for s: Array in [["mar", "Quadro acceso"], ["avvio", "Motorino"], ["minimo", "Al minimo"], ["alto", "3000 giri"]]:
@@ -193,6 +196,42 @@ func _scelte() -> void:
 				_stato = s[0]
 				_scelte()
 				leggi(), _stato == s[0])
+
+
+## Un filo volante col suo fusibile tra i due puntali: prova se un pezzo lavora scavalcando un comando o un filo rotto.
+func ponte() -> void:
+	if foglio.ponte:
+		_togli_ponte()
+		avviso = ""
+	elif foglio.rosso == "" or foglio.rosso == foglio.nero:
+		_messaggio.text = "Ponte: metti i due puntali sui due punti da unire, poi ripremi."
+		return
+	elif _airbag(foglio.rosso) or _airbag(foglio.nero):
+		_messaggio.text = "FERMO. Mai un ponte sull'airbag: lo fai scoppiare."
+		return
+	else:
+		foglio.ponte = [foglio.rosso, foglio.nero]
+		circuito.e["ponte"] = {"nome": "Ponte volante", "tipo": "fusibile", "ampere": 10.0}
+		circuito.rami.append(["ponte", foglio.rosso, foglio.nero])
+		circuito.calcola()
+	_scelte()
+	foglio.foglio.queue_redraw()
+	leggi()
+	if circuito.bruciati.has("ponte"):
+		_togli_ponte()
+		_scelte()
+		foglio.foglio.queue_redraw()
+		_messaggio.text = "PAF: è saltato il fusibile del ponte, 10 ampere. Hai unito un positivo a una massa, o un pezzo in corto. Senza fusibile bruciava il filo."
+	elif foglio.ponte:
+		_messaggio.text = "Ponte messo, ci passano %s A. Se adesso il pezzo lavora, il guasto sta tra questi due punti. È una prova: non si lascia lì." % Paziente.virgola(absf(circuito.ampere.ponte), 1)
+
+
+func _togli_ponte() -> void:
+	foglio.ponte = []
+	circuito.rami = circuito.rami.filter(func(r: Array) -> bool: return r[0] != "ponte")
+	circuito.e.erase("ponte")
+	circuito.bruciati.erase("ponte")
+	circuito.calcola()
 
 
 func _foglio_sensore() -> void:

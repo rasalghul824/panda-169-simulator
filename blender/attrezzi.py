@@ -9,6 +9,7 @@ import math
 from comune import MODELLI, RADICE, chiudi, cilindro, estruso, fondi, materiale, posa, rettangolo, rifinisci, scena_vuota, sottrai, tornito, unisci, vesti
 
 import bpy  # noqa: E402
+import attrezzi_cavi as V  # noqa: E402
 import attrezzi_grandi as G  # noqa: E402
 import strumenti as S  # noqa: E402
 from mathutils import Euler  # noqa: E402
@@ -213,7 +214,14 @@ def mazzuolo():
 
 
 G.usa(m, cil, scatola, girato)
+V.usa(m, cil, scatola, girato)
 SPECIALI = {
+    "tronchesina": V.tronchesina,
+    "spelafili": V.spelafili,
+    "crimpatrice": V.crimpatrice,
+    "saldatore": V.saldatore,
+    "pistola_calda": V.pistola_calda,
+    "giunti": V.giunti,
     "cric": G.cric,
     "cavalletti": G.cavalletti,
     "gru": G.gru,

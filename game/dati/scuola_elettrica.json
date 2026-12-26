@@ -1,5 +1,5 @@
 {
- "nota": "Lezioni di diagnosi elettronica (Impara). vuole = come si mettono strumenti e auto; atteso = campo della misura, provato da solo_elettrica.gd (minimo e massimo; per l'oscilloscopio e' il punto piu' alto della prima sonda, basso il piu' basso; OL = interrotto); segui = percorso sullo schema; auto = guasto sul ponte da questo passo in poi. Piedini e colori: strumenti.json.",
+ "nota": "Lezioni di diagnosi elettronica (Impara). vuole = come si mettono strumenti e auto; atteso = campo della misura, provato da solo_elettrica.gd (minimo e massimo; per l'oscilloscopio e' il punto piu' alto della prima sonda, basso il piu' basso; OL = interrotto; per Cavi e' la caduta); segui = percorso sullo schema; cavo e fin_qui = filo e fase del banco dei cavi; auto = guasto sul ponte da questo passo in poi. Piedini e colori: strumenti.json.",
  "lezioni": [
   {
    "id": "tester",
@@ -385,6 +385,410 @@
      ],
      "giusta": 0,
      "dopo": "Il motore cerca la massa per altre strade: i cavi della frizione e del cambio. Se li trovi caldi o fusi, il motivo è questo."
+    }
+   ]
+  },
+  {
+   "id": "caduta",
+   "titolo": "Caduta di tensione",
+   "breve": "La prova che trova fili marci, contatti sporchi e masse cattive.",
+   "capire": "Anche un filo è un pezzo del circuito: ha pochi millesimi di ohm e si mangia pochi decimi di volt. Se marcisce se ne mangia tanti, e al pezzo ne arrivano meno. A circuito fermo non si vede niente: la caduta c'è solo mentre passa corrente. Massimi indicativi: 0,2 volt lungo un filo, 0,3 su un interruttore o un relè, 0,1 su una massa.",
+   "sicurezza": "Circuito in funzione vuol dire pompa, ventole e motore che girano: mani e fili lontani. Misura da dietro la spina, con puntali sottili. Mai infilare il puntale nel contatto: lo allarga e il guasto lo crei tu.",
+   "guasti": [
+    "filo_pompa",
+    "filo_ventola",
+    "pompa_debole"
+   ],
+   "passi": [
+    {
+     "titolo": "Il filo sullo schema",
+     "testo": "Il cerchietto è un filo vero, con la sua lunghezza.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "iniezione",
+      "comandi": {
+       "chiave": 1
+      }
+     },
+     "segui": [
+      [
+       "F22",
+       "F22: da qui parte il positivo della pompa."
+      ],
+      [
+       "W22",
+       "W22, il filo: circa tre metri, dal cofano al serbatoio."
+      ],
+      [
+       "N40",
+       "N40, la pompa: più di 6 ampere."
+      ]
+     ],
+     "colori": true
+    },
+    {
+     "titolo": "Lungo il filo",
+     "testo": "Rosso all'inizio, nero alla fine, pompa che gira. Il tester segna direttamente quanto si perde.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "iniezione",
+      "comandi": {
+       "chiave": 1
+      },
+      "manopola": "V",
+      "rosso": "p1",
+      "nero": "p3"
+     },
+     "atteso": [
+      0.05,
+      0.2
+     ],
+     "dopo": "Un decimo e mezzo: normale per tre metri con 6 ampere."
+    },
+    {
+     "titolo": "Sul relè",
+     "testo": "Rosso prima di T09, nero dopo.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "iniezione",
+      "comandi": {
+       "chiave": 1
+      },
+      "manopola": "V",
+      "rosso": "30",
+      "nero": "87"
+     },
+     "atteso": [
+      -0.01,
+      0.1
+     ],
+     "dopo": "Pochi centesimi. Oltre 0,3 il contatto è bruciato."
+    },
+    {
+     "titolo": "Sulla massa",
+     "testo": "Rosso dopo l'inerziale, nero sul polo meno.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "iniezione",
+      "comandi": {
+       "chiave": 1
+      },
+      "manopola": "V",
+      "rosso": "31R",
+      "nero": "0"
+     },
+     "atteso": [
+      -0.01,
+      0.1
+     ],
+     "dopo": "Sotto 0,1: buona."
+    },
+    {
+     "titolo": "In salita si siede",
+     "testo": "Hanno già cambiato la pompa. Volt alla sua spina, mentre gira.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "iniezione",
+      "comandi": {
+       "chiave": 1
+      },
+      "manopola": "V",
+      "rosso": "p3",
+      "nero": "31"
+     },
+     "atteso": [
+      7,
+      9.5
+     ],
+     "dopo": "Poco più di 8 volt: la pompa gira, ma piano. Ecco perché ronza e non fa pressione.",
+     "auto": "filo_pompa"
+    },
+    {
+     "titolo": "E all'inizio del filo?",
+     "testo": "Nero di nuovo sulla scocca, rosso dopo F22.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "iniezione",
+      "comandi": {
+       "chiave": 1
+      },
+      "manopola": "V",
+      "rosso": "p1",
+      "nero": "31"
+     },
+     "atteso": [
+      12.0,
+      12.8
+     ],
+     "dopo": "Qui ci sono tutti. Si perdono per strada."
+    },
+    {
+     "titolo": "La prova che accusa il filo",
+     "testo": "Un puntale per capo.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "iniezione",
+      "comandi": {
+       "chiave": 1
+      },
+      "manopola": "V",
+      "rosso": "p1",
+      "nero": "p3"
+     },
+     "atteso": [
+      3.5,
+      4.5
+     ],
+     "dopo": "Quasi 4 volt lungo un filo che ne deve perdere 0,2. Trovato."
+    },
+    {
+     "titolo": "Perché l'ohmmetro inganna",
+     "testo": "Batteria staccata, ohm del filo.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "iniezione",
+      "comandi": {
+       "chiave": 0
+      },
+      "manopola": "ohm",
+      "rosso": "p1",
+      "nero": "p3",
+      "batteria": false
+     },
+     "atteso": [
+      0.5,
+      1.5
+     ],
+     "dopo": "Meno di un ohm: molti direbbero buono. Ma con 4 o 5 ampere, 0,9 ohm fanno quasi 4 volt."
+    },
+    {
+     "titolo": "La prova del nove: il ponte",
+     "testo": "Un filo volante col suo fusibile, al posto di quello sospetto. Si usa solo per provare.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "iniezione",
+      "comandi": {
+       "chiave": 1
+      },
+      "manopola": "V",
+      "rosso": "p1",
+      "nero": "p3",
+      "ponte": [
+       "p1",
+       "p3"
+      ]
+     },
+     "dopo": "La caduta sparisce e la pompa riprende forza. Pompa buona, filo da rifare."
+    },
+    {
+     "titolo": "Come si fa bene?",
+     "domanda": "Vuoi la caduta di tensione su una spina sospetta.",
+     "risposte": [
+      "Circuito acceso, un puntale prima e uno dopo la spina",
+      "Spina staccata, un puntale per parte",
+      "Batteria staccata, in ohm"
+     ],
+     "giusta": 0,
+     "dopo": "Senza corrente non c'è caduta: una spina marcia e una nuova segnano tutte e due zero."
+    }
+   ]
+  },
+  {
+   "id": "giunta",
+   "titolo": "Tagliare e giuntare un filo",
+   "breve": "Dal filo tranciato alla giunta sigillata, col collaudo.",
+   "capire": "Un filo marcio non si ripara col nastro. Si taglia finché il rame torna lucido, si mette un pezzo nuovo della stessa sezione, si giunta a pressione e si sigilla con la guaina a colla. Fatto bene, dura quanto il filo.",
+   "sicurezza": "Batteria staccata prima di tagliare. Mai giuntare i fili dell'airbag. La pistola ad aria calda arriva a centinaia di gradi: lontano da benzina, plastica e tappezzeria.",
+   "guasti": [
+    "filo_faro",
+    "filo_soffietto",
+    "corto_clacson",
+    "filo_pompa"
+   ],
+   "passi": [
+    {
+     "titolo": "La lampada nuova non si accende",
+     "testo": "Volt alla spina del faro destro.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "fari",
+      "comandi": {
+       "chiave": 1,
+       "luci": 2
+      },
+      "manopola": "V",
+      "rosso": "lq",
+      "nero": "fd"
+     },
+     "atteso": [
+      -0.1,
+      0.1
+     ],
+     "dopo": "Niente: la lampada non c'entra.",
+     "auto": "filo_faro"
+    },
+    {
+     "titolo": "Dopo il fusibile",
+     "testo": "Filo ld, verso la scocca.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "fari",
+      "comandi": {
+       "chiave": 1,
+       "luci": 2
+      },
+      "manopola": "V",
+      "rosso": "ld",
+      "nero": "31"
+     },
+     "atteso": [
+      12.0,
+      12.8
+     ],
+     "dopo": "Qui c'è. Il filo tra F12 e il faro è interrotto."
+    },
+    {
+     "titolo": "Apri il banco dei cavi",
+     "testo": "Pagina Cavi, Anabbagliante destro.",
+     "vuole": {
+      "pagina": "Cavi",
+      "cavo": "W12"
+     },
+     "dopo": "Sezione, lunghezza e colore: servono per comprare il pezzo giusto.",
+     "legge": false
+    },
+    {
+     "titolo": "Stacca la batteria",
+     "testo": "Premi «Taglia e ripara questo filo».",
+     "vuole": {
+      "pagina": "Cavi",
+      "cavo": "W12",
+      "fin_qui": "batteria"
+     },
+     "dopo": "Il tronchese tocca filo e lamiera insieme: con la batteria attaccata è un corto.",
+     "legge": false
+    },
+    {
+     "titolo": "Taglia",
+     "testo": "Se vedi verde, taglia ancora.",
+     "vuole": {
+      "pagina": "Cavi",
+      "cavo": "W12",
+      "fin_qui": "taglio"
+     },
+     "dopo": "L'ossido corre dentro la guaina anche per centimetri. Lucido vuol dire rosa, brillante, morbido.",
+     "legge": false
+    },
+    {
+     "titolo": "Scegli il filo",
+     "testo": "La stessa sezione: 1,5.",
+     "vuole": {
+      "pagina": "Cavi",
+      "cavo": "W12",
+      "fin_qui": "filo"
+     },
+     "dopo": "Più sottile scalda, e il fusibile da 10 ampere non lo salva: è fatto per il filo di fabbrica.",
+     "legge": false
+    },
+    {
+     "titolo": "Infila la guaina",
+     "testo": "Adesso, non dopo.",
+     "vuole": {
+      "pagina": "Cavi",
+      "cavo": "W12",
+      "fin_qui": "guaina"
+     },
+     "dopo": "È l'errore che fanno tutti: giunta finita e guaina ancora sul banco. Si ricomincia.",
+     "legge": false
+    },
+    {
+     "titolo": "Spela",
+     "testo": "Tacca 1,5 e circa 8 millimetri.",
+     "vuole": {
+      "pagina": "Cavi",
+      "cavo": "W12",
+      "fin_qui": "spela"
+     },
+     "dopo": "Conta che i trefoli ci siano tutti. Se qualcuno cade, la tacca era piccola.",
+     "legge": false
+    },
+    {
+     "titolo": "Giunta",
+     "testo": "1,5 va nel rosso, e nella sede rossa.",
+     "vuole": {
+      "pagina": "Cavi",
+      "cavo": "W12",
+      "fin_qui": "giunto"
+     },
+     "dopo": "La pinza a cricchetto non si apre finché non ha stretto abbastanza. Quella universale non lo sa.",
+     "legge": false
+    },
+    {
+     "titolo": "Tira",
+     "testo": "Forte, con le mani.",
+     "vuole": {
+      "pagina": "Cavi",
+      "cavo": "W12",
+      "fin_qui": "tira"
+     },
+     "dopo": "Se si sfila adesso è una fortuna.",
+     "legge": false
+    },
+    {
+     "titolo": "Scalda e fissa",
+     "testo": "Una decina di secondi per guaina, poi le fascette.",
+     "vuole": {
+      "pagina": "Cavi",
+      "cavo": "W12",
+      "fin_qui": "fissa"
+     },
+     "dopo": "La colla che esce dai bordi è il segno che l'acqua non entra più.",
+     "legge": false
+    },
+    {
+     "titolo": "Collaudo",
+     "testo": "Fari accesi, tester ai due capi.",
+     "vuole": {
+      "pagina": "Cavi",
+      "cavo": "W12",
+      "fin_qui": "collauda"
+     },
+     "dopo": "Sotto 0,2: buona come il filo di fabbrica.",
+     "atteso": [
+      0.05,
+      0.2
+     ]
+    },
+    {
+     "titolo": "L'ultima parola al multimetro",
+     "testo": "Volt alla spina del faro.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "fari",
+      "comandi": {
+       "chiave": 1,
+       "luci": 2
+      },
+      "manopola": "V",
+      "rosso": "lq",
+      "nero": "fd"
+     },
+     "atteso": [
+      11.5,
+      12.8
+     ],
+     "dopo": "Luce. Si rimisura sempre con la prova che aveva trovato il guasto."
+    },
+    {
+     "titolo": "Filo rotto nel soffietto della porta",
+     "domanda": "Lo stagno o il giunto a pressione?",
+     "risposte": [
+      "Il giunto a pressione, e fuori dalla piega",
+      "Lo stagno, che non si vede",
+      "Attorcigliato e nastro: lì non piove"
+     ],
+     "giusta": 0,
+     "dopo": "Lo stagno rende rigido il filo: dove si piega si spezza accanto. Se puoi, metti il tratto nuovo lungo tutto il soffietto, con le giunte fuori."
     }
    ]
   },

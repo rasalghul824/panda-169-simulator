@@ -14618,5 +14618,95 @@
   ],
   "passo_mm": 2.97,
   "raggio_mm": 2.97
+ },
+ "attrezzo_crimpatrice": {
+  "file": "attrezzo_crimpatrice",
+  "min_mm": [
+   -17.806,
+   -5.406,
+   -42.3023
+  ],
+  "lati_mm": [
+   256.04,
+   34.6,
+   88.23
+  ],
+  "passo_mm": 1.73,
+  "raggio_mm": 1.73
+ },
+ "attrezzo_giunti": {
+  "file": "attrezzo_giunti",
+  "min_mm": [
+   -73.234,
+   -3.234,
+   -48.234
+  ],
+  "lati_mm": [
+   147.0,
+   30.87,
+   99.96
+  ],
+  "passo_mm": 1.47,
+  "raggio_mm": 1.47
+ },
+ "attrezzo_pistola_calda": {
+  "file": "attrezzo_pistola_calda",
+  "min_mm": [
+   -7.26,
+   -7.86,
+   -41.26
+  ],
+  "lati_mm": [
+   280.5,
+   85.8,
+   231.0
+  ],
+  "passo_mm": 3.3,
+  "raggio_mm": 3.3
+ },
+ "attrezzo_saldatore": {
+  "file": "attrezzo_saldatore",
+  "min_mm": [
+   -3.96,
+   -3.96,
+   -73.8191
+  ],
+  "lati_mm": [
+   297.0,
+   32.4,
+   91.8
+  ],
+  "passo_mm": 1.8,
+  "raggio_mm": 1.8
+ },
+ "attrezzo_spelafili": {
+  "file": "attrezzo_spelafili",
+  "min_mm": [
+   -14.75,
+   -3.2555,
+   -33.5606
+  ],
+  "lati_mm": [
+   192.5,
+   21.25,
+   67.5
+  ],
+  "passo_mm": 1.25,
+  "raggio_mm": 1.25
+ },
+ "attrezzo_tronchesina": {
+  "file": "attrezzo_tronchesina",
+  "min_mm": [
+   -5.464,
+   -2.9695,
+   -31.8054
+  ],
+  "lati_mm": [
+   142.24,
+   20.16,
+   63.84
+  ],
+  "passo_mm": 1.12,
+  "raggio_mm": 1.12
  }
 }

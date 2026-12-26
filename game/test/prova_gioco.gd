@@ -68,8 +68,8 @@ func regole() -> void:
 	_ok(Listino.euro(1234.5) == "1.234 €" or Listino.euro(1234.5) == "1.235 €", "migliaia: %s" % Listino.euro(1234.5))
 	_ok(Listino.euro(-7.5) == "-7,50 €" and Listino.euro(30.0) == "30 €", "euro con la virgola")
 	var visti := {}
-	for i in 400:
-		c.fatti = i / 4
+	for i in 900:
+		c.fatti = i / 9
 		c.clienti.clear()
 		c.riempi()
 		for l in c.clienti:

@@ -567,7 +567,7 @@ func _da_riparare(l: Dictionary) -> void:
 
 func _da_collaudare(l: Dictionary) -> void:
 	var r := _riquadro(_corpo, ARANCIO)
-	r.add_child(_testo("Tutto rimontato", 24))
+	r.add_child(_testo("Filo rifatto" if l.giuntato else "Tutto rimontato", 24))
 	r.add_child(_testo("Ora un giro di prova: il difetto è sparito davvero? Le viti tengono?", CORPO, TENUE))
 	_piede.add_child(_bottone("Collaudo (%d min)" % Carriera.COLLAUDO, func() -> void:
 		if not gioco.carriera.collauda(l):
