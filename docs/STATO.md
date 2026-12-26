@@ -304,6 +304,10 @@ Scheda: `docs/parti/attrezzi.md`. Forza delle leve, rottura e coppie usuali sono
 
 **Prossimo**: pezzi mancanti, in ordine e con lo stato in `docs/avanzamento/chat1.md`.
 
+## Gioco
+
+Officina coi clienti: salvataggio con recupero, lavori su commissione, soldi, tempo e reputazione, menu, guida, APK di prova. Ogni guasto di `diagnosi.json` e' gia' un lavoro, senza elenchi. Regole, struttura e cosa manca: `docs/GIOCO.md`. Dopo aver cambiato i passi di una vista lanciare `solo_gioco.gd` e mettere nel commit `game/dati/smontaggi.json`. Da provare su un telefono vero: fluidita' e dimensione dei testi.
+
 ## Lato
 
 Il gruppo modellato e' il DESTRO: pinza davanti all'asse, guida in alto, testina dietro. Le schede ora lo dicono, con i codici OEM giusti.
