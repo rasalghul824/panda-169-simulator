@@ -29,7 +29,7 @@ I pannelli porta stanno 6 mm piu' in dentro, con un bordo contro la lamiera: ved
 
 ## Non modellati
 
-Cintura centrale dietro, leva e meccanismo dei sedili, cuffia della leva del cambio, coperchio sopra la pompa, radio.
+Cintura centrale dietro, leva e meccanismo dei sedili, cuffia della leva del cambio, coperchio sopra la pompa.
 
 ## Da verificare sull'auto
 
