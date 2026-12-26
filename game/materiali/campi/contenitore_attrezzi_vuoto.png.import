@@ -2,11 +2,27 @@
 
 importer="3d_texture"
 type="CompressedTexture3D"
+uid="uid://b6qnt578g1mik"
+path="res://.godot/imported/contenitore_attrezzi_vuoto.png-7deb42ff52db57c7b44d26035f2bc52d.ctex3d"
+metadata={
+"vram_texture": false
+}
+
+[deps]
+
+source_file="res://materiali/campi/contenitore_attrezzi_vuoto.png"
+dest_files=["res://.godot/imported/contenitore_attrezzi_vuoto.png-7deb42ff52db57c7b44d26035f2bc52d.ctex3d"]
 
 [params]
 
 compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/uastc_level=0
+compress/rdo_quality_loss=0.0
+compress/hdr_compression=1
 compress/channel_pack=1
 mipmaps/generate=false
+mipmaps/limit=-1
 slices/horizontal=19
 slices/vertical=7

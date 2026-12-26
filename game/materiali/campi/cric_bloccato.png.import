@@ -2,11 +2,27 @@
 
 importer="3d_texture"
 type="CompressedTexture3D"
+uid="uid://cq1t8h60sk7y3"
+path="res://.godot/imported/cric_bloccato.png-486813ca1070fc14fb381b2d80e514a6.ctex3d"
+metadata={
+"vram_texture": false
+}
+
+[deps]
+
+source_file="res://materiali/campi/cric_bloccato.png"
+dest_files=["res://.godot/imported/cric_bloccato.png-486813ca1070fc14fb381b2d80e514a6.ctex3d"]
 
 [params]
 
 compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/uastc_level=0
+compress/rdo_quality_loss=0.0
+compress/hdr_compression=1
 compress/channel_pack=1
 mipmaps/generate=false
+mipmaps/limit=-1
 slices/horizontal=13
 slices/vertical=12

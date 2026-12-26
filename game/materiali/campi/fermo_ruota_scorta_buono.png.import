@@ -2,11 +2,27 @@
 
 importer="3d_texture"
 type="CompressedTexture3D"
+uid="uid://dhoplnu23jkwa"
+path="res://.godot/imported/fermo_ruota_scorta_buono.png-fb8599d77ccf0e4e1dab002c7bb60e55.ctex3d"
+metadata={
+"vram_texture": false
+}
+
+[deps]
+
+source_file="res://materiali/campi/fermo_ruota_scorta_buono.png"
+dest_files=["res://.godot/imported/fermo_ruota_scorta_buono.png-fb8599d77ccf0e4e1dab002c7bb60e55.ctex3d"]
 
 [params]
 
 compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/uastc_level=0
+compress/rdo_quality_loss=0.0
+compress/hdr_compression=1
 compress/channel_pack=1
 mipmaps/generate=false
+mipmaps/limit=-1
 slices/horizontal=4
 slices/vertical=10
