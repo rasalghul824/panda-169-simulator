@@ -166,6 +166,7 @@ def sedi():
     out = [(i, i, zero, None, False) for i in ("parabrezza", "griglia_parabrezza", "portellone", "lunotto", "paraurti_post", "sportello_benzina")]
     for i in ("porta_ant", "porta_post", "vetro_porta_ant", "vetro_porta_post", "vetro_laterale", "specchio_est", "alzacristallo_ant", "alzacristallo_post", "manovella_vetro", "cablaggio_porta_ant", "cablaggio_porta_post"):
         out += [(f"{i} {n}", i, zero, None, s) for n, s in lati]
+    out += [(i, i, zero, None, False) for i in ("ugello_lavalunotto", "tubo_lavalunotto")] + [(f"tampone_portellone {n}", "tampone_portellone", zero, None, s) for n, s in lati]
     out += [(f"{i} {n}", i, zero, None, s) for i in ("guarnizione_porta_ant", "guarnizione_porta_post", "cilindretto_porta") for n, s in lati]
     viti = []
     for quale, dz in (("ant", 0.0), ("post", DZ)):
@@ -215,7 +216,7 @@ def moti():
             "perno_vetro": r(A(SU_VETRO, Y_VETRO - RAGGIO_VETRO, 0)), "corsa_vetro": CORSA_VETRO,
             "perno_forchetta": r(A(*PERNO_FORCHETTA, 0)), "barra": r(A(SU_BARRA, Y_BARRA, 0)), "giro_forchetta": 45.0, "braccio_serratura": {"ant": 1308.0 - Z_CERNIERE[0], "post": 1308.0 + DZ_SERRATURA - Z_CERNIERE[1]},
             "perno_manovella": r(A(SU_TAMBURO, 0, Z_TAMBURO + DZ_ALZA)), "giri_manovella": GIRI_MANOVELLA, "tirante": {"perno": r(A(0, PERNO_TIR[1], PERNO_TIR[0])), "bocca": r(A(0, BOCCA_TIR[1], BOCCA_TIR[0])), "dz": DZ}, "passacavo": {k: [r(p) for p in v] for k, v in PASSACAVO.items()},
-            "molla_gas": {"portellone": r(T.ATTACCO_P), "scocca": r(T.ATTACCO_S)}, "passacavo_portellone": [r(p) for p in T.PASSA_P],
+            "molla_gas": {"portellone": r(T.ATTACCO_P), "scocca": r(T.ATTACCO_S)}, "passacavo_portellone": [r(p) for p in T.PASSA_P], "passatubo_portellone": [r(p) for p in T.PASSA_T],
             "forchetta_portellone": {"perno": r(A(0, M + T.PERNO_FORCHETTA_P[0], T.PERNO_FORCHETTA_P[1])), "barra": r(A(T.SU_FORCHETTA, M, T.Z_BARRA)), "giro": 45.0},
             "tergilunotto": {"perno": r(T.PERNO_T), "asse": [round(c, 6) for c in T.ASSE_T], "su": [round(c, 6) for c in T.SU_T], "giro": T.GIRO_T, "cerniera": r(T.nel_piano(T.CERNIERA_T, 0, T.MOZZO_T + 8.0)), "alzate": T.alzate()}}
 

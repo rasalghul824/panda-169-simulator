@@ -17,12 +17,15 @@ TAGLI = [(TUNNEL[2] - 26.0, TUNNEL[3] + 26.0, 446.0, 912.0),          # leva e m
          (-746.0, -650.0, 936.0, 1424.0),                             # freno a mano
          (-1052.0, -968.0, 890.0, 978.0),                             # interruttore inerziale
          (-1340.0, -1262.0, 320.0, 622.0),                            # il fascio sale al body computer
+         (-130.0, -62.0, 320.0, 448.0), (-302.0, -258.0, 1440.0, 1510.0),     # il tubo del lavalunotto scende dalla paratia e sale sul gradino
          (-645.0, -555.0, 1256.0, 1510.0)]                            # il fascio sale sul gradino
 
 
 def cavi():
     """Punti dei fasci sul pavimento: y, z, su della cima."""
     d = json.loads((Path(__file__).resolve().parents[2] / "game/dati/percorsi_elettrici.json").read_text(encoding="utf-8"))["cablaggi"]
+    tubo = json.loads((Path(__file__).resolve().parents[2] / "game/dati/lavalunotto.json").read_text(encoding="utf-8"))["punti"]
+    d["tubo"] = {"tratti": [{"raggio": 2.75, "punti": tubo}]}
     return [(p[1], p[2], -p[0] + t["raggio"], t["raggio"]) for c in d.values() for t in c["tratti"] for p in t["punti"] if -p[0] + t["raggio"] < ALTO + 8 and Y0 - 20 < p[1] < Y1 + 20 and Z0 - 20 < p[2] < Z1 + 20]
 
 

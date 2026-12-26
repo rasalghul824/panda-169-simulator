@@ -5,11 +5,16 @@
 | 1. Presa accendisigari P50 | Fatto: 3 schede, tavola 18 nello schema, 3 guasti. `docs/parti/accendisigari.md` |
 | 2. Cinture dietro, soglie, alette, specchietto, maniglie, rivestimenti | Fatto: 16 schede, 4 guasti, cavi delle porte ristesi. `docs/parti/rivestimenti.md` |
 | 3. Guarnizioni delle porte, cilindretti, tiranti | Fatto: 4 schede, 3 guasti, vestiti. `docs/parti/porte.md` |
-| 4. Tamponi del portellone, ugello e tubo del lavalunotto | Da fare |
+| 4. Tamponi del portellone, ugello e tubo del lavalunotto | Fatto: 3 schede, 3 guasti, vestiti. `docs/parti/portellone.md` |
 | 5. Ruota di scorta | Da fare |
 | 6. Chiavette, interruttore della retro, valvola dell'olio, fascette dei tubi freno | Da fare |
 | 7. Airbag | Da fare |
 | 8. Radio e altoparlanti | Aspetta "PLANCIA PRONTA" della chat 4 |
+
+## Per tutte
+
+- **Dopo `percorsi_elettrici.py` rilanciare anche `strumenti/percorso_lavalunotto.py`**, poi `tubo_lavalunotto`, `tappeto_pavimento` e `paratia` (il foro e' in `FORI_PARATIA`).
+- **Manca ancora il serbatoio del lavavetri**: il manuale (5050A10) lo mette nel passaruota davanti a destra, due viti. Oggi la pompa N22 e' appesa da sola.
 
 ## Per la chat 4
 

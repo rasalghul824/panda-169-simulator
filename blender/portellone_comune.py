@@ -132,6 +132,14 @@ def nel_montante(su):
     return A(su, M - d, z_portellone(su, d) - PROF * 0.55)
 
 
+# --- Lavalunotto e tamponi ---------------------------------------------------------------------------------------------
+UGELLO_P = 1208.5                                   # su, in mezzo sopra il lunotto
+PASSA_T = tuple(Vector((p.x, 2 * M - p.y, p.z)) for p in PASSA_P)       # soffietto del tubo, a destra: lo specchio di quello dei fili
+ACCESSO_U = (1187.0, 1195.5, 18.0)                  # apertura dietro il terzo stop: su0, su1, mezza larghezza
+TAMPONE_P = (640.0, 601.0)                          # su, d
+Z_TAMPONE = 2718.0                                  # faccia della mensolina sulla coda
+STAFFA_T = 1.6
+
 # --- Cerniere ----------------------------------------------------------------------------------------------------------
 # Dal manuale Fiat (7015A14): dadi M6 a 8 Nm sul portellone, viti M8 a 30 Nm sulla scocca, da sotto, tolto il cielo.
 D_CERNIERA = 380.0

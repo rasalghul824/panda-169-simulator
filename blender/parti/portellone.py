@@ -38,7 +38,9 @@ def crea(variante="buono"):
     for v in viti:
         fondi(o, dado_saldato(*v))
     meno(o, [filettato(*v[:3]) for v in viti])
-    meno(o, [asta(T.nel_piano(0, 0, -20.0), T.nel_piano(0, 0, 20.0), 10.0, 40, 0), foro(T.PASSA_P[1], IND, 9.0, 4)])
+    meno(o, [asta(T.nel_piano(0, 0, -20.0), T.nel_piano(0, 0, 20.0), 10.0, 40, 0), foro(T.PASSA_P[1], IND, 9.0, 4), foro(T.PASSA_T[1], IND, 9.0, 4)])
+    a0, a1, m = T.ACCESSO_U                         # ugello del lavalunotto: foro e apertura per le dita dietro il terzo stop
+    meno(o, [ritaglio(Dietro, box(-m, a0, m, a1), 36.0, 52.0), foro(A(T.UGELLO_P, M, T.z_portellone(T.UGELLO_P, 0.0)), IND, 3.9, 4)])
     # Prigionieri delle cerniere, sul gradino in cima.
     q = quote("dado_portellone")
     r = q["diametro_filetto"] / 2

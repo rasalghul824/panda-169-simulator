@@ -1,0 +1,67 @@
+{
+  "id": "ugello_lavalunotto",
+  "nome": "Ugello del lavalunotto",
+  "gruppo": "porte",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "plastica",
+    "densita_kg_m3": 1300
+  },
+  "quote": {
+    "larghezza": {
+      "valore": 15.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Della testa. Da misurare."
+    },
+    "diametro_attacco": {
+      "valore": 4.6,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Dove si infila il tubo. Da misurare."
+    }
+  },
+  "varianti": {
+    "buono": {
+      "etichetta": "Buono",
+      "modello": "res://modelli/ugello_lavalunotto_buono.glb"
+    },
+    "otturato": {
+      "etichetta": "Otturato",
+      "modello": "res://modelli/ugello_lavalunotto_otturato.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Spruzza e guarda dove arriva l'acqua: deve cadere in alto sul vetro.",
+    "azione": "Ispeziona",
+    "buono": {
+      "esito": 0,
+      "testo": "Sopra il lunotto, in mezzo. Per arrivarci si toglie il terzo stop: due alette lo tengono da dentro"
+    },
+    "otturato": {
+      "esito": 1,
+      "testo": "Calcare nel foro. Si libera con uno spillo sottile da FUORI, poi si spruzza. Se l'acqua gela d'inverno, il liquido è quello sbagliato"
+    }
+  },
+  "mostra": [
+    [
+      "Larghezza",
+      "larghezza"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "smontaggio": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752920"
+  }
+}

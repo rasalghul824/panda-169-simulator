@@ -62,7 +62,7 @@ def giro_forchetta(quale, porta):
 
 
 COL_PORTELLONE = ("portellone", "lunotto", "serratura_portellone", "vite_serratura_portellone", "motorino_tergilunotto", "vite_tergilunotto", "braccio_tergilunotto", "dado_tergilunotto", "cablaggio_portellone", "perno_molla_gas portellone",
-                  "pannello_portellone", "vite_pannello_portellone", "bottone_portellone", "maniglia_portellone", "vite_maniglia_portellone", "targa_post", "luce_targa", "lampada_c5w destra", "lampada_c5w sinistra", "terzo_stop", "vite_terzo_stop", "lampada_w5w vetro", "dado_portellone")
+                  "pannello_portellone", "vite_pannello_portellone", "bottone_portellone", "maniglia_portellone", "vite_maniglia_portellone", "targa_post", "luce_targa", "lampada_c5w destra", "lampada_c5w sinistra", "terzo_stop", "vite_terzo_stop", "ugello_lavalunotto", "tubo_lavalunotto portellone", "lampada_w5w vetro", "dado_portellone")
 
 
 def moto_tirante(nome, porte):

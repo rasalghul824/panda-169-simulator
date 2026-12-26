@@ -11,6 +11,8 @@ Menu **Portell.** (portellone) e **Elettrico** (frecce); viste **Insieme > Porte
 ![Cerniera](../img/cerniera_portellone.png)
 ![Terzo stop](../img/terzo_stop.png)
 ![Portellone tolto](../img/portellone_smontato.png)
+![Ugello e tubo](../img/portellone_ugello.png)
+![Tamponi](../img/portellone_tamponi.png)
 ![Molla a gas](../img/portellone_molla.png)
 ![Spazzola in alto](../img/portellone_tergilunotto.png)
 ![Freccia laterale](../img/freccia_laterale.png)
@@ -36,6 +38,9 @@ Menu **Portell.** (portellone) e **Elettrico** (frecce); viste **Insieme > Porte
 - **Freccia laterale**: 65 x 28 x 18 mm (catalogo), lampada WY5W 10,3 x 26,8 mm.
 
 - **Cerniere** (2753120, 2753121): viti alla scocca **M8 a 30 Nm**, dadi al portellone **M6 a 8 Nm**, asole per registrare; prima si tolgono tamponi e scontrino. Per arrivare alle viti va tolto il cielo.
+- **Tamponi** (7015A10): due, negli angoli in basso della scocca; avvitati, si regolano prima dello scontrino. Misure e mensoline ipotizzate.
+- **Ugello del lavalunotto** (5050C10): sopra il vetro, si raggiunge dal posto del terzo stop premendo due alette.
+- **Tubo del lavalunotto** (5050B22, E3021): parte dalla pompa N22, la stessa del parabrezza, che girando al contrario manda l'acqua dietro. Il percorso (4,5 m, a destra sotto il tappeto e nel montante) e il secondo soffietto sono ipotesi: li trova `strumenti/percorso_lavalunotto.py`, da rilanciare dopo `percorsi_elettrici.py`.
 - **Guarnizione** (2753123): il riferimento va davanti allo scontrino. OEM 51761920.
 - **Pannello** (2753118): viti e bottoni a pressione, numero non scritto: qui due e otto.
 - **Retronebbia** (E2031): pulsante sulla mostrina H90, massa C20, ingresso N7; uscita F13 al **solo fanale sinistro**, massa C30. Si accende con anabbaglianti o abbaglianti. Il body computer segnala la lampada bruciata. Nessun fusibile nominato.
@@ -107,7 +112,7 @@ La massa del fanale destro ora fa accendere fioca anche la freccia: la corrente 
 
 ## Non modellati
 
-Cilindretto, fermagli delle molle, ugello e tubo del lavalunotto, viti della targa, tamponi di gomma del portellone.
+Cilindretto, fermagli delle molle, viti della targa, serbatoio del liquido lavavetri.
 
 ## Come e' fatto
 

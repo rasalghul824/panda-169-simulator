@@ -1,0 +1,84 @@
+{
+  "id": "tampone_portellone",
+  "nome": "Tampone del portellone",
+  "gruppo": "porte",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "lato": "destro; il sinistro e' lo specchio",
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "gomma",
+    "densita_kg_m3": 1150
+  },
+  "quote": {
+    "diametro": {
+      "valore": 22.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Della testa. Da misurare."
+    },
+    "diametro_filetto": {
+      "valore": 8.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "passo_filetto": {
+      "valore": 1.25,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "lunghezza": {
+      "valore": 16.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Del gambo. Da misurare."
+    }
+  },
+  "varianti": {
+    "buono": {
+      "etichetta": "Buono",
+      "modello": "res://modelli/tampone_portellone_buono.glb"
+    },
+    "schiacciato": {
+      "etichetta": "Schiacciato",
+      "modello": "res://modelli/tampone_portellone_schiacciato.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Guarda se il portellone balla quando lo spingi dagli angoli in basso.",
+    "azione": "Ispeziona",
+    "buono": {
+      "esito": 0,
+      "testo": "Due, negli angoli in basso. Sono avvitati: girandoli si alzano e tengono fermo il portellone chiuso. Il manuale li regola PRIMA dello scontrino"
+    },
+    "schiacciato": {
+      "esito": 1,
+      "testo": "Basso di qualche millimetro: il portellone non ci si appoggia più e batte sulle buche. Svitalo di qualche giro; se è indurito, cambialo"
+    }
+  },
+  "mostra": [
+    [
+      "Diametro",
+      "diametro"
+    ],
+    [
+      "Filetto",
+      "diametro_filetto"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "smontaggio": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753119"
+  }
+}

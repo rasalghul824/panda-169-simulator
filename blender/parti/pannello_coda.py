@@ -28,7 +28,14 @@ def crea(variante="nuovo"):
     fondi(o, scatola(m - 1.6, m, M - a, M + a, b, c, 0))
     for d in (-a, a - 1.6):
         fondi(o, piastra([(b + 1.0, m - 1.0), (z1 - 0.6, m - 1.0), (z1 - 0.6, m - 34.0), (z1 - 6.0, m - 34.0)], (0, M + d + 1.6, 0), IND, SU, 1.6, 0))
-    viti = [(p, SU, "vite_scontrino_portellone", T.S_BASE + 2 * GIOCO + 1.6) for p in T.VITI_SCONTR_P]
+    # Mensoline dei due tamponi, negli angoli in basso.
+    (st, dt), zt, k = T.TAMPONE_P, T.Z_TAMPONE, T.STAFFA_T
+    tamponi = [A(st, M + v * dt, zt) for v in (-1, 1)]
+    for v in (-1, 1):
+        fondi(o, scatola(alto - s - 0.3, st + 14.0, *sorted((M + v * 584.0, M + v * (dt + 14.0))), zt - k, zt, 0))
+        fondi(o, scatola(alto - s - 0.3, alto - 0.3, *sorted((M + v * 583.7, M + v * (dt + 13.7))), zt - k * 0.5, z1 - s * 0.5, 0))
+    viti = [(p, IND, "tampone_portellone", k) for p in tamponi]
+    viti += [(p, SU, "vite_scontrino_portellone", T.S_BASE + 2 * GIOCO + 1.6) for p in T.VITI_SCONTR_P]
     for (p, v), n in zip(VITI_P_POST, (S_P + 2 * GIOCO + s, None, S_P + 2 * GIOCO + s)):
         if n:
             viti += [(q, v, "vite_paraurti_post", n) for q in (p, specchio(p))]

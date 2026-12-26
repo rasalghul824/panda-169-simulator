@@ -1,0 +1,62 @@
+{
+  "id": "tubo_lavalunotto",
+  "nome": "Tubo del lavalunotto",
+  "gruppo": "porte",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "gomma",
+    "densita_kg_m3": 1150
+  },
+  "quote": {
+    "diametro": {
+      "valore": 5.5,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Esterno. Da misurare."
+    }
+  },
+  "varianti": {
+    "buono": {
+      "etichetta": "Buono",
+      "modello": "res://modelli/tubo_lavalunotto_buono.glb"
+    },
+    "staccato": {
+      "etichetta": "Spezzato",
+      "modello": "res://modelli/tubo_lavalunotto_staccato.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Fai spruzzare dietro da un altro e ascolta: niente gocce dentro l'auto.",
+    "azione": "Ispeziona",
+    "buono": {
+      "esito": 0,
+      "testo": "Parte dalla pompa davanti, che è la stessa del parabrezza: girando al contrario manda l'acqua qui. Attraversa tutta l'auto ed entra nel portellone. Il tragitto è un'ipotesi"
+    },
+    "staccato": {
+      "esito": 2,
+      "testo": "Spezzato dove il portellone si piega: l'acqua cola dentro il tetto e il montante, e sembra una guarnizione. Si taglia pulito e si unisce con un raccordo"
+    }
+  },
+  "mostra": [
+    [
+      "Diametro",
+      "diametro"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "smontaggio": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752920",
+    "pompa": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752913"
+  }
+}

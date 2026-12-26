@@ -401,6 +401,26 @@ def test_cerniere_del_portellone(fermo):
         assert tocca(m, fermo["portellone carrozzeria"], 0.5, 0, 0) > 5, "appoggia sul gradino"
 
 
+def test_tamponi_del_portellone(fermo):
+    """Avvitati nella coda; chiuso, il portellone ci si appoggia: qui la gomma e' rigida, quindi la sfiora."""
+    for l in ("destra", "sinistra"):
+        t = fermo[f"tampone_portellone {l} gomma"]
+        assert tocca(t, fermo["pannello_coda vernice_scocca"], 0, 0, 0.5) > 5, "filetto"
+        assert t.min_gap(fermo["portellone carrozzeria"], 5) < 1.0 and tocca(t, fermo["portellone carrozzeria"], 0, 0, 1.5) > 20
+    assert B.mesh("tampone_portellone", 1)["gomma"].bounds[1][2] < B.mesh("tampone_portellone")["gomma"].bounds[1][2] - 3
+
+
+def test_lavalunotto(fermo, auto):
+    """Il tubo parte dalla pompa, arriva al soffietto, e dentro il portellone finisce infilato sull'ugello."""
+    scocca, porta, ugello = fermo["tubo_lavalunotto scocca"], fermo["tubo_lavalunotto portellone"], fermo["ugello_lavalunotto plastica"]
+    assert scocca.min_gap(next(m for k, m in auto.items() if k.startswith("pompa_lavavetri") and k.endswith("corpo")), 5) < 0.6
+    assert porta.min_gap(ugello, 5) < 0.3 and tocca(ugello, porta, 0, 0.5, 0) > 1, "il tubo abbraccia l'attacco"
+    a, b = B.MP["passatubo_portellone"]
+    q = (B.giro_portellone(1.0) @ [*b, 1])[:3]
+    assert np.linalg.norm(np.array(a) - b) < 45 and np.linalg.norm(np.array(a) - q) < 150, "come i fili, a sinistra"
+    assert tocca(ugello, fermo["portellone carrozzeria"], 0, 0, 1.6) > 1, "le alette lo tengono"
+
+
 def test_guarnizione_del_portellone(fermo):
     """Chiuso, il portellone la schiaccia quasi tutto intorno: qui e' rigida, quindi la sfiora."""
     g, p = fermo["guarnizione_portellone gomma"], fermo["portellone carrozzeria"]

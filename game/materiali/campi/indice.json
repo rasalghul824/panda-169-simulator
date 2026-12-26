@@ -8354,14 +8354,14 @@
  "pannello_coda_marcio": {
   "file": "pannello_coda_marcio",
   "min_mm": [
-   -602.1001,
+   -673.8,
    -1409.8,
    2561.2001
   ],
   "lati_mm": [
-   477.0,
+   549.0,
    1467.0,
-   270.0
+   324.0
   ],
   "passo_mm": 9.0,
   "raggio_mm": 15.0,
@@ -8370,14 +8370,14 @@
  "pannello_coda_nuovo": {
   "file": "pannello_coda_nuovo",
   "min_mm": [
-   -602.1001,
+   -673.8,
    -1409.8,
    2561.2001
   ],
   "lati_mm": [
-   477.0,
+   549.0,
    1467.0,
-   270.0
+   324.0
   ],
   "passo_mm": 9.0,
   "raggio_mm": 15.0,
@@ -13763,5 +13763,65 @@
   ],
   "passo_mm": 1.05,
   "raggio_mm": 1.05
+ },
+ "tampone_portellone_buono": {
+  "file": "tampone_portellone_buono",
+  "min_mm": [
+   -652.496,
+   -89.496,
+   2700.5041
+  ],
+  "lati_mm": [
+   25.16,
+   25.16,
+   43.52
+  ],
+  "passo_mm": 0.68,
+  "raggio_mm": 0.68
+ },
+ "tampone_portellone_schiacciato": {
+  "file": "tampone_portellone_schiacciato",
+  "min_mm": [
+   -652.496,
+   -89.496,
+   2700.5041
+  ],
+  "lati_mm": [
+   25.16,
+   25.16,
+   38.08
+  ],
+  "passo_mm": 0.68,
+  "raggio_mm": 0.68
+ },
+ "ugello_lavalunotto_buono": {
+  "file": "ugello_lavalunotto_buono",
+  "min_mm": [
+   -1218.512,
+   -686.512,
+   2681.2771
+  ],
+  "lati_mm": [
+   15.64,
+   17.48,
+   29.44
+  ],
+  "passo_mm": 0.46,
+  "raggio_mm": 0.46
+ },
+ "ugello_lavalunotto_otturato": {
+  "file": "ugello_lavalunotto_otturato",
+  "min_mm": [
+   -1218.512,
+   -686.512,
+   2681.2771
+  ],
+  "lati_mm": [
+   15.64,
+   17.48,
+   29.44
+  ],
+  "passo_mm": 0.46,
+  "raggio_mm": 0.46
  }
 }
