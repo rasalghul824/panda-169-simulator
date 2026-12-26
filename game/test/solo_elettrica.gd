@@ -54,6 +54,8 @@ func _dati() -> void:
 						if not k in c1.split(" "):
 							guai.append("%s non e' sulla tavola" % k)
 			viste["domanda" if x.has("domanda") else "misura"] = true
+			if x.has("vuole") and x.vuole.has("prova") and Paziente.scheda_prova(x.vuole.prova).is_empty():
+				guai.append(x.vuole.prova)
 		verifica(guai.is_empty() and viste.size() == 2, "elettrica: %s completa %s" % [c.id, guai])
 
 
@@ -75,6 +77,8 @@ func _lezione(c: Dictionary) -> void:
 			e.fallo_per_me()
 			var manca := e.condizioni(x).filter(func(q: Array) -> bool: return not q[1].call()).map(func(q: Array) -> String: return q[0])
 			verifica(manca.is_empty() and int(e.diagnosi.pagina) == DiagnosiAuto.PAGINE.find(x.vuole.pagina), "%s, «Fallo per me» %s" % [dove, manca])
+			if x.has("dice"):
+				verifica(x.dice in e.lettura(), "%s: «%s»" % [dove, e.lettura()])
 			if x.has("atteso") or x.has("basso"):
 				_misura(x, dove)
 			if x.has("segui"):
@@ -146,6 +150,10 @@ func _pannello() -> void:
 	verifica(e.diagnosi.paziente.guasto.id == "inerziale", "elettrica: tornando indietro torna l'auto di prima")
 	g.apri_menu()
 	verifica(not e.visible and g.pagine.pagina == "inizio", "elettrica: dal menu si chiude")
+	for gruppo in [ScuolaElettrica.MECCANICA, ScuolaElettrica.GRUPPO]:
+		g.pagine._gruppo = gruppo
+		g.pagine.impara()
+		verifica(ScuolaElettrica.del_gruppo(gruppo).size() >= 12, "elettrica: gruppo %s" % gruppo)
 	g.pagine._gruppo = ScuolaElettrica.GRUPPO
 	g.pagine.impara()
 	verifica(g.pagine.pagina == "impara" and g.modo == "menu", "elettrica: elenco in Impara")

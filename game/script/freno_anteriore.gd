@@ -9,7 +9,10 @@ const CORSA := 0.05          ## Scostamento della pastiglia esterna.
 const FUORI_GUIDE := -0.024  ## Dorso della pastiglia interna quando le ali sono fuori dalle guide.
 const APERTURA := 75.0       ## Gradi di rotazione della pinza aperta.
 const PUNTA_PERNO := -0.003  ## Punta del perno di guida, avvitato nel supporto.
-const LEGATA := Vector3(-0.032, 0, -0.074)  ## Spostamento che libera il disco senza tendere il tubo.
+## La pinza col suo perno va ad appendersi alla molla (m). Il disco e il supporto restano liberi.
+const LEGATA := Vector3(-0.075, 0, -0.06)
+const GUIDA_INDIETRO := 0.0162  ## Il perno di guida lascia il filetto del supporto; la pinza scorre indietro con lui.
+const SUPPORTO_FUORI := Vector3(0, 0, -0.105)  ## Il supporto esce in avanti, fuori dal bordo del disco.
 const STACCO := 0.0009  ## Prima il supporto si stacca dalle orecchie del montante: ha 1,5 mm di gioco dal disco.
 ## Ruota: i bulloni iniziano il cono a questa distanza dalla faccia del cerchio (mm); poi escono con la ruota.
 const CONO_BULLONE := 2.92
@@ -26,7 +29,8 @@ const SCOCCA := Vector3(-266, -198, 83)           ## Provvisorio: staffa della s
 const VERSO_SCOCCA := Vector3(-0.91, -0.39, -0.13)
 const LIBERO := Vector3(-203, -98, -26)  ## Gommino sganciato: davanti all'ammortizzatore, senza toccarlo (mm).
 const VERSO_LIBERO := Vector3(-0.26, 0.48, 0.84)
-const SEGUE := 0.5  ## Quanto il gommino libero segue la pinza che si sposta.
+const APPESO := Vector3(-209, -101, -21)  ## Gommino con la pinza appesa.
+const VERSO_APPESO := Vector3(-0.073, 0.498, 0.7)
 const ANGOLO_SENSORE := 60.0       ## Dall'indietro verso l'alto: li' si apre l'anello elastico.
 ## La gamba esce dal basso: il fondo rientra ruotando attorno alla cima, poi tutto scende e il perno lascia il duomo.
 const RIENTRO := 8.0        ## Gradi.
@@ -72,11 +76,15 @@ var _verso_gommino := Vector3.BACK
 var interna: Node3D
 var esterna: Node3D
 var corpo: Node3D
+var _cerniera_sede: Vector3
 var cerniera: Node3D  ## Ruota attorno al perno di guida e porta pinza e pistoncino.
 var tubo := Parte.carica("tubo_freno_ant")
 var raccordo := Parte.carica("raccordo_tubo_freno_ant")
 var flessibile: TuboFlessibile
-var gruppo: Node3D    ## Supporto, pinza e perno di guida: con le viti tolte escono insieme.
+var gruppo: Node3D    ## Supporto, pinza e perno di guida.
+var _guida: Node3D
+var _guida_sede: Vector3
+var _staffa: Node3D
 var viti: Array[Node3D] = []
 var cerchio := Parte.carica("cerchio_ant")
 var pneumatico := Parte.carica("pneumatico_ant")
@@ -139,13 +147,24 @@ var viti_tolte := 0.0:
 			viti[i].position = _viti_sede[i] + Vector3(0, -corsa, 0)
 			viti[i].rotation.y = -mano * TAU * minf(corsa, FILETTO_IN_PRESA) / PASSO_VITE
 
-## 1 = supporto e pinza sfilati insieme dal disco e legati vicino al montante: il tubo resta collegato.
+## 1 = perno di guida svitato dal supporto: arretra quanto basta, e la pinza con lui.
+var guida_tolta := 0.0:
+	set(v):
+		guida_tolta = v
+		_muovi_pinza()
+
+## 1 = pinza staccata, col suo perno, e appesa alla molla: il tubo resta collegato.
+var pinza_tolta := 0.0:
+	set(v):
+		pinza_tolta = v
+		_muovi_pinza()
+
+## 1 = il solo supporto sfilato dal disco. La pinza e' gia' appesa.
 var supporto_tolto := 0.0:
 	set(v):
 		supporto_tolto = v
-		if gruppo:
-			gruppo.position = LEGATA * v + Vector3(0, STACCO * minf(v * 20.0, 1.0), 0)
-			_segui()
+		if _staffa:
+			_staffa.position = SUPPORTO_FUORI * v + Vector3(0, STACCO * minf(v * 20.0, 1.0), 0)
 
 ## 1 = i quattro bulloni svitati, uno dopo l'altro in croce.
 var bulloni_tolti := 0.0:
@@ -289,7 +308,7 @@ var montante_tolto := 0.0:
 		if avantreno:
 			avantreno.montante_tolto = v
 			# Cio' che e' gia' smontato e' sul banco: resterebbe sulla strada del montante.
-			for n in [corpo, interna, esterna, spina, molletta] + viti + viti_disco + bulloni_montante + dadi_montante:
+			for n in [corpo, interna, esterna, spina, molletta, _staffa] + viti + viti_disco + bulloni_montante + dadi_montante:
 				n.visible = v == 0.0
 			for n in _portati:
 				n.position = _portati[n] + Avantreno.lungo(Avantreno.USCITA, v)
@@ -300,14 +319,24 @@ func _lungo(tappe: Array, v: float) -> Vector3:
 	return Avantreno.lungo(tappe, v)
 
 
+func _muovi_pinza() -> void:
+	if cerniera == null or _guida == null:
+		return
+	var via := LEGATA * pinza_tolta + Vector3(0, -GUIDA_INDIETRO * guida_tolta, 0)
+	cerniera.position = _cerniera_sede + via
+	_guida.position = _guida_sede + via
+	_guida.rotation.y = -mano * TAU * GUIDA_INDIETRO * guida_tolta / PASSO_VITE
+	_segui()
+
+
 ## Il tubo segue la pinza.
 func _segui() -> void:
 	if flessibile == null or gruppo == null:
 		return
 	var t := gruppo.transform * cerniera.transform * (cerniera.get_node("Pinza") as Node3D).transform
 	flessibile.piega(t * (ATTACCO / 1000.0) * 1000.0, (t.basis * VERSO_ATTACCO).normalized(),
-			gommino.lerp(LIBERO + LEGATA * 1000.0 * SEGUE * supporto_tolto, tubo_sganciato),
-			_verso_gommino.lerp(VERSO_LIBERO.normalized(), tubo_sganciato).normalized(),
+			gommino.lerp(LIBERO.lerp(APPESO, pinza_tolta), tubo_sganciato),
+			_verso_gommino.lerp(VERSO_LIBERO.lerp(VERSO_APPESO, pinza_tolta).normalized(), tubo_sganciato).normalized(),
 			avantreno.scocca * SCOCCA, (avantreno.scocca.basis * VERSO_SCOCCA).normalized())
 
 
@@ -340,6 +369,7 @@ func monta(var_disco: String, var_pastiglia: String, var_pinza := "nuova", sinis
 	sporgenza = (_y_interna - y_pinza) * 1000.0
 	cerniera = Node3D.new()
 	cerniera.position = asse
+	_cerniera_sede = asse
 	var getto := pinza.modello(var_pinza)
 	getto.name = "Pinza"
 	getto.position = Vector3(-asse.x, y_pinza, 0)
@@ -351,9 +381,12 @@ func monta(var_disco: String, var_pastiglia: String, var_pinza := "nuova", sinis
 	var guida := perno.modello("nuovo")
 	guida.name = "Perno"
 	guida.position = asse + Vector3(0, PUNTA_PERNO, 0)
+	_guida = guida
+	_guida_sede = guida.position
 	var usato := var_pinza != "nuova"
 	var staffa := supporto.modello("arrugginito" if usato else "nuovo")
 	staffa.name = "Supporto"
+	_staffa = staffa
 	gruppo = Node3D.new()
 	for n in [staffa, cerniera, guida]:
 		gruppo.add_child(n)
@@ -416,7 +449,7 @@ func monta(var_disco: String, var_pastiglia: String, var_pinza := "nuova", sinis
 	for n in ["Montante", "Anello", "Mozzo", "Cuscinetto"]:
 		_portati[get_node(n)] = (get_node(n) as Node3D).position
 	for p in ["a_terra", "dado_semiasse_allentato", "dado_semiasse_tolto", "sensore_tolto", "bielletta_tolta", "testina_tolta", "bullone_sfera_tolto", "montante_tolto", "bulloni_braccio_tolti", "braccio_tolto",
-			"bulloni_tolti", "ruota_tolta", "apertura", "scostamento", "coppiglia_tolta", "perno_tolto", "viti_tolte", "supporto_tolto", "viti_disco_tolte", "disco_tolto",
+			"bulloni_tolti", "ruota_tolta", "apertura", "scostamento", "coppiglia_tolta", "perno_tolto", "guida_tolta", "pinza_tolta", "viti_tolte", "supporto_tolto", "viti_disco_tolte", "disco_tolto",
 			"tubo_sganciato", "bulloni_montante_tolti", "dado_duomo_tolto", "ammortizzatore_tolto"]:
 		set(p, get(p))
 

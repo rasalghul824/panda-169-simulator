@@ -13,7 +13,7 @@ Non copiare nella repo testi ne' disegni: si riscrivono i fatti (ordine, coppie,
 
 | Gruppo | Indice | Vista | Stato |
 |---|---|---|---|
-| 33 Freni | 2752705 | Davanti, Freno dietro, Freni | Davanti: letto, coppie e avvertenze a posto; **ordine da sistemare**, vedi sotto. Resto da fare |
+| 33 Freni | 2752705 | Davanti, Freno dietro, Freni | Davanti: letto, coppie, avvertenze e ordine a posto. Resto da fare |
 | 44 Sospensioni e ruote | 2752792 | Davanti, Al banco, Assale dietro | Davanti: letto, coppie e avvertenze a posto. Dietro da fare |
 | 41 Sterzo | 2752774 | Sterzo | Da fare |
 | 10 Motore | 2752397 | Motore, Raffredd., Aria, Benzina, Scarico | Solo le coppie e i giochi delle valvole |
@@ -24,7 +24,7 @@ Non copiare nella repo testi ne' disegni: si riscrivono i fatti (ordine, coppie,
 
 ## Davanti: che cosa dice di diverso il manuale
 
-- **Pinza e supporto (da fare)**. Procedure 2752712 e 2752713: per il disco si svita prima la pinza dal supporto e la si appende, poi si tolgono le pastiglie, poi il supporto con le sue due viti. Nel gioco pinza e supporto escono insieme. Serve un passo "Togli la pinza", col tubo che la segue, da provare contro i vicini.
+- **Pinza e supporto (fatto, 26 dicembre 2026)**. Procedure 2752712 e 2752713: prima la pinza, poi le pastiglie, poi il supporto con le sue due viti, poi il disco. Nel gioco sono i passi "Svita il perno di guida" e "Togli la pinza". Il manuale non parla di coppiglia e perno inferiore: li abbiamo perche' si vedono sui ricambi. Dove appendere la pinza lo dicono le nostre prove, non il manuale.
 - **Vite della pinza**. I disegni mostrano una vite a testa esagonale sul lato interno, M10x1,25. Il nostro `perno_guida_pinza_ant` ha l'esagono incassato, visto in una foto di catalogo. Va guardata sull'auto.
 - **55 o 57 Nm** per quella vite: 5,5 daNm nella tabella (2745904), 5,7 nelle procedure. Non e' chiaro se valga anche per le due viti del supporto sul montante.
 - **Braccio sulla traversa**: 120 Nm nella tabella (2751329), 85 nella procedura (2752798). Si stringe con l'auto a terra e carica, 631 mm fra centro ruota e bordo del parafango.

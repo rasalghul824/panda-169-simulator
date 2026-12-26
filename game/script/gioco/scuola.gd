@@ -350,7 +350,7 @@ func _sul_banco() -> void:
 	var q: String = _p()[1]
 	for n: Node3D in [c.interna, c.esterna]:
 		n.visible = not (c.scostamento == 1.0 and q in ["sensore_tolto", "dado_semiasse_tolto"])
-	c.ruota.visible = not (c.ruota_tolta == 1.0 and q == "sensore_tolto")
+	c.ruota.visible = c.ruota_tolta < 1.0  # tolta e' via: coprirebbe il freno
 	c.corpo.visible = not (c.disco_tolto == 1.0 and q == "dado_semiasse_tolto")
 
 

@@ -6,7 +6,7 @@ from misure import compenetrazione, scheda, solidi
 from test_mozzo_ant import CENTRO, CUSC, FACCIA, MOZZO
 from test_pinza_freno_ant import DISCO, PERNO, PINZA, colpi, montaggio, sposta
 from test_ruota_ant import CER, GOM, Y
-from test_supporto_pinza_ant import PUNTA_PERNO, PUNTA_VITE, QS, RP, SUPP, VITE, pinza_montata, tutto
+from test_supporto_pinza_ant import APPESA, PUNTA_PERNO, PUNTA_VITE, QS, RP, SUPP, SUPP_VIA, VITE, pinza_montata, tutto
 
 MONT, ANELLO, AMM, BUL, DADO = (scheda(i) for i in ("montante_ant", "anello_cuscinetto_ant", "ammortizzatore_ant", "bullone_montante_ant", "dado_montante_ant"))
 QM, QN, QA, QB, QD = ({k: v["valore"] for k, v in d["quote"].items()} for d in (MONT, ANELLO, AMM, BUL, DADO))
@@ -169,10 +169,9 @@ def test_montante_con_freno(montante):
 
 
 def test_supporto_e_pinza_si_spostano(montante, corpo):
-    """Percorso di FrenoAnteriore.LEGATA: prima si stacca di 0,9 mm dalle orecchie (STACCO), poi scorre."""
-    for t in [0.05, *np.linspace(0.1, 1, 10)]:
-        for m in (tutto(SUPP, "nuovo"), pinza_montata("nuovo", "nuova", 75)):
-            m = sposta(m, x=-32 * t, y=0.9, z=-74 * t)
+    """Percorsi di FrenoAnteriore: la pinza va ad appendersi; il supporto si stacca di 0,9 mm dalle orecchie (STACCO), poi scorre."""
+    for t in [0, 0.05, *np.linspace(0.1, 1, 10)]:
+        for m in (sposta(tutto(SUPP, "nuovo"), y=0.9, z=SUPP_VIA * t), sposta(pinza_montata("nuovo", "nuova", 75), APPESA[0] * t, APPESA[1], APPESA[2] * t)):
             assert compenetrazione(tutto(DISCO, "nuovo"), m) < 0.5
             assert compenetrazione(montante, m) < 0.5 and compenetrazione(gamba(corpo), m) < 0.5, f"a {t:.1f}"
 
@@ -196,7 +195,7 @@ def test_ammortizzatore_sul_montante(montante, corpo, fissaggi):
 
 
 def test_i_bulloni_escono(montante, corpo, fissaggi):
-    pinza = [sposta(m, x=-32, z=-74) for m in (pinza_montata("nuovo", "nuova", 75), tutto(SUPP, "nuovo"))]
+    pinza = [sposta(pinza_montata("nuovo", "nuova", 75), *APPESA), sposta(tutto(SUPP, "nuovo"), y=0.9, z=SUPP_VIA)]
     for d in np.linspace(5, 75, 15):
         for b in fissaggi[0]:
             for m in [gamba(corpo), montante, *pinza]:

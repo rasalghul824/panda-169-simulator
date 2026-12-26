@@ -107,9 +107,11 @@
     "coppiglia_tolta",
     "perno_tolto",
     "apertura",
+    "tubo_sganciato",
+    "guida_tolta",
+    "pinza_tolta",
     "scostamento",
     "viti_tolte",
-    "tubo_sganciato",
     "supporto_tolto",
     "viti_disco_tolte",
     "disco_tolto"
@@ -121,7 +123,8 @@
    "serve": [
     "Due dischi e pastiglie NUOVE",
     "Pulitore freni, spazzola, sbloccante",
-    "Grasso per freni"
+    "Grasso per freni",
+    "Filo di ferro per appendere la pinza"
    ],
    "sicurezza": [
     "Cavalletti sotto la scocca, sempre. Il cric alza, non regge.",
@@ -410,9 +413,11 @@
     "coppiglia_tolta",
     "perno_tolto",
     "apertura",
+    "tubo_sganciato",
+    "guida_tolta",
+    "pinza_tolta",
     "scostamento",
     "viti_tolte",
-    "tubo_sganciato",
     "supporto_tolto",
     "bielletta_tolta",
     "bulloni_montante_tolti",
@@ -671,9 +676,11 @@
     "coppiglia_tolta",
     "perno_tolto",
     "apertura",
+    "tubo_sganciato",
+    "guida_tolta",
+    "pinza_tolta",
     "scostamento",
     "viti_tolte",
-    "tubo_sganciato",
     "supporto_tolto",
     "bielletta_tolta",
     "bulloni_montante_tolti",
@@ -2159,7 +2166,7 @@
     "fai": [
      "Spazzola le due viti dietro il montante e dai lo sbloccante",
      "Bussola da 18 e leva lunga",
-     "Svitale tutte e due, reggendo il supporto"
+     "Svitale tutte e due, reggendo il supporto: la pinza è già appesa da parte"
     ],
     "perche": "Il supporto porta le pastiglie: per sfilare il disco deve togliersi di mezzo."
    },
@@ -2169,16 +2176,35 @@
      "Sfila il gommino dalla sua staffa, spingendolo di lato",
      "Controlla che il tubo non sia screpolato né gonfio"
     ],
-    "perche": "Con il tubo libero la pinza si può spostare senza tirarlo.",
+    "perche": "Con il tubo libero la pinza si può appendere senza tirarlo.",
     "attento": "Un tubo con crepe si cambia subito: è un pezzo di sicurezza."
+   },
+   "guida_tolta=1": {
+    "fai": [
+     "Trova la testa del perno di guida, dal lato interno",
+     "Svitalo reggendo la pinza con l'altra mano",
+     "Mentre esce fai scorrere la pinza indietro con lui: resta infilato lì dentro"
+    ],
+    "perche": "È il perno su cui la pinza scorre e si apre: tolto questo, la pinza è libera.",
+    "attento": "Appena il perno esce la pinza cade: tienila."
+   },
+   "pinza_tolta=1": {
+    "fai": [
+     "Tira la pinza un poco verso l'interno, poi via, col suo perno",
+     "Appendila alla molla con un filo di ferro robusto",
+     "Controlla che il tubo non sia né piegato né tirato"
+    ],
+    "perche": "Il circuito resta chiuso: non entra aria e non serve lo spurgo.",
+    "attento": "La pinza non deve mai pendere dal tubo."
    },
    "supporto_tolto=1": {
     "fai": [
-     "Tira il supporto verso di te insieme alla pinza",
-     "Appendi tutto alla molla con un filo di ferro robusto",
-     "Controlla che il tubo non sia né piegato né tirato"
+     "Tira il supporto in avanti, fuori dal bordo del disco",
+     "Guarda le guide dove scorrono le pastiglie",
+     "Spazzola via ruggine e polvere, meglio col pulitore freni che con l'aria compressa"
     ],
-    "perche": "Il circuito resta chiuso: non entra aria e non serve lo spurgo."
+    "perche": "Il disco ora ha la strada libera.",
+    "attento": "La polvere dei freni non si respira: mascherina."
    },
    "viti_disco_tolte=1": {
     "fai": [
@@ -2424,6 +2450,23 @@
      "Gira lo sterzo da un lato all'altro e guarda che non tocchi niente"
     ]
    },
+   "pinza_tolta=0": {
+    "fai": [
+     "Togli il filo e riporta la pinza davanti al supporto, ancora aperta",
+     "Guarda che il tubo non abbia fatto un giro su se stesso",
+     "Tienila ferma con una mano"
+    ],
+    "perche": "Un tubo attorcigliato si consuma e tira la pinza di lato."
+   },
+   "guida_tolta=0": {
+    "fai": [
+     "Gambo pulito e con un velo di grasso per freni, niente grasso sul filetto",
+     "Imboccalo a mano nel supporto",
+     "Stringi con la dinamometrica",
+     "Muovi la pinza avanti e indietro: deve scorrere"
+    ],
+    "perche": "Se il perno è duro lavora una pastiglia sola: si consuma storta e l'auto tira da un lato."
+   },
    "viti_tolte=0": {
     "fai": [
      "Filetti puliti",
@@ -2437,7 +2480,7 @@
     "fai": [
      "Apri il tappo del serbatoio e guarda il livello",
      "Spingi indietro il pistoncino, piano e dritto, con la pinza o un attrezzo apposta",
-     "Infila la pastiglia interna, poi l'esterna",
+     "Infila nel supporto la pastiglia interna, poi l'esterna",
      "Falle scorrere con le dita"
     ],
     "perche": "Le pastiglie nuove sono più spesse: il pistoncino deve rientrare per far posto.",

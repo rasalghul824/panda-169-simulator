@@ -7,7 +7,7 @@ from test_montante_ant import AMM, GAMBA, QA, fissaggi, gamba, montante  # noqa:
 from test_pinza_freno_ant import DISCO, sposta
 from test_ruota_ant import CER, GOM, Y
 from test_mozzo_ant import FACCIA, MOZZO
-from test_supporto_pinza_ant import SUPP, pinza_montata, tutto
+from test_supporto_pinza_ant import APPESA, SUPP, SUPP_VIA, pinza_montata, tutto
 
 MOL, SUP, CUS, PIA, TAM, CUF, D27, D19, SCO, DUO = (scheda(i) for i in (
     "molla_ant", "supporto_ammortizzatore_ant", "cuscinetto_ammortizzatore_ant", "piattello_superiore_ant", "tampone_ant", "cuffia_ammortizzatore_ant",
@@ -175,7 +175,7 @@ def uscita(v):
 
 def test_la_gamba_esce_dal_basso(montante, fissaggi):  # noqa: F811
     fermi = {"montante": montante, "disco": sposta(tutto(DISCO, "nuovo"), y=120), "mozzo": sposta(tutto(MOZZO, "nuovo"), y=FACCIA), "duomo": gamba(alto(DUO)),
-             "pinza": sposta(pinza_montata("nuovo", "nuova", 75), x=-32, y=0.9, z=-74), "supporto": sposta(tutto(SUPP, "nuovo"), x=-32, y=0.9, z=-74)}
+             "pinza": sposta(pinza_montata("nuovo", "nuova", 75), *APPESA), "supporto": sposta(tutto(SUPP, "nuovo"), y=0.9, z=SUPP_VIA)}
     fermi |= {f"bullone{i}": sposta(b, z=-75) for i, b in enumerate(fissaggi[0])} | {f"dado{i}": sposta(d, z=50) for i, d in enumerate(fissaggi[1])}
     pezzi = completa()
     for v in np.linspace(0, 1, 21):

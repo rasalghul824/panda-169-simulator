@@ -27,9 +27,12 @@
     "grippato": {"esito": 2, "testo": "Arrugginito: la pinza non scorre e consuma una pastiglia più dell'altra. Sostituire perno e cuffie"}
   },
   "mostra": [["Lunghezza", "lunghezza"], ["Gambo", "diametro_gambo"], ["Testa", "diametro_testa"], ["Filetto", "diametro_filetto"]],
-  "serraggi": {},
+  "serraggi": {
+    "perno_guida": {"valore": 55, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: pinza sul supporto, M10x1,25, 5,5 daNm. La procedura di rimontaggio (2752713) dice 5,7. La misura del filetto del modello viene da una foto e non torna con M10: da guardare sull'auto."}
+  },
   "montaggio": {"testa_godot": "-Y", "smontare_prima": ["ruota_ant"]},
   "fonti": {
+    "coppie_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2745904",
     "ridex": "https://www.auto-doc.at/ridex/8226128",
     "brembo": "https://www.auto-doc.at/brembo/7777316",
     "masse": "https://www.auto-doc.it/pezzi-di-ricambio/pinza-freno-10907/fiat/panda/panda-169/17628-1-2-169-axb11-169-axb1a",

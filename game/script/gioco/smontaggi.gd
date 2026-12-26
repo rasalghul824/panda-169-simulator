@@ -188,8 +188,11 @@ static func _servono(andata: Dictionary, k: int, passi: Array, vista: String) ->
 	var nodi: Dictionary = andata[k].nodi.duplicate()
 	var prima: Array = andata.keys().filter(func(i: int) -> bool: return i < k)
 	prima.reverse()
+	var senza: Array = Serraggio.lavori().non_serve.get(vista, {}).get(passi[k][1], [])  # si puo' fare anche senza: le scatole sono prudenti
 	for i: int in prima:
 		var a: Dictionary = andata[i]
+		if passi[i][1] in senza:
+			continue
 		if passi[i][1] == "a_terra":
 			servono.append(i)
 		elif a.nodi.keys().any(func(n: Node) -> bool: return nodi.has(n)) or a.scatole.any(func(x: AABB) -> bool: return scatole.any(func(y: AABB) -> bool: return x.intersects(y))):

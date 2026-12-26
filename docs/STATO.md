@@ -8,6 +8,18 @@ Fatto: 44 lezioni in tre modi (guarda, fallo tu, mettiti alla prova). Guida: `do
 
 Corretto il 26 dicembre: l'albero dello sterzo attraversava il servofreno. Il giunto alto del piantone sta 16 mm piu' in basso e l'albero passa a 5 mm dal guscio (quota stimata, `piantone_basso` in `game/dati/impianto.json`).
 
+## Impara: come funziona, e diagnosi meccanica
+
+Fatto il 26 dicembre: 14 temi di teoria con disegni che si muovono (`solo_teoria.gd`) e 12 lezioni di diagnosi meccanica (`solo_elettrica.gd`). Guida: `docs/IMPARA.md`. Mancano ancora: suoni dell'auto, guasti doppi e intermittenti, un esame finale, clima e convergenza.
+
+## Freni davanti: ordine del manuale
+
+Fatto il 26 dicembre: la pinza si stacca da sola col suo perno di guida e si appende alla molla, poi pastiglie, supporto, disco (manuale Fiat 2752712 e 2752713). La vista Davanti ha 52 passi. Per le sole pastiglie la pinza si puo' lasciare aperta sul perno. Attrezzo nuovo: inserto esagonale da 8 con attacco da 1/2, perche' il perno vuole 55 Nm. Corretto anche un difetto: nelle lezioni dell'avantreno la ruota tolta ricompariva davanti al freno.
+
+![La pinza appesa](img/freno_pinza_appesa.jpg)
+
+Da guardare sull'auto: testa del perno di guida (il manuale disegna un esagono esterno, il ricambio in foto ha quello incassato) e il suo filetto, M10 nella tabella e circa 12 mm nella foto.
+
 ## Cavi
 
 Fatto: caduta di tensione su fili con resistenza vera, taglio e giunta in 3D, ponte volante, tre guasti sui fili, sei attrezzi da cavi. Guida: `docs/CAVI.md`. Prove: `solo_cavi.gd`. Da verificare sull'auto: sezioni e colori dei fili.
@@ -46,7 +58,7 @@ Dodici gruppi, uno per chat: tabella in `docs/GRAFICA.md`, regole in `CLAUDE.md`
 | Mozzo, cuscinetto (ABS) e viti disco | Fatto, 13 quote da verificare |
 | Bulloni ruota | Fatto, 1 quota da verificare |
 | Cerchio e pneumatico | Fatto, 11 quote da verificare |
-| Smontaggio completo del gruppo | Fatto: 48 passi tra smontaggio e rimontaggio, da auto a terra ad auto a terra, piu' 12 al banco per la molla |
+| Smontaggio completo del gruppo | Fatto: 52 passi tra smontaggio e rimontaggio, da auto a terra ad auto a terra, piu' 12 al banco per la molla |
 | Lato sinistro | Fatto: pulsante "Lato sinistro" nel gioco |
 
 ## Gruppo 2: sospensione anteriore

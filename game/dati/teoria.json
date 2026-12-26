@@ -1,0 +1,1559 @@
+{
+ "nota": "Impara, come funziona: teoria coi disegni di disegno_teoria.gd. `par` valori di partenza, `cursori` [nome, scritta, da, a, passo, unita], `vuole` dove portarli.",
+ "lezioni": [
+  {
+   "id": "corrente",
+   "titolo": "La corrente: volt, ampere, ohm",
+   "breve": "La base di tutto: che cosa spinge, che cosa passa, che cosa frena.",
+   "disegno": "corrente",
+   "ricorda": [
+    "I volt spingono, gli ohm frenano, gli ampere sono quello che passa.",
+    "Ampere = volt diviso ohm. Watt = volt per ampere.",
+    "Senza un giro chiuso non passa niente.",
+    "Il fusibile protegge il FILO, non il pezzo."
+   ],
+   "numeri": "Lampada e fusibile sono un esempio. Le regole valgono per tutto.",
+   "poi": [
+    [
+     "diagnosi",
+     "tester"
+    ],
+    [
+     "diagnosi",
+     "caduta"
+    ]
+   ],
+   "pagine": [
+    {
+     "titolo": "Un giro chiuso",
+     "testo": "La batteria spinge la corrente nel filo, attraverso il fusibile e la lampada, e la riprende dalla lamiera. Se il giro si apre in un punto qualsiasi, si ferma tutto.",
+     "par": {
+      "volt": 12,
+      "ohm": 6
+     },
+     "cursori": []
+    },
+    {
+     "titolo": "I volt spingono",
+     "testo": "Immagina l'acqua in un tubo: i volt sono la pressione, gli ampere sono i litri che passano.",
+     "par": {
+      "volt": 12,
+      "ohm": 6
+     },
+     "cursori": [
+      [
+       "volt",
+       "Batteria",
+       0,
+       14,
+       0.5,
+       "V"
+      ]
+     ],
+     "fai": "Abbassa la batteria sotto i 9 volt.",
+     "vuole": {
+      "volt": [
+       0,
+       9
+      ]
+     },
+     "dopo": "Meno spinta, meno corrente, lampada fioca. È quello che vedi avviando con la batteria stanca."
+    },
+    {
+     "titolo": "Gli ohm frenano",
+     "testo": "La resistenza è quanto è stretto il tubo.",
+     "par": {
+      "volt": 12,
+      "ohm": 6
+     },
+     "cursori": [
+      [
+       "ohm",
+       "Resistenza della lampada",
+       0.5,
+       24,
+       0.5,
+       "ohm"
+      ]
+     ],
+     "fai": "Porta la resistenza a 12 ohm o più.",
+     "vuole": {
+      "ohm": [
+       12,
+       24
+      ]
+     },
+     "dopo": "Il doppio degli ohm, metà degli ampere. È la legge di Ohm: ampere = volt diviso ohm."
+    },
+    {
+     "titolo": "Fai il conto",
+     "domanda": "12 volt e 4 ohm. Quanti ampere passano?",
+     "risposte": [
+      "3 ampere",
+      "48 ampere",
+      "8 ampere"
+     ],
+     "giusta": 0,
+     "dopo": "12 diviso 4 fa 3. Se il pezzo ne assorbe molti meno, da qualche parte c'è resistenza di troppo.",
+     "par": {
+      "volt": 12,
+      "ohm": 4
+     },
+     "cursori": []
+    },
+    {
+     "titolo": "Il corto circuito",
+     "testo": "Se il filo tocca la lamiera prima della lampada, la strada è quasi senza resistenza.",
+     "par": {
+      "volt": 12,
+      "ohm": 6
+     },
+     "cursori": [
+      [
+       "ohm",
+       "Resistenza della lampada",
+       0.5,
+       24,
+       0.5,
+       "ohm"
+      ]
+     ],
+     "fai": "Scendi a 1 ohm o meno.",
+     "vuole": {
+      "ohm": [
+       0.5,
+       1
+      ]
+     },
+     "dopo": "Più di 10 ampere: il fusibile fonde e apre il giro. Senza di lui brucerebbe il filo."
+    },
+    {
+     "titolo": "Fusibile saltato",
+     "domanda": "Ne metti uno più grande, così non salta più?",
+     "risposte": [
+      "No: prima trovo il corto, poi stessi ampere",
+      "Sì, se il filo sembra buono",
+      "Sì, ma solo per tornare a casa"
+     ],
+     "giusta": 0,
+     "dopo": "Il fusibile è scelto sul filo. Con uno più grande, al prossimo corto il fusibile resta intero e prende fuoco il filo.",
+     "par": {
+      "volt": 12,
+      "ohm": 1
+     },
+     "cursori": []
+    }
+   ]
+  },
+  {
+   "id": "rele",
+   "titolo": "Il relè",
+   "breve": "Una corrente piccola che ne comanda una grossa.",
+   "disegno": "rele",
+   "ricorda": [
+    "Due circuiti separati: bobina e contatto.",
+    "Il clic dice che la bobina lavora, non che il contatto passa.",
+    "Contatto bruciato: il relè scatta e il pezzo resta fermo."
+   ],
+   "numeri": "Disegno generico, a quattro contatti.",
+   "poi": [
+    [
+     "diagnosi",
+     "ventola"
+    ],
+    [
+     "pratica",
+     "fusibili"
+    ]
+   ],
+   "pagine": [
+    {
+     "titolo": "Perché serve",
+     "testo": "La ventola vuole tanta corrente. Farla passare dal comando brucerebbe i contatti, e servirebbero fili grossi dappertutto. Così il comando muove solo una calamita.",
+     "par": {
+      "comando": 0
+     },
+     "cursori": []
+    },
+    {
+     "titolo": "Fallo scattare",
+     "testo": "La bobina è un filo avvolto: quando ci passa corrente diventa una calamita.",
+     "par": {
+      "comando": 0
+     },
+     "cursori": [
+      [
+       "comando",
+       "Comando",
+       0,
+       1,
+       1,
+       ""
+      ]
+     ],
+     "fai": "Chiudi il comando.",
+     "vuole": {
+      "comando": [
+       1,
+       1
+      ]
+     },
+     "dopo": "La calamita tira la lamella, il contatto si chiude, la corrente grossa arriva alla ventola."
+    },
+    {
+     "titolo": "Fa clic, ma la ventola è ferma",
+     "domanda": "Senti il clic. Che cosa sai già?",
+     "risposte": [
+      "Bobina e comando sono buoni",
+      "Il relè è buono",
+      "La ventola è rotta"
+     ],
+     "giusta": 0,
+     "dopo": "Il clic prova solo metà del relè. Restano contatto, filo, massa e ventola: si misura la tensione in uscita.",
+     "par": {
+      "comando": 1
+     },
+     "cursori": []
+    }
+   ]
+  },
+  {
+   "id": "quattro_tempi",
+   "titolo": "Il motore a quattro tempi",
+   "breve": "Aspira, comprime, scoppia, scarica: due giri per uno scoppio.",
+   "disegno": "quattro_tempi",
+   "ricorda": [
+    "Aspirazione, compressione, scoppio, scarico: mezzo giro ciascuno.",
+    "Un ciclo completo sono DUE giri dell'albero motore.",
+    "Solo lo scoppio dà forza: gli altri tre tempi la consumano.",
+    "Ordine di scoppio: 1 - 3 - 4 - 2."
+   ],
+   "numeri": "Corsa, pistone e valvole dalle schede dei pezzi (catalogo). Biella da confermare, alzata e tempi delle camme stimati.",
+   "poi": [
+    [
+     "diagnosi",
+     "compressione"
+    ],
+    [
+     "pratica",
+     "candele"
+    ]
+   ],
+   "pagine": [
+    {
+     "titolo": "Quattro mosse",
+     "testo": "Il pistone sale e scende, le valvole aprono e chiudono la porta. Guarda un ciclo intero.",
+     "par": {
+      "giri": 0.25
+     },
+     "cursori": [
+      [
+       "giri",
+       "Velocità del disegno",
+       0,
+       1,
+       0.05,
+       ""
+      ]
+     ]
+    },
+    {
+     "titolo": "Aspirazione e compressione",
+     "testo": "Il pistone scende e la valvola di aspirazione apre: entrano aria e benzina. Poi sale con le due valvole chiuse e schiaccia tutto in poco spazio. Più è schiacciato, più forte sarà lo scoppio.",
+     "par": {
+      "giri": 0.1
+     },
+     "cursori": [
+      [
+       "giri",
+       "Velocità del disegno",
+       0,
+       1,
+       0.05,
+       ""
+      ]
+     ]
+    },
+    {
+     "titolo": "Scoppio e scarico",
+     "testo": "Un attimo prima della cima scocca la scintilla. Il gas caldo si allarga e spinge giù il pistone: è l'unico tempo che dà forza. Poi il pistone risale e butta fuori i gas bruciati.",
+     "par": {
+      "giri": 0.1
+     },
+     "cursori": [
+      [
+       "giri",
+       "Velocità del disegno",
+       0,
+       1,
+       0.05,
+       ""
+      ]
+     ]
+    },
+    {
+     "titolo": "Quanti giri?",
+     "domanda": "Per uno scoppio nello stesso cilindro, quanti giri fa l'albero motore?",
+     "risposte": [
+      "Due",
+      "Uno",
+      "Quattro"
+     ],
+     "giusta": 0,
+     "dopo": "Quattro tempi, mezzo giro l'uno: due giri. L'albero a camme ne fa uno solo.",
+     "par": {
+      "giri": 0.2
+     },
+     "cursori": []
+    },
+    {
+     "titolo": "Perché quattro cilindri",
+     "testo": "Ognuno scoppia mezzo giro dopo l'altro: così c'è sempre qualcuno che spinge. L'ordine è 1 - 3 - 4 - 2.",
+     "par": {
+      "tutti": 1,
+      "giri": 0.2
+     },
+     "cursori": [
+      [
+       "giri",
+       "Velocità del disegno",
+       0,
+       1,
+       0.05,
+       ""
+      ]
+     ]
+    },
+    {
+     "titolo": "Se ne manca uno",
+     "domanda": "Un cilindro non scoppia. Che cosa senti?",
+     "risposte": [
+      "Trema: manca una spinta ogni due giri",
+      "Niente, gli altri tre bastano",
+      "Si spegne subito"
+     ],
+     "giusta": 0,
+     "dopo": "\"Va a tre\". Gli altri devono anche trascinare quello morto, che continua a comprimere per niente.",
+     "par": {
+      "tutti": 1,
+      "giri": 0.2
+     },
+     "cursori": []
+    }
+   ]
+  },
+  {
+   "id": "distribuzione",
+   "titolo": "La distribuzione",
+   "breve": "La cinghia che tiene d'accordo pistoni e valvole.",
+   "disegno": "distribuzione",
+   "ricorda": [
+    "L'albero a camme gira a metà dei giri dell'albero motore.",
+    "Un dente sbagliato sposta TUTTE le valvole.",
+    "Compressioni tutte basse e uguali: guarda la distribuzione.",
+    "La cinghia si cambia a scadenza, non quando si rompe."
+   ],
+   "numeri": "24 e 48 denti sono stimati: contali sul motore. Alzate e tempi stimati.",
+   "poi": [
+    [
+     "pratica",
+     "distribuzione"
+    ],
+    [
+     "diagnosi",
+     "compressione"
+    ]
+   ],
+   "pagine": [
+    {
+     "titolo": "Uno a due",
+     "testo": "La puleggia in alto ha il doppio dei denti: fa un giro ogni due. Così ogni valvola apre una volta sola per ciclo.",
+     "par": {
+      "giri": 0.2,
+      "denti": 0
+     },
+     "cursori": [
+      [
+       "giri",
+       "Velocità del disegno",
+       0,
+       1,
+       0.05,
+       ""
+      ]
+     ]
+    },
+    {
+     "titolo": "Le curve",
+     "testo": "A destra vedi quanto si aprono le valvole durante il ciclo. A cavallo della fine dello scarico sono aperte un poco tutte e due: i gas che escono aiutano a tirare dentro l'aria nuova.",
+     "par": {
+      "giri": 0.12,
+      "denti": 0
+     },
+     "cursori": [
+      [
+       "giri",
+       "Velocità del disegno",
+       0,
+       1,
+       0.05,
+       ""
+      ]
+     ]
+    },
+    {
+     "titolo": "La cinghia salta",
+     "testo": "Un tenditore lento, una partenza a strattoni.",
+     "par": {
+      "giri": 0.12,
+      "denti": 0
+     },
+     "cursori": [
+      [
+       "denti",
+       "Denti saltati",
+       0,
+       3,
+       1,
+       ""
+      ]
+     ],
+     "fai": "Sposta la cinghia di un dente.",
+     "vuole": {
+      "denti": [
+       1,
+       3
+      ]
+     },
+     "dopo": "Le valvole aprono e chiudono in ritardo. L'aspirazione è ancora aperta quando il pistone risale: un po' d'aria torna indietro."
+    },
+    {
+     "titolo": "Che cosa misuri?",
+     "domanda": "Cinghia fuori di un dente. Come viene la prova di compressione?",
+     "risposte": [
+      "Più bassa, uguale su tutti e quattro",
+      "Zero su un cilindro solo",
+      "Bassa su due cilindri vicini"
+     ],
+     "giusta": 0,
+     "dopo": "La camma è una per tutti. Un cilindro solo è una valvola, due vicini sono la guarnizione.",
+     "par": {
+      "giri": 0.15,
+      "denti": 1
+     },
+     "cursori": []
+    },
+    {
+     "titolo": "E se si rompe?",
+     "testo": "La camma si ferma con qualche valvola aperta, i pistoni continuano a correre. Se il motore non lascia spazio, si toccano e le valvole si piegano. Non dare per scontato che il tuo lo lasci: cerca il dato, e cambia la cinghia in tempo.",
+     "par": {
+      "giri": 0.2,
+      "denti": 3
+     },
+     "cursori": [
+      [
+       "giri",
+       "Velocità del disegno",
+       0,
+       1,
+       0.05,
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iniezione",
+   "titolo": "L'iniezione",
+   "breve": "Sensori, centralina, iniettori: una domanda e una risposta, tutto il tempo.",
+   "disegno": "iniezione",
+   "ricorda": [
+    "La centralina misura l'aria e calcola la benzina.",
+    "La sonda controlla il risultato, e la centralina corregge.",
+    "Se la correzione è sempre in più, manca benzina o entra aria falsa.",
+    "Un sensore che mente fa sbagliare una centralina sana."
+   ],
+   "numeri": "Pressione nel collettore, tempi e volt della sonda sono stimati: servono a capire.",
+   "poi": [
+    [
+     "diagnosi",
+     "iniettori"
+    ],
+    [
+     "diagnosi",
+     "sonde"
+    ],
+    [
+     "diagnosi",
+     "aria"
+    ]
+   ],
+   "pagine": [
+    {
+     "titolo": "Tre domande",
+     "testo": "Quanta aria entra? Quanta benzina serve? Ho fatto giusto? La centralina se lo chiede molte volte al secondo.",
+     "par": {
+      "gas": 0.1
+     },
+     "cursori": []
+    },
+    {
+     "titolo": "Tu comandi l'aria",
+     "testo": "Il pedale apre la farfalla: decide l'ARIA. La benzina la decide la centralina.",
+     "par": {
+      "gas": 0.1
+     },
+     "cursori": [
+      [
+       "gas",
+       "Pedale del gas",
+       0,
+       1,
+       0.05,
+       ""
+      ]
+     ],
+     "fai": "Premi il gas oltre la metà.",
+     "vuole": {
+      "gas": [
+       0.5,
+       1
+      ]
+     },
+     "dopo": "La pressione nel collettore sale verso quella esterna: più aria. L'iniettore resta aperto più a lungo."
+    },
+    {
+     "titolo": "La sonda",
+     "testo": "Sta nello scarico e sente quanto ossigeno avanza. Volt alti: troppa benzina. Volt bassi: troppa aria. La centralina corregge, e la sonda oscilla: se oscilla, il sistema lavora.",
+     "par": {
+      "gas": 0.2
+     },
+     "cursori": []
+    },
+    {
+     "titolo": "Aria falsa",
+     "domanda": "Dopo il sensore entra aria da una crepa. Che cosa fa la centralina?",
+     "risposte": [
+      "Aggiunge benzina: la sonda sente troppo ossigeno",
+      "Toglie benzina: pensa che sia troppa",
+      "Niente, non può accorgersene"
+     ],
+     "giusta": 0,
+     "dopo": "La correzione sale. Leggendola con lo scanner vedi un buco che gli occhi non trovano.",
+     "par": {
+      "gas": 0.1
+     },
+     "cursori": []
+    },
+    {
+     "titolo": "Chi mente?",
+     "domanda": "Il sensore dell'acqua dice sempre 20 sotto zero. Che cosa succede a motore caldo?",
+     "risposte": [
+      "Troppa benzina: consuma e fa fumo nero",
+      "Poca benzina: strappa",
+      "Si spegne la ventola"
+     ],
+     "giusta": 0,
+     "dopo": "A freddo serve più benzina, e lei crede al sensore. Per questo si controllano i dati PRIMA di accusare la centralina.",
+     "par": {
+      "gas": 0.15
+     },
+     "cursori": []
+    }
+   ]
+  },
+  {
+   "id": "accensione",
+   "titolo": "L'accensione",
+   "breve": "Dai 12 volt della batteria alla scintilla, al momento giusto.",
+   "disegno": "accensione",
+   "ricorda": [
+    "La bobina si carica quando il circuito è chiuso, scocca quando si apre.",
+    "La scintilla scocca PRIMA della cima: la miscela ha bisogno di tempo per bruciare.",
+    "Più giri, più anticipo.",
+    "Due bobine, due cilindri ciascuna: 1-4 e 2-3."
+   ],
+   "numeri": "Anticipo (da 8 a 28 gradi) stimato. Due bobine a scintilla persa: manuale Fiat.",
+   "poi": [
+    [
+     "diagnosi",
+     "bobine"
+    ],
+    [
+     "pratica",
+     "candele"
+    ]
+   ],
+   "pagine": [
+    {
+     "titolo": "La bobina",
+     "testo": "Due avvolgimenti attorno a un ferro. La centralina chiude il circuito: la corrente sale piano e il ferro si carica di campo magnetico. Poi apre di colpo: il campo crolla e nell'altro avvolgimento nascono migliaia di volt.",
+     "par": {
+      "giri_min": 820
+     },
+     "cursori": []
+    },
+    {
+     "titolo": "L'anticipo",
+     "testo": "La miscela non scoppia: brucia, e le serve tempo. Per spingere al meglio subito dopo la cima, si accende un po' prima.",
+     "par": {
+      "giri_min": 820
+     },
+     "cursori": []
+    },
+    {
+     "titolo": "Più veloce, prima",
+     "testo": "A giri alti il pistone corre di più, ma la fiamma ci mette quasi lo stesso tempo.",
+     "par": {
+      "giri_min": 820
+     },
+     "cursori": [
+      [
+       "giri_min",
+       "Giri del motore",
+       820,
+       4000,
+       20,
+       "giri"
+      ]
+     ],
+     "fai": "Porta il motore oltre 2500 giri.",
+     "vuole": {
+      "giri_min": [
+       2500,
+       4000
+      ]
+     },
+     "dopo": "L'anticipo cresce. Se fosse troppo, il motore batterebbe in testa: il sensore di detonazione ascolta, e la centralina ritarda."
+    },
+    {
+     "titolo": "Una bobina muore",
+     "domanda": "Ogni bobina serve due cilindri. Che cosa senti?",
+     "risposte": [
+      "Va a due: tremano 1 e 4, oppure 2 e 3",
+      "Va a tre",
+      "Non parte proprio"
+     ],
+     "giusta": 0,
+     "dopo": "Due cilindri insieme, sempre la stessa coppia: bobina o suo filo. Uno solo: candela o cavo.",
+     "par": {
+      "giri_min": 820
+     },
+     "cursori": []
+    }
+   ]
+  },
+  {
+   "id": "acqua",
+   "titolo": "Il raffreddamento",
+   "breve": "Un giro corto per scaldarsi, uno lungo per raffreddarsi.",
+   "disegno": "acqua",
+   "ricorda": [
+    "A freddo l'acqua gira corta: il termostato è chiuso.",
+    "Verso 87 gradi il termostato apre la strada del radiatore.",
+    "In marcia raffredda il vento, da fermo la ventola.",
+    "In pressione l'acqua bolle più tardi: il tappo conta."
+   ],
+   "numeri": "Termostato a 87 gradi: catalogo. Tutto aperto a 102 e ventola a 95: stimati.",
+   "poi": [
+    [
+     "diagnosi",
+     "scalda"
+    ],
+    [
+     "pratica",
+     "liquido"
+    ]
+   ],
+   "pagine": [
+    {
+     "titolo": "A freddo",
+     "testo": "Il motore freddo si consuma e beve. Per scaldarlo in fretta l'acqua gira solo tra motore e riscaldamento.",
+     "par": {
+      "gradi": 25
+     },
+     "cursori": []
+    },
+    {
+     "titolo": "Si scalda",
+     "testo": "La cera dentro il termostato si scioglie e spinge la valvola.",
+     "par": {
+      "gradi": 25
+     },
+     "cursori": [
+      [
+       "gradi",
+       "Temperatura",
+       20,
+       115,
+       1,
+       "°C"
+      ]
+     ],
+     "fai": "Porta il motore a 92 gradi circa.",
+     "vuole": {
+      "gradi": [
+       89,
+       94
+      ]
+     },
+     "dopo": "La valvola comincia ad aprire: una parte dell'acqua passa dal radiatore. La temperatura si regola da sola."
+    },
+    {
+     "titolo": "Fermi in coda",
+     "testo": "Manca il vento. La temperatura sale ancora.",
+     "par": {
+      "gradi": 90
+     },
+     "cursori": [
+      [
+       "gradi",
+       "Temperatura",
+       20,
+       115,
+       1,
+       "°C"
+      ]
+     ],
+     "fai": "Arriva a 95 gradi.",
+     "vuole": {
+      "gradi": [
+       95,
+       104
+      ]
+     },
+     "dopo": "Parte la ventola e tira aria attraverso il radiatore. Può farlo anche a motore appena spento: mani lontane."
+    },
+    {
+     "titolo": "Termostato bloccato chiuso",
+     "domanda": "Motore a 105 gradi. Com'è il tubo che va al radiatore?",
+     "risposte": [
+      "Freddo",
+      "Bollente",
+      "Tiepido"
+     ],
+     "giusta": 0,
+     "dopo": "L'acqua calda non passa di lì. È la prova della mano, la più svelta che ci sia.",
+     "par": {
+      "gradi": 80
+     },
+     "cursori": []
+    },
+    {
+     "titolo": "Bloccato aperto?",
+     "domanda": "Il termostato resta sempre aperto. Che cosa si lamenta il cliente?",
+     "risposte": [
+      "Riscaldamento tiepido e consumi alti",
+      "Motore che bolle",
+      "Acqua sotto l'auto"
+     ],
+     "giusta": 0,
+     "dopo": "D'inverno il radiatore raffredda un motore che dovrebbe scaldarsi.",
+     "par": {
+      "gradi": 100
+     },
+     "cursori": []
+    }
+   ]
+  },
+  {
+   "id": "olio",
+   "titolo": "La lubrificazione",
+   "breve": "L'olio in pressione tiene separati i metalli.",
+   "disegno": "olio",
+   "ricorda": [
+    "I perni non toccano le bronzine: galleggiano sull'olio.",
+    "Niente pressione, il ferro tocca il ferro: bastano pochi minuti.",
+    "La spia dice PRESSIONE, non livello.",
+    "Il livello si guarda con l'astina, a motore fermo e in piano."
+   ],
+   "numeri": "Minimi del manuale Fiat: 0,7 bar al minimo e 4 a 4000 giri, a caldo. Gli altri valori sono stimati.",
+   "poi": [
+    [
+     "diagnosi",
+     "olio"
+    ],
+    [
+     "pratica",
+     "olio"
+    ]
+   ],
+   "pagine": [
+    {
+     "titolo": "Il giro dell'olio",
+     "testo": "La pompa lo pesca dalla coppa, il filtro lo pulisce, i canali lo portano ai perni e alle camme. Poi ricade in coppa.",
+     "par": {
+      "giri_min": 820,
+      "consumo": 0
+     },
+     "cursori": []
+    },
+    {
+     "titolo": "I giri fanno pressione",
+     "testo": "La pompa è mossa dal motore.",
+     "par": {
+      "giri_min": 820,
+      "consumo": 0
+     },
+     "cursori": [
+      [
+       "giri_min",
+       "Giri del motore",
+       820,
+       4000,
+       20,
+       "giri"
+      ]
+     ],
+     "fai": "Porta il motore quasi a 4000 giri.",
+     "vuole": {
+      "giri_min": [
+       3900,
+       4000
+      ]
+     },
+     "dopo": "La pressione sale finché la valvola apre e scarica il troppo in coppa: altrimenti scoppierebbe il filtro."
+    },
+    {
+     "titolo": "Un motore stanco",
+     "testo": "Pompa e perni consumati lasciano scappare l'olio.",
+     "par": {
+      "giri_min": 820,
+      "consumo": 0
+     },
+     "cursori": [
+      [
+       "consumo",
+       "Usura",
+       0,
+       1,
+       0.05,
+       ""
+      ]
+     ],
+     "fai": "Porta l'usura quasi al massimo, al minimo dei giri.",
+     "vuole": {
+      "consumo": [
+       0.9,
+       1
+      ]
+     },
+     "dopo": "Al minimo la spia si accende, i perni si appoggiano. Salendo di giri si spegne, ma il motore è già malato."
+    },
+    {
+     "titolo": "La spia in autostrada",
+     "domanda": "Si accende la spia rossa dell'olio. Il motore gira bene.",
+     "risposte": [
+      "Mi fermo e spengo subito",
+      "Rallento e arrivo al prossimo distributore",
+      "Controllo il livello stasera"
+     ],
+     "giusta": 0,
+     "dopo": "Quando si sente il rumore i perni sono già rovinati.",
+     "par": {
+      "giri_min": 820,
+      "consumo": 1
+     },
+     "cursori": []
+    }
+   ]
+  },
+  {
+   "id": "freni",
+   "titolo": "I freni",
+   "breve": "Dal piede alla ruota: leva, vuoto, liquido.",
+   "disegno": "freni",
+   "ricorda": [
+    "Un liquido non si schiaccia: porta la pressione uguale dappertutto.",
+    "Pistone grande, forza grande: qui sta il guadagno.",
+    "Il servofreno aggiunge forza, non la crea dal niente: usa il vuoto del motore.",
+    "Aria nel circuito: pedale spugnoso. Si spurga."
+   ],
+   "numeri": "Pompa da 20,64 mm: catalogo. Pistoncino della pinza e leva del pedale stimati. L'aiuto del servofreno, tre volte, è un esempio.",
+   "poi": [
+    [
+     "diagnosi",
+     "freni_pedale"
+    ],
+    [
+     "pratica",
+     "spurgo"
+    ],
+    [
+     "pratica",
+     "pastiglie"
+    ]
+   ],
+   "pagine": [
+    {
+     "titolo": "La catena",
+     "testo": "Il pedale è una leva, il servofreno aiuta, la pompa mette in pressione il liquido, la pinza stringe le pastiglie sul disco.",
+     "par": {
+      "piede": 15,
+      "servo": 1,
+      "aria": 0
+     },
+     "cursori": [
+      [
+       "piede",
+       "Forza del piede",
+       0,
+       40,
+       1,
+       "kg"
+      ]
+     ]
+    },
+    {
+     "titolo": "La pressione",
+     "testo": "La stessa pressione arriva a tutte le ruote.",
+     "par": {
+      "piede": 0,
+      "servo": 1,
+      "aria": 0
+     },
+     "cursori": [
+      [
+       "piede",
+       "Forza del piede",
+       0,
+       40,
+       1,
+       "kg"
+      ]
+     ],
+     "fai": "Spingi con almeno 25 chili.",
+     "vuole": {
+      "piede": [
+       25,
+       40
+      ]
+     },
+     "dopo": "Il pistone della pinza è molto più largo di quello della pompa: stessa pressione, molta più forza."
+    },
+    {
+     "titolo": "Senza servofreno",
+     "testo": "Motore spento, tubo staccato o membrana rotta.",
+     "par": {
+      "piede": 25,
+      "servo": 1,
+      "aria": 0
+     },
+     "cursori": [
+      [
+       "piede",
+       "Forza del piede",
+       0,
+       40,
+       1,
+       "kg"
+      ],
+      [
+       "servo",
+       "Servofreno",
+       0,
+       1,
+       1,
+       ""
+      ]
+     ],
+     "fai": "Togli il servofreno.",
+     "vuole": {
+      "servo": [
+       0,
+       0
+      ]
+     },
+     "dopo": "Il freno c'è ancora, ma ci vuole tutta la gamba. Pedale DURO: pensa all'aiuto, non al liquido."
+    },
+    {
+     "titolo": "Aria nel circuito",
+     "testo": "Una bolla nel tubo.",
+     "par": {
+      "piede": 25,
+      "servo": 1,
+      "aria": 0
+     },
+     "cursori": [
+      [
+       "piede",
+       "Forza del piede",
+       0,
+       40,
+       1,
+       "kg"
+      ],
+      [
+       "aria",
+       "Aria nel tubo",
+       0,
+       1,
+       0.05,
+       ""
+      ]
+     ],
+     "fai": "Fai entrare aria: oltre metà.",
+     "vuole": {
+      "aria": [
+       0.5,
+       1
+      ]
+     },
+     "dopo": "Il pedale va giù e la forza si perde a schiacciare la bolla. Pedale SPUGNOSO: spurgo."
+    },
+    {
+     "titolo": "Pedale che scende da solo",
+     "domanda": "Lo tieni premuto e va giù piano. Fuori è tutto asciutto.",
+     "risposte": [
+      "La pompa trafila dentro",
+      "C'è aria",
+      "Le pastiglie sono finite"
+     ],
+     "giusta": 0,
+     "dopo": "L'aria dà un pedale molle, ma fermo. Se continua a scendere il liquido passa oltre una guarnizione.",
+     "par": {
+      "piede": 20,
+      "servo": 1,
+      "aria": 0
+     },
+     "cursori": []
+    }
+   ]
+  },
+  {
+   "id": "abs",
+   "titolo": "L'ABS",
+   "breve": "Perché una ruota che gira frena meglio di una bloccata.",
+   "disegno": "antibloccaggio",
+   "ricorda": [
+    "Una ruota bloccata striscia: frena peggio e non sterza.",
+    "L'ABS molla e riprende il freno molte volte al secondo.",
+    "Il pedale che vibra è normale: si continua a spingere.",
+    "Spia ABS accesa: freni normali sì, antibloccaggio no."
+   ],
+   "numeri": "Frenata a fondo da 80 all'ora, calcolata con una gomma di esempio: conta il confronto, non i metri.",
+   "poi": [
+    [
+     "diagnosi",
+     "abs"
+    ]
+   ],
+   "pagine": [
+    {
+     "titolo": "Ruota bloccata",
+     "testo": "Frenata a fondo senza ABS. In un attimo la ruota si ferma, ma l'auto no.",
+     "par": {
+      "abs": 0,
+      "fondo": 0.6
+     },
+     "cursori": []
+    },
+    {
+     "titolo": "Accendi l'ABS",
+     "testo": "Un sensore per ruota conta quanto gira. Se una rallenta troppo in fretta, il gruppo le toglie pressione.",
+     "par": {
+      "abs": 0,
+      "fondo": 0.6
+     },
+     "cursori": [
+      [
+       "abs",
+       "ABS",
+       0,
+       1,
+       1,
+       ""
+      ]
+     ],
+     "fai": "Accendi l'ABS.",
+     "vuole": {
+      "abs": [
+       1,
+       1
+      ]
+     },
+     "dopo": "La ruota rallenta, sta per bloccarsi, viene lasciata, riprende. La linea arancione resta vicina a quella bianca."
+    },
+    {
+     "titolo": "Sul bagnato",
+     "testo": "Meno aderenza, più strada.",
+     "par": {
+      "abs": 1,
+      "fondo": 1.0
+     },
+     "cursori": [
+      [
+       "fondo",
+       "Aderenza della strada",
+       0.2,
+       1,
+       0.05,
+       ""
+      ],
+      [
+       "abs",
+       "ABS",
+       0,
+       1,
+       1,
+       ""
+      ]
+     ],
+     "fai": "Porta l'aderenza sotto metà.",
+     "vuole": {
+      "fondo": [
+       0.2,
+       0.5
+      ]
+     },
+     "dopo": "I metri crescono anche con l'ABS: non fa miracoli, ti lascia sterzare. La distanza di sicurezza la fai tu."
+    },
+    {
+     "titolo": "Il pedale trema",
+     "domanda": "Frenata forte sulla ghiaia e il pedale vibra sotto il piede. Che fai?",
+     "risposte": [
+      "Continuo a premere forte e sterzo",
+      "Rilascio subito",
+      "Pompo il pedale"
+     ],
+     "giusta": 0,
+     "dopo": "È l'ABS che lavora. Lui pompa molto più in fretta di te.",
+     "par": {
+      "abs": 1,
+      "fondo": 0.4
+     },
+     "cursori": []
+    }
+   ]
+  },
+  {
+   "id": "frizione",
+   "titolo": "La frizione",
+   "breve": "Staccare il motore dalle ruote, e riattaccarlo piano.",
+   "disegno": "frizione",
+   "ricorda": [
+    "Il disco è stretto tra volano e spingidisco.",
+    "Pedale giù: la molla a diaframma libera il disco.",
+    "Si consuma quando striscia: nelle partenze, e col piede appoggiato.",
+    "Slitta = disco finito. Grattano tutte le marce = non stacca."
+   ],
+   "numeri": "Disegno in sezione, distanze esagerate per farle vedere.",
+   "poi": [
+    [
+     "diagnosi",
+     "frizione"
+    ],
+    [
+     "pratica",
+     "frizione"
+    ]
+   ],
+   "pagine": [
+    {
+     "titolo": "Tutto insieme",
+     "testo": "Pedale su: la molla schiaccia il disco contro il volano. Motore e cambio girano come un pezzo solo.",
+     "par": {
+      "pedale": 0
+     },
+     "cursori": []
+    },
+    {
+     "titolo": "Stacca",
+     "testo": "Il cavo tira la leva, il reggispinta preme il centro della molla.",
+     "par": {
+      "pedale": 0
+     },
+     "cursori": [
+      [
+       "pedale",
+       "Pedale",
+       0,
+       1,
+       0.02,
+       ""
+      ]
+     ],
+     "fai": "Premi fino in fondo.",
+     "vuole": {
+      "pedale": [
+       0.9,
+       1
+      ]
+     },
+     "dopo": "La molla fa perno e tira via lo spingidisco. Il disco è libero: il motore gira, il cambio rallenta, e la marcia entra."
+    },
+    {
+     "titolo": "Il punto di attacco",
+     "testo": "Lascia piano.",
+     "par": {
+      "pedale": 1
+     },
+     "cursori": [
+      [
+       "pedale",
+       "Pedale",
+       0,
+       1,
+       0.02,
+       ""
+      ]
+     ],
+     "fai": "Fermati a metà corsa.",
+     "vuole": {
+      "pedale": [
+       0.42,
+       0.58
+      ]
+     },
+     "dopo": "Qui il disco striscia: porta le ruote ai giri del motore, e intanto si scalda e si consuma. In salita si sta fermi col freno, non con la frizione."
+    },
+    {
+     "titolo": "In salita urla",
+     "domanda": "I giri salgono e l'auto no.",
+     "risposte": [
+      "Il disco slitta: è finito",
+      "La frizione non stacca",
+      "Il reggispinta è rotto"
+     ],
+     "giusta": 0,
+     "dopo": "La molla non riesce più a stringere un disco sottile o unto.",
+     "par": {
+      "pedale": 0
+     },
+     "cursori": []
+    }
+   ]
+  },
+  {
+   "id": "cambio",
+   "titolo": "Il cambio",
+   "breve": "Più forza o più velocità: mai tutte e due.",
+   "disegno": "cambio",
+   "ricorda": [
+    "Marcia bassa: tanta forza, poca velocità. Marcia alta: il contrario.",
+    "I rapporti: 3,909 - 2,158 - 1,480 - 1,121 - 0,897.",
+    "Il differenziale riduce ancora di 3,438 e divide il moto tra le due ruote.",
+    "Il sincronizzatore pareggia i giri prima dell'innesto."
+   ],
+   "numeri": "Rapporti e gomma da catalogo. I denti disegnati sono indicativi.",
+   "poi": [
+    [
+     "diagnosi",
+     "frizione"
+    ],
+    [
+     "pratica",
+     "olio_cambio"
+    ]
+   ],
+   "pagine": [
+    {
+     "titolo": "La leva che gira",
+     "testo": "Una ruota piccola che ne muove una grande fa fare meno giri, con più forza. È una leva, solo che gira.",
+     "par": {
+      "marcia": 1,
+      "giri_min": 3000
+     },
+     "cursori": []
+    },
+    {
+     "titolo": "Sali di marcia",
+     "testo": "Stessi giri del motore, guarda le barre.",
+     "par": {
+      "marcia": 1,
+      "giri_min": 3000
+     },
+     "cursori": [
+      [
+       "marcia",
+       "Marcia",
+       1,
+       5,
+       1,
+       ""
+      ]
+     ],
+     "fai": "Metti la quinta.",
+     "vuole": {
+      "marcia": [
+       5,
+       5
+      ]
+     },
+     "dopo": "In quinta l'uscita gira più del motore. Velocità tanta, forza poca: per questo in salita si scala."
+    },
+    {
+     "titolo": "Giri e velocità",
+     "testo": "Ogni marcia ha la sua velocità per ogni giro.",
+     "par": {
+      "marcia": 3,
+      "giri_min": 1500
+     },
+     "cursori": [
+      [
+       "marcia",
+       "Marcia",
+       1,
+       5,
+       1,
+       ""
+      ],
+      [
+       "giri_min",
+       "Giri del motore",
+       820,
+       6000,
+       20,
+       "giri"
+      ]
+     ],
+     "fai": "In terza, supera i 65 all'ora.",
+     "vuole": {
+      "marcia": [
+       3,
+       3
+      ],
+      "giri_min": [
+       3070,
+       6000
+      ]
+     },
+     "dopo": "Se conosci marcia e velocità sai i giri. Se i giri sono di più, qualcosa slitta: la frizione."
+    },
+    {
+     "titolo": "Gratta solo la seconda",
+     "domanda": "Le altre entrano bene. Chi è?",
+     "risposte": [
+      "Il sincronizzatore della seconda",
+      "La frizione",
+      "L'olio del cambio"
+     ],
+     "giusta": 0,
+     "dopo": "Una marcia sola, pezzo di quella marcia. Tutte insieme: frizione che non stacca.",
+     "par": {
+      "marcia": 2,
+      "giri_min": 2000
+     },
+     "cursori": []
+    }
+   ]
+  },
+  {
+   "id": "sospensione",
+   "titolo": "Molla e ammortizzatore",
+   "breve": "Una regge, l'altro frena il ballo.",
+   "disegno": "sospensione",
+   "ricorda": [
+    "La molla regge il peso e assorbe la buca.",
+    "L'ammortizzatore non regge: spegne il rimbalzo.",
+    "Scarico: la ruota salta, la frenata si allunga.",
+    "Si cambiano a coppie, sullo stesso asse."
+   ],
+   "numeri": "Conto vero di una massa su molla, con numeri di esempio.",
+   "poi": [
+    [
+     "diagnosi",
+     "giochi"
+    ],
+    [
+     "pratica",
+     "ammortizzatori_davanti"
+    ]
+   ],
+   "pagine": [
+    {
+     "titolo": "Un dosso",
+     "testo": "La ruota sale di colpo, la molla si schiaccia, la scocca si muove appena. Poi la molla restituisce tutto.",
+     "par": {
+      "smorza": 0.3
+     },
+     "cursori": []
+    },
+    {
+     "titolo": "Togli l'ammortizzatore",
+     "testo": "Resta solo la molla.",
+     "par": {
+      "smorza": 0.3
+     },
+     "cursori": [
+      [
+       "smorza",
+       "Forza dell'ammortizzatore",
+       0,
+       1,
+       0.02,
+       ""
+      ]
+     ],
+     "fai": "Portalo quasi a zero.",
+     "vuole": {
+      "smorza": [
+       0,
+       0.08
+      ]
+     },
+     "dopo": "Rimbalza e rimbalza. Ogni volta che la ruota si alza da terra, non frena e non sterza."
+    },
+    {
+     "titolo": "Troppo duro",
+     "testo": "Al contrario.",
+     "par": {
+      "smorza": 0.3
+     },
+     "cursori": [
+      [
+       "smorza",
+       "Forza dell'ammortizzatore",
+       0,
+       1,
+       0.02,
+       ""
+      ]
+     ],
+     "fai": "Portalo al massimo.",
+     "vuole": {
+      "smorza": [
+       0.9,
+       1
+      ]
+     },
+     "dopo": "La scocca non rimbalza, ma si muove a fatica e lenta: comodità e tenuta calano. Il giusto sta in mezzo."
+    },
+    {
+     "titolo": "La prova a mano",
+     "domanda": "Premi forte un angolo dell'auto e lasci. Rimbalza tre volte.",
+     "risposte": [
+      "Ammortizzatore scarico",
+      "Molla rotta",
+      "Gomma sgonfia"
+     ],
+     "giusta": 0,
+     "dopo": "Deve tornare su e fermarsi. Poi guarda lo stelo: se è unto, l'olio è fuori.",
+     "par": {
+      "smorza": 0.05
+     },
+     "cursori": []
+    }
+   ]
+  },
+  {
+   "id": "ricarica",
+   "titolo": "Batteria e alternatore",
+   "breve": "Chi dà corrente, e quando.",
+   "disegno": "ricarica",
+   "ricorda": [
+    "La batteria serve per avviare e quando l'alternatore non basta.",
+    "Motore acceso: circa 14 volt. Sotto 13 qualcosa non va.",
+    "La spia della batteria vuol dire: l'alternatore non carica.",
+    "Tanti chilometri corti e tutto acceso: la batteria non si ricarica mai."
+   ],
+   "numeri": "Alternatore da 70 ampere: catalogo. Quanto ne dà ai vari giri è stimato.",
+   "poi": [
+    [
+     "diagnosi",
+     "ricarica"
+    ],
+    [
+     "diagnosi",
+     "batteria"
+    ],
+    [
+     "pratica",
+     "batteria"
+    ]
+   ],
+   "pagine": [
+    {
+     "titolo": "Motore spento",
+     "testo": "Tutto quello che è acceso lo paga la batteria.",
+     "par": {
+      "giri_min": 0,
+      "carichi": 15
+     },
+     "cursori": []
+    },
+    {
+     "titolo": "Avvia",
+     "testo": "La cinghia muove l'alternatore.",
+     "par": {
+      "giri_min": 0,
+      "carichi": 15
+     },
+     "cursori": [
+      [
+       "giri_min",
+       "Giri del motore",
+       0,
+       4000,
+       20,
+       "giri"
+      ]
+     ],
+     "fai": "Porta il motore almeno al minimo, 820 giri.",
+     "vuole": {
+      "giri_min": [
+       820,
+       4000
+      ]
+     },
+     "dopo": "L'alternatore paga i conti, e quello che avanza ricarica la batteria. I volt salgono verso 14."
+    },
+    {
+     "titolo": "Notte, pioggia, coda",
+     "testo": "Fari, tergi, lunotto, ventola: tutto acceso, al minimo.",
+     "par": {
+      "giri_min": 820,
+      "carichi": 15
+     },
+     "cursori": [
+      [
+       "carichi",
+       "Quello che è acceso",
+       5,
+       80,
+       1,
+       "A"
+      ],
+      [
+       "giri_min",
+       "Giri del motore",
+       0,
+       4000,
+       20,
+       "giri"
+      ]
+     ],
+     "fai": "Accendi oltre 50 ampere, lasciando il motore al minimo.",
+     "vuole": {
+      "carichi": [
+       50,
+       80
+      ],
+      "giri_min": [
+       820,
+       900
+      ]
+     },
+     "dopo": "Al minimo l'alternatore non ce la fa: la differenza esce dalla batteria. Alza i giri e guarda che cosa cambia."
+    },
+    {
+     "titolo": "Spia della batteria accesa in marcia",
+     "domanda": "Che cosa vuol dire?",
+     "risposte": [
+      "L'alternatore non carica: cinghia, cavo o lui",
+      "La batteria è vecchia",
+      "La batteria è troppo carica"
+     ],
+     "giusta": 0,
+     "dopo": "Si va avanti finché dura la batteria, poi si spegne tutto. Si spegne il superfluo e si va dritti in officina.",
+     "par": {
+      "giri_min": 2000,
+      "carichi": 30
+     },
+     "cursori": []
+    }
+   ]
+  }
+ ]
+}

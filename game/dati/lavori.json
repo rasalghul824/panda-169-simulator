@@ -22,6 +22,7 @@
   "aria": {"tubi_aria_tolti": ["pinza_fascette", "pinza_fascette"], "manicotti_tolti": ["pinza_fascette", "pinza_fascette"], "scatola_aperta": ["cacciavite_piatto", ""]},
   "impianto_elettrico": {"negativo_staccato": ["chiave_10", "chiave_10"], "positivo_staccato": ["chiave_10", "chiave_10"], "cablaggi_davanti_tolti": ["leva_plastica", ""], "cablaggio_posteriore_tolto": ["leva_plastica", ""], "fusibili_tolti": ["pinzetta_fusibili", "pinzetta_fusibili"], "centralina_aperta": ["cacciavite_piatto", ""]}
  },
+ "non_serve": {"montati": {"scostamento": ["tubo_sganciato", "guida_tolta", "pinza_tolta"]}},
  "allenta": {"montati": {"dado_semiasse_allentato": ["dado_semiasse_tolto", "bulloni_tolti"]}},
  "nota_allenta": "Passo -> proprieta' di cui si allentano solo le viti, senza toglierle. Rimontando, e' li' che si danno le coppie rimaste in sospeso.",
  "accosta": {"montati": ["bulloni_braccio_tolti", "dado_semiasse_tolto", "dado_duomo_tolto", "bulloni_tolti"], "sospensione_post": ["bullone_basso_tolto", "staffa_tolta", "bulloni_tolti"]},

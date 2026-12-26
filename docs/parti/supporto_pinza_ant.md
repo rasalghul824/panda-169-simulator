@@ -23,7 +23,7 @@ Coppiglia, perno inferiore, apertura, pastiglie, viti, supporto con la pinza. Il
 - Nessuna compenetrazione tra i 9 componenti in 4 combinazioni di usura.
 - Con il perno inferiore la pinza non si apre; senza, si apre da 3 a 75 gradi, anche a pezzi consumati.
 - Le pastiglie sono trattenute nei due versi di rotazione e verso il centro, ma escono a pinza aperta.
-- Supporto e pinza si sfilano insieme dal disco. La coppiglia impedisce al perno di uscire.
+- La pinza si stacca col suo perno di guida e si appende; il supporto esce poi da solo, in avanti. La coppiglia impedisce al perno di uscire.
 - Massa calcolata del supporto: 0,85 kg, nessun dato di catalogo con cui confrontarla.
 
 ## Da verificare sul pezzo reale

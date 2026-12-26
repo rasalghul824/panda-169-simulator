@@ -1,12 +1,29 @@
 # Impara: le procedure passo per passo
 
-Dal menu, **Impara**: 44 lezioni in sette gruppi, dal cambio di una ruota alla guarnizione della testata.
+Dal menu, **Impara**, 93 lezioni in tre parti:
+
+- **Come funziona**: 14 temi di teoria, coi disegni che si muovono.
+- **Le procedure**: 44 lavori in sette gruppi, dal cambio di una ruota alla guarnizione della testata.
+- **La diagnosi**: 12 lezioni meccaniche e 23 elettroniche.
 
 ![L'elenco](img/impara_elenco.jpg)
 ![Una lezione](img/impara_corso.jpg)
 ![Un passo](img/impara_passo.jpg)
 
-## Che cosa c'e' in una lezione
+## Come funziona
+
+Corrente, rele', quattro tempi, distribuzione, iniezione, accensione, acqua, olio, freni, ABS, frizione, cambio, sospensione, ricarica: 63 pagine.
+
+![Il motore](img/teoria_motore.jpg)
+![L'acqua](img/teoria_acqua.jpg)
+
+A sinistra poche righe, a destra il disegno. Si ferma, si rallenta, e coi cursori si cambia una cosa e si guarda che cosa succede. Le pagine "Prova tu" chiedono di portare un cursore in un punto; le domande vogliono la risposta giusta per andare avanti. Alla fine: che cosa ricordare, e le lezioni dove usarlo.
+
+- Testi: `game/dati/teoria.json`. `par` = valori di partenza, `cursori` = `[nome, scritta, da, a, passo, unita]`, `fai` e `vuole` = la richiesta, `numeri` = da dove vengono i numeri (si legge sotto il disegno), `poi` = le lezioni collegate.
+- Codice: `game/script/gioco/scuola_teoria.gd` (pagine) e `disegno_teoria.gd` (un metodo `_nome` per disegno; i conti sono funzioni statiche, con quote e rapporti presi dalle schede).
+- Prova: `solo_teoria.gd` controlla i conti e percorre ogni pagina muovendo i cursori veri.
+
+## Che cosa c'e' in una lezione di lavoro
 
 La copertina dice quando si fa il lavoro, i pericoli, che cosa comprare, gli attrezzi e tutti i passi. Poi tre modi:
 
@@ -15,6 +32,17 @@ La copertina dice quando si fa il lavoro, i pericoli, che cosa comprare, gli att
 3. **Mettiti alla prova**: "Che cosa fai adesso?", tre risposte. Si passa con almeno quattro risposte su cinque giuste al primo colpo.
 
 Uscendo si riprende dallo stesso passo. Da un lavoro di un cliente c'e' il pulsante per la lezione di quel pezzo.
+
+## Diagnosi meccanica
+
+12 lezioni, 101 passi: metodo, compressione, benzina, aria falsa, acqua, olio, scarico, freni (consumo e pedale), rumori, giochi, frizione e cambio.
+
+![Le prove](img/impara_prove.jpg)
+
+Si usa la pagina "Prove" della Diagnosi: prima l'auto sana, poi quelle col difetto, e a ogni risultato che cosa vuol dire. Poi **Ora da solo**, come sotto.
+
+- Testi: `game/dati/scuola_meccanica.json`, stesso formato delle elettroniche. `vuole.prova` = la prova di `diagnosi.json`, `dice` = le parole che devono comparire nel risultato.
+- Codice e prova sono gli stessi: `scuola_elettrica.gd`, `solo_elettrica.gd`.
 
 ## Diagnosi elettronica
 

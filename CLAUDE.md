@@ -60,7 +60,8 @@ L'utente ha approvato lo stile realistico e il 25 dicembre 2026 ha chiesto di es
 - Attrezzi e modalita' Lavora: `docs/parti/attrezzi.md`. Le viti di un passo le trova da solo `Bulloneria`; un passo nuovo che vuole un attrezzo speciale va in `game/dati/lavori.json`. Ogni vite nuova ha `chiave` (o `impronta`) e `serraggi` nella scheda. Dopo, lanciare `solo_lavoro.gd`. Prove rapide per gruppo: `game/test/solo_*.gd` (`solo_schede` modelli e testi, `solo_viste` tutti i pulsanti).
 - Cavi, caduta di tensione e giunte: `docs/CAVI.md`, dati in `game/dati/cavi.json`, prova `solo_cavi.gd`.
 - Lezioni di diagnosi elettronica: `game/dati/scuola_elettrica.json`, prova `solo_elettrica.gd`. Cambiando un circuito o un'onda rilanciarla: i testi dicono i valori che si leggono.
-- Lezioni di Impara: `docs/IMPARA.md`. Un passo nuovo o cambiato in una vista usata da una lezione vuole il suo testo in `game/dati/scuola.json`; poi lanciare `solo_scuola.gd`.
+- Lezioni di Impara: `docs/IMPARA.md`. Un passo nuovo o cambiato in una vista usata da una lezione vuole il suo testo in `game/dati/scuola.json`; poi lanciare `solo_scuola.gd`. Teoria: `game/dati/teoria.json` e `disegno_teoria.gd`, prova `solo_teoria.gd`; i conti dei disegni prendono le quote dalle schede. Diagnosi meccanica: `scuola_meccanica.json`; se cambia l'esito di una prova in `diagnosi.json` rilanciare `solo_elettrica.gd`.
+- `Smontaggi` e' prudente: se un passo si puo' saltare, dirlo in `non_serve` di `game/dati/lavori.json`.
 - Materiali realistici: `game/script/libreria_materiali.gd` sceglie texture e usura dal nome del materiale nel GLB. Mai mettere texture nuove nei GLB. Cambiata la forma di un pezzo gia' rifatto, rilanciare `strumenti/campi.py <id>`. Regole in `docs/GRAFICA.md`.
 - Importare `bpy` prima di `bmesh`.
 - Assegnare i materiali con `comune.vesti` dopo le booleane, che lasciano slot vuoti.

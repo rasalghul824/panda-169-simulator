@@ -9,9 +9,10 @@ var visore: Node3D
 var pagine: PagineGioco
 var scuola: Scuola
 var elettrica: ScuolaElettrica
+var teoria: ScuolaTeoria
 var prestazioni := Prestazioni.new()
 var carriera: Carriera
-var modo := "menu"          ## menu, officina, diagnosi, ripara, libero, impara, schema (la diagnosi elettronica di Impara)
+var modo := "menu"          ## menu, officina, diagnosi, ripara, libero, impara, schema (le lezioni di diagnosi di Impara), teoria
 var aperto := {}            ## Il lavoro su cui si sta.
 var file := Salvataggio.FILE
 var avviso := ""            ## Da dire una volta: salvataggio recuperato, giorno nuovo...
@@ -35,6 +36,9 @@ func _ready() -> void:
 	elettrica = ScuolaElettrica.new()
 	elettrica.gioco = self
 	add_child(elettrica)
+	teoria = ScuolaTeoria.new()
+	teoria.gioco = self
+	add_child(teoria)
 	prestazioni.visore = visore
 	add_child(prestazioni)
 	_torna = visore._pulsante("Menu")
@@ -64,6 +68,7 @@ func _notification(cosa: int) -> void:
 func apri_menu() -> void:
 	scuola.spegni()
 	elettrica.spegni()
+	teoria.spegni()
 	modo = "menu"
 	aperto = {}
 	pagine.inizio()
@@ -125,6 +130,9 @@ func esci() -> void:
 		return
 	if modo == "schema":
 		elettrica.chiudi()
+		return
+	if modo == "teoria":
+		teoria.chiudi()
 		return
 	if modo in ["diagnosi", "ripara"]:
 		apri_lavoro(aperto)

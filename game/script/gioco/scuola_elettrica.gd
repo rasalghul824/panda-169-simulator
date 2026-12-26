@@ -1,10 +1,13 @@
 class_name ScuolaElettrica
 extends CanvasLayer
-## Impara, diagnosi elettronica: un componente per lezione, seguendo lo schema con multimetro e oscilloscopio veri (quelli della Diagnosi).
+## Impara, diagnosi. Elettronica: un componente per lezione, seguendo lo schema con multimetro e oscilloscopio veri (quelli della Diagnosi).
+## Meccanica: le prove a mano, con l'auto sana e poi con quelle malate.
 ## Ogni passo dice che cosa collegare e si spunta da solo quando e' fatto; poi si legge e si capisce. Alla fine un guasto a caso, senza aiuti.
-## Lezioni in res://dati/scuola_elettrica.json. Guida: docs/IMPARA.md.
+## Lezioni in res://dati/scuola_elettrica.json e scuola_meccanica.json. Guida: docs/IMPARA.md.
 
 const FILE := "res://dati/scuola_elettrica.json"
+const FILE_MECCANICA := "res://dati/scuola_meccanica.json"
+const MECCANICA := "Diagnosi meccanica"
 const GRUPPO := "Diagnosi elettronica"
 const LARGO := 396.0
 const CORPO := 18
@@ -37,7 +40,14 @@ var _visto := ""
 static func dati() -> Dictionary:
 	if _dati.is_empty():
 		_dati = JSON.parse_string(FileAccess.get_file_as_string(FILE))
+		for c: Dictionary in _dati.lezioni:
+			c.gruppo = GRUPPO
+		_dati.lezioni = JSON.parse_string(FileAccess.get_file_as_string(FILE_MECCANICA)).lezioni + _dati.lezioni
 	return _dati
+
+
+static func del_gruppo(g: String) -> Array:
+	return dati().lezioni.filter(func(c: Dictionary) -> bool: return c.gruppo == g)
 
 
 static func corso(id: String) -> Dictionary:
@@ -215,6 +225,16 @@ func condizioni(x: Dictionary) -> Array:
 		out.append(["Filo: %s" % RiparaFilo.scheda(v.cavo).nome, func() -> bool: return b.cavo == v.cavo, func() -> void: b.scegli(v.cavo), []])
 		if v.has("fin_qui"):
 			out.append([BancoCavi.TITOLI[v.fin_qui], func() -> bool: return b.arrivato(v.fin_qui), func() -> void: b.fai_bene(v.fin_qui), []])
+	elif v.has("prova"):
+		var s := Paziente.scheda_prova(v.prova)
+		out.append(["Scheda «%s»" % s.area, func() -> bool: return d.area_prove == s.area, func() -> void:
+			d.area_prove = s.area
+			d.scelta = ""
+			d.mostra_pagina(2), []])
+		out.append(["Scegli «%s»" % s.nome, func() -> bool: return d.scelta == v.prova, func() -> void:
+			d.scelta = v.prova
+			d.mostra_pagina(2), []])
+		out.append(["Leggi come si fa, poi premi «Fai la prova»", func() -> bool: return d.quaderno.has(v.prova), func() -> void: d.prova(v.prova), []])
 	elif v.has("errori"):
 		out.append(["Leggi gli errori della centralina motore", func() -> bool: return d.letti, func() -> void: d.scanner.vai("errori"), []])
 	return out
@@ -363,6 +383,8 @@ func lettura() -> String:
 			return diagnosi.oscilloscopio.letture[0] if diagnosi.oscilloscopio else ""
 		"Cavi":
 			return Paziente.virgola(diagnosi.banco.caduta(), 2) + " V di caduta" if diagnosi.banco and diagnosi.banco.fase() == "collauda" else ""
+		"Prove":
+			return diagnosi.quaderno.get(x.vuole.prova, "")
 		"Scanner":
 			return ", ".join(diagnosi._codici) if diagnosi._codici else "Nessun errore"
 	return ""
@@ -507,6 +529,8 @@ func _scrivi(da_capo := true) -> void:
 		if x.has("vuole") and lettura() and x.get("legge", true):
 			var r := _sezione("LEGGI", "", PagineGioco.ARANCIO, PagineGioco.ARANCIO)
 			r.add_child(PagineGioco._testo(lettura(), 24, PagineGioco.ARANCIO))
+			if x.vuole.has("prova"):
+				r.add_child(PagineGioco._testo("Buono: " + DiagnosiAuto.buono(Paziente.scheda_prova(x.vuole.prova)), 16, PagineGioco.TENUE))
 		if x.has("dopo"):
 			_sezione("CHE COSA VUOL DIRE", x.dopo, PagineGioco.VERDE, PagineGioco.VERDE)
 	if passo > 0 or riga > 0:
@@ -568,7 +592,7 @@ func _scrivi_solo() -> void:
 		return
 	_titolo.text = "Trova il guasto"
 	_sezione("IL CLIENTE DICE", diagnosi.sintomo(), PagineGioco.ROSSO, PagineGioco.ROSSO)
-	_sezione("COME SI FINISCE", "Misura con gli strumenti che hai imparato. Quando sei sicuro apri «Sostituisci», scegli il pezzo e cambialo.", PagineGioco.TENUE)
+	_sezione("COME SI FINISCE", "%s Quando sei sicuro apri «Sostituisci», scegli il pezzo e cambialo." % ("Fai le prove che hai imparato, dalla più svelta." if lezione.gruppo == MECCANICA else "Misura con gli strumenti che hai imparato."), PagineGioco.TENUE)
 	if riga > 0:
 		var nomi: Array = lezione.guasti.map(func(g: String) -> String: return DiagnosiAuto.nome_di(Paziente.dati().guasti.filter(func(x: Dictionary) -> bool: return x.id == g)[0].colpevole))
 		var diversi := nomi.filter(func(n: String) -> bool: return nomi.count(n) == 1)

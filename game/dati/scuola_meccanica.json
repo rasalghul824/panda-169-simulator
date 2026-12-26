@@ -1,0 +1,1261 @@
+{
+ "nota": "Impara, diagnosi meccanica. Stesso formato di scuola_elettrica.json; i passi usano le prove di diagnosi.json: `prova` e' quella da fare, `dice` le parole che devono comparire nel risultato.",
+ "lezioni": [
+  {
+   "id": "metodo",
+   "gruppo": "Diagnosi meccanica",
+   "titolo": "Prima di smontare",
+   "breve": "Ascoltare il cliente, provare la strada, partire dalle prove gratis.",
+   "capire": "Un difetto è una domanda. Ogni prova deve togliere di mezzo metà delle risposte. Si comincia da quelle che non costano niente: orecchie, occhi, mani. Si smonta per ultimo, e solo dove la prova ha indicato.",
+   "sicurezza": "In prova su strada: cintura, strada nota, radio spenta. Se una spia rossa è accesa non si guida: si traina.",
+   "guasti": [
+    "supporto_motore",
+    "cinghia_servizi",
+    "mensola_batte",
+    "fascetta_freno"
+   ],
+   "passi": [
+    {
+     "titolo": "Il giro di prova",
+     "testo": "Sempre lo stesso giro: salita, frenata, curva, buche. Una cosa alla volta.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "strada"
+     },
+     "dice": "Tira bene",
+     "dopo": "Questa è l'auto sana. Senza conoscere il normale non si riconosce lo strano."
+    },
+    {
+     "titolo": "Il minimo",
+     "testo": "Mano sulla testata e orecchio.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "minimo"
+     },
+     "dice": "820",
+     "dopo": "820 giri, senza tremare. È il valore da ricordare."
+    },
+    {
+     "titolo": "Sotto il cofano",
+     "testo": "Torcia, due minuti, prima di qualsiasi attrezzo.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "sotto_cofano"
+     },
+     "dice": "Asciutto",
+     "dopo": "Gocce, crepe, sibili: metà dei guasti si vede o si sente da qui."
+    },
+    {
+     "titolo": "Un colpo alla partenza",
+     "testo": "Il cliente dice: un colpo quando parto. Prima lo devi sentire anche tu.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "strada"
+     },
+     "dice": "Colpo a ogni partenza",
+     "dopo": "C'è, e viene quando il motore tira. Non sulle buche: quindi non è una sospensione.",
+     "auto": "supporto_motore"
+    },
+    {
+     "titolo": "Che cosa ti dice?",
+     "domanda": "Il colpo arriva solo lasciando la frizione, mai sulle buche. Che cosa guardi?",
+     "risposte": [
+      "I supporti del motore",
+      "Gli ammortizzatori",
+      "Le biellette della barra"
+     ],
+     "giusta": 0,
+     "dopo": "Il QUANDO vale più del rumore: partendo si muove il motore, sulle buche si muovono le ruote."
+    },
+    {
+     "titolo": "La prova giusta",
+     "testo": "Freno tirato, frizione appena rilasciata: guarda il motore.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "supporti"
+     },
+     "dice": "Si alza",
+     "dopo": "Si alza e ricade: la gomma è strappata. Trovato in dieci minuti, senza smontare niente."
+    },
+    {
+     "titolo": "L'ordine delle prove",
+     "domanda": "Hai tre prove possibili. Da quale cominci?",
+     "risposte": [
+      "Quella veloce che esclude più cose",
+      "Quella del pezzo che si rompe più spesso",
+      "Quella più precisa, anche se dura un'ora"
+     ],
+     "giusta": 0,
+     "dopo": "Tempo e pezzi li paga il cliente. Una prova lunga si fa quando quelle brevi hanno già ristretto il campo."
+    }
+   ]
+  },
+  {
+   "id": "compressione",
+   "gruppo": "Diagnosi meccanica",
+   "titolo": "La compressione",
+   "breve": "Quattro numeri che dicono se il motore è sano: valvole, fasce, guarnizione, cinghia.",
+   "capire": "Il pistone sale e schiaccia l'aria in un cilindro chiuso. Se la pressione è bassa, l'aria scappa da qualche parte: valvole, fasce o guarnizione. Più del valore conta il confronto tra i quattro cilindri.",
+   "sicurezza": "Scollega l'iniezione e l'accensione: mai benzina e scintille con le candele fuori. Candele tolte a motore non rovente. Capelli e maniche lontani dalle cinghie.",
+   "guasti": [
+    "valvola_bruciata",
+    "guarnizione_testata",
+    "fasce",
+    "cinghia_saltata"
+   ],
+   "passi": [
+    {
+     "titolo": "I numeri buoni",
+     "testo": "Manometro al posto della candela, gas a fondo, motorino finché la lancetta si ferma.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "compressione"
+     },
+     "dice": "12,0 - 12,1",
+     "dopo": "Circa 12 bar, tutti vicini. Il valore esatto è da confermare: contano le differenze."
+    },
+    {
+     "titolo": "La scorciatoia",
+     "testo": "Pinza sul cavo della batteria: ogni compressione frena il motorino.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "relativa"
+     },
+     "dice": "Quattro picchi uguali",
+     "dopo": "Cinque minuti invece di trentacinque. Ma se sono TUTTI bassi non si vede."
+    },
+    {
+     "titolo": "Va a tre",
+     "testo": "Candele e cavi sono già nuovi. Misura.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "compressione"
+     },
+     "dice": "1,5",
+     "dopo": "Il terzo cilindro è a zero, gli altri perfetti. Non è benzina e non è scintilla.",
+     "auto": "valvola_bruciata"
+    },
+    {
+     "titolo": "Un goccio d'olio",
+     "testo": "Un cucchiaino nel cilindro 3 e ripeti. L'olio sigilla le fasce per un attimo.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "compressione_olio"
+     },
+     "dice": "1,5",
+     "dopo": "Non sale. Le fasce sono buone: l'aria scappa in alto."
+    },
+    {
+     "titolo": "Chi perde?",
+     "domanda": "Un cilindro solo a 1,5 bar, e l'olio non cambia niente.",
+     "risposte": [
+      "Una valvola",
+      "Le fasce del pistone",
+      "La cinghia della distribuzione"
+     ],
+     "giusta": 0,
+     "dopo": "La cinghia li abbasserebbe tutti e quattro. Le fasce sarebbero salite con l'olio."
+    },
+    {
+     "titolo": "Beve acqua e scalda",
+     "testo": "Altra auto. Guarda bene QUALI cilindri.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "compressione"
+     },
+     "dice": "7,0 - 7,0",
+     "dopo": "Il 2 e il 3, vicini di casa. Tra loro c'è solo una striscia sottile di guarnizione.",
+     "auto": "guarnizione_testata"
+    },
+    {
+     "titolo": "La conferma",
+     "testo": "Motore da freddo, tappo della vaschetta tolto subito.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "bolle"
+     },
+     "dice": "Bolle continue",
+     "dopo": "Il gas dei cilindri finisce nell'acqua. Guarnizione della testata."
+    },
+    {
+     "titolo": "Fuma azzurro",
+     "testo": "Altra auto ancora.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "compressione"
+     },
+     "dice": "8,5",
+     "dopo": "Tutti bassi, più o meno uguali. Potrebbero essere le fasce, o la cinghia fuori passo.",
+     "auto": "fasce"
+    },
+    {
+     "titolo": "L'olio decide",
+     "testo": "Ripeti con l'olio.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "compressione_olio"
+     },
+     "dice": "11,5",
+     "dopo": "Risale di tre bar: sono le fasce. Con la cinghia saltata sarebbe rimasta bassa."
+    },
+    {
+     "titolo": "E se restasse bassa?",
+     "domanda": "Tutti a 9,4 bar, con l'olio 9,9. Dove guardi?",
+     "risposte": [
+      "Le tacche della distribuzione",
+      "Le quattro valvole, una per una",
+      "Il filtro dell'aria"
+     ],
+     "giusta": 0,
+     "dopo": "Tutti uguali vuol dire causa comune. Un dente di cinghia sposta l'apertura di TUTTE le valvole."
+    }
+   ]
+  },
+  {
+   "id": "benzina",
+   "gruppo": "Diagnosi meccanica",
+   "titolo": "La pressione della benzina",
+   "breve": "Pompa, regolatore, iniettori: il manometro dice chi è.",
+   "capire": "La pompa spinge più benzina del necessario e il regolatore, dentro il serbatoio, tiene la pressione a 3,5 bar. Gli iniettori aprono per un tempo calcolato: se la pressione è bassa, nello stesso tempo ne passa meno.",
+   "sicurezza": "Benzina in pressione: occhiali, straccio attorno al raccordo, estintore vicino, niente fiamme e niente lampade a filo. Si scarica la pressione prima di aprire.",
+   "guasti": [
+    "pompa_debole",
+    "iniettore_perde",
+    "filo_pompa"
+   ],
+   "passi": [
+    {
+     "titolo": "La pressione buona",
+     "testo": "Manometro sulla mandata, pompa in funzione.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "pressione_benzina"
+     },
+     "dice": "3,5",
+     "dopo": "3,5 bar, dal manuale Fiat. Mai oltre 4."
+    },
+    {
+     "titolo": "E da ferma?",
+     "testo": "Pompa spenta: un quarto d'ora con gli occhi sul manometro.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "tenuta_benzina"
+     },
+     "dice": "0,2",
+     "dopo": "Cala appena. Le tenute sono buone, e a caldo ripartirà subito."
+    },
+    {
+     "titolo": "In salita si siede",
+     "testo": "Altra auto. Al minimo va benissimo.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "strada"
+     },
+     "dice": "salita",
+     "dopo": "Manca quando chiede di più. È aria o è benzina?",
+     "auto": "pompa_debole"
+    },
+    {
+     "titolo": "Prima l'aria, costa meno",
+     "testo": "Cinque minuti.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "filtro"
+     },
+     "dice": "Chiaro",
+     "dopo": "Filtro pulito. Non è lui."
+    },
+    {
+     "titolo": "Le candele raccontano",
+     "testo": "Il colore dice la miscela.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "candele"
+     },
+     "dice": "Biancastre",
+     "dopo": "Bianche tutte e quattro: miscela magra, poca benzina per tutti."
+    },
+    {
+     "titolo": "Adesso il manometro",
+     "testo": "La prova giusta, al momento giusto.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "pressione_benzina"
+     },
+     "dice": "2,2",
+     "dopo": "2,2 invece di 3,5. La pompa ronza, ma non spinge."
+    },
+    {
+     "titolo": "Cambi subito la pompa?",
+     "domanda": "2,2 bar. Che cosa misuri prima di comprarla?",
+     "risposte": [
+      "I volt alla sua spina, mentre gira",
+      "Gli ohm degli iniettori",
+      "La compressione"
+     ],
+     "giusta": 0,
+     "dopo": "Un filo marcio fa girare piano una pompa buona. Volt giusti e pressione bassa: allora è lei."
+    },
+    {
+     "titolo": "A caldo non riparte",
+     "testo": "Altra auto: tanti giri, odore di benzina.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "tenuta_benzina"
+     },
+     "dice": "2,4",
+     "dopo": "Persi 2,4 bar in un quarto d'ora. Da qualche parte esce.",
+     "auto": "iniettore_perde"
+    },
+    {
+     "titolo": "Quale cilindro?",
+     "testo": "Candele fuori, in ordine.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "candele"
+     },
+     "dice": "La 2 nera",
+     "dopo": "Un iniettore gocciola nel cilindro 2. Se bagnasse fuori, l'auto non si avvia finché non è riparata."
+    }
+   ]
+  },
+  {
+   "id": "aria",
+   "gruppo": "Diagnosi meccanica",
+   "titolo": "Aria falsa e minimo",
+   "breve": "Il motore che respira da un buco: sibili, giri strani, freno duro.",
+   "capire": "Al minimo la farfalla è quasi chiusa e nel collettore c'è depressione. Ogni crepa dopo la farfalla lascia entrare aria non misurata. La centralina prova a rimediare chiudendo l'attuatore del minimo: finché ci riesce, il difetto si nasconde.",
+   "sicurezza": "Lo spray per i freni prende fuoco: poco, e lontano dal collettore di scarico caldo. Mani lontane da cinghia e ventola.",
+   "guasti": [
+    "aria_servofreno",
+    "guarnizione_farfalla",
+    "attuatore",
+    "valvola_vapori"
+   ],
+   "passi": [
+    {
+     "titolo": "Il minimo sano",
+     "testo": "Motore caldo.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "minimo"
+     },
+     "dice": "820",
+     "dopo": "820 e regolare. L'attuatore dosa lui l'aria."
+    },
+    {
+     "titolo": "L'attuatore ubbidisce?",
+     "testo": "Lo comanda lo strumento: apri, chiudi.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "attuatore"
+     },
+     "dice": "salgono e scendono",
+     "dopo": "I giri lo seguono: motorino e punta sono liberi."
+    },
+    {
+     "titolo": "Il minimo balla",
+     "testo": "Altra auto. Che cosa fa di preciso?",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "minimo"
+     },
+     "dice": "970",
+     "dopo": "Alto e ballerino: entra aria di troppo.",
+     "auto": "aria_servofreno"
+    },
+    {
+     "titolo": "Ascolta",
+     "testo": "Orecchio e torcia, senza smontare.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "sotto_cofano"
+     },
+     "dice": "Sibilo",
+     "dopo": "Un sibilo dalla parte del servofreno. L'orecchio ha fatto mezza diagnosi."
+    },
+    {
+     "titolo": "Il punto preciso",
+     "testo": "Spray a piccoli colpi, un punto alla volta. Dove il minimo cambia, lì aspira.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "trafilaggi"
+     },
+     "dice": "servofreno",
+     "dopo": "Il tubo del servofreno."
+    },
+    {
+     "titolo": "Il secondo indizio",
+     "testo": "Se il tubo perde, anche il freno ne soffre.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "pedale_servo"
+     },
+     "dice": "scende pochissimo",
+     "dopo": "Pedale duro. Due sintomi lontani, un tubo solo: quando tornano insieme, la diagnosi è fatta."
+    },
+    {
+     "titolo": "Si spegne ai semafori",
+     "testo": "Altra auto: col gas va benissimo.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "minimo"
+     },
+     "dice": "510",
+     "dopo": "Basso, al contrario di prima. Qui l'aria manca.",
+     "auto": "attuatore"
+    },
+    {
+     "titolo": "Comandalo",
+     "testo": "Prova l'attuatore dallo strumento.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "attuatore"
+     },
+     "dice": "non cambiano",
+     "dopo": "Non si muove. La punta è incrostata: si pulisce, e se resta ferma si cambia."
+    },
+    {
+     "titolo": "Alto o basso?",
+     "domanda": "Minimo ALTO e ballerino. Che cosa cerchi?",
+     "risposte": [
+      "Aria che entra dopo la farfalla",
+      "L'attuatore bloccato chiuso",
+      "Il filtro dell'aria sporco"
+     ],
+     "giusta": 0,
+     "dopo": "Il filtro sta PRIMA della farfalla: toglie forza a pieno gas, al minimo quasi non si sente."
+    }
+   ]
+  },
+  {
+   "id": "scalda",
+   "gruppo": "Diagnosi meccanica",
+   "titolo": "Scalda, o perde acqua",
+   "breve": "Termostato, ventola, tappo, radiatore: dalla mano sul manicotto alla pompa di prova.",
+   "capire": "L'acqua porta via il calore e lo butta nel radiatore. A freddo il termostato tiene chiusa quella strada, verso 87 gradi la apre. In coda manca il vento, e lo fa la ventola. Il tappo tiene la pressione: così l'acqua bolle più tardi.",
+   "sicurezza": "MAI aprire il tappo a caldo: esce acqua bollente. La ventola può partire da sola anche a motore spento. L'antigelo è velenoso e dolce: tienilo lontano da bambini e animali.",
+   "guasti": [
+    "termostato_aperto",
+    "termostato_chiuso",
+    "tappo_vaschetta",
+    "radiatore",
+    "pompa_acqua",
+    "ventola_radiatore"
+   ],
+   "passi": [
+    {
+     "titolo": "Il manicotto",
+     "testo": "Da freddo, mano vicina al tubo grosso del radiatore.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "manicotto"
+     },
+     "dice": "di colpo",
+     "dopo": "Freddo a lungo, poi caldo di colpo: il termostato si è aperto. È la sua prova, ed è gratis."
+    },
+    {
+     "titolo": "Fermi in coda",
+     "testo": "Aspetta la ventola.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "coda"
+     },
+     "dice": "95",
+     "dopo": "Parte a 95 gradi e la temperatura scende. Quindi funzionano sensore, relè e ventola."
+    },
+    {
+     "titolo": "Riscaldamento tiepido",
+     "testo": "Altra auto, d'inverno. Rifai la prova del manicotto.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "manicotto"
+     },
+     "dice": "Tiepido da subito",
+     "dopo": "Si scalda insieme al motore: la strada del radiatore è sempre aperta.",
+     "auto": "termostato_aperto"
+    },
+    {
+     "titolo": "La conferma",
+     "testo": "Un quarto d'ora fermi.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "coda"
+     },
+     "dice": "62",
+     "dopo": "Non supera 62 gradi. Consuma di più e si rovina: un motore freddo si consuma prima."
+    },
+    {
+     "titolo": "Nel rosso in dieci minuti",
+     "testo": "Altra auto. Stessa prova, risultato opposto.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "manicotto"
+     },
+     "dice": "Resta freddo",
+     "dopo": "Motore a 105 e manicotto freddo: l'acqua calda non passa. Termostato chiuso.",
+     "auto": "termostato_chiuso"
+    },
+    {
+     "titolo": "E la ventola?",
+     "domanda": "Motore bollente, manicotto freddo, ventola che gira. La cambi?",
+     "risposte": [
+      "No: raffredda un radiatore già freddo",
+      "Sì, gira troppo piano",
+      "Sì, insieme al sensore"
+     ],
+     "giusta": 0,
+     "dopo": "Se l'acqua non arriva al radiatore, nessuna ventola può aiutare."
+    },
+    {
+     "titolo": "Cala, ma per terra è asciutto",
+     "testo": "Altra auto. Metti in pressione l'impianto a freddo.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "tenuta_acqua"
+     },
+     "dice": "radiatore",
+     "dopo": "A un bar la goccia si fa vedere: esce dal fianco del radiatore, solo in pressione.",
+     "auto": "radiatore"
+    },
+    {
+     "titolo": "E se l'impianto tiene?",
+     "testo": "Altra auto: tubi asciutti, radiatore sano. Prova il tappo sulla stessa pompa.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "tappo"
+     },
+     "dice": "0,4",
+     "dopo": "Sfiata a 0,4 bar invece di 1,4: l'acqua se ne va in vapore. Pochi euro.",
+     "auto": "tappo_vaschetta"
+    },
+    {
+     "titolo": "Prima di temere la testata",
+     "domanda": "Cala acqua, e per terra niente. In che ordine provi?",
+     "risposte": [
+      "Tappo, pressione, poi bolle e compressione",
+      "Testata subito, è il guasto tipico",
+      "Pompa dell'acqua, poi testata"
+     ],
+     "giusta": 0,
+     "dopo": "Dal più economico al più caro. La guarnizione della testata si accusa solo con le prove in mano."
+    }
+   ]
+  },
+  {
+   "id": "olio",
+   "gruppo": "Diagnosi meccanica",
+   "titolo": "La spia dell'olio",
+   "breve": "La spia rossa che non si discute: livello, manometro, valvola.",
+   "capire": "La pompa manda olio in pressione ai perni: l'albero non tocca il ferro, galleggia. Se la pressione cade, il ferro tocca il ferro. Una valvola scarica l'olio di troppo. La spia si accende sotto una certa pressione, ma non dice perché.",
+   "sicurezza": "Spia rossa in marcia: ti fermi e spegni SUBITO. Un minuto in più può costare il motore. L'olio a 100 gradi ustiona.",
+   "guasti": [
+    "pompa_olio",
+    "valvola_olio",
+    "pressostato"
+   ],
+   "passi": [
+    {
+     "titolo": "La pressione buona",
+     "testo": "Manometro al posto del pressostato, olio caldo.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "pressione_olio"
+     },
+     "dice": "1,20",
+     "dopo": "Il manuale vuole almeno 0,7 al minimo e 4 a 4000 giri. Qui c'è margine."
+    },
+    {
+     "titolo": "La spia tremola al minimo",
+     "testo": "Altra auto. Livello giusto, olio nuovo.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "pressione_olio"
+     },
+     "dice": "0,25",
+     "dopo": "0,25 al minimo: la spia dice la verità. A 4000 giri 2,4, quando ne servono 4.",
+     "auto": "pompa_olio"
+    },
+    {
+     "titolo": "Che cosa vuol dire?",
+     "domanda": "Bassa al minimo, un po' meglio salendo di giri.",
+     "risposte": [
+      "Pompa consumata, o giochi troppo grandi",
+      "Pressostato difettoso",
+      "Valvola bloccata aperta"
+     ],
+     "giusta": 0,
+     "dopo": "Girando forte la pompa consumata recupera. Il pressostato non c'entra: il manometro ha misurato davvero."
+    },
+    {
+     "titolo": "Bassa SEMPRE",
+     "testo": "Altra auto: la spia è accesa a tutti i giri, dopo un cambio d'olio.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "pressione_olio"
+     },
+     "dice": "0,30",
+     "dopo": "0,3 e 0,6: salendo di giri quasi non cambia. L'olio torna indietro.",
+     "auto": "valvola_olio"
+    },
+    {
+     "titolo": "Apri il tappo della valvola",
+     "testo": "Costa meno di una pompa.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "valvola_olio"
+     },
+     "dice": "scheggia",
+     "dopo": "Una scheggia la teneva aperta. Pulita la sede, spesso è finita qui."
+    },
+    {
+     "titolo": "La spia va a caso",
+     "testo": "Altra auto. Prima la misura vera, sempre.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "pressione_olio"
+     },
+     "dice": "1,20",
+     "dopo": "Pressione buona. ADESSO si può dubitare della spia.",
+     "auto": "pressostato"
+    },
+    {
+     "titolo": "Guarda il connettore",
+     "testo": "Torcia sul pressostato.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "sotto_cofano"
+     },
+     "dice": "pressostato",
+     "dopo": "Bagnato d'olio dentro: si cambia lui."
+    },
+    {
+     "titolo": "In marcia si accende la spia",
+     "domanda": "Il motore gira bene, nessun rumore. Che fai?",
+     "risposte": [
+      "Mi fermo e spengo subito",
+      "Arrivo a casa piano",
+      "Aggiungo olio e riparto"
+     ],
+     "giusta": 0,
+     "dopo": "Quando si sente il rumore è già tardi. Da fermo si guarda il livello, ma si riparte solo se si è capito il perché."
+    }
+   ]
+  },
+  {
+   "id": "scarico",
+   "gruppo": "Diagnosi meccanica",
+   "titolo": "Lo scarico",
+   "breve": "Soffi, barattoli, motore tappato: orecchio, mano e manometro.",
+   "capire": "Dopo lo scoppio i gas devono uscire in fretta, altrimenti l'aria nuova non entra. Una crepa lascia entrare aria e inganna la sonda. Un catalizzatore fuso fa da tappo.",
+   "sicurezza": "Lo scarico supera i 300 gradi, il catalizzatore molto di più. I gas uccidono: motore acceso solo all'aperto o con l'aspiratore.",
+   "guasti": [
+    "collettore_crepato",
+    "scarico_tappato",
+    "catalizzatore"
+   ],
+   "passi": [
+    {
+     "titolo": "Lo scarico sano",
+     "testo": "Motore appena avviato, mano vicina alle giunzioni.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "scarico"
+     },
+     "dice": "Nessun soffio",
+     "dopo": "Nessun soffio e gommini interi."
+    },
+    {
+     "titolo": "Quanta fatica fa a uscire",
+     "testo": "Manometro al posto della sonda, 3000 giri.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "contropressione"
+     },
+     "dice": "0,1",
+     "dopo": "Circa un decimo di bar, da confermare: la strada è libera."
+    },
+    {
+     "titolo": "Ticchetta a freddo",
+     "testo": "Altra auto: dopo cinque minuti tace.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "scarico"
+     },
+     "dice": "Soffio ritmico",
+     "dopo": "Un soffio a ogni scoppio, con l'alone nero. Il ferro caldo si allarga e chiude la crepa: per questo sparisce.",
+     "auto": "collettore_crepato"
+    },
+    {
+     "titolo": "Quando la provi?",
+     "domanda": "Il cliente arriva a motore caldo e il rumore non c'è.",
+     "risposte": [
+      "La tengo fino a domattina, e avvio a freddo",
+      "Cambio la guarnizione, di solito è quella",
+      "Dico che non ha niente"
+     ],
+     "giusta": 0,
+     "dopo": "Un difetto che c'è solo a freddo si cerca a freddo. Farla dormire in officina non costa niente."
+    },
+    {
+     "titolo": "Oltre 3000 giri è tappata",
+     "testo": "Altra auto, ogni giorno più fiacca.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "strada"
+     },
+     "dice": "non sale",
+     "dopo": "Al minimo va, forte no.",
+     "auto": "scarico_tappato"
+    },
+    {
+     "titolo": "La benzina c'è?",
+     "testo": "Togli un dubbio alla volta.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "pressione_benzina"
+     },
+     "dice": "3,5",
+     "dopo": "3,5: la benzina è a posto."
+    },
+    {
+     "titolo": "E la fuga?",
+     "testo": "Contropressione.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "contropressione"
+     },
+     "dice": "0,6",
+     "dopo": "Sei volte il normale: il catalizzatore si è fuso dentro."
+    },
+    {
+     "titolo": "Lo cambi e basta?",
+     "domanda": "Catalizzatore fuso. Che cosa cerchi, prima di montare quello nuovo?",
+     "risposte": [
+      "Che cosa l'ha rovinato: colpi mancati",
+      "Un catalizzatore più grande",
+      "Niente, si consuma da solo"
+     ],
+     "giusta": 0,
+     "dopo": "La benzina non bruciata brucia lì dentro e lo fonde. Se resta la causa, quello nuovo fa la stessa fine."
+    }
+   ]
+  },
+  {
+   "id": "freni_consumo",
+   "gruppo": "Diagnosi meccanica",
+   "titolo": "Freni: tira, trema, stride",
+   "breve": "Spessori, oscillazione, calore: due ruote dello stesso asse a confronto.",
+   "capire": "La pinza stringe due pastiglie sul disco. Quella del pistoncino e quella opposta devono lavorare uguale: per questo la pinza scorre sui perni. Se non scorre, una pastiglia resta appoggiata: scalda, si consuma, e l'auto tira.",
+   "sicurezza": "Un errore sui freni non perdona: nel dubbio, un meccanico controlla prima di partire. La polvere non si soffia con l'aria compressa. Disco dopo il giro di prova: ustiona.",
+   "guasti": [
+    "pastiglie_finite",
+    "disco_storto",
+    "perno_grippato",
+    "cilindretto"
+   ],
+   "passi": [
+    {
+     "titolo": "Le pastiglie sane",
+     "testo": "Ruota giù, calibro sul materiale.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "pastiglie"
+     },
+     "dice": "8 mm",
+     "dopo": "Uguali dentro e fuori: la pinza scorre."
+    },
+    {
+     "titolo": "Il calore sano",
+     "testo": "Dopo il giro, termometro a distanza.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "calore_ruote"
+     },
+     "dice": "120 e 115",
+     "dopo": "Destra e sinistra si somigliano. Davanti scaldano di più: è lì che si frena."
+    },
+    {
+     "titolo": "Tira a destra",
+     "testo": "Altra auto. Tira anche senza frenare?",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "strada"
+     },
+     "dice": "senza frenare",
+     "dopo": "Tira sempre: qualcosa frena da solo.",
+     "auto": "perno_grippato"
+    },
+    {
+     "titolo": "Il termometro indica la ruota",
+     "testo": "Prima di smontarne quattro.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "calore_ruote"
+     },
+     "dice": "260",
+     "dopo": "260 contro 115: è la davanti destra."
+    },
+    {
+     "titolo": "Smonta solo quella",
+     "testo": "Misura dentro E fuori.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "pastiglie"
+     },
+     "dice": "interna 2 mm, esterna 7",
+     "dopo": "Consumo storto: la pinza non scorre. Il perno di guida è grippato."
+    },
+    {
+     "titolo": "Metti pastiglie nuove?",
+     "domanda": "Interna 2, esterna 7.",
+     "risposte": [
+      "Sì, ma prima libero o cambio il perno di guida",
+      "Sì, e basta: sono finite",
+      "No, quella da 7 è ancora buona"
+     ],
+     "giusta": 0,
+     "dopo": "Le pastiglie sono la vittima. Se il perno resta bloccato, tra un mese sei da capo."
+    },
+    {
+     "titolo": "Trema il volante",
+     "testo": "Altra auto: solo frenando da 100.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "disco"
+     },
+     "dice": "9,0",
+     "dopo": "Sotto il minimo di 9,2, e oscilla. Tremasse anche senza freno, sarebbe una ruota da equilibrare.",
+     "auto": "disco_storto"
+    },
+    {
+     "titolo": "Frena storta e cala il liquido",
+     "testo": "Altra auto. Il calore, per cominciare.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "calore_ruote"
+     },
+     "dice": "35",
+     "dopo": "Dietro a sinistra è fredda: quella ruota non frena.",
+     "auto": "cilindretto"
+    },
+    {
+     "titolo": "Dentro il tamburo",
+     "testo": "Liquido che manca, ruota che non frena.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "perdite_freni"
+     },
+     "dice": "bagnato",
+     "dopo": "Il cilindretto perde dentro: da fuori era asciutto. Le ganasce unte si cambiano, su tutti e due i lati."
+    }
+   ]
+  },
+  {
+   "id": "freni_pedale",
+   "gruppo": "Diagnosi meccanica",
+   "titolo": "Il pedale parla",
+   "breve": "Duro, spugnoso, che scende: tre pedali, tre guasti.",
+   "capire": "Il piede spinge la pompa, il liquido porta la forza alle ruote senza perderne. Il servofreno aiuta usando la depressione del motore. Se il liquido trafila il pedale scende, se qualcosa cede è spugnoso, se manca l'aiuto è duro.",
+   "sicurezza": "Pedale che scende o spugnoso: l'auto non si muove da lì. Il liquido dei freni mangia la vernice: sciacqua subito con acqua.",
+   "guasti": [
+    "pompa_freni",
+    "servofreno",
+    "tubo_gonfio",
+    "aria_servofreno"
+   ],
+   "passi": [
+    {
+     "titolo": "Pedale premuto un minuto",
+     "testo": "Motore acceso, forza costante.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "pedale_tenuto"
+     },
+     "dice": "Fermo e duro",
+     "dopo": "Non si muove: tutto tiene."
+    },
+    {
+     "titolo": "Il servofreno sano",
+     "testo": "Motore spento, pompa finché è duro. Tieni premuto e avvia.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "pedale_servo"
+     },
+     "dice": "scende un poco",
+     "dopo": "All'avvio scende un poco: è l'aiuto che arriva."
+    },
+    {
+     "titolo": "Scende al semaforo",
+     "testo": "Altra auto.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "pedale_tenuto"
+     },
+     "dice": "Scende piano",
+     "dopo": "Scende da solo. Il liquido passa da qualche parte.",
+     "auto": "pompa_freni"
+    },
+    {
+     "titolo": "Dentro o fuori?",
+     "testo": "Cerca le gocce, guarda il livello.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "perdite_freni"
+     },
+     "dice": "Tutto asciutto",
+     "dopo": "Fuori niente, livello giusto. Allora trafila DENTRO la pompa."
+    },
+    {
+     "titolo": "Spugnoso anche dopo lo spurgo",
+     "testo": "Altra auto. Un aiutante frena forte, tu guardi i tubi.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "tubi_freno"
+     },
+     "dice": "bolla",
+     "dopo": "Il tubo si gonfia: la forza allarga la gomma invece di stringere la pinza. Può scoppiare.",
+     "auto": "tubo_gonfio"
+    },
+    {
+     "titolo": "Durissimo",
+     "testo": "Altra auto. Prova del servofreno.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "pedale_servo"
+     },
+     "dice": "non scende",
+     "dopo": "Nessun aiuto. Tubo o polmone?",
+     "auto": "servofreno"
+    },
+    {
+     "titolo": "Tubo o polmone?",
+     "testo": "Cerca dove aspira.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "trafilaggi"
+     },
+     "dice": "Il tubo è buono",
+     "dopo": "Il soffio è dentro l'abitacolo, dal pedale: membrana strappata. Il servofreno si cambia intero."
+    },
+    {
+     "titolo": "Riconosci il pedale",
+     "domanda": "Spugnoso, livello giusto, nessuna perdita. A che cosa pensi per primo?",
+     "risposte": [
+      "Aria nel circuito, o un tubo che si gonfia",
+      "Pastiglie finite",
+      "Servofreno rotto"
+     ],
+     "giusta": 0,
+     "dopo": "L'aria si schiaccia, il liquido no. Prima lo spurgo; se torna spugnoso, i tubi."
+    }
+   ]
+  },
+  {
+   "id": "rumori",
+   "gruppo": "Diagnosi meccanica",
+   "titolo": "Rumori dalle ruote",
+   "breve": "Ronzio, toc, tac tac: velocità, buche e sterzo dicono chi è.",
+   "capire": "Ogni rumore ha il suo padrone. Se segue la velocità è una ruota. Se arriva sulle buche è una sospensione. Se arriva sterzando è un giunto o il duomo. Se segue i giri del motore non è una ruota.",
+   "sicurezza": "Auto su cavalletti, mai sul solo cric. Quando un altro gira la ruota, dita lontane da raggi e molla.",
+   "guasti": [
+    "cuscinetto",
+    "bielletta",
+    "duomo",
+    "semiasse"
+   ],
+   "passi": [
+    {
+     "titolo": "Il ronzio",
+     "testo": "Sale con la velocità. Fai il giro e ascolta nelle curve.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "strada"
+     },
+     "dice": "girando a sinistra",
+     "dopo": "Più forte girando a sinistra: in quella curva il peso va a destra. Il sospetto è la ruota destra.",
+     "auto": "cuscinetto"
+    },
+    {
+     "titolo": "Con la mano sulla molla",
+     "testo": "Gira la ruota sollevata.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "ronzio"
+     },
+     "dice": "ruvida",
+     "dopo": "La molla fa da stetoscopio: davanti a destra è ruvida."
+    },
+    {
+     "titolo": "Ha anche gioco?",
+     "testo": "Mani a ore 12 e 6, un altro preme il freno.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "gioco_ruota"
+     },
+     "dice": "sparisce",
+     "dopo": "Col freno premuto il gioco sparisce: disco e mozzo diventano un pezzo solo. È il cuscinetto."
+    },
+    {
+     "titolo": "Toc secco sul pavé",
+     "testo": "Altra auto, a 20 all'ora.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "strada"
+     },
+     "dice": "pavé",
+     "dopo": "Buche piccole, colpo secco, bassa velocità. Il primo sospetto costa poco.",
+     "auto": "bielletta"
+    },
+    {
+     "titolo": "Scuoti la bielletta",
+     "testo": "Tutte e due le ruote alla stessa altezza, così la barra non tira.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "bielletta"
+     },
+     "dice": "balla",
+     "dopo": "Lo snodo balla. È la causa più comune di quel rumore."
+    },
+    {
+     "titolo": "Colpo sordo e sterzo a scatti",
+     "testo": "Altra auto. Mano sul duomo mentre un altro sterza.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "duomo"
+     },
+     "dice": "scatta",
+     "dopo": "La molla scatta sotto la mano: supporto superiore finito. Il suo rumore è sordo, non secco.",
+     "auto": "duomo"
+    },
+    {
+     "titolo": "Tac tac tac a ruote girate",
+     "testo": "Altra auto: uscendo dal parcheggio.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "cuffie"
+     },
+     "dice": "tagliata",
+     "dopo": "Cuffia tagliata: fuori il grasso, dentro la sabbia. Il giunto è rovinato.",
+     "auto": "semiasse"
+    },
+    {
+     "titolo": "Chi è?",
+     "domanda": "Un ronzio che sale coi giri, anche da fermo in folle.",
+     "risposte": [
+      "Qualcosa che gira col motore: cinghia, tenditore, alternatore",
+      "Il cuscinetto della ruota",
+      "Il giunto della semiasse"
+     ],
+     "giusta": 0,
+     "dopo": "Da ferma le ruote non girano. Se il rumore c'è lo stesso, le ruote sono innocenti."
+    }
+   ]
+  },
+  {
+   "id": "giochi",
+   "gruppo": "Diagnosi meccanica",
+   "titolo": "Giochi, sterzo e ammortizzatori",
+   "breve": "Le mani sulla ruota: ore 12 e 6, ore 9 e 3.",
+   "capire": "La ruota è tenuta da pochi snodi. Scuotendola nel verso giusto si carica uno snodo alla volta. Ore 9 e 3 muove lo sterzo. Ore 12 e 6 muove cuscinetto e braccio, e il freno premuto dice quale dei due.",
+   "sicurezza": "Uno snodo che esce piega la ruota sotto l'auto: con gioco sul braccio non si guida, si traina. Mai le mani tra le spire della molla.",
+   "guasti": [
+    "testina",
+    "braccio",
+    "ammortizzatore",
+    "boccole_post"
+   ],
+   "passi": [
+    {
+     "titolo": "Ore 9 e 3, sana",
+     "testo": "Mani ai lati, scuoti.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "gioco_sterzo"
+     },
+     "dice": "Nessun gioco",
+     "dopo": "Ferma. Così si deve sentire."
+    },
+    {
+     "titolo": "Va corretta di continuo",
+     "testo": "Altra auto, gomme mangiate all'interno.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "gioco_sterzo"
+     },
+     "dice": "testina",
+     "dopo": "Il colpo si sente con la mano sulla testina. Cambiata lei, si rifà la convergenza.",
+     "auto": "testina"
+    },
+    {
+     "titolo": "Frenando si sposta",
+     "testo": "Altra auto. Ore 12 e 6, freno premuto.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "gioco_ruota"
+     },
+     "dice": "resta",
+     "dopo": "Il gioco RESTA col freno: non è il cuscinetto.",
+     "auto": "braccio"
+    },
+    {
+     "titolo": "La leva lo conferma",
+     "testo": "Leva tra braccio e montante.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "braccio"
+     },
+     "dice": "sfera si muove",
+     "dopo": "Sfera consumata e cuffia tagliata. Questa auto non esce dall'officina."
+    },
+    {
+     "titolo": "Cuscinetto o braccio?",
+     "domanda": "Gioco a ore 12 e 6 che sparisce premendo il freno.",
+     "risposte": [
+      "Il cuscinetto",
+      "Lo snodo del braccio",
+      "La testina dello sterzo"
+     ],
+     "giusta": 0,
+     "dopo": "Il freno blocca il disco sul montante: se il gioco era tra i due, cioè nel cuscinetto, sparisce."
+    },
+    {
+     "titolo": "Ondeggia nei dossi",
+     "testo": "Altra auto. Premi un angolo e lascia.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "rimbalzo"
+     },
+     "dice": "tre volte",
+     "dopo": "Rimbalza tre volte e lo stelo è unto: scarico. Si cambiano a coppie.",
+     "auto": "ammortizzatore"
+    },
+    {
+     "titolo": "Dietro va per conto suo",
+     "testo": "Altra auto, nei cambi di corsia.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "boccole"
+     },
+     "dice": "staccata",
+     "dopo": "Gomma staccata: l'assale si sposta e sterza da solo. Le boccole nuove si stringono con l'auto a terra.",
+     "auto": "boccole_post"
+    }
+   ]
+  },
+  {
+   "id": "frizione",
+   "gruppo": "Diagnosi meccanica",
+   "titolo": "Frizione e cambio",
+   "breve": "Slitta, ronza, gratta: decidere PRIMA di tirare giù il cambio.",
+   "capire": "Il disco è stretto tra volano e spingidisco. Il pedale tira un cavo, il cavo muove il reggispinta, il reggispinta preme la molla e il disco si libera. Se il disco è finito slitta, se non si libera grattano tutte le marce.",
+   "sicurezza": "Togliere il cambio sono ore di lavoro: si fa solo quando le prove sono chiare. Sotto, sempre un cric per cambi.",
+   "guasti": [
+    "frizione_finita",
+    "cavo_frizione",
+    "reggispinta",
+    "sincronizzatore",
+    "cursori_sincro"
+   ],
+   "passi": [
+    {
+     "titolo": "Quella buona",
+     "testo": "In terza, 50 all'ora, gas a fondo.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "frizione_slitta"
+     },
+     "dice": "insieme",
+     "dopo": "Giri e velocità salgono insieme."
+    },
+    {
+     "titolo": "In salita urla",
+     "testo": "Altra auto. Stessa prova.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "frizione_slitta"
+     },
+     "dice": "la velocità no",
+     "dopo": "I giri salgono da soli: il disco scivola. E puzza.",
+     "auto": "frizione_finita"
+    },
+    {
+     "titolo": "Dove stacca?",
+     "testo": "Senti il pedale.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "frizione_pedale"
+     },
+     "dice": "in cima",
+     "dopo": "In cima alla corsa: il disco è diventato sottile. Il cavo è sano."
+    },
+    {
+     "titolo": "Pedale duro",
+     "testo": "Altra auto.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "frizione_pedale"
+     },
+     "dice": "fili rotti",
+     "dopo": "Il cavo si sta sfilacciando. Il disco non c'entra: il cambio resta dov'è.",
+     "auto": "cavo_frizione"
+    },
+    {
+     "titolo": "Ronza",
+     "testo": "Altra auto: in folle, pedale giù, poi su.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "frizione_rumore"
+     },
+     "dice": "pedale giù",
+     "dopo": "Rumore col pedale GIÙ: lavora il reggispinta.",
+     "auto": "reggispinta"
+    },
+    {
+     "titolo": "E al contrario?",
+     "domanda": "Ronza col pedale SU, e tace premendolo.",
+     "risposte": [
+      "Un cuscinetto del cambio",
+      "Il reggispinta",
+      "Il cavo della frizione"
+     ],
+     "giusta": 0,
+     "dopo": "Premendo la frizione l'albero del cambio si ferma, e con lui il suo cuscinetto."
+    },
+    {
+     "titolo": "Gratta la seconda",
+     "testo": "Altra auto. Provale tutte.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "innesti"
+     },
+     "dice": "Solo la seconda",
+     "dopo": "Una marcia sola: il suo anello sincronizzatore.",
+     "auto": "sincronizzatore"
+    },
+    {
+     "titolo": "Gratta anche la prima",
+     "testo": "Altra auto. Tutte e cinque, di nuovo.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "innesti"
+     },
+     "dice": "Prima e seconda",
+     "dopo": "Due marce dello stesso manicotto: il pezzo in comune, i cursori del mozzo.",
+     "auto": "cursori_sincro"
+    },
+    {
+     "titolo": "Grattano TUTTE",
+     "domanda": "Tutte e cinque, e la retro. Chi è?",
+     "risposte": [
+      "La frizione che non stacca",
+      "Tutti i sincronizzatori",
+      "L'olio del cambio"
+     ],
+     "giusta": 0,
+     "dopo": "Causa comune a tutte. Si guardano cavo e registro prima di dare la colpa al cambio."
+    }
+   ]
+  }
+ ]
+}

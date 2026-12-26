@@ -248,30 +248,42 @@ static func _stelle(n: int) -> String:
 func impara() -> void:
 	gioco.scuola.spegni()
 	gioco.elettrica.spegni()
+	gioco.teoria.spegni()
 	gioco.modo = "menu"
 	_apri("impara", "Impara", inizio)
 	var tutte: Array = Scuola.dati().corsi
 	_stato.visible = true
 	var schemi: Array = ScuolaElettrica.dati().lezioni
-	_stato.text = "Finite %d su %d" % [tutte.filter(func(c: Dictionary) -> bool: return gioco.scuola.fatto(c.id, "") > 0).size() + schemi.filter(func(c: Dictionary) -> bool: return gioco.elettrica.fatto(c.id) > 0).size(), tutte.size() + schemi.size()]
-	var gruppi: Array = Scuola.dati().gruppi + [ScuolaElettrica.GRUPPO]
+	var temi: Array = ScuolaTeoria.dati().lezioni
+	_stato.text = "Finite %d su %d" % [temi.filter(func(c: Dictionary) -> bool: return gioco.teoria.fatto(c.id) > 0).size() + tutte.filter(func(c: Dictionary) -> bool: return gioco.scuola.fatto(c.id, "") > 0).size() + schemi.filter(func(c: Dictionary) -> bool: return gioco.elettrica.fatto(c.id) > 0).size(), temi.size() + tutte.size() + schemi.size()]
+	var gruppi: Array = [ScuolaTeoria.GRUPPO] + Scuola.dati().gruppi + [ScuolaElettrica.MECCANICA, ScuolaElettrica.GRUPPO]
 	if not _gruppo in gruppi:
-		_gruppo = Scuola.dati().gruppi[0]
+		_gruppo = gruppi[0]
 	var due := _due_colonne()
 	due[0].size_flags_stretch_ratio = 0.42
+	due[0].add_theme_constant_override("separation", 5)
 	for g: String in gruppi:
-		due[0].add_child(_bottone(g, func() -> void:
+		var b := _bottone(g, func() -> void:
 			_gruppo = g
-			impara(), g == _gruppo))
+			impara(), g == _gruppo)
+		b.custom_minimum_size.y = 50  # dieci gruppi devono starci tutti
+		due[0].add_child(b)
 	for c: Dictionary in tutte.filter(func(x: Dictionary) -> bool: return x.gruppo == _gruppo):
 		var fatte: int = gioco.scuola.fatto(c.id, "")
 		var b := _bottone("%s\n%s, %s%s" % [c.titolo, _stelle(c.livello), c.tempo, ["", ". Fatta in 1 modo su 3", ". Fatta in 2 modi su 3", ". Finita in tutti e 3 i modi"][fatte]], corso.bind(c.id))
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		due[1].add_child(b)
-
-
-	if _gruppo == ScuolaElettrica.GRUPPO:
-		due[1].add_child(_testo("Un componente alla volta: lo schema dice dove misurare, multimetro e oscilloscopio dicono che cosa succede. Vai in ordine.", 20, TENUE))
+	if _gruppo == ScuolaTeoria.GRUPPO:
+		due[1].add_child(_testo("Prima capire, poi toccare: disegni che si muovono, coi cursori da spostare e qualche domanda. Cinque minuti l'uno.", 20, TENUE))
+		for i in temi.size():
+			var c: Dictionary = temi[i]
+			var qui: int = gioco.teoria.segnalibro(c.id)
+			var b := _bottone("%d. %s\n%s%s" % [i + 1, c.titolo, c.breve, " Sei a pagina %d." % (qui + 1) if qui else " Fatta." if gioco.teoria.fatto(c.id) else ""], _con_attesa(gioco.teoria.avvia.bind(c.id, qui)))
+			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			due[1].add_child(b)
+	elif _gruppo in [ScuolaElettrica.GRUPPO, ScuolaElettrica.MECCANICA]:
+		due[1].add_child(_testo("Orecchie, mani e manometro: prima l'auto sana, poi quelle malate. Ogni prova dice qualcosa e toglie di mezzo il resto." if _gruppo == ScuolaElettrica.MECCANICA else "Un componente alla volta: lo schema dice dove misurare, multimetro e oscilloscopio dicono che cosa succede. Vai in ordine.", 20, TENUE))
+		schemi = ScuolaElettrica.del_gruppo(_gruppo)
 		for i in schemi.size():
 			var c: Dictionary = schemi[i]
 			var b := _bottone("%d. %s\n%s%s" % [i + 1, c.titolo, c.breve, ["", ". Fatta", ". Fatta, anche da solo"][gioco.elettrica.fatto(c.id)]], corso_elettrico.bind(c.id))
@@ -282,7 +294,7 @@ func impara() -> void:
 func corso_elettrico(id: String) -> void:
 	gioco.elettrica.spegni()
 	var c := ScuolaElettrica.corso(id)
-	_gruppo = ScuolaElettrica.GRUPPO
+	_gruppo = c.gruppo
 	_apri("corso_elettrico", c.titolo, impara)
 	var due := _due_colonne()
 	due[0].add_child(_testo(c.breve, CORPO, TENUE))
@@ -304,7 +316,7 @@ func corso_elettrico(id: String) -> void:
 
 
 func fine_elettrica(id: String, solo: bool, testo: String) -> void:
-	var tutte: Array = ScuolaElettrica.dati().lezioni
+	var tutte := ScuolaElettrica.del_gruppo(ScuolaElettrica.corso(id).gruppo)
 	var i := tutte.find_custom(func(c: Dictionary) -> bool: return c.id == id)
 	_apri("fine_elettrica", "Guasto trovato" if solo else "Lezione finita", corso_elettrico.bind(id))
 	var r := _riquadro(_corpo, VERDE)
@@ -317,6 +329,31 @@ func fine_elettrica(id: String, solo: bool, testo: String) -> void:
 	if i < tutte.size() - 1:
 		_piede.add_child(_bottone("Prossima: %s" % tutte[i + 1].titolo, corso_elettrico.bind(tutte[i + 1].id), solo))
 	_piede.add_child(_bottone("Un altro guasto" if solo else "Ora da solo", _con_attesa(gioco.elettrica.avvia.bind(id, true)), not solo))
+
+
+## Finita una teoria: quello che resta in testa, e dove metterlo in pratica.
+func fine_teoria(id: String, sbagli: int) -> void:
+	var tutte: Array = ScuolaTeoria.dati().lezioni
+	var c := ScuolaTeoria.corso(id)
+	_gruppo = ScuolaTeoria.GRUPPO
+	_apri("fine_teoria", "Da ricordare", impara)
+	_stato.visible = true
+	_stato.text = "Tutte giuste al primo colpo" if sbagli == 0 else "Risposte sbagliate: %d" % sbagli
+	var due := _due_colonne()
+	var r := _riquadro(due[0], VERDE)
+	r.add_child(_testo(c.titolo, 26))
+	for x: String in c.ricorda:
+		r.add_child(_testo("- " + x))
+	var p := _riquadro(due[1])
+	p.add_child(_testo("Adesso usalo", CORPO, TENUE))
+	for x: Array in c.poi:
+		var pratica: bool = x[0] == "pratica"
+		p.add_child(_bottone("%s: %s" % ["Con le mani" if pratica else "Trova il guasto", (Scuola.corso(x[1]) if pratica else ScuolaElettrica.corso(x[1])).titolo], (corso if pratica else corso_elettrico).bind(x[1])))
+	var i := tutte.find(c)
+	_piede.add_child(_bottone("Altre lezioni", impara))
+	_piede.add_child(_bottone("Rileggi", _con_attesa(gioco.teoria.avvia.bind(id))))
+	if i < tutte.size() - 1:
+		_piede.add_child(_bottone("Prossima: %s" % tutte[i + 1].titolo, _con_attesa(gioco.teoria.avvia.bind(tutte[i + 1].id)), true))
 
 
 ## La copertina di una lezione: quando serve, che cosa serve, i pericoli e l'elenco dei passi.

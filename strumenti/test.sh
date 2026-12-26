@@ -27,5 +27,8 @@ for f in tests/test_*.py; do echo "$f"; python3 -m pytest -q "$f"; done
 "$GODOT" --headless --path game -s res://test/solo_elettrico.gd
 "$GODOT" --headless --path game -s res://test/solo_diagnosi.gd
 "$GODOT" --headless --path game -s res://test/solo_lavoro.gd
+"$GODOT" --headless --path game -s res://test/solo_teoria.gd
+"$GODOT" --headless --path game -s res://test/solo_scuola.gd
+"$GODOT" --headless --path game -s res://test/solo_elettrica.gd
 "$GODOT" --headless --path game -s res://test/prova_tocco.gd
 "$GODOT" --headless --path game -s res://test/solo_gioco.gd  # rifa' dati/smontaggi.json se le viste sono cambiate

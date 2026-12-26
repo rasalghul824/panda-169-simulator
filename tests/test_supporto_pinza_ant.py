@@ -9,6 +9,7 @@ SUPP, VITE, PIN, COPP = (scheda(i) for i in ("supporto_pinza_ant", "vite_support
 QS, QV, QI, QC = ({k: v["valore"] for k, v in d["quote"].items()} for d in (SUPP, VITE, PIN, COPP))
 # Posizioni usate anche da game/script/freno_anteriore.gd
 PUNTA_PERNO, PUNTA_VITE, PUNTA_INFERIORE = -3.0, -2.5, 26.9
+APPESA, SUPP_VIA = (-75, -16.2, -60), -105  # GUIDA_INDIETRO e LEGATA; SUPPORTO_FUORI
 RP, RM = Q["raggio_asse_pistoncino"], QPA["raggio_montaggio"]
 XP, YP = QS["raggio_perno_inferiore_x"], QS["raggio_perno_inferiore_y"]
 
@@ -143,18 +144,37 @@ def test_le_pastiglie_sono_trattenute(supporto):
             assert compenetrazione(supporto, sposta(p, x=dx, z=dz)) > 5, f"libera verso {dx, dz}"
 
 
-@pytest.mark.parametrize("t", [0.05, 0.1, 0.2, 0.35, 0.5, 0.75, 1.0])
-def test_supporto_si_sfila_dal_disco(supporto, t):
-    """Stesso spostamento di FrenoAnteriore.LEGATA: pinza e supporto escono senza staccare il tubo."""
-    for m in (supporto, pinza_montata("nuovo", "nuova", 75)):
-        assert compenetrazione(sposta(m, x=-32 * t, z=-74 * t), tutto(DISCO, "nuovo")) < 0.5
+@pytest.mark.parametrize("sd,sp", [("nuovo", "nuova"), ("usurato", "usurata")])
+def test_la_pinza_va_via_da_sola(supporto, sd, sp):
+    """FrenoAnteriore.guida_tolta e pinza_tolta: supporto e pastiglie restano dove sono."""
+    pinza = pinza_montata(sd, sp, 75)
+    guida = sposta(tutto(PERNO, "nuovo"), x=-Q["distanza_guida"], y=PUNTA_PERNO, z=-RP)
+    # Finche' il perno e' dentro la bussola del supporto (8,9 mm) trattiene la pinza.
+    assert compenetrazione(sposta(guida, y=-5, x=-7.5, z=-6), supporto) > 5
+    fermi = [supporto, tutto(DISCO, sd), *pastiglie(sd, sp)]
+    y = APPESA[1]
+    for p in [(0, y * t, 0) for t in np.linspace(0.1, 1, 10)] + [(APPESA[0] * t, y, APPESA[2] * t) for t in np.linspace(0.05, 1, 16)]:
+        for m in (pinza, guida):
+            for o in fermi:
+                assert compenetrazione(sposta(m, *p), o) < 0.5, p
+
+
+def test_supporto_si_sfila_dal_disco(supporto):
+    """FrenoAnteriore.SUPPORTO_FUORI: esce in avanti da solo, con la pinza gia' appesa."""
+    pinza = sposta(pinza_montata("nuovo", "nuova", 75), *APPESA)
+    y_int = montaggio("nuovo", "nuova")[0]
+    fuori = [sposta(p, *uscita(3, y_int)) if i % 2 == 0 else sposta(p, y=50, z=-90) for i, p in enumerate(pastiglie("nuovo", "nuova"))]
+    for t in np.linspace(0, 1, 13):
+        m = sposta(supporto, y=0.9, z=SUPP_VIA * t)
+        for o in (tutto(DISCO, "nuovo"), pinza, *fuori):
+            assert compenetrazione(m, o) < 0.5, t
 
 
 def test_supporto_tolto_libera_il_disco(supporto):
     """Il disco deve poter uscire dritto verso la ruota."""
-    for m in (supporto, pinza_montata("nuovo", "nuova", 75)):
+    for m in (sposta(supporto, y=0.9, z=SUPP_VIA), sposta(pinza_montata("nuovo", "nuova", 75), *APPESA)):
         for d in range(5, 100, 10):
-            assert compenetrazione(sposta(m, x=-32, z=-74), sposta(tutto(DISCO, "nuovo"), y=d)) < 0.5
+            assert compenetrazione(m, sposta(tutto(DISCO, "nuovo"), y=d)) < 0.5
 
 
 def test_perno_e_coppiglia_si_sfilano(supporto, minuteria):

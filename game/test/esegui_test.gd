@@ -448,10 +448,12 @@ func _prova_tubo(stato: Array) -> void:
 	var pinza := f.cerniera.get_node("Pinza") as Node3D
 	var peggio := {"lunghezza": 0.0, "tensione": 0.0, "raggio": INF, "attacco": 0.0}
 	var urti := {}
-	for i in 81:  # stesso ordine del gioco: apri la pinza, sgancia il tubo, sposta il supporto, togli l'ammortizzatore
+	for i in 81:  # stesso ordine del gioco: apri la pinza, sgancia il tubo, appendi la pinza, togli il supporto e l'ammortizzatore
 		f.apertura = clampf(i / 20.0, 0.0, 1.0)
 		f.tubo_sganciato = clampf(i / 20.0 - 1.0, 0.0, 1.0)
-		f.supporto_tolto = clampf(i / 20.0 - 2.0, 0.0, 1.0)
+		f.guida_tolta = clampf(i / 10.0 - 4.0, 0.0, 1.0)
+		f.pinza_tolta = clampf(i / 10.0 - 5.0, 0.0, 1.0)
+		f.supporto_tolto = f.pinza_tolta if i > 60 else 0.0
 		f.disco_tolto = 1.0 if i > 60 else 0.0
 		f.bulloni_montante_tolti = f.disco_tolto
 		f.dado_duomo_tolto = f.disco_tolto
@@ -468,7 +470,7 @@ func _prova_tubo(stato: Array) -> void:
 	verifica(peggio.tensione < 0.95, chi + "mai teso, massimo %.2f" % peggio.tensione)
 	verifica(peggio.raggio >= f.tubo.quota("raggio_minimo_curva"), chi + "curva piu' stretta %.0f mm" % peggio.raggio)
 	verifica(peggio.attacco < 0.01, chi + "resta avvitato alla pinza")
-	for p in ["apertura", "tubo_sganciato", "supporto_tolto", "disco_tolto", "bulloni_montante_tolti", "dado_duomo_tolto", "ammortizzatore_tolto"]:
+	for p in ["apertura", "tubo_sganciato", "guida_tolta", "pinza_tolta", "supporto_tolto", "disco_tolto", "bulloni_montante_tolti", "dado_duomo_tolto", "ammortizzatore_tolto"]:
 		f.set(p, 0.0)
 	verifica(_tocca(t, f.gamba, 0.0, 2.5, true), chi + "la prova dei contatti funziona: il gommino sta davvero nella staffa")
 	verifica(not _tocca(t, f.ruota.get_node("Cerchio")) and not _tocca(t, f.ruota.get_node("Pneumatico")), chi + "non tocca la ruota montata")
@@ -1602,7 +1604,7 @@ func _prova_viste(visore: Node) -> void:
 	_premi_vista(visore, "montati")
 	# Ordine reale: ogni pezzo si toglie solo dopo quelli che lo bloccano, e si rimonta al contrario.
 	verifica(is_equal_approx(visore.contenuto.a_terra, 1.0) and "Auto a terra" in visore.esito.text, "si comincia con l'auto a terra")
-	var ordine := ["dado_semiasse_allentato", "a_terra", "bulloni_tolti", "ruota_tolta", "coppiglia_tolta", "perno_tolto", "apertura", "scostamento", "viti_tolte", "tubo_sganciato", "supporto_tolto", "viti_disco_tolte", "disco_tolto",
+	var ordine := ["dado_semiasse_allentato", "a_terra", "bulloni_tolti", "ruota_tolta", "coppiglia_tolta", "perno_tolto", "apertura", "tubo_sganciato", "guida_tolta", "pinza_tolta", "scostamento", "viti_tolte", "supporto_tolto", "viti_disco_tolte", "disco_tolto",
 			"sensore_tolto", "bielletta_tolta", "bulloni_montante_tolti", "dado_duomo_tolto", "ammortizzatore_tolto", "testina_tolta", "dado_semiasse_tolto", "bullone_sfera_tolto", "montante_tolto", "bulloni_braccio_tolti", "braccio_tolto"]
 	verifica(visore.PASSI.size() == ordine.size() * 2, "ogni passo ha il suo contrario")
 	for giro in [[ordine, 1.0], [ordine.duplicate(), 0.0]]:

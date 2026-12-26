@@ -610,11 +610,13 @@ const PASSI := [
 	["Togli la coppiglia", "coppiglia_tolta", 1.0, "Ruota via. Sporgenza pistoncino: %s mm. Per la coppiglia serve una pinza a becchi tondi."],
 	["Sfila il perno", "perno_tolto", 1.0, "Coppiglia tolta: conservala. Ora il perno esce verso l'interno, con cacciaspine e martello."],
 	["Apri la pinza", "apertura", 1.0, "Niente la blocca più: ruota verso l'alto sul perno di guida."],
-	["Estrai le pastiglie", "scostamento", 1.0, "Da ora non premere il pedale: il pistoncino può uscire."],
-	["Svita il supporto", "viti_tolte", 1.0, "Per le sole pastiglie basta così. Per il disco si toglie anche il supporto: due viti, chiave 18."],
-	["Sgancia il tubo", "tubo_sganciato", 1.0, "Sfila il gommino dalla staffa dell'ammortizzatore: se resta lì, spostando la pinza il tubo tira."],
-	["Togli il supporto", "supporto_tolto", 1.0, "Il tubo resta collegato: lega la pinza con un filo, non deve pendere dal tubo."],
-	["Svita il disco", "viti_disco_tolte", 1.0, "Pinza legata, tubo senza tensione. Ora le due viti del disco: chiave 12, e una ha la spina che guida il cerchio."],
+	["Sgancia il tubo", "tubo_sganciato", 1.0, "Per le sole pastiglie salta questo e i due passi dopo. Per il disco la pinza si stacca: sfila il gommino dalla staffa dell'ammortizzatore, o il tubo tira."],
+	["Svita il perno di guida", "guida_tolta", 1.0, "È avvitato nel supporto: svitalo finché lascia il filetto e fai scorrere la pinza indietro con lui. Tienila con l'altra mano: ora non la regge più niente."],
+	["Togli la pinza", "pinza_tolta", 1.0, "Un poco verso l'interno, poi via col suo perno. Appendila alla molla con un filo robusto. Il tubo resta collegato: non deve reggere il peso."],
+	["Estrai le pastiglie", "scostamento", 1.0, "Restano nel supporto: tirale via una alla volta. Da ora non premere il pedale: il pistoncino può uscire."],
+	["Svita il supporto", "viti_tolte", 1.0, "Pinza appesa, pastiglie via. Due viti, chiave 18, dal lato interno."],
+	["Togli il supporto", "supporto_tolto", 1.0, "Esce da solo, in avanti. Controlla le guide delle pastiglie: ruggine e solchi le fanno piantare."],
+	["Svita il disco", "viti_disco_tolte", 1.0, "Supporto via. Ora le due viti del disco: chiave 12, e una ha la spina che guida il cerchio."],
 	["Sfila il disco", "disco_tolto", 1.0, "Se è incollato dalla ruggine, colpi di mazzuolo di gomma sulla campana."],
 	["Stacca il sensore ABS", "sensore_tolto", 1.0, "Negativo della batteria staccato, spina scollegata nel passaruota. Poi esagono incassato da 5, poi libera il cavo dall'ammortizzatore. Se la sonda è bloccata, sbloccante e pazienza: tirando il cavo si rompe."],
 	["Stacca la bielletta", "bielletta_tolta", 1.0, "Solo il dado sull'ammortizzatore: chiave 16, perno fermo con l'esagono da 6."],
@@ -641,9 +643,11 @@ const PASSI := [
 	["Rimonta il disco", "disco_tolto", 0.0, "Mozzo scoperto. Spazzola la faccia: con la ruggine il disco appoggia storto e il pedale vibra."],
 	["Avvita il disco", "viti_disco_tolte", 0.0, "Poca coppia: 12 Nm, dal manuale Fiat."],
 	["Rimonta il supporto", "supporto_tolto", 0.0, "Disco sgrassato con pulitore freni. Pulisci anche le guide del supporto."],
-	["Aggancia il tubo", "tubo_sganciato", 0.0, "Gommino ben dentro la staffa e tubo senza torsioni: non deve toccare la gomma."],
 	["Avvita il supporto", "viti_tolte", 0.0, "Imbocca le viti a mano, poi dinamometrica: 55 Nm nella tabella Fiat, 57 nella procedura."],
-	["Rimetti le pastiglie", "scostamento", 0.0, "Se monti pastiglie nuove, prima fai rientrare il pistoncino."],
+	["Rimetti le pastiglie", "scostamento", 0.0, "Vanno nel supporto, prima della pinza. Se sono nuove, prima fai rientrare il pistoncino."],
+	["Rimetti la pinza", "pinza_tolta", 0.0, "Togli il filo e riportala in sede. Controlla che il tubo non si sia attorcigliato."],
+	["Avvita il perno di guida", "guida_tolta", 0.0, "Pulito e con grasso per freni sul gambo, mai sul filetto. Imboccalo a mano: 55 Nm nella tabella Fiat, 57 nella procedura."],
+	["Aggancia il tubo", "tubo_sganciato", 0.0, "Gommino ben dentro la staffa e tubo senza torsioni: non deve toccare la gomma."],
 	["Chiudi la pinza", "apertura", 0.0, "Pastiglie in sede, con la guarnizione verso il disco."],
 	["Infila il perno", "perno_tolto", 0.0, "La linguetta della pinza va tra le due orecchie del supporto."],
 	["Rimetti la coppiglia", "coppiglia_tolta", 0.0, "Guarda che non sia storta e che entri a fondo nel perno. Senza coppiglia il perno può sfilarsi: è un pezzo di sicurezza."],
@@ -1243,7 +1247,7 @@ func _azione() -> void:
 			var posate: bool = p[2] == 1.0
 			create_tween().set_trans(Tween.TRANS_CUBIC).tween_property(perno, "position:y", -0.08 if posate else 0.0, 0.9)
 			create_tween().set_trans(Tween.TRANS_CUBIC).tween_method(_allontana, distanza, distanza * (1.6 if posate else 1 / 1.6), 0.9)
-		elif p[1] == "supporto_tolto":  # arretra per tenere tutto nell'inquadratura
+		elif p[1] in ["pinza_tolta", "supporto_tolto"]:  # arretra per tenere tutto nell'inquadratura
 			create_tween().set_trans(Tween.TRANS_CUBIC).tween_method(_allontana, distanza, distanza * (1.25 if p[2] == 1.0 else 1 / 1.25), 0.9)
 		if vista in AUTO:
 			var chiave: String = "%s %d" % [p[1], p[2]] if p[1] in ["spurgo", "circuito"] else p[1]

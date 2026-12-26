@@ -15,7 +15,7 @@ const PASSI := [
 ]
 const DENTRO := [
 	["cricchetto_", "giravite_14", "prolunga_12_255", "prolunga_12_125", "prolunga_38_150", "prolunga_38_75", "prolunga_14_150", "prolunga_14_50", "snodo_12", "snodo_38", "snodo_14", "tronchesina", "spelafili", "saldatore", "goniometro"],
-	["bussola_38_", "bussola_14_", "bussola_candele", "brugola_38_", "torx_14_"],
+	["bussola_38_", "bussola_14_", "bussola_candele", "brugola_38_", "brugola_12_", "torx_14_"],
 	["bussola_12_", "impatto_12_", "lunga_12_", "bussola_sonda"],
 	["chiave_8", "chiave_1", "chiave_2", "chiave_3", "chiave_raccordi"],
 	["cacciavite_", "pinza_", "brugola_4", "brugola_5", "brugola_6", "brugola_7", "brugola_8", "leva_plastica", "pinzetta_fusibili", "cacciaspine", "raschietto", "dime", "centradisco", "estrattore_viti"],

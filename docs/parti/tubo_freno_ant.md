@@ -26,4 +26,4 @@ se la pinza si allontana troppo la `tensione` arriva a 1, cioe' il tubo tira.
 
 ## Lezioni apprese
 
-- Il tubo limita gli spostamenti: pinza e supporto ora si spostano di 8 cm e restano legati, prima di 16 cm nel vuoto.
+- Il tubo limita gli spostamenti: la pinza ora si sposta di 10 cm e resta appesa.
