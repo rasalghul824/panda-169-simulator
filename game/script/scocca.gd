@@ -37,7 +37,7 @@ const PASSI := [
 	["Togli la traversa di rinforzo", "rinforzo_tolto", 1.0, "Quattro viti M10 sui puntoni. Se una non viene: sbloccante e pazienza, il dado saldato dentro il puntone non si raggiunge."],
 	["Cala lo scarico", "scarico_tolto", 1.0, "Auto sui cavalletti, scarico freddo e sostenuto. Quattro gommini, quattro ganci saldati al pianale. I passi veri sono nella vista 'Scarico'."],
 	["Cala il serbatoio", "serbatoio_tolto", 1.0, "PERICOLO: all'aperto, serbatoio quasi vuoto, niente scintille. Quattro viti da sotto, nei dadi saldati al pianale. Il resto nella vista 'Benzina'."],
-	["Rimetti il serbatoio", "serbatoio_tolto", 0.0, "Pianale pulito e senza ruggine, prima di coprirlo. Viti a mano, poi 35 Nm da confermare."],
+	["Rimetti il serbatoio", "serbatoio_tolto", 0.0, "Pianale pulito e senza ruggine, prima di coprirlo. Viti a mano, poi 35 Nm, dal manuale Fiat."],
 	["Appendi lo scarico", "scarico_tolto", 0.0, "Gommini bagnati con acqua e sapone. Ganci storti = scarico che batte: si raddrizzano prima."],
 	["Rimetti la traversa di rinforzo", "rinforzo_tolto", 0.0, "Quattro M10 a 40 Nm, dal manuale Fiat. Poi i gommini bassi nella loro mensola."],
 	["Appoggia il radiatore", "radiatore_tolto", 0.0, "I pioli bassi entrano nei gommini. Deve appoggiare da solo: non forzare la plastica."],

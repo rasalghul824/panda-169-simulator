@@ -616,7 +616,7 @@ const PASSI := [
 	["Togli il supporto", "supporto_tolto", 1.0, "Il tubo resta collegato: lega la pinza con un filo, non deve pendere dal tubo."],
 	["Svita il disco", "viti_disco_tolte", 1.0, "Pinza legata, tubo senza tensione. Ora le due viti del disco: chiave 12, e una ha la spina che guida il cerchio."],
 	["Sfila il disco", "disco_tolto", 1.0, "Se è incollato dalla ruggine, colpi di mazzuolo di gomma sulla campana."],
-	["Stacca il sensore ABS", "sensore_tolto", 1.0, "Esagono incassato da 5, poi libera il cavo dall'ammortizzatore. Se la sonda è bloccata, sbloccante e pazienza: tirando il cavo si rompe."],
+	["Stacca il sensore ABS", "sensore_tolto", 1.0, "Negativo della batteria staccato, spina scollegata nel passaruota. Poi esagono incassato da 5, poi libera il cavo dall'ammortizzatore. Se la sonda è bloccata, sbloccante e pazienza: tirando il cavo si rompe."],
 	["Stacca la bielletta", "bielletta_tolta", 1.0, "Solo il dado sull'ammortizzatore: chiave 16, perno fermo con l'esagono da 6."],
 	["Svita il montante", "bulloni_montante_tolti", 1.0, "Spazzola e sbloccante, poi due bulloni: 15 sulla testa, 17 sul dado. Il disco poteva anche restare."],
 	["Svita il dado in alto", "dado_duomo_tolto", 1.0, "Dal cofano: solo il dado da 19, tenendo lo stelo con l'esagono incassato. Sotto lo scodellino c'è quello da 27: NON toccarlo, trattiene la molla compressa."],
@@ -628,25 +628,25 @@ const PASSI := [
 	["Svita il braccio", "bulloni_braccio_tolti", 1.0, "Due bulloni sulla culla, uno per boccola. Segna il verso: la testa di quello davanti guarda avanti."],
 	["Togli il braccio", "braccio_tolto", 1.0, "Si sfila verso di te. Sfera e boccole consumate: si cambia il braccio intero, sui due lati."],
 	["Rimetti il braccio", "braccio_tolto", 0.0, "Pulisci gli attacchi della culla e cerca crepe. Le boccole entrano a filo, senza forzare."],
-	["Avvita il braccio", "bulloni_braccio_tolti", 0.0, "Solo accostati: 120 Nm, da confermare, si danno con l'auto a terra. Stretti a ruota appesa, le boccole si strappano."],
+	["Avvita il braccio", "bulloni_braccio_tolti", 0.0, "Solo accostati. Si stringono alla fine, ruote a terra e auto carica: pieno, scorta e attrezzi. Il manuale vuole 631 mm fra centro ruota e bordo del parafango. 120 Nm nella tabella Fiat, 85 nella procedura. A ruota appesa le boccole si strappano."],
 	["Rimetti il montante", "montante_tolto", 0.0, "Lega la semiasse, non deve pendere. Controlla le cuffie, pulisci lo scanalato e infila prima quello, poi il perno della sfera."],
-	["Stringi la sfera", "bullone_sfera_tolto", 0.0, "Perno a fondo nel morsetto, bullone nuovo: 32 Nm, da confermare sul manuale."],
+	["Stringi la sfera", "bullone_sfera_tolto", 0.0, "Perno a fondo nel morsetto, bullone nuovo: 32 Nm, dal manuale Fiat."],
 	["Imbocca il dado da 32", "dado_semiasse_tolto", 0.0, "Dado nuovo, accostato: la coppia vera si dà con la ruota a terra."],
 	["Attacca la testina", "testina_tolta", 0.0, "Coni puliti e senza grasso. Dado nuovo: 40 Nm, dal manuale Fiat."],
 	["Rimonta la gamba", "ammortizzatore_tolto", 0.0, "La gamba è al banco: per cambiare molla o ammortizzatore vai in 'Al banco'. Si cambiano in coppia, destra e sinistra."],
-	["Avvita il dado in alto", "dado_duomo_tolto", 0.0, "Scodellino e dado da 19, solo appuntato: 45 Nm quando l'auto è a terra, da confermare sul manuale."],
-	["Avvita il montante", "bulloni_montante_tolti", 0.0, "Infila i bulloni a mano, poi dinamometrica: 75 Nm, dal manuale Fiat. Alla fine controlla la convergenza."],
+	["Avvita il dado in alto", "dado_duomo_tolto", 0.0, "Scodellino e dado da 19, solo appuntato: 45 Nm quando l'auto è a terra, dal manuale Fiat. Lo stelo va tenuto fermo."],
+	["Avvita il montante", "bulloni_montante_tolti", 0.0, "Infila i bulloni a mano. Mentre stringi spingi il montante in su, per togliere il gioco: 75 Nm, dal manuale Fiat. Alla fine controlla la convergenza."],
 	["Attacca la bielletta", "bielletta_tolta", 0.0, "Dado da 16 e perno fermo con l'esagono: 50 Nm, dal manuale Fiat."],
-	["Rimonta il sensore", "sensore_tolto", 0.0, "Sede e punta pulite, poca coppia: 4 o 7 Nm secondo la guida. Cavo nel fermaglio, lontano dalla gomma."],
+	["Rimonta il sensore", "sensore_tolto", 0.0, "Sede e punta pulite, poca coppia: 7 Nm, dal manuale Fiat. Cavo nel fermaglio, lontano dalla gomma."],
 	["Rimonta il disco", "disco_tolto", 0.0, "Mozzo scoperto. Spazzola la faccia: con la ruggine il disco appoggia storto e il pedale vibra."],
-	["Avvita il disco", "viti_disco_tolte", 0.0, "Poca coppia: le fonti danno da 8 a 12 Nm, da confermare sul manuale."],
+	["Avvita il disco", "viti_disco_tolte", 0.0, "Poca coppia: 12 Nm, dal manuale Fiat."],
 	["Rimonta il supporto", "supporto_tolto", 0.0, "Disco sgrassato con pulitore freni. Pulisci anche le guide del supporto."],
 	["Aggancia il tubo", "tubo_sganciato", 0.0, "Gommino ben dentro la staffa e tubo senza torsioni: non deve toccare la gomma."],
-	["Avvita il supporto", "viti_tolte", 0.0, "Imbocca le viti a mano, poi dinamometrica: 55 Nm, da confermare sul manuale."],
+	["Avvita il supporto", "viti_tolte", 0.0, "Imbocca le viti a mano, poi dinamometrica: 55 Nm nella tabella Fiat, 57 nella procedura."],
 	["Rimetti le pastiglie", "scostamento", 0.0, "Se monti pastiglie nuove, prima fai rientrare il pistoncino."],
 	["Chiudi la pinza", "apertura", 0.0, "Pastiglie in sede, con la guarnizione verso il disco."],
 	["Infila il perno", "perno_tolto", 0.0, "La linguetta della pinza va tra le due orecchie del supporto."],
-	["Rimetti la coppiglia", "coppiglia_tolta", 0.0, "Senza coppiglia il perno può sfilarsi: è un pezzo di sicurezza."],
+	["Rimetti la coppiglia", "coppiglia_tolta", 0.0, "Guarda che non sia storta e che entri a fondo nel perno. Senza coppiglia il perno può sfilarsi: è un pezzo di sicurezza."],
 	["Monta la ruota", "ruota_tolta", 0.0, "Freno completo. Infila il cerchio sulla spina: i fori si allineano da soli."],
 	["Avvita i bulloni", "bulloni_tolti", 0.0, "Primo bullone vicino alla valvola, filetti senza grasso. Accostali in croce."],
 	["Abbassa l'auto", "a_terra", 1.0, "Via i cavalletti, piano. Lo stelo rientra di circa 4 cm e la cuffia si chiude: il peso ora è sulla molla."],
@@ -660,12 +660,12 @@ const PASSI_BANCO := [
 	["Togli la testa", "testa_tolta", 1.0, "Supporto, cuscinetto e piattello escono in quest'ordine: segna la posizione del piattello rispetto alla molla."],
 	["Togli il tampone", "tampone_tolto", 1.0, "Il tampone tiene la cuffia: escono insieme. Se uno è rovinato si cambiano entrambi."],
 	["Allenta il compressore", "rilasciata", 1.0, "Allenta un po' per lato, piano, finché la molla è libera. Non lasciarla mai compressa sul banco senza sorvegliarla."],
-	["Togli la molla", "molla_tolta", 1.0, "Molla libera: %s mm. Confrontala con quella nuova: stessa lunghezza, stesso filo."],
+	["Togli la molla", "molla_tolta", 1.0, "Molla libera: %s mm. Confrontala con quella nuova: stessa lunghezza, stesso filo, stesso colore dei segni sulle spire. Dal manuale Fiat: marrone senza servosterzo elettrico, bianco con riscaldatore, blu col clima."],
 	["Rimetti la molla", "molla_tolta", 0.0, "Ora prova l'ammortizzatore: premi lo stelo, deve rientrare con sforzo costante e tornare da solo."],
 	["Stringi il compressore", "rilasciata", 0.0, "La punta bassa della molla va contro il fermo del piattello. Poi comprimi."],
 	["Rimetti il tampone", "tampone_tolto", 0.0, "Molla stretta. Il bordo della cuffia va nella gola del tampone, il fondo sopra il corpo."],
 	["Rimonta la testa", "testa_tolta", 0.0, "Piattello, cuscinetto, supporto. Il rilievo del piattello entra nella spira alta."],
-	["Avvita il dado da 27", "dado_tolto", 0.0, "Dado nuovo: 45 Nm, da confermare sul manuale. Fermo lo stelo, mai con l'avvitatore."],
+	["Avvita il dado da 27", "dado_tolto", 0.0, "Dado nuovo: 45 Nm nella tabella Fiat, 40 nella procedura. Fermo lo stelo, mai con l'avvitatore. Prima allinea la tacca della flangia."],
 	["Libera la molla", "compressa", 0.0, "Allenta il compressore guardando che la molla si appoggi bene, sopra e sotto."],
 ]
 
@@ -685,7 +685,7 @@ const PASSI_POSTERIORE := [
 	["Togli le ganasce", "ganasce_tolte", 1.0, "Escono insieme, con puntone e molla alta. Da ora non premere il pedale: i pistoncini salterebbero fuori."],
 	["Separa le ganasce", "ganasce_separate", 1.0, "Sul banco: molla alta, puntone, e la leva resta sulla ganascia dietro. Segna i versi."],
 	["Togli il cilindretto", "cilindretto_tolto", 1.0, "Solo se perde. Prima il raccordo del tubo con la sua chiave, poi le due viti da dietro. Tappa il tubo: il liquido rovina la vernice."],
-	["Monta il cilindretto", "cilindretto_tolto", 0.0, "Raccordo imboccato a mano, poi le due viti: 10 Nm, da confermare. Alla fine lo spurgo è obbligatorio."],
+	["Monta il cilindretto", "cilindretto_tolto", 0.0, "Raccordo imboccato a mano, poi le due viti: 10 Nm, dal manuale Fiat. Alla fine lo spurgo è obbligatorio."],
 	["Unisci le ganasce", "ganasce_separate", 0.0, "Ganasce nuove su tutte e due le ruote. Puntone accorciato al minimo, filetto pulito."],
 	["Rimetti le ganasce", "ganasce_tolte", 0.0, "Velo di grasso per alte temperature sui sei appoggi del piatto, mai sulle guarnizioni. Le punte vanno sui pistoncini."],
 	["Aggancia il cavo", "cavo_staccato", 0.0, "L'occhio va nel foro in basso della leva. Tira e lascia: deve tornare da solo."],
@@ -695,7 +695,7 @@ const PASSI_POSTERIORE := [
 	["Stringi il dado da 32", "dado_tolto", 0.0, "Dado nuovo: 280 Nm, dal manuale Fiat. Poi si ribadisce il collare nella cava del fuso."],
 	["Metti il coperchietto", "coperchietto_tolto", 0.0, "Bordo dritto e tutto a contatto: tiene fuori l'acqua."],
 	["Infila il tamburo", "tamburo_tolto", 0.0, "Sgrassato con pulitore freni. Allunga il puntone finché striscia appena, poi torna un poco indietro."],
-	["Avvita il tamburo", "viti_tamburo_tolte", 0.0, "Poca coppia: circa 10 Nm, da confermare."],
+	["Avvita il tamburo", "viti_tamburo_tolte", 0.0, "Poca coppia: 12 Nm, dal manuale Fiat."],
 	["Monta la ruota", "ruota_tolta", 0.0, "Il cerchio va sulla spina, come davanti."],
 	["Avvita i bulloni", "bulloni_tolti", 0.0, "Accostali in croce. A terra 86 Nm coi cerchi in acciaio, 98 con quelli in lega."],
 	["Tira il freno a mano", "freno_a_mano_rilasciato", 0.0, "Prima premi il pedale più volte, piano: centra le ganasce. Poi conta gli scatti e prova da fermo, a 5 km/h, prima della strada."],
@@ -783,6 +783,7 @@ var _ambiente_grigio: Environment
 var sinistra := false  ## Mostra il lato sinistro: stesso gruppo, specchiato.
 var lavoro: Lavoro  ## I passi fatti con gli attrezzi, vite per vite.
 var attrezzi: Button
+var _in_pianta := 0.0  ## m: mezzo ingombro in pianta del pezzo singolo.
 var _mezza_altezza := 0.0  ## m: del pezzo singolo mostrato, perche' una fiancata non entri nel pavimento.
 var gioco: Gioco  ## Lavori su commissione. Senza, il visore e' l'officina libera di sempre.
 var _tira := false  ## Il dito sta tirando la leva: la camera non si muove.
@@ -911,6 +912,7 @@ func _ambienta() -> void:
 		officina.allarga({"sterzo": 1.7, "impianto_freni": 2.6, "raffreddamento": 1.3, "aria": 1.4, "impianto_elettrico": 2.3, "scocca": 2.4, "cellula": 2.7, "carrozzeria": 2.3, "porte": 2.7, "interni": 2.3, "tergi": 2.3, "plancia": 1.7, "alimentazione": 2.4, "scarico": 2.4, "cassetta": 1.7}.get(vista, 1.0 if vista in AUTO else clampf(PEZZI[vista][1] / 1.25, 1.0, 2.6)))
 		officina.specchia(0.0 if vista in VERNICIATE or parte and parte.dati.gruppo in VERNICIATE else 1.0)
 		officina.posa(_suolo())
+		officina.sul_banco(-_mezza_altezza, _in_pianta if parte and _in_pianta < Banco.MASSIMO / 2.0 else 0.0)
 		for n: MeshInstance3D in contenuto.find_children("Terra", "MeshInstance3D", true, false):
 			n.layers = 0  # al suo posto c'e' il pavimento dell'officina
 	else:
@@ -933,6 +935,8 @@ func _suolo() -> float:
 		return (contenuto.transform * Vector3(0.385, 0, 0)).y
 	if contenuto is Cassetta:
 		return contenuto.centro.x
+	if officina.banco.visible:
+		return -_mezza_altezza - Banco.ALTO
 	return minf(-0.6, -_mezza_altezza - 0.05)
 
 
@@ -1359,7 +1363,22 @@ func _centra() -> void:
 		tutto = a if primo else tutto.merge(a)
 		primo = false
 	contenuto.position = -(contenuto.basis * tutto.get_center())
-	_mezza_altezza = (Transform3D(contenuto.basis) * tutto).size.y / 2.0
+	var ingombro := (Transform3D(contenuto.basis) * tutto).size
+	_mezza_altezza = _sotto(ingombro.y / 2.0) if parte else ingombro.y / 2.0
+	_in_pianta = maxf(ingombro.x, ingombro.z) / 2.0
+
+
+## Quanto scende il punto piu' basso del pezzo singolo, dai suoi vertici: con l'ingombro squadrato un pezzo storto resterebbe sospeso sul banco.
+func _sotto(mezza: float) -> float:
+	var basso := INF
+	for m: MeshInstance3D in contenuto.find_children("*", "MeshInstance3D", true, false) + ([contenuto] if contenuto is MeshInstance3D else []):
+		if m.get_parent() is Skeleton3D or not m.mesh:
+			return mezza
+		var t := m.global_transform
+		for s in m.mesh.get_surface_count():
+			for p: Vector3 in m.mesh.surface_get_arrays(s)[Mesh.ARRAY_VERTEX]:
+				basso = minf(basso, (t * p).y)
+	return -basso if basso < INF else mezza
 
 
 func _unhandled_input(evento: InputEvent) -> void:
@@ -1400,6 +1419,7 @@ func _aggiorna_camera() -> void:
 	perno.rotation = Vector3(-rotazione.y, rotazione.x, 0)
 	camera.position = Vector3(0, 0, distanza)
 	camera.h_offset = -distanza * 0.193  # lascia libero il pannello a sinistra
+	officina.metti_a_fuoco(camera, distanza, maxf(_in_pianta, _mezza_altezza) if parte else 0.0)
 
 
 ## Uso: godot --path game -- --foto=/tmp/a.png --vista=pastiglia_freno_ant --variante=usurata --azione

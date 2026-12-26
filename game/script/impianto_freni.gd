@@ -44,7 +44,7 @@ const PASSI := [
 	["Rimetti il gruppo ABS", "abs_tolto", 0.0, "Tubi sui segni, raccordi imboccati con le dita. Quello nuovo va abbinato all'auto con lo strumento, e lo spurgo si fa con lo strumento collegato."],
 	["Avvita i tubi", "tubi_pompa_staccati", 0.0, "Imbocca i raccordi con le dita per non rovinare il filetto, poi 16 Nm, dal manuale Fiat."],
 	["Riempi il serbatoio", "serbatoio_svuotato", 0.0, "Liquido nuovo, da una confezione appena aperta, della classe scritta sul libretto. Il livello va tenuto d'occhio per tutto lo spurgo."],
-	["Spurga dietro a destra", "spurgo", 1.0, "In due: uno preme e tiene, l'altro apre la vite, guarda le bolle e chiude PRIMA che il pedale risalga. Ordine delle ruote da confermare sul manuale."],
+	["Spurga dietro a destra", "spurgo", 1.0, "In due: uno preme e tiene, l'altro apre la vite, guarda le bolle e chiude PRIMA che il pedale risalga. Il manuale Fiat, con l'apparecchio a pressione, fa prima le due pinze davanti e poi i tamburi: l'importante è farle tutte."],
 	["Spurga davanti a sinistra", "spurgo", 2.0, "È la ruota dello stesso circuito. Il tubo resta immerso nella bottiglia. Rabbocca: se il serbatoio si svuota si ricomincia da capo."],
 	["Spurga dietro a sinistra", "spurgo", 3.0, "Vite di spurgo dura: sbloccante e chiave a bussola. Se si spezza bisogna cambiare il cilindretto."],
 	["Spurga davanti a destra", "spurgo", 4.0, "Finché il liquido esce chiaro e senza bolle. Se è entrata aria nel gruppo ABS serve lo strumento di diagnosi."],

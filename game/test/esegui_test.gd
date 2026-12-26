@@ -84,6 +84,7 @@ func _esegui() -> void:
 	root.add_child(visore)
 	await process_frame
 	_prova_testi(visore)
+	_prova_sul_banco(visore)
 	await _prova_viste(visore)
 	await _prova_materiali(visore)
 	print("Godot: %d prove, %d errori" % [prove, errori])
@@ -1699,3 +1700,24 @@ func _prova_viste(visore: Node) -> void:
 		for id in visore.GRUPPI[g]:
 			visti[id] = visti.get(id, 0) + 1
 	verifica(visti.size() == visore.PEZZI.size() and visti.values().all(func(n): return n == 1), "ogni vista sta in un solo gruppo di pulsanti")
+
+
+## Banco da lavoro: ogni pezzo singolo appoggia sul piano, quelli grandi e i gruppi restano sul pavimento.
+func _prova_sul_banco(v: Node) -> void:
+	v.officina.leggera = false
+	for id in ["pinza_freno_ant", "bullone_ruota", "disco_freno_ant", "testata", "supporto_pinza_ant"]:
+		v.apri(id)
+		v.mostra(v._varianti().keys()[0] if v.has_method("_varianti") else v.parte.dati.varianti.keys()[0])
+		var basso := INF
+		for m: MeshInstance3D in v.contenuto.find_children("*", "MeshInstance3D", true, false) + ([v.contenuto] if v.contenuto is MeshInstance3D else []):
+			for s in m.mesh.get_surface_count():
+				for p: Vector3 in m.mesh.surface_get_arrays(s)[Mesh.ARRAY_VERTEX]:
+					basso = minf(basso, (m.global_transform * p).y)
+		verifica(v.officina.banco.visible, "%s sta sul banco" % id)
+		verifica(absf(basso - v.officina.banco.global_position.y) < 0.0002, "%s tocca il piano: %.2f mm" % [id, (basso - v.officina.banco.global_position.y) * 1000.0])
+		verifica(absf(v.officina.pavimento.position.y - v.officina.banco.position.y + Banco.ALTO) < 0.001, "%s: il pavimento sta sotto il banco" % id)
+	v.apri("fiancata")
+	v.mostra(v.parte.dati.varianti.keys()[0])
+	verifica(not v.officina.banco.visible, "una fiancata non sta sul banco")
+	v._premi("montati") if v.has_method("_premi") else v.apri("montati")
+	verifica(not v.officina.banco.visible and v.camera.attributes == null, "ruota montata: niente banco, niente sfocatura")

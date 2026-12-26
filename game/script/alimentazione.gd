@@ -54,7 +54,7 @@ const PASSI := [
 	["Rimetti l'elettrovalvola", "valvola_tolta", 0.0, "La freccia guarda il collettore. Al contrario non lava il filtro."],
 	["Rimetti la pompa", "pompa_tolta", 0.0, "Guarnizione nuova e asciutta sul collo pulito. Prima il galleggiante, poi il resto. La mandata guarda avanti."],
 	["Avvita la ghiera", "ghiera_svitata", 0.0, "Tieni ferma la flangia mentre stringi: se gira, l'indicatore segna male. 60 Nm è il valore della 500L: da confermare."],
-	["Alza il serbatoio", "serbatoio_calato", 0.0, "Piano, coi tubi liberi. Quattro viti a mano, poi in croce: 35 Nm presi dalla 500L, da confermare."],
+	["Alza il serbatoio", "serbatoio_calato", 0.0, "Piano, coi tubi liberi. Quattro viti a mano, poi in croce: 35 Nm, dal manuale Fiat."],
 	["Rimetti il bocchettone", "bocchettone_tolto", 0.0, "Pulito e verniciato dietro: è il punto dove si ferma il fango."],
 	["Attacca il manicotto", "manicotto_tolto", 0.0, "Oltre il bordino, fascette nuove dietro il bordino. Lo sfiato senza pieghe, altrimenti la pistola scatta di continuo."],
 	["Rimetti il filtro a carboni", "canister_tolto", 0.0, "La presa d'aria sotto deve essere libera."],

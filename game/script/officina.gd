@@ -18,8 +18,11 @@ var pavimento: MeshInstance3D
 var pareti: MeshInstance3D  ## La foto proiettata su una cupola: i muri stanno in piedi al loro posto.
 var sonda: ReflectionProbe
 var luci: Array[Light3D] = []
+var banco := Banco.new()
+var fuoco := CameraAttributesPractical.new()  ## Sfocatura da macchina fotografica: nitido il pezzo, morbido lo sfondo.
 var _cielo: ShaderMaterial
 var _scala := 1.0
+var _raccolta := false
 var _contatto := Vector3.INF
 
 
@@ -108,6 +111,9 @@ func _init() -> void:
 	_luce(Vector3(0.55, 0.95, -1.25), Color(0.90, 0.95, 1.0), 1.5, 58.0, 0.25)
 	luci[2].light_specular = 0.45
 
+	banco.visible = false
+	add_child(banco)
+
 	sonda = ReflectionProbe.new()
 	sonda.size = Vector3(8, 4, 8)
 	sonda.box_projection = false
@@ -134,6 +140,40 @@ func _luce(dove: Vector3, colore: Color, energia: float, gradi: float, grande: f
 	l.shadow_blur = 1.0
 	luci.append(l)
 	add_child(l)
+
+
+## Pezzo singolo posato sul banco: `y` e' il suo punto piu' basso, `raggio` il mezzo ingombro in pianta. Senza pezzo il banco sparisce.
+func sul_banco(y: float, raggio: float) -> void:
+	banco.visible = raggio > 0.0
+	_da_banco(banco.visible and not leggera and not motore_semplice())
+	if banco.visible:
+		banco.prepara(raggio, leggera or motore_semplice())
+		banco.position.y = y
+		posa(y - Banco.ALTO)
+
+
+## Luce da banco: meno luce diffusa dal cielo e lampada piu' forte e raccolta. Cosi' il pezzo fa ombra dove appoggia.
+func _da_banco(si: bool) -> void:
+	if si == _raccolta:
+		return
+	_raccolta = si
+	ambiente.ambient_light_color = Color.BLACK
+	ambiente.ambient_light_sky_contribution = 0.34 if si else 1.0
+	for i in luci.size():
+		var k: float = [1.75, 1.35, 1.5][i]
+		luci[i].light_energy *= k if si else 1.0 / k
+		luci[i].light_size *= 0.45 if si else 1.0 / 0.45
+
+
+## Fuoco sul punto osservato: nitido per tutto l'ingombro `raggio`, poi sfuma. In grafica leggera niente.
+func metti_a_fuoco(camera: Camera3D, distanza: float, raggio: float) -> void:
+	var si := visible and raggio > 0.0 and not leggera and not motore_semplice()
+	camera.attributes = fuoco if si else null
+	if si:
+		fuoco.dof_blur_far_enabled = true
+		fuoco.dof_blur_far_distance = distanza + raggio * 1.35
+		fuoco.dof_blur_far_transition = maxf(distanza * 1.6, 0.25)
+		fuoco.dof_blur_amount = 0.075
 
 
 ## Altezza del pavimento, in metri dal punto osservato.

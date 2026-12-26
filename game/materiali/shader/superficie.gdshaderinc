@@ -49,6 +49,7 @@ uniform float spigoli_lucidi : hint_range(0.0, 1.0) = 0.0;
 uniform float macchia_mm = 47.0;         // misura delle macchie fini: piu' larga sui pezzi grandi, o si vede che si ripetono
 uniform float chiazza_mm = 210.0;        // misura delle chiazze larghe
 uniform vec3 seme = vec3(0.0);
+uniform float colature : hint_range(0.0, 1.0) = 0.0;  // righe d'acqua e ruggine che scendono sulle pareti in piedi
 
 group_uniforms campo;
 uniform sampler3D t_campo : filter_linear, repeat_disable, hint_default_black;
@@ -147,6 +148,14 @@ vec3 _tri_nor(sampler2D t, vec3 p, vec3 dx, vec3 dy, vec3 w) {
 	return s;
 }
 
+// Pendenza di un rialzo di h millimetri, dalle differenze fra pixel vicini: da' un bordo vero a scaglie e croste.
+vec3 _rialzo(float h, vec3 dx, vec3 dy, vec3 n) {
+	vec3 a = cross(dy, n), b = cross(n, dx);
+	float d = dot(dx, a);
+	vec3 g = (a * dFdx(h) + b * dFdy(h)) * sign(d) / max(abs(d), 1e-7);
+	return -g / max(1.0, length(g) / 0.9);
+}
+
 void fragment() {
 	vec3 n = normalize(nor);
 	vec3 dx = dFdx(pos), dy = dFdy(pos);
@@ -195,6 +204,14 @@ void fragment() {
 	vec3 colore = _tri(t_colore, q, qx, qy, w).rgb * tinta;
 	vec3 orm = _tri_dati(t_orm, q, qx, qy, w).rgb;
 	vec3 pend = _tri_nor(t_normale, q, qx, qy, w) * rilievo;
+#ifndef LEGGERA
+	// Da vicino la stessa grana, cinque volte piu' fine: una texture sola a pochi centimetri sembra sfocata.
+	float mm_pixel = max(length(dx), length(dy));
+	float vicino_grana = 1.0 - smoothstep(0.06, 0.22, mm_pixel);
+	if (vicino_grana > 0.0 && rilievo > 0.0)
+		pend += _tri_nor(t_normale, q * 4.7 + 0.17, qx * 4.7, qy * 4.7, w) * rilievo * 0.45 * vicino_grana;
+	float rialzo = 0.0;
+#endif
 	float ruv = mix(ruvido_min, ruvido_max, orm.g);
 	float met = orm.b * metallo;
 	float ao = orm.r;
@@ -326,6 +343,14 @@ void fragment() {
 #ifndef LEGGERA
 		pend = mix(pend, pend * 0.45 + _tri_nor(t_ruggine_normale, ps / 150.0, dx / 150.0, dy / 150.0, w) * 1.4
 			+ _tri_nor(t_normale, ps / 23.0, dx / 23.0, dy / 23.0, w) * 0.35 * step(0.01, rilievo), k);
+		// Scaglie: strati che si alzano dal metallo, col bordo in luce e il fondo piu' scuro.
+		if (mm_pixel < 0.5) {
+			vec3 f = _tri_dati(t_macchie, pm / 19.0 + 0.53, dx / 19.0, dy / 19.0, w).rgb;
+			float strati = 0.5 * smoothstep(0.50, 0.56, f.g) + 0.5 * smoothstep(0.58, 0.63, f.r);
+			float molta = smoothstep(0.45, 0.75, ruggine);
+			rialzo += (0.10 * k + 0.16 * strati * k * molta) * (1.0 - smoothstep(0.25, 0.5, mm_pixel));
+			colore *= mix(1.0, 0.72 + 0.42 * strati, k * molta);
+		}
 #endif
 	}
 
@@ -351,6 +376,19 @@ void fragment() {
 		pend *= 1.0 - 0.45 * k;
 		aniso *= 1.0 - 0.5 * k;
 	}
+
+#ifndef LEGGERA
+	// Colature: macchie stirate lungo la verticale, solo sulle pareti in piedi.
+	if (colature > 0.0) {
+		float parete = 1.0 - smoothstep(0.35, 0.85, abs(dot(n, alto)));
+		vec3 st = ps - alto * dot(ps, alto) * 0.93, sdx = dx - alto * dot(dx, alto) * 0.93, sdy = dy - alto * dot(dy, alto) * 0.93;
+		vec3 c = _tri_dati(t_macchie, st / 34.0 + 0.29, sdx / 34.0, sdy / 34.0, w).rgb;
+		float k = colature * parete * smoothstep(0.52, 0.72, c.g * 0.7 + m1.r * 0.3);
+		colore = mix(colore, colore * vec3(0.46, 0.33, 0.25), k);
+		ruv = mix(ruv, clamp(ruv + 0.12, 0.0, 0.95), k);
+		met *= 1.0 - 0.6 * k;
+	}
+#endif
 
 	// Grasso e olio, scuri e lucidi, dove la polvere si impasta.
 	if (grasso > 0.0) {
@@ -392,6 +430,10 @@ void fragment() {
 	colore *= 1.0 + 0.35 * schiarita;
 	ruv *= 1.0 - 0.14 * schiarita;
 
+#ifndef LEGGERA
+	if (ruggine > 0.0)
+		pend += _rialzo(rialzo, dx, dy, normalize(nor));
+#endif
 	n = normalize(n + pend - nor * dot(pend, normalize(nor)));
 	vec3 partenza = normalize(nor), arrivo = normalize(piegata);
 	if (riposo)

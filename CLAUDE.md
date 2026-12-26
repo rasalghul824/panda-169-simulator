@@ -2,6 +2,12 @@
 
 Simulatore didattico di una sola auto: Fiat Panda (169) 1.2 8v. L'utente impara a fare il meccanico. Rispondere in italiano.
 
+## Che cosa conta (deciso dall'utente il 26 dicembre 2026)
+
+- Il gioco e' **per Windows** (portatile Victus 16 con scheda NVIDIA), non per Android: `strumenti/windows.sh`.
+- Contano i **componenti meccanici**, il piu' realistici possibile. La carrozzeria non interessa: niente lavoro nuovo li'.
+- I **passi** devono seguire il manuale di riparazione Fiat: `docs/MANUALE.md`.
+
 **All'inizio di ogni chat leggere `docs/STATO.md`.** Una chat = un componente.
 
 ## Estetica: tutti i pezzi hanno i materiali realistici

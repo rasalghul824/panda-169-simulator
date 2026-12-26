@@ -89,6 +89,16 @@ Elenco dei pezzi che mancano: `python3 strumenti/grafica_mancante.py 2`.
 - Nelle ricette un solo pezzo per riga: `campi.py` legge il nome a inizio riga.
 - **Mesh rifatte a ogni fotogramma** (cinghia, diaframma): partire da `LibreriaMateriali.a_riposo`, usare `FORMATO_RIPOSO` e mettere il meta `riposo`.
 
+## Banco e primi piani (26 dicembre 2026)
+
+- **Banco** (`game/script/banco.gd`): i pezzi singoli fino a 62 cm stanno appoggiati su un banco di legno con due attrezzi. Il punto di appoggio si calcola dai vertici (`_sotto` in visore.gd). Prova: `solo_banco.gd`.
+- **Luce da banco** (`Officina._da_banco`): meno luce diffusa dal cielo, lampade piu' forti e raccolte, quindi ombre vere. Solo in grafica alta.
+- **Fuoco** (`Officina.metti_a_fuoco`): nitido il pezzo, morbido lo sfondo. Solo pezzi singoli e grafica alta.
+- **Shader**: da vicino una seconda grana piu' fine; la ruggine forte ha scaglie con lo spessore (`_rialzo`); `colature` stira le macchie verso il basso, e se manca nella ricetta viene dalla ruggine.
+- Da fare: ditate, segni di chiave sugli spigoli delle viti, forme vere dei getti (servono foto).
+
+![Pinza sul banco](img/banco_pinza.jpg)
+
 ## Confronti
 
 `docs/img/realistica_insieme.jpg`, `realistica_disco.jpg`, `realistica_pinza.jpg`, `realistica_schermo.jpg`.
@@ -100,7 +110,6 @@ Elenco dei pezzi che mancano: `python3 strumenti/grafica_mancante.py 2`.
 - La ruggine e' solo colore e rilievo finto: non ci sono scaglie che cambiano il profilo.
 - Il battistrada ha tasselli semplici, senza lamelle; la gomma non si schiaccia a terra.
 - Le macchie sono calcolate, non dipinte: niente colature d'acqua o ditate in punti precisi.
-- I pezzi singoli stanno sospesi nell'officina, non appoggiati su un banco.
 - In OpenGL sfondo e ombre sono piu' duri che in Forward+.
 
 ## Foto della Panda che servono per la carrozzeria
