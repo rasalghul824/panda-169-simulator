@@ -4,14 +4,13 @@ Simulatore didattico di una sola auto: Fiat Panda (169) 1.2 8v. L'utente impara 
 
 **All'inizio di ogni chat leggere `docs/STATO.md`.** Una chat = un componente.
 
-## Estetica: in corso, un gruppo per chat, fino a TUTTI i pezzi
+## Estetica: tutti i pezzi hanno i materiali realistici
 
 L'utente ha approvato lo stile realistico e il 25 dicembre 2026 ha chiesto di estenderlo a tutto il gioco, a gruppi, un passo alla volta.
 
 - Elenco e stato dei gruppi: `python3 strumenti/grafica_mancante.py` (col numero mostra i pezzi che mancano). Metodo e ordine: `docs/GRAFICA.md`.
-- **Un gruppo per chat**: finirlo, foto da nuovo e da usato, test, commit e push, poi fermarsi e aspettare l'utente.
+- **Un pezzo nuovo si veste subito**: riga in `PEZZI` di `libreria_materiali.gd`, `strumenti/campi.py <id>` (lamiere e plastiche sottili prima in `GUSCI`), foto da nuovo e da usato. Altrimenti `test_materiali.py` non passa.
 - Non cambiare quote, nomi dei materiali nei GLB o movimenti.
-- Il lavoro e' finito solo quando nessun pezzo ha piu' i materiali vecchi. I pezzi tecnici nuovi vanno vestiti subito se il loro gruppo e' gia' fatto.
 
 ## Procedura per ogni componente
 
