@@ -150,7 +150,7 @@ Solidi chiusi, quote, denti contati sulle sezioni, rapporti alle ruote, **nessun
 
 ## Pre-sincronizzatori
 
-![Rulli e molle](../img/cambio_rulli.png)
+![Cursore del sincronizzatore 1-2](../img/cambio_rulli.png)
 
 Dal manuale Fiat (2110B20, disegni 2046569-2046592): **non sono chiavette**. Terza-quarta e quinta hanno tre **rulli** spinti da tre **molle** nelle tacche del manicotto; prima-seconda ha tre **cursori** con la pallina dentro. Il manicotto va tenuto in folle quando si sfila, altrimenti saltano via; al rimontaggio i segni del manicotto stanno davanti alle molle.
 
