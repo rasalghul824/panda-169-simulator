@@ -46,6 +46,8 @@ def crea(variante="nuovo"):
     for p in VITI_SEDILE:                           # sedili anteriori, destra e sinistra
         for y in (p.y, altro_lato(p.y)):
             viti.append((Vector((p.x, y, p.z)), SU, "vite_sedile", -p.x - SU_DAVANTI))
+    from rivestimenti import STRETTO_FIBBIA, VITE_FIBBIA
+    viti += [(Vector((VITE_FIBBIA.x, y, VITE_FIBBIA.z)), SU, "vite_cintura_post", STRETTO_FIBBIA) for y in (VITE_FIBBIA.y, altro_lato(VITE_FIBBIA.y))]
     for v in viti:
         fondi(o, dado_saldato(*v))
     # Quattro distanziali filettati per il paracalore dello scarico.

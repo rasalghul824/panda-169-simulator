@@ -20,6 +20,7 @@ var sonda: ReflectionProbe
 var luci: Array[Light3D] = []
 var _cielo: ShaderMaterial
 var _scala := 1.0
+var _contatto := Vector3.INF
 
 
 ## Vero se il motore non puo' fare gli effetti di Forward+ (telefono, browser, scheda vecchia).
@@ -164,6 +165,10 @@ func specchia(quanto: float) -> void:
 
 ## Ombra di contatto sotto la gomma: punto in metri, forza da 0 (ruota alzata o tolta) a 1.
 func appoggia(dove: Vector3, forza: float) -> void:
+	var nuovo := Vector3(dove.x, dove.z, forza)
+	if nuovo == _contatto:
+		return  # niente di nuovo: non ridisegnare per questo
+	_contatto = nuovo
 	(pavimento.mesh.surface_get_material(0) as ShaderMaterial).set_shader_parameter("contatto", Vector3(dove.x, dove.z, forza))
 
 

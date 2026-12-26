@@ -44,6 +44,8 @@ def crea(variante="nuovo"):
         meno(r, [blocco(1.2, b + 1.2, s + 0.2)])
         fondi(o, r)
         viti += [(p if v > 0 else Vector((p.x, 2 * M - p.y, p.z)), GIU, "vite_cerniera_portellone", T.STRETTO_CERN) for p in T.VITI_CERN_P]
+    import rivestimenti as R                        # alette parasole, nella prima centina
+    viti += [(Vector((p.x, 2 * M - p.y if s else p.y, p.z)), GIU, "vite_rivestimento", k) for p, k in zip(R.VITI_ALETTA, R.STRETTO_ALETTA) for s in (False, True)]
     for q in viti:
         fondi(o, dado_saldato(*q))
     meno(o, [filettato(*q[:3]) for q in viti])

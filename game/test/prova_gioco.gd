@@ -167,6 +167,39 @@ func _dal_disco() -> void:
 	_pulisci()
 
 
+# --- prestazioni ----------------------------------------------------------------------------------------------------
+
+func prestazioni() -> void:
+	var p := Prestazioni.new()
+	for i in 300:
+		p.misura(45.0)
+	_ok(p.finezza == Prestazioni.MINIMO, "telefono lento: il 3D scende fino al minimo")
+	for i in 239:
+		p.misura(8.0)
+	_ok(p.finezza == Prestazioni.MINIMO, "e non risale subito")
+	for i in 6000:
+		p.misura(8.0)
+	_ok(p.finezza == 1.0, "se va bene a lungo torna pieno")
+	for i in 60:
+		p.misura(18.0)
+	_ok(p.finezza == 1.0, "una velocita' giusta non cambia niente")
+	p.free()
+	var intero := Parte.carica("porta_ant").modello("nuova" if Parte.carica("porta_ant").dati.varianti.has("nuova") else Parte.carica("porta_ant").dati.varianti.keys()[0])
+	var mesh: Mesh = (intero if intero is MeshInstance3D else intero.find_children("*", "MeshInstance3D", true, false)[0]).mesh
+	var facce := 0
+	for i in mesh.get_surface_count():
+		facce += mesh.surface_get_array_index_len(i)
+	var parti := Parte.separa(intero)
+	var dopo := 0
+	var semplici := 0
+	for n in parti:
+		dopo += parti[n].mesh.surface_get_array_index_len(0)
+		semplici += parti[n].mesh.get("_surfaces")[0].get("lods", []).size()
+		_ok(parti[n].mesh.surface_get_material(0) != null and parti[n].mesh.surface_get_material(0).resource_name == n, "parte separata col suo materiale: %s" % n)
+		parti[n].free()
+	_ok(dopo == facce and semplici > 0, "pezzi separati: stesse facce, e le forme semplici per quando sono lontani (%d)" % semplici)
+
+
 # --- clienti veri ---------------------------------------------------------------------------------------------------
 
 ## Serve un cliente dalla porta alla cassa. `a_meta`: chiude il gioco a meta' smontaggio e lo riapre dal disco.

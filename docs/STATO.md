@@ -268,7 +268,8 @@ Schede: `docs/parti/porte.md` e `portellone.md`. 113 quote da verificare. Cernie
 | Viti di sedili e cinture | Fatto: 2 schede |
 | Plafoniera, luce del bagagliaio, tappeto | Fatto: 3 schede. Scheda: `docs/parti/luci_interne.md` |
 | Presa accendisigari P50, mostrina, accendisigari | Fatto: 3 schede, con circuito (E3070) e guasti. Scheda: `docs/parti/accendisigari.md` |
-| Vista "Interni" | Fatto: 32 passi, si arriva alla pompa della benzina e al pianale |
+| Rivestimenti, cinture e fibbie dietro, soglie, alette, maniglie, specchietto, tappeto del bagagliaio | Fatto: 16 schede. Scheda: `docs/parti/rivestimenti.md` |
+| Vista "Interni" | Fatto: 58 passi, si arriva alla pompa della benzina e al pianale |
 
 Scheda unica: `docs/parti/interni.md`. 42 quote da verificare. Coppie dal manuale Fiat.
 
@@ -277,7 +278,7 @@ Scheda unica: `docs/parti/interni.md`. 42 quote da verificare. Coppie dal manual
 | Componente | Stato |
 |---|---|
 | Presa di diagnosi e tavola "Presa" nello schema | Fatto: 1 scheda, 4 guasti elettrici nuovi |
-| Vista "Diagnosi" | Fatto: 120 guasti su tutta l'auto, 68 prove, strumento con valori ed errori, giro guidato |
+| Vista "Diagnosi" | Fatto: 124 guasti su tutta l'auto, 70 prove, strumento con valori ed errori, giro guidato |
 
 Scheda unica: `docs/parti/diagnosi.md`. Compressione, codici P e posto della presa da confermare.
 
@@ -303,6 +304,10 @@ Scheda: `docs/parti/attrezzi.md`. Forza delle leve, rottura e coppie usuali sono
 
 **Prossimo**: pezzi mancanti, in ordine e con lo stato in `docs/avanzamento/chat1.md`.
 
+## Gioco
+
+Officina coi clienti: salvataggio con recupero, lavori su commissione, soldi, tempo e reputazione, menu, guida, APK di prova. Ogni guasto di `diagnosi.json` e' gia' un lavoro, senza elenchi. Regole, struttura e cosa manca: `docs/GIOCO.md`. Dopo aver cambiato i passi di una vista lanciare `solo_gioco.gd` e mettere nel commit `game/dati/smontaggi.json`. Da provare su un telefono vero: fluidita' e dimensione dei testi.
+
 ## Lato
 
 Il gruppo modellato e' il DESTRO: pinza davanti all'asse, guida in alto, testina dietro. Le schede ora lo dicono, con i codici OEM giusti.
@@ -312,7 +317,7 @@ Codice pinza: Febi, Brembo e quasi tutti i rivenditori danno 77364842 a destra; 
 
 ## Gruppi successivi
 
-Guarnizioni delle porte, soglie, cilindretti, tamponi del portellone, airbag, radio, cinture dietro. Ogni circuito o pezzo nuovo porta anche i suoi guasti in `game/dati/diagnosi.json`.
+Guarnizioni delle porte, cilindretti, tamponi del portellone, airbag, radio. Ogni circuito o pezzo nuovo porta anche i suoi guasti in `game/dati/diagnosi.json`.
 
 ## Questioni aperte
 

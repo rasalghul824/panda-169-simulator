@@ -1,0 +1,72 @@
+{
+  "id": "specchietto_int",
+  "nome": "Specchietto interno",
+  "gruppo": "interni",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "plastica e vetro",
+    "densita_kg_m3": 1500
+  },
+  "quote": {
+    "larghezza": {
+      "valore": 232.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "altezza": {
+      "valore": 58.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "buono": {
+      "etichetta": "Buono",
+      "modello": "res://modelli/specchietto_int_buono.glb"
+    },
+    "staccato": {
+      "etichetta": "Vetro macchiato",
+      "modello": "res://modelli/specchietto_int_staccato.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Muovilo: deve essere duro e restare dove lo metti.",
+    "azione": "Ispeziona",
+    "buono": {
+      "esito": 0,
+      "testo": "Si sfila tirandolo in SU dalla piastrina. La piastrina è incollata al parabrezza e non va staccata: può venire via un pezzo di vetro"
+    },
+    "staccato": {
+      "esito": 1,
+      "testo": "Argento mangiato dall'umidità: di notte vedi doppio. Si cambia lo specchio, la piastrina resta. Se invece si è scollata la piastrina: vetro sgrassato, biadesivo, piastrina a 40-50 gradi, e 24 ore senza toccarla"
+    }
+  },
+  "mostra": [
+    [
+      "Larghezza",
+      "larghezza"
+    ],
+    [
+      "Altezza",
+      "altezza"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "smontaggio": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753324",
+    "piastrina": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753325"
+  }
+}

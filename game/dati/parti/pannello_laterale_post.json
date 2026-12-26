@@ -1,0 +1,62 @@
+{
+  "id": "pannello_laterale_post",
+  "nome": "Pannello laterale posteriore",
+  "gruppo": "interni",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "lato": "destro; il sinistro e' lo specchio",
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "plastica",
+    "densita_kg_m3": 1050
+  },
+  "quote": {
+    "spessore": {
+      "valore": 2.5,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "buono": {
+      "etichetta": "Buono",
+      "modello": "res://modelli/pannello_laterale_post_buono.glb"
+    },
+    "rotto": {
+      "etichetta": "Rotto",
+      "modello": "res://modelli/pannello_laterale_post_rotto.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Guarda se è fermo e se la cintura passa libera.",
+    "azione": "Ispeziona",
+    "buono": {
+      "esito": 0,
+      "testo": "Di fianco allo schienale. Prima va tolto l'attacco basso della cintura, una M8 sotto il tappo; poi due viti e gli agganci. A destra dietro c'è il bocchettone della benzina"
+    },
+    "rotto": {
+      "esito": 1,
+      "testo": "Spaccato alla vite. Se a destra senti odore di benzina toglilo e guarda manicotto e fascette"
+    }
+  },
+  "mostra": [
+    [
+      "Spessore",
+      "spessore"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "smontaggio": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753210"
+  }
+}
