@@ -58,6 +58,15 @@ PANNELLO = PORTA + 0.4 + STACCO                     # profondita' della sua facc
 MANIGLIA_INT = box(980.0, 608.0, 1064.0, 652.0)     # sulla porta davanti; dietro, DZ_SERRATURA piu' in la'
 
 
+# Tirante della porta: braccio che gira su un perno del montante e scorre in una scatolina avvitata al bordo della porta. (z, y) sulla porta davanti.
+SU_TIR, PERNO_TIR, BOCCA_TIR = 222.0, (406.5, 74.0), (421.0, 74.0)
+VITE_TIR_SCOCCA = A(SU_TIR, 47.0, FACCIA_PORTA + 3.0 + 2 * GIOCO)
+VITI_TIR_PORTA = [A(SU_TIR + v * 12.0, 88.0, 420.0 - GIOCO) for v in (-1, 1)]
+MENSOLA_TIR = (SU_TIR - 16.0, SU_TIR + 16.0, 36.0, 60.0, FACCIA_PORTA + DZ - 11.5, FACCIA_PORTA + DZ)       # sul montante centrale: davanti c'e' gia' il montante
+# Cilindretto, nella testa fissa dietro la maniglia: z, su, z dell'asta che scende alla serratura.
+CILINDRETTO = (1308.0, 728.0, 1309.5)
+
+
 def nella_porta(su, z, s=0.0):
     """y della faccia della lamiera interna, dal lato dell'abitacolo; s = piu' in fuori."""
     return pelle(z, su) - PORTA + s
@@ -112,6 +121,12 @@ def porta(quale, ammaccata=False):
         meno(o, [foro(faccia_dado(SU_TAMBURO, Z_TAMBURO + alza), DX, 7.0, 4)])       # passa il perno della manovella
     meno(o, [foro(PASSACAVO[quale][1], IND, 9.0, 4)])
     meno(o, [foro(A(727.0, pelle(1275.0, 727.0), 1275.0 + dietro), DX, 6.0, 5)])
+    # Bocca del tirante e le sue due viti; foro del cilindretto, solo davanti.
+    (zb, yb), v = BOCCA_TIR, Vector((0, 0, dz))
+    meno(o, [scatola(SU_TIR - 15.0, SU_TIR + 15.0, yb - 8.0, yb + 8.0, zb - 6.0 + dz, zb + 3.4 + dz, 0)] + [foro(p + v, IND, 3.4, 4) for p in VITI_TIR_PORTA])
+    if quale == "ant":
+        z, su, _ = CILINDRETTO
+        meno(o, [foro(A(su, pelle(z, su), z), DX, 8.6, 5)])
     viti = [(p + Vector((0, 0, dz)), SX, "vite_cerniera_porta", S_ALA + 2 * GIOCO + 0.4 + s) for p in VITE_PORTA]
     for v in viti:
         fondi(o, dado_saldato(*v))
@@ -151,6 +166,7 @@ def sedi():
     out = [(i, i, zero, None, False) for i in ("parabrezza", "griglia_parabrezza", "portellone", "lunotto", "paraurti_post", "sportello_benzina")]
     for i in ("porta_ant", "porta_post", "vetro_porta_ant", "vetro_porta_post", "vetro_laterale", "specchio_est", "alzacristallo_ant", "alzacristallo_post", "manovella_vetro", "cablaggio_porta_ant", "cablaggio_porta_post"):
         out += [(f"{i} {n}", i, zero, None, s) for n, s in lati]
+    out += [(f"{i} {n}", i, zero, None, s) for i in ("guarnizione_porta_ant", "guarnizione_porta_post", "cilindretto_porta") for n, s in lati]
     viti = []
     for quale, dz in (("ant", 0.0), ("post", DZ)):
         v = Vector((0, 0, dz))
@@ -159,6 +175,9 @@ def sedi():
             w = Vector((0, 0, DZ_SERRATURA if dz else 0.0))
             out += [(f"{i} {quale} {n}", i, w, None, s) for i in ("maniglia_porta", "maniglia_interna", "serratura_porta", "scontrino_porta")]
             out += [(f"cerniera_porta {quale} {n} {k}", "cerniera_porta", A(su, 0, dz), None, s) for k, su in enumerate(SU_CERNIERE)]
+            out += [(f"tirante_porta {quale} {n}", "tirante_porta", v, None, s)]
+            viti += [(f"vite_scontrino tirante {quale} {n}", "vite_scontrino", q(VITE_TIR_SCOCCA + v), IND)]
+            viti += [(f"vite_portellone tirante {quale} {n} {k}", "vite_portellone", q(p + v), AV) for k, p in enumerate(VITI_TIR_PORTA)]
             viti += [(f"vite_serratura_porta {quale} {n} {k}", "vite_serratura_porta", q(p + w), IND) for k, p in enumerate(VITI_SERRATURA)]
             viti += [(f"vite_scontrino {quale} {n} {k}", "vite_scontrino", q(p + w), AV) for k, p in enumerate(VITI_SCONTRINO)]
             viti += [(f"dado_alzacristallo {quale} {n} {k}", "dado_alzacristallo", q(faccia_dado(su, z + (DZ_ALZA if dz else 0.0))), SX if s else DX) for k, (su, z) in enumerate(FERMI_GUIDA + FERMI_MOTORE)]
@@ -195,7 +214,7 @@ def moti():
     return {"mezzeria": M, "cerniera_ant": asse(Z_CERNIERE[0]), "cerniera_post": asse(Z_CERNIERE[1]), "apertura_porta": APERTURA_PORTA, "perno_portellone": r(PERNO_PORTELLONE), "apertura_portellone": APERTURA_PORTELLONE,
             "perno_vetro": r(A(SU_VETRO, Y_VETRO - RAGGIO_VETRO, 0)), "corsa_vetro": CORSA_VETRO,
             "perno_forchetta": r(A(*PERNO_FORCHETTA, 0)), "barra": r(A(SU_BARRA, Y_BARRA, 0)), "giro_forchetta": 45.0, "braccio_serratura": {"ant": 1308.0 - Z_CERNIERE[0], "post": 1308.0 + DZ_SERRATURA - Z_CERNIERE[1]},
-            "perno_manovella": r(A(SU_TAMBURO, 0, Z_TAMBURO + DZ_ALZA)), "giri_manovella": GIRI_MANOVELLA, "passacavo": {k: [r(p) for p in v] for k, v in PASSACAVO.items()},
+            "perno_manovella": r(A(SU_TAMBURO, 0, Z_TAMBURO + DZ_ALZA)), "giri_manovella": GIRI_MANOVELLA, "tirante": {"perno": r(A(0, PERNO_TIR[1], PERNO_TIR[0])), "bocca": r(A(0, BOCCA_TIR[1], BOCCA_TIR[0])), "dz": DZ}, "passacavo": {k: [r(p) for p in v] for k, v in PASSACAVO.items()},
             "molla_gas": {"portellone": r(T.ATTACCO_P), "scocca": r(T.ATTACCO_S)}, "passacavo_portellone": [r(p) for p in T.PASSA_P],
             "forchetta_portellone": {"perno": r(A(0, M + T.PERNO_FORCHETTA_P[0], T.PERNO_FORCHETTA_P[1])), "barra": r(A(T.SU_FORCHETTA, M, T.Z_BARRA)), "giro": 45.0},
             "tergilunotto": {"perno": r(T.PERNO_T), "asse": [round(c, 6) for c in T.ASSE_T], "su": [round(c, 6) for c in T.SU_T], "giro": T.GIRO_T, "cerniera": r(T.nel_piano(T.CERNIERA_T, 0, T.MOZZO_T + 8.0)), "alzate": T.alzate()}}

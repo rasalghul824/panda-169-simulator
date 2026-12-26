@@ -12039,5 +12039,125 @@
   ],
   "passo_mm": 2.46,
   "raggio_mm": 2.46
+ },
+ "guarnizione_porta_ant_buona": {
+  "file": "guarnizione_porta_ant_buona",
+  "min_mm": [
+   -1217.3292,
+   -98.6872,
+   407.632
+  ],
+  "lati_mm": [
+   1190.0,
+   175.0,
+   945.0
+  ],
+  "passo_mm": 7.0,
+  "raggio_mm": 7.0
+ },
+ "guarnizione_porta_ant_tagliata": {
+  "file": "guarnizione_porta_ant_buona",
+  "min_mm": [
+   -1217.3292,
+   -98.6872,
+   407.632
+  ],
+  "lati_mm": [
+   1190.0,
+   175.0,
+   945.0
+  ],
+  "passo_mm": 7.0,
+  "raggio_mm": 7.0
+ },
+ "guarnizione_porta_post_buona": {
+  "file": "guarnizione_porta_post_buona",
+  "min_mm": [
+   -1217.3341,
+   -98.1887,
+   1337.8641
+  ],
+  "lati_mm": [
+   1191.4,
+   173.88,
+   740.6
+  ],
+  "passo_mm": 6.44,
+  "raggio_mm": 6.44
+ },
+ "guarnizione_porta_post_tagliata": {
+  "file": "guarnizione_porta_post_tagliata",
+  "min_mm": [
+   -1217.3341,
+   -98.1887,
+   1337.8641
+  ],
+  "lati_mm": [
+   1191.4,
+   173.88,
+   740.6
+  ],
+  "passo_mm": 6.44,
+  "raggio_mm": 6.44
+ },
+ "cilindretto_porta_buono": {
+  "file": "cilindretto_porta_buono",
+  "min_mm": [
+   -744.3319,
+   72.9318,
+   1290.1679
+  ],
+  "lati_mm": [
+   319.06,
+   49.82,
+   38.16
+  ],
+  "passo_mm": 1.06,
+  "raggio_mm": 1.06
+ },
+ "cilindretto_porta_duro": {
+  "file": "cilindretto_porta_buono",
+  "min_mm": [
+   -744.3319,
+   72.9318,
+   1290.1679
+  ],
+  "lati_mm": [
+   319.06,
+   49.82,
+   38.16
+  ],
+  "passo_mm": 1.06,
+  "raggio_mm": 1.06
+ },
+ "tirante_porta_buono": {
+  "file": "tirante_porta_buono",
+  "min_mm": [
+   -242.31,
+   34.69,
+   396.94
+  ],
+  "lati_mm": [
+   40.95,
+   61.95,
+   63.0
+  ],
+  "passo_mm": 1.05,
+  "raggio_mm": 1.05
+ },
+ "tirante_porta_consumato": {
+  "file": "tirante_porta_consumato",
+  "min_mm": [
+   -242.31,
+   34.69,
+   396.94
+  ],
+  "lati_mm": [
+   40.95,
+   61.95,
+   63.0
+  ],
+  "passo_mm": 1.05,
+  "raggio_mm": 1.05
  }
 }

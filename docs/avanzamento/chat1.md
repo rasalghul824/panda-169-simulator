@@ -4,7 +4,7 @@
 |---|---|
 | 1. Presa accendisigari P50 | Fatto: 3 schede, tavola 18 nello schema, 3 guasti. `docs/parti/accendisigari.md` |
 | 2. Cinture dietro, soglie, alette, specchietto, maniglie, rivestimenti | Fatto: 16 schede, 4 guasti, cavi delle porte ristesi. `docs/parti/rivestimenti.md` |
-| 3. Guarnizioni delle porte, cilindretti, tiranti | Da fare |
+| 3. Guarnizioni delle porte, cilindretti, tiranti | Fatto: 4 schede, 3 guasti, vestiti. `docs/parti/porte.md` |
 | 4. Tamponi del portellone, ugello e tubo del lavalunotto | Da fare |
 | 5. Ruota di scorta | Da fare |
 | 6. Chiavette, interruttore della retro, valvola dell'olio, fascette dei tubi freno | Da fare |

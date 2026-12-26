@@ -19,7 +19,10 @@ const MOSSE := {
 	"vetri_tolti": [["vetro_porta", SU * 420, 0.0, 1.0]],
 	"alzacristalli_tolti": [["dado_alzacristallo", "dado", 0.0, 0.35], ["alzacristallo_ant destra", -DX * 8, 0.35, 0.45], ["alzacristallo_ant sinistra", DX * 8, 0.35, 0.45], ["alzacristallo_ant destra", -DX * 300, 0.45, 1.0], ["alzacristallo_ant sinistra", DX * 300, 0.45, 1.0], ["alzacristallo_post destra", -DX * 8, 0.35, 0.45], ["alzacristallo_post sinistra", DX * 8, 0.35, 0.45], ["alzacristallo_post destra", -DX * 300, 0.45, 1.0], ["alzacristallo_post sinistra", DX * 300, 0.45, 1.0]],
 	"serrature_tolte": [["vite_serratura_porta ", "vite", 0.0, 0.35], ["serratura_porta ant", -SU * 90, 0.35, 0.55], ["serratura_porta ant destra", -DX * 260, 0.55, 1.0], ["serratura_porta ant sinistra", DX * 260, 0.55, 1.0], ["serratura_porta post", -SU * 90, 0.35, 0.55], ["serratura_porta post destra", -DX * 260, 0.55, 1.0], ["serratura_porta post sinistra", DX * 260, 0.55, 1.0]],
-	"scontrini_tolti": [["vite_scontrino ", "vite", 0.0, 0.4], ["scontrino_porta ", -DIETRO * 140, 0.4, 1.0]],
+	"cilindretti_tolti": [["cilindretto_porta destra asta", -DX * 200, 0.0, 0.4], ["cilindretto_porta destra molletta", -DX * 160, 0.1, 0.5], ["cilindretto_porta destra corpo", DX * 200, 0.5, 1.0], ["cilindretto_porta destra testa", DX * 120, 0.5, 1.0], ["cilindretto_porta sinistra asta", DX * 200, 0.0, 0.4], ["cilindretto_porta sinistra molletta", DX * 160, 0.1, 0.5], ["cilindretto_porta sinistra corpo", -DX * 200, 0.5, 1.0], ["cilindretto_porta sinistra testa", -DX * 120, 0.5, 1.0]],
+	"tiranti_tolti": [["vite_portellone tirante", "vite", 0.0, 0.3], ["vite_scontrino tirante", "vite", 0.0, 0.3], ["tirante_porta ant destra attacco", Vector3(0, 75, 208), 0.35, 1.0], ["tirante_porta ant destra braccio", Vector3(0, 75, 208), 0.35, 1.0], ["tirante_porta ant destra guida", -DX * 240, 0.45, 1.0], ["tirante_porta ant sinistra attacco", Vector3(0, -75, 208), 0.35, 1.0], ["tirante_porta ant sinistra braccio", Vector3(0, -75, 208), 0.35, 1.0], ["tirante_porta ant sinistra guida", DX * 240, 0.45, 1.0], ["tirante_porta post destra attacco", Vector3(0, 75, 208), 0.35, 1.0], ["tirante_porta post destra braccio", Vector3(0, 75, 208), 0.35, 1.0], ["tirante_porta post destra guida", -DX * 240, 0.45, 1.0], ["tirante_porta post sinistra attacco", Vector3(0, -75, 208), 0.35, 1.0], ["tirante_porta post sinistra braccio", Vector3(0, -75, 208), 0.35, 1.0], ["tirante_porta post sinistra guida", DX * 240, 0.45, 1.0]],
+	"guarnizioni_porta_tolte": [["guarnizione_porta_ant destra", DX * 320, 0.0, 1.0], ["guarnizione_porta_ant sinistra", -DX * 320, 0.0, 1.0], ["guarnizione_porta_post destra", DX * 320, 0.0, 1.0], ["guarnizione_porta_post sinistra", -DX * 320, 0.0, 1.0]],
+	"scontrini_tolti": [["vite_scontrino ant", "vite", 0.0, 0.4], ["vite_scontrino post", "vite", 0.0, 0.4], ["scontrino_porta ", -DIETRO * 140, 0.4, 1.0]],
 	"specchi_tolti": [["specchio_est destra", DX * 260, 0.0, 1.0], ["specchio_est sinistra", -DX * 260, 0.0, 1.0]],
 	"porte_tolte": [["vite_cerniera_porta porta", "vite", 0.0, 0.35], ["porta_ant destra", DX * 520, 0.35, 1.0], ["porta_ant sinistra", -DX * 520, 0.35, 1.0], ["porta_post destra", DX * 520, 0.35, 1.0], ["porta_post sinistra", -DX * 520, 0.35, 1.0],
 		["vetro_porta_ant destra", DX * 520, 0.35, 1.0], ["vetro_porta_ant sinistra", -DX * 520, 0.35, 1.0], ["vetro_porta_post destra", DX * 520, 0.35, 1.0], ["vetro_porta_post sinistra", -DX * 520, 0.35, 1.0],
@@ -67,16 +70,22 @@ const PASSI := [
 	["Sfila i vetri", "vetri_tolti", 1.0, "Il raschiavetro di fuori, poi si libera il vetro dal corsoio e si sfila in alto, inclinandolo. Il manuale lo fa PRIMA di togliere l'alzacristallo. Guanti: i bordi tagliano."],
 	["Togli gli alzacristalli", "alzacristalli_tolti", 1.0, "Spina N60 a sinistra, N61 a destra. Due dadi alla guida e due al motorino, poi tutto il meccanismo esce dal foro della porta. Non azionarlo fuori dall'auto: il cavetto si accavalla."],
 	["Togli le serrature", "serrature_tolte", 1.0, "Sgancia l'asta della maniglia e quella del cilindretto, stacca la spina: N50 e N51 davanti, N55 e N56 dietro. Tre viti sul bordo della porta. Esce dal foro grande col suo cavo."],
+	["Togli i cilindretti", "cilindretti_tolti", 1.0, "Solo davanti. Chiave INFILATA, altrimenti cadono le lamelle. Da dentro la porta togli la molletta, poi gira la chiave e il cilindretto viene fuori."],
+	["Togli i tiranti", "tiranti_tolti", 1.0, "Reggi la porta: adesso niente la ferma e il parafango è vicino. Due M6 sul bordo della porta, una M8 sul montante. Il tirante rientra nella porta ed esce dal foro dell'altoparlante."],
 	["Togli gli specchi", "specchi_tolti", 1.0, "Da dentro, sotto il triangolino di plastica. Reggili da fuori mentre sviti."],
 	["Togli le porte", "porte_tolte", 1.0, "Batteria staccata e dieci minuti di attesa. In DUE: una vite per cerniera, poi si solleva. Attento ai fili."],
+	["Sfila le guarnizioni", "guarnizioni_porta_tolte", 1.0, "Prima la soglia di plastica, nella vista 'Interni'. Poi si tira via a mano, dal basso. Guarda il bordo di lamiera sotto: se è storto la gomma nuova non tiene."],
 	["Togli gli scontrini", "scontrini_tolti", 1.0, "Prima segna il contorno. Due M8. Sotto possono esserci spessori: contali, vanno rimessi."],
 	["Togli le cerniere", "cerniere_tolte", 1.0, "Due M8 per cerniera. Prima segna il contorno col pennarello: è la registrazione della porta."],
 	["Togli il paraurti dietro", "paraurti_tolto", 1.0, "Tre viti per lato: sotto, di lato, sopra. Quella di lato si prende dal vano ruota."],
 	["Rimetti il paraurti dietro", "paraurti_tolto", 0.0, "Tutte a mano, controlla la luce coi fanali, poi stringi. Il manuale non dà la coppia: poca."],
 	["Rimetti le cerniere", "cerniere_tolte", 0.0, "Sui segni. M8 a 32 Nm sulla scocca, dal manuale Fiat."],
 	["Rimetti gli scontrini", "scontrini_tolti", 0.0, "Viti accostate, sui segni. Si registra a porta montata: chiudi piano, guarda se entra dritto, poi 24 Nm, dal manuale Fiat."],
+	["Infila le guarnizioni", "guarnizioni_porta_tolte", 0.0, "Dall'angolo in ALTO: il segno sulla gomma va al centro dell'angolo. Poi a colpi di mano tutto intorno, senza tirarla. Per ultima la soglia."],
 	["Rimetti le porte", "porte_tolte", 0.0, "In due. Chiudi piano e guarda la luce tutto intorno prima di stringere. Si regola qui, mai piegando la porta."],
 	["Rimetti gli specchi", "specchi_tolti", 0.0, "Guarnizione al suo posto, altrimenti fischia."],
+	["Rimetti i tiranti", "tiranti_tolti", 0.0, "Un velo di grasso sul braccio. M8 al montante 25 Nm, M6 alla porta 12 Nm, dal manuale Fiat. Prova: a metà la porta deve restare ferma."],
+	["Rimetti i cilindretti", "cilindretti_tolti", 0.0, "Chiave dentro, in sede, molletta. Aggancia l'asta alla serratura e prova la chiave a porta APERTA, nei due versi."],
 	["Rimetti le serrature", "serrature_tolte", 0.0, "Asta e cavo agganciati, spina a fondo. Prova a porta APERTA: chiudi la forchetta con un cacciavite, tira le due maniglie. Se chiudi la porta con la forchetta girata resti fuori."],
 	["Rimetti gli alzacristalli", "alzacristalli_tolti", 0.0, "I quattro dadi solo accostati: si stringono dopo aver fatto salire e scendere il vetro, così la guida si allinea."],
 	["Infila i vetri", "vetri_tolti", 0.0, "Dall'alto, nelle guide di gomma, fino al corsoio. Prova la corsa intera prima di chiudere."],
@@ -101,6 +110,7 @@ const FIANCO := [Vector3(-0.5, -0.3, 1.2), 3.6, Vector2(0.45, 0.22)]
 const RETRO := [Vector3(-0.6, -0.68, 2.5), 3.6, Vector2(-0.95, 0.28)]
 const SGUARDI := {
 	"dentro": [Vector3(-0.5, 0.2, 1.0), 2.6, Vector2(0.75, 0.2)], "vetri_tolti": [Vector3(-0.6, -0.4, 1.2), 4.2, Vector2(0.4, 0.4)], "alzacristalli_tolti": [Vector3(-0.6, -0.4, 1.2), 4.0, Vector2(0.4, 0.35)], "serrature_tolte": [Vector3(-0.5, -0.4, 1.2), 4.0, Vector2(0.4, 0.3)],
+	"cilindretti_tolti": [Vector3(-0.72, 0.12, 1.15), 1.5, Vector2(0.75, 0.2)], "tiranti_tolti": [Vector3(-0.3, 0.05, 0.55), 1.3, Vector2(-0.35, 0.3)], "guarnizioni_porta_tolte": [Vector3(-0.6, -0.1, 1.2), 3.8, Vector2(0.6, 0.25)],
 	"scontrini_tolti": [Vector3(-0.37, -0.05, 1.3), 0.9, Vector2(0.55, 0.25)],
 	"porte_aperte": [Vector3(-0.5, -0.68, 1.2), 4.8, Vector2(1.9, 0.5)], "vetri_giu": [Vector3(-0.5, 0.2, 1.0), 2.6, Vector2(0.75, 0.2)],
 	"portellone_aperto": RETRO, "sportello_aperto": [Vector3(-0.62, 0.05, 2.1), 1.4, Vector2(0.35, 0.2)],
@@ -164,14 +174,14 @@ static func porta_di(nome: String) -> Array:
 	var lato := "sinistra" if "sinistr" in nome else "destra"
 	if nome.begins_with("vite_cerniera_porta scocca") or (nome.begins_with("cerniera_porta") and nome.ends_with("fissa")):
 		return []
-	if nome.begins_with("scontrino_porta") or nome.begins_with("vite_scontrino") or (nome.begins_with("cablaggio_porta") and nome.ends_with("innesto")):
+	if nome.begins_with("scontrino_porta") or nome.begins_with("vite_scontrino") or nome.begins_with("guarnizione_porta") or (nome.begins_with("tirante_porta") and not nome.ends_with("guida")) or (nome.begins_with("cablaggio_porta") and nome.ends_with("innesto")):
 		return []
-	if nome.begins_with("specchio_est"):
+	if nome.begins_with("specchio_est") or nome.begins_with("cilindretto_porta"):
 		return ["ant", lato]
 	if nome.begins_with("manovella_vetro"):
 		return ["post", lato]
 	for p in ["ant", "post"]:
-		for inizio in ["porta_%s", "vetro_porta_%s", "pannello_porta_%s", "maniglia_porta %s", "cerniera_porta %s", "vite_cerniera_porta porta %s", "serratura_porta %s", "vite_serratura_porta %s", "maniglia_interna %s", "alzacristallo_%s", "dado_alzacristallo %s", "cablaggio_porta_%s"]:
+		for inizio in ["porta_%s", "tirante_porta %s", "vite_portellone tirante %s", "vetro_porta_%s", "pannello_porta_%s", "maniglia_porta %s", "cerniera_porta %s", "vite_cerniera_porta porta %s", "serratura_porta %s", "vite_serratura_porta %s", "maniglia_interna %s", "alzacristallo_%s", "dado_alzacristallo %s", "cablaggio_porta_%s"]:
 			if nome.begins_with(inizio % p):
 				return [p, lato]
 	return []
@@ -183,7 +193,23 @@ func giro_forchetta(quale: String) -> float:
 	return minf(moti.giro_forchetta, rad_to_deg(atan2(via, moti.barra[0] - moti.perno_forchetta[0])))
 
 
+## Il braccio gira sul perno del montante e punta sempre alla bocca nella porta.
+func moto_tirante(nome: String) -> Transform3D:
+	var sinistra := "sinistra" in nome
+	var dz: Vector3 = DIETRO * (float(moti.tirante.dz) if " post " in nome else 0.0)
+	var p: Vector3 = _v(moti.tirante.perno) + dz
+	var b: Vector3 = _v(moti.tirante.bocca) + dz
+	if sinistra:
+		p.y = 2.0 * moti.mezzeria - p.y
+		b.y = 2.0 * moti.mezzeria - b.y
+	var v: Vector3 = moto(nome.replace("braccio", "guida")) * b - p
+	var g := Basis(Vector3.RIGHT, -atan2(v.y, v.z))
+	return Transform3D(g, p - g * p)
+
+
 func moto(nome: String) -> Transform3D:
+	if nome.begins_with("tirante_porta") and nome.ends_with("braccio"):
+		return moto_tirante(nome)
 	var p := porta_di(nome)
 	if p:
 		var sinistra: bool = p[1] == "sinistra"

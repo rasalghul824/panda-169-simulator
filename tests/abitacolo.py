@@ -42,12 +42,12 @@ def sede(v):
 def porta_di(nome):
     """"ant destra", "post sinistra"... oppure None: a quale porta e' attaccato un pezzo."""
     lato = "sinistr" if "sinistr" in nome else "destr"
-    if nome.startswith("vite_cerniera_porta scocca") or (nome.startswith("cerniera_porta") and nome.endswith("fissa")) or nome.startswith(("scontrino_porta", "vite_scontrino")) or (nome.startswith("cablaggio_porta") and nome.endswith("innesto")):
+    if nome.startswith("vite_cerniera_porta scocca") or (nome.startswith("cerniera_porta") and nome.endswith("fissa")) or nome.startswith(("scontrino_porta", "vite_scontrino", "guarnizione_porta")) or (nome.startswith("tirante_porta") and not nome.endswith("guida")) or (nome.startswith("cablaggio_porta") and nome.endswith("innesto")):
         return None
-    if nome.startswith("specchio_est"):
+    if nome.startswith(("specchio_est", "cilindretto_porta")):
         return "ant", lato
     for p in ("ant", "post"):
-        if nome.startswith((f"porta_{p}", f"vetro_porta_{p}", f"pannello_porta_{p}", f"maniglia_porta {p}", f"cerniera_porta {p}", f"vite_cerniera_porta porta {p}", f"serratura_porta {p}", f"vite_serratura_porta {p}", f"maniglia_interna {p}", f"alzacristallo_{p}", f"dado_alzacristallo {p}", f"cablaggio_porta_{p}")):
+        if nome.startswith((f"porta_{p}", f"tirante_porta {p}", f"vite_portellone tirante {p}", f"vetro_porta_{p}", f"pannello_porta_{p}", f"maniglia_porta {p}", f"cerniera_porta {p}", f"vite_cerniera_porta porta {p}", f"serratura_porta {p}", f"vite_serratura_porta {p}", f"maniglia_interna {p}", f"alzacristallo_{p}", f"dado_alzacristallo {p}", f"cablaggio_porta_{p}")):
             return p, lato
     if nome.startswith("manovella_vetro"):
         return "post", lato
@@ -63,6 +63,15 @@ def giro_forchetta(quale, porta):
 
 COL_PORTELLONE = ("portellone", "lunotto", "serratura_portellone", "vite_serratura_portellone", "motorino_tergilunotto", "vite_tergilunotto", "braccio_tergilunotto", "dado_tergilunotto", "cablaggio_portellone", "perno_molla_gas portellone",
                   "pannello_portellone", "vite_pannello_portellone", "bottone_portellone", "maniglia_portellone", "vite_maniglia_portellone", "targa_post", "luce_targa", "lampada_c5w destra", "lampada_c5w sinistra", "terzo_stop", "vite_terzo_stop", "lampada_w5w vetro", "dado_portellone")
+
+
+def moto_tirante(nome, porte):
+    """Il braccio gira sul perno del montante e punta sempre alla bocca nella porta."""
+    t, s = MP["tirante"], -1 if "sinistr" in nome else 1
+    dz = t["dz"] if " post " in nome else 0.0
+    p, b = (np.array([c[0], 2 * MP["mezzeria"] - c[1] if s < 0 else c[1], c[2] + dz]) for c in (t["perno"], t["bocca"]))
+    v = (moto(nome.replace("braccio", "guida"), porte=porte) @ [*b, 1])[:3] - p
+    return gira(np.arctan2(v[1], v[2]) * -1, [1, 0, 0], p)
 
 
 def giro_portellone(quanto):
@@ -116,6 +125,8 @@ def spazzolata(nome, quanto):
 
 def moto(nome, porte=0.0, portellone=0.0, vetri=0.0, sedili=0.0, ribaltato=0.0, tergilunotto=0.0):
     """Matrice dalla sede alla posizione. porte, portellone e tergilunotto 0-1; vetri 0-1; sedili da -1 (avanti) a 1 (indietro)."""
+    if nome.startswith("tirante_porta") and nome.endswith("braccio"):
+        return moto_tirante(nome, porte)
     p = porta_di(nome)
     if p:
         s = -1 if p[1] == "sinistr" else 1

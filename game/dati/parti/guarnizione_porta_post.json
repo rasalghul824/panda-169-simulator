@@ -1,0 +1,68 @@
+{
+  "id": "guarnizione_porta_post",
+  "nome": "Guarnizione della porta posteriore",
+  "gruppo": "porte",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "lato": "destro; il sinistro e' lo specchio",
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "gomma",
+    "densita_kg_m3": 600
+  },
+  "quote": {
+    "larghezza": {
+      "valore": 11.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Bulbo, sezione semplificata. Da misurare."
+    },
+    "altezza": {
+      "valore": 4.4,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Schiacciata tra porta e scocca. Da misurare."
+    }
+  },
+  "varianti": {
+    "buona": {
+      "etichetta": "Buona",
+      "modello": "res://modelli/guarnizione_porta_post_buona.glb"
+    },
+    "tagliata": {
+      "etichetta": "Tagliata",
+      "modello": "res://modelli/guarnizione_porta_post_tagliata.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Passaci il dito tutto intorno, poi chiudi un foglio di carta nella porta e tira.",
+    "azione": "Ispeziona",
+    "buona": {
+      "esito": 0,
+      "testo": "Un anello solo, a incastro sul bordo della scocca. Rimontandola si comincia dall'angolo in alto: il segno sulla gomma va al centro dell'angolo"
+    },
+    "tagliata": {
+      "esito": 2,
+      "testo": "Tagliata in basso, dove si sale: entra acqua sul tappeto e fischia in velocità. Si cambia intera, senza tirarla"
+    }
+  },
+  "mostra": [
+    [
+      "Larghezza",
+      "larghezza"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "smontaggio": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753089"
+  }
+}

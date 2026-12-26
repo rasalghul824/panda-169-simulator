@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
-from cellula import A, DX, FISSO, Fianco, GIOCO, IND, M, PORTE, Point, SPORTELLO, SU, AV, SX, TINTA, Vector, asta, box, cima_fianco, contorno_fiancata, dado_saldato, dietro_tetto, filettato, finito, fondi, genera, guscio, lin, math, meno, mezzo_portellone, pelle, quote, scatola, scatolato, tetto, unary_union, z_portellone  # noqa: E402
+from cellula import battuta_porte, A, DX, FISSO, Fianco, GIOCO, IND, M, PORTE, Point, SPORTELLO, SU, AV, SX, TINTA, Vector, asta, box, cima_fianco, contorno_fiancata, dado_saldato, dietro_tetto, filettato, finito, fondi, genera, guscio, lin, math, meno, mezzo_portellone, pelle, quote, scatola, scatolato, tetto, unary_union, z_portellone  # noqa: E402
 from carrozzeria import FACCIA_PORTA, VITI_CERNIERE  # noqa: E402
 from superfici import DZ, MEZZO_TETTO  # noqa: E402
 from interni import SOTTO_VITE, VITE_BASSA, VITI_CINTURA, sulla_cintura  # noqa: E402
@@ -39,7 +39,7 @@ def bordo_tetto(s):
 
 def crea(variante="sana", sinistra=False):
     s = quote(ID)["spessore"]
-    porte = unary_union([p.buffer(3.0) for p in PORTE.values()] + [box(1300, 27.0, 1370, cima_fianco(1334.0) - 33.0)])
+    porte = battuta_porte()
     gradini = [(porte, 56.0), (FISSO.buffer(2.0), 9.0)]
     fori = [p.buffer(-28.0) for p in PORTE.values()] + [FISSO.buffer(-14.0)]
     if not sinistra:
@@ -57,12 +57,20 @@ def crea(variante="sana", sinistra=False):
     f = FACCIA_PORTA + DZ
     ala = quote("cerniera_porta")["spessore"]
     for su in (160.0, 470.0):
-        m = scatola(su - 34, su + 34, 36.0, 73.0, f - 30.0, f - 0.05, 1.0)
-        meno(m, [scatola(su - 32, su + 32, 38.0, 71.0, f - 28.0, f - 2.05, 0.3)])
+        m = scatola(su - 34, su + 34, 36.0, 73.0, f - 25.3, f - 0.05, 1.0)
+        meno(m, [scatola(su - 32, su + 32, 38.0, 71.0, f - 23.3, f - 2.05, 0.3)])
+        gradino = scatola(su - 40, su + 40, 54.0, 90.0, f - 40.0, f - 11.8, 0)       # lascia il posto alla guarnizione della porta davanti
+        meno(gradino, [Fianco.lastra(55.0, 120.0, box(1200, 0, 1450, 900))])
+        meno(m, [gradino])
         meno(o, [scatola(su - 35, su + 35, 20.0, 90.0, f - 0.05, f + 18.0, 0)])       # tasca per ala e viti
         fondi(o, m)
     # Mensola dello scontrino della porta davanti; dietro lo scontrino si appoggia alla parete della fiancata.
-    from porte import DZ_SERRATURA, MENSOLA_SCONTRINO, PASSACAVO, S_SCONTRINO, VITI_SCONTRINO
+    from porte import DZ_SERRATURA, MENSOLA_SCONTRINO, MENSOLA_TIR, PASSACAVO, S_SCONTRINO, VITE_TIR_SCOCCA, VITI_SCONTRINO
+    s0, s1, y0, y1, z0, z1 = MENSOLA_TIR            # tirante della porta dietro
+    m = scatola(s0, s1, y0, y1, z0, z1, 0.8)
+    meno(m, [scatola(s0 + 1.8, s1 - 1.8, y0 + 1.8, y1 - 1.8, z0 + 1.8, z1 - 2.0, 0.2)])
+    meno(o, [scatola(s0, s1, 34.0, 90.0, z1 - 0.05, z1 + 18.0, 0)])
+    fondi(o, m)
     s0, s1, y0, y1, z0, z1 = MENSOLA_SCONTRINO
     m = scatola(s0, s1, y0, y1, z0 + 0.05, z1, 1.0)
     meno(m, [scatola(s0 + 2, s1 - 2, y0 + 2, y1 - 2, z0 + 2.05, z1 - 1.2, 0.3)])
@@ -73,6 +81,7 @@ def crea(variante="sana", sinistra=False):
     viti += [(p + Vector((0, 0, DZ)), IND, "vite_cerniera_porta", ala + 2 * GIOCO + 2.0) for p in VITI_CERNIERE]
     viti += [(sulla_cintura(su, z, SOTTO_VITE), SX, "vite_cintura", SOTTO_VITE - PROF + s) for su, z in VITI_CINTURA]
     viti += [(sulla_cintura(*VITE_BASSA, SOTTO_VITE), SX, "vite_sedile", SOTTO_VITE - PROF + s)]
+    viti += [(VITE_TIR_SCOCCA + Vector((0, 0, DZ)), IND, "vite_scontrino", S_SCONTRINO + 2 * GIOCO + 2.0)]
     from rivestimenti import viti_fiancata
     viti += viti_fiancata()
     # Mensolina del perno della molla a gas.

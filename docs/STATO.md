@@ -255,7 +255,7 @@ Scheda unica: `docs/parti/cellula.md`. 8 quote da verificare, tutte le sagome so
 | Luci targa, terzo stop, targa, lampade C5W e W5W | Fatto: 5 schede. Retronebbia: lampada P21W nel gruppo elettrico |
 | Portellone, lunotto, parabrezza, vetrini, coperchio alla base del vetro | Fatto: 5 schede |
 | Paraurti posteriore, sportello benzina, viti | Fatto: 4 schede |
-| Vista "Porte" | Fatto: auto intera, porte in trasparenza, vetri, serrature, portellone, molle a gas e spazzola si muovono, il portellone si smonta fino alle cerniere; 54 passi |
+| Vista "Porte" | Fatto: auto intera, porte in trasparenza, vetri, serrature, portellone, molle a gas e spazzola si muovono, il portellone si smonta fino alle cerniere; 60 passi |
 
 Schede: `docs/parti/porte.md` e `portellone.md`. 113 quote da verificare. Cerniere, scontrini, paraurti, numero di viti e dadi dal manuale Fiat.
 
@@ -269,6 +269,7 @@ Schede: `docs/parti/porte.md` e `portellone.md`. 113 quote da verificare. Cernie
 | Plafoniera, luce del bagagliaio, tappeto | Fatto: 3 schede. Scheda: `docs/parti/luci_interne.md` |
 | Presa accendisigari P50, mostrina, accendisigari | Fatto: 3 schede, con circuito (E3070) e guasti. Scheda: `docs/parti/accendisigari.md` |
 | Rivestimenti, cinture e fibbie dietro, soglie, alette, maniglie, specchietto, tappeto del bagagliaio | Fatto: 16 schede. Scheda: `docs/parti/rivestimenti.md` |
+| Guarnizioni delle porte, cilindretti, tiranti | Fatto: 4 schede, 3 guasti, vestiti. In `docs/parti/porte.md` |
 | Vista "Interni" | Fatto: 58 passi, si arriva alla pompa della benzina e al pianale |
 
 Scheda unica: `docs/parti/interni.md`. 42 quote da verificare. Coppie dal manuale Fiat.
@@ -278,7 +279,7 @@ Scheda unica: `docs/parti/interni.md`. 42 quote da verificare. Coppie dal manual
 | Componente | Stato |
 |---|---|
 | Presa di diagnosi e tavola "Presa" nello schema | Fatto: 1 scheda, 4 guasti elettrici nuovi |
-| Vista "Diagnosi" | Fatto: 124 guasti su tutta l'auto, 70 prove, strumento con valori ed errori, giro guidato |
+| Vista "Diagnosi" | Fatto: 127 guasti su tutta l'auto, 73 prove, strumento con valori ed errori, giro guidato |
 
 Scheda unica: `docs/parti/diagnosi.md`. Compressione, codici P e posto della presa da confermare.
 
@@ -317,7 +318,7 @@ Codice pinza: Febi, Brembo e quasi tutti i rivenditori danno 77364842 a destra; 
 
 ## Gruppi successivi
 
-Guarnizioni delle porte, cilindretti, tamponi del portellone, airbag, radio. Ogni circuito o pezzo nuovo porta anche i suoi guasti in `game/dati/diagnosi.json`.
+Tamponi del portellone, airbag, radio. Ogni circuito o pezzo nuovo porta anche i suoi guasti in `game/dati/diagnosi.json`.
 
 ## Questioni aperte
 

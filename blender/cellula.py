@@ -39,5 +39,10 @@ def scrivi(nome, voci, moti):
     print(f"creato {nome}.json:", len(righe), "pezzi")
 
 
+def battuta_porte():
+    """Contorno (z, su) dell'incavo della fiancata dove chiudono le due porte, profondo 56 mm."""
+    return unary_union([p.buffer(3.0) for p in PORTE.values()] + [box(1300, 27.0, 1370, cima_fianco(1334.0) - 33.0)])
+
+
 if __name__ == "__main__":
     scrivi("cellula", sedi(), {})
