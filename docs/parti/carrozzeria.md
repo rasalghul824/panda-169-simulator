@@ -94,7 +94,7 @@ Solidi chiusi, pesi entro il 5% (paraurti dentro l'intervallo delle schede), vit
 - Passaruota: quante viti, quanti dadi.
 - Viti del faro: chiave, e in che cosa si avvitano.
 - Asta: a destra o a sinistra, e dove si incerniera.
-- Misure facili: larghezza e lunghezza del cofano, distanza tra centro ruota e punto piu' avanti del paraurti (qui 700), raggio dell'arco (318).
+- Misure facili: larghezza e lunghezza del cofano, distanza tra centro ruota e punto piu' avanti del paraurti (qui 713, dal disegno Fiat), raggio dell'arco (318).
 - **Foto di fronte e di fianco**: servono per rifare le superfici.
 
 ## Non modellati
