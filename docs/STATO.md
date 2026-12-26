@@ -89,7 +89,7 @@ Scheda unica: `docs/parti/sterzo.md`.
 | Gruppo ABS, tubi rigidi, flessibili posteriori | Fatto, 6 quote da verificare |
 | Leva e cavi del freno a mano | Fatto, 8 quote da verificare |
 | Spurgo | Fatto: una ruota alla volta, con bottiglia |
-| Vista "Freni" | Fatto: tutta l'auto, 29 passi |
+| Vista "Freni" | Fatto: tutta l'auto, anche il gruppo ABS, 31 passi |
 
 Scheda unica: `docs/parti/impianto_freni.md`. Freni, sospensioni e sterzo sono completi, salvo i pezzi elencati in Questioni aperte.
 
@@ -175,7 +175,7 @@ Scheda unica: `docs/parti/alimentazione.md`. In tutto 58 quote da verificare.
 | Centraline, presa di diagnosi, quadro, chiave, devioguida, luci, clacson, tergi, lavavetri, interruttori dei vetri, pulsantiera | Fatto: 14 schede |
 | Sensori e interruttori | Fatto: 10 schede, avvitati in fori veri |
 | Nove cablaggi con 81 connettori | Fatto: 9 schede, percorsi calcolati senza contatti |
-| Vista "Elettrico" | Fatto: venti circuiti da seguire, smontaggio, 36 passi |
+| Vista "Elettrico" | Fatto: venti circuiti da seguire, smontaggio anche di cavi, fanali, interruttori e centralina, 52 passi |
 | Vista "Schema" | Fatto: schema calcolato, tester, venti tavole (anche presa di diagnosi, fendinebbia, retronebbia, alzacristalli, serrature, frecce, portellone, tergilunotto, targa e terzo stop, luci interne, accendisigari, airbag, radio), 64 guasti da trovare |
 
 Scheda unica: `docs/parti/elettrico.md`. In tutto 116 quote da verificare. Pompa, valvola dei vapori e interruttore inerziale sono quelli del gruppo Benzina: i cavi arrivano li'.
@@ -205,7 +205,7 @@ Scheda unica: `docs/parti/scocca.md`. In tutto 27 quote da verificare, e tutte l
 | Viti dei fari | Fatto: tre M6 per lato, dal disegno Fiat |
 | Fendinebbia con cornice, portatarga e targa | Fatto: 4 schede; cavi e circuito nel gruppo elettrico |
 | Viti M6, M8, T30, autofilettanti | Fatto: 4 schede |
-| Vista "Carrozz." | Fatto: serratura, sicura e asta funzionano; 24 passi |
+| Vista "Carrozz." | Fatto: serratura, sicura e asta funzionano; 26 passi |
 
 Scheda unica: `docs/parti/carrozzeria.md`. In tutto 57 quote da verificare. Numero e posto delle viti dai disegni Fiat, pesi dai cataloghi, superfici ipotizzate.
 
@@ -268,7 +268,7 @@ Scheda unica: `docs/parti/cellula.md`. 8 quote da verificare, tutte le sagome so
 | Luci targa, terzo stop, targa, lampade C5W e W5W | Fatto: 5 schede. Retronebbia: lampada P21W nel gruppo elettrico |
 | Portellone, lunotto, parabrezza, vetrini, coperchio alla base del vetro | Fatto: 5 schede |
 | Paraurti posteriore, sportello benzina, viti | Fatto: 4 schede |
-| Vista "Porte" | Fatto: auto intera, porte in trasparenza, vetri, serrature, portellone, molle a gas e spazzola si muovono, il portellone si smonta fino alle cerniere; 66 passi |
+| Vista "Porte" | Fatto: auto intera, porte in trasparenza, vetri, serrature, portellone, molle a gas e spazzola si muovono, il portellone si smonta fino alle cerniere; 68 passi |
 
 Schede: `docs/parti/porte.md` e `portellone.md`. 113 quote da verificare. Cerniere, scontrini, paraurti, numero di viti e dadi dal manuale Fiat.
 

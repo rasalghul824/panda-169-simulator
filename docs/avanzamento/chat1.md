@@ -11,6 +11,7 @@
 | 7. Airbag | Fatto: 8 schede, tavola 19 nello schema, 5 guasti, vestiti. `docs/parti/airbag.md` |
 | 8. Radio e altoparlanti | Fatto: 6 schede (anche antenna), tavola 20 nello schema, 5 guasti, vestiti. `docs/parti/radio.md` |
 | 9. Tergicristallo e lavavetri davanti | Fatto: 11 schede, vista nuova, 6 guasti, 3 prove, vestiti. `docs/parti/tergi.md` |
+| 10. Passi per i pezzi che nessuna vista toglieva | Fatto: 12 passi e i loro contrari in Elettrico, Freni, Porte, Aria e Carrozzeria. Resta a tempo solo cio' che e' saldato |
 
 ## Per tutte
 

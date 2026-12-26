@@ -26,7 +26,7 @@ const USCITA := [[Vector3(-160, 0, 0), 0.0, 0.4], [Vector3(0, 0, 420), 0.4, 1.0]
 const MOSSE := {
 	"coperchio_tolto": [["gancio_filtro", Vector3(0, 0, -40), 0.0, 0.4], ["coperchio_filtro", DIETRO * 8, 0.4, 0.55], ["coperchio_filtro", SU * 220, 0.55, 1.0]],
 	"filtro_tolto": [["filtro_aria", SU * 220, 0.0, 1.0]],
-	"tubi_aria_tolti": [["tubo_vapori_olio", DX * 26 + SU * 26, 0.0, 0.4], ["tubo_vapori_olio", SU * 170, 0.4, 1.0], ["manicotto_aria", SU * 190, 0.2, 1.0]],
+	"tubi_aria_tolti": [["tubo_vapori_olio", DX * 26 + SU * 26, 0.0, 0.4], ["tubo_vapori_olio", SU * 170, 0.4, 1.0], ["manicotto_aria", SU * 190, 0.2, 1.0], ["vite_filtro_aria presa", "vite", 0.2, 0.5], ["presa_aria", SU * 170, 0.5, 1.0]],
 	"scatola_tolta": [["vite_filtro_aria scatola", "vite", 0.0, 0.4], ["scatola_filtro", SU * 230, 0.4, 1.0], ["guarnizione_farfalla", SU * 120, 0.6, 1.0]],
 	"manicotti_tolti": [["fascetta", SU * 120, 0.0, 0.5], ["manicotto_riscaldamento", SU * 200, 0.4, 1.0], ["manicotto_ritorno", SU * 220, 0.4, 1.0]],
 	"comandi_tolti": [["comandi_riscaldatore", DIETRO * 260, 0.0, 1.0], ["cavi_riscaldatore", DIETRO * 260, 0.0, 1.0]],
@@ -49,7 +49,7 @@ const PASSI := [
 	["Richiudi", "spaccato", 0.0, "Ora si smonta. Prima il filtro: dieci minuti, senza attrezzi speciali. Motore spento e freddo."],
 	["Togli il coperchio", "coperchio_tolto", 1.0, "Apri i due ganci davanti. Spingi il coperchio INDIETRO un dito, poi alzalo: tirando dritto in su si rompono le linguette."],
 	["Togli il filtro", "filtro_tolto", 1.0, "Guarda com'era messo. Ora la farfalla è scoperta: coprila con un panno pulito, una vite caduta lì dentro rovina il motore. Aspira foglie e polvere dalla scatola."],
-	["Stacca i tubi", "tubi_aria_tolti", 1.0, "Il manicotto dell'aria fredda davanti, il tubo dei vapori d'olio a destra. Per cambiare il filtro NON serve: solo se togli la scatola."],
+	["Stacca i tubi", "tubi_aria_tolti", 1.0, "Il manicotto dell'aria fredda, la sua presa davanti, il tubo dei vapori d'olio a destra. Per cambiare il filtro NON serve: solo se togli la scatola."],
 	["Togli la scatola", "scatola_tolta", 1.0, "Due viti dietro, poi si sfila dalla farfalla verso l'alto. Guarda se l'anello di gomma è rimasto attaccato. Così arrivi a candele, bobina e farfalla."],
 	["Stacca i manicotti", "manicotti_tolti", 1.0, "PERICOLO: solo a motore FREDDO, impianto scolato (vista 'Raffredd.'). Le fascette a orecchio si tagliano. Gomma incollata: tagliala per il lungo, non fare leva sui tubi di plastica."],
 	["Togli i comandi", "comandi_tolti", 1.0, "PERICOLO AIRBAG: chiave tolta, batteria staccata, poi 10 minuti di attesa. Il manuale smonta volante, airbag, plancia e la sua traversa: vista 'Plancia'. Lavoro da fare con chi l'ha già fatto."],
@@ -66,7 +66,7 @@ const PASSI := [
 	["Rimetti i comandi", "comandi_tolti", 0.0, "Aggancia fune e guaina, poi prova: ogni manopola deve portare lo sportello a fondo corsa dai due lati. Batteria per ultima, e nessuno seduto davanti."],
 	["Rimetti i manicotti", "manicotti_tolti", 0.0, "Fascette nuove, dietro il bordino. Riempi piano, manopola sul caldo, e apri la vite di spurgo rossa vicino alla paratia: chiudila quando esce liquido senza bolle."],
 	["Rimetti la scatola filtro", "scatola_tolta", 0.0, "Togli il panno! Anello di gomma pulito, bocca dentro l'anello, poi le due viti a mano. Poca coppia: è plastica."],
-	["Attacca i tubi", "tubi_aria_tolti", 0.0, "Soffietto a fondo sulla presa davanti. Il tubo dei vapori: se dentro c'è morchia, puliscilo o cambialo."],
+	["Attacca i tubi", "tubi_aria_tolti", 0.0, "Prima la presa davanti, poi il soffietto ben a fondo. Il tubo dei vapori: se dentro c'è morchia, puliscilo o cambialo."],
 	["Metti il filtro nuovo", "filtro_tolto", 0.0, "282 x 123 x 48: confrontalo col vecchio. Bordo in sede tutto attorno, pieghe in giù. Passa un dito sul giro."],
 	["Chiudi il coperchio", "coperchio_tolto", 0.0, "Prima le linguette dietro, poi giù davanti e i due ganci. Accendi: minimo regolare e nessun fischio. Un fischio è aria che passa di lato."],
 ]
