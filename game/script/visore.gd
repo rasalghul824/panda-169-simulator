@@ -587,11 +587,11 @@ const PASSI := [
 	["Rimetti il montante", "montante_tolto", 0.0, "Lega la semiasse, non deve pendere. Controlla le cuffie, pulisci lo scanalato e infila prima quello, poi il perno della sfera."],
 	["Stringi la sfera", "bullone_sfera_tolto", 0.0, "Perno a fondo nel morsetto, bullone nuovo: 32 Nm, da confermare sul manuale."],
 	["Imbocca il dado da 32", "dado_semiasse_tolto", 0.0, "Dado nuovo, accostato: la coppia vera si dà con la ruota a terra."],
-	["Attacca la testina", "testina_tolta", 0.0, "Coni puliti e senza grasso. Dado nuovo: 40 Nm, da confermare."],
+	["Attacca la testina", "testina_tolta", 0.0, "Coni puliti e senza grasso. Dado nuovo: 40 Nm, dal manuale Fiat."],
 	["Rimonta la gamba", "ammortizzatore_tolto", 0.0, "La gamba è al banco: per cambiare molla o ammortizzatore vai in 'Al banco'. Si cambiano in coppia, destra e sinistra."],
 	["Avvita il dado in alto", "dado_duomo_tolto", 0.0, "Scodellino e dado da 19, solo appuntato: 45 Nm quando l'auto è a terra, da confermare sul manuale."],
-	["Avvita il montante", "bulloni_montante_tolti", 0.0, "Infila i bulloni a mano, poi dinamometrica: 75 Nm, da confermare. Alla fine controlla la convergenza."],
-	["Attacca la bielletta", "bielletta_tolta", 0.0, "Dado da 16 e perno fermo con l'esagono: 23 Nm, da confermare."],
+	["Avvita il montante", "bulloni_montante_tolti", 0.0, "Infila i bulloni a mano, poi dinamometrica: 75 Nm, dal manuale Fiat. Alla fine controlla la convergenza."],
+	["Attacca la bielletta", "bielletta_tolta", 0.0, "Dado da 16 e perno fermo con l'esagono: 50 Nm, dal manuale Fiat."],
 	["Rimonta il sensore", "sensore_tolto", 0.0, "Sede e punta pulite, poca coppia: 4 o 7 Nm secondo la guida. Cavo nel fermaglio, lontano dalla gomma."],
 	["Rimonta il disco", "disco_tolto", 0.0, "Mozzo scoperto. Spazzola la faccia: con la ruggine il disco appoggia storto e il pedale vibra."],
 	["Avvita il disco", "viti_disco_tolte", 0.0, "Poca coppia: le fonti danno da 8 a 12 Nm, da confermare sul manuale."],
@@ -605,7 +605,7 @@ const PASSI := [
 	["Monta la ruota", "ruota_tolta", 0.0, "Freno completo. Infila il cerchio sulla spina: i fori si allineano da soli."],
 	["Avvita i bulloni", "bulloni_tolti", 0.0, "Primo bullone vicino alla valvola, filetti senza grasso. Accostali in croce."],
 	["Abbassa l'auto", "a_terra", 1.0, "Via i cavalletti, piano. Lo stelo rientra di circa 4 cm e la cuffia si chiude: il peso ora è sulla molla."],
-	["Stringi il dado da 32", "dado_semiasse_allentato", 0.0, "Ora che la ruota è ferma: dado da 32 a 185 Nm e ribadisci il collare, bulloni ruota a 98 Nm in croce. Tutte da confermare. Poi convergenza."],
+	["Stringi il dado da 32", "dado_semiasse_allentato", 0.0, "Ora che la ruota è ferma: dado da 32 a 240 Nm e ribadisci il collare, bulloni ruota a 86 Nm in croce (98 coi cerchi in lega). Dal manuale Fiat. Poi convergenza."],
 ]
 
 ## Smontaggio della gamba al banco.
@@ -647,12 +647,12 @@ const PASSI_POSTERIORE := [
 	["Rimetti i fermi", "fermi_tolti", 0.0, "Perno da dietro, molla e piattello: premi, gira di un quarto e controlla che sia agganciato."],
 	["Rimetti la molla bassa", "molla_bassa_tolta", 0.0, "Tutte e due le ganasce devono poggiare in basso sul fermo."],
 	["Infila il mozzo", "mozzo_tolto", 0.0, "Fuso pulito. Spingi sull'anello interno, mai a martellate sulla flangia."],
-	["Stringi il dado da 32", "dado_tolto", 0.0, "Dado nuovo: 280 Nm, da confermare sul manuale. Poi si ribadisce il collare nella cava del fuso."],
+	["Stringi il dado da 32", "dado_tolto", 0.0, "Dado nuovo: 280 Nm, dal manuale Fiat. Poi si ribadisce il collare nella cava del fuso."],
 	["Metti il coperchietto", "coperchietto_tolto", 0.0, "Bordo dritto e tutto a contatto: tiene fuori l'acqua."],
 	["Infila il tamburo", "tamburo_tolto", 0.0, "Sgrassato con pulitore freni. Allunga il puntone finché striscia appena, poi torna un poco indietro."],
 	["Avvita il tamburo", "viti_tamburo_tolte", 0.0, "Poca coppia: circa 10 Nm, da confermare."],
 	["Monta la ruota", "ruota_tolta", 0.0, "Il cerchio va sulla spina, come davanti."],
-	["Avvita i bulloni", "bulloni_tolti", 0.0, "Accostali in croce. A terra 98 Nm, da confermare."],
+	["Avvita i bulloni", "bulloni_tolti", 0.0, "Accostali in croce. A terra 86 Nm coi cerchi in acciaio, 98 con quelli in lega."],
 	["Tira il freno a mano", "freno_a_mano_rilasciato", 0.0, "Prima premi il pedale più volte, piano: centra le ganasce. Poi conta gli scatti e prova da fermo, a 5 km/h, prima della strada."],
 ]
 
@@ -677,11 +677,11 @@ const PASSI_ASSALE := [
 	["Rimetti la molla", "molla_tolta", 0.0, "Prima gratta la ruggine dal piatto. La molla va girata come prima, bene in sede sotto e sopra."],
 	["Alza l'assale", "assale_abbassato", 0.0, "Piano, guardando la molla: deve restare dritta. Mani lontane dalle spire."],
 	["Metti l'ammortizzatore", "ammortizzatore_tolto", 0.0, "Prima muovilo a mano 3-5 volte per togliere l'aria. Il corpo va in basso."],
-	["Infila il bullone basso", "bullone_basso_tolto", 0.0, "Solo accostato, con dado nuovo: 70 Nm quando l'assale è all'altezza di marcia. Da confermare."],
-	["Avvita in alto", "vite_alta_tolta", 0.0, "Imboccala a mano. Poi alza l'assale di 10-15 cm col cric e stringi i due fissaggi: 70 Nm, da confermare."],
+	["Infila il bullone basso", "bullone_basso_tolto", 0.0, "Solo accostato, con dado nuovo: 65 Nm quando l'assale è all'altezza di marcia, dal manuale Fiat."],
+	["Avvita in alto", "vite_alta_tolta", 0.0, "Imboccala a mano. Poi alza l'assale di 10-15 cm col cric e stringi i due fissaggi: 70 Nm qui, 65 in basso."],
 	["Monta la ruota", "ruota_tolta", 0.0, "Il cerchio va sulla spina."],
 	["Avvita i bulloni", "bulloni_tolti", 0.0, "Accostali in croce."],
-	["Abbassa l'auto", "a_terra", 1.0, "A terra: bulloni ruota 98 Nm, poi i bulloni delle boccole. Tutte da confermare. Dopo aver tolto l'assale: spurgo dei freni e controllo dell'assetto."],
+	["Abbassa l'auto", "a_terra", 1.0, "A terra: bulloni ruota 86 Nm, poi i bulloni delle boccole, 115 Nm. Dopo aver tolto l'assale: spurgo dei freni e controllo dell'assetto."],
 ]
 
 ## Viste con piu' pezzi: hanno i passi e si vedono da tutti e due i lati.

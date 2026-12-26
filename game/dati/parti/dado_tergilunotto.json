@@ -62,12 +62,13 @@
       "chiave"
     ]
   ],
-  "serraggi": {},
+  "serraggi": {"braccio": {"valore": 16, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: M8, 1,6 daNm."}},
   "montaggio": {
     "origine": "faccia d'appoggio",
     "asse_godot": "dado verso -Y"
   },
   "fonti": {
-    "spazzola": "https://www.btricambi.it/spazzola-tergi-lunotto-posteriore-per-fiat-panda-169-dal-2003-con-braccio/"
+    "spazzola": "https://www.btricambi.it/spazzola-tergi-lunotto-posteriore-per-fiat-panda-169-dal-2003-con-braccio/",
+    "coppie_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2745918"
   }
 }

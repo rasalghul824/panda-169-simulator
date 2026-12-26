@@ -26,7 +26,7 @@
   },
   "mostra": [["Lunghezza", "lunghezza"], ["Filetto", "diametro_filetto"], ["Chiave", "chiave"], ["Spina", "diametro_spina"]],
   "serraggi": {
-    "vite_disco": {"valore": 12, "unita": "Nm", "stato": "da_confermare", "fonte": "manuale_forum", "nota": "12 Nm per M8 in un manuale citato in un forum; 9 Nm nella guida Autodoc attuale, 8 nel vecchio PDF."}
+    "vite_disco": {"valore": 12, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: M8, 1,2 daNm."}
   },
   "montaggio": {"origine": "appoggio dell'esagono sul disco", "smontare_prima": ["ruota_ant"]},
   "fonti": {
@@ -34,6 +34,7 @@
     "mopar": "https://www.auto-doc.it/pezzi-di-ricambio/bullone-disco-freno-15098/fiat/panda/panda-169",
     "vite_foto": "https://spareto.com/oe/7734791",
     "manuale_forum": "https://www.fiatforum.com/panda/418441-brake-caliper-bracket-bolts-tightening.html",
-    "guida_dischi": "https://club.autodoc.co.uk/manuals/how-to-change-front-brake-discs-on-fiat-panda-169-replacement-guide-10108"
+    "guida_dischi": "https://club.autodoc.co.uk/manuals/how-to-change-front-brake-discs-on-fiat-panda-169-replacement-guide-10108",
+    "coppie_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2745904"
   }
 }

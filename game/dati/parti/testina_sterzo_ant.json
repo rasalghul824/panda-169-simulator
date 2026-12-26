@@ -34,7 +34,7 @@
   },
   "mostra": [["Lunghezza", "lunghezza"], ["Filetto perno", "diametro_filetto"], ["Filetto tirante", "diametro_filetto_tirante"]],
   "serraggi": {
-    "testina_sterzo": {"valore": 40, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_cuscinetto"}
+    "testina_sterzo": {"valore": 40, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: dado M10x1,25, 4 daNm."}
   },
   "montaggio": {"origine": "centro della sfera", "basso_godot": "+X", "centro_auto_godot": "-Y", "nota": "Contare i giri quando si svita dal tirante: rimontata uguale, l'auto arriva dritta dal gommista."},
   "fonti": {
@@ -43,6 +43,7 @@
     "pezzidiricambio24": "https://www.pezzidiricambio24.it/ricambios/testine-sterzo/fiat/panda-169",
     "motordoctor": "https://www.motordoctor.it/testine-sterzo/fiat/panda",
     "autodoc": "https://www.auto-doc.it/pezzi-di-ricambio/testina-dello-sterzo-10703/fiat/panda/panda-169",
-    "guida_cuscinetto": "https://club.autodoc.co.uk/manuals/how-to-change-front-wheel-bearing-on-fiat-panda-169-replacement-guide-10248"
+    "guida_cuscinetto": "https://club.autodoc.co.uk/manuals/how-to-change-front-wheel-bearing-on-fiat-panda-169-replacement-guide-10248",
+    "coppie_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2745910"
   }
 }

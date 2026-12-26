@@ -44,7 +44,7 @@ const PASSI := [
 	["Togli la staffa", "staffa_tolta", 1.0, "Lega il catalizzatore al basamento: due viti nel motore, una sul tubo. Va tolta PRIMA dei dadi del collettore, altrimenti resta appeso qui e si crepa."],
 	["Togli il catalizzatore", "catalizzatore_tolto", 1.0, "Solo se serve. Dentro ha una ceramica fragile: non batterlo e non farlo cadere. Contiene metalli preziosi: va consegnato, non buttato. Le sonde sono due: segna le spine, non scambiarle."],
 	["Rimetti il catalizzatore", "catalizzatore_tolto", 0.0, "Guarnizione nuova sulla testata, dadi dal centro verso fuori. La sonda va a mano per i primi giri."],
-	["Rimetti la staffa", "staffa_tolta", 0.0, "Collettore già stretto, poi le tre viti a mano e solo alla fine la chiave: 25 Nm, da confermare. Se la staffa va forzata per arrivare ai fori, il collettore è montato storto."],
+	["Rimetti la staffa", "staffa_tolta", 0.0, "Collettore già stretto, poi le tre viti a mano e solo alla fine la chiave: 25 Nm, dal manuale Fiat. Se la staffa va forzata per arrivare ai fori, il collettore è montato storto."],
 	["Rimetti lo scudo", "scudo_tolto", 0.0, "Bordi verso il basso, attorno al tubo. Tra scudo e pavimento deve restare aria: niente stracci, niente antirombo."],
 	["Metti la guarnizione", "guarnizione_tolta", 0.0, "Nuova e asciutta, appoggiata al labbro del catalizzatore."],
 	["Rimetti il tubo", "tubo_tolto", 0.0, "Sostenuto, coi due labbri che combaciano. Il flessibile deve restare dritto: se nasce storto si strappa presto."],

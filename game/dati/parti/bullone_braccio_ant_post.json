@@ -20,15 +20,16 @@
   "ispezione": {
     "invito": "Guarda filetto e testa.",
     "azione": "Ispeziona",
-    "nuovo": {"esito": 0, "testo": "Come l'anteriore ma più grosso: 120 Nm, da confermare, col braccio in posizione di marcia"}
+    "nuovo": {"esito": 0, "testo": "Come l'anteriore ma più grosso: 120 Nm, dal manuale Fiat, col braccio in posizione di marcia"}
   },
   "mostra": [["Filetto", "diametro_filetto"], ["Lunghezza", "lunghezza"], ["Chiave", "chiave"]],
   "serraggi": {
-    "braccio_telaio": {"valore": 120, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_braccio"}
+    "braccio_telaio": {"valore": 120, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: braccio sulla traversa, M12x1,25, 12 daNm. Col braccio in posizione di marcia."}
   },
   "montaggio": {"origine": "sotto la testa", "asse_godot": "gambo verso -Y"},
   "fonti": {
     "stark": "https://www.autodoc.de/talosa/9683970",
-    "guida_braccio": "https://club.auto-doc.it/manuals/come-cambiare-braccio-inferiore-anteriore-su-fiat-panda-169-guida-alla-sostituzione-10250"
+    "guida_braccio": "https://club.auto-doc.it/manuals/come-cambiare-braccio-inferiore-anteriore-su-fiat-panda-169-guida-alla-sostituzione-10250",
+    "coppie_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2751329"
   }
 }

@@ -7,8 +7,8 @@
   "codici": {"oem": [], "equivalenti": []},
   "materiale": {"nome": "acciaio zincato", "densita_kg_m3": 7850},
   "quote": {
-    "diametro_filetto": {"valore": 22.0, "unita": "mm", "stato": "stimato", "nota": "M22x1,5 come davanti: stessa chiave da 32."},
-    "passo_filetto": {"valore": 1.5, "unita": "mm", "stato": "stimato", "nota": "Come davanti."},
+    "diametro_filetto": {"valore": 22.0, "unita": "mm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Dalla tabella delle coppie del manuale Fiat."},
+    "passo_filetto": {"valore": 1.5, "unita": "mm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Dalla tabella delle coppie del manuale Fiat."},
     "chiave": {"valore": 32.0, "unita": "mm", "stato": "catalogo", "fonte": "guida_cuscinetto"},
     "altezza": {"valore": 17.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
     "altezza_collare": {"valore": 3.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
@@ -20,14 +20,15 @@
   "ispezione": {
     "invito": "Guarda il collare.",
     "azione": "Ispeziona",
-    "nuovo": {"esito": 0, "testo": "Sempre nuovo: 280 Nm, da confermare sul manuale. Il fuso è fisso: non serve bloccare la ruota"}
+    "nuovo": {"esito": 0, "testo": "Sempre nuovo: 280 Nm, dal manuale Fiat. Il fuso è fisso: non serve bloccare la ruota"}
   },
   "mostra": [["Filetto", "diametro_filetto"], ["Chiave", "chiave"]],
   "serraggi": {
-    "dado_mozzo_post": {"valore": 280, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_cuscinetto", "nota": "Chiave 32. Molto piu' stretto dell'anteriore."}
+    "dado_mozzo_post": {"valore": 280, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: M22x1,5, 28 daNm. Chiave 32."}
   },
   "montaggio": {"origine": "asse ruota, faccia del mozzo su cui appoggia il tamburo", "lato_ruota": "+Y", "alto_godot": "-X", "avanti_godot": "-Z"},
   "fonti": {
-    "guida_cuscinetto": "https://club.auto-doc.it/manuals/come-cambiare-cuscinetto-ruota-della-parte-posteriore-su-fiat-panda-169-guida-alla-sostituzione-10130"
+    "guida_cuscinetto": "https://club.auto-doc.it/manuals/come-cambiare-cuscinetto-ruota-della-parte-posteriore-su-fiat-panda-169-guida-alla-sostituzione-10130",
+    "coppie_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2745915"
   }
 }

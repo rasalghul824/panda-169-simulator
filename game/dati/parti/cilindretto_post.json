@@ -16,7 +16,7 @@
     "lunghezza_corpo": {"valore": 56.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
     "apertura_a_riposo": {"valore": 76.0, "unita": "mm", "stato": "stimato", "nota": "Tra le facce dei due pistoncini, a freno rilasciato."},
     "altezza_asse": {"valore": 66.0, "unita": "mm", "stato": "stimato", "nota": "Sopra l'asse ruota."},
-    "diametro_filetto_viti": {"valore": 6.0, "unita": "mm", "stato": "stimato", "nota": "Dalla chiave 10."}
+    "diametro_filetto_viti": {"valore": 6.0, "unita": "mm", "stato": "catalogo", "fonte": "dati_fiat", "nota": "Manuale Fiat: viti M6."}
   },
   "varianti": {
     "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/cilindretto_post_nuovo.glb"},
@@ -30,13 +30,15 @@
   },
   "mostra": [["Pistoncini", "diametro_pistoncini"], ["Interasse viti", "interasse_viti"], ["Attacco tubo", "diametro_filetto_tubo"]],
   "serraggi": {
-    "viti_cilindretto": {"valore": 10, "unita": "Nm", "stato": "da_confermare", "nota": "Valore tipico delle M6, non trovato per quest'auto."}
+    "viti_cilindretto": {"valore": 10, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: M6, 1 daNm."}
   },
   "montaggio": {"origine": "asse ruota, faccia del mozzo su cui appoggia il tamburo", "lato_ruota": "+Y", "alto_godot": "-X", "avanti_godot": "-Z"},
   "fonti": {
     "motordoctor": "https://www.motordoctor.it/cilindretto-freno/fiat/panda",
     "autodoc": "https://www.auto-doc.it/pezzi-di-ricambio/cilindretto-ruota-10128/fiat/panda/panda-169/17628-1-2-169-axb11-169-axb1a",
     "ridex": "https://www.auto-doc.it/pezzi-di-ricambio/cilindretto-ruota-10128/fiat/panda/panda-169/33070-1-2-lpg-169-axb1a",
-    "guida_ganasce": "https://club.auto-doc.it/manuals/come-cambiare-ganasce-freno-della-parte-posteriore-su-fiat-panda-169-guida-alla-sostituzione-10401"
+    "guida_ganasce": "https://club.auto-doc.it/manuals/come-cambiare-ganasce-freno-della-parte-posteriore-su-fiat-panda-169-guida-alla-sostituzione-10401",
+    "coppie_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2745905",
+    "dati_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2745905"
   }
 }

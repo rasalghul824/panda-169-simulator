@@ -16,14 +16,14 @@ Dodici gruppi, uno per chat: tabella in `docs/GRAFICA.md`, regole in `CLAUDE.md`
 
 | Componente | Stato |
 |---|---|
-| Disco freno | Fatto, 7 quote da verificare |
+| Disco freno | Fatto, 6 quote da verificare |
 | Pastiglie | Fatto, 9 quote da verificare |
 | Pinza, pistoncino e perno di guida | Fatto (destra e sinistra), 23 quote da verificare |
-| Supporto pinza, viti, perno inferiore e coppiglia | Fatto (destra e sinistra), 23 quote da verificare |
-| Tubo flessibile e raccordo | Fatto, 10 quote da verificare |
-| Mozzo, cuscinetto (ABS) e viti disco | Fatto, 17 quote da verificare |
+| Supporto pinza, viti, perno inferiore e coppiglia | Fatto (destra e sinistra), 18 quote da verificare |
+| Tubo flessibile e raccordo | Fatto, 9 quote da verificare |
+| Mozzo, cuscinetto (ABS) e viti disco | Fatto, 13 quote da verificare |
 | Bulloni ruota | Fatto, 1 quota da verificare |
-| Cerchio e pneumatico | Fatto, 13 quote da verificare |
+| Cerchio e pneumatico | Fatto, 11 quote da verificare |
 | Smontaggio completo del gruppo | Fatto: 48 passi tra smontaggio e rimontaggio, da auto a terra ad auto a terra, piu' 12 al banco per la molla |
 | Lato sinistro | Fatto: pulsante "Lato sinistro" nel gioco |
 
@@ -31,13 +31,13 @@ Dodici gruppi, uno per chat: tabella in `docs/GRAFICA.md`, regole in `CLAUDE.md`
 
 | Componente | Stato |
 |---|---|
-| Montante e anello elastico | Fatto, 23 quote da verificare |
-| Ammortizzatore, bulloni e dadi | Fatto, 30 quote da verificare |
-| Molla, piattello, cuscinetto e supporto superiore, tampone, cuffia, dadi, scodellino, duomo | Fatto, 34 quote da verificare |
-| Semiasse (destra 827 mm, sinistra 596) e dado da 32 | Fatto, 6 quote da verificare |
-| Braccio con testa sferica, bulloni, tratto di culla | Fatto, 27 quote da verificare |
-| Testina, dado e tirante dello sterzo | Fatto, 11 quote da verificare (il resto dello sterzo e' il gruppo 5) |
-| Bielletta, dado e barra stabilizzatrice (meta') | Fatto, 5 quote da verificare |
+| Montante e anello elastico | Fatto, 20 quote da verificare |
+| Ammortizzatore, bulloni e dadi | Fatto, 21 quote da verificare |
+| Molla, piattello, cuscinetto e supporto superiore, tampone, cuffia, dadi, scodellino, duomo | Fatto, 32 quote da verificare |
+| Semiasse (destra 827 mm, sinistra 596) e dado da 32 | Fatto, 5 quote da verificare |
+| Braccio con testa sferica, bulloni, tratto di culla | Fatto, 19 quote da verificare |
+| Testina, dado e tirante dello sterzo | Fatto, 9 quote da verificare (il resto dello sterzo e' il gruppo 5) |
+| Bielletta, dado e barra stabilizzatrice (meta') | Fatto, 3 quote da verificare |
 | Sensore ABS e vite | Fatto, 9 quote da verificare |
 | Auto a terra | Fatto: stelo, molla, cuffia, tubo freno e cavo seguono |
 | Smontaggio del braccio dalla culla | Fatto: ultimi due passi della vista "Davanti" |
@@ -49,11 +49,11 @@ L'avantreno e' completo.
 
 | Componente | Stato |
 |---|---|
-| Tamburo e ganasce | Fatto, 12 quote da verificare |
-| Cilindretto e viti | Fatto, 11 quote da verificare |
+| Tamburo e ganasce | Fatto, 11 quote da verificare |
+| Cilindretto e viti | Fatto, 9 quote da verificare |
 | Puntone, leva e cavo del freno a mano (estremita') | Fatto, 10 quote da verificare |
 | Molle, fermi, piatto | Fatto, 17 quote da verificare |
-| Mozzo, dado da 32, coperchietto, fuso | Fatto, 19 quote da verificare |
+| Mozzo, dado da 32, coperchietto, fuso | Fatto, 11 quote da verificare |
 | Smontaggio completo | Fatto: 28 passi, destra e sinistra (vista "Freno dietro") |
 
 Scheda unica: `docs/parti/tamburo_post.md`.
@@ -64,8 +64,8 @@ Scheda unica: `docs/parti/tamburo_post.md`.
 |---|---|
 | Assale (meta'), boccola, staffa, scocca | Fatto, 24 quote da verificare |
 | Molla, anello di gomma, tampone | Fatto, 7 quote da verificare |
-| Ammortizzatore | Fatto, 8 quote da verificare |
-| Viti, bulloni e dado | Fatto, 26 quote da verificare |
+| Ammortizzatore | Fatto, 6 quote da verificare |
+| Viti, bulloni e dado | Fatto, 16 quote da verificare |
 | Smontaggio completo | Fatto: 24 passi, destra e sinistra (vista "Assale dietro") |
 
 Scheda unica: `docs/parti/assale_post.md`. Le quattro ruote sono complete.
@@ -74,7 +74,7 @@ Scheda unica: `docs/parti/assale_post.md`. Le quattro ruote sono complete.
 
 | Componente | Stato |
 |---|---|
-| Scatola, viti, cuffie, traversa | Fatto, 18 quote da verificare |
+| Scatola, viti, cuffie, traversa | Fatto, 15 quote da verificare |
 | Albero con due cardani e bullone | Fatto, 10 quote da verificare |
 | Piantone elettrico, volante e vite | Fatto, 15 quote da verificare |
 | Vista "Sterzo" | Fatto: cursore del volante, 3 manovre e 20 passi |
@@ -97,10 +97,10 @@ Scheda unica: `docs/parti/impianto_freni.md`. Freni, sospensioni e sterzo sono c
 
 | Componente | Stato |
 |---|---|
-| Basamento e manovellismo | Fatto: 21 schede, 74 quote da verificare |
-| Testata | Fatto: 14 schede, 47 quote da verificare |
-| Distribuzione | Fatto: 13 schede, 43 quote da verificare |
-| Accessori | Fatto: 17 schede, 38 quote da verificare. Due sonde lambda; fori filettati per i sensori |
+| Basamento e manovellismo | Fatto: 21 schede, 54 quote da verificare |
+| Testata | Fatto: 14 schede, 44 quote da verificare |
+| Distribuzione | Fatto: 13 schede, 33 quote da verificare |
+| Accessori | Fatto: 17 schede, 28 quote da verificare. Due sonde lambda; fori filettati per i sensori |
 | Passaggi dell'olio | Fatto: fori veri dalla pompa alle camme, percorso ipotizzato; passo "Segui l'olio" |
 | Vista "Motore" | Fatto: gira davvero (cursore), trasparenza, 43 passi |
 
@@ -110,10 +110,10 @@ Scheda unica: `docs/parti/motore.md`. Versione: 188A4.000 dal motore 2533529 (va
 
 | Componente | Stato |
 |---|---|
-| Frizione: disco, spingidisco, reggispinta, leva | Fatto: 5 schede, 21 quote da verificare |
-| Involucro, forcelle e comando | Fatto: 17 schede, 56 quote da verificare |
+| Frizione: disco, spingidisco, reggispinta, leva | Fatto: 5 schede, 18 quote da verificare |
+| Involucro, forcelle e comando | Fatto: 17 schede, 52 quote da verificare |
 | Scatti (sfere, molle, tappi), sede del sensore di velocita', anelli delle semiassi | Fatto: 5 schede, 17 quote da verificare |
-| Alberi, cinque marce, retro, sincronizzatori | Fatto: 20 schede, 60 quote da verificare |
+| Alberi, cinque marce, retro, sincronizzatori | Fatto: 20 schede, 59 quote da verificare |
 | Differenziale | Fatto: 8 schede, 20 quote da verificare |
 | Vista "Cambio" | Fatto: frizione, marce e differenziale funzionano; 51 passi |
 
@@ -128,7 +128,7 @@ Scheda unica: `docs/parti/cambio.md`. Cambio C514, rapporti della 1.2 8v (finale
 | Staffa, rinvio e viti sul cambio | Fatto: 3 schede (gruppo Cambio) |
 | Vista "Comandi" | Fatto: pedale e leva muovono il cambio attraverso i cavi, registro; 29 passi |
 
-Scheda unica: `docs/parti/comandi.md`. In tutto 44 quote da verificare.
+Scheda unica: `docs/parti/comandi.md`. In tutto 43 quote da verificare.
 
 ## Gruppo 10: raffreddamento
 
@@ -140,7 +140,7 @@ Scheda unica: `docs/parti/comandi.md`. In tutto 44 quote da verificare.
 | Vaschetta attaccata al radiatore, tappo | Fatto: 2 schede |
 | Vista "Raffredd." | Fatto: il cursore e' la temperatura e comanda termostato, ventola e livello; 28 passi |
 
-Scheda unica: `docs/parti/raffreddamento.md`. In tutto 47 quote da verificare. Versione senza clima, vaschetta attaccata al radiatore.
+Scheda unica: `docs/parti/raffreddamento.md`. In tutto 46 quote da verificare. Versione senza clima, vaschetta attaccata al radiatore.
 
 ## Gruppo 11: scarico
 
@@ -151,7 +151,7 @@ Scheda unica: `docs/parti/raffreddamento.md`. In tutto 47 quote da verificare. V
 | Paracalore del catalizzatore e del pavimento, staffa, viti | Fatto: 5 schede |
 | Vista "Scarico" | Fatto: gas in trasparenza, flessibile che si piega; 25 passi |
 
-Scheda unica: `docs/parti/scarico.md`. In tutto 47 quote da verificare.
+Scheda unica: `docs/parti/scarico.md`. In tutto 44 quote da verificare.
 
 ## Gruppo 12: alimentazione benzina
 
@@ -164,7 +164,7 @@ Scheda unica: `docs/parti/scarico.md`. In tutto 47 quote da verificare.
 | Recupero vapori: filtro a carboni e vite, elettrovalvola, tre tubi | Fatto: 6 schede |
 | Vista "Benzina" | Fatto: il cursore sono i litri e muove livello, galleggiante e spia; 36 passi |
 
-Scheda unica: `docs/parti/alimentazione.md`. In tutto 61 quote da verificare.
+Scheda unica: `docs/parti/alimentazione.md`. In tutto 58 quote da verificare.
 
 ## Gruppo 13: impianto elettrico
 
@@ -177,7 +177,7 @@ Scheda unica: `docs/parti/alimentazione.md`. In tutto 61 quote da verificare.
 | Vista "Elettrico" | Fatto: diciotto circuiti da seguire, smontaggio, 34 passi |
 | Vista "Schema" | Fatto: schema calcolato, tester, diciotto tavole (anche presa di diagnosi, fendinebbia, retronebbia, alzacristalli, serrature, frecce, portellone, tergilunotto, targa e terzo stop, luci interne, accendisigari), 56 guasti da trovare |
 
-Scheda unica: `docs/parti/elettrico.md`. In tutto 118 quote da verificare. Pompa, valvola dei vapori e interruttore inerziale sono quelli del gruppo Benzina: i cavi arrivano li'.
+Scheda unica: `docs/parti/elettrico.md`. In tutto 116 quote da verificare. Pompa, valvola dei vapori e interruttore inerziale sono quelli del gruppo Benzina: i cavi arrivano li'.
 
 ## Gruppo 14: scocca anteriore e pianale
 
@@ -206,7 +206,7 @@ Scheda unica: `docs/parti/scocca.md`. In tutto 27 quote da verificare, e tutte l
 | Viti M6, M8, T30, autofilettanti | Fatto: 4 schede |
 | Vista "Carrozz." | Fatto: serratura, sicura e asta funzionano; 24 passi |
 
-Scheda unica: `docs/parti/carrozzeria.md`. In tutto 58 quote da verificare. Numero e posto delle viti dai disegni Fiat, pesi dai cataloghi, superfici ipotizzate.
+Scheda unica: `docs/parti/carrozzeria.md`. In tutto 57 quote da verificare. Numero e posto delle viti dai disegni Fiat, pesi dai cataloghi, superfici ipotizzate.
 
 ## Gruppo 16: aria
 
@@ -325,7 +325,7 @@ Guarnizioni delle porte, cilindretti, tamponi del portellone, airbag, radio. Ogn
   - **Poli della batteria**: le batterie in vendita per la 1.2 60 CV hanno tutte il piu' a destra guardandola coi poli verso di se' (baterias.com). Il modello e' cosi'. Verso che lato dell'auto guardino i poli: non trovato.
   - **Vaschetta: risolta**. Senza clima e' attaccata al fianco destro del radiatore (manuale Fiat 1088B20, disegni 2046255 e 2045476); col clima e' separata (1088B24). Rifatta cosi': `docs/parti/raffreddamento.md`.
   - **Flangia di scarico: risolta**. Non e' una flangia: e' un collare con un dado solo, M10x1,25 a 40 Nm, e ce n'e' un altro uguale al silenziatore. Procedure Fiat 1076B40 e 1076B20 coi loro disegni, tabelle delle coppie, cataloghi: `docs/parti/scarico.md`.
-  - **Viti del paraurti in alto**: 3, sotto la griglia, secondo una guida per la 2003-2012 (remont-bampera.com); anche nel disegno Fiat se ne vedono 3. Nel modello sono 4. La stessa guida ne conta 4 sotto, il disegno Fiat 6.
+  - **Viti del paraurti in alto: risolto**, 3 (disegno Fiat 2046253): due ai lati e una accanto alla serratura. Sotto 6, dal disegno Fiat; la guida remont-bampera.com ne conta 4.
   - **Secondo tubo della paratia**: va a un tubo di ferro che passa dietro il collettore di scarico e si infila accanto alla pompa dell'acqua (fiatforum.com, discussioni 441740 e 511132). **Una** vite da 10, non due: "10" era la chiave. Modellato cosi'.
 - **Ritorno del riscaldamento: rifatto a meta'**. Il tubo di ferro ha la forma vista in foto (pompa, ramo del radiatore, ramo sottile dietro lo scarico fino al cambio) e pesa 359 g contro 360. La gomma e' scesa da 1036 a 735 mm: e' la piu' corta possibile con paratia e tubi dove sono ora. Il ricambio 46806285 e' lungo 265 mm (catalogo): nello schema Fiat 2045476 i due manicotti hanno una giunta a meta' strada, quindi e' quasi di sicuro un tratto solo. Da guardare: se la giunta c'e', e quanto sono lunghi i tratti. Elenco in `docs/parti/aria.md`.
 - **Profondita' della plancia: risolta con foto misurate** (`docs/parti/plancia.md`). La radio sta in cima alla consolle, non dietro i comandi; dietro la sua faccia ora ci sono 190 mm liberi. Da confermare sull'auto: dalle feritoie del parabrezza alla faccia della radio (qui 308, foto 325) e larghezza tra gli spigoli (qui 1360, foto 1235). Il riscaldatore vero e' profondo circa 450 mm, qui 215.
@@ -333,12 +333,12 @@ Guarnizioni delle porte, cilindretti, tamponi del portellone, airbag, radio. Ogn
 - **Tubo freno posteriore destro**: spostato davanti al serbatoio, prima lo attraversava. Percorso da controllare.
 - **Scarico e serbatoio**: lo scarico passa sotto e risale in un incavo del serbatoio, a 12 mm. Spostando uno va controllato l'altro (`test_scarico` in `tests/test_alimentazione.py`).
 - **Cavi del freno a mano**: passano sotto il serbatoio, a 4 mm. Se sull'auto passano di lato, rifare `cavo` in `blender/freni.py`.
-- Coppie di serbatoio (35 Nm) e ghiera (60 Nm): sono della 500L.
+- **Coppie: 109 su 122 con una fonte, quasi tutte dal manuale Fiat** (`docs/parti/coppie.md`). Senza fonte: ghiera della pompa benzina (60, della 500L), corona del differenziale (88), snodo della cremagliera (70), sensore ABS (4 o 7), staffa batteria, staffa radiatore, canister, ventola.
 - **Batteria: risolto**, sta a sinistra, lato guidatore (visto sull'auto). E' modellata sopra il cambio. Il libretto la dava a destra. **Fusibili davanti alla batteria: visto sull'auto**, come nel modello. **Da guardare ancora** (vedi 'Le cinque domande'; online nessuna foto che lo dica per la 1.2): da che parte sono i poli (nel modello guardano avanti, col piu' verso il lato guida), dove passano i due tubi freno tra pompa e ABS (ora le girano attorno). Indizio nel disegno Fiat 1048A10: un morsetto coi cavi nell'angolo verso motore e paratia; non si legge quale.
 - **Sonda lambda a valle**: messa sul tubo d'uscita del catalizzatore, prima della flangia. Il manuale Fiat la chiama "sul catalizzatore - 2" e non la nomina smontando il tubo centrale. Punto, inclinazione e posto della spina sono stimati. Cavo di catalogo da 210 mm, ma altri ricambi vanno da 200 a 480.
 - **Collari dello scarico**: da guardare solo la chiave dei due dadi (qui 17) e se tra catalizzatore e tubo c'e' un anello di tenuta.
 - **Raffreddamento**: forma della vaschetta presa in proporzione da un disegno Fiat, attacchi al radiatore ipotizzati. Posizioni e soglie della ventola sono stimate, il tubo di ferro viene da una foto: elenco in `docs/parti/raffreddamento.md`.
-- **Carrozzeria**: superfici ipotizzate; servono foto di fronte e di fianco. Viti del paraurti in alto (3 o 4), viti e dadi del passaruota, lato dell'asta, sbalzo anteriore (700). Fari, fendinebbia e portatarga sono presi da due foto, in proporzione. Elenco in `docs/parti/carrozzeria.md`.
+- **Carrozzeria**: superfici ipotizzate; servono foto di fronte e di fianco. Viti e dadi del passaruota, lato dell'asta. Sbalzi dal disegno quotato Fiat: 713 davanti, 526 dietro. Fari, fendinebbia e portatarga sono presi da due foto, in proporzione. Elenco in `docs/parti/carrozzeria.md`.
 - **Porte**: vetri dietro a manovella secondo il manuale, da guardare sull'auto. Posizione di serratura, maniglia interna, pulsantiera e innesti ipotizzata. F47 lato guida e F48 passeggero: ipotesi, controllare sulla legenda. Elenco in `docs/parti/porte.md`.
 - **Portellone e frecce**: il manuale non nomina il fusibile delle frecce; massa di F21, verso della pompa lavavetri, lato del soffietto e massa unica del portellone sono ipotesi. Da guardare: dove sta il terzo stop, forma di cerniere e maniglione, quante viti e bottoni ha il pannello, dove si agganciano le molle a gas e da che parte riposa la spazzola. Elenco in `docs/parti/portellone.md`.
 - **Luci interne e tappeto**: guardare se la luce del bagagliaio c'e' e dove, quanto e' grande la plafoniera, se il tappeto e' un pezzo solo. Elenco in `docs/parti/luci_interne.md`.
@@ -350,7 +350,11 @@ Guarnizioni delle porte, cilindretti, tamponi del portellone, airbag, radio. Ogn
 - **Passaggi dell'olio**: percorso tipico, non Fiat (camme cave, salita attorno a una vite della testata). Serve un disegno o un basamento smontato.
 - **Scatti del cambio**: tre sfere sulle aste, ipotesi; potrebbero stare sull'albero di comando.
 - **Sensore di velocita'**: con ABS sul cambio c'e' un tappo (forum). Controllare vicino alla semiasse.
-- **Viti del volano**: nel modello M10 a 44 Nm; un utente di forum cita M8x22, 20 Nm + 90 gradi, per una 1.1 del 2005. Guardare la vite vera.
+- **Viti del volano: risolto**, M8x1,25 a 44 Nm (manuale Fiat 2751297).
+- **Volante**: il manuale da' 50 Nm per un dado M16x1,5; nel modello c'e' una vite M12. Da guardare togliendo l'airbag.
+- **Valvole**: il manuale da' lo stelo da 7 mm per la 1.2 8v, i ricambi da 5 dal motore 2533529 in poi (cosi' nel modello). Guardare il numero del motore.
+- **Alzata delle camme**: il manuale non concorda con se stesso (9,5, oppure 8 e 8,8); qui 8,2 stimata.
+- **Molle**: il manuale (2751209 e 2751213) da' filo 11,6, 4,09 spire e 338,5 mm davanti, 4,5 spire e 295,5 mm dietro; il modello segue i ricambi (357 e 305 mm, 5,8 spire).
 - **Sterzo spostato per far posto al differenziale**: fissaggi della scatola dietro la cremagliera (prima davanti), traversa piu' stretta, pignone 60 mm piu' verso il centro. Controllare sull'auto da che parte sono i fissaggi.
 
 - **Motore**: forma dei getti, denti delle pulegge, alzata, fasatura e disposizione degli accessori sono stimati. Contare i denti e fare foto del motore vero da davanti, dietro e lato distribuzione. Elenco completo in `docs/parti/motore.md`.
@@ -363,11 +367,10 @@ Guarnizioni delle porte, cilindretti, tamponi del portellone, airbag, radio. Ogn
 - **Tubo di depressione**: percorso, lunghezza e punto sul collettore stimati.
 - Non modellati: sensore ABS posteriore, fascette dei tubi.
 
-- **Assale posteriore**: sagoma da foto, in proporzione al tamburo. Coppie di boccola e staffa non trovate: manuale d'officina.
+- **Assale posteriore**: sagoma da foto, in proporzione al tamburo.
 - Corsa posteriore a terra (molla 267 mm) calcolata da rigidita' e peso: misurarla.
 - **Freno posteriore**: scelto l'impianto Bosch; il Lockheed ha pezzi diversi. Guardare quale monta l'auto.
 - Non modellato dietro: interno del cuscinetto.
-- Dado del mozzo posteriore: filetto M22x1,5 stimato, 280 Nm da confermare sul manuale.
 - Registro "bloccato" e ganasce usurate: nel gioco la leva del freno a mano si muove come da nuova, la corsa piu' lunga non e' simulata.
 - **Parapolvere del disco**: nelle foto della guida Autodoc del braccio (passo 7) il lato interno del disco e' scoperto, la guida del cuscinetto non lo nomina e nei cataloghi non c'e' un ricambio per la 169. Guardare sull'auto vera: se c'e', va modellato.
 - **Braccio**: i 316 mm di catalogo sono attribuiti alla distanza sfera-boccole. Verso della boccola posteriore, sagoma e altezza degli attacchi sono ipotesi: da qui dipende l'inclinazione della scocca (0,8 gradi tra ruota sollevata e a terra).
@@ -376,8 +379,6 @@ Guarnizioni delle porte, cilindretti, tamponi del portellone, airbag, radio. Ogn
 - Barra stabilizzatrice: 19, 20, 21 o 22 mm secondo la versione; alcuni allestimenti non la hanno.
 - Interno dei giunti omocinetici non modellato.
 - Verificare sul pezzo reale: flangia, campana, piste e fori di fissaggio del disco.
-- Coppia dei bulloni ruota: 98 Nm (cataloghi e guida attuale), 86 Nm per i cerchi in acciaio (articolo Autodoc) o 120 Nm (vecchio PDF). Il libretto Fiat non la riporta nelle parti lette. Da confermare sul manuale.
-- Viti del supporto: corrette da M12 (stima) a M10x1,25, da confermare. Coppia 55, 57, 60, 70 o 75 Nm secondo la fonte.
 - Forma del supporto ricavata dai pezzi vicini e da foto: servono misure o foto del pezzo vero.
 - Impianto scelto: Bendix (pastiglie WVA 21436). Alcuni cataloghi elencano per la 169 anche pastiglie Bosch diverse (123 x 51,7 mm): sull'auto vera controllare la pinza.
 - Guarnizione minima 2 mm: dato di un rivenditore, da confermare sul manuale.

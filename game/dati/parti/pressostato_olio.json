@@ -7,9 +7,9 @@
   "codici": {"oem": [], "equivalenti": []},
   "materiale": {"nome": "plastica", "densita_kg_m3": 1300},
   "quote": {
-    "diametro_filetto": {"valore": 14, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_filetto": {"valore": 14.0, "unita": "mm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Dalla tabella delle coppie del manuale Fiat."},
     "chiave": {"valore": 24, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
-    "passo_filetto": {"valore": 1.5, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "passo_filetto": {"valore": 1.5, "unita": "mm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Dalla tabella delle coppie del manuale Fiat."},
     "lunghezza_filetto": {"valore": 11, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
   },
   "varianti": {
@@ -23,7 +23,7 @@
     "perde": {"esito": 2, "testo": "Olio sul connettore: si cambia, costa poco. Se la spia si accende in marcia FERMATI: prima il livello, poi un manometro vero"}
   },
   "mostra": [["Filetto", "diametro_filetto"], ["Chiave", "chiave"]],
-  "serraggi": {},
+  "serraggi": {"pressostato": {"valore": 32, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: M14x1,5 per la 1.2 8v, 3,2 daNm."}},
   "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
-  "fonti": {"elearn_e5030": "https://4cardata.info/elearn/169/2/2009000/2000901/2001393/169002432"}
+  "fonti": {"elearn_e5030": "https://4cardata.info/elearn/169/2/2009000/2000901/2001393/169002432", "coppie_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2751308"}
 }

@@ -24,10 +24,11 @@
   },
   "mostra": [["Filetto", "diametro_filetto"], ["Lunghezza", "lunghezza"], ["Chiave", "chiave"]],
   "serraggi": {
-    "campana": {"valore": 80, "unita": "Nm", "stato": "da_confermare", "nota": "Valore usuale per M12 in alluminio: cercarlo sul manuale."}
+    "campana": {"valore": 80, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: cambio sul motore, M12x1,25, 8 daNm."}
   },
   "montaggio": {"origine": "sotto la testa", "asse_godot": "gambo verso -Y"},
   "fonti": {
-    "viti_campana": "https://fiatforum.com/threads/clutch-slip-2004-panda-1-2.483277/page-3"
+    "viti_campana": "https://fiatforum.com/threads/clutch-slip-2004-panda-1-2.483277/page-3",
+    "coppie_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2751292"
   }
 }

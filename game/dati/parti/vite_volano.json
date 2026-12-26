@@ -10,12 +10,12 @@
   },
   "materiale": {"nome": "acciaio zincato", "densita_kg_m3": 7850},
   "quote": {
-    "diametro_filetto": {"valore": 10.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare: un utente di forum cita M8x22 per una 1.1 del 2005."},
-    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "stimato", "nota": "Passo usuale per questo diametro. Da misurare."},
-    "lunghezza": {"valore": 22.0, "unita": "mm", "stato": "stimato", "nota": "Ricavata dallo spessore da stringere. Da misurare."},
-    "chiave": {"valore": 17.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_filetto": {"valore": 8.0, "unita": "mm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Dalla tabella delle coppie del manuale Fiat."},
+    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Dalla tabella delle coppie del manuale Fiat."},
+    "lunghezza": {"valore": 22.0, "unita": "mm", "stato": "stimato", "nota": "Un utente di forum cita M8x22 per una 1.1 del 2005. Da misurare."},
+    "chiave": {"valore": 13.0, "unita": "mm", "stato": "stimato", "nota": "Usuale per M8. Da misurare."},
     "altezza_testa": {"valore": 7.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
-    "diametro_flangia": {"valore": 20.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+    "diametro_flangia": {"valore": 17.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
   },
   "varianti": {
     "nuova": {"etichetta": "Nuova", "modello": "res://modelli/vite_volano_nuova.glb"}
@@ -27,10 +27,11 @@
   },
   "mostra": [["Filetto", "diametro_filetto"], ["Lunghezza", "lunghezza"], ["Chiave", "chiave"]],
   "serraggi": {
-    "volano": {"valore": 44, "unita": "Nm", "stato": "da_confermare", "fonte": "coppie", "nota": "4,5 kgm, da un forum: verificare sul manuale."}
+    "volano": {"valore": 44, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: M8x1,25, 4,4 daNm."}
   },
   "montaggio": {"origine": "sotto la testa", "asse_godot": "gambo verso -Y"},
   "fonti": {
-    "coppie": "https://lnx.ilpuntomanutenzione.it/forum/threads/motore-1-2-8v-188a4000-coppie-di-serraggio.524/"
+    "coppie": "https://lnx.ilpuntomanutenzione.it/forum/threads/motore-1-2-8v-188a4000-coppie-di-serraggio.524/",
+    "coppie_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2751297"
   }
 }

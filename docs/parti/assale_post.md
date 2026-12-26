@@ -50,7 +50,7 @@ Solidi chiusi, quote, masse (molla 1,8 kg; mezzo assale 8,2 contro circa 8,8), n
 
 - Sagoma dell'assale, da foto in proporzione al tamburo: posizione di boccole, piatto e attacchi.
 - Verso della boccola in pianta (25 gradi) e bullone basso, che qui entra dal lato interno.
-- Coppie: ammortizzatore 70 Nm (guida). Boccola e staffa: **nessuna fonte trovata**, serve il manuale d'officina.
+- Coppie (manuale Fiat 2751330): ammortizzatore 70 Nm in alto e 65 in basso, assale M10 a 70 Nm, boccole M12 a 115 Nm.
 - Lunghezza della molla: 299-308 mm secondo il marchio; 318 con filo da 13 e' la 4x4.
 - Longherone arancione: tutto ipotizzato, tranne i punti di attacco.
 

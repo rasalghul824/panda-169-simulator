@@ -18,17 +18,18 @@
   "ispezione": {
     "invito": "Provalo a mano sul filetto.",
     "azione": "Ispeziona",
-    "nuovo": {"esito": 0, "testo": "Chiave 16, e con l'esagono da 6 tieni fermo il perno. 23 Nm, da confermare sul manuale"}
+    "nuovo": {"esito": 0, "testo": "Chiave 16, e con l'esagono da 6 tieni fermo il perno. 50 Nm, dal manuale Fiat"}
   },
   "mostra": [["Filetto", "diametro_filetto"], ["Chiave", "chiave"]],
   "serraggi": {
-    "tirante_barra": {"valore": 23, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_bielletta", "nota": "Perno fermo con l'esagono incassato da 6."}
+    "tirante_barra": {"valore": 50, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: barra anteriore, M10x1,25 alle biellette, 5 daNm. La guida Autodoc dava 23: vale il manuale. Perno fermo con l'esagono da 6."}
   },
   "montaggio": {"origine": "faccia d'appoggio", "asse_godot": "dado verso -Y"},
   "fonti": {
     "febi": "https://www.auto-doc.it/febi-bilstein/12829161",
     "ridex": "https://www.autoparti.it/ridex-plus/18357286",
     "moog": "https://www.auto-doc.it/moog/7026267",
-    "guida_bielletta": "https://club.auto-doc.it/manuals/come-cambiare-biellette-barra-stabilizzatrice-della-parte-anteriore-su-fiat-panda-169-guida-alla-sostituzione-10106"
+    "guida_bielletta": "https://club.auto-doc.it/manuals/come-cambiare-biellette-barra-stabilizzatrice-della-parte-anteriore-su-fiat-panda-169-guida-alla-sostituzione-10106",
+    "coppie_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2751329"
   }
 }

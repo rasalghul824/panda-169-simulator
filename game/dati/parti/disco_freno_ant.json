@@ -37,13 +37,14 @@
   },
   "mostra": [["Diametro", "diametro_esterno"], ["Altezza", "altezza_totale"], ["Interasse fori", "interasse_fori"], ["Spessore nuovo", "spessore_nuovo"], ["Spessore minimo", "spessore_minimo"]],
   "serraggi": {
-    "bulloni_ruota": {"valore": 98, "unita": "Nm", "stato": "da_confermare", "nota": "98 Nm nelle schede dei dischi e nella guida Autodoc attuale, 120 Nm in un suo vecchio PDF. Verificare sul manuale d'officina."}
+    "bulloni_ruota": {"valore": 86, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: M12x1,25, 8,6 daNm coi cerchi in ACCIAIO, 9,8 con quelli in lega."}
   },
   "montaggio": {"asse_rotazione_godot": "Y", "lato_ruota": "+Y", "smontare_prima": ["ruota_ant", "pinza_freno_ant", "supporto_pinza_ant", "viti_fissaggio_disco_ant"]},
   "fonti": {
     "ridex": "https://www.auto-doc.at/ridex/7998920",
     "bosch_massa": "https://www.auto-doc.at/bosch/1165418",
     "ferodo_massa": "https://www.auto-doc.it/pezzi-di-ricambio/disco-freno-10132/fiat/panda/panda-169/504-1-2-169axf2a-169axf1a",
-    "brembo_xtra": "https://www.wrsauto.it/it/dischi/53279-disco-freno-anteriore-brembo-xtra-fiat-panda-169-12-51kw-0310--.html"
+    "brembo_xtra": "https://www.wrsauto.it/it/dischi/53279-disco-freno-anteriore-brembo-xtra-fiat-panda-169-12-51kw-0310--.html",
+    "coppie_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2745915"
   }
 }

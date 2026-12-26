@@ -38,6 +38,23 @@ Trovato (posizioni nelle coordinate dell'auto, z = indietro dall'asse anteriore)
 - **Litri: 4,6** (manuale Fiat 2751183, 1.2 8v). I 6,5 erano della 1.3 Multijet.
 - **Manicotti del riscaldamento**: nessuna quota cambiata. Lo schema Fiat mostra una giunta a meta' strada su tutti e due: spiega il ricambio da 265 mm. Da misurare sull'auto.
 
+## Blocco 5, paraurti e volano: FATTO
+
+- **Paraurti in alto: 3 viti**, non 4 (disegni Fiat 2046253 e 2046259): due ai lati, una accanto alla serratura.
+- **Viti del volano: M8x1,25 a 44 Nm** (Fiat 2751297), non M10.
+
+## Blocco 6, coppie: FATTO
+
+- 109 coppie su 122 hanno ora una fonte: elenco in `docs/parti/coppie.md`. Cambiate nel modello anche le viti che la tabella smentiva: ingranaggio dell'albero M11x1, cappelli camme M8, scatola sterzo M12.
+- Valori molto diversi da prima: semiasse 240 (era 185), bielletta 50 (23), banco 20 + 90 gradi (40 + 90), ruote 86 coi cerchi in acciaio (98).
+- Senza fonte: ghiera della pompa benzina, corona, snodo della cremagliera, sensore ABS, staffe di batteria e radiatore, supporto batteria, canister, ventola. Traverse davanti: il manuale da' due valori.
+
+## Blocco 7, quote stimate: FATTO quel che ha una fonte
+
+- Dal manuale: supporti delle camme 24, punterie 34,985, gioco valvole 0,40, perni di banco, pistoni, luce delle fasce, corsa del pedale frizione, olio del cambio, filetti di fuso, mozzi, supporto pinza e cilindretto.
+- **Sbalzo davanti 713** (era 700) e dietro 526: paraurti, targa, fendinebbia e i loro fili spostati.
+- Non concordano, lasciate e annotate nella scheda: stelo valvole (5 o 7), alzata camme, molle, barra stabilizzatrice (19 o 20), dischi frizione, spinotto e piede di biella.
+
 ## Fonte nuova per tutti
 
 Il manuale si scarica anche dalla shell con `curl`, disegni compresi: `https://4cardata.info/elearn/169/2/2009000/2000901/2001392` (dati tecnici: coppie, quote del motore, capacita', dimensioni) e `https://4cardata.info/image/schemes/fiat/<numero>.png`.

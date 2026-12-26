@@ -20,7 +20,7 @@
     "denti_pignone": {"valore": 8, "unita": "denti", "stato": "stimato", "nota": "Valore tipico. Con 3 giri per 152 mm il dente viene lungo 6,1 mm, plausibile."},
     "altezza_orecchie": {"valore": 24.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
     "indietro_fori": {"valore": 42.0, "unita": "mm", "stato": "stimato", "nota": "Dall'asse della cremagliera ai fori, all'indietro: davanti c'e' il differenziale. Da misurare."},
-    "diametro_fori": {"valore": 10.5, "unita": "mm", "stato": "stimato", "nota": "Foro liscio per la vite M10."}
+    "diametro_fori": {"valore": 12.5, "unita": "mm", "stato": "stimato", "nota": "Foro liscio per la vite M12 del manuale Fiat."}
   },
   "varianti": {
     "nuova": {"etichetta": "Nuova", "modello": "res://modelli/scatola_sterzo_ant_nuova.glb"},
@@ -34,7 +34,7 @@
   },
   "mostra": [["Con i tiranti", "lunghezza_con_tiranti"], ["Corsa", "corsa"], ["Tra i fissaggi", "distanza_fori"], ["Stelo pignone", "diametro_stelo"]],
   "serraggi": {
-    "scatola_traversa": {"valore": 70, "unita": "Nm", "stato": "da_confermare", "nota": "Due viti alla traversa. Nessuna fonte trovata: 70 Nm e' solo l'ordine di grandezza per una M10. Serve il manuale d'officina."}
+    "scatola_traversa": {"valore": 80, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: M12x1,25, 8 daNm."}
   },
   "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
   "fonti": {
@@ -42,6 +42,7 @@
     "dipa": "https://www.dipacommerce.com/it/scatola-sterzo-meccanica-fiat-panda-169.html",
     "espertoautoricambi": "https://www.espertoautoricambi.it/ricambi-online/scatola-guida/fiat-panda/panda-169",
     "pezzidiricambio24": "https://www.pezzidiricambio24.it/ricambios/scatola-sterzo/fiat/panda-169",
-    "tuttoautoricambi": "https://www.tuttoautoricambi.it/pezzi-di-ricambio/fiat/servosterzo/panda-169.html"
+    "tuttoautoricambi": "https://www.tuttoautoricambi.it/pezzi-di-ricambio/fiat/servosterzo/panda-169.html",
+    "coppie_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2751327"
   }
 }

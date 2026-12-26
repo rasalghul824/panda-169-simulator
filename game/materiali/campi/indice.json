@@ -1202,17 +1202,17 @@
  "vite_scatola_sterzo_nuova": {
   "file": "vite_scatola_sterzo_nuova",
   "min_mm": [
-   -11.386,
-   -49.386,
-   -11.386
+   -13.628,
+   -49.628,
+   -13.628
   ],
   "lati_mm": [
-   23.31,
-   57.96,
-   25.2
+   27.38,
+   58.46,
+   33.3
   ],
-  "passo_mm": 0.63,
-  "raggio_mm": 0.63
+  "passo_mm": 0.74,
+  "raggio_mm": 0.74
  },
  "traversa_ant_nuova": {
   "file": "traversa_ant_nuova",
@@ -3348,13 +3348,13 @@
   "file": "punteria_nuova",
   "min_mm": [
    -1.738,
-   -17.723,
-   -17.723
+   -19.2305,
+   -19.2305
   ],
   "lati_mm": [
    30.02,
-   35.55,
-   37.92
+   38.71,
+   44.24
   ],
   "passo_mm": 0.79,
   "raggio_mm": 0.79
@@ -3363,13 +3363,13 @@
   "file": "punteria_segnata",
   "min_mm": [
    -1.738,
-   -17.723,
-   -17.723
+   -19.2305,
+   -19.2305
   ],
   "lati_mm": [
    30.02,
-   35.55,
-   37.92
+   38.71,
+   44.24
   ],
   "passo_mm": 0.79,
   "raggio_mm": 0.79
@@ -3842,17 +3842,17 @@
  "vite_camme_nuova": {
   "file": "vite_camme_nuova",
   "min_mm": [
-   -8.034,
-   -41.034,
-   -8.034
+   -9.166,
+   -41.166,
+   -9.166
   ],
   "lati_mm": [
-   16.45,
-   49.35,
-   20.68
+   18.55,
+   49.82,
+   21.2
   ],
-  "passo_mm": 0.47,
-  "raggio_mm": 0.47
+  "passo_mm": 0.53,
+  "raggio_mm": 0.53
  },
  "vite_carter_nuova": {
   "file": "vite_carter_nuova",
@@ -3992,17 +3992,17 @@
  "vite_volano_nuova": {
   "file": "vite_volano_nuova",
   "min_mm": [
-   -11.386,
-   -23.386,
-   -11.386
+   -9.71,
+   -23.21,
+   -9.71
   ],
   "lati_mm": [
-   23.31,
-   32.13,
-   25.2
+   19.8,
+   31.9,
+   22.0
   ],
-  "passo_mm": 0.63,
-  "raggio_mm": 0.63
+  "passo_mm": 0.55,
+  "raggio_mm": 0.55
  },
  "volano_bruciato": {
   "file": "volano_bruciato",
@@ -5899,7 +5899,7 @@
   "min_mm": [
    -112.246,
    -278.246,
-   -683.2936
+   -695.6004
   ],
   "lati_mm": [
    79.13,
@@ -5914,7 +5914,7 @@
   "min_mm": [
    -112.246,
    -278.246,
-   -683.0685
+   -695.3752
   ],
   "lati_mm": [
    79.13,
@@ -8696,32 +8696,32 @@
  "cornice_fendinebbia_nuova": {
   "file": "cornice_fendinebbia_nuova",
   "min_mm": [
-   -120.596,
-   -283.596,
-   -690.143
+   -120.64,
+   -283.64,
+   -702.7516
   ],
   "lati_mm": [
-   93.22,
-   233.64,
-   42.48
+   93.6,
+   234.0,
+   43.2
   ],
-  "passo_mm": 1.18,
-  "raggio_mm": 1.18
+  "passo_mm": 1.2,
+  "raggio_mm": 1.2
  },
  "cornice_fendinebbia_rotta": {
   "file": "cornice_fendinebbia_rotta",
   "min_mm": [
-   -120.596,
-   -283.596,
-   -690.143
+   -120.64,
+   -283.64,
+   -702.7516
   ],
   "lati_mm": [
-   93.22,
-   233.64,
-   42.48
+   93.6,
+   234.0,
+   43.2
   ],
-  "passo_mm": 1.18,
-  "raggio_mm": 1.18
+  "passo_mm": 1.2,
+  "raggio_mm": 1.2
  },
  "dado_alzacristallo_nuovo": {
   "file": "dado_alzacristallo_nuovo",
@@ -9033,7 +9033,7 @@
   "min_mm": [
    -611.5119,
    -1483.8778,
-   -718.8877
+   -731.8877
   ],
   "lati_mm": [
    684.0,
@@ -9049,7 +9049,7 @@
   "min_mm": [
    -611.5119,
    -1483.8778,
-   -718.8877
+   -731.8877
   ],
   "lati_mm": [
    684.0,
@@ -9223,7 +9223,7 @@
   "min_mm": [
    -250.222,
    -866.222,
-   -708.5398
+   -721.5398
   ],
   "lati_mm": [
    125.24,
@@ -9238,7 +9238,7 @@
   "min_mm": [
    -250.222,
    -866.222,
-   -708.5398
+   -721.5398
   ],
   "lati_mm": [
    125.24,

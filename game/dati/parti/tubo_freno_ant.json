@@ -37,7 +37,7 @@
   },
   "mostra": [["Lunghezza", "lunghezza"], ["Filetto", "diametro_filetto"], ["Tubo", "diametro_esterno"], ["Chiave lato pinza", "chiave_maschio"]],
   "serraggi": {
-    "tubo_su_pinza": {"valore": 15, "unita": "Nm", "stato": "da_confermare", "nota": "Valore tipico dei raccordi M10x1, non trovato per questa auto: usare il manuale d'officina."}
+    "tubo_su_pinza": {"valore": 16, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: raccordo M10 sulla pinza, 1,6 daNm."}
   },
   "montaggio": {"origine": "punta del raccordo maschio", "asse_godot": "+Y", "nota": "Il gommino sta nella linguetta dell'ammortizzatore (scheda ammortizzatore_ant). L'attacco alla scocca non e' ancora modellato: la sua posizione nel gioco e' provvisoria."},
   "fonti": {
@@ -46,6 +46,7 @@
     "metzger": "https://www.auto-doc.at/metzger/1816489",
     "mapco": "https://www.autoparti.it/bosch/1189004",
     "nk": "https://www.auto-doc.it/nk/62256",
-    "guida_montante": "https://club.autodoc.co.uk/manuals/how-to-change-front-wheel-bearing-on-fiat-panda-169-replacement-guide-10248"
+    "guida_montante": "https://club.autodoc.co.uk/manuals/how-to-change-front-wheel-bearing-on-fiat-panda-169-replacement-guide-10248",
+    "coppie_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2745904"
   }
 }

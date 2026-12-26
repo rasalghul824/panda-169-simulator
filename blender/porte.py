@@ -24,7 +24,7 @@ ALA_MOBILE = (_f - S_ALA, _f)     # y dell'ala avvitata sulla porta, dietro la s
 VITE_PORTA = [A(su, ALA_MOBILE[0] - GIOCO, 470.0) for su in SU_CERNIERE]
 # Paraurti: sopra e sotto nella coda, di lato in un'aletta della coda.
 SU_P, SOTTO_P = 585.0, 150.0
-MUSO_P = 2838.0                                     # 3538 mm di lunghezza meno 700 di sbalzo davanti
+MUSO_P = 2825.0                                     # passo 2299 piu' 526 di sbalzo dietro (Fiat 2751165)
 S_P = QP["spessore"]
 MENSOLA_ALTA = SU_P - S_P - 2 * GIOCO               # faccia alta della mensola della coda
 MENSOLA_BASSA = SOTTO_P + S_P + 2 * GIOCO

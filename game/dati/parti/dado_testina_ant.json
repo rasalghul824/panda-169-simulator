@@ -18,11 +18,11 @@
   "ispezione": {
     "invito": "Provalo a mano sul filetto.",
     "azione": "Ispeziona",
-    "nuovo": {"esito": 0, "testo": "Autobloccante, sempre nuovo: 40 Nm, da confermare sul manuale. Se il perno gira, premi la testina nel cono"}
+    "nuovo": {"esito": 0, "testo": "Autobloccante, sempre nuovo: 40 Nm, dal manuale Fiat. Se il perno gira, premi la testina nel cono"}
   },
   "mostra": [["Filetto", "diametro_filetto"], ["Chiave", "chiave"]],
   "serraggi": {
-    "testina_sterzo": {"valore": 40, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_cuscinetto"}
+    "testina_sterzo": {"valore": 40, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: dado M10x1,25, 4 daNm."}
   },
   "montaggio": {"origine": "faccia d'appoggio", "asse_godot": "dado verso -Y"},
   "fonti": {
@@ -31,6 +31,7 @@
     "pezzidiricambio24": "https://www.pezzidiricambio24.it/ricambios/testine-sterzo/fiat/panda-169",
     "motordoctor": "https://www.motordoctor.it/testine-sterzo/fiat/panda",
     "autodoc": "https://www.auto-doc.it/pezzi-di-ricambio/testina-dello-sterzo-10703/fiat/panda/panda-169",
-    "guida_cuscinetto": "https://club.autodoc.co.uk/manuals/how-to-change-front-wheel-bearing-on-fiat-panda-169-replacement-guide-10248"
+    "guida_cuscinetto": "https://club.autodoc.co.uk/manuals/how-to-change-front-wheel-bearing-on-fiat-panda-169-replacement-guide-10248",
+    "coppie_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2745910"
   }
 }

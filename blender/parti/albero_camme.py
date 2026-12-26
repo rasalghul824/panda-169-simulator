@@ -21,7 +21,7 @@ def crea(variante="nuovo"):
             profilo = list(Polygon(profilo).intersection(Point(0, 0).buffer(q["diametro_base"] / 2 + 3.4, 64)).exterior.coords)[:-1]
         fondi(o, fetta(affinity.translate(Polygon(profilo), ASSE_CAMME, 0), y - l, y + l, 0.3))
     # Mezzo disco: il sensore lo vede una volta ogni due giri di manovella.
-    fondi(o, fetta(affinity.translate(Point(0, 0).buffer(22, 48).intersection(box(-30, -30, 30, 0)).union(Point(0, 0).buffer(14, 32)), ASSE_CAMME, 0), SENSORE_FASE_Y - 5, SENSORE_FASE_Y + 5, 0.3))
+    fondi(o, fetta(affinity.translate(Point(0, 0).buffer(22, 48).intersection(box(-30, -30, 30, 0)).union(Point(0, 0).buffer(14, 32)), ASSE_CAMME, 0), SENSORE_FASE_Y - 3, SENSORE_FASE_Y + 3, 0.3))
     sottrai(o, filettato("vite_puleggia_camme", P(ASSE_CAMME, 212, 0), DX, 2, 40, 2))
     # Albero cavo: l'olio entra dalla gola del supporto centrale e arriva agli altri due.
     sottrai(o, giro([(r - 0.8, -2.5), (r + 2, -2.5), (r + 2, 2.5), (r - 0.8, 2.5)], CAMME, DX, 64))

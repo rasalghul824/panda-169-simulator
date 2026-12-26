@@ -15,7 +15,7 @@ def crea(variante="nuovo"):
     n, rc, f = int(q["denti"]), q["diametro_corona"] / 2, -FACCIA_VOLANO
     s, rf = q["spessore"], q["diametro_frizione"] / 2
     disco = giro([(0, f), (113, f), (113, f + 12), (110, f + s), (rf + 2, f + s), (rf + 1, f + s - 0.8), (62, f + s - 0.8), (60, f + 11), (40, f + 9), (0, f + 9)], (0, 0, 0), SX, 128)
-    meno(disco, [cil((0, 0, 0), SX, f - 5, f + 40, 10.05, 48, 0.1)] + [passante(P(a, FACCIA_VOLANO - 9, c), SX, 5.1, -20, 30) for a, c in VITI_VOLANO])
+    meno(disco, [cil((0, 0, 0), SX, f - 5, f + 40, 10.05, 48, 0.1)] + [passante(P(a, FACCIA_VOLANO - 9, c), SX, 4.1, -20, 30) for a, c in VITI_VOLANO])
     meno(disco, [filettato("vite_spingidisco", P(u, -203.6, z), SX, 1, 17, 2) for u, z in VITI_SPINGIDISCO])
     passo = 2 * math.pi / n
     denti = []

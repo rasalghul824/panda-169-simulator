@@ -18,8 +18,8 @@
     "altezza_centraggio": {"valore": 13.0, "unita": "mm", "stato": "stimato", "nota": "Come davanti."},
     "spessore_flangia": {"valore": 9.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
     "diametro_corpo": {"valore": 62.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
-    "diametro_filetto_ruota": {"valore": 12.0, "unita": "mm", "stato": "stimato", "nota": "M12x1,25: stessi bulloni dell'anteriore."},
-    "passo_filetto_ruota": {"valore": 1.25, "unita": "mm", "stato": "stimato", "nota": "Come davanti."},
+    "diametro_filetto_ruota": {"valore": 12.0, "unita": "mm", "stato": "catalogo", "fonte": "dati_fiat", "nota": "Manuale Fiat: colonnette M12x1,25."},
+    "passo_filetto_ruota": {"valore": 1.25, "unita": "mm", "stato": "catalogo", "fonte": "dati_fiat", "nota": "Manuale Fiat: colonnette M12x1,25."},
     "diametro_filetto_viti": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "M8x1,25: stesse viti da 12."}
   },
   "varianti": {
@@ -34,13 +34,15 @@
   },
   "mostra": [["Flangia", "diametro_flangia"], ["Altezza", "altezza_totale"], ["Foro del fuso", "diametro_interno"]],
   "serraggi": {
-    "dado_mozzo_post": {"valore": 280, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_cuscinetto", "nota": "Chiave 32. Molto piu' stretto dell'anteriore."}
+    "dado_mozzo_post": {"valore": 280, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: M22x1,5, 28 daNm. Chiave 32."}
   },
   "montaggio": {"origine": "asse ruota, faccia del mozzo su cui appoggia il tamburo", "lato_ruota": "+Y", "alto_godot": "-X", "avanti_godot": "-Z"},
   "fonti": {
     "febi": "https://www.auto-doc.it/skf/1362653",
     "skf": "https://www.rexbo.it/skf/kit-cuscinetto-ruota-vkba3540",
     "guida_cuscinetto": "https://club.auto-doc.it/manuals/come-cambiare-cuscinetto-ruota-della-parte-posteriore-su-fiat-panda-169-guida-alla-sostituzione-10130",
-    "guida_ganasce": "https://club.auto-doc.it/manuals/come-cambiare-ganasce-freno-della-parte-posteriore-su-fiat-panda-169-guida-alla-sostituzione-10401"
+    "guida_ganasce": "https://club.auto-doc.it/manuals/come-cambiare-ganasce-freno-della-parte-posteriore-su-fiat-panda-169-guida-alla-sostituzione-10401",
+    "coppie_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2745915",
+    "dati_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2745915"
   }
 }

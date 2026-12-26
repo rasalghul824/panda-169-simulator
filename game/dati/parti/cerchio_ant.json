@@ -39,13 +39,14 @@
   },
   "mostra": [["Larghezza canale", "larghezza_canale"], ["Calettamento", "diametro_calettamento"], ["Campanatura ET", "campanatura_et"], ["Interasse fori", "interasse_fori"]],
   "serraggi": {
-    "bulloni_ruota": {"valore": 98, "unita": "Nm", "stato": "da_confermare", "nota": "98 Nm nei cataloghi e nella guida Autodoc attuale; 86 Nm per l'acciaio e 98 per la lega in un altro articolo Autodoc; 120 Nm in un vecchio PDF."}
+    "bulloni_ruota": {"valore": 86, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: M12x1,25, 8,6 daNm coi cerchi in ACCIAIO, 9,8 con quelli in lega."}
   },
   "montaggio": {"origine": "faccia che appoggia sul disco freno, asse ruota", "lato_ruota": "+Y", "nota": "Coppa ruota non modellata. La valvola sta in linea con un bullone."},
   "fonti": {
     "libretto": "https://aftersales.fiat.com/eLumData/IT/00/169_PANDA/00_169_PANDA_603.81.222_IT_01_07.07_L_LG/00_169_PANDA_603.81.222_IT_01_07.07_L_LG.pdf",
     "alcar": "https://www.tunershop.com/alcar-steelwheel-4450-5-0x13-et35-4x98-13-inch.html",
     "cerchio_foto": "https://www.uspartshop.cz/en/panda-169-alu-kola/fiat-panda-sheet-metal-wheel-5b-x-13--39-39--et35/",
-    "coppie": "https://www.auto-doc.it/info/misura-gomme-panda-169"
+    "coppie": "https://www.auto-doc.it/info/misura-gomme-panda-169",
+    "coppie_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2745915"
   }
 }

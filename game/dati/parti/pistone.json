@@ -10,7 +10,7 @@
   },
   "materiale": {"nome": "alluminio", "densita_kg_m3": 2700},
   "quote": {
-    "diametro": {"valore": 70.76, "unita": "mm", "stato": "stimato", "nota": "Alesaggio meno 0,04 mm di gioco. Da misurare a 10 mm dal fondo del mantello."},
+    "diametro": {"valore": 70.76, "unita": "mm", "stato": "catalogo", "fonte": "dati_fiat", "nota": "Manuale Fiat, 1.2 8v: 70,760-70,770 classe A, a 8,5 mm dal bordo basso. Gioco nella canna 0,030-0,050."},
     "altezza": {"valore": 48.0, "unita": "mm", "stato": "catalogo", "fonte": "pistone"},
     "altezza_compressione": {"valore": 28.0, "unita": "mm", "stato": "catalogo", "fonte": "pistone", "nota": "Dal centro dello spinotto al cielo."},
     "diametro_spinotto": {"valore": 17.98, "unita": "mm", "stato": "catalogo", "fonte": "pistone"},
@@ -35,6 +35,7 @@
   "montaggio": {"origine": "centro dello spinotto", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
   "fonti": {
     "pistone": "https://andreadisparts.com/en/products-1/pistons/arco-piston-fiat-70-8mm-std-8v-1242cc",
-    "pistone_2": "https://www.motordoctor.it/pistone/fiat/panda"
+    "pistone_2": "https://www.motordoctor.it/pistone/fiat/panda",
+    "dati_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2751254"
   }
 }

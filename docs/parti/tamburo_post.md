@@ -46,7 +46,7 @@ Le masse di tamburo e mozzo sono state avvicinate al catalogo ritoccando quote s
 ## Da verificare sull'auto
 
 - **Impianto**: scelto Bosch. I ricambi Lockheed non sono intercambiabili: controllare prima di comprare.
-- Filetto del dado (M22x1,5 stimato) e coppie: dado 280 Nm, viti tamburo 10 Nm, viti cilindretto 10 Nm.
+- Dal manuale Fiat: dado M22x1,5 a 280 Nm, viti del tamburo 12 Nm, viti del cilindretto M6 a 10 Nm.
 - Spessore minimo della guarnizione: 1,5 mm, da confermare sul manuale.
 - Sagoma di piatto, leva, puntone e molle: da foto o stimate.
 

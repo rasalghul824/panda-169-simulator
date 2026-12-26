@@ -7,8 +7,8 @@
   "codici": {"oem": [], "equivalenti": []},
   "materiale": {"nome": "acciaio zincato", "densita_kg_m3": 7850},
   "quote": {
-    "diametro_filetto": {"valore": 10.0, "unita": "mm", "stato": "stimato", "nota": "Dalle chiavi 15 e 17, usate per la M10. Da misurare."},
-    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "stimato", "nota": "Come le altre viti M10 dell'auto. Da misurare."},
+    "diametro_filetto": {"valore": 10.0, "unita": "mm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Dalla tabella delle coppie del manuale Fiat."},
+    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Dalla tabella delle coppie del manuale Fiat."},
     "chiave": {"valore": 17.0, "unita": "mm", "stato": "catalogo", "fonte": "guida"},
     "altezza": {"valore": 10.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
     "diametro_flangia": {"valore": 21.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
@@ -23,10 +23,11 @@
   },
   "mostra": [["Filetto", "diametro_filetto"], ["Altezza", "altezza"], ["Chiave", "chiave"]],
   "serraggi": {
-    "montante_ammortizzatore": {"valore": 75, "unita": "Nm", "stato": "da_confermare", "fonte": "guida", "nota": "Stesso valore nelle due guide Autodoc."}
+    "montante_ammortizzatore": {"valore": 75, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: dado M10x1,25, 7,5 daNm."}
   },
   "montaggio": {"origine": "faccia d'appoggio"},
   "fonti": {
-    "guida": "https://club.auto-doc.it/manuals/come-cambiare-ammortizzatore-a-molla-della-parte-anteriore-su-fiat-panda-169-guida-alla-sostituzione-10124"
+    "guida": "https://club.auto-doc.it/manuals/come-cambiare-ammortizzatore-a-molla-della-parte-anteriore-su-fiat-panda-169-guida-alla-sostituzione-10124",
+    "coppie_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2751329"
   }
 }

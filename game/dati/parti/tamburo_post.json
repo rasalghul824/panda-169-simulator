@@ -37,7 +37,7 @@
   },
   "mostra": [["Diametro interno", "diametro_interno"], ["Diametro massimo", "diametro_massimo"], ["Altezza", "altezza_totale"], ["Interasse fori", "interasse_fori"]],
   "serraggi": {
-    "viti_tamburo": {"valore": 10, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_cuscinetto", "nota": "Chiave 12, come le viti del disco."}
+    "viti_tamburo": {"valore": 12, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: 1,2 daNm. La tabella scrive M12: e' probabilmente la chiave."}
   },
   "montaggio": {"origine": "asse ruota, faccia del mozzo su cui appoggia il tamburo", "lato_ruota": "+Y", "alto_godot": "-X", "avanti_godot": "-Z", "smontare_prima": ["ruota_ant", "vite_disco_ant"]},
   "fonti": {
@@ -46,6 +46,7 @@
     "tuttoautoricambi": "https://www.tuttoautoricambi.it/pezzi-di-ricambio/fiat/freno-a-tamburo/panda-169.html",
     "motordoctor": "https://www.motordoctor.it/freni-a-tamburo/fiat/panda",
     "guida_ganasce": "https://club.auto-doc.it/manuals/come-cambiare-ganasce-freno-della-parte-posteriore-su-fiat-panda-169-guida-alla-sostituzione-10401",
-    "guida_cuscinetto": "https://club.auto-doc.it/manuals/come-cambiare-cuscinetto-ruota-della-parte-posteriore-su-fiat-panda-169-guida-alla-sostituzione-10130"
+    "guida_cuscinetto": "https://club.auto-doc.it/manuals/come-cambiare-cuscinetto-ruota-della-parte-posteriore-su-fiat-panda-169-guida-alla-sostituzione-10130",
+    "coppie_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2745905"
   }
 }

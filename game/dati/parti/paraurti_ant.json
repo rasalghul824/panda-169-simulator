@@ -29,10 +29,11 @@
       "nota": "Con questo il peso e' 3,2 kg: tra i 3,14 e i 4,0 delle schede. Da misurare."
     },
     "sbalzo": {
-      "valore": 700,
+      "valore": 713,
       "unita": "mm",
-      "stato": "stimato",
-      "nota": "Dal centro ruota al punto piu' avanti. Lunghezza 3538 meno passo 2299 = 1239 in tutto, davanti e dietro. Da misurare."
+      "stato": "catalogo",
+      "fonte": "dati_fiat",
+      "nota": "Manuale Fiat, disegno quotato: sbalzo davanti 713, passo 2299, sbalzo dietro 526, totale 3538."
     }
   },
   "varianti": {
@@ -81,6 +82,7 @@
   "fonti": {
     "elearn": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753353",
     "prasco": "https://www.espertoautoricambi.it/ricambi-online/paraurti/fiat-panda/panda-169",
-    "misure": "https://cararac.com/spec/fiat/panda/hatchback-2004/"
+    "misure": "https://cararac.com/spec/fiat/panda/hatchback-2004/",
+    "dati_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2751165"
   }
 }

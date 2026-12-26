@@ -7,8 +7,8 @@
   "codici": {"oem": [], "equivalenti": []},
   "materiale": {"nome": "acciaio zincato", "densita_kg_m3": 7850},
   "quote": {
-    "diametro_filetto": {"valore": 12.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
-    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_filetto": {"valore": 12.0, "unita": "mm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Dalla tabella delle coppie del manuale Fiat."},
+    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Dalla tabella delle coppie del manuale Fiat."},
     "altezza": {"valore": 10.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
     "chiave": {"valore": 19.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
   },
@@ -23,5 +23,5 @@
   "mostra": [["Filetto", "diametro_filetto"], ["Chiave", "chiave"]],
   "serraggi": {},
   "montaggio": {"origine": "faccia d'appoggio", "asse": "dado verso -Y"},
-  "fonti": {}
+  "fonti": {"coppie_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2751330"}
 }

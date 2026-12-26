@@ -21,9 +21,10 @@
     "nuovo": {"esito": 0, "testo": "Due, davanti, sui prigionieri della traversa: allentati reggono ancora il piantone mentre togli le viti dietro. Coppia dal manuale d'officina: qui c'è lo sterzo"}
   },
   "mostra": [["Filetto", "diametro_filetto"], ["Altezza", "altezza"], ["Chiave", "chiave"]],
-  "serraggi": {},
+  "serraggi": {"piantone": {"valore": 15, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: M8, 1,5 daNm."}},
   "montaggio": {"origine": "faccia d'appoggio", "asse_godot": "dado verso -Y"},
   "fonti": {
-    "elearn_traversa_bis": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753193"
+    "elearn_traversa_bis": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753193",
+    "coppie_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2751326"
   }
 }

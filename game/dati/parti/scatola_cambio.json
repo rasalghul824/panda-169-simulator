@@ -11,7 +11,7 @@
     "interasse_alberi": {"valore": 75.0, "unita": "mm", "stato": "stimato", "nota": "Tra primario e secondario. Da misurare."},
     "interasse_finale": {"valore": 110.0, "unita": "mm", "stato": "stimato", "nota": "Tra secondario e differenziale. Da misurare."},
     "lunghezza_cambio": {"valore": 362.0, "unita": "mm", "stato": "catalogo", "fonte": "c514", "nota": "Tutto il cambio, dalla campana al coperchio della quinta."},
-    "olio": {"valore": 1.65, "unita": "l", "stato": "da_confermare", "fonte": "olio", "nota": "Riferito al C514 in generale: controllare sul libretto."}
+    "olio": {"valore": 1.65, "unita": "l", "stato": "catalogo", "fonte": "dati_fiat", "nota": "Manuale Fiat, tabella dei liquidi."}
   },
   "varianti": {
     "nuova": {"etichetta": "Buona", "modello": "res://modelli/scatola_cambio_nuova.glb"},
@@ -28,6 +28,7 @@
   "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
   "fonti": {
     "c514": "https://www.fiatforum.com/threads/more-gearbox-qs-c514-vs-c510.179935/",
-    "olio": "https://gearboxlist.com/fiat/c514/"
+    "olio": "https://gearboxlist.com/fiat/c514/",
+    "dati_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2751183"
   }
 }

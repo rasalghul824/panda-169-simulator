@@ -14,7 +14,7 @@ def crea(variante="nuovo"):
     s, m = q["spessore"] / 2 - 0.2, q["larghezza"] / 2
     sagoma = unary_union([box(0, -m, 12, m), Point(0, 0).buffer(q["altezza"], 48).intersection(box(0, -40, 40, 40))]).difference(Point(0, 0).buffer(QC["diametro_supporti"] / 2 + 0.03, 48))
     o = fetta(sagoma, -s, s, 0.4)
-    meno(o, [cil(P(0, 0, z), SU, -5, 30, 3.7, 32, 0.1) for z in (-25.0, 25.0)])
+    meno(o, [cil(P(0, 0, z), SU, -5, 30, 4.3, 32, 0.1) for z in (-25.0, 25.0)])
     return pezzo(ID, [(o, "alluminio", GETTO)])
 
 

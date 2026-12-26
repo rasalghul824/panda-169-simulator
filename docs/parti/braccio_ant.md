@@ -30,7 +30,7 @@ Misure di catalogo per perno, fori, interassi e lunghezze. Fusione a bordi rialz
 
 - Che cosa misurano i 316 mm del braccio e i 144 della testina. Boccola posteriore: diametro e verso.
 - Bulloni: diametri dedotti dai fori (12,2 e 14,2), lunghezze stimate.
-- Coppie: 32, 40, 23 e 120 Nm dalle guide Autodoc. I bulloni del braccio si stringono in posizione di marcia.
+- Coppie (manuale Fiat): testa sferica 32 Nm, testina 40, bielletta 50 (non 23), braccio 120. I bulloni del braccio si stringono in posizione di marcia.
 - La culla e' solo un tratto, con forma ipotizzata.
 
 ## Correzioni ad altri pezzi

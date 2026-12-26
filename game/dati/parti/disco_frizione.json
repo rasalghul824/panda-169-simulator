@@ -7,7 +7,7 @@
   "codici": {"oem": [], "equivalenti": []},
   "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
   "quote": {
-    "diametro": {"valore": 180.0, "unita": "mm", "stato": "catalogo", "fonte": "frizione_misure"},
+    "diametro": {"valore": 180.0, "unita": "mm", "stato": "catalogo", "fonte": "frizione_misure", "nota": "Manuale Fiat (2751202): 181,5 fuori e 127 dentro."},
     "diametro_interno": {"valore": 126.0, "unita": "mm", "stato": "catalogo", "fonte": "frizione_misure"},
     "denti": {"valore": 20, "unita": "n", "stato": "catalogo", "fonte": "frizione_misure"},
     "profilo_esterno": {"valore": 17.3, "unita": "mm", "stato": "catalogo", "fonte": "profilo_mozzo", "nota": "Millerighe 15,1 x 17,3."},

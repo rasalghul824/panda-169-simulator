@@ -57,12 +57,12 @@ def test_pesi_plausibili():
 
 
 def test_ingombri_del_libretto(fermo):
-    """Larghezza 1578, altezza 1540 (terra a -236: gomma da 275 e scocca abbassata di 39), lunghezza 3538 con 700 mm di sbalzo davanti."""
+    """Larghezza 1578, altezza 1540 (terra a -236: gomma da 275 e scocca abbassata di 39), lunghezza 3538 con 713 mm di sbalzo davanti."""
     s = [np.array(m.bounding_box()) for k, m in fermo.items() if k.startswith(("fiancata", "tetto", "porta_", "paraurti", "portellone"))]
     a, c = np.min([b[:3] for b in s], 0), np.max([b[3:] for b in s], 0)
     assert 1570 < c[1] - a[1] <= 1578 and (c[1] + a[1]) / 2 == pytest.approx(-678, abs=0.1)
     assert -a[0] + 236 == pytest.approx(B.Q["tetto"]["altezza_auto"], abs=2)
-    assert c[2] + 700 == pytest.approx(B.Q["paraurti_post"]["lunghezza_auto"], abs=2)
+    assert c[2] + 713 == pytest.approx(B.Q["paraurti_post"]["lunghezza_auto"], abs=2)
 
 
 @pytest.mark.parametrize("variante", (0, 1))

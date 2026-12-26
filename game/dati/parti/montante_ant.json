@@ -44,9 +44,9 @@
   },
   "mostra": [["Sede cuscinetto", "diametro_sede_cuscinetto"], ["Interasse bulloni", "interasse_bulloni"], ["Interasse pinza", "interasse_pinza"], ["Braccio sterzo", "braccio_sterzo"]],
   "serraggi": {
-    "montante_ammortizzatore": {"valore": 75, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_cuscinetto", "nota": "Due bulloni, chiavi 15 e 17. Stesso valore nelle due guide Autodoc."},
-    "testa_sferica": {"valore": 32, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_cuscinetto", "nota": "Bullone del morsetto, chiavi 13 e 16."},
-    "testina_sterzo": {"valore": 40, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_cuscinetto", "nota": "Dado chiave 17."},
+    "montante_ammortizzatore": {"valore": 75, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: dado M10x1,25, 7,5 daNm."},
+    "testa_sferica": {"valore": 32, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: dado della testa sferica, 3,2 daNm. Li' il dado e' M8, qui M10 stimato: da misurare."},
+    "testina_sterzo": {"valore": 40, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: dado M10x1,25, 4 daNm."},
     "sensore_abs": {"valore": 7, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_cuscinetto", "nota": "Esagono incassato 5. Un'altra guida riporta 4 Nm."}
   },
   "montaggio": {"origine": "asse ruota, faccia interna del disco nuovo", "lato_ruota": "+Y", "alto_godot": "-X", "avanti_godot": "-Z", "smontare_prima": ["disco_freno_ant", "dado_semiasse_ant", "sensore_abs_ant", "bullone_montante_ant", "testina_sterzo_ant", "bullone_sfera_ant"]},
@@ -56,6 +56,7 @@
     "testina_moog": "https://www.motordoctor.it/testine-sterzo/fiat/panda",
     "guida_cuscinetto": "https://club.autodoc.co.uk/manuals/how-to-change-front-wheel-bearing-on-fiat-panda-169-replacement-guide-10248",
     "guida_ammortizzatore": "https://club.auto-doc.it/manuals/come-cambiare-ammortizzatore-a-molla-della-parte-anteriore-su-fiat-panda-169-guida-alla-sostituzione-10124",
-    "skf": "https://www.autodoc.de/autoteile/radnabe-10678/fiat/panda/panda-169/17628-1-2"
+    "skf": "https://www.autodoc.de/autoteile/radnabe-10678/fiat/panda/panda-169/17628-1-2",
+    "coppie_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2745910"
   }
 }

@@ -7,12 +7,12 @@
   "codici": {"oem": [], "equivalenti": []},
   "materiale": {"nome": "acciaio zincato", "densita_kg_m3": 7850},
   "quote": {
-    "diametro_filetto": {"valore": 10.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
-    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "stimato", "nota": "Passo usuale per questo diametro. Da misurare."},
+    "diametro_filetto": {"valore": 12.0, "unita": "mm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Dalla tabella delle coppie del manuale Fiat."},
+    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Dalla tabella delle coppie del manuale Fiat."},
     "lunghezza": {"valore": 48.0, "unita": "mm", "stato": "stimato", "nota": "Ricavata dallo spessore da stringere. Da misurare."},
-    "chiave": {"valore": 15.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "chiave": {"valore": 18.0, "unita": "mm", "stato": "stimato", "nota": "Come le altre M12 dell'avantreno. Da misurare."},
     "altezza_testa": {"valore": 7.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
-    "diametro_flangia": {"valore": 20.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+    "diametro_flangia": {"valore": 24.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
   },
   "varianti": {
     "nuova": {"etichetta": "Nuova", "modello": "res://modelli/vite_scatola_sterzo_nuova.glb"}
@@ -20,10 +20,10 @@
   "ispezione": {
     "invito": "Guarda filetto e spigoli.",
     "azione": "Ispeziona",
-    "nuova": {"esito": 0, "testo": "Due viti tengono la scatola sulla traversa. Se si allentano lo sterzo batte. Coppia sul manuale d'officina"}
+    "nuova": {"esito": 0, "testo": "Due viti tengono la scatola sulla traversa. Se si allentano lo sterzo batte. 80 Nm dal manuale Fiat, dinamometrica"}
   },
   "mostra": [["Filetto", "diametro_filetto"], ["Lunghezza", "lunghezza"], ["Chiave", "chiave"]],
-  "serraggi": {},
+  "serraggi": {"scatola_traversa": {"valore": 80, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: M12x1,25, 8 daNm."}},
   "montaggio": {"origine": "sotto la testa", "asse_godot": "gambo verso -Y"},
-  "fonti": {}
+  "fonti": {"coppie_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2751327"}
 }

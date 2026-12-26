@@ -10,11 +10,11 @@
   },
   "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
   "quote": {
-    "diametro": {"valore": 31.97, "unita": "mm", "stato": "stimato", "nota": "Sede da 32. Da misurare."},
+    "diametro": {"valore": 34.985, "unita": "mm", "stato": "catalogo", "fonte": "dati_fiat", "nota": "Manuale Fiat, 1.2 8v: 34,975-34,995 mm."},
     "altezza": {"valore": 26.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
     "spessore_pastiglia": {"valore": 3.7, "unita": "mm", "stato": "catalogo", "fonte": "pastiglie", "nota": "Pastiglie da 3,30 a 4,05 a passi di 0,05: qui una media."},
     "diametro_pastiglia": {"valore": 27.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
-    "gioco": {"valore": 0.4, "unita": "mm", "stato": "da_confermare", "fonte": "coppie", "nota": "Aspirazione 0,40, scarico 0,45: da un forum, a motore freddo. Verificare sul manuale."}
+    "gioco": {"valore": 0.4, "unita": "mm", "stato": "catalogo", "fonte": "dati_fiat", "nota": "Manuale Fiat, 1.2 8v: 0,40 +/- 0,05 aspirazione, 0,45 +/- 0,05 scarico. Un'altra tabella (2751266) da' 0,30-0,40 e 0,40-0,50. A motore freddo."}
   },
   "varianti": {
     "nuova": {"etichetta": "Buona", "modello": "res://modelli/punteria_nuova.glb"},
@@ -31,6 +31,7 @@
   "montaggio": {"origine": "faccia alta della pastiglia, a valvola chiusa", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
   "fonti": {
     "coppie": "https://lnx.ilpuntomanutenzione.it/forum/threads/motore-1-2-8v-188a4000-coppie-di-serraggio.524/",
-    "pastiglie": "https://www.auto-doc.it/pezzi-di-ricambio/guida-guarnizione-regolazione-valvole-10477/fiat/panda/panda-169/18093-1-2-4x4-169-axb2a"
+    "pastiglie": "https://www.auto-doc.it/pezzi-di-ricambio/guida-guarnizione-regolazione-valvole-10477/fiat/panda/panda-169/18093-1-2-4x4-169-axb2a",
+    "dati_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2751241"
   }
 }

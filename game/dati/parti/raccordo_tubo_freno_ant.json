@@ -24,9 +24,10 @@
     "corroso": {"esito": 1, "testo": "Corroso: si arrotonda o torce il tubo rigido. Sbloccante e chiave per raccordi, mai quella a forchetta"}
   },
   "mostra": [["Filetto", "diametro_filetto"], ["Chiave", "chiave"], ["Tubo rigido", "diametro_tubo_rigido"]],
-  "serraggi": {},
+  "serraggi": {"raccordo": {"valore": 16, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: raccordo M10, 1,6 daNm."}},
   "montaggio": {"smontare_prima": []},
   "fonti": {
-    "ridex": "https://www.auto-doc.at/ridex/13631602"
+    "ridex": "https://www.auto-doc.at/ridex/13631602",
+    "coppie_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2745904"
   }
 }

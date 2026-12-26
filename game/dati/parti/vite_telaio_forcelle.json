@@ -23,9 +23,10 @@
     "nuova": {"esito": 0, "testo": "Due viti: senza di loro le aste non sono guidate"}
   },
   "mostra": [["Filetto", "diametro_filetto"], ["Lunghezza", "lunghezza"], ["Chiave", "chiave"]],
-  "serraggi": {},
+  "serraggi": {"leveraggio": {"valore": 15, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: leveraggio interno, M8, 1,5 daNm."}},
   "montaggio": {"origine": "sotto la testa", "asse_godot": "gambo verso -Y"},
   "fonti": {
-    "viti_campana": "https://fiatforum.com/threads/clutch-slip-2004-panda-1-2.483277/page-3"
+    "viti_campana": "https://fiatforum.com/threads/clutch-slip-2004-panda-1-2.483277/page-3",
+    "coppie_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2751314"
   }
 }

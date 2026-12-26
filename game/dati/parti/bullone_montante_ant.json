@@ -7,8 +7,8 @@
   "codici": {"oem": [], "equivalenti": []},
   "materiale": {"nome": "acciaio zincato", "densita_kg_m3": 7850},
   "quote": {
-    "diametro_filetto": {"valore": 10.0, "unita": "mm", "stato": "stimato", "nota": "Dalle chiavi 15 e 17, usate per la M10. Da misurare."},
-    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "stimato", "nota": "Come le altre viti M10 dell'auto. Da misurare."},
+    "diametro_filetto": {"valore": 10.0, "unita": "mm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Dalla tabella delle coppie del manuale Fiat."},
+    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Dalla tabella delle coppie del manuale Fiat."},
     "lunghezza": {"valore": 55.0, "unita": "mm", "stato": "stimato", "nota": "Staffa e montante 36,4 mm, dado 10 mm e qualche filetto che sporge, come in foto."},
     "chiave": {"valore": 15.0, "unita": "mm", "stato": "catalogo", "fonte": "guida"},
     "altezza_testa": {"valore": 7.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
@@ -21,15 +21,16 @@
   "ispezione": {
     "invito": "Controlla filetto e gambo.",
     "azione": "Ispeziona",
-    "nuovo": {"esito": 0, "testo": "Filetto integro. Si tiene fermo con la 15 e si gira il dado con la 17: 75 Nm, da confermare sul manuale"},
+    "nuovo": {"esito": 0, "testo": "Filetto integro. Si tiene fermo con la 15 e si gira il dado con la 17: 75 Nm, dal manuale Fiat"},
     "arrugginito": {"esito": 1, "testo": "Prima di svitare: spazzola e sbloccante. Se il filetto è rovinato o il gambo segnato, bullone e dado nuovi"}
   },
   "mostra": [["Filetto", "diametro_filetto"], ["Lunghezza", "lunghezza"], ["Chiave", "chiave"]],
   "serraggi": {
-    "montante_ammortizzatore": {"valore": 75, "unita": "Nm", "stato": "da_confermare", "fonte": "guida", "nota": "Stesso valore nelle due guide Autodoc."}
+    "montante_ammortizzatore": {"valore": 75, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: dado M10x1,25, 7,5 daNm."}
   },
   "montaggio": {"origine": "sotto la testa", "gambo_godot": "-Y", "nota": "Testa davanti e dado dietro, come in foto (passo 16)."},
   "fonti": {
-    "guida": "https://club.auto-doc.it/manuals/come-cambiare-ammortizzatore-a-molla-della-parte-anteriore-su-fiat-panda-169-guida-alla-sostituzione-10124"
+    "guida": "https://club.auto-doc.it/manuals/come-cambiare-ammortizzatore-a-molla-della-parte-anteriore-su-fiat-panda-169-guida-alla-sostituzione-10124",
+    "coppie_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2751329"
   }
 }

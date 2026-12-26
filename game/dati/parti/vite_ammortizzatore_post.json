@@ -7,8 +7,8 @@
   "codici": {"oem": [], "equivalenti": []},
   "materiale": {"nome": "acciaio zincato", "densita_kg_m3": 7850},
   "quote": {
-    "diametro_filetto": {"valore": 10.0, "unita": "mm", "stato": "stimato", "nota": "Dalla chiave."},
-    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_filetto": {"valore": 10.0, "unita": "mm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Dalla tabella delle coppie del manuale Fiat."},
+    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Dalla tabella delle coppie del manuale Fiat."},
     "lunghezza": {"valore": 71.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
     "chiave": {"valore": 15.0, "unita": "mm", "stato": "catalogo", "fonte": "guida_ammortizzatori"},
     "altezza_testa": {"valore": 9.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
@@ -20,12 +20,13 @@
   "ispezione": {
     "invito": "Guarda il filetto.",
     "azione": "Ispeziona",
-    "nuova": {"esito": 0, "testo": "Si avvita nella scocca, da fuori: 70 Nm, da confermare sul manuale. Se gira a vuoto, è rovinata la boccola filettata"}
+    "nuova": {"esito": 0, "testo": "Si avvita nella scocca, da fuori: 70 Nm, dal manuale Fiat. Se gira a vuoto, è rovinata la boccola filettata"}
   },
   "mostra": [["Filetto", "diametro_filetto"], ["Lunghezza", "lunghezza"], ["Chiave", "chiave"]],
-  "serraggi": {},
+  "serraggi": {"vite_superiore": {"valore": 70, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: M10x1,25, 7 daNm."}},
   "montaggio": {"origine": "sotto la testa", "asse": "gambo verso -Y"},
   "fonti": {
-    "guida_ammortizzatori": "https://club.auto-doc.it/manuals/come-cambiare-ammortizzatori-della-parte-posteriore-su-fiat-panda-169-guida-alla-sostituzione-10129"
+    "guida_ammortizzatori": "https://club.auto-doc.it/manuals/come-cambiare-ammortizzatori-della-parte-posteriore-su-fiat-panda-169-guida-alla-sostituzione-10129",
+    "coppie_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2751330"
   }
 }

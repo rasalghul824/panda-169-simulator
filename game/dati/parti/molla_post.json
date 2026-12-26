@@ -8,7 +8,7 @@
   "materiale": {"nome": "acciaio per molle", "densita_kg_m3": 7850},
   "massa_catalogo_kg": [1.77, 1.8],
   "quote": {
-    "lunghezza_libera": {"valore": 305.0, "unita": "mm", "stato": "catalogo", "fonte": "topautoricambi", "nota": "Tra 299 e 308 mm secondo il marchio. 318 mm con filo da 13: versione 4x4."},
+    "lunghezza_libera": {"valore": 305.0, "unita": "mm", "stato": "catalogo", "fonte": "topautoricambi", "nota": "Tra 299 e 308 mm secondo il marchio. 318 mm con filo da 13: versione 4x4. Manuale Fiat (2751213), 1.2 8v: filo 12, 4,5 spire, 295,5 mm libera, 310 daN a 202,5 mm."},
     "diametro_filo": {"valore": 12.0, "unita": "mm", "stato": "catalogo", "fonte": "topautoricambi"},
     "diametro_esterno": {"valore": 120.0, "unita": "mm", "stato": "catalogo", "fonte": "topautoricambi"},
     "spire": {"valore": 5.8, "unita": "mm", "stato": "catalogo", "fonte": "autodoc"},
