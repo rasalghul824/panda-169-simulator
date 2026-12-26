@@ -38,10 +38,10 @@ func ha_lato() -> bool:
 static func separa(modello_: Node3D) -> Dictionary:
 	var origine := (modello_ if modello_ is MeshInstance3D else modello_.find_children("*", "MeshInstance3D", true, false)[0]) as MeshInstance3D
 	var parti := {}
+	var facce: Array = origine.mesh.get("_surfaces")  # come stanno in memoria: tengono le versioni semplificate per quando il pezzo e' lontano
 	for sup in origine.mesh.get_surface_count():
 		var m := ArrayMesh.new()
-		m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, origine.mesh.surface_get_arrays(sup))
-		m.surface_set_material(0, origine.mesh.surface_get_material(sup))
+		m.set("_surfaces", [facce[sup]])
 		var n := MeshInstance3D.new()
 		n.mesh = m
 		n.name = origine.mesh.surface_get_material(sup).resource_name

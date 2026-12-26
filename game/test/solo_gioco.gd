@@ -16,6 +16,7 @@ func _esegui() -> void:
 		print("       smontaggi.json rifatto: aggiungilo al commit")
 	p.salvataggio()
 	p.regole()
+	p.prestazioni()
 	var g := Gioco.new()
 	g.visore = v
 	g.file = p.FILE

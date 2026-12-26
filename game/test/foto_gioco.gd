@@ -36,6 +36,8 @@ func _vai() -> void:
 	Salvataggio.cancella(g.file)
 	root.add_child(g)
 	g.pagine._applica_testo(true)
+	g.prestazioni.set_process(false)  # le foto vogliono ogni fotogramma
+	OS.low_processor_usage_mode = false
 	v.officina.leggera = true
 	g.apri_menu()
 	await _scatta("menu", 1.5)
