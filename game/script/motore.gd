@@ -18,6 +18,7 @@ const DIETRO := Vector3(0, 0, 1)
 
 ## Per ogni passo: [inizio del nome, "vite" o spostamento in mm, da, a]. Le viti escono verso la loro testa, i dadi dalla parte opposta.
 const MOSSE := {
+	"termostato_tolto": [["termostato", -DX * 120, 0.0, 1.0]],
 	"servizi_tolti": [["vite_accessori alternatore", "vite", 0.0, 0.4], ["cinghia_servizi", DX * 160, 0.3, 0.7], ["alternatore", -DIETRO * 220, 0.5, 1.0]],
 	"accensione_tolta": [["bobina_accensione", (SU - DIETRO) * 170, 0.0, 0.5], ["candela", "vite", 0.4, 1.0]],
 	"aspirazione_tolta": [["rampa_iniettori", SU * 170, 0.0, 0.4], ["corpo_farfallato", SU * 170, 0.1, 0.5], ["vite_accessori aspirazione", "vite", 0.3, 0.7], ["collettore_aspirazione", DIETRO * 230, 0.6, 1.0]],
@@ -29,7 +30,7 @@ const MOSSE := {
 	"coperchio_tolto": [["sensore_fase", SU * 90, 0.0, 0.3], ["vite_coperchio", "vite", 0.1, 0.5], ["coperchio_punterie", SU * 200, 0.4, 1.0]],
 	"camme_tolte": [["vite_puleggia_camme", "vite", 0.0, 0.3], ["puleggia_camme", DX * 150, 0.2, 0.5], ["vite_camme", "vite", 0.4, 0.7], ["cappello_camme", SU * 150, 0.6, 0.85], ["albero_camme", SU * 200, 0.7, 1.0]],
 	"punterie_tolte": [["punteria", SU * 160, 0.0, 1.0]],
-	"testata_tolta": [["termostato", -DX * 120, 0.0, 0.3], ["vite_testata", "vite", 0.0, 0.5], ["testata", SU * 230, 0.5, 1.0, true], ["valvola", SU * 230, 0.5, 1.0, true], ["paraolio_valvola", SU * 230, 0.5, 1.0, true], ["molla_valvola", SU * 230, 0.5, 1.0, true], ["piattello_valvola", SU * 230, 0.5, 1.0, true]],
+	"testata_tolta": [["vite_testata", "vite", 0.0, 0.5], ["testata", SU * 230, 0.5, 1.0, true], ["valvola", SU * 230, 0.5, 1.0, true], ["paraolio_valvola", SU * 230, 0.5, 1.0, true], ["molla_valvola", SU * 230, 0.5, 1.0, true], ["piattello_valvola", SU * 230, 0.5, 1.0, true]],
 	"valvole_tolte": [["piattello_valvola", SU * 150, 0.0, 0.35], ["molla_valvola", SU * 130, 0.15, 0.5], ["paraolio_valvola", SU * 120, 0.3, 0.6], ["valvola", -SU * 130, 0.4, 0.8], ["testata", SU * 200, 0.8, 1.0], ["guarnizione_testata", SU * 150, 0.8, 1.0]],
 	"coppa_tolta": [["tappo_coppa", "vite", 0.0, 0.3], ["filtro_olio", "filtro", 0.0, 0.4], ["astina_olio", SU * 150, 0.1, 0.4], ["vite_coppa", "vite", 0.2, 0.6], ["coppa_olio", -SU * 200, 0.5, 0.8], ["pescante_olio", -SU * 160, 0.7, 1.0]],
 	"pistoni_tolti": [["vite_biella", "vite", 0.0, 0.4], ["biella cappello", -SU * 130, 0.3, 0.6], ["semicuscinetto_biella basso", -SU * 110, 0.3, 0.6], ["biella", SU * 330, 0.5, 1.0], ["semicuscinetto_biella alto", SU * 330, 0.5, 1.0], ["pistone", SU * 330, 0.5, 1.0], ["fasce_pistone", SU * 330, 0.5, 1.0]],
@@ -44,6 +45,7 @@ const PASSI := [
 	["Segui l'olio", "olio", 1.0, "Pescante, pompa, filtro, poi il canale lungo il basamento: da lì ai cinque supporti e, dentro l'albero, alle bielle. Un ramo sale attorno a una vite della testata e riempie l'albero a camme, che è cavo. Percorso ipotizzato."],
 	["Spegni il motore", "olio", 0.0, "Fermo il motore, la pressione sparisce. Spia rossa accesa in marcia = niente olio ai perni: spegni SUBITO, bastano pochi secondi per rovinare l'albero. Prima si guarda l'astina, poi il pressostato."],
 	["Richiudi", "spaccato", 0.0, "L'albero a camme gira a metà velocità: 24 denti sotto, 48 sopra. Ogni valvola si apre una volta ogni due giri."],
+	["Togli il termostato", "termostato_tolto", 1.0, "Sull'auto, a motore FREDDO e acqua scolata: vista 'Raffreddamento'. Sta sul lato del cambio della testata. Provalo in un pentolino col termometro: deve cominciare ad aprire verso 87 gradi."],
 	["Estrai il motore", "estratto", 1.0, "Batteria staccata, liquidi scolati, auto sui cavalletti. Il motore pesa circa un quintale col cambio: serve la gru, mai a braccia. Per molti lavori invece resta al suo posto."],
 	["Togli l'alternatore", "servizi_tolti", 1.0, "Chiave 13. Allenta l'alternatore, la cinghia dei servizi viene via. Segna il verso di rotazione se la rimonti."],
 	["Togli le candele", "accensione_tolta", 1.0, "Tira i cappucci, non i cavi. Soffia via lo sporco prima di svitare, o finisce nei cilindri. Chiave 16, sempre a motore freddo."],
@@ -86,9 +88,11 @@ const PASSI := [
 	["Rimetti le candele", "accensione_tolta", 0.0, "Imbocca con le dita per tre giri, poi 23 Nm. Ogni cavo al suo cilindro."],
 	["Rimonta l'alternatore", "servizi_tolti", 0.0, "Cinghia 4PK668 ben dentro le gole di tutte e due le pulegge."],
 	["Rimonta nell'auto", "estratto", 0.0, "Olio e acqua nuovi, spurgo dell'aria. Primo avvio: la spia dell'olio deve spegnersi in pochi secondi, altrimenti spegni subito. Poi guarda sotto: nessuna goccia."],
+	["Rimetti il termostato", "termostato_tolto", 0.0, "Guarnizione nuova, piani puliti, viti strette poco per volta. Poi riempi e spurga: un termostato nuovo con aria dentro scalda come uno rotto."],
 ]
 ## Dove guarda la camera: punto nel sistema del motore (mm), distanza, rotazione. Gli altri passi mostrano tutto il motore.
 const VICINO := {
+	"termostato_tolto": [Vector3(-230, -190, 25), 0.7, Vector2(2.75, 0.8)],
 	"spaccato": [Vector3(-170, 0, 0), 0.85, Vector2(0.5, 0.15)], "giri": [Vector3(-170, 0, 0), 0.85, Vector2(0.62, 0.12)],
 	"olio": [Vector3(-120, 0, 0), 0.95, Vector2(2.55, 0.12)],
 	"accensione_tolta": [Vector3(-270, 0, -60), 0.81, Vector2(2.5, 0.35)], "aspirazione_tolta": [Vector3(-230, 0, 120), 0.98, Vector2(-0.6, 0.35)], "scarico_tolto": [Vector3(-150, 0, -150), 0.94, Vector2(2.6, 0.15)],

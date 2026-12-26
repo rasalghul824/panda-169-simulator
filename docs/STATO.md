@@ -102,7 +102,7 @@ Scheda unica: `docs/parti/impianto_freni.md`. Freni, sospensioni e sterzo sono c
 | Distribuzione | Fatto: 13 schede, 33 quote da verificare |
 | Accessori | Fatto: 17 schede, 28 quote da verificare. Due sonde lambda; fori filettati per i sensori |
 | Passaggi dell'olio | Fatto: fori veri dalla pompa alle camme, percorso ipotizzato; passo "Segui l'olio" |
-| Vista "Motore" | Fatto: gira davvero (cursore), trasparenza, 47 passi |
+| Vista "Motore" | Fatto: gira davvero (cursore), trasparenza, 49 passi |
 
 Scheda unica: `docs/parti/motore.md`. Versione: 188A4.000 dal motore 2533529 (valvole con gambo da 5, cinghia larga 22), senza clima.
 

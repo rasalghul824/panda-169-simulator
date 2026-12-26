@@ -73,7 +73,7 @@ La chiave di firma nasce in `~/.officina_panda`, fuori dalla repo. Con la stessa
 
 ## Non fatto
 
-- **Tredici guasti su 120 senza smontaggio**, perche' nessuna vista toglie quel pezzo: cavo di massa, masse dei fendinebbia e del fanale, interruttore dello stop, filo del clacson, motorino del tergicristallo, rete delle centraline, interruttore inerziale, termostato, sensore ABS dietro, boccola dell'assale, lampada del retronebbia, pianale. Li' la riparazione e' un pulsante e 60 minuti stimati. Lo stesso vale se si ordinano per sbaglio motorino d'avviamento, clacson, centralina motore, gruppo ABS, freccia laterale o scontrino del portellone. Appena una vista avra' il passo, funzionera' da sola. L'elenco aggiornato lo stampa `solo_gioco.gd`.
+- **Tre pezzi si riparano ancora a tempo** (un pulsante e 60 minuti stimati): boccola dell'assale, che vuole la pressa; pianale, che e' saldato; cursori dei sincronizzatori, perche' la strada dura piu' di due ore. L'elenco aggiornato lo stampa `solo_gioco.gd`.
 - Si lavora sempre sul lato destro, anche quando il guasto e' a sinistra.
 - Un guasto per auto, come nella diagnosi.
 - Niente suoni nei menu, niente attrezzi da comprare.
