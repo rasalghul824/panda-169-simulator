@@ -2,7 +2,7 @@
 
 importer="3d_texture"
 type="CompressedTexture3D"
-uid="uid://beigypuabkhy"
+uid="uid://djotqtl6cta2e"
 path="res://.godot/imported/dado_scarico_nuovo.png-eef0ced3576d6cd15e86773029b68dfc.ctex3d"
 metadata={
 "vram_texture": false
@@ -25,4 +25,4 @@ compress/channel_pack=1
 mipmaps/generate=false
 mipmaps/limit=-1
 slices/horizontal=5
-slices/vertical=9
+slices/vertical=11

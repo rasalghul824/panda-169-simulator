@@ -617,6 +617,7 @@ const PEZZI := {
 	"guarnizione_scarico": {"guarnizione": ["attrito", {"tinta": Color(0.62, 0.62, 0.64), "ruvido_min": 0.4, "ruvido_max": 0.8}, {"tinta": Color(0.48, 0.44, 0.40), "carbone": 0.45, "ruggine": 0.25}, {"bruciata": {"carbone": 0.80}}]},
 	"dado_scarico": {"zinco": ["rame", {}, {"tinta": Color(0.62, 0.44, 0.36), "ruggine": 0.66, "ruggine_viva": 0.45, "calore": 0.4}]},
 	"fascetta_scarico": {"staffa": ["zincato", {}, V_ZINCO, {"arrugginita": {"ruggine": 0.74}}], "sella": ["zincato", {}, V_ZINCO, {"arrugginita": {"ruggine": 0.74}}]},
+	"fascetta_catalizzatore": {"staffa": ["zincato", {}, V_ZINCO, {"arrugginita": {"ruggine": 0.70, "calore": 0.35}}], "sella": ["zincato", {}, V_ZINCO, {"arrugginita": {"ruggine": 0.70, "calore": 0.35}}]},
 	"gommino_scarico": {"gomma": ["gomma", {}, V_GOMMA]},
 	"gancio_scarico": {"scocca": ["fosfatato", {}, V_ZINCO]},
 	"paracalore_scarico": {"alluminio": FOGLIO_ALLUMINIO},

@@ -28,7 +28,7 @@ Elenco dei pezzi che mancano: `python3 strumenti/grafica_mancante.py 2`.
 ![Gruppo 4, a sinistra da nuovo, a destra da usato](img/realistica_gruppo4.jpg)
 ![Gruppo 5, a sinistra da nuovo, a destra da usato](img/realistica_gruppo5.jpg)
 ![Gruppo 6: nuovo, usato, in trasparenza](img/realistica_gruppo6.jpg)
-![Gruppo 7: scarico nuovo e usato, serbatoio in trasparenza, silenziatore, bocchettone](img/realistica_gruppo7.jpg)
+![Gruppo 7: scarico nuovo e usato, serbatoio in trasparenza, silenziatore, collare arrugginito](img/realistica_gruppo7.jpg)
 ![Gruppo 8: vano motore, circuiti, faro nuovo e opaco](img/realistica_gruppo8.jpg)
 ![Gruppo 9: fiancata nuova e arrugginita, pianale e paratia marci, supporto della batteria](img/realistica_gruppo9.jpg)
 ![Gruppo 10: muso nuovo, usato e a cofano aperto; porta marcia, tetto, parabrezza](img/realistica_gruppo10.jpg)

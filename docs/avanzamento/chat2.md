@@ -5,9 +5,9 @@
 | 9, scocca e cellula | Fatto: 18 pezzi. Viste "Scocca" e "Cellula" accese |
 | 10, carrozzeria, porte e vetri | Fatto: 68 pezzi, vista "Carrozz." accesa |
 | 12, attrezzi | Fatto: 151 oggetti, anche in mano nella modalita' Lavora. Pulsanti "Nuovi" e "Usati" nella cassetta |
-| 7, benzina e scarico | Pronto sul ramo `chat2-grafica`: va su main quando la chat 4 ha messo la flangia di scarico |
+| 7, benzina e scarico | Fatto sullo scarico nuovo coi due collari: 31 pezzi, viste "Benzina" e "Scarico" accese |
 | 11, plancia e interni | Fatto sulla plancia nuova: 33 pezzi, viste "Plancia", "Interni", "Porte" e "Cellula" accese |
-| Pezzi nuovi della chat 1 | Alla fine |
+| Pezzi nuovi della chat 1 | `mostrina_tunnel` vestita; i prossimi man mano che arrivano su main |
 
 **Per la chat che tocca gli attrezzi**: un attrezzo nuovo usa i colori gia' presenti in `attrezzi.glb`; poi `strumenti/campi.py attrezzi`.
 
