@@ -1,0 +1,72 @@
+{
+  "id": "cavo_antenna",
+  "nome": "Cavo dell'antenna",
+  "gruppo": "elettrico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "rame e plastica",
+    "densita_kg_m3": 2500
+  },
+  "quote": {
+    "diametro_filo": {
+      "valore": 2.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Medio, con l'isolante."
+    },
+    "raggio_curva": {
+      "valore": 20,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Minimo tenuto nel modello."
+    }
+  },
+  "varianti": {
+    "nuovo": {
+      "etichetta": "Buono",
+      "modello": "res://modelli/cavo_antenna_nuovo.glb"
+    },
+    "rovinato": {
+      "etichetta": "Rovinato",
+      "modello": "res://modelli/cavo_antenna_rovinato.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Muovi la spina dietro la radio mentre ascolti.",
+    "azione": "Ispeziona",
+    "nuovo": {
+      "esito": 0,
+      "testo": "Un cavo solo, schermato, dal tetto alla radio: scende dietro il rivestimento del montante. Non va piegato stretto"
+    },
+    "rovinato": {
+      "esito": 2,
+      "testo": "Schermo rotto: fruscio che cambia sulle buche. Si cambia intero, le giunte peggiorano"
+    }
+  },
+  "mostra": [
+    [
+      "Filo medio",
+      "diametro_filo"
+    ],
+    [
+      "Curva minima",
+      "raggio_curva"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "schema": "https://4cardata.info/elearn/169/2/2009000/2000901/2001393/169002545",
+    "amplificatore": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752998"
+  }
+}

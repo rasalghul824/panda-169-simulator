@@ -69,10 +69,13 @@ const PASSI := [
 	["Vai agli airbag", "tavola", 18.0, "Presa e ventola morte insieme: T08. Solo la presa: F44, e guarda se c'è una moneta in fondo."],
 	["Disattiva il passeggero", "airbag_pass", 1.0, "ATTENZIONE: qui il tester è finto. Sull'auto non si misura MAI un filo dell'airbag. Tocca ag1: quasi zero volt, la corrente di prova passa."],
 	["Riattivalo", "airbag_pass", 0.0, "Spia gialla accesa: serve solo col seggiolino girato all'indietro. ag7 è cambiato: è l'altra resistenza dell'interruttore."],
-	["Spegni il retronebbia", "retronebbia", 0.0, "Se un innesco si interrompe, il suo punto sale a 12 volt e si accende la spia avaria. Sull'auto lo dice lo strumento, non il tester."],
+	["Vai alla radio", "tavola", 19.0, "Se un innesco si interrompe, il suo punto sale a 12 volt e si accende la spia avaria. Sull'auto lo dice lo strumento, non il tester."],
+	["Accendi la radio", "radio", 1.0, "o1 è sempre a 12 volt: è la memoria. ra1 c'è solo in MAR. Togli la chiave e guarda quale dei due sparisce."],
+	["Spegni la radio", "radio", 0.0, "Quattro rami uguali. Uno muto: altoparlante o filo nella porta. Tutti muti: radio, spina o massa C20."],
+	["Spegni il retronebbia", "retronebbia", 0.0, "Perde ora e stazioni a chiave tolta? Manca F39, o le due alimentazioni sono scambiate nella spina: capita con le radio cambiate."],
 	["Spegni i fendinebbia", "fendinebbia", 0.0, "Il retronebbia si usa con nebbia fitta, sotto i 50 metri di visibilità: con l'aria limpida acceca chi segue."],
 	["Spegni le posizioni", "luci", 0.0, "I fendinebbia accesi con l'aria limpida abbagliano e si prende la multa."],
-	["Torna all'avviamento", "tavola", 0.0, "Diciannove tavole, un metodo solo: positivo, comando, utilizzatore, massa."],
+	["Torna all'avviamento", "tavola", 0.0, "Venti tavole, un metodo solo: positivo, comando, utilizzatore, massa."],
 	["Spegni il motore", "chiave", 0.0, "Ora premi 'Trova il guasto' qui sopra: sintomo, comandi e tester, come con un cliente vero."],
 ]
 

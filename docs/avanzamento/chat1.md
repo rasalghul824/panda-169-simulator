@@ -9,7 +9,7 @@
 | 5. Ruota di scorta | Fatto: 4 schede, 2 guasti, vestiti. Sta nel bagagliaio, dove prevista. `docs/parti/ruota_scorta.md` |
 | 6. Chiavette, interruttore della retro, valvola dell'olio, fascette dei tubi freno | Fatto: 5 schede, 4 guasti, vestiti. Le chiavette sono rulli, molle e cursori (manuale Fiat); l'interruttore I20 c'era gia', col circuito. `docs/parti/cambio.md` |
 | 7. Airbag | Fatto: 8 schede, tavola 19 nello schema, 5 guasti, vestiti. `docs/parti/airbag.md` |
-| 8. Radio e altoparlanti | Aspetta "PLANCIA PRONTA" della chat 4 |
+| 8. Radio e altoparlanti | Fatto: 6 schede (anche antenna), tavola 20 nello schema, 5 guasti, vestiti. `docs/parti/radio.md` |
 
 ## Per tutte
 
@@ -17,6 +17,8 @@
 - **Manca ancora il serbatoio del lavavetri**: il manuale (5050A10) lo mette nel passaruota davanti a destra, due viti. Oggi la pompa N22 e' appesa da sola.
 
 ## Per la chat 4
+
+- **Airbag e radio**: la plancia ha una finestra per lo sportello dell'airbag, il cassetto un foro per il suo interruttore, `tunnel_pianale` una staffa, le porte tre dadi per altoparlante, il tetto un foro. Nei pannelli delle porte la tasca e' piu' corta e c'e' la griglia.
 
 - **`test_impianto_freni.py::test_col_resto_davanti` non passa su main**: l'asta dell'albero dello sterzo attraversa il servofreno (1690 mm3), dopo lo spostamento del volante. Non l'ho toccato.
 - **Terza e quarta**: nei disegni Fiat 2046586-2046589 il loro mozzo sta sul primario, da noi sul secondario.
@@ -26,6 +28,8 @@
 - **Spostata la plancia, ristendere i cavi**: `percorsi_elettrici.py` senza nomi segue gia' l'ordine giusto. `rivestimento_montante_ant` e `raccordo_soglia` partono dal bordo della plancia di oggi (z 627): i contorni sono in `blender/rivestimenti.py`.
 
 ## Per la chat 2
+
+- Gia' vestiti coi blocchi 7 e 8: airbag, centralina, interruttore, cavi, radio, altoparlanti, antenna. Campi rifatti: volante, cassetto, plancia, tunnel, devioguida, quadro, body computer, tappeto, porte, pannelli, tetto.
 
 - Vestiti: `presa_accendisigari`, `accendisigari`. Da vestire col gruppo 11: `mostrina_tunnel` e le 16 schede di `docs/parti/rivestimenti.md`.
 - Cambiati di forma e coi campi gia' rifatti: `fiancata`, `tetto`, `sottoporta`, `pianale`, `paratia`.

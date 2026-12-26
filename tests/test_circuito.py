@@ -287,3 +287,20 @@ def test_airbag():
     assert Circuito("fusibile_airbag").comanda(chiave=1).luce("E50a") > 0.8 and abs(Circuito("fusibile_airbag").comanda(chiave=1).v("ab", "31")) < 0.1
     c = Circuito("massa_airbag").comanda(chiave=1)
     assert c.luce("E50a") > 0.8 and c.v("31F", "31") > 6 and c.v("ab", "31") > 11, "12 volt arrivano, la massa no"
+
+
+def test_radio():
+    """Due alimentazioni: F39 tiene la memoria, F35 con la chiave da' il consenso. Quattro rami uguali, un guasto ne spegne uno."""
+    tutti = ("P35", "P36", "P40", "P41")
+    c = Circuito().comanda(radio=1)
+    assert all(abs(c.corrente(i)) < 0.01 for i in tutti) and c.v("o1", "31") > 12 and c.v("ra1", "31") < 0.1, "a chiave tolta resta la memoria"
+    c.comanda(chiave=1)
+    assert all(0.5 < c.corrente(i) < 1.5 for i in tutti) and c.corrente("F39") < 10
+    c = Circuito("altoparlante").comanda(chiave=1, radio=1)
+    assert c.corrente("P36") == 0 and c.v("ra6", "31D") > 11 and c.corrente("P35") > 0.5
+    c = Circuito("filo_altoparlante").comanda(chiave=1, radio=1)
+    assert c.v("ra3", "31D") > 11 and c.v("ra4", "31D") < 0.1
+    c = Circuito("fusibile_radio").comanda(chiave=1, radio=1)
+    assert all(abs(c.corrente(i)) < 0.01 for i in tutti) and c.v("o1", "31") > 12
+    c = Circuito("massa_plancia").comanda(chiave=1, radio=1)
+    assert all(abs(c.corrente(i)) < 0.01 for i in tutti), "C20 e' anche la massa della radio"

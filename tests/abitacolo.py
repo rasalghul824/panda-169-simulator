@@ -47,7 +47,7 @@ def porta_di(nome):
     if nome.startswith(("specchio_est", "cilindretto_porta")):
         return "ant", lato
     for p in ("ant", "post"):
-        if nome.startswith((f"porta_{p}", f"tirante_porta {p}", f"vite_portellone tirante {p}", f"vetro_porta_{p}", f"pannello_porta_{p}", f"maniglia_porta {p}", f"cerniera_porta {p}", f"vite_cerniera_porta porta {p}", f"serratura_porta {p}", f"vite_serratura_porta {p}", f"maniglia_interna {p}", f"alzacristallo_{p}", f"dado_alzacristallo {p}", f"cablaggio_porta_{p}")):
+        if nome.startswith((f"porta_{p}", f"tirante_porta {p}", f"vite_portellone tirante {p}", f"vetro_porta_{p}", f"pannello_porta_{p}", f"maniglia_porta {p}", f"cerniera_porta {p}", f"vite_cerniera_porta porta {p}", f"serratura_porta {p}", f"vite_serratura_porta {p}", f"maniglia_interna {p}", f"alzacristallo_{p}", f"altoparlante {p}", f"vite_altoparlante {p}", f"dado_alzacristallo {p}", f"cablaggio_porta_{p}")):
             return p, lato
     if nome.startswith("manovella_vetro"):
         return "post", lato

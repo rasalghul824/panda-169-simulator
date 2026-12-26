@@ -14,6 +14,7 @@ ARIA, PASSI, COLLETTORE = 8.0, 45.0, 360.0      # al minimo da sano: aria in kg/
 PORTE = {"N50": "serratura guida", "N51": "serratura passeggero", "N55": "serratura dietro a sinistra", "N56": "serratura dietro a destra"}
 FRECCE = {1: ("sinistra", "LSf LPs F20"), 2: ("destra", "LDf LPd F21")}
 CONTROLLATE = "LRN LTs LTd S3 D40s D40t SD SS PD PS PAD PAS"      # oltre alle frecce: il body computer ne sente l'assorbimento
+ALTOPARLANTI = [("P35", "davanti a sinistra"), ("P36", "davanti a destra"), ("P40", "dietro a sinistra"), ("P41", "dietro a destra")]
 AIRBAG = [("ag1", "airbag di chi guida"), ("ag4", "airbag del passeggero"), ("ag5", "pretensionatore di guida"), ("ag6", "pretensionatore del passeggero"), ("ag7", "interruttore del passeggero")]
 LIMITE, SOGLIA = 25.0, 18.0                     # correzione massima della miscela, e oltre quale si accende la spia (%)
 
@@ -386,6 +387,15 @@ class Paziente:
             male.append("bagagliaio buio, spia " + ("accesa" if c.luce("E50p") > 0.5 else "spenta"))
         c.comanda(bagagliaio=0)
         return "; ".join(male).capitalize() if male else "Ogni porta accende, tutto chiuso si spegne"
+
+    def _prova_radio(self):
+        c = self.metti("mar").circuito.comanda(radio=1)
+        muti = [n for i, n in ALTOPARLANTI if abs(c.corrente(i)) < 0.2]
+        ora = self.metti("fermo").circuito.v("o1", "31D") > 6
+        c.comanda(radio=0)
+        if len(muti) == 4:
+            return "Non si accende"
+        return ("Muto: " + ", ".join(muti) if muti else "Suonano tutti e quattro") + (", l'ora resta" if ora else ", l'ora si perde")
 
     def _spia_airbag(self):
         c = self.metti("mar").circuito

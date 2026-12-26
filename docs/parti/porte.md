@@ -62,7 +62,7 @@ Tutto il resto e' **ipotizzato**: contorni, vetri, cerniere, specchi. Non e' una
 
 ## Non modellati
 
-Dente d'arresto e leveraggi dentro la serratura, guida posteriore del vetro, altoparlanti, telo. La guarnizione davanti ha solo il bulbo dove la plancia arriva al bordo; lo scatto a meta' corsa del tirante non si vede.
+Dente d'arresto e leveraggi dentro la serratura, guida posteriore del vetro, telo. La guarnizione davanti ha solo il bulbo dove la plancia arriva al bordo; lo scatto a meta' corsa del tirante non si vede.
 
 Portellone completo (serratura, molle, tergi, pannello, cerniere, guarnizione, maniglione, luci) e frecce laterali: `portellone.md`.
 

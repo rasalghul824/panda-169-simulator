@@ -179,7 +179,7 @@ def test_quadro_leggibile(fermo):
 def test_smontaggio(auto):
     """Ordine del manuale 7040A10 e 7040A98: ogni pezzo esce senza toccare cio' che resta. Volante, leve, quadro e pulsanti sono gia' tolti."""
     m = montati()
-    resto = {k: x for k, x in (auto | E.montati(senza=E.CABLAGGI)).items() if not k.startswith(("volante", "vite volante", "devioguida", "quadro", "interruttore_alzacristallo", "pulsantiera", "aria comandi", "aria cavi", "blocchetto", "interruttore_airbag"))}
+    resto = {k: x for k, x in (auto | E.montati(senza=E.CABLAGGI)).items() if not k.startswith(("volante", "vite volante", "devioguida", "quadro", "interruttore_alzacristallo", "pulsantiera", "aria comandi", "aria cavi", "blocchetto", "interruttore_airbag", "autoradio"))}
 
     def esce(nomi, passi):
         nonlocal m
@@ -242,6 +242,20 @@ def test_airbag_avvitati(fermo):
         assert tocca(m[k], tunnel, (-0.4, 0, 0)) > 0.8 and tocca(m[k], m["centralina_airbag cassa"], (0.3, 0, 0)) > 5.0, k
 
 
+def test_radio_nella_sede(fermo, auto):
+    """La radio esce diritta verso chi guida; sulla faccia restano liberi i fori delle chiavi e il vano la tiene su quattro lati."""
+    m = E.montati(senza=E.CABLAGGI)
+    radio = {k: x for k, x in m.items() if k.startswith("autoradio")}
+    resto = fermo | auto | {k: x for k, x in m.items() if k not in radio}
+    for d in (0, 1, 20, 90, 200):
+        assert urti({k: x.translate([0, 0, float(d)]) for k, x in radio.items()}, resto) == {}, d
+    vano = fermo["vano_plancia plastica"]
+    for v in ((0, 3, 0), (0, -3, 0), (3, 0, 0), (-3, 0, 0)):
+        assert tocca(radio["autoradio cassa"], vano, v) > 5, v
+    c = np.array(radio["autoradio cassa"].bounding_box())
+    assert (c[4] - c[1], c[3] - c[0]) == pytest.approx((182.0, 53.0), abs=0.1), "norma ISO 7736"
+
+
 def test_posto_per_la_radio(fermo, auto):
     """Una radio DIN da 182 x 53 x 160, piu' 30 mm di spine, entra nel suo vano fino in fondo senza toccare niente."""
     from abitacolo import montati as abitacolo
@@ -249,7 +263,7 @@ def test_posto_per_la_radio(fermo, auto):
     f = float(np.array(fermo["vano_plancia plastica"].bounding_box())[5]) - 4.0
     corpo = trimesh.creation.box((53.0, q["apertura_radio"], 160.0))
     spine = trimesh.creation.box((26.0, 120.0, 30.0))      # in alto: sotto passa l'aria per il parabrezza
-    tutti = fermo | {k: m for k, m in auto.items()} | E.montati(senza=E.CABLAGGI) | abitacolo(("cellula",))
+    tutti = fermo | {k: m for k, m in auto.items()} | E.montati(senza=(*E.CABLAGGI, "autoradio")) | abitacolo(("cellula",))
     for d in (0, 40, 120, 200):
         for m, su, z in ((corpo, 735.0, f - 80.0), (spine, 744.0, f - 175.0)):
             x = solido(m.copy().apply_translation([-su, -678.0, z + d]))

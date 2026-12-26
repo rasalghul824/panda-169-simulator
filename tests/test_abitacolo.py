@@ -578,3 +578,31 @@ def test_rivestimenti_coprono(fermo, auto):
         assert tocca(fermo["mensola_bagagli feltro"], fermo[f"rivestimento_quarto {l} plastica"], 3, 0, 0) > 50, "la mensola appoggia"
     g = fermo["rivestimento_montante_ant sinistro plastica"].hull()
     assert sum((g ^ x).volume() for k, x in auto.items() if k.startswith("cablaggio_porte tratto")) > 1000, "il filo della plafoniera"
+
+
+@pytest.mark.parametrize("porta", ("ant destra", "ant sinistra", "post destra", "post sinistra"))
+def test_altoparlanti(fermo, porta):
+    """Tre viti in presa nella porta, che premono sulla flangia; il foro di lavoro resta coperto sopra e sotto; esce verso l'abitacolo senza toccare."""
+    s = 1 if "destra" in porta else -1
+    lamiera = fermo[f"porta_{porta} carrozzeria"]
+    pezzo = {k: m for k, m in fermo.items() if k.startswith(f"altoparlante {porta}")}
+    viti = [m for k, m in fermo.items() if k.startswith(f"vite_altoparlante {porta}")]
+    assert len(viti) == 3
+    for v in viti:
+        assert (v.translate([0, -s * 0.4, 0]) ^ lamiera).volume() > 0.8 and (v.translate([0, s * 0.3, 0]) ^ pezzo[f"altoparlante {porta} cestello"]).volume() > 5
+    fuori = ("altoparlante", "vite_altoparlante", "pannello_porta", "cablaggio_porta", "maniglia_interna", "manovella", "sedile", "guida_sedile", "poggiatesta", "schienale", "mobiletto", "cintura")
+    resto = {k: m for k, m in fermo.items() if not k.startswith(fuori)}
+    for d in (1, 10, 40, 80):
+        assert urti({k: m.translate([0, -s * float(d), 0]) for k, m in pezzo.items()}, resto) == {}, d
+
+
+def test_antenna(fermo):
+    """Base sul tetto e dado sotto: spinti si toccano; il dado e' in presa sul codolo; l'amplificatore sta tra tetto e cielo."""
+    import elettrico as E
+    m, tetto = E.montati(senza=E.CABLAGGI), fermo["tetto carrozzeria"]
+    n = np.array(E.SEDI["dado_antenna"]["base"][1])
+    t = lambda a, b, v: (a.translate([float(c) for c in v]) ^ b).volume()  # noqa: E731
+    assert t(m["antenna base"], tetto, -n * 0.4) > 100 and t(m["dado_antenna zinco"], tetto, n * 0.4) > 20
+    assert t(m["dado_antenna zinco"], m["antenna codolo"], -n * 0.5) > 1.0
+    radio = {k: x for k, x in m.items() if k.startswith(("antenna", "dado_antenna"))}
+    assert urti(radio, fermo) == {}

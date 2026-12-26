@@ -67,6 +67,25 @@ MENSOLA_TIR = (SU_TIR - 16.0, SU_TIR + 16.0, 36.0, 60.0, FACCIA_PORTA + DZ - 11.
 CILINDRETTO = (1308.0, 728.0, 1309.5)
 
 
+# Altoparlante: centro (z, su) sulla porta davanti; tre viti fuori dal foro di lavoro. Dietro e' lo stesso, DZ piu' in la'.
+ALTOPARLANTE, ORECCHIE_ALT = (680.0, 205.0), (90.0, 248.0, 292.0)
+FLANGIA_ALT = 1.9
+
+
+def viti_altoparlante():
+    r = quote("altoparlante")["interasse_viti"] / 2
+    p = [(ALTOPARLANTE[0] + r * math.cos(math.radians(a)), ALTOPARLANTE[1] + r * math.sin(math.radians(a))) for a in ORECCHIE_ALT]
+    return [A(su, nella_porta(su, z) - FLANGIA_ALT - GIOCO, z) for z, su in p]
+
+
+def griglia(dz):
+    """Fessure del pannello davanti all'altoparlante."""
+    from shapely.geometry import Point
+    z, su = ALTOPARLANTE[0] + dz, ALTOPARLANTE[1]
+    tondo_ = Point(z, su).buffer(70.0, 32)
+    return [ritaglio(Fianco, tondo_.intersection(box(z - 90.0, su + k * 9.0 - 2.4, z + 90.0, su + k * 9.0 + 2.4)), PORTA - 9, PORTA + 30.0) for k in range(-7, 8)]
+
+
 def nella_porta(su, z, s=0.0):
     """y della faccia della lamiera interna, dal lato dell'abitacolo; s = piu' in fuori."""
     return pelle(z, su) - PORTA + s
@@ -128,6 +147,7 @@ def porta(quale, ammaccata=False):
         z, su, _ = CILINDRETTO
         meno(o, [foro(A(su, pelle(z, su), z), DX, 8.6, 5)])
     viti = [(p + Vector((0, 0, dz)), SX, "vite_cerniera_porta", S_ALA + 2 * GIOCO + 0.4 + s) for p in VITE_PORTA]
+    viti += [(p + Vector((0, 0, dz)), SX, "vite_altoparlante", FLANGIA_ALT + GIOCO + s) for p in viti_altoparlante()]
     for v in viti:
         fondi(o, dado_saldato(*v))
     meno(o, [filettato(*v[:3]) for v in viti])
@@ -181,6 +201,8 @@ def sedi():
             viti += [(f"vite_portellone tirante {quale} {n} {k}", "vite_portellone", q(p + v), AV) for k, p in enumerate(VITI_TIR_PORTA)]
             viti += [(f"vite_serratura_porta {quale} {n} {k}", "vite_serratura_porta", q(p + w), IND) for k, p in enumerate(VITI_SERRATURA)]
             viti += [(f"vite_scontrino {quale} {n} {k}", "vite_scontrino", q(p + w), AV) for k, p in enumerate(VITI_SCONTRINO)]
+            out += [(f"altoparlante {quale} {n}", "altoparlante", v, None, s)]
+            viti += [(f"vite_altoparlante {quale} {n} {k}", "vite_altoparlante", q(p + v), DX if s else SX) for k, p in enumerate(viti_altoparlante())]
             viti += [(f"dado_alzacristallo {quale} {n} {k}", "dado_alzacristallo", q(faccia_dado(su, z + (DZ_ALZA if dz else 0.0))), SX if s else DX) for k, (su, z) in enumerate(FERMI_GUIDA + FERMI_MOTORE)]
             viti += [(f"vite_cerniera_porta scocca {quale} {n} {k}", "vite_cerniera_porta", q(p + v), IND) for k, p in enumerate(VITI_CERNIERE)]
             viti += [(f"vite_cerniera_porta porta {quale} {n} {k}", "vite_cerniera_porta", q(p + v), DX if s else SX) for k, p in enumerate(VITE_PORTA)]

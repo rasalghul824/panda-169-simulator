@@ -1,0 +1,73 @@
+{
+  "id": "dado_antenna",
+  "nome": "Dado dell'antenna",
+  "gruppo": "elettrico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "acciaio zincato",
+    "densita_kg_m3": 7850
+  },
+  "quote": {
+    "diametro_filetto": {
+      "valore": 10.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "passo_filetto": {
+      "valore": 1.25,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "altezza": {
+      "valore": 4.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "chiave": {
+      "valore": 17.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "nuovo": {
+      "etichetta": "Nuovo",
+      "modello": "res://modelli/dado_antenna_nuovo.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Guarda se intorno il tetto è asciutto.",
+    "azione": "Ispeziona",
+    "nuovo": {
+      "esito": 0,
+      "testo": "Da sotto il tetto, col cielo abbassato. Stringe la base sulla sua guarnizione: lento, entra acqua e bagna il cielo"
+    }
+  },
+  "mostra": [
+    [
+      "Filetto",
+      "diametro_filetto"
+    ],
+    [
+      "Chiave",
+      "chiave"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "faccia d'appoggio",
+    "asse_godot": "dado verso -Y"
+  },
+  "fonti": {
+    "amplificatore": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752998"
+  }
+}

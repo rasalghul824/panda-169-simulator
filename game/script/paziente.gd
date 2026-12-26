@@ -16,6 +16,7 @@ const CONTROLLATE := ["LRN", "LTs", "LTd", "S3", "D40s", "D40t", "SD", "SS", "PD
 const FRECCE := {1: ["sinistra", ["LSf", "LPs", "F20"]], 2: ["destra", ["LDf", "LPd", "F21"]]}
 const NON_PARTE := "Non si può fare: il motore non parte"
 const NON_GIRA := "Non si può fare: il motorino non gira"
+const ALTOPARLANTI := [["P35", "davanti a sinistra"], ["P36", "davanti a destra"], ["P40", "dietro a sinistra"], ["P41", "dietro a destra"]]
 const AIRBAG := [["ag1", "airbag di chi guida"], ["ag4", "airbag del passeggero"], ["ag5", "pretensionatore di guida"], ["ag6", "pretensionatore del passeggero"], ["ag7", "interruttore del passeggero"]]
 const CON_MOTORE := ["strada", "fumo", "bolle", "manicotto", "pedale_tenuto", "pedale_servo", "sterzo_aiuto", "supporti", "contropressione", "scarico", "calore_ruote", "frizione_slitta", "frizione_rumore"]
 
@@ -506,6 +507,21 @@ func _luci_interne() -> String:
 		return "Ogni porta accende, tutto chiuso si spegne"
 	var testo := "; ".join(male)
 	return testo[0].to_upper() + testo.substr(1).to_lower()
+
+
+func _prova_radio() -> String:
+	metti("mar")
+	circuito.comanda({"radio": 1})
+	var muti := []
+	for x in ALTOPARLANTI:
+		if absf(circuito.ampere[x[0]]) < 0.2:
+			muti.append(x[1])
+	metti("fermo")
+	var ora := circuito.v("o1", "31D") > 6.0
+	circuito.comanda({"radio": 0})
+	if muti.size() == 4:
+		return "Non si accende"
+	return ("Suonano tutti e quattro" if muti.is_empty() else "Muto: " + ", ".join(muti)) + (", l'ora resta" if ora else ", l'ora si perde")
 
 
 func _spia_airbag() -> String:

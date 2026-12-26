@@ -88,6 +88,15 @@ def terna_porta(p, verso, largo=None):
     return Terna(p, u, w.cross(u))
 
 
+SOTTO_ANTENNA = 0.95                              # spessore del tetto piu' un filo d'aria
+
+
+def asse_antenna():
+    """Il tetto li' sale verso dietro: la base sta dritta sulla lamiera."""
+    from superfici import tetto
+    return (SU - DIETRO * ((tetto(ANTENNA_Z + 5, 0.0) - tetto(ANTENNA_Z - 5, 0.0)) / 10)).normalized()
+
+
 def presa(porta, lungo=8.0, gioco=1.4):
     """Bocca fissa sul pezzo: finisce sulla faccia della porta."""
     p, verso, vie, largo = PORTE[porta][:4]
@@ -171,6 +180,9 @@ G10 = Terna(V((-1258.2, MEZZERIA, 1040.0)), DX, V((-0.0938, 0, 1.0)))
 G40 = Terna(V((-660.0, -1380.4, 2470.0)), SU, V((0, 0.05, 1.0)))
 # Presa accendisigari, in piedi nella mostrina davanti alla torretta della leva (nel disegno Fiat 7040L20 sta davanti al freno a mano). w = su, v = avanti; w = 0 = faccia della mostrina.
 P50 = Terna(V((-(VASCHETTA_SU[1] + 3.0), sum(VASCHETTA_Y) / 2, Z_PRESA)), DX, AVANTI)
+# Radio (E3510): spine dietro la radio, che sta nella sede di blender/plancia.py; antenna sul tetto, davanti alla prima centina.
+Z_AUTORADIO = 565.4                                              # fondo della cassa
+ANTENNA_Z = 920.0
 # Airbag (E7030). M60 sul tunnel, sotto il riscaldatore; H75 nel fianco destro del cassetto, w = verso la porta.
 M60 = (116.0, 466.0, 562.0, -776.0, -622.0)                   # su della base, z0, z1, y0, y1
 DADI_M60 = [(478.0, -782.5), (550.0, -782.5), (514.0, -615.5)]  # z, y
@@ -250,6 +262,9 @@ PORTE = {
     "M1 G": (M1.p(35, -43, 26.2), AVANTI, 6, DX, None),
     "E50 B": (E50.p(62, -10, 34.2), AVANTI, 4, DX, None),
     "D110": (H5.p(36, -38.2, -4), -H5.v, 2, LATO, None),
+    "M94": (V((-746.0, MEZZERIA - 20.0, Z_AUTORADIO - 0.2)), AVANTI, 16, DX, None),
+    "M94 C": (V((-748.0, MEZZERIA + 32.0, Z_AUTORADIO - 0.2)), AVANTI, 1, None, None),
+    "P25": (V((-1258.5, MEZZERIA + 48.0, ANTENNA_Z)), DX, 1, None, None),
     "Q11": (V((-660.0, -234.6, 646.0)), DX, 2, DIETRO, None),
     "H75": (V((-552.0, -31.0, 622.0)), DX, 2, SU, None),
     "Q21": (V((-91.8, 9.5, 1318.0)), GIU, 2, DIETRO, None),
@@ -297,7 +312,7 @@ def sedi():
                "blocchetto_accensione", "devioguida", "sensore_temperatura", "sensore_pressione", "pressostato_olio", "sensore_detonazione", "sensore_farfalla", "attuatore_minimo", "interruttore_retromarcia", "interruttore_stop",
                "interruttore_freno_mano", "clacson", "motorino_tergicristallo", "pompa_lavavetri",
                "cablaggio_motore", "cablaggio_anteriore", "cablaggio_plancia", "cablaggio_posteriore",
-               "cablaggio_fendinebbia", "cablaggio_porte", "cablaggio_frecce", "pulsantiera_plancia", "cablaggio_airbag", "centralina_airbag", "interruttore_airbag"]
+               "cablaggio_fendinebbia", "cablaggio_porte", "cablaggio_frecce", "pulsantiera_plancia", "cablaggio_airbag", "centralina_airbag", "interruttore_airbag", "autoradio", "antenna", "cavo_antenna"]
     out = [(i, i, zero, None, False) for i in in_sede]
     for i in ("faro_ant", "lampada_h4", "fanale_post", "sensore_abs_post", "freccia_laterale"):
         out += [(f"{i} destro", i, zero, None, False), (f"{i} sinistro", i, zero, None, True)]
@@ -311,6 +326,9 @@ def sedi():
     # P21W trasparenti: retronebbia solo nel fanale sinistro, retromarcia in quello destro.
     z = -fondo + 0.05
     out += [(f"lampada_p21w {n}", "lampada_p21w", F31.p(u, v, z), (SU, DIETRO, SU.cross(DIETRO)), s) for n, u, v, s in (("retronebbia", 0, -108, True), ("retromarcia", 28, -25, False))]
+    from superfici import tetto, verso_y
+    n = asse_antenna()
+    out += [("dado_antenna", "dado_antenna", V((-tetto(ANTENNA_Z, 0.0), MEZZERIA, ANTENNA_Z)) - n * SOTTO_ANTENNA, verso_y(n), False)]
     out += [(f"dado_airbag {k}", "dado_airbag", V((-(M60[0] + 3.1), y, z)), (V((0, 0, -1)), SU * -1.0, V((0, 0, -1)).cross(SU * -1.0)), False) for k, (z, y) in enumerate(DADI_M60)]
     for n in FILE_MINI + FILE_PLANCIA:
         out.append((f"fusibile {n}", "fusibile", *sede_fusibile(n), False))

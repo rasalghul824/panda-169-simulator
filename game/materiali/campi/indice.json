@@ -14258,5 +14258,95 @@
   ],
   "passo_mm": 0.81,
   "raggio_mm": 0.81
+ },
+ "autoradio_buona": {
+  "file": "autoradio_buona",
+  "min_mm": [
+   -768.306,
+   -776.306,
+   561.3941
+  ],
+  "lati_mm": [
+   67.47,
+   197.22,
+   197.22
+  ],
+  "passo_mm": 1.73,
+  "raggio_mm": 1.73
+ },
+ "autoradio_muta": {
+  "file": "autoradio_buona",
+  "min_mm": [
+   -768.306,
+   -776.306,
+   561.3941
+  ],
+  "lati_mm": [
+   67.47,
+   197.22,
+   197.22
+  ],
+  "passo_mm": 1.73,
+  "raggio_mm": 1.73
+ },
+ "altoparlante_buono": {
+  "file": "altoparlante_buono",
+  "min_mm": [
+   -322.7179,
+   53.2376,
+   580.782
+  ],
+  "lati_mm": [
+   228.15,
+   54.08,
+   202.8
+  ],
+  "passo_mm": 1.69,
+  "raggio_mm": 1.69
+ },
+ "altoparlante_strappato": {
+  "file": "altoparlante_strappato",
+  "min_mm": [
+   -322.7179,
+   53.2376,
+   580.782
+  ],
+  "lati_mm": [
+   228.15,
+   54.08,
+   202.8
+  ],
+  "passo_mm": 1.69,
+  "raggio_mm": 1.69
+ },
+ "vite_altoparlante_nuova": {
+  "file": "vite_altoparlante_nuova",
+  "min_mm": [
+   -5.814,
+   -12.814,
+   -5.814
+  ],
+  "lati_mm": [
+   11.84,
+   17.39,
+   12.95
+  ],
+  "passo_mm": 0.37,
+  "raggio_mm": 0.37
+ },
+ "dado_antenna_nuovo": {
+  "file": "dado_antenna_nuovo",
+  "min_mm": [
+   -10.585,
+   -4.77,
+   -9.27
+  ],
+  "lati_mm": [
+   21.35,
+   5.6,
+   19.6
+  ],
+  "passo_mm": 0.35,
+  "raggio_mm": 0.35
  }
 }

@@ -29,6 +29,10 @@ def crea(variante="nuovo"):
         if z < 1000.0:                              # passaggio del filo della plafoniera, a sinistra
             meno(centina, [scatola(1100.0, tetto(z, 480.0) - s - 1.2, M - 500.0, M - 460.0, 900.0, 1000.0, 0)])
         fondi(o, centina)
+    from elettrico import ANTENNA_Z, asse_antenna      # foro dell'antenna
+    from auto import asta
+    c, n = A(tetto(ANTENNA_Z, 0.0), M, ANTENNA_Z), asse_antenna()
+    meno(o, [asta(c - n * 9.0, c + n * 9.0, 5.4, 40, 0)])
     # Rinforzi delle cerniere del portellone: scatolati, coi dadi saldati dentro.
     import portellone_comune as T
     from cellula import GIU, Vector, dado_saldato, filettato

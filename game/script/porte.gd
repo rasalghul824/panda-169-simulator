@@ -17,6 +17,7 @@ const MOSSE := {
 		["pannello_porta_ant destro", -DX * 90, 0.0, 0.5], ["pannello_porta_ant destro", SU * 420, 0.5, 1.0], ["pannello_porta_ant sinistro", DX * 90, 0.0, 0.5], ["pannello_porta_ant sinistro", SU * 420, 0.5, 1.0],
 		["pannello_porta_post destro", -DX * 90, 0.0, 0.5], ["pannello_porta_post destro", SU * 420, 0.5, 1.0], ["pannello_porta_post sinistro", DX * 90, 0.0, 0.5], ["pannello_porta_post sinistro", SU * 420, 0.5, 1.0]],
 	"vetri_tolti": [["vetro_porta", SU * 420, 0.0, 1.0]],
+	"altoparlanti_tolti": [["vite_altoparlante", "vite", 0.0, 0.4], ["altoparlante ant destra", -DX * 260, 0.4, 1.0], ["altoparlante ant sinistra", DX * 260, 0.4, 1.0], ["altoparlante post destra", -DX * 260, 0.4, 1.0], ["altoparlante post sinistra", DX * 260, 0.4, 1.0]],
 	"alzacristalli_tolti": [["dado_alzacristallo", "dado", 0.0, 0.35], ["alzacristallo_ant destra", -DX * 8, 0.35, 0.45], ["alzacristallo_ant sinistra", DX * 8, 0.35, 0.45], ["alzacristallo_ant destra", -DX * 300, 0.45, 1.0], ["alzacristallo_ant sinistra", DX * 300, 0.45, 1.0], ["alzacristallo_post destra", -DX * 8, 0.35, 0.45], ["alzacristallo_post sinistra", DX * 8, 0.35, 0.45], ["alzacristallo_post destra", -DX * 300, 0.45, 1.0], ["alzacristallo_post sinistra", DX * 300, 0.45, 1.0]],
 	"serrature_tolte": [["vite_serratura_porta ", "vite", 0.0, 0.35], ["serratura_porta ant", -SU * 90, 0.35, 0.55], ["serratura_porta ant destra", -DX * 260, 0.55, 1.0], ["serratura_porta ant sinistra", DX * 260, 0.55, 1.0], ["serratura_porta post", -SU * 90, 0.35, 0.55], ["serratura_porta post destra", -DX * 260, 0.55, 1.0], ["serratura_porta post sinistra", DX * 260, 0.55, 1.0]],
 	"cilindretti_tolti": [["cilindretto_porta destra asta", -DX * 200, 0.0, 0.4], ["cilindretto_porta destra molletta", -DX * 160, 0.1, 0.5], ["cilindretto_porta destra corpo", DX * 200, 0.5, 1.0], ["cilindretto_porta destra testa", DX * 120, 0.5, 1.0], ["cilindretto_porta sinistra asta", DX * 200, 0.0, 0.4], ["cilindretto_porta sinistra molletta", DX * 160, 0.1, 0.5], ["cilindretto_porta sinistra corpo", -DX * 200, 0.5, 1.0], ["cilindretto_porta sinistra testa", -DX * 120, 0.5, 1.0]],
@@ -71,6 +72,7 @@ const PASSI := [
 	["Apri lo sportello", "sportello_aperto", 1.0, "Solo a destra. Dietro: tappo, bocca e uno scolo che deve restare libero."],
 	["Togli il coperchio del parabrezza", "griglia_tolta", 1.0, "Prima i bracci dei tergicristalli. Sotto: foglie, scarichi dell'acqua e il motorino del tergi."],
 	["Togli i pannelli", "pannelli_tolti", 1.0, "BATTERIA STACCATA. Prima maniglia interna e, dietro, la manovella: sotto ci sono le viti. Poi le clip con una leva di plastica. Dietro c'è un telo incollato: taglialo piano, il manuale lo vuole nuovo."],
+	["Togli gli altoparlanti", "altoparlanti_tolti", 1.0, "Uno per porta: tre viti, la spina, il fermaglio del filo. Poi guarda il cono: bagnato vuol dire telo rotto. Dal foro ora si arriva al tirante della porta."],
 	["Sfila i vetri", "vetri_tolti", 1.0, "Il raschiavetro di fuori, poi si libera il vetro dal corsoio e si sfila in alto, inclinandolo. Il manuale lo fa PRIMA di togliere l'alzacristallo. Guanti: i bordi tagliano."],
 	["Togli gli alzacristalli", "alzacristalli_tolti", 1.0, "Spina N60 a sinistra, N61 a destra. Due dadi alla guida e due al motorino, poi tutto il meccanismo esce dal foro della porta. Non azionarlo fuori dall'auto: il cavetto si accavalla."],
 	["Togli le serrature", "serrature_tolte", 1.0, "Sgancia l'asta della maniglia e quella del cilindretto, stacca la spina: N50 e N51 davanti, N55 e N56 dietro. Tre viti sul bordo della porta. Esce dal foro grande col suo cavo."],
@@ -93,6 +95,7 @@ const PASSI := [
 	["Rimetti le serrature", "serrature_tolte", 0.0, "Asta e cavo agganciati, spina a fondo. Prova a porta APERTA: chiudi la forchetta con un cacciavite, tira le due maniglie. Se chiudi la porta con la forchetta girata resti fuori."],
 	["Rimetti gli alzacristalli", "alzacristalli_tolti", 0.0, "I quattro dadi solo accostati: si stringono dopo aver fatto salire e scendere il vetro, così la guida si allinea."],
 	["Infila i vetri", "vetri_tolti", 0.0, "Dall'alto, nelle guide di gomma, fino al corsoio. Prova la corsa intera prima di chiudere."],
+	["Rimetti gli altoparlanti", "altoparlanti_tolti", 0.0, "Orecchio con una vite sola in alto. Filo nel suo fermaglio, lontano dal vetro. Prova la radio PRIMA di chiudere: uno alla volta."],
 	["Rimetti i pannelli", "pannelli_tolti", 0.0, "Telo nuovo e ben incollato, prova vetro e serratura, poi clip e per ultime le viti."],
 	["Rimetti il coperchio", "griglia_tolta", 0.0, "Pulisci gli scarichi e versa un bicchiere d'acqua: deve uscire sotto l'auto, non sui tappeti."],
 	["Chiudi lo sportello", "sportello_aperto", 0.0, "Il tappo prima, fino allo scatto."],
@@ -125,7 +128,7 @@ const SGUARDI := {
 	"pannello_tolto": [Vector3(-1.2, -0.68, 3.0), 2.6, Vector2(-1.15, -0.25)], "terzo_stop_tolto": [Vector3(-1.25, -0.68, 2.75), 1.0, Vector2(-1.35, -0.4)], "ugello_tolto": [Vector3(-1.45, -0.68, 2.95), 0.9, Vector2(-1.2, 0.7)], "tamponi_tolti": [Vector3(-0.64, -0.68, 2.72), 2.0, Vector2(-1.2, 0.25)], "luci_targa_tolte": [Vector3(-1.4, -0.68, 3.3), 1.2, Vector2(-1.2, 0.6)], "maniglia_tolta": [Vector3(-1.4, -0.68, 3.2), 1.6, Vector2(-1.2, 0.6)],
 	"portellone_tolto": [Vector3(-1.1, -0.68, 3.0), 3.6, Vector2(-1.0, 0.3)], "cerniere_portellone_tolte": [Vector3(-1.2, -0.45, 2.7), 0.9, Vector2(-0.9, 0.3)], "guarnizione_tolta": [Vector3(-0.8, -0.68, 2.7), 2.8, Vector2(-1.0, 0.2)],
 	"griglia_tolta": [Vector3(-0.8, -0.68, 0.2), 2.2, Vector2(1.9, 0.5)],
-	"pannelli_tolti": [Vector3(-0.6, -0.4, 1.2), 4.2, Vector2(0.4, 0.4)], "specchi_tolti": FIANCO, "porte_tolte": [Vector3(-0.5, -0.4, 1.2), 4.4, Vector2(0.5, 0.35)],
+	"altoparlanti_tolti": [Vector3(-0.3, 0.25, 0.8), 2.2, Vector2(-0.75, 0.25)], "pannelli_tolti": [Vector3(-0.6, -0.4, 1.2), 4.2, Vector2(0.4, 0.4)], "specchi_tolti": FIANCO, "porte_tolte": [Vector3(-0.5, -0.4, 1.2), 4.4, Vector2(0.5, 0.35)],
 	"cerniere_tolte": [Vector3(-0.35, 0.0, 0.7), 1.7, Vector2(-0.5, 0.2)], "paraurti_tolto": RETRO,
 }
 
@@ -187,7 +190,7 @@ static func porta_di(nome: String) -> Array:
 	if nome.begins_with("manovella_vetro"):
 		return ["post", lato]
 	for p in ["ant", "post"]:
-		for inizio in ["porta_%s", "tirante_porta %s", "vite_portellone tirante %s", "vetro_porta_%s", "pannello_porta_%s", "maniglia_porta %s", "cerniera_porta %s", "vite_cerniera_porta porta %s", "serratura_porta %s", "vite_serratura_porta %s", "maniglia_interna %s", "alzacristallo_%s", "dado_alzacristallo %s", "cablaggio_porta_%s"]:
+		for inizio in ["porta_%s", "tirante_porta %s", "vite_portellone tirante %s", "vetro_porta_%s", "pannello_porta_%s", "maniglia_porta %s", "cerniera_porta %s", "vite_cerniera_porta porta %s", "serratura_porta %s", "vite_serratura_porta %s", "maniglia_interna %s", "alzacristallo_%s", "altoparlante %s", "vite_altoparlante %s", "dado_alzacristallo %s", "cablaggio_porta_%s"]:
 			if nome.begins_with(inizio % p):
 				return [p, lato]
 	return []
