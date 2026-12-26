@@ -8,8 +8,8 @@
   "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
   "quote": {
     "diametro_fuso": {"valore": 30.0, "unita": "mm", "stato": "catalogo", "fonte": "febi", "nota": "Come il foro del mozzo."},
-    "diametro_filetto": {"valore": 22.0, "unita": "mm", "stato": "stimato", "nota": "Come il dado."},
-    "passo_filetto": {"valore": 1.5, "unita": "mm", "stato": "stimato", "nota": "Come il dado."},
+    "diametro_filetto": {"valore": 22.0, "unita": "mm", "stato": "catalogo", "fonte": "dati_fiat", "nota": "Manuale Fiat: dado del mozzo dietro M22x1,5."},
+    "passo_filetto": {"valore": 1.5, "unita": "mm", "stato": "catalogo", "fonte": "dati_fiat", "nota": "Manuale Fiat: dado del mozzo dietro M22x1,5."},
     "diametro_flangia": {"valore": 104.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
     "spessore_flangia": {"valore": 10.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
   },
@@ -25,6 +25,7 @@
   "serraggi": {},
   "montaggio": {"origine": "asse ruota, faccia del mozzo su cui appoggia il tamburo", "lato_ruota": "+Y", "alto_godot": "-X", "avanti_godot": "-Z"},
   "fonti": {
-    "febi": "https://www.auto-doc.it/skf/1362653"
+    "febi": "https://www.auto-doc.it/skf/1362653",
+    "dati_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2745915"
   }
 }

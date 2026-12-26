@@ -14,7 +14,7 @@
     "altezza_1": {"valore": 1.2, "unita": "mm", "stato": "catalogo", "fonte": "pistone"},
     "altezza_2": {"valore": 1.2, "unita": "mm", "stato": "catalogo", "fonte": "pistone"},
     "altezza_3": {"valore": 2.5, "unita": "mm", "stato": "catalogo", "fonte": "pistone"},
-    "luce": {"valore": 0.3, "unita": "mm", "stato": "stimato", "nota": "A fascia nel cilindro. Da confermare sul manuale."},
+    "luce": {"valore": 0.3, "unita": "mm", "stato": "catalogo", "fonte": "dati_fiat", "nota": "Manuale Fiat, 1.2 8v: 0,20-0,40 la prima, 0,25-0,45 la seconda, 0,20-0,45 il raschiaolio."},
     "spessore_radiale": {"valore": 2.8, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
   },
   "varianti": {
@@ -31,6 +31,7 @@
   "serraggi": {},
   "montaggio": {"origine": "centro dello spinotto", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
   "fonti": {
-    "pistone": "https://andreadisparts.com/en/products-1/pistons/arco-piston-fiat-70-8mm-std-8v-1242cc"
+    "pistone": "https://andreadisparts.com/en/products-1/pistons/arco-piston-fiat-70-8mm-std-8v-1242cc",
+    "dati_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2751252"
   }
 }

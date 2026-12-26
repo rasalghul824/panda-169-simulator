@@ -225,7 +225,7 @@ PORTE = {
     "O30": (V((-432.0, -392.95, 398.0)), DX, 4, SU, None),
     "H80": (V((-511.8, -608.0, 725.0)), GIU, 5, DX, None),
     # Fendinebbia: la presa sporge dietro il faretto (blender/parti/fendinebbia.py).
-    "F16": (V((-49.0, -220.0, -609.6)), DIETRO, 2, DX, None),
+    "F16": (V((-49.0, -220.0, -621.9)), DIETRO, 2, DX, None),
     "B1 Z": (B1.p(16, 0, -14.2), GIU, 4, DIETRO, None),
     # Porte: comandi sulla plancia, body computer e innesti ai piedi dei montanti (blender/parti/cablaggio_porta_*.py).
     "M1 M": (M1.p(-12, 10, 26.2), AVANTI, 26, SU, None),

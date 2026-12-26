@@ -32,7 +32,7 @@ Dalle foto delle due guide Autodoc su una 169 vera, prendendo a scala cuscinetto
 - Altezza e rientro dei bulloni, inclinazione dell'ammortizzatore (8 gradi, stimata). L'incidenza non e' modellata.
 - Linguetta del tubo freno: in foto sta piu' indietro. Qui e' dove il tubo da 465 mm arriva senza tirare.
 - Posizione dell'attacco della barra stabilizzatrice. Fori di testina e testa sferica ora seguono i ricambi: vedi `braccio_ant.md`.
-- Coppie: 75, 32, 40 e 7 Nm dalle guide Autodoc.
+- Coppie: 75, 32 e 40 Nm dal manuale Fiat; 7 Nm per il sensore dalle guide Autodoc.
 
 ## Correzioni ad altri pezzi
 

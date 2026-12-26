@@ -8,7 +8,7 @@
   "materiale": {"nome": "acciaio per molle", "densita_kg_m3": 7850},
   "massa_catalogo_kg": [2.3, 2.3],
   "quote": {
-    "lunghezza_libera": {"valore": 357.0, "unita": "mm", "stato": "catalogo", "fonte": "autodoc", "nota": "Monroe SP2414. Altri marchi 300-412 mm: dipende da motore, allestimento e servosterzo, si ordina col telaio."},
+    "lunghezza_libera": {"valore": 357.0, "unita": "mm", "stato": "catalogo", "fonte": "autodoc", "nota": "Monroe SP2414. Altri marchi 300-412 mm: dipende da motore, allestimento e servosterzo, si ordina col telaio. Manuale Fiat (2751209), 1.2 8v: filo 11,6, 4,09 spire, 338,5 mm libera (350,7 con 11,8); 220 daN a 204 mm."},
     "diametro_filo": {"valore": 12.0, "unita": "mm", "stato": "catalogo", "fonte": "autodoc", "nota": "Ridex 11,75 mm."},
     "diametro_esterno": {"valore": 150.0, "unita": "mm", "stato": "catalogo", "fonte": "autodoc"},
     "spire": {"valore": 5.8, "unita": "", "stato": "catalogo", "fonte": "autodoc"},

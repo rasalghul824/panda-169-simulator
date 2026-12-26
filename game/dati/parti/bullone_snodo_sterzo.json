@@ -23,7 +23,7 @@
     "nuovo": {"esito": 0, "testo": "PERICOLO: passa nella gola dello stelo e gli impedisce di sfilarsi. Bullone nuovo, coppia sul manuale d'officina"}
   },
   "mostra": [["Filetto", "diametro_filetto"], ["Lunghezza", "lunghezza"], ["Chiave", "chiave"]],
-  "serraggi": {},
+  "serraggi": {"snodo": {"valore": 28, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: albero intermedio sulla scatola, 2,8 daNm. Per i giunti M8 del piantone la stessa tabella da' 32-42."}},
   "montaggio": {"origine": "sotto la testa", "asse_godot": "gambo verso -Y"},
-  "fonti": {}
+  "fonti": {"coppie_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2751326"}
 }

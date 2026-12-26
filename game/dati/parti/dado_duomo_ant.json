@@ -18,15 +18,16 @@
   "ispezione": {
     "invito": "È quello che si vede aprendo il cofano.",
     "azione": "Ispeziona",
-    "nuovo": {"esito": 0, "testo": "Fissa la gamba alla scocca. Si allenta con l'auto a terra e si toglie per ultimo: 45 Nm, da confermare sul manuale"}
+    "nuovo": {"esito": 0, "testo": "Fissa la gamba alla scocca. Si allenta con l'auto a terra e si toglie per ultimo: 45 Nm, dal manuale Fiat"}
   },
   "mostra": [["Filetto", "diametro_filetto"], ["Chiave", "chiave"]],
   "serraggi": {
-    "dado_duomo": {"valore": 45, "unita": "Nm", "stato": "da_confermare", "fonte": "guida", "nota": "Stelo tenuto con l'esagono incassato."}
+    "dado_duomo": {"valore": 45, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: un solo valore per i dadi M12x1,25 in testa all'ammortizzatore, 4,5 daNm."}
   },
   "montaggio": {"origine": "faccia d'appoggio"},
   "fonti": {
     "ridex": "https://www.auto-doc.it/pezzi-di-ricambio/ammortizzatore-10221/fiat/panda/panda-169/17628-1-2-169-axb11-169-axb1a",
-    "guida": "https://club.auto-doc.it/manuals/come-cambiare-ammortizzatore-a-molla-della-parte-anteriore-su-fiat-panda-169-guida-alla-sostituzione-10124"
+    "guida": "https://club.auto-doc.it/manuals/come-cambiare-ammortizzatore-a-molla-della-parte-anteriore-su-fiat-panda-169-guida-alla-sostituzione-10124",
+    "coppie_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2751329"
   }
 }

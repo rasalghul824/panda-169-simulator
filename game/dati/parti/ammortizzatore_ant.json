@@ -52,13 +52,14 @@
   },
   "mostra": [["Esteso", "lunghezza_estesa"], ["Compresso", "lunghezza_compressa"], ["Stelo", "diametro_stelo"], ["Corpo", "diametro_corpo"]],
   "serraggi": {
-    "montante_ammortizzatore": {"valore": 75, "unita": "Nm", "stato": "da_confermare", "fonte": "guida", "nota": "Due bulloni, chiavi 15 e 17."},
-    "dado_stelo": {"valore": 45, "unita": "Nm", "stato": "da_confermare", "fonte": "guida", "nota": "Dado chiave 27, stelo tenuto con esagono incassato. Solo con la molla nel compressore. La guida indica l'esagono 7 per svitare e 6 per serrare: provarlo prima."},
-    "tirante_barra": {"valore": 23, "unita": "Nm", "stato": "da_confermare", "fonte": "guida", "nota": "Chiavi 16 ed esagono incassato 6."}
+    "montante_ammortizzatore": {"valore": 75, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: dado M10x1,25, 7,5 daNm."},
+    "dado_stelo": {"valore": 45, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: dado M12x1,25, 4,5 daNm. Stelo tenuto con l'esagono incassato; solo con la molla nel compressore."},
+    "tirante_barra": {"valore": 50, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: barra anteriore, M10x1,25 alle biellette, 5 daNm. La guida Autodoc dava 23: vale il manuale. Perno fermo con l'esagono da 6."}
   },
   "montaggio": {"origine": "asse dello stelo, all'altezza del bullone superiore", "alto_godot": "+Y", "lato_ruota_godot": "+X", "indietro_godot": "+Z", "smontare_prima": ["ruota_ant", "bullone_montante_ant"], "nota": "A sinistra e' speculare, tranne il fermo della molla: la molla e' uguale sui due lati."},
   "fonti": {
     "ridex": "https://www.auto-doc.it/pezzi-di-ricambio/ammortizzatore-10221/fiat/panda/panda-169/17628-1-2-169-axb11-169-axb1a",
-    "guida": "https://club.auto-doc.it/manuals/come-cambiare-ammortizzatore-a-molla-della-parte-anteriore-su-fiat-panda-169-guida-alla-sostituzione-10124"
+    "guida": "https://club.auto-doc.it/manuals/come-cambiare-ammortizzatore-a-molla-della-parte-anteriore-su-fiat-panda-169-guida-alla-sostituzione-10124",
+    "coppie_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2751329"
   }
 }

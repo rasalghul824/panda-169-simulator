@@ -11,7 +11,7 @@
   "materiale": {"nome": "ghisa", "densita_kg_m3": 7200},
   "quote": {
     "corsa": {"valore": 78.86, "unita": "mm", "stato": "catalogo", "fonte": "cilindrata"},
-    "diametro_banco": {"valore": 47.99, "unita": "mm", "stato": "stimato", "nota": "Dalla sede di 51,709 e dal gioco Fiat. Da misurare."},
+    "diametro_banco": {"valore": 47.99, "unita": "mm", "stato": "catalogo", "fonte": "dati_fiat", "nota": "Manuale Fiat, 1.2 8v: 47,982-48,000 mm in tre classi."},
     "diametro_biella": {"valore": 41.998, "unita": "mm", "stato": "catalogo", "fonte": "bronzine", "nota": "Tra 41,988 e 42,008."},
     "gioco_assiale": {"valore": 0.16, "unita": "mm", "stato": "catalogo", "fonte": "fiat_manovellismo", "nota": "0,055-0,265 mm."},
     "diametro_flangia": {"valore": 76.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
@@ -33,6 +33,7 @@
   "fonti": {
     "cilindrata": "https://aftersales.fiat.com/eLumData/IT/00/319_PANDA/00_319_PANDA_603.85.396_IT_02_11.21_L_LG/00_319_PANDA_603.85.396_IT_02_11.21_L_LG.pdf",
     "bronzine": "https://www.auto-doc.it/pezzi-di-ricambio/semicuscinetto-di-testa-della-biella-10625/fiat/punto/punto-188/12751-1-2-60-188-030-050-130-150-230-250",
-    "fiat_manovellismo": "https://aftersales.fiat.com/elearnsections/frmMainPage.aspx?dhb=SERIE+DI+PISTONI+CON+BIELLE+-+S.R.+A+MOTORE+E+TESTA/E+CILINDRI+STACCATA/E&isExaminer=&langDesc=Italiano&languageID=1&markID=1&modelID=199000000&modelName=Fiat+-+199+-+Grande+Punto&nodeID=199000406&prodID=199000000&sectionName=Diagnosi+per+DTC&valID=199000001"
+    "fiat_manovellismo": "https://aftersales.fiat.com/elearnsections/frmMainPage.aspx?dhb=SERIE+DI+PISTONI+CON+BIELLE+-+S.R.+A+MOTORE+E+TESTA/E+CILINDRI+STACCATA/E&isExaminer=&langDesc=Italiano&languageID=1&markID=1&modelID=199000000&modelName=Fiat+-+199+-+Grande+Punto&nodeID=199000406&prodID=199000000&sectionName=Diagnosi+per+DTC&valID=199000001",
+    "dati_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2751248"
   }
 }

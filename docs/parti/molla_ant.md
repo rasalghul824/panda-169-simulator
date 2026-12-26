@@ -35,7 +35,7 @@ Il tampone ferma la corsa prima che lo stelo batta. La cuffia si aggancia nella 
 - Le misure 114, 101 e 164,5 mm dei cataloghi non dicono a che cosa si riferiscono: l'attribuzione viene dal confronto con le foto.
 - Interno del supporto e del cuscinetto: disposizione ricostruita, con quote che si incastrano. Il supporto pesa 0,31 kg contro 0,42: mancano gli inserti.
 - Duomo e scodellino: stime. Il duomo e' solo un tratto di scocca.
-- Coppie: 45 Nm per i due dadi, dalle guide Autodoc. Chiave del dado in alto 18 o 19 secondo il passo.
+- Coppie: 45 Nm per i due dadi (manuale Fiat 2751329). Chiave del dado in alto 18 o 19 secondo il passo.
 - Compressore non modellato.
 
 ## Correzioni ad altri pezzi

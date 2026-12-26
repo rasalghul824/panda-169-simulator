@@ -10,8 +10,8 @@
   },
   "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
   "quote": {
-    "diametro_filetto": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
-    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "stimato", "nota": "Passo usuale per questo diametro. Da misurare."},
+    "diametro_filetto": {"valore": 8.0, "unita": "mm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Dalla tabella delle coppie del manuale Fiat."},
+    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Dalla tabella delle coppie del manuale Fiat."},
     "lunghezza": {"valore": 16.0, "unita": "mm", "stato": "stimato", "nota": "Dallo spessore da stringere. Da misurare."},
     "altezza_testa": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
     "diametro_flangia": {"valore": 17.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
@@ -31,11 +31,11 @@
     ["Chiave", "chiave"]
   ],
   "serraggi": {
-    "staffa": {"valore": 25, "unita": "Nm", "stato": "stimato", "nota": "Valore usuale per M8. Verificare sul manuale."}
+    "staffa": {"valore": 25, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: staffa del collettore, M8, 2,5 daNm."}
   },
   "montaggio": {
     "origine": "sotto la testa",
     "asse_godot": "gambo verso -Y"
   },
-  "fonti": {}
+  "fonti": {"coppie_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2751305"}
 }

@@ -143,7 +143,7 @@ Solidi chiusi, quote, cilindrata e compressione, **nessun contatto tra i 213 pez
 - Interasse biella 129 mm: solo da un forum.
 - Disposizione degli accessori: aspirazione dietro, scarico, alternatore, filtro e pompa acqua davanti, avviamento dietro. Controllare aprendo il cofano.
 - **Motore libero o no**: nel modello, a cinghia rotta, le valvole non toccano i pistoni. Dipende da alzata e profondita' delle camere, tutte e due stimate: **non fidarsi** finche' non e' confermato.
-- **Coppie**: quasi tutte da un forum (testata 30 Nm + 90 + 90, banco 40 + 90, biella 41, volano 44, puleggia camme 70 oppure 20 + 90). Solo la candela, 23 Nm, viene dal ricambio. Manuale d'officina prima di stringere.
+- **Coppie: dal manuale Fiat** (`docs/parti/coppie.md`). Il banco e' 20 Nm + 90 gradi: i 40 + 90 del forum sono della 1.1. Corrette anche le viti: volano M8, ingranaggio dell'albero M11x1, cappelli camme M8. Dalle tabelle anche supporti delle camme da 24 mm e punterie da 34,985.
 - Gioco scarico 0,45 o 0,50 secondo la fonte: nel modello e' 0,40 anche allo scarico.
 - Massa del basamento: 40 kg calcolati, troppi. Il getto vero ha pareti piu' sottili.
 - Volano (110 denti) e frizione da 180 o 200 mm secondo il catalogo.

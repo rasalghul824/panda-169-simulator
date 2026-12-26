@@ -10,13 +10,13 @@
   },
   "materiale": {"nome": "ghisa", "densita_kg_m3": 7200},
   "quote": {
-    "alzata": {"valore": 8.2, "unita": "mm", "stato": "stimato", "nota": "Da misurare con il comparatore."},
+    "alzata": {"valore": 8.2, "unita": "mm", "stato": "stimato", "nota": "Da misurare con il comparatore. Il manuale Fiat (2751264) non concorda con se stesso: 9,5 nominale, oppure 8 scarico e 8,8 aspirazione. Lasciata."},
     "diametro_base": {"valore": 32.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
     "larghezza_camma": {"valore": 13.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
     "durata": {"valore": 280.0, "unita": "gradi", "stato": "stimato", "nota": "Gradi di manovella, rampe comprese. Con il gioco restano circa 247."},
     "centro_aspirazione": {"valore": 108.0, "unita": "gradi", "stato": "stimato", "nota": "Gradi dopo il PMS. Dalla fasatura usuale di questi motori: confermare."},
     "centro_scarico": {"valore": 110.0, "unita": "gradi", "stato": "stimato", "nota": "Gradi prima del PMS. Confermare."},
-    "diametro_supporti": {"valore": 28.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+    "diametro_supporti": {"valore": 24.0, "unita": "mm", "stato": "catalogo", "fonte": "dati_fiat", "nota": "Manuale Fiat, 1.2 8v: 24,000-24,015 mm i due estremi. Quello di mezzo e' 23,500-23,515, qui uguale agli altri."}
   },
   "varianti": {
     "nuovo": {"etichetta": "Buono", "modello": "res://modelli/albero_camme_nuovo.glb"},
@@ -31,5 +31,5 @@
   "mostra": [["Alzata", "alzata"], ["Cerchio base", "diametro_base"]],
   "serraggi": {},
   "montaggio": {"origine": "sistema del motore: asse dell'albero, supporto di banco centrale", "alto_godot": "-X", "indietro_godot": "+Z", "distribuzione_godot": "+Y"},
-  "fonti": {}
+  "fonti": {"dati_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2751264"}
 }

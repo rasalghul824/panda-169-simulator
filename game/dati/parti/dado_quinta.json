@@ -22,8 +22,8 @@
   },
   "mostra": [["Filetto", "diametro_filetto"], ["Chiave", "chiave"]],
   "serraggi": {
-    "dado": {"valore": 115, "unita": "Nm", "stato": "da_confermare", "nota": "Ordine di grandezza per M20: cercarlo sul manuale."}
+    "dado": {"valore": 118, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: ghiere degli alberi, M20, 11,8 daNm."}
   },
   "montaggio": {"origine": "faccia d'appoggio", "asse_godot": "dado verso -Y"},
-  "fonti": {}
+  "fonti": {"coppie_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2751314"}
 }

@@ -18,14 +18,15 @@
   "ispezione": {
     "invito": "Provalo a mano sul filetto.",
     "azione": "Ispeziona",
-    "nuovo": {"esito": 0, "testo": "Si tiene fermo con la 13 mentre la 16 stringe il bullone: 32 Nm, da confermare"}
+    "nuovo": {"esito": 0, "testo": "Si tiene fermo con la 13 mentre la 16 stringe il bullone: 32 Nm, dal manuale Fiat"}
   },
   "mostra": [["Filetto", "diametro_filetto"], ["Chiave", "chiave"]],
   "serraggi": {
-    "testa_sferica": {"valore": 32, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_braccio"}
+    "testa_sferica": {"valore": 32, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: dado della testa sferica, 3,2 daNm. Li' il dado e' M8, qui M10 stimato: da misurare."}
   },
   "montaggio": {"origine": "faccia d'appoggio", "asse_godot": "dado verso -Y"},
   "fonti": {
-    "guida_braccio": "https://club.auto-doc.it/manuals/come-cambiare-braccio-inferiore-anteriore-su-fiat-panda-169-guida-alla-sostituzione-10250"
+    "guida_braccio": "https://club.auto-doc.it/manuals/come-cambiare-braccio-inferiore-anteriore-su-fiat-panda-169-guida-alla-sostituzione-10250",
+    "coppie_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2751329"
   }
 }

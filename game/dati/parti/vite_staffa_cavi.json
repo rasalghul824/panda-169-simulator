@@ -20,12 +20,12 @@
   "ispezione": {
     "invito": "Guarda filetto e spigoli.",
     "azione": "Ispeziona",
-    "nuova": {"esito": 0, "testo": "Filetta nell'alluminio: imboccala a mano. 25 Nm è il valore usuale per M8, non un dato Fiat"}
+    "nuova": {"esito": 0, "testo": "Filetta nell'alluminio: imboccala a mano. 30 Nm, dal manuale Fiat"}
   },
   "mostra": [["Filetto", "diametro_filetto"], ["Lunghezza", "lunghezza"], ["Chiave", "chiave"]],
   "serraggi": {
-    "vite": {"valore": 25, "unita": "Nm", "stato": "da_confermare", "nota": "Valore usuale per M8 in alluminio: cercarlo sul manuale."}
+    "vite": {"valore": 30, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: cavo di innesto sul cambio, M8, 3 daNm."}
   },
   "montaggio": {"origine": "sotto la testa", "asse_godot": "gambo verso -Y"},
-  "fonti": {}
+  "fonti": {"coppie_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2751315"}
 }

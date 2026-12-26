@@ -10,8 +10,8 @@
   },
   "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
   "quote": {
-    "diametro_filetto": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
-    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "stimato", "nota": "Passo usuale per questo diametro. Da misurare."},
+    "diametro_filetto": {"valore": 8.0, "unita": "mm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Dalla tabella delle coppie del manuale Fiat."},
+    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Dalla tabella delle coppie del manuale Fiat."},
     "altezza": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
     "chiave": {"valore": 13.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
   },
@@ -24,7 +24,7 @@
     "nuovo": {"esito": 0, "testo": "Ramato, per non incollarsi col calore"}
   },
   "mostra": [["Filetto", "diametro_filetto"], ["Chiave", "chiave"]],
-  "serraggi": {},
+  "serraggi": {"collettore": {"valore": 25, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: M8x1,25, 2,5 daNm."}},
   "montaggio": {"origine": "faccia d'appoggio", "asse_godot": "dado verso -Y"},
-  "fonti": {}
+  "fonti": {"coppie_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2751305"}
 }

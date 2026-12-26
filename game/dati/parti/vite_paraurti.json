@@ -3,7 +3,7 @@
   "nome": "Vite del paraurti",
   "gruppo": "carrozzeria",
   "veicolo": "Fiat Panda (169) 1.2 8v",
-  "quantita_per_auto": 10,
+  "quantita_per_auto": 9,
   "codici": {
     "oem": [],
     "equivalenti": []
@@ -68,7 +68,7 @@
     "azione": "Ispeziona",
     "nuova": {
       "esito": 0,
-      "testo": "Dieci: quattro sopra, sei sotto. Impronta T30: puliscila prima, un inserto che balla la rovina"
+      "testo": "Nove: tre sopra, sei sotto. Impronta T30: puliscila prima, un inserto che balla la rovina"
     }
   },
   "mostra": [

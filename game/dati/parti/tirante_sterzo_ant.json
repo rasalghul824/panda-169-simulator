@@ -34,7 +34,7 @@
   },
   "mostra": [["Lunghezza", "lunghezza_totale"], ["Filetto testina", "diametro_filetto"], ["Filetto cremagliera", "diametro_filetto_snodo"]],
   "serraggi": {
-    "snodo_cremagliera": {"valore": 70, "unita": "Nm", "stato": "da_confermare", "nota": "Nessuna fonte trovata: ordine di grandezza per una M14. Serve il manuale d'officina."}
+    "snodo_cremagliera": {"valore": 70, "unita": "Nm", "stato": "da_confermare", "nota": "Nessuna fonte. La tabella Fiat 2751326 da' solo il controdado M12x1,5: 34 Nm."}
   },
   "montaggio": {"origine": "punta filettata", "asse_godot": "+Y verso la ruota"},
   "fonti": {

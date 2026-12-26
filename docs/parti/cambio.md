@@ -139,9 +139,9 @@ Solidi chiusi, quote, denti contati sulle sezioni, rapporti alle ruote, **nessun
 - **Disposizione interna**: posto dei sincronizzatori, dell'ingranaggio di rinvio, delle aste e larghezza dei denti. Serve un cambio aperto o l'esploso Fiat.
 - **Interassi**: 75 e 110 mm stimati. Quello totale, dal motore al differenziale, e' 181,7 nel modello; una scheda del C514 da' 170 o 182.
 - Forma di campana e scatola: disegnata attorno agli ingranaggi. Quantita' e posto delle viti (qui 3 verso il motore e 10 tra i due gusci).
-- **Viti del volano**: un utente cita M8x22 con 20 Nm + 90 gradi per una 1.1 del 2005; nel modello sono M10 a 44 Nm. Guardare la vite vera.
-- **Spingidisco**: 10 Nm (forum) o 15 Nm (manuale a stampa citato nello stesso forum).
-- Le altre coppie (scatola, corona, dadi, campana) sono valori usuali per il diametro, **non** dati Fiat.
+- **Viti del volano: risolto**. M8x1,25 a 44 Nm (manuale Fiat 2751297). Prima erano M10.
+- **Spingidisco**: M6 a 10 Nm (manuale Fiat 2751312).
+- Coppie dal manuale Fiat: scatola 20 Nm, campana 80, ghiere degli alberi 118, coperchio della quinta 5. Resta senza fonte la corona (88 Nm).
 - Reggispinta: catalogo con misure senza etichetta chiara, attribuite da noi. Paraolio delle semiassi: ricambio di 500 e Punto.
 - **Scatti**: numero, posto e misure di sfere, molle e tappi sono stimati; sul C514 potrebbero stare tutti sull'albero di comando.
 - **Tappo o sensore di velocita'**: guardare vicino alla semiasse. Una fonte dice che la 4x4 Climbing ha il sensore anche con l'ABS.

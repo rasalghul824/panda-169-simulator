@@ -11,7 +11,7 @@
   "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
   "quote": {
     "diametro_testa": {"valore": 27.3, "unita": "mm", "stato": "catalogo", "fonte": "valvole", "nota": "Versione dal motore 2533529, con gambo da 5 mm. Prima il gambo era da 7."},
-    "diametro_stelo": {"valore": 4.98, "unita": "mm", "stato": "catalogo", "fonte": "valvole", "nota": "Nominale 5."},
+    "diametro_stelo": {"valore": 4.98, "unita": "mm", "stato": "catalogo", "fonte": "valvole", "nota": "Nominale 5. Il manuale Fiat (2751238) da' 6,982-7,000 per la 1.2 8v: guardare il numero del motore."},
     "lunghezza": {"valore": 98.7, "unita": "mm", "stato": "catalogo", "fonte": "valvole", "nota": "Attribuita allo scarico: il catalogo non lo dice chiaramente."},
     "angolo_sede": {"valore": 45.0, "unita": "gradi", "stato": "catalogo", "fonte": "valvole", "nota": "Gradi."}
   },

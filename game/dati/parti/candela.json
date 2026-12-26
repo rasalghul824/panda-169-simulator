@@ -31,7 +31,7 @@
   },
   "mostra": [["Filetto", "diametro_filetto"], ["Lungo", "lunghezza_filetto"], ["Elettrodi", "distanza_elettrodi"]],
   "serraggi": {
-    "candela": {"valore": 23, "unita": "Nm", "stato": "catalogo", "fonte": "candela", "nota": "A motore freddo. La guida Autodoc dà 25."}
+    "candela": {"valore": 23, "unita": "Nm", "stato": "catalogo", "fonte": "candela", "nota": "A motore freddo. La guida Autodoc da' 25; il manuale Fiat (2751336) 27, ma per una candela M14x1,5: questa e' M12, vale il dato del produttore."}
   },
   "montaggio": {"origine": "sede sulla testata", "asse_godot": "corpo verso +Y"},
   "fonti": {

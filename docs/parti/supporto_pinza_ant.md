@@ -30,7 +30,7 @@ Coppiglia, perno inferiore, apertura, pastiglie, viti, supporto con la pinza. Il
 
 Tutte le quote del supporto. Le piu' importanti: interasse dei fori (100 mm), filetto delle viti (M10x1,25, corretto dopo aver trovato un manuale citato in un forum: prima era stimato M12), diametro del perno inferiore (3,8 mm).
 Fori delle viti spostati da 70 a 43 mm dall'asse ruota: misurati sulla foto del montante (passo 19 della guida), usando come scala il mozzo da 116 mm.
-Coppia delle viti: 55, 57, 60, 70 o 75 Nm secondo la fonte.
+Coppia delle viti: 55 Nm, M10x1,25 (manuale Fiat 2745904).
 
 ## Lezioni apprese
 

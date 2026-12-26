@@ -34,14 +34,15 @@
   },
   "mostra": [["Esteso", "lunghezza_estesa"], ["Compresso", "lunghezza_compressa"], ["Corpo", "diametro_corpo"], ["Stelo", "diametro_stelo"]],
   "serraggi": {
-    "vite_superiore": {"valore": 70, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_ammortizzatori", "nota": "Chiave 15, con l'assale sollevato dal cric."},
-    "bullone_inferiore": {"valore": 70, "unita": "Nm", "stato": "da_confermare", "fonte": "guida_ammortizzatori", "nota": "Chiave 19, con l'assale sollevato dal cric."}
+    "vite_superiore": {"valore": 70, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: M10x1,25 in alto, 7 daNm."},
+    "bullone_inferiore": {"valore": 65, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: M12x1,25 in basso, 6,5 daNm. I 100 Nm sono della 4x4."}
   },
   "montaggio": {"origine": "centro dell'occhio inferiore", "asse": "+Y verso l'occhio superiore; i fori sono lungo Z"},
   "fonti": {
     "autodoc": "https://www.auto-doc.it/pezzi-di-ricambio/ammortizzatore-10221/fiat/panda/panda-169/504-1-2-169axf2a-169axf1a",
     "espertoautoricambi": "https://www.espertoautoricambi.it/fiat-ricambi/panda-169/33070/10221/ammortizzatore",
     "monroe": "https://www.auto-doc.it/monroe/7436612",
-    "guida_ammortizzatori": "https://club.auto-doc.it/manuals/come-cambiare-ammortizzatori-della-parte-posteriore-su-fiat-panda-169-guida-alla-sostituzione-10129"
+    "guida_ammortizzatori": "https://club.auto-doc.it/manuals/come-cambiare-ammortizzatori-della-parte-posteriore-su-fiat-panda-169-guida-alla-sostituzione-10129",
+    "coppie_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2751330"
   }
 }

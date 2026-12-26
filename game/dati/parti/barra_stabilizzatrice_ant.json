@@ -10,7 +10,7 @@
   "massa_catalogo_kg": [3.952, 3.952],
   "massa_catalogo_nota": "Barra intera, versione da 21 mm.",
   "quote": {
-    "diametro": {"valore": 19.0, "unita": "mm", "stato": "catalogo", "fonte": "topautoricambi", "nota": "I cataloghi elencano 19, 20, 21 e 22 mm: dipende dalla versione, controllare dal telaio."},
+    "diametro": {"valore": 19.0, "unita": "mm", "stato": "catalogo", "fonte": "topautoricambi", "nota": "I cataloghi elencano 19, 20, 21 e 22 mm: dipende dalla versione, controllare dal telaio. Manuale Fiat (2751211): 20 mm con lo sterzo elettrico."},
     "lunghezza": {"valore": 1045.0, "unita": "mm", "stato": "catalogo", "fonte": "autoparti", "nota": "Barra intera, versione da 19 mm. Nel gioco se ne vede meta'."},
     "braccio": {"valore": 111.0, "unita": "mm", "stato": "stimato", "nota": "Dall'asse della barra all'occhio della bielletta, in avanti. Da misurare."},
     "diametro_foro": {"valore": 10.5, "unita": "mm", "stato": "stimato", "nota": "Per il perno M10."},

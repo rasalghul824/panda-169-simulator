@@ -60,7 +60,7 @@ In tutto 61 quote da verificare.
 
 | Vite | Valore | Da dove |
 |---|---|---|
-| Serbatoio | 35 Nm | 32-39 Nm sulla **500L**, da confermare |
+| Serbatoio | 35 Nm | M8, manuale Fiat 2751301 |
 | Ghiera della pompa | 60 Nm | 54-66 Nm sulla **500L**, da confermare |
 | Filtro a carboni | 8 Nm | usuale per M6 |
 

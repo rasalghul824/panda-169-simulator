@@ -32,7 +32,7 @@ const PASSI := [
 	["Rimetti il piantone", "piantone_tolto", 0.0, "Infila la forcella sullo stelo seguendo il segno, poi fissa il piantone senza tensioni."],
 	["Rimetti il volante", "volante_tolto", 0.0, "Ruote dritte e razze simmetriche, sul segno. Solo alla fine il coperchio con l'airbag, a batteria ancora staccata."],
 	["Stringi il giunto", "bullone_snodo_tolto", 0.0, "Bullone nuovo, passa solo se lo stelo è infilato a fondo. È il pezzo più importante: se esce, il volante gira a vuoto."],
-	["Attacca le testine", "testine_tolte", 0.0, "Coni puliti, dadi nuovi: 40 Nm, da confermare."],
+	["Attacca le testine", "testine_tolte", 0.0, "Coni puliti, dadi nuovi: 40 Nm, dal manuale Fiat."],
 	["Monta le ruote", "ruote_tolte", 0.0, "Poi convergenza, azzeramento del sensore di sterzo se richiesto e prova: il volante deve tornare dritto da solo."],
 ]
 

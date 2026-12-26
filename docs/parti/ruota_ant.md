@@ -24,7 +24,7 @@ Schede: `cerchio_ant`, `pneumatico_ant`, `bullone_ruota`. Misure e regole d'uso 
 
 - Sezione del canale e forma del disco: ricavate da norme e foto, non da un disegno.
 - I fori per le viti del disco sono da 16 mm: in foto sembrano da 13, ma cosi' non passerebbe la testa da 12.
-- Coppia: 86, 98 o 120 Nm secondo la fonte.
+- Coppia: **86 Nm** coi cerchi in acciaio, 98 con quelli in lega (manuale Fiat 2745915).
 - Disegno del battistrada inventato. Coppa ruota non modellata.
 
 ## Correzioni ad altri pezzi

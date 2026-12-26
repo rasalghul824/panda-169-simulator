@@ -7,8 +7,8 @@
   "codici": {"oem": [], "equivalenti": []},
   "materiale": {"nome": "acciaio zincato", "densita_kg_m3": 7850},
   "quote": {
-    "diametro_filetto": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "M8 sulla 500L. Da misurare."},
-    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "stimato", "nota": "Passo usuale per questo diametro. Da misurare."},
+    "diametro_filetto": {"valore": 8.0, "unita": "mm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Dalla tabella delle coppie del manuale Fiat."},
+    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Dalla tabella delle coppie del manuale Fiat."},
     "lunghezza": {"valore": 25.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
     "chiave": {"valore": 13.0, "unita": "mm", "stato": "stimato", "nota": "Usuale per M8. Da misurare."},
     "altezza_testa": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
@@ -20,14 +20,15 @@
   "ispezione": {
     "invito": "Guarda filetto e ruggine.",
     "azione": "Ispeziona",
-    "nuova": {"esito": 0, "testo": "Quattro, da sotto: col serbatoio pieno reggono 30 kg. Prima di toglierle ci vuole il cric da cambio con un asse sotto. 35 Nm da confermare"}
+    "nuova": {"esito": 0, "testo": "Quattro, da sotto: col serbatoio pieno reggono 30 kg. Prima di toglierle ci vuole il cric da cambio con un asse sotto. 35 Nm, dal manuale Fiat"}
   },
   "mostra": [["Filetto", "diametro_filetto"], ["Lunghezza", "lunghezza"], ["Chiave", "chiave"]],
   "serraggi": {
-    "vite": {"valore": 35, "unita": "Nm", "stato": "da_confermare", "fonte": "coppie_500l", "nota": "32-39 Nm sulla Fiat 500L: cercare il valore della 169."}
+    "vite": {"valore": 35, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: M8, lato scocca, 3,5 daNm."}
   },
   "montaggio": {"origine": "sotto la testa", "asse_godot": "gambo verso -Y"},
   "fonti": {
-    "coppie_500l": "https://it.scribd.com/document/759061647/Fiat-500L"
+    "coppie_500l": "https://it.scribd.com/document/759061647/Fiat-500L",
+    "coppie_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2751301"
   }
 }

@@ -24,7 +24,7 @@
   },
   "mostra": [["Filetto", "diametro_filetto"], ["Lunghezza", "lunghezza"], ["Chiave", "chiave"]],
   "serraggi": {
-    "corona": {"valore": 88, "unita": "Nm", "stato": "da_confermare", "nota": "Valore usuale per M10 di alta classe: cercarlo sul manuale."}
+    "corona": {"valore": 88, "unita": "Nm", "stato": "da_confermare", "nota": "Valore usuale per M10 di alta classe. La tabella Fiat 2751314 da' 35 Nm a una M10 del 'supporto del differenziale': non dice se sia la corona. Lasciata com'era."}
   },
   "montaggio": {"origine": "sotto la testa", "asse_godot": "gambo verso -Y"},
   "fonti": {}

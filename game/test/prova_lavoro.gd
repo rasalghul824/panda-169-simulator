@@ -20,7 +20,7 @@ func _presa(leva: String, bussola := "", prolunghe := [], altra := "", nm := 20.
 func _regole() -> void:
 	var S := Serraggio
 	var c := S.coppia("bullone_ruota")
-	_ok(c == [98.0, "da confermare"] and S.coppia("dado_servofreno") == [22.0, "manuale"] and S.coppia("vite_carter") == [8.0, "usuale"], "coppie dalla scheda, o usuali se la scheda tace")
+	_ok(c == [86.0, "manuale"] and S.coppia("dado_servofreno") == [22.0, "manuale"] and S.coppia("vite_carter") == [8.0, "usuale"], "coppie dalla scheda, o usuali se la scheda tace")
 	_ok(S.coppia("vite_sedile", "interni.viti_davanti_tolte")[0] == 24.0 and S.coppia("vite_sedile", "interni.cinture_tolte")[0] == 20.0, "stessa vite, coppia del punto dove sta")
 	var v := S.vite("bullone_ruota")
 	_ok(S.svita(v, _presa("cricchetto_12")).testo.contains("Manca la bussola") and S.svita(v, _presa("cricchetto_12", "bussola_12_16")).testo.contains("Non entra") and v.danno == 0.0, "senza bussola o piccola: non entra")
@@ -29,13 +29,13 @@ func _regole() -> void:
 	S.svita(v, _presa("cricchetto_12", "bussola_12_18"))
 	_ok(not S.svita(v, _presa("snodato_12", "bussola_12_17")).ok and S.svita(v, _presa("estrattore_viti")).ok, "testa arrotondata: solo l'estrattore")
 	v = S.vite("bullone_ruota")
-	_ok(not S.svita(v, _presa("cricchetto_38", "bussola_38_17")).ok and S.svita(v, _presa("snodato_12", "bussola_12_17")).ok, "98 Nm: il cricchetto piccolo non la muove")
+	_ok(not S.svita(v, _presa("cricchetto_38", "bussola_38_17")).ok and S.svita(v, _presa("snodato_12", "bussola_12_17")).ok, "86 Nm: il cricchetto piccolo non la muove")
 	_ok(S.svita(v, _presa("avvitatore", "bussola_12_17")).errore and S.svita(v, _presa("avvitatore", "impatto_12_17")).ok, "sull'avvitatore solo la bussola nera")
 	_ok(S.svita(v, _presa("dinamo_200", "bussola_12_17")).errore, "la dinamometrica non svita")
 	v = S.vite("bullone_ruota", "", true)
-	_ok(is_equal_approx(S.sblocco(v), 98.0 * 1.25 * 1.5), "ruggine: serve di piu'")
+	_ok(is_equal_approx(S.sblocco(v), 86.0 * 1.25 * 1.5), "ruggine: serve di piu'")
 	v.spruzzata = true
-	_ok(is_equal_approx(S.sblocco(v), 98.0 * 1.25), "lo sbloccante la toglie")
+	_ok(is_equal_approx(S.sblocco(v), 86.0 * 1.25), "lo sbloccante la toglie")
 	v = S.vite("dado_montante_ant")
 	_ok(S.svita(v, _presa("cricchetto_12", "bussola_12_17")).testo.contains("altra mano") and S.svita(v, _presa("cricchetto_12", "bussola_12_17", [], "chiave_15")).ok, "bullone passante: chiave da 15 dall'altra parte")
 	_ok(S.svita(S.vite("candela"), _presa("cricchetto_38", "bussola_38_16")).testo.contains("candele") and S.svita(S.vite("candela"), _presa("cricchetto_38", "bussola_candele")).ok, "la candela vuole la sua bussola")
@@ -47,9 +47,9 @@ func _regole() -> void:
 	v = S.vite("bullone_ruota")
 	v.stato = S.FUORI
 	_ok(S.avvita(v, _presa("cricchetto_12", "bussola_12_17")).errore and S.avvita(v, _presa("mani")).ok and v.stato == S.IMBOCCATA, "prima le dita")
-	_ok(not S.avvita(v, _presa("dinamo_200", "bussola_12_17", [], "", 98.0)).ok and S.avvita(v, _presa("cricchetto_12", "bussola_12_17")).ok and v.stato == S.ACCOSTATA and not S.giusta(v), "poi il cricchetto: accostata non basta")
-	_ok(not S.avvita(v, _presa("dinamo_25", "bussola_14_13", [], "", 25.0)).ok and S.avvita(v, _presa("dinamo_200", "bussola_12_17", [], "", 98.0)).testo.begins_with("CLIC") and S.giusta(v) and S.giudizio(v) == "a posto", "clic a 98: a posto")
-	_ok(S.avvita(v, _presa("dinamo_200", "bussola_12_17", [], "", 80.0)).errore and v.coppia == 98.0, "un clic piu' basso non dice niente")
+	_ok(not S.avvita(v, _presa("dinamo_200", "bussola_12_17", [], "", 86.0)).ok and S.avvita(v, _presa("cricchetto_12", "bussola_12_17")).ok and v.stato == S.ACCOSTATA and not S.giusta(v), "poi il cricchetto: accostata non basta")
+	_ok(not S.avvita(v, _presa("dinamo_25", "bussola_14_13", [], "", 25.0)).ok and S.avvita(v, _presa("dinamo_200", "bussola_12_17", [], "", 86.0)).testo.begins_with("CLIC") and S.giusta(v) and S.giudizio(v) == "a posto", "clic a 86: a posto")
+	_ok(S.avvita(v, _presa("dinamo_200", "bussola_12_17", [], "", 80.0)).errore and v.coppia == 86.0, "un clic piu' basso non dice niente")
 	v = S.vite("vite_carter")
 	v.stato = S.ACCOSTATA
 	v.coppia = 2.4
@@ -76,8 +76,10 @@ func prove_a_mano(visore: Node) -> void:
 	_ok(not l.premi() and l.messaggio.contains("Mancano 4"), "il passo aspetta le viti")
 	l.prendi("bussola_12_17")
 	_ok(l.presa.leva == "cricchetto_12", "presa la bussola, arriva il suo cricchetto")
+	l.prendi("bussola_38_17")
 	l.lavora(0)
 	_ok(not l.viti[0].fatta and l.messaggio.contains("leva più lunga"), "il cricchetto non basta: %s" % l.messaggio)
+	l.prendi("bussola_12_17")
 	l.prendi("snodato_12")
 	l.lavora(0)
 	_ok(l.viti[0].fatta and l._da_ripetere().size() == 3, "snodato: fatta una, tre da ripetere")
@@ -113,7 +115,7 @@ func prove_a_mano(visore: Node) -> void:
 	l.lavora(0)
 	l.ripeti()
 	_ok(l.viti.all(func(f: Dictionary) -> bool: return f.vite.stato == Serraggio.ACCOSTATA), "dita, poi cricchetto: tutti accostati")
-	l.presa = _presa("dinamo_200", "bussola_12_17", [], "", 98.0)
+	l.presa = _presa("dinamo_200", "bussola_12_17", [], "", 86.0)
 	var prima: int = l.errori
 	l.lavora(0)
 	var vicino := 1 if l.viti[0].centro.distance_to(l.viti[1].centro) < l.viti[0].centro.distance_to(l.viti[2].centro) + 0.001 else 2
@@ -141,13 +143,13 @@ func prove_a_mano(visore: Node) -> void:
 	var f: Dictionary = l.viti[1]
 	f.vite.stato = Serraggio.ACCOSTATA
 	f.vite.coppia = f.vite.nm * Serraggio.APPENA
-	l.presa = _presa("dinamo_200", "bussola_12_17", [], "", 98.0)
+	l.presa = _presa("dinamo_200", "bussola_12_17", [], "", 86.0)
 	l._aggancia(1)
 	giri = 0
 	while not l.messaggio.begins_with("CLIC") and giri < 100:
 		l.tira(-4.0)
 		giri += 1
-	_ok(f.fatta and absf(f.vite.coppia - 98.0) < 7.0, "a mano fino al clic: %.0f Nm" % f.vite.coppia)
+	_ok(f.fatta and absf(f.vite.coppia - 86.0) < 7.0, "a mano fino al clic: %.0f Nm" % f.vite.coppia)
 	for i in 8:
 		l.tira(-4.0)
 	_ok(not f.fatta and Serraggio.giudizio(f.vite).begins_with("troppo stretta"), "tirare oltre il clic la rovina")
@@ -212,6 +214,9 @@ func _finisci(l: Lavoro, vista: String, passo: String) -> Array:
 				if l.accesso(f)[0] == "":
 					buona = p
 					break
+			if buona.is_empty() and f.vite.vecchia and not f.vite.spruzzata:  # arrugginita: il dado da 240 Nm vuole lo sbloccante
+				f.vite.spruzzata = true
+				continue
 			if buona.is_empty():
 				guai.append("%s.%s: nessun attrezzo per %s (stato %d, %.1f Nm)" % [vista, passo, f.id, f.vite.stato, f.vite.coppia])
 				break

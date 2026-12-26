@@ -22,7 +22,7 @@ se la pinza si allontana troppo la `tensione` arriva a 1, cioe' il tubo tira.
 
 - Lunghezza: 465 mm per alcuni marchi, 440-442 per altri, con lo stesso codice OEM. Forse cambia il modo di misurare.
 - Gommino ora sulla linguetta dell'ammortizzatore. **Attacco alla scocca ancora provvisorio**: si rifa' con la staffa.
-- Coppia sulla pinza: 15 Nm e' solo un valore tipico dei raccordi M10x1, non un dato di questa auto.
+- Coppia sulla pinza: 16 Nm (manuale Fiat 2745904).
 
 ## Lezioni apprese
 

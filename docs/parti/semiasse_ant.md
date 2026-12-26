@@ -25,4 +25,4 @@ Il sensore legge l'anello magnetico del cuscinetto attraverso una finestra del m
 - Lunghezza: i cataloghi elencano anche altre misure (507 e 632 a sinistra). Ordinarla col telaio.
 - I 47 mm di catalogo, attribuiti allo spallamento. Cuffie, codolo lato cambio, collare del dado.
 - Fermaglio, passacavo e vite del sensore: posizioni stimate.
-- Coppie: 185 Nm per il dado, 4 o 7 Nm per il sensore, dalle guide Autodoc.
+- Coppie: **240 Nm** per il dado (manuale Fiat 2745902; le guide Autodoc dicevano 185), 4 o 7 Nm per il sensore dalle guide.

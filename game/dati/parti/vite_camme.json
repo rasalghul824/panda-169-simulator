@@ -10,12 +10,12 @@
   },
   "materiale": {"nome": "acciaio zincato", "densita_kg_m3": 7850},
   "quote": {
-    "diametro_filetto": {"valore": 7.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
-    "passo_filetto": {"valore": 1.0, "unita": "mm", "stato": "stimato", "nota": "Passo usuale per questo diametro. Da misurare."},
+    "diametro_filetto": {"valore": 8.0, "unita": "mm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Dalla tabella delle coppie del manuale Fiat."},
+    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Dalla tabella delle coppie del manuale Fiat."},
     "lunghezza": {"valore": 40.0, "unita": "mm", "stato": "stimato", "nota": "Ricavata dallo spessore da stringere. Da misurare."},
-    "chiave": {"valore": 10.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "chiave": {"valore": 13.0, "unita": "mm", "stato": "stimato", "nota": "Usuale per M8. Da misurare."},
     "altezza_testa": {"valore": 7.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
-    "diametro_flangia": {"valore": 14.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+    "diametro_flangia": {"valore": 16.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
   },
   "varianti": {
     "nuova": {"etichetta": "Nuova", "modello": "res://modelli/vite_camme_nuova.glb"}
@@ -26,7 +26,7 @@
     "nuova": {"esito": 0, "testo": "Poco per volta e in croce: se il cappello si inclina si rompe"}
   },
   "mostra": [["Filetto", "diametro_filetto"], ["Lunghezza", "lunghezza"], ["Chiave", "chiave"]],
-  "serraggi": {},
+  "serraggi": {"cappelli": {"valore": 20, "unita": "Nm", "stato": "catalogo", "fonte": "coppie_fiat", "nota": "Manuale Fiat, tabella delle coppie: M8x1,25, 2 daNm. La tabella elenca anche viti M6 da 10 Nm: quali cappelli le abbiano non lo dice."}},
   "montaggio": {"origine": "sotto la testa", "asse_godot": "gambo verso -Y"},
-  "fonti": {}
+  "fonti": {"coppie_fiat": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2751300"}
 }
