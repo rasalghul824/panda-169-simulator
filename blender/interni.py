@@ -72,7 +72,8 @@ def sedi():
         out += [(f"vite_cintura {n} {k}", "vite_cintura", q(sulla_cintura(su, z, SOTTO_VITE)), verso_y(v), False) for k, (su, z) in enumerate(VITI_CINTURA)]
         out += [(f"vite_sedile cintura {n}", "vite_sedile", q(sulla_cintura(*VITE_BASSA, SOTTO_VITE)), verso_y(v), False)]
     import rivestimenti
-    return out + rivestimenti.sedi()
+    import scorta
+    return out + rivestimenti.sedi() + scorta.sedi()
 
 
 def base_poggiatesta(alto):

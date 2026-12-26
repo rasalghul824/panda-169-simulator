@@ -48,6 +48,8 @@ def crea(variante="nuovo"):
             viti.append((Vector((p.x, y, p.z)), SU, "vite_sedile", -p.x - SU_DAVANTI))
     from rivestimenti import STRETTO_FIBBIA, VITE_FIBBIA
     viti += [(Vector((VITE_FIBBIA.x, y, VITE_FIBBIA.z)), SU, "vite_cintura_post", STRETTO_FIBBIA) for y in (VITE_FIBBIA.y, altro_lato(VITE_FIBBIA.y))]
+    import scorta                                   # perno del ruotino di scorta
+    viti.append((scorta.centro(scorta.SOTTO_POMELLO), SU, "fermo_ruota_scorta", scorta.SOTTO_POMELLO - SU_CODA))
     for v in viti:
         fondi(o, dado_saldato(*v))
     # Quattro distanziali filettati per il paracalore dello scarico.

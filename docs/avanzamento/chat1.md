@@ -6,7 +6,7 @@
 | 2. Cinture dietro, soglie, alette, specchietto, maniglie, rivestimenti | Fatto: 16 schede, 4 guasti, cavi delle porte ristesi. `docs/parti/rivestimenti.md` |
 | 3. Guarnizioni delle porte, cilindretti, tiranti | Fatto: 4 schede, 3 guasti, vestiti. `docs/parti/porte.md` |
 | 4. Tamponi del portellone, ugello e tubo del lavalunotto | Fatto: 3 schede, 3 guasti, vestiti. `docs/parti/portellone.md` |
-| 5. Ruota di scorta | Da fare |
+| 5. Ruota di scorta | Fatto: 4 schede, 2 guasti, vestiti. Sta nel bagagliaio, dove prevista. `docs/parti/ruota_scorta.md` |
 | 6. Chiavette, interruttore della retro, valvola dell'olio, fascette dei tubi freno | Da fare |
 | 7. Airbag | Da fare |
 | 8. Radio e altoparlanti | Aspetta "PLANCIA PRONTA" della chat 4 |

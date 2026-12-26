@@ -1,0 +1,113 @@
+{
+  "id": "ruota_scorta",
+  "nome": "Ruotino di scorta",
+  "gruppo": "interni",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "gomma e acciaio",
+    "densita_kg_m3": 1600
+  },
+  "quote": {
+    "diametro_esterno": {
+      "valore": 546.2,
+      "unita": "mm",
+      "stato": "catalogo",
+      "fonte": "libretto_misure",
+      "nota": "135/80 R13: 13 pollici piu' due fianchi da 108. Con la gomma nuova."
+    },
+    "larghezza": {
+      "valore": 135.0,
+      "unita": "mm",
+      "stato": "catalogo",
+      "fonte": "libretto_misure",
+      "nota": "Dalla sigla della gomma."
+    },
+    "diametro_calettamento": {
+      "valore": 330.2,
+      "unita": "mm",
+      "stato": "catalogo",
+      "fonte": "libretto_misure",
+      "nota": "13 pollici."
+    },
+    "larghezza_canale": {
+      "valore": 114.3,
+      "unita": "mm",
+      "stato": "catalogo",
+      "fonte": "libretto_misure",
+      "nota": "4,50 B x 13 H: quattro pollici e mezzo."
+    },
+    "interasse_fori": {
+      "valore": 98.0,
+      "unita": "mm",
+      "stato": "catalogo",
+      "fonte": "ruotino",
+      "nota": "Quattro fori."
+    },
+    "diametro_foro_centrale": {
+      "valore": 58.2,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Come il cerchio normale."
+    },
+    "pressione": {
+      "valore": 2.8,
+      "unita": "bar",
+      "stato": "catalogo",
+      "fonte": "libretto_misure",
+      "nota": "A freddo."
+    }
+  },
+  "varianti": {
+    "buona": {
+      "etichetta": "Gonfia",
+      "modello": "res://modelli/ruota_scorta_buona.glb"
+    },
+    "sgonfia": {
+      "etichetta": "Sgonfia",
+      "modello": "res://modelli/ruota_scorta_sgonfia.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Manometro sulla valvola, anche se non l'hai mai usata.",
+    "azione": "Ispeziona",
+    "buona": {
+      "esito": 0,
+      "testo": "135/80 R13 su cerchio 4,50B, dal libretto: 2,8 bar, più delle altre quattro. Massimo 80 all'ora, solo per arrivare dal gommista. Non tutte le Panda ce l'hanno: molte hanno il kit di gonfiaggio"
+    },
+    "sgonfia": {
+      "esito": 1,
+      "testo": "A terra: una gomma perde un po' ogni mese e questa non la guarda nessuno. Gonfiala a 2,8 bar e ricontrollala; se cala ancora, valvola o crepe"
+    }
+  },
+  "mostra": [
+    [
+      "Diametro",
+      "diametro_esterno"
+    ],
+    [
+      "Larghezza",
+      "larghezza"
+    ],
+    [
+      "Pressione",
+      "pressione"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "libretto_ruota": "https://www.manualsdir.com/manuals/240380/fiat-panda-classic.html?page=129",
+    "libretto_misure": "https://www.manualsdir.com/manuals/240380/fiat-panda-classic.html?page=187",
+    "ruotino": "https://www.ebay.de/itm/286961467701"
+  }
+}

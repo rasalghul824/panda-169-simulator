@@ -281,6 +281,10 @@ def test_smontaggio():
     m = {k: x for k, x in m.items() if not k.startswith(("vite_cintura_post", "vite_sedile cintura_post"))}
     esce(["fibbia_post"], [(-d, 0, 0) for d in (2, 20, 360)])
     esce(["tappeto_bagagliaio"], [(-d, 0, 0) for d in (2, 20, 60)])
+    esce(["fermo_ruota_scorta"], [(-d, 0, 0) for d in (130, 190)])
+    esce(["cric"], [(-d, 0, 0) for d in (2, 20, 300)])
+    esce(["contenitore_attrezzi"], [(-d, 0, 0) for d in (2, 20, 300)])
+    esce(["ruota_scorta"], [(-d, 0, 0) for d in (2, 20, 260)])
     esce(["accendisigari", "presa_accendisigari", "mostrina_tunnel"], [(-d, 0, 0) for d in (2, 20, 480)])
     esce(["mobiletto"], [(-d, 0, 0) for d in (3, 40, 320)])
     m = {k: x for k, x in m.items() if not k.startswith(("vite_cintura", "vite_sedile cintura", "vite_paraurti", "vite_cerniera_porta porta"))}
@@ -334,6 +338,25 @@ def test_cilindretto(fermo):
         assert tocca(c["corpo"], c["molletta"], 0, 2.5 * s, 0) > 5, "la molletta lo tiene"
         assert tocca(c["testa"], fermo[f"porta_ant {l} carrozzeria"], 0, -0.6 * s, 0) > 5
         assert c["testa"].min_gap(fermo[f"maniglia_porta ant {l} plastica"], 20) < 8
+
+
+def test_ruotino_di_scorta(fermo):
+    """Misure del libretto (135/80 R13), appoggiato sul pianale, bloccato dal perno avvitato; contenitore nel cerchio, coperchio sopra."""
+    q = B.Q["ruota_scorta"]
+    assert q["diametro_esterno"] == pytest.approx(13 * 25.4 + 2 * 0.8 * 135, abs=0.1) and q["larghezza_canale"] == pytest.approx(4.5 * 25.4)
+    b = np.array(B.mesh("ruota_scorta")["gomma"].bounds)
+    assert b[1][1] - b[0][1] == pytest.approx(q["diametro_esterno"], abs=0.5) and b[1][0] - b[0][0] == pytest.approx(q["larghezza"], abs=0.5)
+    gomma, cerchio, perno = fermo["ruota_scorta gomma"], fermo["ruota_scorta cerchio"], fermo["fermo_ruota_scorta perno"]
+    sotto = [fermo["pannello_coda vernice_scocca"], next(m for k, m in E.vicini().items() if k.startswith("scocca pianale"))]
+    assert max(tocca(gomma, s, 5.0, 0, 0) for s in sotto) > 50, "posa sul pianale"
+    assert tocca(perno, sotto[1], -0.5, 0, 0) > 3, "perno in presa nel dado"
+    assert tocca(fermo["fermo_ruota_scorta pomello"], fermo["contenitore_attrezzi polistirolo"], 0.4, 0, 0) > 20 and tocca(fermo["contenitore_attrezzi polistirolo"], cerchio, 1.0, 0, 0) > 20
+    assert tocca(fermo["cric vernice"], fermo["contenitore_attrezzi polistirolo"], 3.0, 0, 0) > 100, "il cric sta nella sua impronta"
+    assert fermo["tappeto_bagagliaio feltro"].min_gap(gomma, 5) < 1.0
+
+
+def test_peso_del_cric():
+    assert sum(m.volume for m in B.mesh("cric").values()) * 1e-9 * B.S["cric"]["materiale"]["densita_kg_m3"] == pytest.approx(B.Q["cric"]["peso"], rel=0.08)
 
 
 # --- Portellone -------------------------------------------------------------------------------------------------------

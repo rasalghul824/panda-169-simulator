@@ -27,6 +27,8 @@ const MOSSE := {
 	"cielo_tolto": [["cielo_tetto", -SU * 90, 0.0, 0.4], ["cielo_tetto", DIETRO * 700, 0.2, 1.0]],
 	"mensola_tolta": [["mensola_bagagli", DIETRO * 420, 0.0, 1.0]],
 	"tappeto_bagagliaio_tolto": [["tappeto_bagagliaio", SU * 60, 0.0, 0.3], ["tappeto_bagagliaio", SU * 460 + DIETRO * 500, 0.3, 1.0]],
+	"attrezzi_tolti": [["fermo_ruota_scorta", SU * 190, 0.0, 0.35], ["cric", SU * 420 + DX * 120, 0.35, 1.0], ["contenitore_attrezzi", SU * 420, 0.35, 1.0]],
+	"scorta_tolta": [["ruota_scorta", SU * 260, 0.0, 0.5], ["ruota_scorta", DIETRO * 620, 0.5, 1.0]],
 	"specchietto_tolto": [["specchietto_int attacco", SFILA, 0.0, 0.4], ["specchietto_int corpo", SFILA, 0.0, 0.4], ["specchietto_int specchio", SFILA, 0.0, 0.4],
 		["specchietto_int attacco", DIETRO * 260, 0.4, 1.0], ["specchietto_int corpo", DIETRO * 260, 0.4, 1.0], ["specchietto_int specchio", DIETRO * 260, 0.4, 1.0]],
 	"alette_tolte": [["vite_rivestimento aletta", "vite", 0.0, 0.5], ["aletta_parasole", -SU * 220, 0.5, 1.0]],
@@ -44,7 +46,9 @@ const MOSSE := {
 }
 const PASSI := [
 	["Sfila la mensola", "mensola_tolta", 1.0, "Stacca i due cordini e tira indietro. È la via per far uscire i pezzi lunghi."],
-	["Togli il tappeto del bagagliaio", "tappeto_bagagliaio_tolto", 1.0, "È solo appoggiato. Se è bagnato, segnati dove: l'acqua entra lì sopra."],
+	["Togli il coperchio del bagagliaio", "tappeto_bagagliaio_tolto", 1.0, "È rigido e solo appoggiato. Se è bagnato, segnati dove: l'acqua entra lì sopra."],
+	["Togli il fermo e gli attrezzi", "attrezzi_tolti", 1.0, "Svita il pomello, poi viene su il contenitore: cric, chiave dei bulloni, cacciavite, gancio di traino. Controlla ADESSO che ci sia tutto."],
+	["Togli la ruota di scorta", "scorta_tolta", 1.0, "Non tutte le Panda ce l'hanno: molte hanno il kit di gonfiaggio. Con lei in mano, misura la pressione: 2,8 bar, dal libretto."],
 	["Togli la luce del bagagliaio", "luce_bagagliaio_tolta", 1.0, "Cacciavite piatto di lato e viene via. Lampada W5W: si sfila tirando. Non tutti gli allestimenti ce l'hanno; il posto è da confermare."],
 	["Togli la plafoniera", "plafoniera_tolta", 1.0, "Si fa leva nel punto segnato sulla lente. Lampada C5W a siluro, poi la spina. Attento: i fili sono corti e tornano dentro il cielo, fermali col nastro."],
 	["Sfila lo specchietto", "specchietto_tolto", 1.0, "Tiralo in SU: scorre sulla piastrina. La piastrina è incollata e resta lì: a staccarla si rompe il parabrezza."],
@@ -99,7 +103,9 @@ const PASSI := [
 	["Rimetti lo specchietto", "specchietto_tolto", 0.0, "Dall'alto in basso sulla piastrina, fino in fondo. Poi regolalo seduto al volante."],
 	["Rimetti la plafoniera", "plafoniera_tolta", 0.0, "Pesca i fili, spina, prova una porta alla volta, poi premi fino allo scatto. Lascia la lente AL CENTRO, o domattina la batteria è scarica."],
 	["Rimetti la luce del bagagliaio", "luce_bagagliaio_tolta", 0.0, "Provala chiudendo la forchetta della serratura con un cacciavite: deve spegnersi. A portellone chiuso non lo vedresti."],
-	["Rimetti il tappeto del bagagliaio", "tappeto_bagagliaio_tolto", 0.0, "Solo se è asciutto."],
+	["Rimetti la ruota di scorta", "scorta_tolta", 0.0, "Faccia esterna in giù, foro del cerchio sopra il dado del pianale. Prima guarda la lamiera: è il punto più basso, lì resta l'acqua."],
+	["Rimetti attrezzi e fermo", "attrezzi_tolti", 0.0, "Cric un po' aperto, così non vibra. Stringi il pomello a mano e scuoti la ruota: non deve muoversi."],
+	["Rimetti il coperchio del bagagliaio", "tappeto_bagagliaio_tolto", 0.0, "Solo se è asciutto."],
 	["Rimetti la mensola", "mensola_tolta", 0.0, "Ricollega la batteria e guarda la spia dell'airbag: deve spegnersi dopo qualche secondo. Se resta accesa serve la diagnosi."],
 ]
 const DAVANTI := [Vector3(-0.4, -0.68, 1.15), 3.2, Vector2(0.4, 0.3)]
@@ -107,6 +113,7 @@ const SOTTO := [Vector3(-0.2, -0.4, 1.1), 2.2, Vector2(0.3, 0.18)]
 const PANCA := [Vector3(-0.5, -0.68, 1.85), 2.9, Vector2(0.55, 0.4)]
 const LATO := [Vector3(-0.68, -1.2, 2.5), 1.75, Vector2(-0.3, 0.35)]
 const SGUARDI := {
+	"attrezzi_tolti": [Vector3(-0.3, -0.68, 2.4), 2.0, Vector2(-0.7, 0.6)], "scorta_tolta": [Vector3(-0.3, -0.68, 2.45), 2.6, Vector2(-0.7, 0.5)],
 	"tappeto_bagagliaio_tolto": [Vector3(-0.35, -0.68, 2.4), 2.4, Vector2(-0.7, 0.45)], "specchietto_tolto": [Vector3(-1.1, -0.68, 0.8), 1.0, Vector2(-0.4, 0.1)], "alette_tolte": [Vector3(-1.2, -0.68, 1.0), 1.7, Vector2(-0.45, -0.15)],
 	"maniglie_tolte": [Vector3(-1.15, -0.68, 1.4), 2.6, Vector2(0.2, 0.1)], "montanti_ant_tolti": [Vector3(-1.0, -0.68, 0.75), 2.3, Vector2(-0.35, 0.15)], "fibbie_tolte": [Vector3(-0.35, -0.68, 1.95), 1.2, Vector2(0.45, 0.6)],
 	"soglie_tolte": [Vector3(-0.1, -1.2, 1.1), 1.7, Vector2(0.1, 0.7)], "montanti_bassi_tolti": [Vector3(-0.25, -1.3, 1.35), 1.5, Vector2(0.1, 0.25)], "montanti_alti_tolti": [Vector3(-0.6, -1.3, 1.35), 1.8, Vector2(0.1, 0.2)],

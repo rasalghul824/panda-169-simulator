@@ -271,7 +271,8 @@ Schede: `docs/parti/porte.md` e `portellone.md`. 113 quote da verificare. Cernie
 | Rivestimenti, cinture e fibbie dietro, soglie, alette, maniglie, specchietto, tappeto del bagagliaio | Fatto: 16 schede. Scheda: `docs/parti/rivestimenti.md` |
 | Guarnizioni delle porte, cilindretti, tiranti | Fatto: 4 schede, 3 guasti, vestiti. In `docs/parti/porte.md` |
 | Tamponi del portellone, ugello e tubo del lavalunotto | Fatto: 3 schede, 3 guasti, vestiti. In `docs/parti/portellone.md` |
-| Vista "Interni" | Fatto: 58 passi, si arriva alla pompa della benzina e al pianale |
+| Ruotino di scorta, fermo, attrezzi, cric | Fatto: 4 schede, 2 guasti, vestiti. Non tutte le Panda ce l'hanno: da guardare. `docs/parti/ruota_scorta.md` |
+| Vista "Interni" | Fatto: 62 passi, si arriva alla pompa della benzina e al pianale |
 
 Scheda unica: `docs/parti/interni.md`. 42 quote da verificare. Coppie dal manuale Fiat.
 
@@ -280,7 +281,7 @@ Scheda unica: `docs/parti/interni.md`. 42 quote da verificare. Coppie dal manual
 | Componente | Stato |
 |---|---|
 | Presa di diagnosi e tavola "Presa" nello schema | Fatto: 1 scheda, 4 guasti elettrici nuovi |
-| Vista "Diagnosi" | Fatto: 130 guasti su tutta l'auto, 75 prove, strumento con valori ed errori, giro guidato |
+| Vista "Diagnosi" | Fatto: 132 guasti su tutta l'auto, 76 prove, strumento con valori ed errori, giro guidato |
 
 Scheda unica: `docs/parti/diagnosi.md`. Compressione, codici P e posto della presa da confermare.
 

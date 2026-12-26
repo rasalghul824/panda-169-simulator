@@ -1,0 +1,83 @@
+{
+  "id": "fermo_ruota_scorta",
+  "nome": "Fermo della ruota di scorta",
+  "gruppo": "interni",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "acciaio e plastica",
+    "densita_kg_m3": 2500
+  },
+  "quote": {
+    "diametro_filetto": {
+      "valore": 8.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "passo_filetto": {
+      "valore": 1.25,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "lunghezza": {
+      "valore": 106.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Dal pomello alla punta. Da misurare."
+    },
+    "diametro_pomello": {
+      "valore": 48.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "buono": {
+      "etichetta": "Buono",
+      "modello": "res://modelli/fermo_ruota_scorta_buono.glb"
+    },
+    "rotto": {
+      "etichetta": "Lento",
+      "modello": "res://modelli/fermo_ruota_scorta_rotto.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Prendi la ruota di scorta con due mani e scuotila.",
+    "azione": "Ispeziona",
+    "buono": {
+      "esito": 0,
+      "testo": "Un perno che si avvita nel pianale: tiene insieme ruotino e contenitore degli attrezzi. Il libretto lo fa allentare per primo"
+    },
+    "rotto": {
+      "esito": 1,
+      "testo": "Pomello spaccato: non stringe più. La ruota balla e batte sulla lamiera a ogni buca, e in un urto diventa un proiettile"
+    }
+  },
+  "mostra": [
+    [
+      "Filetto",
+      "diametro_filetto"
+    ],
+    [
+      "Lunghezza",
+      "lunghezza"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "libretto_ruota": "https://www.manualsdir.com/manuals/240380/fiat-panda-classic.html?page=129"
+  }
+}

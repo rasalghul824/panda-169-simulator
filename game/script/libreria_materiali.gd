@@ -679,6 +679,10 @@ const PEZZI := {
 		"piastrina": ACCIAIO_BRUNO, "attacco": PLASTICA_ANTRACITE, "corpo": PLASTICA_ANTRACITE,
 		"specchio": ["cromo", {"ruvido_min": 0.0, "ruvido_max": 0.02, "rilievo": 0.0, "tinta": Color(0.90, 0.93, 0.94)}, {"ruvido_min": 0.0, "ruvido_max": 0.10, "rilievo": 0.0, "tinta": Color(0.88, 0.91, 0.91), "polvere": 0.12, "polvere_colore": POLVERE_CASA}]},
 	"rivestimento_bagagliaio": {"feltro": FELTRO},
+	"ruota_scorta": {"gomma": ["gomma", {}, {"polvere": 0.35, "polvere_colore": POLVERE_CASA}], "cerchio": ["vernice", {}, V_DENTRO]},
+	"fermo_ruota_scorta": {"perno": ["zincato", {}, V_DENTRO], "pomello": PLASTICA_FUORI},
+	"contenitore_attrezzi": {"polistirolo": ["plastica", {"ruvido_min": 0.80, "ruvido_max": 0.98}, {"ruvido_min": 0.80, "ruvido_max": 0.98, "polvere": 0.4}], "chiave": ["zincato", {}, V_DENTRO], "manico": ["plastica", {"tinta": Color(0.02, 0.05, 0.22)}, {"polvere": 0.3}], "lama": ["zincato", {}, V_DENTRO], "gancio": ["zincato", {}, V_DENTRO]},
+	"cric": {"vernice": ["vernice", SATINATA, V_DENTRO, {"bloccato": {"ruggine": 0.6, "ruggine_viva": 0.45}}], "vite": ["zincato", {}, V_DENTRO, {"bloccato": {"ruggine": 0.8, "ruggine_viva": 0.5}}]},
 	"tappeto_bagagliaio": {"feltro": FELTRO},
 	# --- Gruppo 4: motore. Basamento e manovellismo
 	"blocco_motore": {

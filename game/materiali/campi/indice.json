@@ -13615,7 +13615,7 @@
  "tappeto_bagagliaio_asciutto": {
   "file": "tappeto_bagagliaio_asciutto",
   "min_mm": [
-   -218.0,
+   -353.6,
    -1063.6,
    2058.4002
   ],
@@ -13631,7 +13631,7 @@
  "tappeto_bagagliaio_bagnato": {
   "file": "tappeto_bagagliaio_asciutto",
   "min_mm": [
-   -218.0,
+   -353.6,
    -1063.6,
    2058.4002
   ],
@@ -13823,5 +13823,125 @@
   ],
   "passo_mm": 0.46,
   "raggio_mm": 0.46
+ },
+ "ruota_scorta_buona": {
+  "file": "ruota_scorta_buona",
+  "min_mm": [
+   -340.388,
+   -961.088,
+   2118.9123
+  ],
+  "lati_mm": [
+   158.9,
+   567.5,
+   599.28
+  ],
+  "passo_mm": 4.54,
+  "raggio_mm": 4.54
+ },
+ "ruota_scorta_sgonfia": {
+  "file": "ruota_scorta_sgonfia",
+  "min_mm": [
+   -339.038,
+   -961.088,
+   2118.9123
+  ],
+  "lati_mm": [
+   154.36,
+   567.5,
+   599.28
+  ],
+  "passo_mm": 4.54,
+  "raggio_mm": 4.54
+ },
+ "fermo_ruota_scorta_buono": {
+  "file": "fermo_ruota_scorta_buono",
+  "min_mm": [
+   -307.542,
+   -699.442,
+   2380.5581
+  ],
+  "lati_mm": [
+   127.65,
+   43.29,
+   44.4
+  ],
+  "passo_mm": 1.11,
+  "raggio_mm": 1.11
+ },
+ "fermo_ruota_scorta_rotto": {
+  "file": "fermo_ruota_scorta_rotto",
+  "min_mm": [
+   -307.542,
+   -699.442,
+   2380.5581
+  ],
+  "lati_mm": [
+   127.65,
+   43.29,
+   44.4
+  ],
+  "passo_mm": 1.11,
+  "raggio_mm": 1.11
+ },
+ "contenitore_attrezzi_completo": {
+  "file": "contenitore_attrezzi_completo",
+  "min_mm": [
+   -318.798,
+   -825.6981,
+   2254.3022
+  ],
+  "lati_mm": [
+   103.6,
+   297.85,
+   344.47
+  ],
+  "passo_mm": 2.59,
+  "raggio_mm": 2.59
+ },
+ "contenitore_attrezzi_vuoto": {
+  "file": "contenitore_attrezzi_vuoto",
+  "min_mm": [
+   -318.798,
+   -825.6981,
+   2254.3022
+  ],
+  "lati_mm": [
+   103.6,
+   297.85,
+   344.47
+  ],
+  "passo_mm": 2.59,
+  "raggio_mm": 2.59
+ },
+ "cric_bloccato": {
+  "file": "cric_bloccato",
+  "min_mm": [
+   -312.356,
+   -645.4561,
+   2286.7442
+  ],
+  "lati_mm": [
+   63.64,
+   59.2,
+   230.88
+  ],
+  "passo_mm": 1.48,
+  "raggio_mm": 1.48
+ },
+ "cric_buono": {
+  "file": "cric_bloccato",
+  "min_mm": [
+   -312.356,
+   -645.4561,
+   2286.7442
+  ],
+  "lati_mm": [
+   63.64,
+   59.2,
+   230.88
+  ],
+  "passo_mm": 1.48,
+  "raggio_mm": 1.48
  }
 }

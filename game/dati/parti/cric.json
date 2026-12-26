@@ -1,0 +1,73 @@
+{
+  "id": "cric",
+  "nome": "Cric",
+  "gruppo": "interni",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "acciaio",
+    "densita_kg_m3": 7850
+  },
+  "quote": {
+    "lunghezza": {
+      "valore": 226.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Chiuso. Da misurare."
+    },
+    "peso": {
+      "valore": 1.76,
+      "unita": "kg",
+      "stato": "catalogo",
+      "fonte": "libretto_cric",
+      "nota": "Dal libretto della Panda."
+    }
+  },
+  "varianti": {
+    "buono": {
+      "etichetta": "Buono",
+      "modello": "res://modelli/cric_buono.glb"
+    },
+    "bloccato": {
+      "etichetta": "Grippato",
+      "modello": "res://modelli/cric_bloccato.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Apri e chiudi la vite a mano: deve girare senza sforzo.",
+    "azione": "Ispeziona",
+    "buono": {
+      "esito": 0,
+      "testo": "Pesa 1,76 kg, dal libretto. Serve SOLO a cambiare una ruota: mai mettersi sotto l'auto retta dal cric. Sotto si lavora coi cavalletti"
+    },
+    "bloccato": {
+      "esito": 1,
+      "testo": "Vite arrugginita. Grasso, avanti e indietro finché scorre. Provalo a casa, non sul ciglio della strada"
+    }
+  },
+  "mostra": [
+    [
+      "Lunghezza",
+      "lunghezza"
+    ],
+    [
+      "Peso",
+      "peso"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "libretto_ruota": "https://www.manualsdir.com/manuals/240380/fiat-panda-classic.html?page=129",
+    "libretto_cric": "https://www.manualsdir.com/manuals/240331/fiat-panda.html?page=145"
+  }
+}

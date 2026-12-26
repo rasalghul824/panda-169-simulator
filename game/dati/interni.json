@@ -97,6 +97,10 @@
   {"nome": "vite_rivestimento raccordo sinistro", "id": "vite_rivestimento", "p": [-17.6, -1364.0, 430.0], "base": [[0.0, 1.0, -0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]},
   {"nome": "vite_cintura_post arrotolatore sinistro", "id": "vite_cintura_post", "p": [-896.0, -1330.1064, 2500.0], "base": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]},
   {"nome": "vite_cintura_post fibbia sinistro", "id": "vite_cintura_post", "p": [-260.3, -808.0, 1981.0], "base": [[0.0, 1.0, -0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]},
-  {"nome": "vite_sedile cintura_post sinistro", "id": "vite_sedile", "p": [-370.0, -1386.936, 2112.0], "base": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]}
+  {"nome": "vite_sedile cintura_post sinistro", "id": "vite_sedile", "p": [-370.0, -1386.936, 2112.0], "base": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]},
+  {"nome": "ruota_scorta", "id": "ruota_scorta", "p": [0.0, 0.0, 0.0]},
+  {"nome": "fermo_ruota_scorta", "id": "fermo_ruota_scorta", "p": [0.0, 0.0, 0.0]},
+  {"nome": "contenitore_attrezzi", "id": "contenitore_attrezzi", "p": [0.0, 0.0, 0.0]},
+  {"nome": "cric", "id": "cric", "p": [0.0, 0.0, 0.0]}
 ]
 }

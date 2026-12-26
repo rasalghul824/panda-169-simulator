@@ -1,0 +1,71 @@
+{
+  "id": "contenitore_attrezzi",
+  "nome": "Contenitore degli attrezzi",
+  "gruppo": "interni",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "polistirolo",
+    "densita_kg_m3": 60
+  },
+  "quote": {
+    "diametro": {
+      "valore": 284.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Entra nel cerchio del ruotino. Da misurare."
+    },
+    "altezza": {
+      "valore": 90.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "completo": {
+      "etichetta": "Completo",
+      "modello": "res://modelli/contenitore_attrezzi_completo.glb"
+    },
+    "vuoto": {
+      "etichetta": "Manca la chiave",
+      "modello": "res://modelli/contenitore_attrezzi_vuoto.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Aprilo ADESSO, non al buio in autostrada: c'è tutto?",
+    "azione": "Ispeziona",
+    "completo": {
+      "esito": 0,
+      "testo": "Dentro la ruota: cric, chiave per i bulloni, cacciavite per il coprimozzo, gancio di traino"
+    },
+    "vuoto": {
+      "esito": 2,
+      "testo": "Manca la chiave dei bulloni: senza, il ruotino non serve a niente. Una a croce da 17 costa poco"
+    }
+  },
+  "mostra": [
+    [
+      "Diametro",
+      "diametro"
+    ],
+    [
+      "Altezza",
+      "altezza"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "libretto_ruota": "https://www.manualsdir.com/manuals/240380/fiat-panda-classic.html?page=129"
+  }
+}

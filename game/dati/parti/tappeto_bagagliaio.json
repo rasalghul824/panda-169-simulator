@@ -1,6 +1,6 @@
 {
   "id": "tappeto_bagagliaio",
-  "nome": "Tappeto del bagagliaio",
+  "nome": "Coperchio del bagagliaio",
   "gruppo": "interni",
   "veicolo": "Fiat Panda (169) 1.2 8v",
   "quantita_per_auto": 1,
@@ -35,7 +35,7 @@
     "azione": "Ispeziona",
     "asciutto": {
       "esito": 0,
-      "testo": "Solo appoggiato. È il primo pezzo da togliere per qualsiasi lavoro dietro"
+      "testo": "Rigido, col tappeto sopra: sotto ci sono attrezzi e ruotino. Solo appoggiato: è il primo pezzo da togliere per qualsiasi lavoro dietro"
     },
     "bagnato": {
       "esito": 1,
@@ -56,6 +56,7 @@
     "lato_destro": "+Y"
   },
   "fonti": {
-    "smontaggio": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753196"
+    "smontaggio": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753196",
+    "libretto_ruota": "https://www.manualsdir.com/manuals/240345/fiat-panda-classic.html?page=144"
   }
 }

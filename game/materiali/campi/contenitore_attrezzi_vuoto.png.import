@@ -1,0 +1,12 @@
+[remap]
+
+importer="3d_texture"
+type="CompressedTexture3D"
+
+[params]
+
+compress/mode=0
+compress/channel_pack=1
+mipmaps/generate=false
+slices/horizontal=19
+slices/vertical=7
