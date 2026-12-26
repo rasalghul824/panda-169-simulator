@@ -16,6 +16,20 @@ La copertina dice quando si fa il lavoro, i pericoli, che cosa comprare, gli att
 
 Uscendo si riprende dallo stesso passo. Da un lavoro di un cliente c'e' il pulsante per la lezione di quel pezzo.
 
+## Diagnosi elettronica
+
+L'ultimo gruppo di Impara: 21 lezioni, 171 passi, un componente alla volta, dal multimetro alla rete tra le centraline.
+
+![Lo schema](img/impara_schema.jpg)
+![La spina](img/impara_spina.jpg)
+![L'onda](img/impara_onda.jpg)
+
+Ogni lezione va cosi': il percorso della corrente sullo schema, le misure sull'auto sana, le stesse su un'auto guasta, "dov'e' il guasto?". Si lavora col multimetro e l'oscilloscopio veri della Diagnosi: il pannello a sinistra dice che cosa collegare e si spunta da solo, sul disegno e' segnato dove mettere il puntale. "Fallo per me" fa il collegamento. Poi **Ora da solo**: un guasto a caso tra quelli della lezione, con due indizi.
+
+- Testi: `game/dati/scuola_elettrica.json`. `vuole` = strumenti, puntali e auto; `atteso` = il campo della misura; `segui` = il percorso; `auto` = il guasto sul ponte da quel passo.
+- Codice: `game/script/gioco/scuola_elettrica.gd`; la spina disegnata e' `game/script/strumenti/schema_sensore.gd`.
+- Prova: `solo_elettrica.gd` fa ogni lezione e controlla che la misura cada dove dice il testo. Una lezione nuova va scritta e poi provata cosi'.
+
 ## Come e' fatto
 
 - `game/dati/scuola.json`: `passi` (testo di ogni passo, per vista e `proprieta=valore`), `corsi` (le lezioni), `extra` (le cose da fare che nel modello non si muovono: controlli, spurgo, prova su strada).

@@ -9,7 +9,9 @@ const BUCO := 246.0          ## Dove passano i due denti che mancano: 114 gradi 
 const DENTE := 18.0          ## Un dente di cinghia, in gradi di albero motore (stimato: puleggia da 20).
 const RISCONTRI := [[30.0, 120.0], [230.0, 60.0], [390.0, 60.0], [560.0, 120.0]]  ## Impulsi del sensore di fase: inizio e larghezza, stimati.
 const AVVIO := 250.0         ## Giri in avviamento.
-const BIT := 0.002           ## ms per bit a 500 kbit/s.
+const BIT := 0.02            ## ms per bit a 50 kbit/s: la B-CAN e' una rete lenta.
+const SOSPESA := 4.7          ## Volt dei fili dei sensori quando la loro massa comune e' spezzata.
+const DENTRO := 2200.0       ## Ohm della resistenza con cui la centralina alimenta il sensore dell'acqua (stimata).
 const RUOTE := {"abs_ad": "ruota davanti destra", "abs_as": "ruota davanti sinistra", "abs_pd": "ruota dietro destra", "abs_ps": "ruota dietro sinistra"}
 
 static var _dati := {}
@@ -31,7 +33,7 @@ var _sveglia := false        ## La centralina motore e' alimentata.
 var _grado := 0.0            ## Gradi al ms.
 var _anticipo := 8.0
 var _spenti := {}
-var _picco := 1.0
+var _calda := true
 
 
 static func dati() -> Dictionary:
@@ -52,6 +54,7 @@ func prepara(di: Paziente, nuovo: String, caldo := true) -> Segnali:
 	paz = di
 	stato = nuovo
 	p = di.p
+	_calda = caldo
 	var c := di.circuito
 	_muto_giri = c.e.K46.get("muto", false)
 	_muta_rete = c.e.CANc.get("muto", false)
@@ -98,6 +101,23 @@ func _rumore(t: float, quanto: float) -> float:
 	return (x - floorf(x) - 0.5) * quanto
 
 
+## Tensione di un filo della spina rispetto al meno della batteria. `filo` = riga di `fili` in strumenti.json.
+func filo(id: String, quale: int, t: float) -> float:
+	match punto(id).fili[quale][3]:
+		"segnale":
+			return valore(id, t)
+		"cinque":
+			return (5.0 if _sveglia else 0.0) + _rumore(t, 0.01)
+		"dodici":
+			return (v("a4") if id.begins_with("abs") else v("k1") if id in ["sonda_monte", "sonda_valle", "vapori"] else v("j1")) + _rumore(t, 0.04)
+		"massa":
+			return (0.01 if p.massa_sensori or not _sveglia else SOSPESA) + _rumore(t, 0.01)
+		"scalda":  # la centralina chiude a massa il riscaldatore a motore acceso
+			var k: float = ampere.K17 if id == "sonda_monte" else ampere.K18
+			return (0.3 if k > 0.3 else v("k1")) + _rumore(t, 0.04)
+	return _rumore(t, 0.01)
+
+
 ## Valore del punto al tempo t (ms). `passo` = ms tra due colonne dello schermo: un picco stretto dura almeno quello, o non si vedrebbe.
 func valore(id: String, t: float, passo := 0.0) -> float:
 	if id.begins_with("n:"):
@@ -131,6 +151,10 @@ func valore(id: String, t: float, passo := 0.0) -> float:
 			if not _regola() or ampere.K18 < 0.3:
 				return 0.45 + _rumore(t, 0.006)
 			return _sonda(t) if p.valle == "oscilla" else 0.65 + 0.02 * sin(t / 900.0) + _rumore(t, 0.006)
+		"acqua":
+			if not _sveglia:
+				return _rumore(t, 0.02)
+			return (SOSPESA if not p.massa_sensori else 5.0 * paz.ohm_a(_calda) / (paz.ohm_a(_calda) + DENTRO)) + _rumore(t, 0.01)
 		"map":
 			return _map(t)
 		"farfalla":
@@ -168,6 +192,8 @@ func _giri(t: float) -> float:
 
 
 func _fase(t: float) -> float:
+	if not p.massa_sensori and _sveglia:
+		return SOSPESA + _rumore(t, 0.02)
 	if p.fase_muta or not _sveglia:
 		return _rumore(t, 0.03)
 	var su := false
@@ -284,6 +310,8 @@ func _sonda(t: float) -> float:
 func _map(t: float) -> float:
 	if v("m16") < 6.0:
 		return _rumore(t, 0.02)
+	if not p.massa_sensori:
+		return SOSPESA + _rumore(t, 0.02)
 	var mbar: float = m.collettore if acceso else 1013.0 + p.map_piu - (25.0 if gira else 0.0)
 	if gira:
 		var a := fposmod(t * _grado - 360.0, 720.0)
@@ -295,6 +323,8 @@ func _map(t: float) -> float:
 func _farfalla(t: float) -> float:
 	if v("m16") < 6.0:
 		return _rumore(t, 0.02)
+	if not p.massa_sensori:
+		return SOSPESA + _rumore(t, 0.02)
 	var gas := 0.1 if stato == "alto" and acceso else 0.0
 	if gas_mosso:
 		gas = 1.0 - absf(fmod(t, 4000.0) / 2000.0 - 1.0)
@@ -315,19 +345,18 @@ func _passi(t: float) -> float:
 
 # --- reti e ruote ---------------------------------------------------------------------------------------------------
 
-## Un messaggio ogni 5 ms, lungo circa 110 bit. I bit li sceglie un conto fisso, cosi' i due fili dicono la stessa cosa.
+## Un messaggio ogni 10 ms, lungo circa 110 bit. I bit li sceglie un conto fisso, cosi' i due fili dicono la stessa cosa.
+## Rete lenta: a riposo un filo sta a 0 e l'altro a 5 volt; chi parla li porta a 3,6 e 1,4.
 func _rete(t: float, alto: bool) -> float:
-	if not (_sveglia or v("15") > 6.0):
+	if not _sveglia:
 		return _rumore(t, 0.02)
-	if _muta_rete:  # un filo interrotto: qui arriva solo un'eco
-		return (2.5 if alto else 2.1) + _rumore(t, 0.12)
-	var quale := floorf(t / 5.0)
-	var bit := floorf((t - quale * 5.0) / BIT)
+	var quale := floorf(t / 10.0)
+	var bit := floorf((t - quale * 10.0) / BIT)
 	var parla := false
-	if bit < 112.0:
+	if bit < 112.0 and not _muta_rete:  # rete interrotta: nessuno risponde, i fili restano a riposo
 		var x := sin(bit * 12.9898 + quale * 78.233) * 43758.5453
 		parla = bit < 1.0 or x - floorf(x) > 0.5
-	return 2.5 + (1.0 if alto else -1.0) * (1.0 if parla else 0.0) + _rumore(t, 0.05)
+	return ((3.6 if alto else 1.4) if parla else 0.0 if alto else 5.0) + _rumore(t, 0.06)
 
 
 func _linea_k(t: float) -> float:
@@ -391,7 +420,8 @@ func _avvio(t: float) -> float:
 # --- quello che ne ricava un multimetro -----------------------------------------------------------------------------
 
 ## [media, efficace della parte alternata, frequenza in Hz]. Guarda una finestra abbastanza lunga per i segnali lenti.
-func misura(id: String, da := 0.0) -> Array:
+## `rosso` e `nero` = fili della spina su cui stanno i puntali; -1 = il filo del segnale, -2 = il meno della batteria.
+func misura(id: String, da := 0.0, rosso := -1, nero := -2) -> Array:
 	var d := punto(id)
 	var finestra: float = clampf(d.get("tdiv", 10.0) * 20.0, 4.0, 400.0)
 	var n := 1600
@@ -400,7 +430,8 @@ func misura(id: String, da := 0.0) -> Array:
 	campioni.resize(n)
 	var somma := 0.0
 	for i in n:
-		campioni[i] = valore(id, da + i * passo)
+		var t := da + i * passo
+		campioni[i] = (valore(id, t) if rosso == -1 else 0.0 if rosso == -2 else filo(id, rosso, t)) - (0.0 if nero == -2 else filo(id, nero, t))
 		somma += campioni[i]
 	var media := somma / n
 	var quadri := 0.0
@@ -423,6 +454,21 @@ func misura(id: String, da := 0.0) -> Array:
 	return [media, sqrt(quadri / n), salite / finestra * 1000.0 if alto - basso > 0.1 * maxf(d.get("vdiv", 1.0), 0.1) * 4.0 else 0.0]
 
 
+## Ohm tra due fili della spina staccata, dalla parte del pezzo. -2 = massa della batteria.
+func ohm_tra(id: String, a: int, b: int) -> float:
+	if a == b:
+		return 0.0
+	if a == -2 or b == -2:
+		return -1.0 if ohm(id) < 0.0 else INF  # il pezzo non deve essere in contatto con la massa
+	var compiti := [punto(id).fili[a][3], punto(id).fili[b][3]]
+	if id == "farfalla":
+		return 1200.0 if not "segnale" in compiti else 1150.0 if "cinque" in compiti else 60.0
+	if id.begins_with("sonda"):
+		if not "dodici" in compiti or not "scalda" in compiti:
+			return -1.0
+	return ohm(id)
+
+
 ## Ohm del componente a spina staccata. INF = interrotto, -1 = non si misura cosi'.
 func ohm(id: String) -> float:
 	match id:
@@ -438,8 +484,8 @@ func ohm(id: String) -> float:
 			return INF if p.battito_muto else 560.0
 		"farfalla":
 			return 1200.0
-		"can_h", "can_l":
-			return 120.0 if _muta_rete else 60.0
+		"acqua":
+			return paz.ohm_a(_calda) if p.massa_sensori else paz.ohm_buono(_calda)
 		"sonda_monte":
 			return 12.0
 		"sonda_valle":

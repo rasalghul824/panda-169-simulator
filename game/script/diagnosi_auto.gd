@@ -59,7 +59,9 @@ var multimetro: Multimetro
 var oscilloscopio: Oscilloscopio
 var _nuova := {}             ## Strumenti da azzerare: l'auto e' cambiata.
 var _linguette := []
+var a_lezione := false       ## Il guasto lo sceglie Impara: niente «Allenati su».
 var _schede: HBoxContainer
+var da_sinistra := 418.0     ## Dove comincia il riquadro.
 var _corpo: VBoxContainer
 var _messaggio := ""
 
@@ -106,7 +108,7 @@ func monta(guasto: bool) -> void:
 	var fondo := PanelContainer.new()
 	fondo.add_theme_stylebox_override("panel", _stile(FONDO, 14, 0))
 	fondo.set_anchors_preset(Control.PRESET_FULL_RECT)
-	fondo.offset_left = 418
+	fondo.offset_left = da_sinistra
 	strato.add_child(fondo)
 	var colonna := VBoxContainer.new()
 	colonna.add_theme_constant_override("separation", 10)
@@ -149,6 +151,15 @@ func scegli_guasto(id := "") -> void:
 		["Dimmi la soluzione", "soluzione", 1.0, "Prova con: %s." % " e ".join(nomi)],
 		["Un altro guasto", "nuovo_guasto", 1.0, spiegazione()],
 	]
+	mostra_pagina(0)
+
+
+## Un'auto senza difetti, per confronto.
+func auto_sana() -> void:
+	paziente = Paziente.new()
+	esercizio = false
+	risolto = false
+	_visita()
 	mostra_pagina(0)
 
 
@@ -299,7 +310,7 @@ func _pagina_auto() -> void:
 			c.add_theme_stylebox_override("panel", _stile(Color(SPIE.get(s.split(",")[0], PIENO), 0.16), 8, 6))
 			c.add_child(spia)
 			riga.add_child(c)
-	if esercizio:
+	if esercizio and not a_lezione:
 		var g := _riquadro()
 		g.add_child(_testo("Allenati su", 14, TENUE))
 		var f := HFlowContainer.new()

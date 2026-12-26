@@ -493,8 +493,14 @@ class Paziente:
         c.comanda(strumento=1)
         return "Crolla sfilando " + ", ".join(chi) if chi else "Crolla sfilando F01: tutta la plancia" if tanto else "Nessuno la cambia"
 
-    def _ohm_can(self):
-        return "120 ohm" if self.circuito.e["CANc"].get("muto", False) else "60 ohm"
+    def _volt_can(self):
+        self.metti("mar")
+        if not self.circuito.chiusi["M10r"]:
+            return "0,0 V e 0,0 V: la centralina motore è spenta"
+        return "0,0 V e 5,0 V" if self.circuito.e["CANc"].get("muto", False) else "0,4 V e 4,6 V"
+
+    def _massa_sensori(self):
+        return "Meno di 0,1 V" if self.p["massa_sensori"] else "4,7 V"
 
     def _compressione_olio(self):
         return self._bar("compressione_olio") if "bar" in self._compressione() else "Non si può fare: il motorino non gira"

@@ -1,0 +1,3260 @@
+{
+ "nota": "Lezioni di diagnosi elettronica (Impara). vuole = come si mettono strumenti e auto; atteso = campo della misura, provato da solo_elettrica.gd (minimo e massimo; per l'oscilloscopio e' il punto piu' alto della prima sonda, basso il piu' basso; OL = interrotto); segui = percorso sullo schema; auto = guasto sul ponte da questo passo in poi. Piedini e colori: strumenti.json.",
+ "lezioni": [
+  {
+   "id": "tester",
+   "titolo": "Il multimetro e lo schema",
+   "breve": "Volt, ohm e ampere sul circuito più semplice: il clacson.",
+   "capire": "Un circuito è un giro: positivo, fusibile, comando, pezzo, massa. Se il giro è chiuso il pezzo lavora. Il multimetro dice in che punto il giro si interrompe. I volt si misurano sempre TRA due punti: rosso su un filo, nero su un altro.",
+   "sicurezza": "Il fusibile si cambia con uno degli stessi ampere, mai più grande. Prima di misurare in ohm: chiave via e batteria staccata.",
+   "guasti": [
+    "rele_clacson",
+    "fusibile_pompa",
+    "lampada_dx"
+   ],
+   "passi": [
+    {
+     "titolo": "Leggi lo schema",
+     "testo": "In alto i positivi, in basso le masse. La corrente scende. I fili arancioni sono in tensione.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "servizi",
+      "comandi": {
+       "chiave": 1,
+       "clacson": 1
+      }
+     },
+     "segui": [
+      [
+       "30",
+       "Il filo 30: il positivo della batteria, sempre presente."
+      ],
+      [
+       "F10",
+       "F10 protegge il filo. Se passa troppa corrente, fonde lui."
+      ],
+      [
+       "T03",
+       "T03 è un relè: un interruttore grosso mosso da una corrente piccola."
+      ],
+      [
+       "N30",
+       "N30, il clacson: il pezzo che lavora."
+      ],
+      [
+       "31",
+       "31, la scocca: è la strada del ritorno."
+      ]
+     ],
+     "colori": true
+    },
+    {
+     "titolo": "I volt della batteria",
+     "testo": "Cominci sempre da qui: se la batteria non è a posto, tutte le altre misure mentono.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "servizi",
+      "comandi": {
+       "chiave": 0
+      },
+      "manopola": "V",
+      "rosso": "30",
+      "nero": "31"
+     },
+     "atteso": [
+      12.4,
+      12.8
+     ],
+     "dopo": "12,6 volt: carica. Sotto 12,2 è mezza scarica, e si ricarica prima di cercare altro."
+    },
+    {
+     "titolo": "Dopo il fusibile",
+     "testo": "Un fusibile si prova così: volt prima, volt dopo. Non serve nemmeno sfilarlo.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "servizi",
+      "comandi": {
+       "chiave": 1,
+       "clacson": 0
+      },
+      "manopola": "V",
+      "rosso": "c1",
+      "nero": "31"
+     },
+     "atteso": [
+      12.2,
+      12.8
+     ],
+     "dopo": "Gli stessi volt della batteria: il fusibile lascia passare."
+    },
+    {
+     "titolo": "Il comando",
+     "testo": "Adesso premi il clacson e misura dopo il relè.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "servizi",
+      "comandi": {
+       "chiave": 1,
+       "clacson": 1
+      },
+      "manopola": "V",
+      "rosso": "c2",
+      "nero": "31"
+     },
+     "atteso": [
+      12.2,
+      12.8
+     ],
+     "dopo": "T03 ha chiuso: i volt arrivano al clacson. Rilasciando il comando tornano a zero."
+    },
+    {
+     "titolo": "Quanto si perde per strada",
+     "testo": "Rosso prima e nero dopo il contatto del relè, col clacson che suona. Si chiama caduta di tensione: dice se un contatto è sporco.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "servizi",
+      "comandi": {
+       "chiave": 1,
+       "clacson": 1
+      },
+      "manopola": "V",
+      "rosso": "c1",
+      "nero": "c2"
+     },
+     "atteso": [
+      0,
+      0.1
+     ],
+     "dopo": "Quasi zero: contatto buono. Mezzo volt o più vuol dire ossido o contatto bruciato. Si misura solo mentre la corrente passa: a circuito fermo un contatto marcio sembra perfetto."
+    },
+    {
+     "titolo": "Gli ohm di un fusibile",
+     "testo": "Gli ohm vogliono il circuito morto. Chiave via, batteria staccata, poi un puntale per parte.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "servizi",
+      "comandi": {
+       "chiave": 0
+      },
+      "manopola": "ohm",
+      "rosso": "30",
+      "nero": "c1",
+      "batteria": false
+     },
+     "atteso": [
+      0,
+      0.5
+     ],
+     "dopo": "Quasi zero ohm: continuo. Un fusibile bruciato segna OL, cioè strada interrotta."
+    },
+    {
+     "titolo": "Gli ampere",
+     "testo": "Il multimetro si mette IN MEZZO al filo, al posto di un pezzo. Regge 10 ampere: sul motorino di avviamento ne passano oltre cento.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "servizi",
+      "comandi": {
+       "chiave": 1,
+       "clacson": 1
+      },
+      "manopola": "A",
+      "pezzo": "N30"
+     },
+     "atteso": [
+      2,
+      9.9
+     ],
+     "dopo": "Questa è la corrente del clacson. Finito, rimetti subito la manopola su V: in A il multimetro è un filo diretto, e sulla batteria farebbe un corto."
+    },
+    {
+     "titolo": "Un'auto che non suona",
+     "testo": "Ripeti la misura dopo il relè, col clacson premuto.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "servizi",
+      "comandi": {
+       "chiave": 1,
+       "clacson": 1
+      },
+      "manopola": "V",
+      "rosso": "c2",
+      "nero": "31"
+     },
+     "atteso": [
+      -0.1,
+      0.1
+     ],
+     "dopo": "Zero volt: al clacson non arriva niente. Il clacson non è il colpevole. Si torna indietro di un pezzo.",
+     "auto": "rele_clacson"
+    },
+    {
+     "titolo": "Un passo indietro",
+     "testo": "Misura prima del contatto del relè.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "servizi",
+      "comandi": {
+       "chiave": 1,
+       "clacson": 1
+      },
+      "manopola": "V",
+      "rosso": "c1",
+      "nero": "31"
+     },
+     "atteso": [
+      12.2,
+      12.8
+     ],
+     "dopo": "Qui i volt ci sono, dopo no: la strada si interrompe tra i due punti."
+    },
+    {
+     "titolo": "Dov'è il guasto?",
+     "domanda": "12,5 volt prima di T03, zero dopo, col comando premuto. Chi è?",
+     "risposte": [
+      "Il relè T03",
+      "Il clacson N30",
+      "Il fusibile F10"
+     ],
+     "giusta": 0,
+     "dopo": "È il metodo di tutte le lezioni: si divide il giro a metà e si tiene la metà cattiva. Prima di comprare il relè, controlla che la sua bobina riceva il comando."
+    }
+   ]
+  },
+  {
+   "id": "batteria",
+   "titolo": "Batteria e avviamento",
+   "breve": "Corrente grossa: cavi, morsetti, massa. E la pinza che sente la compressione.",
+   "capire": "In avviamento passano più di cento ampere. Un morsetto sporco che a fari spenti sembra perfetto, qui si mangia mezza batteria. Per questo i cavi grossi si provano SOLO mentre il motorino gira.",
+   "sicurezza": "Il polo negativo si stacca per primo e si rimette per ultimo. In avviamento: folle, freno a mano, mani e fili lontani dalle cinghie. Non insistere oltre 10 secondi.",
+   "guasti": [
+    "batteria_scarica",
+    "morsetto_ossidato",
+    "massa_motore"
+   ],
+   "passi": [
+    {
+     "titolo": "La strada della corrente grossa",
+     "testo": "Segui il cavo grosso, poi la massa.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "avviamento",
+      "comandi": {
+       "chiave": 1
+      }
+     },
+     "segui": [
+      [
+       "A1",
+       "La batteria."
+      ],
+      [
+       "MP",
+       "Il morsetto positivo."
+      ],
+      [
+       "A20c",
+       "Il contatto dell'elettromagnete: lo chiude la chiave col filo 50."
+      ],
+      [
+       "A20m",
+       "Il motorino di avviamento."
+      ],
+      [
+       "C2",
+       "La treccia di massa del motore: il motore poggia su gomma, senza di lei è isolato."
+      ],
+      [
+       "C3 MN",
+       "Il cavo di massa e il morsetto negativo. Il giro è chiuso."
+      ]
+     ],
+     "colori": true
+    },
+    {
+     "titolo": "A riposo",
+     "testo": "Tutto spento.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "avviamento",
+      "comandi": {
+       "chiave": 0
+      },
+      "manopola": "V",
+      "rosso": "a1",
+      "nero": "0"
+     },
+     "atteso": [
+      12.4,
+      12.8
+     ],
+     "dopo": "Carica. Ma a riposo anche una batteria finita può segnare 12,5: il vero esame è sotto sforzo."
+    },
+    {
+     "titolo": "Sotto sforzo, all'oscilloscopio",
+     "testo": "Sonda sui poli e motorino che gira.",
+     "vuole": {
+      "pagina": "Oscilloscopio",
+      "motore": "avvio",
+      "ch1": "batteria"
+     },
+     "atteso": [
+      10.0,
+      12.0
+     ],
+     "dopo": "Scende e ondeggia, ma resta sopra 9,6 volt. Ogni onda è un cilindro che comprime. Sotto 9,6 la batteria è debole, o il motorino assorbe troppo."
+    },
+    {
+     "titolo": "Quattro gobbe",
+     "testo": "Ora la pinza grande sul cavo della batteria: la corrente sale ogni volta che un cilindro comprime.",
+     "vuole": {
+      "pagina": "Oscilloscopio",
+      "motore": "avvio",
+      "ch1": "avvio"
+     },
+     "atteso": [
+      180,
+      300
+     ],
+     "dopo": "Quattro gobbe alte uguali: quattro compressioni uguali. In dieci secondi, senza togliere una candela. Vedi una gobba bassa? Allora prendi il manometro."
+    },
+    {
+     "titolo": "Non parte: prima misura",
+     "testo": "Il motorino fa «clac» e basta. Volt tra i POLI della batteria, chiave su AVV.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "avviamento",
+      "comandi": {
+       "chiave": 2
+      },
+      "manopola": "V",
+      "rosso": "a1",
+      "nero": "0"
+     },
+     "atteso": [
+      11.5,
+      12.7
+     ],
+     "dopo": "La batteria resta alta: è buona, e non le stanno chiedendo corrente. Qualcosa sulla strada la strozza.",
+     "auto": "massa_motore"
+    },
+    {
+     "titolo": "Metà massa",
+     "testo": "Caduta sulla massa: rosso sul motore (31M), nero sul polo meno. Sempre in AVV.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "avviamento",
+      "comandi": {
+       "chiave": 2
+      },
+      "manopola": "V",
+      "rosso": "31M",
+      "nero": "0"
+     },
+     "atteso": [
+      8,
+      11
+     ],
+     "dopo": "Dieci volt persi tra il motore e la batteria. Su una massa buona se ne perdono pochi decimi."
+    },
+    {
+     "titolo": "Quale cavo?",
+     "testo": "Dividi ancora: rosso sulla scocca (31), nero sul polo meno.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "avviamento",
+      "comandi": {
+       "chiave": 2
+      },
+      "manopola": "V",
+      "rosso": "31",
+      "nero": "0"
+     },
+     "atteso": [
+      -0.1,
+      0.3
+     ],
+     "dopo": "La scocca è a posto. Quindi C3 e il morsetto sono buoni."
+    },
+    {
+     "titolo": "Dov'è il guasto?",
+     "domanda": "Dal motore alla scocca si perdono 10 volt, dalla scocca alla batteria niente. Che cosa pulisci?",
+     "risposte": [
+      "Il cavo di massa del motore, C2",
+      "Il morsetto negativo",
+      "La batteria"
+     ],
+     "giusta": 0,
+     "dopo": "Il motore cerca la massa per altre strade: i cavi della frizione e del cambio. Se li trovi caldi o fusi, il motivo è questo."
+    }
+   ]
+  },
+  {
+   "id": "ricarica",
+   "titolo": "Alternatore",
+   "breve": "Ricarica al multimetro, diodi all'oscilloscopio.",
+   "capire": "L'alternatore produce corrente alternata. Sei diodi la raddrizzano e il regolatore la tiene vicino a 14 volt. Un diodo bruciato non si vede in volt continui: la media resta giusta, sono le gobbe a cambiare.",
+   "sicurezza": "Mai staccare la batteria a motore acceso: la tensione sale di colpo e rovina le centraline. Attento alle cinghie.",
+   "guasti": [
+    "alternatore",
+    "diodo_alternatore"
+   ],
+   "passi": [
+    {
+     "titolo": "La strada della ricarica",
+     "testo": "A motore acceso la corrente torna indietro.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "avviamento",
+      "comandi": {},
+      "acceso": true
+     },
+     "segui": [
+      [
+       "A10",
+       "L'alternatore, mosso dalla cinghia servizi."
+      ],
+      [
+       "WA",
+       "Il suo cavo, fino al morsetto del motorino."
+      ],
+      [
+       "A20c MP",
+       "Da lì passa sul cavo grosso e rientra in batteria."
+      ],
+      [
+       "E50s",
+       "La spia: si accende in MAR e si spegne quando l'alternatore produce."
+      ]
+     ],
+     "colori": true
+    },
+    {
+     "titolo": "Volt a motore acceso",
+     "testo": "Sui poli della batteria.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "avviamento",
+      "comandi": {},
+      "manopola": "V",
+      "rosso": "a1",
+      "nero": "0",
+      "acceso": true
+     },
+     "atteso": [
+      13.5,
+      14.7
+     ],
+     "dopo": "Più dei 12,6 a riposo: sta caricando. Sopra 14,8 il regolatore non regola, sotto 13,2 non carica abbastanza."
+    },
+    {
+     "titolo": "Quanta alternata resta",
+     "testo": "Stessi punti, ma in volt alternati.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "avviamento",
+      "comandi": {},
+      "manopola": "V~",
+      "rosso": "30",
+      "nero": "31",
+      "acceso": true
+     },
+     "atteso": [
+      0,
+      0.12
+     ],
+     "dopo": "Pochi centesimi: i diodi lavorano tutti."
+    },
+    {
+     "titolo": "Le gobbe",
+     "testo": "L'oscilloscopio in alternata mostra solo quello che balla. Premi anche BUONA quando vorrai confrontare.",
+     "vuole": {
+      "pagina": "Oscilloscopio",
+      "motore": "minimo",
+      "ch1": "ondulazione"
+     },
+     "atteso": [
+      0.01,
+      0.2
+     ],
+     "dopo": "Gobbe piccole e uguali: sei diodi buoni."
+    },
+    {
+     "titolo": "La radio fischia",
+     "testo": "In volt continui sembra tutto a posto. Prova.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "avviamento",
+      "comandi": {},
+      "manopola": "V",
+      "rosso": "a1",
+      "nero": "0",
+      "acceso": true
+     },
+     "atteso": [
+      13.5,
+      14.7
+     ],
+     "dopo": "Normale. Chi si ferma qui rimanda a casa il cliente col guasto.",
+     "auto": "diodo_alternatore"
+    },
+    {
+     "titolo": "Ora in alternata",
+     "testo": "Stesso punto, manopola su V~.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "avviamento",
+      "comandi": {},
+      "manopola": "V~",
+      "rosso": "30",
+      "nero": "31",
+      "acceso": true
+     },
+     "atteso": [
+      0.5,
+      1.5
+     ],
+     "dopo": "Quasi un volt di alternata: troppo. Il limite usuale è mezzo volt."
+    },
+    {
+     "titolo": "La forma lo conferma",
+     "testo": "Oscilloscopio, con l'auto sana in grigio.",
+     "vuole": {
+      "pagina": "Oscilloscopio",
+      "motore": "minimo",
+      "ch1": "ondulazione",
+      "buona": true
+     },
+     "dopo": "Manca una gobba a intervalli regolari: è un diodo. Da fermo lo stesso diodo lascia uscire corrente e scarica la batteria.",
+     "basso": [
+      -0.9,
+      -0.4
+     ]
+    },
+    {
+     "titolo": "E se in volt leggi 12,3 a motore acceso?",
+     "domanda": "Spia della batteria accesa e tensione che scende. Che cosa controlli per prima?",
+     "risposte": [
+      "La cinghia, poi il cavo e l'alternatore",
+      "I diodi con l'oscilloscopio",
+      "La batteria, che non tiene"
+     ],
+     "giusta": 0,
+     "dopo": "Non carica proprio: prima ciò che lo fa girare, poi ciò che porta via la corrente, per ultimo lui."
+    }
+   ]
+  },
+  {
+   "id": "alimentazione",
+   "titolo": "Centralina e relè T09",
+   "breve": "Le tre alimentazioni da provare prima di accusare una centralina.",
+   "capire": "La centralina motore vive con tre cose: positivo fisso da F18, positivo sotto chiave da F16, massa C60. Quando le ha, chiude il relè T09, che dà corrente a tutto il resto. Quasi tutte le centraline «guaste» sono solo senza una di queste tre.",
+   "sicurezza": "Le spine della centralina si staccano solo a chiave tolta, dopo qualche minuto. Batteria staccata se si salda sulla scocca.",
+   "guasti": [
+    "centralina_muta",
+    "rele_iniezione",
+    "fusibile_sonde"
+   ],
+   "passi": [
+    {
+     "titolo": "Chi alimenta chi",
+     "testo": "A quadro acceso.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "iniezione",
+      "comandi": {
+       "chiave": 1
+      }
+     },
+     "segui": [
+      [
+       "F18 M10a",
+       "Positivo fisso: tiene la memoria."
+      ],
+      [
+       "F16 M10b",
+       "Positivo sotto chiave: la sveglia."
+      ],
+      [
+       "C60",
+       "La massa della centralina. Senza, i volt non servono."
+      ],
+      [
+       "T09b M10r",
+       "Sveglia, la centralina porta a massa la bobina di T09."
+      ],
+      [
+       "T09",
+       "Il relè chiude."
+      ],
+      [
+       "87",
+       "Il filo 87 dà corrente a tre fusibili: F17, F11 e F22."
+      ]
+     ],
+     "colori": true
+    },
+    {
+     "titolo": "Positivo fisso",
+     "testo": "Filo m18, piedino B29.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "iniezione",
+      "comandi": {
+       "chiave": 1
+      },
+      "manopola": "V",
+      "rosso": "m18",
+      "nero": "31"
+     },
+     "atteso": [
+      12.2,
+      12.8
+     ],
+     "dopo": "C'è, e resta anche a chiave tolta."
+    },
+    {
+     "titolo": "Positivo sotto chiave",
+     "testo": "Filo m16, piedino B47.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "iniezione",
+      "comandi": {
+       "chiave": 1
+      },
+      "manopola": "V",
+      "rosso": "m16",
+      "nero": "31"
+     },
+     "atteso": [
+      12.2,
+      12.8
+     ],
+     "dopo": "C'è solo in MAR."
+    },
+    {
+     "titolo": "La massa, sotto carico",
+     "testo": "Rosso sulla massa della centralina, nero sul polo meno.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "iniezione",
+      "comandi": {
+       "chiave": 1
+      },
+      "manopola": "V",
+      "rosso": "31E",
+      "nero": "0"
+     },
+     "atteso": [
+      -0.1,
+      0.1
+     ],
+     "dopo": "Pochi millivolt: massa buona. Mezzo volt qui falsa tutti i sensori insieme."
+    },
+    {
+     "titolo": "Il comando del relè",
+     "testo": "Filo t9, piedino B15. La centralina comanda la MASSA.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "iniezione",
+      "comandi": {
+       "chiave": 1
+      },
+      "manopola": "V",
+      "rosso": "t9",
+      "nero": "31"
+     },
+     "atteso": [
+      -0.1,
+      1.0
+     ],
+     "dopo": "Vicino a zero = lo sta comandando. Con 12 volt qui la bobina ha il positivo, ma nessuno la porta a massa."
+    },
+    {
+     "titolo": "L'uscita del relè",
+     "testo": "Filo 87.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "iniezione",
+      "comandi": {
+       "chiave": 1
+      },
+      "manopola": "V",
+      "rosso": "87",
+      "nero": "31"
+     },
+     "atteso": [
+      12.2,
+      12.8
+     ],
+     "dopo": "Tutto il motore elettrico è alimentato."
+    },
+    {
+     "titolo": "Gira e non parte",
+     "testo": "Comincia da metà strada: il filo 87.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "iniezione",
+      "comandi": {
+       "chiave": 1
+      },
+      "manopola": "V",
+      "rosso": "87",
+      "nero": "31"
+     },
+     "atteso": [
+      -0.1,
+      0.2
+     ],
+     "dopo": "Niente. Ecco perché mancano benzina E scintilla insieme. Una causa sola per due mancanze.",
+     "auto": "rele_iniezione"
+    },
+    {
+     "titolo": "Il comando c'è?",
+     "testo": "Filo t9.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "iniezione",
+      "comandi": {
+       "chiave": 1
+      },
+      "manopola": "V",
+      "rosso": "t9",
+      "nero": "31"
+     },
+     "atteso": [
+      -0.1,
+      1.0
+     ],
+     "dopo": "La centralina lo comanda. Lei è viva."
+    },
+    {
+     "titolo": "E il positivo prima del contatto?",
+     "testo": "Filo 30.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "iniezione",
+      "comandi": {
+       "chiave": 1
+      },
+      "manopola": "V",
+      "rosso": "30",
+      "nero": "31"
+     },
+     "atteso": [
+      12.2,
+      12.8
+     ],
+     "dopo": "C'è."
+    },
+    {
+     "titolo": "Dov'è il guasto?",
+     "domanda": "Bobina comandata, positivo all'ingresso, niente in uscita.",
+     "risposte": [
+      "Il relè T09, contatto interrotto",
+      "La centralina motore",
+      "Il fusibile F17"
+     ],
+     "giusta": 0,
+     "dopo": "Prova rapida sull'auto: scambialo con uno uguale di un altro servizio. Se il motore parte, hai finito."
+    },
+    {
+     "titolo": "Un altro caso: tutto muto",
+     "testo": "Stesso sintomo, altra auto. Filo t9.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "iniezione",
+      "comandi": {
+       "chiave": 1
+      },
+      "manopola": "V",
+      "rosso": "t9",
+      "nero": "31"
+     },
+     "atteso": [
+      11.8,
+      12.8
+     ],
+     "dopo": "12 volt: nessuno porta a massa la bobina. La centralina dorme.",
+     "auto": "centralina_muta"
+    },
+    {
+     "titolo": "Allora le sue alimentazioni",
+     "testo": "Filo m18.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "iniezione",
+      "comandi": {
+       "chiave": 1
+      },
+      "manopola": "V",
+      "rosso": "m18",
+      "nero": "31"
+     },
+     "atteso": [
+      -0.1,
+      0.2
+     ],
+     "dopo": "Manca il positivo fisso. F18 è interrotto: una centralina da centinaia di euro salvata da un fusibile."
+    }
+   ]
+  },
+  {
+   "id": "pompa",
+   "titolo": "Pompa della benzina",
+   "breve": "Fusibile, pompa e interruttore inerziale: tre misure, tre colpevoli.",
+   "capire": "La pompa prende il positivo da T09 e F22, e torna a massa passando dall'inerziale, l'interruttore che la spegne in un urto. Sull'auto gira due secondi in MAR e poi si ferma, finché il motore non gira. Nel gioco resta accesa per poterla misurare.",
+   "sicurezza": "Benzina: niente fiamme e niente scintille. L'inerziale scattato si preme solo dopo aver controllato che non ci siano perdite.",
+   "guasti": [
+    "fusibile_pompa",
+    "inerziale",
+    "pompa_debole"
+   ],
+   "passi": [
+    {
+     "titolo": "Il giro della pompa",
+     "testo": "Dal relè alla massa posteriore.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "iniezione",
+      "comandi": {
+       "chiave": 1
+      }
+     },
+     "segui": [
+      [
+       "T09",
+       "Il relè principale."
+      ],
+      [
+       "F22",
+       "Il suo fusibile, 20 A."
+      ],
+      [
+       "N40",
+       "La pompa, nel serbatoio. Positivo al piedino 4."
+      ],
+      [
+       "I50",
+       "L'inerziale, sul filo di massa."
+      ],
+      [
+       "C30",
+       "La massa dietro a sinistra."
+      ]
+     ],
+     "colori": true
+    },
+    {
+     "titolo": "Positivo alla pompa",
+     "testo": "Filo p1, dopo F22.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "iniezione",
+      "comandi": {
+       "chiave": 1
+      },
+      "manopola": "V",
+      "rosso": "p1",
+      "nero": "31"
+     },
+     "atteso": [
+      12.2,
+      12.8
+     ],
+     "dopo": "Arriva tutto."
+    },
+    {
+     "titolo": "Massa della pompa",
+     "testo": "Filo p2, tra pompa e inerziale.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "iniezione",
+      "comandi": {
+       "chiave": 1
+      },
+      "manopola": "V",
+      "rosso": "p2",
+      "nero": "31"
+     },
+     "atteso": [
+      -0.1,
+      0.3
+     ],
+     "dopo": "Quasi zero: la massa tiene mentre passano oltre 6 ampere."
+    },
+    {
+     "titolo": "La corrente",
+     "testo": "Ampere: il multimetro al posto di F22, come si fa davvero col portafusibile.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "iniezione",
+      "comandi": {
+       "chiave": 1
+      },
+      "manopola": "A",
+      "pezzo": "F22"
+     },
+     "atteso": [
+      4,
+      9.5
+     ],
+     "dopo": "Circa 6 ampere. Zero = circuito aperto. Molti di più = pompa dura o bloccata."
+    },
+    {
+     "titolo": "Le gobbe della pompa",
+     "testo": "Pinza sul filo di F22 e oscilloscopio.",
+     "vuole": {
+      "pagina": "Oscilloscopio",
+      "motore": "minimo",
+      "ch1": "pompa"
+     },
+     "atteso": [
+      5,
+      9
+     ],
+     "dopo": "Una gobba per ogni lamella del motorino, tutte uguali. Una più bassa che ritorna è una lamella consumata."
+    },
+    {
+     "titolo": "Silenzio nel serbatoio",
+     "testo": "L'auto gira e non parte, la pompa non ronza. Filo p1.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "iniezione",
+      "comandi": {
+       "chiave": 1
+      },
+      "manopola": "V",
+      "rosso": "p1",
+      "nero": "31"
+     },
+     "atteso": [
+      12.2,
+      12.8
+     ],
+     "dopo": "Il positivo arriva: F22 e T09 sono buoni.",
+     "auto": "inerziale"
+    },
+    {
+     "titolo": "E la massa?",
+     "testo": "Filo p2.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "iniezione",
+      "comandi": {
+       "chiave": 1
+      },
+      "manopola": "V",
+      "rosso": "p2",
+      "nero": "31"
+     },
+     "atteso": [
+      12.2,
+      12.8
+     ],
+     "dopo": "12 volt sul filo di MASSA. Vuol dire che la pompa è collegata, ma la corrente non trova l'uscita."
+    },
+    {
+     "titolo": "Dov'è il guasto?",
+     "domanda": "12,6 prima della pompa e 12,6 dopo. Chi è interrotto?",
+     "risposte": [
+      "Quello che sta dopo la pompa: l'inerziale",
+      "La pompa",
+      "Il fusibile F22"
+     ],
+     "giusta": 0,
+     "dopo": "Regola da ricordare: volt sul lato massa = interruzione PIÙ AVANTI. Se dopo la pompa ci fosse zero, sarebbe interrotta lei."
+    },
+    {
+     "titolo": "Un altro caso",
+     "testo": "Ancora silenzio. Filo p1.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "iniezione",
+      "comandi": {
+       "chiave": 1
+      },
+      "manopola": "V",
+      "rosso": "p1",
+      "nero": "31"
+     },
+     "atteso": [
+      -0.1,
+      0.2
+     ],
+     "dopo": "Zero: manca il positivo. Dopo F22 non arriva niente, e su 87?",
+     "auto": "fusibile_pompa"
+    },
+    {
+     "titolo": "Prima del fusibile",
+     "testo": "Filo 87.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "iniezione",
+      "comandi": {
+       "chiave": 1
+      },
+      "manopola": "V",
+      "rosso": "87",
+      "nero": "31"
+     },
+     "atteso": [
+      12.2,
+      12.8
+     ],
+     "dopo": "C'è prima e non dopo: F22 bruciato. Cambialo, ma chiediti perché: se si brucia di nuovo, c'è un corto o una pompa dura."
+    }
+   ]
+  },
+  {
+   "id": "giri",
+   "titolo": "Sensore di giri",
+   "breve": "Senza di lui niente scintilla e niente benzina. Ohm buoni non vuol dire segnale buono.",
+   "capire": "È una calamita con una bobina: ogni dente che passa le fa produrre una piccola onda. La ruota ha 60 denti meno 2: il buco dice alla centralina dov'è il pistone 1. Più gira forte, più volt.",
+   "sicurezza": "Tieni fili e maniche lontani dalla puleggia. Misura da dietro la spina, con puntali sottili. Mai infilare il puntale nel contatto: lo allarga e il guasto lo crei tu.",
+   "guasti": [
+    "sensore_giri",
+    "giri_debole",
+    "rete_can"
+   ],
+   "passi": [
+    {
+     "titolo": "Due fili soli",
+     "testo": "Non ha alimentazione: la corrente la fa lui.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "giri"
+     },
+     "segui": [
+      [
+       "A53",
+       "Il segnale, al piedino A53."
+      ],
+      [
+       "A67",
+       "Il ritorno, al piedino A67. Attorno c'è uno schermo contro i disturbi della bobina."
+      ]
+     ],
+     "colori": false
+    },
+    {
+     "titolo": "Gli ohm",
+     "testo": "Spina staccata, un puntale per piedino.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "giri",
+      "manopola": "ohm",
+      "rosso": "A53",
+      "nero": "A67"
+     },
+     "atteso": [
+      1134,
+      1386
+     ],
+     "dopo": "Il manuale Fiat dice da 1134 a 1386 ohm. OL = bobina interrotta."
+    },
+    {
+     "titolo": "I volt in avviamento",
+     "testo": "Manopola su V~: è un'onda, in continua fa zero.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "giri",
+      "manopola": "V~",
+      "motore": "avvio",
+      "rosso": "A53",
+      "nero": "A67"
+     },
+     "atteso": [
+      1,
+      3
+     ],
+     "dopo": "Sopra 1 volt: la centralina lo sente anche col motorino lento."
+    },
+    {
+     "titolo": "L'onda",
+     "testo": "Oscilloscopio, in avviamento.",
+     "vuole": {
+      "pagina": "Oscilloscopio",
+      "motore": "avvio",
+      "ch1": "giri"
+     },
+     "atteso": [
+      2.2,
+      3.6
+     ],
+     "dopo": "Un'onda per dente, tutte uguali, e un buco. Se un dente è rovinato lo vedi: una sola onda storta, sempre nello stesso posto."
+    },
+    {
+     "titolo": "Parte quando vuole",
+     "testo": "Spia spenta, a volte gira a lungo. Ohm.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "giri",
+      "manopola": "ohm",
+      "rosso": "A53",
+      "nero": "A67"
+     },
+     "atteso": [
+      1134,
+      1386
+     ],
+     "dopo": "Buono, dice il tester. Molti si fermano qui e cambiano la centralina.",
+     "auto": "giri_debole"
+    },
+    {
+     "titolo": "Però il segnale",
+     "testo": "Volt alternati in avviamento.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "giri",
+      "manopola": "V~",
+      "motore": "avvio",
+      "rosso": "A53",
+      "nero": "A67"
+     },
+     "atteso": [
+      0.1,
+      0.9
+     ],
+     "dopo": "Troppo poco. La bobina è sana, ma sente male i denti."
+    },
+    {
+     "titolo": "Perché",
+     "testo": "Oscilloscopio con l'auto sana in grigio.",
+     "vuole": {
+      "pagina": "Oscilloscopio",
+      "motore": "avvio",
+      "ch1": "giri",
+      "buona": true
+     },
+     "atteso": [
+      0.2,
+      1.0
+     ],
+     "dopo": "Onde basse e irregolari. Limatura sulla punta, o sensore troppo lontano: 0,5 - 1,5 mm dalla ruota."
+    },
+    {
+     "titolo": "Che cosa fai per prima?",
+     "domanda": "Ohm giusti, segnale debole e sporco.",
+     "risposte": [
+      "Smonto il sensore, pulisco la punta, controllo la distanza",
+      "Compro un sensore nuovo",
+      "Cambio la centralina"
+     ],
+     "giusta": 0,
+     "dopo": "Costa zero e spesso basta. Poi si rimisura: la riparazione si controlla con la stessa prova che ha trovato il guasto."
+    }
+   ]
+  },
+  {
+   "id": "fase",
+   "titolo": "Sensore di fase",
+   "breve": "Tre fili: più, massa e segnale. E la cinghia di distribuzione vista senza smontarla.",
+   "capire": "Il sensore di giri non sa se il pistone 1 è in scoppio o in scarico. Glielo dice il sensore di fase, sull'albero a camme. È a effetto Hall: ha bisogno di corrente e risponde con uno scalino, zero o cinque volt.",
+   "sicurezza": "Misura da dietro la spina, con puntali sottili. Mai infilare il puntale nel contatto: lo allarga e il guasto lo crei tu.",
+   "guasti": [
+    "sensore_fase",
+    "cinghia_saltata",
+    "massa_sensori"
+   ],
+   "passi": [
+    {
+     "titolo": "Tre fili",
+     "testo": "L'ordine è sempre questo: alimentazione, massa, segnale.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "fase"
+     },
+     "segui": [
+      [
+       "A68",
+       "Il positivo dalla centralina. Lo stesso filo alimenta il sensore di pressione."
+      ],
+      [
+       "A54",
+       "La massa dei sensori: in comune con farfalla, acqua e pressione."
+      ],
+      [
+       "A69",
+       "Il segnale."
+      ]
+     ],
+     "colori": false
+    },
+    {
+     "titolo": "Alimentazione",
+     "testo": "Quadro acceso, spina attaccata.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "fase",
+      "manopola": "V",
+      "motore": "mar",
+      "rosso": "A68",
+      "nero": "batteria"
+     },
+     "atteso": [
+      4.8,
+      5.2
+     ],
+     "dopo": "Cinque volt, valore stimato: quello che conta è che ci sia e sia fermo."
+    },
+    {
+     "titolo": "Massa",
+     "testo": "Rosso su A54, nero sulla batteria.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "fase",
+      "manopola": "V",
+      "motore": "mar",
+      "rosso": "A54",
+      "nero": "batteria"
+     },
+     "atteso": [
+      -0.05,
+      0.1
+     ],
+     "dopo": "Buona."
+    },
+    {
+     "titolo": "Il segnale, a motore acceso",
+     "testo": "Il tester qui serve a poco: mostra una media.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "fase",
+      "manopola": "V",
+      "motore": "minimo",
+      "rosso": "A69",
+      "nero": "batteria"
+     },
+     "atteso": [
+      0.5,
+      4.5
+     ],
+     "dopo": "Un numero a metà: dice che si muove, non come. Per la forma serve l'oscilloscopio."
+    },
+    {
+     "titolo": "Fase e giri insieme",
+     "testo": "Due sonde: la fase sopra, i denti sotto.",
+     "vuole": {
+      "pagina": "Oscilloscopio",
+      "motore": "minimo",
+      "ch1": "fase",
+      "ch2": "giri"
+     },
+     "atteso": [
+      4.5,
+      5.1
+     ],
+     "dopo": "Quattro scalini ogni due giri, sempre nello stesso posto rispetto al buco dei denti. Questo disegno È la fasatura della cinghia."
+    },
+    {
+     "titolo": "Motore molle",
+     "testo": "Dopo una partenza a strattoni. Stesse sonde, con l'auto sana in grigio.",
+     "vuole": {
+      "pagina": "Oscilloscopio",
+      "motore": "minimo",
+      "ch1": "fase",
+      "ch2": "giri",
+      "buona": true
+     },
+     "atteso": [
+      4.5,
+      5.1
+     ],
+     "dopo": "Gli scalini ci sono, ma spostati rispetto al grigio. Il sensore è buono: è l'albero a camme a essere fuori posto.",
+     "auto": "cinghia_saltata",
+     "legge": false
+    },
+    {
+     "titolo": "Che cosa vuol dire?",
+     "domanda": "Forma perfetta, posizione sbagliata di un dente.",
+     "risposte": [
+      "La cinghia di distribuzione è saltata di un dente",
+      "Il sensore di fase è guasto",
+      "La ruota dei denti è rovinata"
+     ],
+     "giusta": 0,
+     "dopo": "Motore fermo e cinghia da rifare: al dente dopo le valvole possono toccare i pistoni."
+    },
+    {
+     "titolo": "Segnale morto",
+     "testo": "Altra auto, codice P0340. Prima l'alimentazione.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "fase",
+      "manopola": "V",
+      "motore": "mar",
+      "rosso": "A68",
+      "nero": "batteria"
+     },
+     "atteso": [
+      4.8,
+      5.2
+     ],
+     "dopo": "C'è.",
+     "auto": "sensore_fase"
+    },
+    {
+     "titolo": "Il segnale",
+     "testo": "Motorino che gira.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "fase",
+      "manopola": "V",
+      "motore": "avvio",
+      "rosso": "A69",
+      "nero": "batteria"
+     },
+     "atteso": [
+      -0.1,
+      0.2
+     ],
+     "dopo": "Sempre zero. Corrente e massa ci sono, il segnale no: adesso, e solo adesso, il sensore è colpevole."
+    }
+   ]
+  },
+  {
+   "id": "iniettori",
+   "titolo": "Iniettori",
+   "breve": "Il positivo è fisso, la centralina comanda la massa. Il picco racconta se si chiude.",
+   "capire": "Ogni iniettore ha 12 volt sempre, da F17. La centralina lo apre portando a massa l'altro filo per pochi millesimi di secondo. Quando lascia, la bobina dentro reagisce con un picco di decine di volt: è la prova che era sana e si è chiusa.",
+   "sicurezza": "La rampa è in pressione: per queste misure non si smonta niente. Misura da dietro la spina, con puntali sottili. Mai infilare il puntale nel contatto: lo allarga e il guasto lo crei tu.",
+   "guasti": [
+    "iniettore_interrotto",
+    "bobina",
+    "candela_crepata"
+   ],
+   "passi": [
+    {
+     "titolo": "Quattro iniettori, un fusibile",
+     "testo": "Sullo schema sono disegnati insieme.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "iniezione",
+      "comandi": {
+       "chiave": 1
+      }
+     },
+     "segui": [
+      [
+       "F17",
+       "Un fusibile solo, per iniettori e bobina."
+      ],
+      [
+       "N70",
+       "I quattro iniettori."
+      ],
+      [
+       "M10i",
+       "Dentro la centralina, un interruttore verso massa per ognuno."
+      ]
+     ],
+     "colori": true
+    },
+    {
+     "titolo": "La spina di uno",
+     "testo": "Il numero 3.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "iniettore3"
+     },
+     "segui": [
+      [
+       "F17",
+       "Il positivo, marrone e rosso: uguale su tutti e quattro."
+      ],
+      [
+       "A78",
+       "Il comando. Ognuno ha il suo piedino e il suo colore."
+      ]
+     ],
+     "colori": false
+    },
+    {
+     "titolo": "Il positivo",
+     "testo": "Quadro acceso.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "iniettore3",
+      "manopola": "V",
+      "motore": "mar",
+      "rosso": "F17",
+      "nero": "batteria"
+     },
+     "atteso": [
+      12.2,
+      12.8
+     ],
+     "dopo": "C'è. Se mancasse, mancherebbe a tutti e quattro."
+    },
+    {
+     "titolo": "Gli ohm",
+     "testo": "Spina staccata.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "iniettore3",
+      "manopola": "ohm",
+      "rosso": "F17",
+      "nero": "A78"
+     },
+     "atteso": [
+      13.8,
+      15.2
+     ],
+     "dopo": "Da 13,8 a 15,2 ohm: manuale Fiat."
+    },
+    {
+     "titolo": "Il comando",
+     "testo": "Oscilloscopio, motore al minimo.",
+     "vuole": {
+      "pagina": "Oscilloscopio",
+      "motore": "minimo",
+      "ch1": "iniettore3"
+     },
+     "atteso": [
+      50,
+      80
+     ],
+     "dopo": "Scende a zero: aperto. Poi il picco: chiuso. La larghezza dello scalino è il tempo di iniezione, circa 3 millesimi."
+    },
+    {
+     "titolo": "Va a tre",
+     "testo": "Spia che lampeggia. Due sonde: il 3 e l'1.",
+     "vuole": {
+      "pagina": "Oscilloscopio",
+      "motore": "minimo",
+      "ch1": "iniettore3",
+      "ch2": "iniettore1"
+     },
+     "atteso": [
+      -0.2,
+      1.0
+     ],
+     "dopo": "L'1 lavora. Sul 3, il filo del comando è a zero fisso: dalla parte del comando non arriva nemmeno il positivo, che dovrebbe passare attraverso la bobina.",
+     "auto": "iniettore_interrotto"
+    },
+    {
+     "titolo": "Il positivo c'è?",
+     "testo": "Multimetro, sul 3.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "iniettore3",
+      "manopola": "V",
+      "motore": "mar",
+      "rosso": "F17",
+      "nero": "batteria"
+     },
+     "atteso": [
+      12.2,
+      12.8
+     ],
+     "dopo": "Arriva fino alla spina."
+    },
+    {
+     "titolo": "Allora gli ohm",
+     "testo": "Spina staccata.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "iniettore3",
+      "manopola": "ohm",
+      "rosso": "F17",
+      "nero": "A78"
+     },
+     "atteso": "OL",
+     "dopo": "OL: la bobina dentro l'iniettore è interrotta."
+    },
+    {
+     "titolo": "Come ne sei certo senza spendere?",
+     "domanda": "Prima di comprarlo.",
+     "risposte": [
+      "Lo scambio di posto col 2: se il difetto si sposta, è lui",
+      "Cancello l'errore e aspetto",
+      "Cambio la centralina"
+     ],
+     "giusta": 0,
+     "dopo": "Lo scambio prova il pezzo sull'auto vera. Se il difetto restasse al 3, guarderesti filo e centralina."
+    }
+   ]
+  },
+  {
+   "id": "bobine",
+   "titolo": "Bobina e candele",
+   "breve": "Centinaia di volt in un millesimo di secondo: qui il multimetro è cieco.",
+   "capire": "La centralina carica il primario della bobina, poi lo stacca di colpo: la tensione salta e scocca la scintilla. Le bobine sono due, e ognuna accende due cilindri insieme: 1 con 4, 2 con 3. La forma dell'onda racconta tutto quello che c'è fino alla candela.",
+   "sicurezza": "Alta tensione: non toccare cavi e bobina a motore acceso. Chi porta un pacemaker non lavora sull'accensione. Sonda attenuata 1:100, o l'oscilloscopio si rompe.",
+   "guasti": [
+    "bobina",
+    "candela_crepata",
+    "candele"
+   ],
+   "passi": [
+    {
+     "titolo": "La bobina sullo schema",
+     "testo": "Stesso fusibile degli iniettori.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "iniezione",
+      "comandi": {
+       "chiave": 1
+      }
+     },
+     "segui": [
+      [
+       "F17",
+       "Il positivo."
+      ],
+      [
+       "A30",
+       "Le due bobine."
+      ],
+      [
+       "M10c",
+       "La centralina, che le chiude verso massa."
+      ]
+     ],
+     "colori": true
+    },
+    {
+     "titolo": "Ohm del primario",
+     "testo": "Spina staccata.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "bobina14",
+      "manopola": "ohm",
+      "rosso": "F17",
+      "nero": "A59"
+     },
+     "atteso": [
+      0.52,
+      0.62
+     ],
+     "dopo": "Da 0,52 a 0,62 ohm: manuale Fiat. Così poco che contano anche i puntali: prima toccali tra loro e sottrai."
+    },
+    {
+     "titolo": "L'onda buona",
+     "testo": "Oscilloscopio sulle due bobine.",
+     "vuole": {
+      "pagina": "Oscilloscopio",
+      "motore": "minimo",
+      "ch1": "bobina14",
+      "ch2": "bobina23"
+     },
+     "atteso": [
+      280,
+      350
+     ],
+     "dopo": "Tre tempi: carica in basso, picco intorno a 300 volt, poi il gradino della scintilla per 1-1,5 millesimi. Le due uguali."
+    },
+    {
+     "titolo": "Trema, e lampeggia la spia",
+     "testo": "Stesse sonde.",
+     "vuole": {
+      "pagina": "Oscilloscopio",
+      "motore": "minimo",
+      "ch1": "bobina14",
+      "ch2": "bobina23"
+     },
+     "atteso": [
+      -0.5,
+      20
+     ],
+     "dopo": "La 1-4 non fa niente, la 2-3 lavora.",
+     "auto": "bobina"
+    },
+    {
+     "titolo": "Lo dicono anche gli ohm",
+     "testo": "Bobina 1-4.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "bobina14",
+      "manopola": "ohm",
+      "rosso": "F17",
+      "nero": "A59"
+     },
+     "atteso": "OL",
+     "dopo": "Primario interrotto."
+    },
+    {
+     "titolo": "Due cilindri morti",
+     "domanda": "Quali due ti fanno pensare subito alla bobina?",
+     "risposte": [
+      "1 e 4, oppure 2 e 3",
+      "1 e 2, vicini tra loro",
+      "Due qualunque"
+     ],
+     "giusta": 0,
+     "dopo": "Due vicini, 1-2 o 3-4, fanno pensare alla guarnizione della testata."
+    },
+    {
+     "titolo": "Con l'umido va a tre",
+     "testo": "Stavolta la bobina c'è. Confronta col grigio.",
+     "vuole": {
+      "pagina": "Oscilloscopio",
+      "motore": "minimo",
+      "ch1": "bobina14",
+      "buona": true
+     },
+     "atteso": [
+      100,
+      160
+     ],
+     "dopo": "Picco basso e scintilla lunga: la corrente ha trovato una strada più facile. Una crepa nell'isolatore, o un cavo che scarica.",
+     "auto": "candela_crepata"
+    },
+    {
+     "titolo": "Il caso opposto",
+     "testo": "Strappa sotto sforzo.",
+     "vuole": {
+      "pagina": "Oscilloscopio",
+      "motore": "minimo",
+      "ch1": "bobina14",
+      "buona": true
+     },
+     "atteso": [
+      380,
+      420
+     ],
+     "dopo": "Picco alto e scintilla corta: deve saltare uno spazio troppo grande. Elettrodi consumati.",
+     "auto": "candele"
+    },
+    {
+     "titolo": "Alto o basso?",
+     "domanda": "Il picco è più alto del normale. Che cosa dice?",
+     "risposte": [
+      "Il salto è più difficile: elettrodi lontani o cavo interrotto",
+      "Il salto è più facile: candela sporca",
+      "La bobina è più forte, meglio così"
+     ],
+     "giusta": 0,
+     "dopo": "Alto = strada difficile. Basso = strada facile, magari quella sbagliata."
+    }
+   ]
+  },
+  {
+   "id": "sonde",
+   "titolo": "Sonde lambda",
+   "breve": "Quattro fili: due per il segnale, due per scaldarsi.",
+   "capire": "La sonda a monte dice se la miscela è ricca o magra, saltando tra 0,1 e 0,8 volt. Lavora solo da calda, e un riscaldatore la aiuta. Quella a valle controlla il catalizzatore: se lui lavora, lei resta quasi ferma.",
+   "sicurezza": "Scarico rovente. Non alimentare mai i fili del segnale e non misurarli in ohm: la sonda si rovina.",
+   "guasti": [
+    "sonda_monte",
+    "sonda_lenta",
+    "fusibile_sonde",
+    "catalizzatore"
+   ],
+   "passi": [
+    {
+     "titolo": "I riscaldatori sullo schema",
+     "testo": "F11 ne alimenta due, più la valvola dei vapori.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "iniezione",
+      "comandi": {
+       "chiave": 1
+      }
+     },
+     "segui": [
+      [
+       "F11",
+       "Un fusibile per tre pezzi."
+      ],
+      [
+       "K17",
+       "Riscaldatore della sonda a monte."
+      ],
+      [
+       "K18",
+       "Riscaldatore di quella a valle."
+      ],
+      [
+       "L10",
+       "L'elettrovalvola vapori."
+      ]
+     ],
+     "colori": true
+    },
+    {
+     "titolo": "La spina a monte",
+     "testo": "Quattro fili.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "sonda_monte"
+     },
+     "segui": [
+      [
+       "B20 B9",
+       "Il segnale e il suo ritorno."
+      ],
+      [
+       "F11",
+       "Il positivo del riscaldatore."
+      ],
+      [
+       "B1",
+       "La sua massa, che la centralina comanda."
+      ]
+     ],
+     "colori": false
+    },
+    {
+     "titolo": "Il riscaldatore",
+     "testo": "Positivo, quadro acceso.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "sonda_monte",
+      "manopola": "V",
+      "motore": "mar",
+      "rosso": "F11",
+      "nero": "batteria"
+     },
+     "atteso": [
+      12.2,
+      12.8
+     ],
+     "dopo": "Alimentato."
+    },
+    {
+     "titolo": "I suoi ohm",
+     "testo": "Solo i due fili del riscaldatore, a spina staccata.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "sonda_monte",
+      "manopola": "ohm",
+      "rosso": "F11",
+      "nero": "B1"
+     },
+     "atteso": [
+      4,
+      20
+     ],
+     "dopo": "Pochi ohm: intero. Il valore del gioco, 12, è una stima. OL = bruciato."
+    },
+    {
+     "titolo": "Il segnale",
+     "testo": "Oscilloscopio, motore caldo al minimo.",
+     "vuole": {
+      "pagina": "Oscilloscopio",
+      "motore": "minimo",
+      "ch1": "sonda_monte"
+     },
+     "atteso": [
+      0.75,
+      0.9
+     ],
+     "dopo": "Salta su e giù circa una volta al secondo, con fronti ripidi. La centralina insegue: ricco, magro, ricco."
+    },
+    {
+     "titolo": "Prima e dopo il catalizzatore",
+     "testo": "Due sonde insieme.",
+     "vuole": {
+      "pagina": "Oscilloscopio",
+      "motore": "minimo",
+      "ch1": "sonda_monte",
+      "ch2": "sonda_valle"
+     },
+     "atteso": [
+      0.75,
+      0.9
+     ],
+     "dopo": "A monte balla, a valle è quasi ferma: il catalizzatore lavora."
+    },
+    {
+     "titolo": "Consuma di più",
+     "testo": "Il tester vede un numero che si muove. Guarda la forma, con il grigio.",
+     "vuole": {
+      "pagina": "Oscilloscopio",
+      "motore": "minimo",
+      "ch1": "sonda_monte",
+      "buona": true
+     },
+     "atteso": [
+      0.5,
+      0.68
+     ],
+     "dopo": "Oscilla piano e poco: sonda vecchia. Il multimetro l'avrebbe promossa.",
+     "auto": "sonda_lenta"
+    },
+    {
+     "titolo": "Spia fissa, ma va bene",
+     "testo": "Altra auto: monte e valle insieme.",
+     "vuole": {
+      "pagina": "Oscilloscopio",
+      "motore": "minimo",
+      "ch1": "sonda_monte",
+      "ch2": "sonda_valle"
+     },
+     "atteso": [
+      0.75,
+      0.9
+     ],
+     "dopo": "La sonda a valle copia quella a monte.",
+     "auto": "catalizzatore"
+    },
+    {
+     "titolo": "Chi è il colpevole?",
+     "domanda": "La sonda a valle oscilla come quella a monte.",
+     "risposte": [
+      "Il catalizzatore, che non lavora più",
+      "La sonda a valle",
+      "La sonda a monte"
+     ],
+     "giusta": 0,
+     "dopo": "La sonda a valle sta solo dicendo la verità. Prima di cambiare il catalizzatore cerca chi l'ha rovinato: colpi mancati, olio."
+    },
+    {
+     "titolo": "Codici su due sonde insieme",
+     "testo": "Altra auto. Prima di comprarne due: il positivo del riscaldatore.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "sonda_monte",
+      "manopola": "V",
+      "motore": "mar",
+      "rosso": "F11",
+      "nero": "batteria"
+     },
+     "atteso": [
+      -0.1,
+      0.2
+     ],
+     "dopo": "Zero. Sullo schema le due sonde e la valvola vapori hanno in comune F11. Un fusibile, tre errori.",
+     "auto": "fusibile_sonde"
+    }
+   ]
+  },
+  {
+   "id": "farfalla",
+   "titolo": "Potenziometro della farfalla",
+   "breve": "Un buco nella pista si vede solo muovendo piano il gas.",
+   "capire": "È una resistenza con un cursore, come il volume di una vecchia radio. Cinque volt da una parte, massa dall'altra: il cursore ne pesca di più quanto più apri.",
+   "sicurezza": "Quadro acceso, motore spento. Misura da dietro la spina, con puntali sottili. Mai infilare il puntale nel contatto: lo allarga e il guasto lo crei tu.",
+   "guasti": [
+    "sensore_farfalla",
+    "massa_sensori",
+    "attuatore"
+   ],
+   "passi": [
+    {
+     "titolo": "La spina",
+     "testo": "Tre fili.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "farfalla"
+     },
+     "segui": [
+      [
+       "A60",
+       "Cinque volt, solo suoi."
+      ],
+      [
+       "A54",
+       "Massa dei sensori."
+      ],
+      [
+       "A76",
+       "Il cursore: il segnale."
+      ]
+     ],
+     "colori": false
+    },
+    {
+     "titolo": "Alimentazione",
+     "testo": "Quadro acceso.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "farfalla",
+      "manopola": "V",
+      "motore": "mar",
+      "rosso": "A60",
+      "nero": "batteria"
+     },
+     "atteso": [
+      4.8,
+      5.2
+     ],
+     "dopo": "C'è."
+    },
+    {
+     "titolo": "Farfalla chiusa",
+     "testo": "Il segnale a gas rilasciato.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "farfalla",
+      "manopola": "V",
+      "motore": "mar",
+      "rosso": "A76",
+      "nero": "batteria"
+     },
+     "atteso": [
+      0.3,
+      0.8
+     ],
+     "dopo": "Circa mezzo volt, mai zero: così la centralina distingue «chiuso» da «filo rotto»."
+    },
+    {
+     "titolo": "La pista intera",
+     "testo": "Spina staccata: tra i due estremi.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "farfalla",
+      "manopola": "ohm",
+      "rosso": "A60",
+      "nero": "A54"
+     },
+     "atteso": [
+      1100,
+      1300
+     ],
+     "dopo": "1200 ohm. Buona agli estremi: ma in mezzo?"
+    },
+    {
+     "titolo": "Apri piano",
+     "testo": "Oscilloscopio lento, e muovi il gas.",
+     "vuole": {
+      "pagina": "Oscilloscopio",
+      "motore": "mar",
+      "ch1": "farfalla",
+      "gas": true
+     },
+     "atteso": [
+      4.0,
+      4.7
+     ],
+     "dopo": "Una rampa liscia da 0,5 a 4,5 volt, senza buchi."
+    },
+    {
+     "titolo": "Strappa sempre lì",
+     "testo": "Prima gli ohm, come farebbero tutti.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "farfalla",
+      "manopola": "ohm",
+      "rosso": "A60",
+      "nero": "A54"
+     },
+     "atteso": [
+      1100,
+      1300
+     ],
+     "dopo": "Perfetti. Eppure il cliente ha ragione.",
+     "auto": "sensore_farfalla"
+    },
+    {
+     "titolo": "Muovi il gas",
+     "testo": "Oscilloscopio, col grigio dell'auto sana.",
+     "vuole": {
+      "pagina": "Oscilloscopio",
+      "motore": "mar",
+      "ch1": "farfalla",
+      "gas": true,
+      "buona": true
+     },
+     "atteso": [
+      4.0,
+      4.7
+     ],
+     "dopo": "In un punto il segnale crolla a zero: la pista è consumata dove il piede sta di più. Per la centralina in quell'istante hai chiuso il gas."
+    },
+    {
+     "titolo": "Perché il tester non lo vede?",
+     "domanda": "Il buco dura pochi centesimi di secondo.",
+     "risposte": [
+      "Il display mostra una media, aggiornata poche volte al secondo",
+      "Il tester è rotto",
+      "Gli ohm si misurano a caldo"
+     ],
+     "giusta": 0,
+     "dopo": "Un tester con la barra a segmenti aiuta un po'. L'oscilloscopio non perdona."
+    }
+   ]
+  },
+  {
+   "id": "pressione",
+   "titolo": "Pressione nel collettore",
+   "breve": "Il sensore che decide quanta benzina: si prova a motore spento.",
+   "capire": "Misura l'aria nel collettore. A motore spento c'è la pressione di fuori: tensione alta. Al minimo i pistoni aspirano contro la farfalla chiusa: tensione bassa. Se sbaglia lui, sbaglia tutta la miscela.",
+   "sicurezza": "Misura da dietro la spina, con puntali sottili. Mai infilare il puntale nel contatto: lo allarga e il guasto lo crei tu.",
+   "guasti": [
+    "pressione_collettore",
+    "aria_servofreno"
+   ],
+   "passi": [
+    {
+     "titolo": "La spina",
+     "testo": "Quattro fili, perché dentro c'è anche la temperatura dell'aria.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "map"
+     },
+     "segui": [
+      [
+       "A68",
+       "Cinque volt, gli stessi del sensore di fase."
+      ],
+      [
+       "A54",
+       "Massa dei sensori."
+      ],
+      [
+       "A75",
+       "Il segnale di pressione. Il quarto filo, A55, è la temperatura dell'aria."
+      ]
+     ],
+     "colori": false
+    },
+    {
+     "titolo": "A motore spento",
+     "testo": "Il segnale deve dire la pressione dell'aria di oggi.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "map",
+      "manopola": "V",
+      "motore": "mar",
+      "rosso": "A75",
+      "nero": "batteria"
+     },
+     "atteso": [
+      4.4,
+      4.75
+     ],
+     "dopo": "Circa 4,6 volt, a livello del mare. La scala in volt è stimata: sull'auto confronta i mbar sullo scanner col bollettino meteo."
+    },
+    {
+     "titolo": "Al minimo",
+     "testo": "Stesso filo.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "map",
+      "manopola": "V",
+      "motore": "minimo",
+      "rosso": "A75",
+      "nero": "batteria"
+     },
+     "atteso": [
+      1.2,
+      2.1
+     ],
+     "dopo": "Bassa: il motore aspira bene."
+    },
+    {
+     "titolo": "Le gobbe",
+     "testo": "Oscilloscopio al minimo.",
+     "vuole": {
+      "pagina": "Oscilloscopio",
+      "motore": "minimo",
+      "ch1": "map"
+     },
+     "atteso": [
+      1.3,
+      2.2
+     ],
+     "dopo": "Una gobba per aspirazione, tutte uguali. Una diversa dalle altre indica una valvola che non chiude."
+    },
+    {
+     "titolo": "Odore di benzina",
+     "testo": "Motore SPENTO, segnale.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "map",
+      "manopola": "V",
+      "motore": "mar",
+      "rosso": "A75",
+      "nero": "batteria"
+     },
+     "atteso": [
+      4.8,
+      5.0
+     ],
+     "dopo": "Troppo alto. Per lui oggi ci sarebbe una pressione che sulla terra non esiste. La prova costa un minuto.",
+     "auto": "pressione_collettore"
+    },
+    {
+     "titolo": "È la massa?",
+     "testo": "Controlla A54 prima di condannarlo.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "map",
+      "manopola": "V",
+      "motore": "mar",
+      "rosso": "A54",
+      "nero": "batteria"
+     },
+     "atteso": [
+      -0.05,
+      0.1
+     ],
+     "dopo": "Buona."
+    },
+    {
+     "titolo": "O l'alimentazione?",
+     "testo": "A68.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "map",
+      "manopola": "V",
+      "motore": "mar",
+      "rosso": "A68",
+      "nero": "batteria"
+     },
+     "atteso": [
+      4.8,
+      5.2
+     ],
+     "dopo": "Buona. Adesso è lui."
+    },
+    {
+     "titolo": "Perché provarlo a motore spento?",
+     "domanda": "Che cosa ha di speciale?",
+     "risposte": [
+      "È l'unico momento in cui sai già la risposta giusta",
+      "Così non si consuma benzina",
+      "A motore acceso il sensore non funziona"
+     ],
+     "giusta": 0,
+     "dopo": "Una prova vale quando conosci il risultato prima di farla."
+    }
+   ]
+  },
+  {
+   "id": "acqua",
+   "titolo": "Temperatura dell'acqua",
+   "breve": "Una resistenza che scende quando si scalda. Tensione e ohm raccontano la stessa cosa.",
+   "capire": "La centralina manda 5 volt attraverso una sua resistenza. Il sensore, verso massa, ne tira giù una parte: freddo poca, caldo tanta. Quindi motore freddo = tensione alta, motore caldo = tensione bassa.",
+   "sicurezza": "Mai aprire vaschetta o circuito a motore caldo: l'acqua è sopra i 100 gradi e in pressione.",
+   "guasti": [
+    "sensore_acqua",
+    "termostato_aperto",
+    "massa_sensori"
+   ],
+   "passi": [
+    {
+     "titolo": "Due fili",
+     "testo": "Il pezzo più semplice.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "acqua"
+     },
+     "segui": [
+      [
+       "A62",
+       "Il segnale, con dentro i 5 volt della centralina."
+      ],
+      [
+       "A54",
+       "La massa dei sensori."
+      ]
+     ],
+     "colori": false
+    },
+    {
+     "titolo": "Gli ohm a caldo",
+     "testo": "Spina staccata, motore a 92 gradi.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "acqua",
+      "manopola": "ohm",
+      "rosso": "A62",
+      "nero": "A54"
+     },
+     "atteso": [
+      180,
+      280
+     ],
+     "dopo": "Circa 220 ohm, dalla tabella Fiat. A 20 gradi sarebbero circa 2500."
+    },
+    {
+     "titolo": "I volt a caldo",
+     "testo": "Spina attaccata.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "acqua",
+      "manopola": "V",
+      "motore": "mar",
+      "rosso": "A62",
+      "nero": "batteria"
+     },
+     "atteso": [
+      0.3,
+      0.7
+     ],
+     "dopo": "Mezzo volt: caldo."
+    },
+    {
+     "titolo": "Consuma, e la ventola non si ferma",
+     "testo": "Motore CALDO, segnale.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "acqua",
+      "manopola": "V",
+      "motore": "mar",
+      "rosso": "A62",
+      "nero": "batteria"
+     },
+     "atteso": [
+      4.0,
+      4.7
+     ],
+     "dopo": "Più di 4 volt a motore caldo: la centralina crede di essere al polo e versa benzina.",
+     "auto": "sensore_acqua"
+    },
+    {
+     "titolo": "Conferma",
+     "testo": "Ohm, spina staccata.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "acqua",
+      "manopola": "ohm",
+      "rosso": "A62",
+      "nero": "A54"
+     },
+     "atteso": [
+      14000,
+      18000
+     ],
+     "dopo": "Quasi 16.000 ohm: il valore di 20 gradi sotto zero."
+    },
+    {
+     "titolo": "La prova più furba",
+     "domanda": "Stacchi la spina e unisci i due fili con un ponticello. I volt vanno a zero. Che cosa hai dimostrato?",
+     "risposte": [
+      "Che fili e centralina sono buoni: resta il sensore",
+      "Che il sensore è buono",
+      "Che la centralina è guasta"
+     ],
+     "giusta": 0,
+     "dopo": "Ponticello = caldissimo, spina staccata = freddissimo. Se la centralina vede tutti e due, il cablaggio è a posto. Si fa SOLO sui sensori a due fili come questo, mai su un'alimentazione."
+    }
+   ]
+  },
+  {
+   "id": "comune",
+   "titolo": "Quattro errori, un filo",
+   "breve": "La lezione più importante: cercare sullo schema il punto in comune.",
+   "capire": "Farfalla, fase, acqua e pressione tornano alla centralina con lo stesso filo di massa, A54. Se si spezza, si ammalano tutti insieme. Il codice dice dove si sente il dolore, lo schema dice da dove viene.",
+   "sicurezza": "Un filo spezzato si ripara con giunto a crimpare e guaina, non attorcigliato col nastro. Un ponte provvisorio serve solo alla prova.",
+   "guasti": [
+    "massa_sensori",
+    "sensore_acqua",
+    "sensore_farfalla",
+    "sensore_fase"
+   ],
+   "passi": [
+    {
+     "titolo": "Leggi i codici",
+     "testo": "L'auto va malissimo da un giorno all'altro.",
+     "vuole": {
+      "pagina": "Scanner",
+      "errori": true
+     },
+     "dopo": "Tanti sensori diversi, tutti insieme. Quattro pezzi non si rompono lo stesso giorno: c'è una causa sola.",
+     "auto": "massa_sensori"
+    },
+    {
+     "titolo": "Che cosa hanno in comune?",
+     "testo": "Apri la spina della farfalla.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "farfalla"
+     },
+     "segui": [
+      [
+       "A60",
+       "I cinque volt della farfalla: solo suoi. Non può essere questo."
+      ],
+      [
+       "A54",
+       "A54: questa massa la ritrovi su fase, acqua e pressione."
+      ]
+     ],
+     "colori": false
+    },
+    {
+     "titolo": "Il segnale della farfalla",
+     "testo": "Gas rilasciato.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "farfalla",
+      "manopola": "V",
+      "motore": "mar",
+      "rosso": "A76",
+      "nero": "batteria"
+     },
+     "atteso": [
+      4.4,
+      4.9
+     ],
+     "dopo": "Quasi 5 volt invece di mezzo: per la centralina hai il gas a tavoletta."
+    },
+    {
+     "titolo": "Il segnale dell'acqua",
+     "testo": "Cambia spina.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "acqua",
+      "manopola": "V",
+      "motore": "mar",
+      "rosso": "A62",
+      "nero": "batteria"
+     },
+     "atteso": [
+      4.4,
+      4.9
+     ],
+     "dopo": "Anche lui in alto. Senza massa, i 5 volt non hanno dove scendere."
+    },
+    {
+     "titolo": "La prova che decide",
+     "testo": "Rosso su A54, nero sul polo meno della batteria.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "acqua",
+      "manopola": "V",
+      "motore": "mar",
+      "rosso": "A54",
+      "nero": "batteria"
+     },
+     "atteso": [
+      4.4,
+      4.9
+     ],
+     "dopo": "Quasi 5 volt su un filo di MASSA. Deve stare sotto 0,1. La massa comune è interrotta."
+    },
+    {
+     "titolo": "Il sensore è buono",
+     "testo": "Ohm dell'acqua, spina staccata.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "acqua",
+      "manopola": "ohm",
+      "rosso": "A62",
+      "nero": "A54"
+     },
+     "atteso": [
+      180,
+      280
+     ],
+     "dopo": "220 ohm a motore caldo: perfetto. E così gli altri tre."
+    },
+    {
+     "titolo": "Che cosa ripari?",
+     "domanda": "Quattro codici, sensori buoni, 4,7 volt su A54.",
+     "risposte": [
+      "Il filo della massa comune nel cablaggio motore",
+      "I quattro sensori",
+      "La centralina motore"
+     ],
+     "giusta": 0,
+     "dopo": "Regola: due o più errori insieme = prima lo schema, poi il portafoglio. Cerca il fusibile, la massa o il positivo che condividono."
+    },
+    {
+     "titolo": "E se fossero solo fase e pressione?",
+     "domanda": "Farfalla e acqua vanno bene. Quale filo guardi?",
+     "risposte": [
+      "A68, i 5 volt che alimentano tutti e due",
+      "A54, la massa",
+      "A60, i 5 volt della farfalla"
+     ],
+     "giusta": 0,
+     "dopo": "A54 è scagionata: farfalla e acqua la usano e funzionano. È un ragionamento fatto solo con lo schema, senza aprire il cofano."
+    }
+   ]
+  },
+  {
+   "id": "detonazione",
+   "titolo": "Sensore di detonazione",
+   "breve": "Un microfono avvitato al motore.",
+   "capire": "Un cristallo che, scosso, produce una piccola tensione. Sente il battito in testa e la centralina ritarda l'accensione. Se tace, la centralina ritarda per prudenza e il motore è fiacco.",
+   "sicurezza": "La vite va stretta alla coppia giusta: troppo o troppo poco e il sensore sente male.",
+   "guasti": [
+    "detonazione",
+    "candele"
+   ],
+   "passi": [
+    {
+     "titolo": "Due fili schermati",
+     "testo": "Nessuna alimentazione: come il sensore di giri, il segnale lo fa lui.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "detonazione"
+     },
+     "segui": [
+      [
+       "A56",
+       "Il segnale."
+      ],
+      [
+       "A70",
+       "Il ritorno. Lo schermo tiene fuori i disturbi."
+      ]
+     ],
+     "colori": false
+    },
+    {
+     "titolo": "Gli ohm",
+     "testo": "Spina staccata.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "detonazione",
+      "manopola": "ohm",
+      "rosso": "A56",
+      "nero": "A70"
+     },
+     "atteso": [
+      532,
+      588
+     ],
+     "dopo": "Da 532 a 588 ohm: manuale Fiat."
+    },
+    {
+     "titolo": "Il segnale",
+     "testo": "Oscilloscopio, motore al minimo. L'unità è il millivolt.",
+     "vuole": {
+      "pagina": "Oscilloscopio",
+      "motore": "minimo",
+      "ch1": "detonazione"
+     },
+     "atteso": [
+      25,
+      60
+     ],
+     "dopo": "Un ronzio breve per ogni scoppio. Picchiettando il basamento con una chiave, il segnale salta."
+    },
+    {
+     "titolo": "Fiacco in salita",
+     "testo": "Stessa sonda.",
+     "vuole": {
+      "pagina": "Oscilloscopio",
+      "motore": "minimo",
+      "ch1": "detonazione",
+      "buona": true
+     },
+     "atteso": [
+      -1,
+      5
+     ],
+     "dopo": "Silenzio.",
+     "auto": "detonazione"
+    },
+    {
+     "titolo": "Conferma",
+     "testo": "Ohm.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "detonazione",
+      "manopola": "ohm",
+      "rosso": "A56",
+      "nero": "A70"
+     },
+     "atteso": "OL",
+     "dopo": "Interrotto."
+    },
+    {
+     "titolo": "Prima di comprarlo?",
+     "domanda": "Il sensore tace.",
+     "risposte": [
+      "Rimisuro alla spina della centralina, per escludere il cavo",
+      "Lo stringo più forte",
+      "Cancello l'errore e basta"
+     ],
+     "giusta": 0,
+     "dopo": "Se il sensore staccato segna giusto e alla centralina leggi OL, è rotto il filo in mezzo."
+    }
+   ]
+  },
+  {
+   "id": "valvole",
+   "titolo": "Vapori e attuatore del minimo",
+   "breve": "Due pezzi che la centralina muove a impulsi.",
+   "capire": "L'elettrovalvola dei vapori apre e chiude in fretta: più resta aperta, più vapori passano. L'attuatore del minimo è un motorino a passi: ogni impulso, uno scatto della punta. In tutti e due i casi si guarda il COMANDO, poi se il pezzo ubbidisce.",
+   "sicurezza": "Vapori di benzina: niente fiamme. L'attuatore non si forza a mano, la vite interna si rompe.",
+   "guasti": [
+    "valvola_vapori",
+    "attuatore"
+   ],
+   "passi": [
+    {
+     "titolo": "La valvola dei vapori",
+     "testo": "Positivo da F11, massa dalla centralina.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "vapori"
+     },
+     "segui": [
+      [
+       "F11",
+       "Il positivo, lo stesso delle sonde."
+      ],
+      [
+       "A52",
+       "Il comando: la centralina lo porta a massa a impulsi."
+      ]
+     ],
+     "colori": false
+    },
+    {
+     "titolo": "Il positivo",
+     "testo": "Quadro acceso.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "vapori",
+      "manopola": "V",
+      "motore": "mar",
+      "rosso": "F11",
+      "nero": "batteria"
+     },
+     "atteso": [
+      12.2,
+      12.8
+     ],
+     "dopo": "C'è."
+    },
+    {
+     "titolo": "Gli impulsi",
+     "testo": "Oscilloscopio, motore caldo al minimo.",
+     "vuole": {
+      "pagina": "Oscilloscopio",
+      "motore": "minimo",
+      "ch1": "vapori"
+     },
+     "atteso": [
+      12.5,
+      15
+     ],
+     "dopo": "Onda quadra: in basso = aperta. Un multimetro qui mostrerebbe una media, per esempio 12 volt, e non diresti niente."
+    },
+    {
+     "titolo": "A 3000 giri",
+     "testo": "Accelera.",
+     "vuole": {
+      "pagina": "Oscilloscopio",
+      "motore": "alto",
+      "ch1": "vapori"
+     },
+     "atteso": [
+      12.5,
+      15
+     ],
+     "dopo": "Resta in basso più a lungo: la centralina apre di più quando il motore può bruciarli."
+    },
+    {
+     "titolo": "L'attuatore del minimo",
+     "testo": "Quattro fili, due avvolgimenti: qui il primo.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "minimo"
+     },
+     "segui": [
+      [
+       "A58 A57",
+       "I due capi del primo avvolgimento. L'altro va ad A64 e A65."
+      ]
+     ],
+     "colori": false
+    },
+    {
+     "titolo": "Gli scatti",
+     "testo": "Motore regolare al minimo.",
+     "vuole": {
+      "pagina": "Oscilloscopio",
+      "motore": "minimo",
+      "ch1": "minimo"
+     },
+     "atteso": [
+      12.5,
+      15
+     ],
+     "dopo": "Qualche raffica ogni tanto: piccole correzioni."
+    },
+    {
+     "titolo": "Si spegne ai semafori",
+     "testo": "Stessa sonda.",
+     "vuole": {
+      "pagina": "Oscilloscopio",
+      "motore": "minimo",
+      "ch1": "minimo",
+      "buona": true
+     },
+     "atteso": [
+      12.5,
+      15
+     ],
+     "dopo": "Impulsi senza sosta: la centralina continua a comandare, ma il minimo non cambia.",
+     "auto": "attuatore"
+    },
+    {
+     "titolo": "Che cosa vuol dire?",
+     "domanda": "Il comando c'è, sempre. Il motore non risponde.",
+     "risposte": [
+      "Il pezzo non ubbidisce: punta incrostata o motorino bloccato",
+      "La centralina non comanda",
+      "Il filo è interrotto"
+     ],
+     "giusta": 0,
+     "dopo": "L'oscilloscopio divide in due: da una parte centralina e fili, buoni; dall'altra la meccanica, da smontare e pulire."
+    }
+   ]
+  },
+  {
+   "id": "ventola",
+   "titolo": "Elettroventola del radiatore",
+   "breve": "Due relè, due fusibili grossi, una massa.",
+   "capire": "La centralina motore decide quando accenderla e comanda T06 per la velocità bassa, T07 per l'alta. Il motorino assorbe molta corrente: fusibile, spina e massa lavorano sodo e si ossidano.",
+   "sicurezza": "Può partire da sola anche a motore spento. Mani lontane, o stacca la batteria.",
+   "guasti": [
+    "ventola_radiatore",
+    "sensore_acqua"
+   ],
+   "passi": [
+    {
+     "titolo": "Bassa velocità",
+     "testo": "Motore caldo, quadro acceso.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "grandi",
+      "comandi": {
+       "chiave": 1,
+       "motore_caldo": 1
+      }
+     },
+     "segui": [
+      [
+       "T06b M10f",
+       "La centralina porta a massa la bobina di T06."
+      ],
+      [
+       "T06",
+       "Il relè chiude."
+      ],
+      [
+       "F06",
+       "Il fusibile della bassa velocità."
+      ],
+      [
+       "N12a",
+       "Il motorino."
+      ]
+     ],
+     "colori": true
+    },
+    {
+     "titolo": "Il comando",
+     "testo": "Filo v3.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "grandi",
+      "comandi": {
+       "chiave": 1,
+       "motore_caldo": 1
+      },
+      "manopola": "V",
+      "rosso": "v3",
+      "nero": "31"
+     },
+     "atteso": [
+      -0.1,
+      1
+     ],
+     "dopo": "Zero: T06 è comandato. A motore freddo qui ci sono 12 volt."
+    },
+    {
+     "titolo": "Al motorino",
+     "testo": "Filo v2.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "grandi",
+      "comandi": {
+       "chiave": 1,
+       "motore_caldo": 1
+      },
+      "manopola": "V",
+      "rosso": "v2",
+      "nero": "31"
+     },
+     "atteso": [
+      12.2,
+      12.8
+     ],
+     "dopo": "Arrivano tutti."
+    },
+    {
+     "titolo": "La corrente",
+     "testo": "Multimetro al posto di F06.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "grandi",
+      "comandi": {
+       "chiave": 1,
+       "motore_caldo": 1
+      },
+      "manopola": "A",
+      "pezzo": "F06"
+     },
+     "atteso": [
+      3,
+      9.9
+     ],
+     "dopo": "Circa 5 ampere: gira."
+    },
+    {
+     "titolo": "In coda si scalda",
+     "testo": "La ventola non parte. Filo v2.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "grandi",
+      "comandi": {
+       "chiave": 1,
+       "motore_caldo": 1
+      },
+      "manopola": "V",
+      "rosso": "v2",
+      "nero": "31"
+     },
+     "atteso": [
+      12.2,
+      12.8
+     ],
+     "dopo": "I volt arrivano! Sensore, centralina, relè e fusibile sono tutti buoni, con una misura sola.",
+     "auto": "ventola_radiatore"
+    },
+    {
+     "titolo": "E la corrente?",
+     "testo": "Al posto di F06.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "grandi",
+      "comandi": {
+       "chiave": 1,
+       "motore_caldo": 1
+      },
+      "manopola": "A",
+      "pezzo": "F06"
+     },
+     "atteso": [
+      -0.05,
+      0.05
+     ],
+     "dopo": "Zero ampere con 12 volt ai capi: dentro il motorino la strada è interrotta. Spazzole finite."
+    },
+    {
+     "titolo": "Se non avessi trovato volt?",
+     "domanda": "Zero su v2, e 12 volt fissi su v3 a motore caldo.",
+     "risposte": [
+      "La centralina non comanda: guardo il sensore dell'acqua",
+      "Il motorino è bruciato",
+      "Manca la massa del motorino"
+     ],
+     "giusta": 0,
+     "dopo": "Se la centralina crede che il motore sia freddo, non accende niente. Il guasto può stare lontano dal sintomo."
+    }
+   ]
+  },
+  {
+   "id": "luci",
+   "titolo": "Fanali e masse",
+   "breve": "Le luci strane: quando si accende quello che non deve.",
+   "capire": "Nel fanale dietro stop, posizione e freccia usano la stessa massa. Se si ossida, la corrente non si ferma: cerca un'altra uscita, passando all'indietro dalle altre lampade. Per questo il segno di una massa cattiva è la stranezza.",
+   "sicurezza": "Lampadine calde. Non cambiare una lampada con una più potente: scalda e fonde il portalampada.",
+   "guasti": [
+    "massa_fanale",
+    "lampada_dx",
+    "interruttore_stop"
+   ],
+   "passi": [
+    {
+     "titolo": "Il giro dello stop",
+     "testo": "Quadro acceso, freno premuto.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "dietro",
+      "comandi": {
+       "chiave": 1,
+       "freno": 1,
+       "luci": 1
+      }
+     },
+     "segui": [
+      [
+       "F37",
+       "Il fusibile."
+      ],
+      [
+       "I30",
+       "L'interruttore sul pedale."
+      ],
+      [
+       "M1st",
+       "Il body computer, che accende le lampade."
+      ],
+      [
+       "SD",
+       "La lampada dello stop destro."
+      ],
+      [
+       "rd GRD",
+       "rd è il filo di massa del fanale. GRD è il suo contatto con la scocca."
+      ]
+     ],
+     "colori": true
+    },
+    {
+     "titolo": "Volt alla lampada",
+     "testo": "Filo s3.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "dietro",
+      "comandi": {
+       "chiave": 1,
+       "freno": 1,
+       "luci": 1
+      },
+      "manopola": "V",
+      "rosso": "s3",
+      "nero": "31"
+     },
+     "atteso": [
+      12.0,
+      12.8
+     ],
+     "dopo": "Arrivano."
+    },
+    {
+     "titolo": "La massa del fanale",
+     "testo": "Filo rd, tutto acceso.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "dietro",
+      "comandi": {
+       "chiave": 1,
+       "freno": 1,
+       "luci": 1
+      },
+      "manopola": "V",
+      "rosso": "rd",
+      "nero": "31"
+     },
+     "atteso": [
+      -0.1,
+      0.2
+     ],
+     "dopo": "Quasi zero: la corrente esce bene."
+    },
+    {
+     "titolo": "Luci di Natale",
+     "testo": "Freni, e il fanale destro fa cose strane. Volt alla lampada.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "dietro",
+      "comandi": {
+       "chiave": 1,
+       "freno": 1,
+       "luci": 1
+      },
+      "manopola": "V",
+      "rosso": "s3",
+      "nero": "31"
+     },
+     "atteso": [
+      12.0,
+      12.8
+     ],
+     "dopo": "Ci sono. Lampade, comandi e fusibili sono buoni.",
+     "auto": "massa_fanale"
+    },
+    {
+     "titolo": "La massa, sotto carico",
+     "testo": "Filo rd, sempre col freno premuto.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "dietro",
+      "comandi": {
+       "chiave": 1,
+       "freno": 1,
+       "luci": 1
+      },
+      "manopola": "V",
+      "rosso": "rd",
+      "nero": "31"
+     },
+     "atteso": [
+      1,
+      12.8
+     ],
+     "dopo": "La massa del fanale non è più a zero: la corrente non trova l'uscita e torna indietro attraverso le altre lampade."
+    },
+    {
+     "titolo": "Che cosa fai?",
+     "domanda": "Volt buoni alla lampada, volt alti sulla massa.",
+     "risposte": [
+      "Pulisco la massa del fanale destro",
+      "Cambio tutte le lampadine",
+      "Cambio il body computer"
+     ],
+     "giusta": 0,
+     "dopo": "Spazzola, contatto lucido, un velo di grasso. Costo: zero."
+    }
+   ]
+  },
+  {
+   "id": "abs",
+   "titolo": "Sensori ABS",
+   "breve": "Sensori attivi: niente ohm, serve l'onda.",
+   "capire": "Ogni ruota ha un sensore a due fili alimentato dalla centralina ABS. Mentre la ruota gira, la corrente scatta tra due livelli. Funziona anche a passo d'uomo, ma dentro ha dell'elettronica: l'ohmmetro non dice nulla e può fare danni.",
+   "sicurezza": "Auto sui cavalletti, mai solo sul cric. Dopo il lavoro si prova l'auto piano, in un posto vuoto: con la spia accesa l'antibloccaggio non c'è.",
+   "guasti": [
+    "abs_ant",
+    "abs_post"
+   ],
+   "passi": [
+    {
+     "titolo": "Chi alimenta l'ABS",
+     "testo": "Il fusibile è uno dei grandi.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "grandi",
+      "comandi": {
+       "chiave": 1
+      }
+     },
+     "segui": [
+      [
+       "F04",
+       "F04, sul cofano motore."
+      ],
+      [
+       "M50",
+       "La centralina ABS: alimenta lei i quattro sensori."
+      ]
+     ],
+     "colori": true
+    },
+    {
+     "titolo": "Alimentazione",
+     "testo": "Filo a4.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "grandi",
+      "comandi": {
+       "chiave": 1
+      },
+      "manopola": "V",
+      "rosso": "a4",
+      "nero": "31"
+     },
+     "atteso": [
+      12.2,
+      12.8
+     ],
+     "dopo": "C'è. Se mancasse, i sensori sarebbero muti tutti e quattro."
+    },
+    {
+     "titolo": "L'onda di una ruota",
+     "testo": "Quadro acceso, ruota sollevata, girata a mano. Davanti a destra.",
+     "vuole": {
+      "pagina": "Oscilloscopio",
+      "motore": "mar",
+      "ch1": "abs_ad"
+     },
+     "atteso": [
+      1.3,
+      1.7
+     ],
+     "dopo": "Onda quadra regolare. I volt sono stimati: conta che sia pulita e uguale sulle quattro ruote."
+    },
+    {
+     "titolo": "Spia accesa da ieri",
+     "testo": "Due sonde: destra e sinistra davanti.",
+     "vuole": {
+      "pagina": "Oscilloscopio",
+      "motore": "mar",
+      "ch1": "abs_ad",
+      "ch2": "abs_as"
+     },
+     "atteso": [
+      1.3,
+      1.7
+     ],
+     "dopo": "A sinistra regolare. A destra ogni tanto manca uno scatto: limatura sulla punta.",
+     "auto": "abs_ant"
+    },
+    {
+     "titolo": "Spia solo sulle buche",
+     "testo": "Altra auto, dietro a sinistra. Guarda qualche secondo.",
+     "vuole": {
+      "pagina": "Oscilloscopio",
+      "motore": "mar",
+      "ch1": "abs_ps",
+      "ch2": "abs_pd"
+     },
+     "atteso": [
+      1.3,
+      1.7
+     ],
+     "dopo": "Il segnale sparisce del tutto, a tratti: è il cavo spezzato. Muovilo con la mano mentre guardi lo schermo.",
+     "auto": "abs_post"
+    },
+    {
+     "titolo": "Scatto mancante o segnale sparito?",
+     "domanda": "Manca uno scatto ogni tanto, sempre uguale, il resto è perfetto.",
+     "risposte": [
+      "Sporco sulla punta o sulla corona: pulisco",
+      "Cavo spezzato: lo cambio",
+      "Centralina ABS guasta"
+     ],
+     "giusta": 0,
+     "dopo": "Sempre nello stesso punto del giro = meccanico. A caso, con le vibrazioni = cavo o spina."
+    }
+   ]
+  },
+  {
+   "id": "rete",
+   "titolo": "La rete tra le centraline",
+   "breve": "Due fili a specchio: se tacciono, il motore non parte.",
+   "capire": "Motore, body computer e quadro si parlano su due fili, la rete B-CAN. A riposo uno sta a 0 volt e l'altro a 5. Chi parla li avvicina: 3,6 e 1,4. Ci passa anche il permesso della chiave: senza rete, il motore gira e non parte. Le resistenze da 60 ohm che trovi spiegate ovunque valgono per la rete VELOCE, non per questa.",
+   "sicurezza": "Fili sottili e intrecciati: non bucarli mai con lo spillo. I due fili non vanno separati né allungati.",
+   "guasti": [
+    "rete_can",
+    "centralina_muta"
+   ],
+   "passi": [
+    {
+     "titolo": "Dove si misura",
+     "testo": "Spina B della centralina motore.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "can_h"
+     },
+     "segui": [
+      [
+       "B6",
+       "Il filo A, piedino B6. Il suo gemello, il filo B, è al piedino B32."
+      ]
+     ],
+     "colori": false
+    },
+    {
+     "titolo": "Il filo A col multimetro",
+     "testo": "Quadro acceso.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "can_h",
+      "manopola": "V",
+      "motore": "mar",
+      "rosso": "B6",
+      "nero": "batteria"
+     },
+     "atteso": [
+      0.1,
+      1.0
+     ],
+     "dopo": "Pochi decimi: riposa a zero e sale solo quando qualcuno parla."
+    },
+    {
+     "titolo": "Il filo B",
+     "testo": "Cambia filo.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "can_l",
+      "manopola": "V",
+      "motore": "mar",
+      "rosso": "B32",
+      "nero": "batteria"
+     },
+     "atteso": [
+      4.0,
+      4.9
+     ],
+     "dopo": "Poco meno di 5. I due numeri si muovono appena: la rete è viva."
+    },
+    {
+     "titolo": "I messaggi",
+     "testo": "Oscilloscopio, due sonde.",
+     "vuole": {
+      "pagina": "Oscilloscopio",
+      "motore": "mar",
+      "ch1": "can_h",
+      "ch2": "can_l"
+     },
+     "atteso": [
+      3.4,
+      3.8
+     ],
+     "dopo": "Pacchetti a specchio: quando uno sale, l'altro scende. Fronti netti."
+    },
+    {
+     "titolo": "Uno per uno",
+     "testo": "Stringi il tempo: compaiono i singoli bit.",
+     "vuole": {
+      "pagina": "Oscilloscopio",
+      "motore": "mar",
+      "ch1": "can_h",
+      "ch2": "can_l",
+      "tempo": 0.1
+     },
+     "atteso": [
+      3.4,
+      3.8
+     ],
+     "dopo": "Ogni gradino è un bit, da 20 microsecondi. Non serve leggerli: serve vedere che sono puliti."
+    },
+    {
+     "titolo": "Gira e non parte, spia chiave accesa",
+     "testo": "Filo A.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "can_h",
+      "manopola": "V",
+      "motore": "mar",
+      "rosso": "B6",
+      "nero": "batteria"
+     },
+     "atteso": [
+      -0.05,
+      0.05
+     ],
+     "dopo": "Zero fermo.",
+     "auto": "rete_can"
+    },
+    {
+     "titolo": "Filo B",
+     "testo": "L'altro.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "sensore": "can_l",
+      "manopola": "V",
+      "motore": "mar",
+      "rosso": "B32",
+      "nero": "batteria"
+     },
+     "atteso": [
+      4.9,
+      5.1
+     ],
+     "dopo": "Cinque volt fermi. I fili sono sani di tensione, ma nessuno parla."
+    },
+    {
+     "titolo": "Silenzio",
+     "testo": "Oscilloscopio.",
+     "vuole": {
+      "pagina": "Oscilloscopio",
+      "motore": "mar",
+      "ch1": "can_h",
+      "ch2": "can_l"
+     },
+     "atteso": [
+      -0.1,
+      0.2
+     ],
+     "dopo": "Due righe piatte."
+    },
+    {
+     "titolo": "Quale prova viene prima di tutte?",
+     "domanda": "Rete muta: hai già guardato i due fili.",
+     "risposte": [
+      "Le alimentazioni delle centraline: una spenta non parla",
+      "Cambio il body computer",
+      "Metto una resistenza da 60 ohm"
+     ],
+     "giusta": 0,
+     "dopo": "Con le alimentazioni buone si passa ai due fili, spina per spina: tra B6 e B32 del motore e i piedini C4 e C3 del body computer ci deve essere continuità."
+    }
+   ]
+  },
+  {
+   "id": "finale",
+   "titolo": "La compressione con la pinza",
+   "breve": "Trovare un cilindro debole senza togliere una candela.",
+   "capire": "Quando un cilindro comprime, il motorino fatica e assorbe di più. Quattro cilindri, quattro gobbe. Quello che non comprime lascia un vuoto. Mettendo la seconda sonda sul sensore di fase sai anche QUALE cilindro è.",
+   "sicurezza": "In avviamento: folle, freno a mano, iniezione scollegata. Pinza attorno a UN cavo solo, tutto intero.",
+   "guasti": [
+    "valvola_bruciata",
+    "candela_crepata",
+    "iniettore_interrotto",
+    "bobina"
+   ],
+   "passi": [
+    {
+     "titolo": "Quattro gobbe uguali",
+     "testo": "Pinza sul cavo della batteria, motorino che gira.",
+     "vuole": {
+      "pagina": "Oscilloscopio",
+      "motore": "avvio",
+      "ch1": "avvio"
+     },
+     "atteso": [
+      180,
+      300
+     ],
+     "dopo": "Auto sana."
+    },
+    {
+     "titolo": "Con la fase accanto",
+     "testo": "Seconda sonda sul sensore di fase.",
+     "vuole": {
+      "pagina": "Oscilloscopio",
+      "motore": "avvio",
+      "ch1": "avvio",
+      "ch2": "fase"
+     },
+     "atteso": [
+      180,
+      300
+     ],
+     "dopo": "Gli scalini della fase dicono dove comincia il giro. Da lì l'ordine è 1-3-4-2."
+    },
+    {
+     "titolo": "Va a tre, candele e cavi nuovi",
+     "testo": "Con il grigio dell'auto sana.",
+     "vuole": {
+      "pagina": "Oscilloscopio",
+      "motore": "avvio",
+      "ch1": "avvio",
+      "ch2": "fase",
+      "buona": true
+     },
+     "atteso": [
+      180,
+      300
+     ],
+     "dopo": "Una gobba manca. Accensione e iniezione sono scagionate: quel cilindro non comprime.",
+     "auto": "valvola_bruciata"
+    },
+    {
+     "titolo": "Quale prova adesso?",
+     "domanda": "Sai che un cilindro non comprime. Vuoi sapere perché.",
+     "risposte": [
+      "Compressione col manometro, poi con un po' d'olio",
+      "Cambio la bobina",
+      "Cambio l'iniettore"
+     ],
+     "giusta": 0,
+     "dopo": "Se con l'olio risale sono le fasce, se non cambia è una valvola. Lo trovi in Prove."
+    },
+    {
+     "titolo": "Trema, ma qui?",
+     "testo": "Un'altra auto che va a tre.",
+     "vuole": {
+      "pagina": "Oscilloscopio",
+      "motore": "avvio",
+      "ch1": "avvio",
+      "buona": true
+     },
+     "atteso": [
+      180,
+      300
+     ],
+     "dopo": "Quattro gobbe uguali: il motore è sano. Il guasto è elettrico: iniettore o accensione.",
+     "auto": "iniettore_interrotto"
+    },
+    {
+     "titolo": "Riassunto",
+     "domanda": "Un motore va a tre. In che ordine guardi?",
+     "risposte": [
+      "Pinza, poi bobina, poi iniettore: dal gratis allo smontaggio",
+      "Smonto la testata",
+      "Cambio candele, bobina e iniettori insieme"
+     ],
+     "giusta": 0,
+     "dopo": "Tre sonde, cinque minuti, nessuna vite svitata. Adesso prova da solo."
+    }
+   ]
+  }
+ ]
+}

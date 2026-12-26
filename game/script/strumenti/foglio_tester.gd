@@ -4,6 +4,10 @@ extends SchemaElettrico
 
 signal cambiato
 
+const GROSSI := {"30": "30, positivo della batteria", "15": "15, positivo sotto chiave", "30P": "30P, positivo in abitacolo", "87": "87, uscita del relè T09", "31": "31, la scocca", "31M": "31M, il motore", "31E": "31E, massa delle centraline", "a1": "a1, polo più della batteria", "0": "0, polo meno della batteria", "50": "50, comando del motorino"}
+
+var mostra_dove: Array = []  ## Nodi e pezzi da toccare adesso: li segna il tutorial.
+
 
 func apparecchia(c: Circuito) -> Control:
 	circuito = c
@@ -19,6 +23,32 @@ func apparecchia(c: Circuito) -> Control:
 		_impagina()
 		foglio.queue_redraw())
 	return foglio
+
+
+func _disegna() -> void:
+	super()
+	for x: String in mostra_dove:
+		if _nodi.has(x):
+			var n: Array = _nodi[x]
+			var q := Rect2(n[1] - 9.0, n[0] - 9.0, n[2] - n[1] + 18.0, 18.0)
+			foglio.draw_rect(q, Color("ffb340", 0.16))
+			foglio.draw_rect(q, Color("ffb340"), false, 2.0)
+		for s: Array in _simboli:
+			if s[0] == x:
+				foglio.draw_rect((s[1] as Rect2).grow(6.0), Color("ffb340"), false, 2.5)
+
+
+## Un nodo detto a parole: "tra F22 e N40", o il suo nome se e' uno dei fili grossi.
+static func nome_nodo(n: String) -> String:
+	if GROSSI.has(n):
+		return GROSSI[n]
+	for t: Dictionary in Circuito.dati().tavole:
+		for r: String in t.rami:
+			var p := r.split(" ")
+			var i := p.find(n)
+			if i > 0 and i < p.size() - 1:
+				return "%s, tra %s e %s" % [n, p[i - 1], p[i + 1]]
+	return n
 
 
 func mostra_tavola(i: int) -> void:

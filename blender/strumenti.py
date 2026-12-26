@@ -30,8 +30,8 @@ def liscia(punti, n=8, chiuso=False):
     return [tuple(x) for x in out]
 
 
-def tubo(punti, raggi, seg=24, schiaccia=1.0, lobi=0, fondo=0.0):
-    """Solido lungo una curva, col raggio che cambia: manici e impugnature. schiaccia = z/larghezza; lobi e fondo = scanalature."""
+def tubo(punti, raggi, seg=24, schiaccia=1.0, lobi=0, fondo=0.0, normale=None):
+    """Solido lungo una curva, col raggio che cambia: manici e impugnature. schiaccia = z/larghezza; lobi e fondo = scanalature. normale = per le curve piane che girano su se stesse (ganci): senza, la pelle si torce."""
     p = [Vector(x) for x in punti]
     n = len(p)
     r = [raggi[min(int(i * (len(raggi) - 1) / (n - 1)), len(raggi) - 2)] * (1 - (i * (len(raggi) - 1) / (n - 1)) % 1) + raggi[min(int(i * (len(raggi) - 1) / (n - 1)) + 1, len(raggi) - 1)] * ((i * (len(raggi) - 1) / (n - 1)) % 1) for i in range(n - 1)] + [raggi[-1]]
@@ -39,7 +39,7 @@ def tubo(punti, raggi, seg=24, schiaccia=1.0, lobi=0, fondo=0.0):
     giri = []
     for i in range(n):
         t = (p[min(i + 1, n - 1)] - p[max(i - 1, 0)]).normalized()
-        su = Vector((0, 0, 1)) if abs(t.z) < 0.9 else Vector((1, 0, 0))
+        su = Vector(normale) if normale else Vector((0, 0, 1)) if abs(t.z) < 0.9 else Vector((1, 0, 0))
         u = su.cross(t).normalized()
         w = t.cross(u)
         giri.append([bm.verts.new((p[i] + (u * math.cos(a) + w * math.sin(a) * schiaccia) * r[i] * (1 - fondo * (0.5 - 0.5 * math.cos(lobi * a)) if lobi else 1)) * MM) for a in (2 * math.pi * k / seg for k in range(seg))])

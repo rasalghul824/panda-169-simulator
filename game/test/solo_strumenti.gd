@@ -23,7 +23,7 @@ func _esegui() -> void:
 func _dati() -> void:
 	var d := Segnali.dati()
 	var ids: Array = d.punti.map(func(p: Dictionary) -> String: return p.id)
-	verifica(ids.size() == 27 and ids.all(func(i: String) -> bool: return ids.count(i) == 1), "strumenti: 27 punti, nessun doppione")
+	verifica(ids.size() == 28 and ids.all(func(i: String) -> bool: return ids.count(i) == 1), "strumenti: 28 punti, nessun doppione")
 	verifica(d.punti.all(func(p: Dictionary) -> bool: return p.dove.length() > 8 and p.cerca.length() > 15 and p.buono.length() > 10 and p.stato.length() > 5 and p.vdiv in Oscilloscopio.VOLT and p.tdiv in Oscilloscopio.TEMPI), "strumenti: ogni punto dice dove, che cosa guardare, quanto e' buono e da dove viene il numero")
 	verifica(Paziente.dati().codici.keys().all(func(k: String) -> bool: return d.codici.has(k)), "strumenti: ogni codice dice da dove cominciare")
 	var g: Node = load("res://modelli/attrezzi.glb").instantiate()
@@ -64,7 +64,7 @@ func _segnali() -> void:
 		["sensore_fase", "minimo", "fase", 0.0, 0.1], ["", "minimo", "fase", 4.5, 5.0], ["cinghia_rotta", "avvio", "fase", 0.0, 0.5],
 		["detonazione", "minimo", "detonazione", 0.0, 2.0], ["", "minimo", "detonazione", 25.0, 60.0],
 		["diodo_alternatore", "minimo", "ondulazione", 0.05, 0.4], ["batteria_scarica", "avvio", "avvio", 0.0, 400.0],
-		["rete_can", "mar", "can_h", 2.4, 2.7], ["", "mar", "can_h", 3.4, 3.6], ["", "fermo", "can_h", 0.0, 0.2]]:
+		["rete_can", "mar", "can_h", 0.0, 0.1], ["", "mar", "can_h", 3.4, 3.7], ["", "fermo", "can_h", 0.0, 0.2]]:
 		var e := _onda(q[0], q[1], q[2], 0.0, 200.0, 0.01 if q[2] in ["bobina14", "bobina23", "can_h"] else 0.04)
 		verifica(e[1] >= q[3] - 0.06 and e[1] <= q[4], "segnali: %s, %s in %s arriva a %.2f" % [q[0] if q[0] else "auto sana", q[2], q[1], e[1]])
 	var diodo := _onda("diodo_alternatore", "minimo", "ondulazione", 0.0, 50.0, 0.02)
@@ -160,7 +160,7 @@ func _oscilloscopio() -> void:
 		var x := Oscilloscopio._estremi(o.tracce[0])
 		var dentro: bool = o._y(0, x[1], 800.0) > -2.5 and o._y(0, x[0], 800.0) < 802.5
 		verifica(o.tracce[0].size() == Oscilloscopio.COLONNE and is_finite(x[0]) and (dentro or x[1] / Oscilloscopio.VOLT[-1] > 7.0) and o.letture[0] != "", "oscilloscopio: %s, %s" % [p.id, o.letture[0]])
-	verifica(_d.minuti == prima + 27 * 4, "oscilloscopio: ogni sonda spostata costa, %d minuti" % (_d.minuti - prima))
+	verifica(_d.minuti == prima + 28 * 4, "oscilloscopio: ogni sonda spostata costa, %d minuti" % (_d.minuti - prima))
 	o.collega(0, "bobina14")
 	o.collega(1, "bobina23")
 	o.accendi("minimo")

@@ -9688,17 +9688,17 @@
  "attrezzo_avvitatore": {
   "file": "attrezzo_avvitatore",
   "min_mm": [
-   -39.622,
-   -19.957,
-   -39.622
+   -42.194,
+   -20.529,
+   -42.194
   ],
   "lati_mm": [
-   234.78,
-   219.73,
-   90.3
+   261.6,
+   238.71,
+   98.1
   ],
-  "passo_mm": 3.01,
-  "raggio_mm": 3.01
+  "passo_mm": 3.27,
+  "raggio_mm": 3.27
  },
  "attrezzo_brugola_38_4": {
   "file": "attrezzo_brugola_38_4",
@@ -10498,17 +10498,17 @@
  "attrezzo_cacciaspine": {
   "file": "attrezzo_cacciaspine",
   "min_mm": [
-   -2.112,
-   -1.3082,
-   -44.112
+   -2.684,
+   -2.484,
+   -77.212
   ],
   "lati_mm": [
-   144.96,
-   15.36,
-   54.72
+   150.06,
+   19.52,
+   87.84
   ],
-  "passo_mm": 0.96,
-  "raggio_mm": 0.96
+  "passo_mm": 1.22,
+  "raggio_mm": 1.22
  },
  "attrezzo_cacciavite_croce": {
   "file": "attrezzo_cacciavite_croce",
@@ -10633,17 +10633,17 @@
  "attrezzo_cavalletti": {
   "file": "attrezzo_cavalletti",
   "min_mm": [
-   -138.0085,
-   -19.6134,
-   -328.0085
+   -154.836,
+   -31.4015,
+   -344.836
   ],
   "lati_mm": [
-   276.3,
-   460.5,
-   709.17
+   321.78,
+   508.62,
+   799.26
   ],
-  "passo_mm": 9.21,
-  "raggio_mm": 9.21
+  "passo_mm": 10.38,
+  "raggio_mm": 10.38
  },
  "attrezzo_centradisco": {
   "file": "attrezzo_centradisco",
@@ -10903,17 +10903,17 @@
  "attrezzo_chiave_ghiera": {
   "file": "attrezzo_chiave_ghiera",
   "min_mm": [
-   -48.576,
-   1.424,
-   -74.9298
+   -58.6422,
+   -6.094,
+   -86.4601
   ],
   "lati_mm": [
-   135.2,
-   60.32,
-   162.24
+   155.12,
+   80.33,
+   182.82
   ],
-  "passo_mm": 2.08,
-  "raggio_mm": 2.08
+  "passo_mm": 2.77,
+  "raggio_mm": 2.77
  },
  "attrezzo_chiave_raccordi": {
   "file": "attrezzo_chiave_raccordi",
@@ -10933,62 +10933,62 @@
  "attrezzo_compressore_molle": {
   "file": "attrezzo_compressore_molle",
   "min_mm": [
-   -6.446,
-   -6.446,
-   -91.446
+   -5.678,
+   -0.678,
+   -104.5873
   ],
   "lati_mm": [
-   357.46,
-   61.53,
-   187.52
+   366.45,
+   87.25,
+   209.4
   ],
-  "passo_mm": 2.93,
-  "raggio_mm": 2.93
+  "passo_mm": 3.49,
+  "raggio_mm": 3.49
  },
  "attrezzo_compressore_valvole": {
   "file": "attrezzo_compressore_valvole",
   "min_mm": [
-   -14.192,
-   -9.192,
-   -134.192
+   -50.0808,
+   -8.358,
+   -156.6727
   ],
   "lati_mm": [
-   311.52,
-   37.76,
-   188.8
+   349.69,
+   49.13,
+   231.2
   ],
-  "passo_mm": 2.36,
-  "raggio_mm": 2.36
+  "passo_mm": 2.89,
+  "raggio_mm": 2.89
  },
  "attrezzo_cric": {
   "file": "attrezzo_cric",
   "min_mm": [
-   -271.538,
-   -21.538,
-   -120.538
+   -355.872,
+   -25.872,
+   -131.872
   ],
   "lati_mm": [
-   832.15,
-   753.83,
-   244.75
+   1023.12,
+   882.0,
+   294.0
   ],
-  "passo_mm": 9.79,
-  "raggio_mm": 9.79
+  "passo_mm": 11.76,
+  "raggio_mm": 11.76
  },
  "attrezzo_cric_cambio": {
   "file": "attrezzo_cric_cambio",
   "min_mm": [
-   -304.33,
-   -44.33,
-   -304.33
+   -246.7098,
+   -35.992,
+   -246.7098
   ],
   "lati_mm": [
-   624.65,
-   806.0,
-   705.25
+   523.52,
+   850.72,
+   523.52
   ],
-  "passo_mm": 20.15,
-  "raggio_mm": 20.15
+  "passo_mm": 16.36,
+  "raggio_mm": 16.36
  },
  "attrezzo_cricchetto_12": {
   "file": "attrezzo_cricchetto_12",
@@ -11038,17 +11038,17 @@
  "attrezzo_dime": {
   "file": "attrezzo_dime",
   "min_mm": [
-   -3.212,
-   -7.212,
-   -55.212
+   -10.092,
+   -4.092,
+   -77.092
   ],
   "lati_mm": [
-   157.68,
-   30.66,
-   93.44
+   167.4,
+   31.62,
+   195.3
   ],
-  "passo_mm": 1.46,
-  "raggio_mm": 1.46
+  "passo_mm": 1.86,
+  "raggio_mm": 1.86
  },
  "attrezzo_dinamo_100": {
   "file": "attrezzo_dinamo_100",
@@ -11128,32 +11128,32 @@
  "attrezzo_estrattore": {
   "file": "attrezzo_estrattore",
   "min_mm": [
-   -78.1382,
-   -19.9301,
-   -58.9535
+   -86.668,
+   1.6025,
+   -49.1536
   ],
   "lati_mm": [
-   209.38,
-   108.3,
-   126.35
+   236.4,
+   122.14,
+   126.08
   ],
-  "passo_mm": 3.61,
-  "raggio_mm": 3.61
+  "passo_mm": 3.94,
+  "raggio_mm": 3.94
  },
  "attrezzo_estrattore_testine": {
   "file": "attrezzo_estrattore_testine",
   "min_mm": [
-   -42.662,
-   -3.662,
-   -27.662
+   -66.576,
+   1.424,
+   -29.576
   ],
   "lati_mm": [
-   152.46,
-   27.83,
-   58.08
+   156.0,
+   112.32,
+   62.4
   ],
-  "passo_mm": 1.21,
-  "raggio_mm": 1.21
+  "passo_mm": 2.08,
+  "raggio_mm": 2.08
  },
  "attrezzo_estrattore_viti": {
   "file": "attrezzo_estrattore_viti",
@@ -11218,17 +11218,17 @@
  "attrezzo_gru": {
   "file": "attrezzo_gru",
   "min_mm": [
-   -658.188,
-   -56.188,
-   -386.188
+   -666.7107,
+   -61.182,
+   -420.6682
   ],
   "lati_mm": [
-   1328.08,
-   1736.72,
-   893.9
+   1446.12,
+   1724.22,
+   973.35
   ],
-  "passo_mm": 25.54,
-  "raggio_mm": 25.54
+  "passo_mm": 27.81,
+  "raggio_mm": 27.81
  },
  "attrezzo_imbuto": {
   "file": "attrezzo_imbuto",
@@ -11923,17 +11923,17 @@
  "attrezzo_vaschetta": {
   "file": "attrezzo_vaschetta",
   "min_mm": [
-   -219.77,
-   -11.77,
-   -219.77
+   -235.53,
+   -13.53,
+   -266.53
   ],
   "lati_mm": [
-   444.05,
-   128.4,
-   454.75
+   504.3,
+   141.45,
+   553.5
   ],
-  "passo_mm": 5.35,
-  "raggio_mm": 5.35
+  "passo_mm": 6.15,
+  "raggio_mm": 6.15
  },
  "attrezzo_ventosa": {
   "file": "attrezzo_ventosa",

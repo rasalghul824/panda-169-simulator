@@ -17,6 +17,10 @@ var avviso := ""
 var foglio := FoglioTester.new()
 var apparecchio := Apparecchio.new("multimetro")
 var segnali := Segnali.new()
+var spina := SchemaSensore.new()  ## La spina del sensore, disegnata.
+var filo_rosso := -1         ## Fili della spina coi puntali; valgono da quando si tocca il primo.
+var filo_nero := -2
+var messi := false
 var _stato := "mar"
 var _minimo := INF
 var _massimo := -INF
@@ -62,6 +66,7 @@ func _init(di: DiagnosiAuto) -> void:
 	destra.add_child(DiagnosiAuto._bottone("Segna sul quaderno", segna, 44))
 	add_child(foglio)  # porta solo i conti: il disegno sta nel riquadro
 	foglio.cambiato.connect(leggi)
+	spina.toccato.connect(func(i: int) -> void: tocca_filo(i, foglio._tocca_nero))
 
 
 ## Un'altra auto sul ponte.
@@ -91,8 +96,32 @@ func mostra_tavola(i: int) -> void:
 	leggi()
 
 
+## I due fili su cui stanno i puntali. Finche' non li si sposta: segnale e batteria per i volt, i due capi del pezzo per gli ohm.
+func puntali() -> Array:
+	if messi:
+		return [filo_rosso, filo_nero]
+	var f: Array = Segnali.punto(sensore).get("fili", [])
+	var compiti := f.map(func(x: Array) -> String: return x[3])
+	if f.is_empty():
+		return [-1, -2]
+	if not modo in ["ohm", "bip"]:
+		return [compiti.find("segnale"), -2]
+	if "scalda" in compiti:
+		return [compiti.find("dodici"), compiti.find("scalda")]
+	return [0, f.size() - 1]
+
+
+func tocca_filo(i: int, col_nero := false) -> void:
+	var p := puntali()
+	messi = true
+	filo_rosso = p[0] if col_nero else i
+	filo_nero = i if col_nero else p[1]
+	leggi()
+
+
 func scegli_sensore(id: String) -> void:
 	sensore = id
+	messi = false
 	_scelte()
 	leggi()
 
@@ -133,14 +162,17 @@ func _scelte() -> void:
 	spine.item_selected.connect(func(i: int) -> void: scegli_sensore(punti[i].id))
 	_su.add_child(spine)
 	if _pagina_sensori:
+		if spina.get_parent():
+			spina.get_parent().remove_child(spina)
 		_dentro.remove_child(_pagina_sensori)
 		_pagina_sensori.queue_free()
 		_pagina_sensori = null
 	foglio.foglio.visible = sensore == ""
-	if sensore == "":
+	if sensore == "" or Segnali.punto(sensore).has("fili"):
 		_nera = _pulsante(_su, "Puntale: nero" if foglio._tocca_nero else "Puntale: rosso", func() -> void:
 			foglio._tocca_nero = not foglio._tocca_nero
 			_nera.text = "Puntale: nero" if foglio._tocca_nero else "Puntale: rosso")
+	if sensore == "":
 		for c: Dictionary in foglio.comandi():
 			var v := int(circuito.comandi[c.id])
 			_pulsante(_sotto, "%s: %s" % [c.nome, c.valori[v]], func() -> void:
@@ -173,6 +205,8 @@ func _foglio_sensore() -> void:
 	_pagina_sensori.add_child(v)
 	_dentro.add_child(_pagina_sensori)
 	v.add_child(DiagnosiAuto._testo(d.nome, 23))
+	if d.has("fili"):
+		v.add_child(spina)
 	for x: Array in [["Dove si mettono i puntali", d.dove], ["Da dove vengono i numeri", d.stato]]:
 		v.add_child(DiagnosiAuto._testo(x[0], 14, DiagnosiAuto.TENUE))
 		v.add_child(DiagnosiAuto._testo(x[1], 17))
@@ -213,6 +247,9 @@ func _tasto(t: String) -> void:
 # --- la misura ------------------------------------------------------------------------------------------------------
 
 func leggi() -> void:
+	if sensore:
+		var p := puntali()
+		spina.mostra(sensore, p[0], p[1])
 	if modo == "OFF":
 		valore = NAN
 		avviso = "Gira la manopola. V⎓ per batteria e fusibili, Ω per fili e bobine staccati, V~ e Hz per i segnali che ballano."
@@ -237,10 +274,17 @@ func leggi() -> void:
 
 func _dove() -> String:
 	if sensore != "":
-		return "%s, %s" % [Segnali.punto(sensore).nome, {"mar": "quadro acceso", "avvio": "in avviamento", "minimo": "al minimo", "alto": "a 3000 giri"}[_stato] if not modo in ["ohm", "bip"] else "spina staccata"]
+		return "%s%s, %s" % [Segnali.punto(sensore).nome, _tra(), {"mar": "quadro acceso", "avvio": "in avviamento", "minimo": "al minimo", "alto": "a 3000 giri"}[_stato] if not modo in ["ohm", "bip"] else "spina staccata"]
 	if modo == "A":
 		return circuito.e[foglio.scelto].nome if foglio.scelto else ""
 	return "Tra %s e %s" % [foglio.rosso, foglio.nero]
+
+
+## ", tra A69 e A54": solo se i puntali li ha messi chi gioca.
+func _tra() -> String:
+	if not messi:
+		return ""
+	return ", tra %s e %s" % puntali().map(func(i: int) -> String: return "batteria −" if i == -2 else SchemaSensore.capo(Segnali.punto(sensore).fili[i]))
 
 
 func _da_circuito() -> void:
@@ -275,9 +319,10 @@ func _airbag(n: String) -> bool:
 
 func _da_sensore() -> void:
 	if modo in ["ohm", "bip"]:
-		var o := segnali.prepara(diagnosi.paziente, "fermo").ohm(sensore)
+		segnali.prepara(diagnosi.paziente, "fermo")
+		var o := segnali.ohm_tra(sensore, puntali()[0], puntali()[1]) if messi else segnali.ohm(sensore)
 		if o < 0.0:
-			avviso = "Questo non si misura in ohm: dentro ha dell'elettronica. Volt o oscilloscopio."
+			avviso = "Due avvolgimenti: gli ohm di fabbrica non li abbiamo trovati. Guardalo con l'oscilloscopio." if sensore == "minimo" else "Questo non si misura in ohm: dentro ha dell'elettronica. Volt o oscilloscopio."
 			return
 		valore = o
 		return
@@ -285,7 +330,7 @@ func _da_sensore() -> void:
 	if _stato in ["minimo", "alto"] and not segnali.acceso:
 		avviso = "Il motore non parte. Prova con «Motorino»."
 		return
-	var x := segnali.misura(sensore)
+	var x := segnali.misura(sensore, 0.0, puntali()[0], puntali()[1])
 	valore = {"V": x[0], "V~": x[1], "Hz": x[2]}[modo]
 
 

@@ -247,16 +247,19 @@ static func _stelle(n: int) -> String:
 ## Elenco delle lezioni: a sinistra il tipo di lavoro, a destra le procedure.
 func impara() -> void:
 	gioco.scuola.spegni()
+	gioco.elettrica.spegni()
 	gioco.modo = "menu"
 	_apri("impara", "Impara", inizio)
 	var tutte: Array = Scuola.dati().corsi
 	_stato.visible = true
-	_stato.text = "Finite %d su %d" % [tutte.filter(func(c: Dictionary) -> bool: return gioco.scuola.fatto(c.id, "") > 0).size(), tutte.size()]
-	if not _gruppo in Scuola.dati().gruppi:
+	var schemi: Array = ScuolaElettrica.dati().lezioni
+	_stato.text = "Finite %d su %d" % [tutte.filter(func(c: Dictionary) -> bool: return gioco.scuola.fatto(c.id, "") > 0).size() + schemi.filter(func(c: Dictionary) -> bool: return gioco.elettrica.fatto(c.id) > 0).size(), tutte.size() + schemi.size()]
+	var gruppi: Array = Scuola.dati().gruppi + [ScuolaElettrica.GRUPPO]
+	if not _gruppo in gruppi:
 		_gruppo = Scuola.dati().gruppi[0]
 	var due := _due_colonne()
 	due[0].size_flags_stretch_ratio = 0.42
-	for g: String in Scuola.dati().gruppi:
+	for g: String in gruppi:
 		due[0].add_child(_bottone(g, func() -> void:
 			_gruppo = g
 			impara(), g == _gruppo))
@@ -265,6 +268,55 @@ func impara() -> void:
 		var b := _bottone("%s\n%s, %s%s" % [c.titolo, _stelle(c.livello), c.tempo, ["", ". Fatta in 1 modo su 3", ". Fatta in 2 modi su 3", ". Finita in tutti e 3 i modi"][fatte]], corso.bind(c.id))
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		due[1].add_child(b)
+
+
+	if _gruppo == ScuolaElettrica.GRUPPO:
+		due[1].add_child(_testo("Un componente alla volta: lo schema dice dove misurare, multimetro e oscilloscopio dicono che cosa succede. Vai in ordine.", 20, TENUE))
+		for i in schemi.size():
+			var c: Dictionary = schemi[i]
+			var b := _bottone("%d. %s\n%s%s" % [i + 1, c.titolo, c.breve, ["", ". Fatta", ". Fatta, anche da solo"][gioco.elettrica.fatto(c.id)]], corso_elettrico.bind(c.id))
+			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			due[1].add_child(b)
+
+
+func corso_elettrico(id: String) -> void:
+	gioco.elettrica.spegni()
+	var c := ScuolaElettrica.corso(id)
+	_gruppo = ScuolaElettrica.GRUPPO
+	_apri("corso_elettrico", c.titolo, impara)
+	var due := _due_colonne()
+	due[0].add_child(_testo(c.breve, CORPO, TENUE))
+	var come := _riquadro(due[0])
+	come.add_child(_testo("Come funziona", CORPO, TENUE))
+	come.add_child(_testo(c.capire, 20))
+	var auto := _riquadro(due[0], ROSSO)
+	auto.add_child(_testo("Sull'auto vera", CORPO, ROSSO))
+	auto.add_child(_testo(c.sicurezza, 20))
+	var r := _riquadro(due[1])
+	r.add_child(_testo("I %d passi" % c.passi.size(), CORPO, TENUE))
+	for i in c.passi.size():
+		r.add_child(_testo("%d. %s" % [i + 1, c.passi[i].titolo], 20))
+	var qui := gioco.elettrica.segnalibro(id)
+	if qui:
+		_piede.add_child(_bottone("Riprendi dal passo %d" % (qui + 1), _con_attesa(gioco.elettrica.avvia.bind(id, false, qui)), true))
+	_piede.add_child(_bottone("Lezione guidata" + ("  (fatta)" if gioco.elettrica.fatto(id, "guidata") else ""), _con_attesa(gioco.elettrica.avvia.bind(id)), not qui))
+	_piede.add_child(_bottone("Ora da solo" + ("  (fatto)" if gioco.elettrica.fatto(id, "solo") else ""), _con_attesa(gioco.elettrica.avvia.bind(id, true))))
+
+
+func fine_elettrica(id: String, solo: bool, testo: String) -> void:
+	var tutte: Array = ScuolaElettrica.dati().lezioni
+	var i := tutte.find_custom(func(c: Dictionary) -> bool: return c.id == id)
+	_apri("fine_elettrica", "Guasto trovato" if solo else "Lezione finita", corso_elettrico.bind(id))
+	var r := _riquadro(_corpo, VERDE)
+	r.add_child(_testo(tutte[i].titolo, 26))
+	r.add_child(_testo(testo))
+	var s := _riquadro(_corpo, ROSSO)
+	s.add_child(_testo("Sull'auto vera", CORPO, ROSSO))
+	s.add_child(_testo(tutte[i].sicurezza))
+	_piede.add_child(_bottone("Altre lezioni", impara))
+	if i < tutte.size() - 1:
+		_piede.add_child(_bottone("Prossima: %s" % tutte[i + 1].titolo, corso_elettrico.bind(tutte[i + 1].id), solo))
+	_piede.add_child(_bottone("Un altro guasto" if solo else "Ora da solo", _con_attesa(gioco.elettrica.avvia.bind(id, true)), not solo))
 
 
 ## La copertina di una lezione: quando serve, che cosa serve, i pericoli e l'elenco dei passi.

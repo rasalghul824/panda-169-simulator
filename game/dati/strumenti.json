@@ -1,9 +1,62 @@
 {
  "nota": "Strumenti elettronici della Diagnosi: punti da misurare e misure degli apparecchi. Segnali in game/script/strumenti/segnali.gd. Guida: docs/STRUMENTI.md.",
  "fonti": {
+  "schema_iniezione": "https://4cardata.info/elearn/169/2/2009000/2000901/2001393/169002432",
+  "rete_lenta": "https://hms-networks.com/support/tech-support/kb-articles/6845669524498-What-is-the-difference-between-High-Speed-CAN-and-Low-Speed-CAN-",
   "iniezione": "http://4cardata.info/elearn/169/2/2009000/2000901/2001390/2753459",
   "abs_attivo": "https://www.auto-doc.it/febi-bilstein/14360011"
  },
+ "colori": {
+  "R": [
+   "rosso",
+   "c8322b"
+  ],
+  "B": [
+   "bianco",
+   "e6e6e2"
+  ],
+  "N": [
+   "nero",
+   "2b2d30"
+  ],
+  "Z": [
+   "viola",
+   "7d4aa8"
+  ],
+  "L": [
+   "blu",
+   "2456b8"
+  ],
+  "M": [
+   "marrone",
+   "7a4a26"
+  ],
+  "A": [
+   "azzurro",
+   "58a6d8"
+  ],
+  "H": [
+   "grigio",
+   "8a9096"
+  ],
+  "S": [
+   "rosa",
+   "e08aa4"
+  ],
+  "C": [
+   "arancio",
+   "e0762a"
+  ],
+  "G": [
+   "giallo",
+   "e0c02e"
+  ],
+  "V": [
+   "verde",
+   "2f9a4a"
+  ]
+ },
+ "nota_fili": "Fili: piedino del pezzo, colore Fiat (due lettere = colore e riga), piedino della centralina motore M10 (A o B = quale spina) o fusibile, compito. Dallo schema Fiat E5030, letto nel disegno. Ipotesi nostre: bobina A = cilindri 1-4 e B = 2-3, iniettori A-D = cilindri 1-4, piedino 4 di K43 = pressione. I piedini dei sensori ABS non sono rilevati.",
  "minuti": {
   "nota": "Stimati.",
   "oscilloscopio": 4,
@@ -276,7 +329,23 @@
    "stato": "Ruota da 60 denti meno 2, 1134-1386 ohm: manuale Fiat. Altezza stimata.",
    "ohm": 1260,
    "ac": true,
-   "soglia": 1.5
+   "soglia": 1.5,
+   "sigla": "K46",
+   "simbolo": "bobina",
+   "fili": [
+    [
+     "1",
+     "R",
+     "A53",
+     "segnale"
+    ],
+    [
+     "2",
+     "B",
+     "A67",
+     "ritorno"
+    ]
+   ]
   },
   {
    "id": "fase",
@@ -289,7 +358,29 @@
    "cerca": "Onda quadra: quattro riscontri sulla puleggia della camma, un ciclo intero ogni due giri di motore. Mettila insieme al sensore di giri: se la cinghia salta un dente, le due tracce si spostano tra loro.",
    "buono": "Quattro impulsi ogni due giri, sempre nello stesso posto rispetto al buco dei denti.",
    "stato": "Effetto Hall e quattro riscontri: manuale Fiat. Larghezza degli impulsi e 5 volt stimati.",
-   "soglia": 2.5
+   "soglia": 2.5,
+   "sigla": "K47",
+   "simbolo": "hall",
+   "fili": [
+    [
+     "3",
+     "B",
+     "A68",
+     "cinque"
+    ],
+    [
+     "2",
+     "VN",
+     "A69",
+     "segnale"
+    ],
+    [
+     "1",
+     "V",
+     "A54",
+     "massa"
+    ]
+   ]
   },
   {
    "id": "bobina14",
@@ -303,7 +394,23 @@
    "buono": "Picco sui 300 volt, scintilla di 1-1,5 ms. Le due bobine uguali.",
    "stato": "Primario 0,52-0,62 ohm e scintilla persa 1-4 e 2-3: manuale Fiat. Volt e tempi stimati.",
    "ohm": 0.57,
-   "soglia": 30
+   "soglia": 30,
+   "sigla": "A30 A",
+   "simbolo": "bobina",
+   "fili": [
+    [
+     "1",
+     "MR",
+     "F17",
+     "dodici"
+    ],
+    [
+     "2",
+     "MN",
+     "A59",
+     "segnale"
+    ]
+   ]
   },
   {
    "id": "bobina23",
@@ -317,7 +424,23 @@
    "buono": "Uguale alla 1-4.",
    "stato": "Come la 1-4.",
    "ohm": 0.57,
-   "soglia": 30
+   "soglia": 30,
+   "sigla": "A30 B",
+   "simbolo": "bobina",
+   "fili": [
+    [
+     "1",
+     "MR",
+     "F17",
+     "dodici"
+    ],
+    [
+     "2",
+     "NZ",
+     "A66",
+     "segnale"
+    ]
+   ]
   },
   {
    "id": "carica14",
@@ -345,7 +468,23 @@
    "stato": "Piezoelettrico, 532-588 ohm: manuale Fiat. Altezza stimata.",
    "ohm": 560,
    "ac": true,
-   "soglia": 15
+   "soglia": 15,
+   "sigla": "K50",
+   "simbolo": "piezo",
+   "fili": [
+    [
+     "1",
+     "Z",
+     "A56",
+     "segnale"
+    ],
+    [
+     "2",
+     "L",
+     "A70",
+     "ritorno"
+    ]
+   ]
   },
   {
    "id": "iniettore1",
@@ -360,7 +499,23 @@
    "stato": "Uno per volta, ordine 1-3-4-2, 13,8-15,2 ohm: manuale Fiat. Picco stimato.",
    "ohm": 14.5,
    "soglia": 7,
-   "discesa": true
+   "discesa": true,
+   "sigla": "N70 A",
+   "simbolo": "bobina",
+   "fili": [
+    [
+     "1",
+     "MR",
+     "F17",
+     "dodici"
+    ],
+    [
+     "2",
+     "NS",
+     "A71",
+     "segnale"
+    ]
+   ]
   },
   {
    "id": "iniettore2",
@@ -375,7 +530,23 @@
    "stato": "Uno per volta, ordine 1-3-4-2, 13,8-15,2 ohm: manuale Fiat. Picco stimato.",
    "ohm": 14.5,
    "soglia": 7,
-   "discesa": true
+   "discesa": true,
+   "sigla": "N70 B",
+   "simbolo": "bobina",
+   "fili": [
+    [
+     "1",
+     "MR",
+     "F17",
+     "dodici"
+    ],
+    [
+     "2",
+     "RV",
+     "A79",
+     "segnale"
+    ]
+   ]
   },
   {
    "id": "iniettore3",
@@ -390,7 +561,23 @@
    "stato": "Uno per volta, ordine 1-3-4-2, 13,8-15,2 ohm: manuale Fiat. Picco stimato.",
    "ohm": 14.5,
    "soglia": 7,
-   "discesa": true
+   "discesa": true,
+   "sigla": "N70 C",
+   "simbolo": "bobina",
+   "fili": [
+    [
+     "1",
+     "MR",
+     "F17",
+     "dodici"
+    ],
+    [
+     "2",
+     "MB",
+     "A78",
+     "segnale"
+    ]
+   ]
   },
   {
    "id": "iniettore4",
@@ -405,7 +592,23 @@
    "stato": "Uno per volta, ordine 1-3-4-2, 13,8-15,2 ohm: manuale Fiat. Picco stimato.",
    "ohm": 14.5,
    "soglia": 7,
-   "discesa": true
+   "discesa": true,
+   "sigla": "N70 D",
+   "simbolo": "bobina",
+   "fili": [
+    [
+     "1",
+     "MR",
+     "F17",
+     "dodici"
+    ],
+    [
+     "2",
+     "HR",
+     "A72",
+     "segnale"
+    ]
+   ]
   },
   {
    "id": "pompa",
@@ -431,7 +634,23 @@
    "cerca": "La centralina la apre a colpetti: più dura lo zero, più vapori passano.",
    "buono": "Onda quadra pulita tra zero e 14 volt, a motore caldo.",
    "stato": "Frequenza stimata.",
-   "soglia": 7
+   "soglia": 7,
+   "sigla": "L10",
+   "simbolo": "bobina",
+   "fili": [
+    [
+     "1",
+     "CN",
+     "F11",
+     "dodici"
+    ],
+    [
+     "2",
+     "GR",
+     "A52",
+     "segnale"
+    ]
+   ]
   },
   {
    "id": "sonda_monte",
@@ -444,7 +663,35 @@
    "cerca": "Salta tra 0,1 (magra) e 0,8 (ricca): è la centralina che toglie e aggiunge benzina. Guarda quanto sono ripidi i salti.",
    "buono": "Salti ripidi, circa uno al secondo al minimo, di più a 3000 giri.",
    "stato": "Valori usuali delle sonde allo zirconio.",
-   "soglia": 0.45
+   "soglia": 0.45,
+   "sigla": "K17",
+   "simbolo": "sonda",
+   "fili": [
+    [
+     "1",
+     "B",
+     "B20",
+     "segnale"
+    ],
+    [
+     "2",
+     "L",
+     "B9",
+     "ritorno"
+    ],
+    [
+     "4",
+     "MR",
+     "F11",
+     "dodici"
+    ],
+    [
+     "3",
+     "NZ",
+     "B1",
+     "scalda"
+    ]
+   ]
   },
   {
    "id": "sonda_valle",
@@ -457,7 +704,35 @@
    "cerca": "Deve essere pigra. Se copia quella a monte, il catalizzatore non lavora più.",
    "buono": "Quasi ferma verso 0,65 volt.",
    "stato": "Valori usuali.",
-   "soglia": 0.45
+   "soglia": 0.45,
+   "sigla": "K18",
+   "simbolo": "sonda",
+   "fili": [
+    [
+     "1",
+     "Z",
+     "B12",
+     "segnale"
+    ],
+    [
+     "2",
+     "A",
+     "B24",
+     "ritorno"
+    ],
+    [
+     "4",
+     "MR",
+     "F11",
+     "dodici"
+    ],
+    [
+     "3",
+     "BZ",
+     "B2",
+     "scalda"
+    ]
+   ]
   },
   {
    "id": "map",
@@ -470,7 +745,29 @@
    "cerca": "Una piccola gobba per ogni cilindro che aspira. Una diversa dalle altre: quel cilindro non aspira come gli altri.",
    "buono": "4,6 volt a motore fermo, 1,5-1,9 al minimo, gobbe uguali.",
    "stato": "Alimentato a 5 volt: manuale Fiat. Scala in volt stimata.",
-   "soglia": 1.6
+   "soglia": 1.6,
+   "sigla": "K43",
+   "simbolo": "pressione",
+   "fili": [
+    [
+     "3",
+     "RN",
+     "A68",
+     "cinque"
+    ],
+    [
+     "4",
+     "M",
+     "A75",
+     "segnale"
+    ],
+    [
+     "2",
+     "SN",
+     "A54",
+     "massa"
+    ]
+   ]
   },
   {
    "id": "farfalla",
@@ -484,7 +781,59 @@
    "buono": "Da 0,5 a 4,5 volt, senza buchi.",
    "stato": "5 volt e 1200 ohm: manuale Fiat. Estremi stimati.",
    "ohm": 1200,
-   "soglia": 2
+   "soglia": 2,
+   "sigla": "K56",
+   "simbolo": "potenziometro",
+   "fili": [
+    [
+     "2",
+     "V",
+     "A60",
+     "cinque"
+    ],
+    [
+     "3",
+     "VN",
+     "A76",
+     "segnale"
+    ],
+    [
+     "1",
+     "S",
+     "A54",
+     "massa"
+    ]
+   ]
+  },
+  {
+   "id": "acqua",
+   "nome": "Temperatura dell'acqua",
+   "gruppo": "Aria e gas",
+   "dove": "Sensore sul termostato, due fili. Sul filo del segnale, a spina attaccata.",
+   "unita": "V",
+   "vdiv": 1,
+   "tdiv": 500,
+   "cerca": "La centralina manda 5 volt attraverso una sua resistenza: il sensore ne tira giù tanti quanti più è caldo. Freddo = tensione alta, caldo = bassa. Vicino a 5 fissi = circuito aperto, zero = in corto.",
+   "buono": "Circa 2,7 volt a 20 °C, 0,5 a motore caldo.",
+   "stato": "Tabella degli ohm: manuale Fiat. Resistenza interna della centralina stimata, 2200 ohm.",
+   "ohm": 220,
+   "soglia": 2,
+   "sigla": "K36",
+   "simbolo": "ntc",
+   "fili": [
+    [
+     "2",
+     "HB",
+     "A62",
+     "segnale"
+    ],
+    [
+     "1",
+     "BN",
+     "A54",
+     "massa"
+    ]
+   ]
   },
   {
    "id": "minimo",
@@ -497,34 +846,70 @@
    "cerca": "Un treno di impulsi ogni volta che la centralina sposta lo spillo. Se gli impulsi arrivano e i giri non cambiano, la centralina è innocente: è bloccato lui.",
    "buono": "Qualche impulso ogni tanto a motore regolare.",
    "stato": "Due avvolgimenti, passo-passo: manuale Fiat. Impulsi stimati.",
-   "soglia": 6
+   "soglia": 6,
+   "sigla": "N74",
+   "simbolo": "passi",
+   "fili": [
+    [
+     "1",
+     "AN",
+     "A58",
+     "segnale"
+    ],
+    [
+     "2",
+     "BS",
+     "A57",
+     "ritorno"
+    ]
+   ]
   },
   {
    "id": "can_h",
-   "nome": "Rete CAN, filo alto",
+   "nome": "Rete B-CAN, filo A",
    "gruppo": "Reti e ruote",
-   "dove": "Spina della centralina motore, fili intrecciati. Massa sulla batteria.",
+   "dove": "Spina B della centralina motore, piedino 6. Massa sulla batteria.",
    "unita": "V",
-   "vdiv": 0.5,
-   "tdiv": 0.05,
-   "cerca": "A riposo 2,5 volt, quando parla sale a 3,5. Il filo basso fa lo specchio esatto. Stringi il tempo fino a vedere i singoli bit.",
-   "buono": "I due fili a specchio, fronti netti.",
-   "stato": "Volt dalla norma. 500 kbit/s da confermare.",
-   "soglia": 3
+   "vdiv": 2,
+   "tdiv": 0.5,
+   "cerca": "A riposo zero volt, quando qualcuno parla sale a 3,6. Il filo B fa il contrario. Stringi il tempo fino a vedere i singoli bit, da 20 microsecondi.",
+   "buono": "Fronti netti, i due fili a specchio.",
+   "stato": "Rete B-CAN e piedini 6 e 32: schema Fiat E5030. Volt dalla norma delle reti lente. 50 kbit/s: usuale sulle Fiat, da confermare.",
+   "soglia": 1.8,
+   "sigla": "M1 C4",
+   "simbolo": "rete",
+   "fili": [
+    [
+     "6",
+     "BS",
+     "B6",
+     "segnale"
+    ]
+   ]
   },
   {
    "id": "can_l",
-   "nome": "Rete CAN, filo basso",
+   "nome": "Rete B-CAN, filo B",
    "gruppo": "Reti e ruote",
-   "dove": "L'altro filo della coppia.",
+   "dove": "Spina B della centralina motore, piedino 32.",
    "unita": "V",
-   "vdiv": 0.5,
-   "tdiv": 0.05,
-   "cerca": "A riposo 2,5 volt, quando parla scende a 1,5.",
-   "buono": "Specchio del filo alto.",
-   "stato": "Come sopra.",
-   "soglia": 2,
-   "discesa": true
+   "vdiv": 2,
+   "tdiv": 0.5,
+   "cerca": "A riposo 5 volt, quando qualcuno parla scende a 1,4.",
+   "buono": "Specchio del filo A.",
+   "stato": "Come il filo A.",
+   "soglia": 3.2,
+   "discesa": true,
+   "sigla": "M1 C3",
+   "simbolo": "rete",
+   "fili": [
+    [
+     "32",
+     "NS",
+     "B32",
+     "segnale"
+    ]
+   ]
   },
   {
    "id": "linea_k",
@@ -538,7 +923,17 @@
    "buono": "Fronti netti tra 0 e 12 volt.",
    "stato": "Pin 7 motore: manuale Fiat. Velocità stimata.",
    "soglia": 6,
-   "discesa": true
+   "discesa": true,
+   "sigla": "R10",
+   "simbolo": "rete",
+   "fili": [
+    [
+     "7",
+     "",
+     "B25",
+     "segnale"
+    ]
+   ]
   },
   {
    "id": "abs_ad",
@@ -551,7 +946,23 @@
    "cerca": "Sensore attivo: non fa volt da solo, cambia la corrente. Due livelli netti, alti uguali a ogni velocità. In ohm NON si misura.",
    "buono": "Onda quadra regolare tra 0,75 e 1,5 volt, senza buchi.",
    "stato": "Sensore attivo a due fili: cataloghi ricambi. Volt stimati.",
-   "soglia": 1.1
+   "soglia": 1.1,
+   "sigla": "K70",
+   "simbolo": "hall2",
+   "fili": [
+    [
+     "1",
+     "",
+     "ABS",
+     "segnale"
+    ],
+    [
+     "2",
+     "",
+     "ABS",
+     "dodici"
+    ]
+   ]
   },
   {
    "id": "abs_as",
@@ -564,7 +975,23 @@
    "cerca": "Sensore attivo: non fa volt da solo, cambia la corrente. Due livelli netti, alti uguali a ogni velocità. In ohm NON si misura.",
    "buono": "Onda quadra regolare tra 0,75 e 1,5 volt, senza buchi.",
    "stato": "Sensore attivo a due fili: cataloghi ricambi. Volt stimati.",
-   "soglia": 1.1
+   "soglia": 1.1,
+   "sigla": "K70",
+   "simbolo": "hall2",
+   "fili": [
+    [
+     "1",
+     "",
+     "ABS",
+     "segnale"
+    ],
+    [
+     "2",
+     "",
+     "ABS",
+     "dodici"
+    ]
+   ]
   },
   {
    "id": "abs_pd",
@@ -577,7 +1004,23 @@
    "cerca": "Sensore attivo: non fa volt da solo, cambia la corrente. Due livelli netti, alti uguali a ogni velocità. In ohm NON si misura.",
    "buono": "Onda quadra regolare tra 0,75 e 1,5 volt, senza buchi.",
    "stato": "Sensore attivo a due fili: cataloghi ricambi. Volt stimati.",
-   "soglia": 1.1
+   "soglia": 1.1,
+   "sigla": "K72",
+   "simbolo": "hall2",
+   "fili": [
+    [
+     "1",
+     "",
+     "ABS",
+     "segnale"
+    ],
+    [
+     "2",
+     "",
+     "ABS",
+     "dodici"
+    ]
+   ]
   },
   {
    "id": "abs_ps",
@@ -590,7 +1033,23 @@
    "cerca": "Sensore attivo: non fa volt da solo, cambia la corrente. Due livelli netti, alti uguali a ogni velocità. In ohm NON si misura.",
    "buono": "Onda quadra regolare tra 0,75 e 1,5 volt, senza buchi.",
    "stato": "Sensore attivo a due fili: cataloghi ricambi. Volt stimati.",
-   "soglia": 1.1
+   "soglia": 1.1,
+   "sigla": "K72",
+   "simbolo": "hall2",
+   "fili": [
+    [
+     "1",
+     "",
+     "ABS",
+     "segnale"
+    ],
+    [
+     "2",
+     "",
+     "ABS",
+     "dodici"
+    ]
+   ]
   },
   {
    "id": "batteria",

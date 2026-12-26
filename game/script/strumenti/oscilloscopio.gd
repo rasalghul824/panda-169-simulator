@@ -141,6 +141,13 @@ func _scelte() -> void:
 		if punti[c]:
 			var d := Segnali.punto(punti[c])
 			_lato.add_child(DiagnosiAuto._testo("CH%d  %s" % [c + 1, d.nome], 17, COLORI[c]))
+			if d.has("fili"):
+				var s := SchemaSensore.new()
+				s.con_massa = false
+				s.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				var compiti: Array = d.fili.map(func(f: Array) -> String: return f[3])
+				s.mostra(d.id, compiti.find("segnale"))
+				_lato.add_child(s)
 			for x: Array in [["Dove", d.dove], ["Che cosa guardare", d.cerca], ["Buono", d.buono]]:
 				_lato.add_child(DiagnosiAuto._testo(x[0], 13, DiagnosiAuto.TENUE))
 				_lato.add_child(DiagnosiAuto._testo(x[1], 15))

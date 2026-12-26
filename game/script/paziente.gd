@@ -115,10 +115,17 @@ func temperatura() -> float:
 
 
 func ohm() -> float:
-	if p.ohm_acqua:
-		return p.ohm_acqua
+	return ohm_a(caldo)
+
+
+## Gli ohm del sensore dell'acqua a motore caldo o freddo, col suo guasto se c'e'.
+func ohm_a(a_caldo: bool) -> float:
+	return p.ohm_acqua if p.ohm_acqua else ohm_buono(a_caldo)
+
+
+func ohm_buono(a_caldo: bool) -> float:
 	var t: Array = dati().ohm_acqua
-	var x := temperatura()
+	var x: float = p.temperatura if a_caldo else 20.0
 	for i in t.size() - 1:
 		if x <= t[i + 1][0]:
 			return t[i][1] + (t[i + 1][1] - t[i][1]) * (x - t[i][0]) / (t[i + 1][0] - t[i][0])
@@ -642,8 +649,15 @@ func _togli_fusibili() -> String:
 	return "Crolla sfilando " + ", ".join(chi) if chi else "Crolla sfilando F01: tutta la plancia" if tanto else "Nessuno la cambia"
 
 
-func _ohm_can() -> String:
-	return "120 ohm" if _muto("CANc") else "60 ohm"
+func _volt_can() -> String:
+	metti("mar")
+	if not circuito.chiusi.M10r:
+		return "0,0 V e 0,0 V: la centralina motore è spenta"
+	return "0,0 V e 5,0 V" if _muto("CANc") else "0,4 V e 4,6 V"
+
+
+func _massa_sensori() -> String:
+	return "Meno di 0,1 V" if p.massa_sensori else "4,7 V"
 
 
 func _compressione_olio() -> String:
