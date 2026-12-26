@@ -2027,17 +2027,17 @@
  "albero_sterzo_nuovo": {
   "file": "albero_sterzo_nuovo",
   "min_mm": [
-   -456.0154,
-   -1016.3479,
-   113.8858
+   -441.33,
+   -1016.3697,
+   113.8638
   ],
   "lati_mm": [
-   323.44,
-   261.24,
-   304.78
+   305.27,
+   261.66,
+   305.27
   ],
-  "passo_mm": 6.22,
-  "raggio_mm": 6.22
+  "passo_mm": 6.23,
+  "raggio_mm": 6.23
  },
  "bullone_snodo_sterzo_nuovo": {
   "file": "bullone_snodo_sterzo_nuovo",
@@ -2072,47 +2072,47 @@
  "piantone_sterzo_guasto": {
   "file": "piantone_sterzo_guasto",
   "min_mm": [
-   -707.8446,
-   -1186.6869,
-   333.6317
+   -707.2842,
+   -1187.4721,
+   342.6209
   ],
   "lati_mm": [
-   320.46,
-   335.72,
-   488.32
+   335.58,
+   343.57,
+   511.36
   ],
-  "passo_mm": 7.63,
-  "raggio_mm": 7.63
+  "passo_mm": 7.99,
+  "raggio_mm": 7.99
  },
  "piantone_sterzo_nuovo": {
   "file": "piantone_sterzo_guasto",
   "min_mm": [
-   -707.8446,
-   -1186.6869,
-   333.6317
+   -707.2842,
+   -1187.4721,
+   342.6209
   ],
   "lati_mm": [
-   320.46,
-   335.72,
-   488.32
+   335.58,
+   343.57,
+   511.36
   ],
-  "passo_mm": 7.63,
-  "raggio_mm": 7.63
+  "passo_mm": 7.99,
+  "raggio_mm": 7.99
  },
  "volante_nuovo": {
   "file": "volante_nuovo",
   "min_mm": [
-   -875.2511,
-   -1185.6893,
-   684.7439
+   -872.52,
+   -1186.2393,
+   679.4134
   ],
   "lati_mm": [
-   346.2,
-   398.13,
-   242.34
+   337.12,
+   397.32,
+   288.96
   ],
-  "passo_mm": 5.77,
-  "raggio_mm": 5.77
+  "passo_mm": 6.02,
+  "raggio_mm": 6.02
  },
  "pedale_freno_nuovo": {
   "file": "pedale_freno_nuovo",
@@ -5357,62 +5357,62 @@
  "blocchetto_accensione_consumato": {
   "file": "blocchetto_accensione_consumato",
   "min_mm": [
-   -658.2471,
-   -1020.1301,
-   607.9829
+   -654.8511,
+   -1020.2405,
+   611.1164
   ],
   "lati_mm": [
-   92.66,
-   117.52,
-   122.04
+   94.71,
+   117.81,
+   129.36
   ],
-  "passo_mm": 2.26,
-  "raggio_mm": 2.26
+  "passo_mm": 2.31,
+  "raggio_mm": 2.31
  },
  "blocchetto_accensione_nuovo": {
   "file": "blocchetto_accensione_consumato",
   "min_mm": [
-   -658.2471,
-   -1020.1301,
-   607.9829
+   -654.8511,
+   -1020.2405,
+   611.1164
   ],
   "lati_mm": [
-   92.66,
-   117.52,
-   122.04
+   94.71,
+   117.81,
+   129.36
   ],
-  "passo_mm": 2.26,
-  "raggio_mm": 2.26
+  "passo_mm": 2.31,
+  "raggio_mm": 2.31
  },
  "devioguida_nuovo": {
   "file": "devioguida_nuovo",
   "min_mm": [
-   -710.8959,
-   -1145.5537,
-   693.605
+   -708.328,
+   -1145.6199,
+   694.7716
   ],
   "lati_mm": [
-   97.98,
-   317.37,
-   102.24
+   97.2,
+   317.52,
+   103.68
   ],
-  "passo_mm": 2.13,
-  "raggio_mm": 2.13
+  "passo_mm": 2.16,
+  "raggio_mm": 2.16
  },
  "devioguida_rotto": {
   "file": "devioguida_rotto",
   "min_mm": [
-   -710.8959,
-   -1077.746,
-   693.605
+   -708.328,
+   -1077.8116,
+   694.7716
   ],
   "lati_mm": [
-   97.98,
-   249.21,
-   93.72
+   97.2,
+   250.56,
+   95.04
   ],
-  "passo_mm": 2.13,
-  "raggio_mm": 2.13
+  "passo_mm": 2.16,
+  "raggio_mm": 2.16
  },
  "pulsantiera_plancia_buona": {
   "file": "pulsantiera_plancia_buona",
@@ -14097,32 +14097,32 @@
  "airbag_guida_buono": {
   "file": "airbag_guida_buono",
   "min_mm": [
-   -754.9963,
-   -1052.5102,
-   750.555
+   -753.7718,
+   -1052.6863,
+   749.0706
   ],
   "lati_mm": [
-   116.48,
-   131.04,
-   87.36
+   114.48,
+   129.6,
+   90.72
   ],
-  "passo_mm": 2.08,
-  "raggio_mm": 2.08
+  "passo_mm": 2.16,
+  "raggio_mm": 2.16
  },
  "airbag_guida_scaduto": {
   "file": "airbag_guida_buono",
   "min_mm": [
-   -754.9963,
-   -1052.5102,
-   750.555
+   -753.7718,
+   -1052.6863,
+   749.0706
   ],
   "lati_mm": [
-   116.48,
-   131.04,
-   87.36
+   114.48,
+   129.6,
+   90.72
   ],
-  "passo_mm": 2.08,
-  "raggio_mm": 2.08
+  "passo_mm": 2.16,
+  "raggio_mm": 2.16
  },
  "airbag_passeggero_buono": {
   "file": "airbag_passeggero_buono",

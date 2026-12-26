@@ -2,7 +2,7 @@
 
 importer="3d_texture"
 type="CompressedTexture3D"
-uid="uid://c81nf7mybv2ch"
+uid="uid://31rjm02t5dir"
 path="res://.godot/imported/blocchetto_accensione_consumato.png-c84e839e59f873bfbbab542fe54e3d09.ctex3d"
 metadata={
 "vram_texture": false
@@ -24,5 +24,5 @@ compress/hdr_compression=1
 compress/channel_pack=1
 mipmaps/generate=false
 mipmaps/limit=-1
-slices/horizontal=9
-slices/vertical=6
+slices/horizontal=8
+slices/vertical=7

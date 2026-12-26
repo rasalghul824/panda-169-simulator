@@ -48,7 +48,7 @@ Il modello aveva 5 cm dietro i comandi e una radio non ci stava. Due errori insi
 | Larghezza tra gli spigoli laterali | 1235 +-30 | 1360 | 1360, **da cambiare solo dopo averla misurata** |
 
 Le foto non sono nella repo. La scala dipende da un solo dato, l'apertura DIN: se quella sul pezzo fosse 188 invece di 185, tutto crescerebbe dell'1,6%.
-Il volante e' stato spostato con lo stesso criterio: il disegno quotato Fiat (2751165) lo mostra di lato, mozzo 807 mm dietro l'asse anteriore. Qui 805, piantone a 33 gradi invece dei 25 del disegno.
+Il volante e' stato spostato con lo stesso criterio: il disegno quotato Fiat (2751165) lo mostra di lato, mozzo 807 mm dietro l'asse anteriore. Qui 805, piantone a 35 gradi invece dei 25 del disegno.
 **Controprova**: portando la leva del cambio davanti alla nuova consolle, i cavi marce tornano della loro lunghezza di catalogo con percorsi piu' dritti e 18 mm d'aria invece di 3.
 
 ## Dalle fonti

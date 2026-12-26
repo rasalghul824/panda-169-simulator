@@ -6,7 +6,7 @@ Aggiornato: 26 dicembre 2026
 
 Fatto: 44 lezioni in tre modi (guarda, fallo tu, mettiti alla prova). Guida: `docs/IMPARA.md`. Prove: `solo_scuola.gd`. Nella vista Motore ora si scola l'olio e si cambia il filtro senza togliere la coppa.
 
-Ancora aperto: l'albero dello sterzo attraversa il servofreno (`test_col_resto_davanti` in `tests/test_impianto_freni.py`), da quando e' stata corretta la posizione del volante.
+Corretto il 26 dicembre: l'albero dello sterzo attraversava il servofreno. Il giunto alto del piantone sta 16 mm piu' in basso e l'albero passa a 5 mm dal guscio (quota stimata, `piantone_basso` in `game/dati/impianto.json`).
 
 ## Grafica realistica: tutti i gruppi fatti
 

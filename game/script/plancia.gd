@@ -6,7 +6,7 @@ extends Montaggio
 const SU := Vector3(-1, 0, 0)
 const DX := Vector3(0, 1, 0)
 const DIETRO := Vector3(0, 0, 1)
-const ASSE_VOLANTE := Vector3(-0.5446, -0.0071, 0.8387)    ## Dal piantone verso chi guida.
+const ASSE_VOLANTE := Vector3(-0.5729, -0.0071, 0.8196)    ## Dal piantone verso chi guida.
 const ARIA := Color(0.35, 0.75, 1.0)
 const PALLINE := 42
 ## Pezzi di altri gruppi: file -> id.
