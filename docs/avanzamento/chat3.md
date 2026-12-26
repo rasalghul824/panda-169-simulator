@@ -21,3 +21,5 @@ Ramo `chat3-gioco`. Guida completa: `docs/GIOCO.md`.
 ## Servirebbe
 
 - Chat 1 e 4: un passo che tolga i pezzi elencati in fondo a `docs/GIOCO.md`. Finche' manca, li' la riparazione e' solo un pulsante.
+- Chat 4: `esegui_test.gd` riga 105 aspetta ancora le misure vecchie di `vano_plancia` e `bocchetta_plancia` (tre errori "scala reale" dopo la plancia nuova). Non le ho toccate.
+- Chat 1: `esegui_test.gd` aspetta ancora il testo vecchio di `vite_sedile` ("pulsanti: vite_sedile, stato 0"). Non l'ho toccato.

@@ -100,6 +100,7 @@ var _tabella := []             ## [altezza, litri]
 var _stato_passi := {}
 var _veli := {}
 var _benzina: MeshInstance3D
+var _nome_benzina: Material  ## Il materiale del GLB: la forma si rifa' a ogni livello, il nome deve restare.
 
 var litri := LITRI:
 	set(v):
@@ -174,6 +175,7 @@ func monta(usato: bool, con_auto := true) -> void:
 			dove.basis = Basis(Vector3(s.base[0][0], s.base[0][1], s.base[0][2]), Vector3(s.base[1][0], s.base[1][1], s.base[1][2]), Vector3(s.base[2][0], s.base[2][1], s.base[2][2]))
 		_voce(s.nome, s.id, _stato(s.id, usato), dove)
 	_benzina = pezzi["serbatoio_benzina benzina"]
+	_nome_benzina = _benzina.mesh.surface_get_material(0)
 	if con_auto:
 		_contorno_auto(usato)
 	for k in dati.linee:
@@ -320,6 +322,7 @@ func _forma_benzina(su: float) -> ArrayMesh:
 	giri.append([su, sezione(su)])
 	var s := SurfaceTool.new()
 	s.begin(Mesh.PRIMITIVE_TRIANGLES)
+	s.set_material(_nome_benzina)
 	var n: int = giri[0][1].size()
 	var p := func(g: Array, k: int) -> Vector3: return Vector3(-g[0], g[1][k % n].x, g[1][k % n].y) / 1000.0
 	for i in giri.size() - 1:
@@ -416,7 +419,7 @@ func _posa() -> void:
 	_vela()
 
 
-func _materiale_benzina() -> StandardMaterial3D:
+func _materiale_benzina() -> Material:
 	if not _veli.has("benzina"):
 		var m := StandardMaterial3D.new()
 		m.albedo_color = Color(1.0, 0.68, 0.12, 0.62)
@@ -424,6 +427,16 @@ func _materiale_benzina() -> StandardMaterial3D:
 		m.roughness = 0.15
 		_veli["benzina"] = m
 	return _veli["benzina"]
+
+
+## Dopo LibreriaMateriali.vesti: il livello che si muove prende la benzina realistica del serbatoio.
+func rivestito() -> void:
+	if motore:
+		motore.rivestito()
+	for v in voci:
+		if v.id == "serbatoio_benzina" and v.materiale == "benzina":
+			_veli["benzina"] = mesh_di(v.nodo)[0].get_surface_override_material(0)
+	_posa()
 
 
 # --- Vista in trasparenza ---------------------------------------------------------------------------------------------
@@ -436,15 +449,8 @@ func _vela() -> void:
 			n.material_override = null
 			n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 			continue
-		if not _veli.has(v.nome):
-			var c := n.mesh.surface_get_material(0).duplicate() as BaseMaterial3D
-			c.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-			c.cull_mode = BaseMaterial3D.CULL_BACK
-			c.metallic = 0.0
-			_veli[v.nome] = c
 		var tinta := Color(0.6, 0.68, 0.76)
 		if v.id == "tubo_mandata" and pressione() > 0.0:
 			tinta = TINTE.mandata
-		_veli[v.nome].albedo_color = Color(tinta, lerpf(1.0, 0.32 if v.id.begins_with("tubo") else 0.17, spaccato))
-		n.material_override = _veli[v.nome]
+		n.material_override = _vetro_colorato(v.nome, tinta, spaccato, 0.25 if v.id.begins_with("tubo") else 0.05)
 		n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

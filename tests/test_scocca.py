@@ -13,8 +13,7 @@ from sterzo import specchia
 
 # Vite -> pezzo che porta il dado saldato.
 PORTA = {"vite_scocca_m10 0": "longherone_ant destro", "vite_scocca_m10 2": "longherone_ant sinistro", "vite_scocca_m8 traversa 0": "longherone_ant destro", "vite_scocca_m8 traversa 2": "longherone_ant sinistro",
-         "vite_scocca_m8 supporto 0": "longherone_ant sinistro", "vite_scocca_m8 batteria": "supporto_batteria", "vite_scocca_m6 radiatore 0": "traversa_superiore_ant", "vite_scocca_m6 radiatore 1": "traversa_superiore_ant",
-         "vite_scocca_m6 vaschetta 0": "staffa_vaschetta", "vite_scocca_m6 vaschetta 1": "staffa_vaschetta", "vite_scocca_m6 piede 0": "longherone_ant sinistro"}
+         "vite_scocca_m8 supporto 0": "longherone_ant sinistro", "vite_scocca_m8 batteria": "supporto_batteria", "vite_scocca_m6 radiatore 0": "traversa_superiore_ant", "vite_scocca_m6 radiatore 1": "traversa_superiore_ant"}
 
 
 @pytest.fixture(scope="module")
@@ -137,14 +136,6 @@ def test_radiatore_retto(fermo):
         assert tocca(g, fermo[p], 0, 0.5, 0) > 0.5 and tocca(g, fermo[p], 0, 0, 0.5) > 0.5, k
     for k in (0, 1):
         assert tocca(fermo[f"staffa_radiatore {k}"], fermo["traversa_superiore_ant"], 0, 0, -0.3) > 50
-
-
-def test_vaschetta_retta(fermo):
-    v = W.montati()["vaschetta_acqua plastica"]
-    assert tocca(v, fermo["staffa_vaschetta"], 0.3, 0, 0) > 50
-    for k in (0, 1):
-        assert tocca(fermo[f"vite_scocca_m6 vaschetta {k}"], v, 0.3, 0, 0) > 5, "la testa stringe l'orecchia"
-    assert tocca(fermo["staffa_vaschetta"], fermo["longherone_ant sinistro"], 0.3, 0, 0) > 100
 
 
 def test_batteria_ferma(fermo):

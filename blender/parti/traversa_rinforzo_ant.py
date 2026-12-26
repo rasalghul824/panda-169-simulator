@@ -23,8 +23,8 @@ def crea(variante="nuova"):
     for y in yc:                                    # colonnine ai lati della massa radiante
         pieni.append(scatola(BASSO[0] + 4, su0 + 4, y - 17, y + 17, z0 + 3, z1 - 3, 1.5))
         vuoti.append(scatola(BASSO[0] + 8, su0 - 3, y - 17 + s, y + 17 - s, z0 + 3 + s, z1 - 3 - s, 1))
-    pieni.append(scatola(*BASSO, yc[0] - 24, yc[1] + 60, z0, z1, 3))
-    vuoti.append(scatola(BASSO[0] + s, BASSO[1] - s, yc[0] - 30, yc[1] + 70, z0 + s, z1 - s, 2))
+    pieni.append(scatola(*BASSO, yc[0] - 24, yc[1] + 24, z0, z1, 3))
+    vuoti.append(scatola(BASSO[0] + s, BASSO[1] - s, yc[0] - 34, yc[1] + 34, z0 + s, z1 - s, 2))
     corpo = somma(pieni)
     meno(corpo, vuoti)
     # Barretta bassa: ci si avvita da sotto il paraurti. Posizioni di carrozzeria.py, importate qui per non creare un giro.
@@ -39,7 +39,7 @@ def crea(variante="nuova"):
     meno(corpo, [filettato(*v[:3]) for v in basse])
     # Mensola con i fori dei gommini, piegata sul traversino.
     a, c = nella_gola(2)
-    fondi(corpo, scatola(a, c, yc[0] + 30, yc[1] + 58, z1 - 1.0, Z_PIOLI + 26, 0.3))
+    fondi(corpo, scatola(a, c, yc[0] - 22, yc[1] + 22, z1 - 1.0, Z_PIOLI + 26, 0.3))
     fori = [foro(A((a + c) / 2, PIOLI[k][0].y, Z_PIOLI), SU, R_GOMMINO, 6) for k in (2, 3)]
     fori += [foro(p, AV, quote("vite_scocca_m10")["diametro_filetto"] / 2 + 0.6, 8) for p in VITI_M10]
     meno(corpo, fori)

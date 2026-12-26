@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
-from scocca import A, AV, FINE_SX, FLANGIA, GIOCO, MONTANTE, PIEDE_B, PIEDE_V, P_SU0, P_SU1, P_Y0, P_Y1, P_Z0, P_Z1, QT, SOPRA, SU, SU_MONTANTE, VERNICE, VITI_M10, VITI_TRAVERSA, Vector, altro_lato, dado_saldato, filettato, finito, fondi, foro, genera, meno, quote, scatola, somma  # noqa: E402
+from scocca import A, AV, FINE_SX, FLANGIA, GIOCO, MONTANTE, PIEDE_B, P_SU0, P_SU1, P_Y0, P_Y1, P_Z0, P_Z1, QT, SOPRA, SU, SU_MONTANTE, VERNICE, VITI_M10, VITI_TRAVERSA, Vector, altro_lato, dado_saldato, filettato, finito, fondi, foro, genera, meno, quote, scatola, somma  # noqa: E402
 
 ID = "longherone_ant"
 
@@ -30,7 +30,6 @@ def crea(variante="nuovo", sinistra=False):
     if sinistra:
         di_qua = lambda p: Vector((p.x, altro_lato(p.y), p.z))  # noqa: E731
         viti += [(di_qua(p), SU, "vite_scocca_m8", quote("supporto_batteria")["spessore"] + s + 2 * GIOCO) for p in PIEDE_B]
-        viti += [(di_qua(p), SU, "vite_scocca_m6", quote("staffa_vaschetta")["spessore"] + s + 2 * GIOCO) for p in PIEDE_V]
     for v in viti:
         fondi(corpo, dado_saldato(*v))
     meno(corpo, [filettato(*v[:3]) for v in viti])

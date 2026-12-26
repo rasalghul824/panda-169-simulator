@@ -27,6 +27,17 @@ Trovato (posizioni nelle coordinate dell'auto, z = indietro dall'asse anteriore)
 - Pezzi: nuovo `fascetta_catalizzatore`; rifatti `fascetta_scarico`, `dado_scarico` (ora 2), `guarnizione_scarico` (anello), `tubo_scarico_centrale`, `collettore_scarico`; ritoccato `silenziatore_post`.
 - **Chat 2**: `fascetta_catalizzatore` ha gli stessi materiali di `fascetta_scarico` (`staffa` = bullone, `sella` = nastro) e va vestito col gruppo 7.
 
+## Blocco 3, vaschetta dell'acqua: FATTO
+
+- Senza clima e' **attaccata al fianco destro del radiatore** (manuale Fiat 1088B20, disegni 2046255 e 2045476). Col clima e' separata.
+- Rifatti `vaschetta_acqua` (cilindro, collo inclinato) e `radiatore` (spostato di 73 mm a sinistra); mossi il bocchettone del termostato e il capo del tubo di ferro. Tolti `tubo_vaschetta`, `tubo_sfiato`, `fascetta_piccola`, `staffa_vaschetta` e i loro passi: le viti M6 della scocca ora sono 2.
+- Il liquido ha due materiali: `liquido` (sale e scende) e `liquido_sotto` (fermo).
+
+## Blocco 4, riscaldamento e litri: FATTO
+
+- **Litri: 4,6** (manuale Fiat 2751183, 1.2 8v). I 6,5 erano della 1.3 Multijet.
+- **Manicotti del riscaldamento**: nessuna quota cambiata. Lo schema Fiat mostra una giunta a meta' strada su tutti e due: spiega il ricambio da 265 mm. Da misurare sull'auto.
+
 ## Fonte nuova per tutti
 
 Il manuale si scarica anche dalla shell con `curl`, disegni compresi: `https://4cardata.info/elearn/169/2/2009000/2000901/2001392` (dati tecnici: coppie, quote del motore, capacita', dimensioni) e `https://4cardata.info/image/schemes/fiat/<numero>.png`.

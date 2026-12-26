@@ -71,10 +71,17 @@ def test_ventola_gira_libera(fermo):
 
 def test_vaschetta_e_tappo():
     s, q = solidi(S["vaschetta_acqua"], "nuova"), Q["vaschetta_acqua"]
-    assert s["plastica"].extents == pytest.approx([q["altezza"], q["lunghezza"], q["larghezza"]], abs=0.1)
-    assert MOTI["alto_liquido"] * MOTI["area_vaschetta"] / 1e6 == pytest.approx(q["capacita"], abs=0.005)
-    # Il vano c'e' davvero: la plastica e' un guscio sottile.
-    assert s["plastica"].volume < 0.25 * np.prod(s["plastica"].extents) / 3
+    p, su = s["plastica"], lambda x: -x.bounds[0][0]
+    def largo(h):
+        f = p.section(plane_origin=[-h, 0, 0], plane_normal=[1, 0, 0])
+        return f.extents[2]     # indietro: di lato ci sono gli attacchi
+    fondo = MOTI["livelli"]["min"] - (MOTI["livelli"]["min"] - MOTI["fondo_liquido"]) * 0.5
+    assert largo(fondo) == pytest.approx(q["diametro"], abs=0.2)
+    assert largo(MOTI["fondo_liquido"] - 25) == pytest.approx(q["diametro_sotto"], abs=0.2)
+    dentro = (MOTI["alto_liquido"] * MOTI["area_vaschetta"] + s["liquido_sotto"].volume) / 1e6
+    assert dentro == pytest.approx(q["capacita"], abs=0.05)
+    assert p.volume < 0.25 * dentro * 1e6, "la plastica e' un guscio sottile"
+    assert s["liquido_sotto"].bounds[0][0] == pytest.approx(s["liquido"].bounds[1][0], abs=0.05), "le due parti del liquido si toccano"
     pelo = -s["liquido"].bounds[0][0]
     assert MOTI["livelli"]["min"] < pelo < MOTI["livelli"]["max"]
     assert -solidi(S["vaschetta_acqua"], "crepata")["liquido"].bounds[0][0] < MOTI["livelli"]["min"]
@@ -82,15 +89,16 @@ def test_vaschetta_e_tappo():
     assert t.extents == pytest.approx([Q["tappo_vaschetta"]["diametro"], Q["tappo_vaschetta"]["altezza"], Q["tappo_vaschetta"]["diametro"]], abs=0.3)
 
 
-@pytest.mark.parametrize("id_", ["manicotto_superiore", "tubo_vaschetta", "tubo_acqua"])
-def test_massa_di_catalogo(id_):
+@pytest.mark.parametrize("id_,lungo", [("manicotto_superiore", 370.0), ("tubo_acqua", None)])
+def test_massa_di_catalogo(id_, lungo):
+    """Il peso del manicotto alto e' del ricambio da 370 mm: quello montato, piu' lungo, pesa in proporzione."""
     s = solidi(S[id_], "nuovo")
     m = max(s.values(), key=lambda x: x.volume)
     grammi = m.volume * S[id_]["materiale"]["densita_kg_m3"] * 1e-6
-    assert grammi == pytest.approx(Q[id_]["massa"], rel=0.04)
+    assert grammi * (lungo / Q[id_]["lunghezza"] if lungo else 1) == pytest.approx(Q[id_]["massa"], rel=0.04)
 
 
-@pytest.mark.parametrize("id_,linea", [("manicotto_superiore", "calda"), ("manicotto_inferiore", None), ("tubo_vaschetta", None)])
+@pytest.mark.parametrize("id_,linea", [("manicotto_superiore", "calda"), ("manicotto_inferiore", None)])
 def test_lunghezza_e_curve(id_, linea):
     """Linea d'asse ricavata dal modello: 48 vertici fuori e 48 dentro per ogni anello, in ordine."""
     import json
@@ -134,9 +142,9 @@ def test_varianti_senza_contatti():
 def test_manicotti_calzati(fermo, nel_motore):
     """Il bordino trattiene il manicotto e la fascetta: spostando la gomma lungo il bocchettone o di lato si tocca."""
     termostato, vaschette = nel_motore["motore termostato"], fermo["radiatore vaschette"]
-    alto, basso, vaso = (fermo[k + " gomma"] for k in ("manicotto_superiore", "manicotto_inferiore", "tubo_vaschetta"))
+    alto, basso = (fermo[k + " gomma"] for k in ("manicotto_superiore", "manicotto_inferiore"))
     for a, b, v in ((alto, termostato, (0, 0.5, 0)), (alto, vaschette, (0, 0.5, 0)), (alto, vaschette, (0, 0, 2.0)), (basso, vaschette, (0, 0.5, 0)), (basso, vaschette, (0, 0, 2.0)),
-                    (basso, fermo["tubo_acqua ferro"], (0, 0, 0.5)), (vaso, vaschette, (0.5, 0, 0)), (vaso, fermo["vaschetta_acqua plastica"], (0, 0.5, 0))):
+                    (basso, fermo["tubo_acqua ferro"], (0, 0, 0.5))):
         assert tocca(a, b, *v) > 5, v
     for n, m in fermo.items():      # ogni fascetta stringe il suo manicotto, dietro il bordino
         if n.startswith("fascetta"):
@@ -148,8 +156,8 @@ def test_accoppiamenti(fermo, nel_motore):
     blocco = nel_motore["motore blocco_motore"]
     assert tocca(fermo["tubo_acqua ferro"], blocco, 0, 0, 0.4) > 20, "la staffa appoggia al basamento"
     assert tocca(fermo["tubo_acqua guarnizione"], blocco, 0.4, 0, 0) > 1, "la guarnizione sta nel foro"
-    for a, b, v in (("vite_tubo_acqua zinco", blocco, (0, 0, -0.4)), ("vite_spurgo_radiatore zinco", fermo["radiatore vaschette"], (-0.5, 0, 0)), ("tappo_vaschetta tappo", fermo["vaschetta_acqua plastica"], (-1.0, 0, 0)),
-                    ("tappo_vaschetta guarnizione", fermo["vaschetta_acqua plastica"], (0.4, 0, 0)), ("tappo_vaschetta guarnizione", fermo["tappo_vaschetta tappo"], (-0.4, 0, 0))):
+    for a, b, v in (("vite_tubo_acqua zinco", blocco, (0, 0, -0.4)), ("vite_spurgo_radiatore zinco", fermo["radiatore vaschette"], (-0.5, 0, 0)), ("tappo_vaschetta tappo", fermo["vaschetta_acqua plastica"], (-1.0, 0.3, 0)),
+                    ("tappo_vaschetta guarnizione", fermo["vaschetta_acqua plastica"], (0.4, -0.13, 0)), ("tappo_vaschetta guarnizione", fermo["tappo_vaschetta tappo"], (-0.4, 0.13, 0))):
         assert tocca(fermo[a], b, *v) > 2, a
     vaschette = fermo["radiatore vaschette"]
     for k in range(4):
@@ -191,16 +199,20 @@ def test_tubo_di_ferro(fermo, nel_motore):
     assert dietro.volume() > 100 and dietro.bounding_box()[2] > collettore.bounding_box()[2] + 60, "passa tra collettore e basamento"
 
 
-def test_vaschetta_in_alto(fermo):
-    """Il livello minimo sta sopra il radiatore e sopra il termostato: l'aria sale li' da sola."""
-    alto_radiatore = -fermo["radiatore tubi"].bounding_box()[0]
-    assert MOTI["livelli"]["min"] > alto_radiatore + 20
-    assert MOTI["livelli"]["min"] > -LINEE["calda"][0][0]
+def test_vaschetta_attaccata(fermo):
+    """Sta sul fianco destro del radiatore e lo segue: spina nel bicchiere in basso, perno a scatto in alto. Si riempie da sopra tutto il resto."""
+    v, r = fermo["vaschetta_acqua plastica"], fermo["radiatore vaschette"]
+    a, b = np.array(v.bounding_box()), np.array(r.bounding_box())
+    assert a[4] > b[4] + 90 and v.min_gap(r, 5.0) < 0.3
+    for d in ((0.5, 0, 0), (-0.5, 0, 0), (0, 0, 0.5), (0, 0, -0.5), (0, 0.5, 0)):
+        assert tocca(v, r, *d) > 1, d
+    bordo = -SEDI["tappo_vaschetta"]["p"][0]
+    assert bordo > -b[0] + 60 and bordo > -LINEE["calda"][0][0] + 60, "si versa da piu' in alto di radiatore e termostato"
 
 
 def test_temperature():
     assert apertura(20) == apertura(SOGLIE["apre"]) == 0 and apertura(SOGLIE["aperto"]) == 1
     assert SOGLIE["apre"] < SOGLIE["ventola_ferma"] < SOGLIE["ventola"] < SOGLIE["ventola_forte"], "la ventola aiuta il termostato gia' aperto"
     freddo = -solidi(S["vaschetta_acqua"], "nuova")["liquido"].bounds[0][0]
-    assert 5 < salita(90) < 15
+    assert 15 < salita(90) < 30
     assert freddo + salita(110) < MOTI["fondo_liquido"] + MOTI["alto_liquido"] - 5, "a caldo non trabocca"

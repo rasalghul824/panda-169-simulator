@@ -26,7 +26,7 @@ const MOSSE := {
 	"catalizzatore_tolto": [["sonda_lambda", "vite", 0.0, 0.4], ["sonda_valle", -DX * 110, 0.0, 0.4], ["dado_collettore", "vite", 0.2, 0.7], ["collettore_scarico", -DIETRO * 230, 0.6, 1.0]],
 }
 const PASSI := [
-	["Guarda dentro", "spaccato", 1.0, "Catalizzatore, flessibile, tubo, silenziatore. Arancione: i ganci della scocca. Sopra il tubo, lo scudo che ripara il pavimento. Nel silenziatore tre camere e tre tubi forati, con lana che assorbe il rumore."],
+	["Guarda dentro", "spaccato", 1.0, "Catalizzatore, flessibile, tubo, silenziatore. In nero i ganci saldati alla scocca. Sopra il tubo, lo scudo che ripara il pavimento. Nel silenziatore tre camere e tre tubi forati, con lana che assorbe il rumore."],
 	["Segui i gas", "gas", 1.0, "Escono dal motore a centinaia di gradi e si raffreddano per strada. Nel silenziatore vanno avanti, tornano indietro e ripartono: ogni giravolta toglie rumore."],
 	["Spegni il motore", "gas", 0.0, "PERICOLO: il monossido di carbonio non ha odore e uccide. Motore acceso solo all'aperto, mai in garage, neanche col portone aperto."],
 	["Richiudi", "spaccato", 0.0, "Adesso guarda che cosa succede quando il motore si muove."],
@@ -224,9 +224,9 @@ func _prepara_bolle() -> void:
 		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		# Dal giallo caldo al grigio azzurro: il colore dice la temperatura.
 		m.albedo_color = Color(1.0, 0.62, 0.12).lerp(Color(0.45, 0.55, 0.65), float(i) / moti.gas.size())
-		sfera.material = m
 		var n := MeshInstance3D.new()
 		n.mesh = sfera
+		n.material_override = m
 		n.name = "Gas %d" % i
 		n.position = Vector3(moti.gas[i][0], moti.gas[i][1], moti.gas[i][2]) / 1000.0
 		n.visible = false
@@ -249,11 +249,5 @@ func _vela() -> void:
 	pezzi["silenziatore_post lana"].material_override = null if spaccato == 0.0 else _velo("lana", Color(0.8, 0.68, 0.3), 0.3)
 
 
-func _velo(chiave: String, colore := Color(0.55, 0.65, 0.75), minimo := 0.16) -> Material:
-	if not _veli.has(chiave):
-		var c := StandardMaterial3D.new()
-		c.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		c.roughness = 0.5
-		_veli[chiave] = c
-	_veli[chiave].albedo_color = Color(colore, lerpf(1.0, minimo, spaccato))
-	return _veli[chiave]
+func _velo(chiave: String, colore := Color(0.55, 0.65, 0.75), minimo := 0.05) -> Material:
+	return _vetro_colorato(chiave, colore, spaccato, minimo)

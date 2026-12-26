@@ -89,7 +89,7 @@ Solidi chiusi, misure e peso del filtro, massa del radiatore. **Nessun contatto 
 
 ## Da verificare sull'auto
 
-- **Manicotto di ritorno**: ora 735 mm (prima 1036), dal capo del tubo di ferro, davanti alla campana, sopra il cambio fino alla paratia. Quattro cataloghi danno 265 mm e 70-88 g al ricambio 46806285, "da radiatore riscaldamento a tubo acqua": tra i due capi del modello ci sono circa 640 mm in linea d'aria, quindi non ci arriva. O i tubi del riscaldamento sporgono molto di piu' nel vano, o il 265 e' un altro tratto (la mandata qui e' 387 mm). Guardare i due tubi alla paratia e misurarli.
+- **Manicotto di ritorno**: ora 735 mm (prima 1036), dal capo del tubo di ferro, davanti alla campana, sopra il cambio fino alla paratia. Quattro cataloghi danno 265 mm e 70-88 g al ricambio 46806285, "da radiatore riscaldamento a tubo acqua": tra i due capi del modello ci sono circa 640 mm in linea d'aria, quindi non ci arriva. Nel disegno Fiat 2046821 i tubi sporgono dalla spugna di poco, circa come qui (76 mm); nello schema 2045476 tutti e due i manicotti hanno una **giunta** con fascetta a meta' strada, prima della paratia. Quindi il 265 e' quasi di sicuro uno solo dei due tratti. Nella stessa categoria c'e' anche un manicotto da 480 mm (Fagumit, auto-doc.it), senza dire quale: 265 + 480 = 745, vicino ai 735 del modello, ma e' solo un indizio. Lasciato com'e' (la mandata qui e' 387 mm): guardare se le giunte ci sono e misurare i tratti.
 - Dove finisce il soffietto dell'aria e com'e' la presa.
 - Quanti ganci ha il coperchio del filtro (qui 2).
 - Diametro dei due tubi alla paratia: 18 o 23.

@@ -5,12 +5,11 @@
   {"nome": "longherone_ant sinistro", "id": "longherone_ant", "p": [0.0, 0.0, 0.0], "specchio": true},
   {"nome": "traversa_rinforzo_ant", "id": "traversa_rinforzo_ant", "p": [0.0, 0.0, 0.0]},
   {"nome": "traversa_superiore_ant", "id": "traversa_superiore_ant", "p": [0.0, 0.0, 0.0]},
-  {"nome": "staffa_vaschetta", "id": "staffa_vaschetta", "p": [0.0, 0.0, 0.0]},
   {"nome": "supporto_batteria", "id": "supporto_batteria", "p": [0.0, 0.0, 0.0]},
   {"nome": "staffa_batteria", "id": "staffa_batteria", "p": [0.0, 0.0, 0.0]},
   {"nome": "pianale", "id": "pianale", "p": [0.0, 0.0, 0.0]},
-  {"nome": "staffa_radiatore 0", "id": "staffa_radiatore", "p": [0.0, -907.0, 0.0]},
-  {"nome": "staffa_radiatore 1", "id": "staffa_radiatore", "p": [0.0, -354.0, 0.0]},
+  {"nome": "staffa_radiatore 0", "id": "staffa_radiatore", "p": [0.0, -980.0, 0.0]},
+  {"nome": "staffa_radiatore 1", "id": "staffa_radiatore", "p": [0.0, -431.0, 0.0]},
   {"nome": "vite_scocca_m10 0", "id": "vite_scocca_m10", "p": [-125.0, -220.0, -497.5], "base": [[0.0, -1.0, 0.0], [0.0, 0.0, -1.0], [1.0, 0.0, 0.0]]},
   {"nome": "vite_scocca_m10 1", "id": "vite_scocca_m10", "p": [-125.0, -162.0, -497.5], "base": [[0.0, -1.0, 0.0], [0.0, 0.0, -1.0], [1.0, 0.0, 0.0]]},
   {"nome": "vite_scocca_m10 2", "id": "vite_scocca_m10", "p": [-125.0, -1136.0, -497.5], "base": [[0.0, -1.0, 0.0], [0.0, 0.0, -1.0], [1.0, 0.0, 0.0]]},
@@ -22,11 +21,7 @@
   {"nome": "vite_scocca_m8 supporto 0", "id": "vite_scocca_m8", "p": [-242.4, -1090.0, -42.0], "base": [[0.0, 1.0, -0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]},
   {"nome": "vite_scocca_m8 supporto 1", "id": "vite_scocca_m8", "p": [-242.4, -1090.0, 12.0], "base": [[0.0, 1.0, -0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]},
   {"nome": "vite_scocca_m8 batteria", "id": "vite_scocca_m8", "p": [-305.95, -923.5, -163.0], "base": [[0.0, 1.0, -0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]},
-  {"nome": "vite_scocca_m6 radiatore 0", "id": "vite_scocca_m6", "p": [-374.0, -913.0, -547.9], "base": [[-0.0, 1.0, 0.0], [-0.0, -0.0, 1.0], [1.0, 0.0, 0.0]]},
-  {"nome": "vite_scocca_m6 radiatore 1", "id": "vite_scocca_m6", "p": [-374.0, -360.0, -547.9], "base": [[-0.0, 1.0, 0.0], [-0.0, -0.0, 1.0], [1.0, 0.0, 0.0]]},
-  {"nome": "vite_scocca_m6 vaschetta 0", "id": "vite_scocca_m6", "p": [-357.05, -1128.1, -330.0], "base": [[0.0, 1.0, -0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]},
-  {"nome": "vite_scocca_m6 vaschetta 1", "id": "vite_scocca_m6", "p": [-357.05, -961.9, -330.0], "base": [[0.0, 1.0, -0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]},
-  {"nome": "vite_scocca_m6 piede 0", "id": "vite_scocca_m6", "p": [-241.9, -1187.0, -325.0], "base": [[0.0, 1.0, -0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]},
-  {"nome": "vite_scocca_m6 piede 1", "id": "vite_scocca_m6", "p": [-241.9, -1157.0, -325.0], "base": [[0.0, 1.0, -0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]}
+  {"nome": "vite_scocca_m6 radiatore 0", "id": "vite_scocca_m6", "p": [-374.0, -986.0, -547.9], "base": [[-0.0, 1.0, 0.0], [-0.0, -0.0, 1.0], [1.0, 0.0, 0.0]]},
+  {"nome": "vite_scocca_m6 radiatore 1", "id": "vite_scocca_m6", "p": [-374.0, -437.0, -547.9], "base": [[-0.0, 1.0, 0.0], [-0.0, -0.0, 1.0], [1.0, 0.0, 0.0]]}
 ]
 }
