@@ -1,0 +1,4317 @@
+{
+ "nota": "Lezioni di Impara: come si fa ogni passo, e quali passi fanno un lavoro. Regole in docs/IMPARA.md. Tempi stimati per chi e' alle prime armi.",
+ "gruppi": [
+  "Freni e ruote",
+  "Sospensioni e sterzo",
+  "Motore",
+  "Acqua, benzina e scarico",
+  "Frizione e cambio",
+  "Elettrico",
+  "Carrozzeria e interni"
+ ],
+ "corsi": [
+  {
+   "id": "ruota",
+   "titolo": "Togliere e rimettere una ruota",
+   "gruppo": "Freni e ruote",
+   "livello": 1,
+   "tempo": "20 min",
+   "vista": "montati",
+   "passi": [
+    "dado_semiasse_allentato",
+    "a_terra",
+    "bulloni_tolti",
+    "ruota_tolta"
+   ],
+   "quando": [
+    "Gomma bucata o da invertire",
+    "È il primo passo di quasi tutti i lavori: imparalo bene"
+   ],
+   "serve": [
+    "Cric e cavalletto",
+    "Un cuneo"
+   ],
+   "sicurezza": [
+    "Cavalletti sotto la scocca, sempre. Il cric alza, non regge.",
+    "Auto in piano, su terreno duro."
+   ],
+   "extra": [],
+   "pezzi": []
+  },
+  {
+   "id": "pastiglie",
+   "titolo": "Cambiare le pastiglie dei freni davanti",
+   "gruppo": "Freni e ruote",
+   "livello": 2,
+   "tempo": "1 ora per ruota",
+   "vista": "montati",
+   "passi": [
+    "dado_semiasse_allentato",
+    "a_terra",
+    "bulloni_tolti",
+    "ruota_tolta",
+    "coppiglia_tolta",
+    "perno_tolto",
+    "apertura",
+    "scostamento"
+   ],
+   "quando": [
+    "Fischio che sparisce premendo il freno",
+    "Ferodo sotto i 2 mm",
+    "Livello del liquido freni che scende piano negli anni"
+   ],
+   "serve": [
+    "Pastiglie per le DUE ruote davanti",
+    "Pulitore freni e spazzola",
+    "Grasso per freni",
+    "Filo di ferro per appendere la pinza"
+   ],
+   "sicurezza": [
+    "Cavalletti sotto la scocca, sempre. Il cric alza, non regge.",
+    "I freni sono sicurezza: se hai un dubbio, fai controllare il lavoro prima di partire."
+   ],
+   "extra": [
+    [
+     "scostamento=1",
+     "pistoncino"
+    ],
+    [
+     "scostamento=1",
+     "confronta"
+    ],
+    [
+     "fine",
+     "altra_ruota"
+    ],
+    [
+     "fine",
+     "prova_freni"
+    ]
+   ],
+   "pezzi": [
+    "pastiglia_freno_ant"
+   ]
+  },
+  {
+   "id": "dischi",
+   "titolo": "Cambiare i dischi davanti",
+   "gruppo": "Freni e ruote",
+   "livello": 2,
+   "tempo": "1 ora e mezza per ruota",
+   "vista": "montati",
+   "passi": [
+    "dado_semiasse_allentato",
+    "a_terra",
+    "bulloni_tolti",
+    "ruota_tolta",
+    "coppiglia_tolta",
+    "perno_tolto",
+    "apertura",
+    "scostamento",
+    "viti_tolte",
+    "tubo_sganciato",
+    "supporto_tolto",
+    "viti_disco_tolte",
+    "disco_tolto"
+   ],
+   "quando": [
+    "Pedale o volante che vibrano frenando",
+    "Disco sotto lo spessore minimo, con scalino o crepe"
+   ],
+   "serve": [
+    "Due dischi e pastiglie NUOVE",
+    "Pulitore freni, spazzola, sbloccante",
+    "Grasso per freni"
+   ],
+   "sicurezza": [
+    "Cavalletti sotto la scocca, sempre. Il cric alza, non regge.",
+    "Dischi nuovi con pastiglie vecchie no: si consumano male tutti e due."
+   ],
+   "extra": [
+    [
+     "disco_tolto=1",
+     "confronta"
+    ],
+    [
+     "fine",
+     "altra_ruota"
+    ],
+    [
+     "fine",
+     "prova_freni"
+    ]
+   ],
+   "pezzi": [
+    "disco_freno_ant"
+   ]
+  },
+  {
+   "id": "ganasce",
+   "titolo": "Cambiare le ganasce dei freni dietro",
+   "gruppo": "Freni e ruote",
+   "livello": 3,
+   "tempo": "2 ore per ruota",
+   "vista": "posteriore",
+   "passi": [
+    "freno_a_mano_rilasciato",
+    "bulloni_tolti",
+    "ruota_tolta",
+    "viti_tamburo_tolte",
+    "tamburo_tolto",
+    "coperchietto_tolto",
+    "dado_tolto",
+    "mozzo_tolto",
+    "molla_bassa_tolta",
+    "fermi_tolti",
+    "cavo_staccato",
+    "ganasce_tolte",
+    "ganasce_separate"
+   ],
+   "quando": [
+    "Freno a mano che sale troppo",
+    "Rumore di ferro dietro, frenando",
+    "Ganasce sottili o unte"
+   ],
+   "serve": [
+    "Ganasce per le due ruote, meglio col loro kit di molle",
+    "Due dadi del mozzo nuovi",
+    "Pulitore freni e grasso per freni"
+   ],
+   "sicurezza": [
+    "Cavalletti sotto la scocca, sempre. Il cric alza, non regge.",
+    "Occhiali: le molle saltano.",
+    "Una ruota alla volta: l'altra ti fa da modello."
+   ],
+   "extra": [
+    [
+     "inizio",
+     "prepara_dietro"
+    ],
+    [
+     "tamburo_tolto=1",
+     "polvere"
+    ],
+    [
+     "ganasce_separate=1",
+     "confronta"
+    ],
+    [
+     "fine",
+     "altra_ruota"
+    ],
+    [
+     "fine",
+     "prova_freni"
+    ]
+   ],
+   "pezzi": [
+    "ganascia_post"
+   ]
+  },
+  {
+   "id": "cilindretto",
+   "titolo": "Cambiare il cilindretto dietro",
+   "gruppo": "Freni e ruote",
+   "livello": 3,
+   "tempo": "2 ore",
+   "vista": "posteriore",
+   "passi": [
+    "freno_a_mano_rilasciato",
+    "bulloni_tolti",
+    "ruota_tolta",
+    "viti_tamburo_tolte",
+    "tamburo_tolto",
+    "coperchietto_tolto",
+    "dado_tolto",
+    "mozzo_tolto",
+    "molla_bassa_tolta",
+    "fermi_tolti",
+    "cavo_staccato",
+    "ganasce_tolte",
+    "cilindretto_tolto"
+   ],
+   "quando": [
+    "Bagnato sotto le cuffie del cilindretto",
+    "Liquido freni che cala e una ruota dietro unta"
+   ],
+   "serve": [
+    "Cilindretto nuovo",
+    "Liquido freni nuovo",
+    "Dado del mozzo nuovo",
+    "Tubicino e bottiglia per lo spurgo"
+   ],
+   "sicurezza": [
+    "Cavalletti sotto la scocca, sempre. Il cric alza, non regge.",
+    "Se le ganasce sono bagnate di liquido vanno cambiate anche loro."
+   ],
+   "extra": [
+    [
+     "inizio",
+     "prepara_dietro"
+    ],
+    [
+     "tamburo_tolto=1",
+     "polvere"
+    ],
+    [
+     "cilindretto_tolto=1",
+     "confronta"
+    ],
+    [
+     "fine",
+     "spurgo_dopo"
+    ],
+    [
+     "fine",
+     "prova_freni"
+    ]
+   ],
+   "pezzi": [
+    "cilindretto_post"
+   ]
+  },
+  {
+   "id": "spurgo",
+   "titolo": "Spurgare i freni e cambiare il liquido",
+   "gruppo": "Freni e ruote",
+   "livello": 2,
+   "tempo": "1 ora, in due",
+   "vista": "impianto_freni",
+   "passi": [
+    "spurgo"
+   ],
+   "quando": [
+    "Pedale molle o che scende",
+    "Liquido scuro o più vecchio di due anni",
+    "Dopo aver aperto un tubo"
+   ],
+   "serve": [
+    "Liquido freni nuovo, della classe del libretto",
+    "Tubicino trasparente e bottiglia",
+    "Un aiutante"
+   ],
+   "sicurezza": [
+    "Il liquido mangia vernice e pelle: guanti, e acqua a portata.",
+    "Mai lasciar vuotare il serbatoio."
+   ],
+   "extra": [
+    [
+     "inizio",
+     "riempi_freni"
+    ],
+    [
+     "fine",
+     "prova_freni"
+    ]
+   ],
+   "pezzi": []
+  },
+  {
+   "id": "pompa_freni",
+   "titolo": "Cambiare la pompa dei freni",
+   "gruppo": "Freni e ruote",
+   "livello": 3,
+   "tempo": "2 ore, in due",
+   "vista": "impianto_freni",
+   "passi": [
+    "serbatoio_svuotato",
+    "tubi_pompa_staccati",
+    "pompa_tolta",
+    "spurgo"
+   ],
+   "quando": [
+    "Pedale che scende piano tenendolo premuto, senza perdite fuori",
+    "Bagnato tra pompa e servofreno"
+   ],
+   "serve": [
+    "Pompa nuova",
+    "Un litro di liquido freni",
+    "Chiave per raccordi",
+    "Tubicino e bottiglia"
+   ],
+   "sicurezza": [
+    "Se entra aria nel gruppo ABS serve lo strumento di diagnosi.",
+    "L'auto non si muove finché il pedale non è duro."
+   ],
+   "extra": [
+    [
+     "pompa_tolta=1",
+     "confronta"
+    ],
+    [
+     "fine",
+     "prova_freni"
+    ]
+   ],
+   "pezzi": [
+    "pompa_freni"
+   ]
+  },
+  {
+   "id": "cuscinetto_dietro",
+   "titolo": "Cambiare il cuscinetto dietro",
+   "gruppo": "Freni e ruote",
+   "livello": 2,
+   "tempo": "1 ora per ruota",
+   "vista": "posteriore",
+   "passi": [
+    "freno_a_mano_rilasciato",
+    "bulloni_tolti",
+    "ruota_tolta",
+    "viti_tamburo_tolte",
+    "tamburo_tolto",
+    "coperchietto_tolto",
+    "dado_tolto",
+    "mozzo_tolto"
+   ],
+   "quando": [
+    "Ronzio che cresce con la velocità",
+    "Ruota che balla tirandola in alto e in basso"
+   ],
+   "serve": [
+    "Mozzo completo di cuscinetto",
+    "Dado nuovo",
+    "Dinamometrica che arriva a 280 Nm"
+   ],
+   "sicurezza": [
+    "Cavalletti sotto la scocca, sempre. Il cric alza, non regge.",
+    "Il dado del mozzo tiene attaccata la ruota: sempre nuovo, sempre alla coppia."
+   ],
+   "extra": [
+    [
+     "inizio",
+     "prepara_dietro"
+    ],
+    [
+     "mozzo_tolto=1",
+     "confronta"
+    ],
+    [
+     "fine",
+     "prova_freni"
+    ]
+   ],
+   "pezzi": [
+    "mozzo_post"
+   ]
+  },
+  {
+   "id": "ammortizzatori_davanti",
+   "titolo": "Cambiare gli ammortizzatori davanti: smontare la gamba",
+   "gruppo": "Sospensioni e sterzo",
+   "livello": 3,
+   "tempo": "2 ore per lato",
+   "vista": "montati",
+   "passi": [
+    "dado_semiasse_allentato",
+    "a_terra",
+    "bulloni_tolti",
+    "ruota_tolta",
+    "coppiglia_tolta",
+    "perno_tolto",
+    "apertura",
+    "scostamento",
+    "viti_tolte",
+    "tubo_sganciato",
+    "supporto_tolto",
+    "bielletta_tolta",
+    "bulloni_montante_tolti",
+    "dado_duomo_tolto",
+    "ammortizzatore_tolto"
+   ],
+   "quando": [
+    "Auto che dondola dopo le buche",
+    "Olio lungo l'ammortizzatore",
+    "Gomme consumate a macchie"
+   ],
+   "serve": [
+    "Due ammortizzatori, meglio con cuffie, tamponi e supporti",
+    "Dadi nuovi",
+    "Compressore per molle (per la seconda parte)",
+    "Pennarello"
+   ],
+   "sicurezza": [
+    "Cavalletti sotto la scocca, sempre. Il cric alza, non regge.",
+    "PERICOLO: il dado da 27 al centro trattiene la molla. Si tocca solo al banco, col compressore."
+   ],
+   "extra": [
+    [
+     "ammortizzatore_tolto=1",
+     "al_banco"
+    ],
+    [
+     "fine",
+     "altra_ruota"
+    ],
+    [
+     "fine",
+     "convergenza"
+    ]
+   ],
+   "pezzi": [
+    "ammortizzatore_ant"
+   ],
+   "nota": "Seconda parte: «Aprire la gamba al banco»."
+  },
+  {
+   "id": "gamba_banco",
+   "titolo": "Aprire la gamba al banco: molla e ammortizzatore",
+   "gruppo": "Sospensioni e sterzo",
+   "livello": 3,
+   "tempo": "1 ora per gamba",
+   "vista": "banco",
+   "passi": [
+    "compressa",
+    "dado_tolto",
+    "testa_tolta",
+    "tampone_tolto",
+    "rilasciata",
+    "molla_tolta"
+   ],
+   "quando": [
+    "Seconda parte del cambio degli ammortizzatori davanti",
+    "Molla rotta o cuscinetto in alto che scatta sterzando"
+   ],
+   "serve": [
+    "Compressore per molle in buono stato",
+    "Morsa",
+    "Dado dello stelo nuovo"
+   ],
+   "sicurezza": [
+    "PERICOLO: la molla compressa può uccidere. Occhiali, mai la faccia sopra lo stelo.",
+    "Se il compressore scivola o è storto, non si usa.",
+    "La prima volta falla aprire in officina: costa poco."
+   ],
+   "extra": [
+    [
+     "molla_tolta=1",
+     "confronta"
+    ]
+   ],
+   "pezzi": [
+    "molla_ant"
+   ]
+  },
+  {
+   "id": "ammortizzatori_dietro",
+   "titolo": "Cambiare gli ammortizzatori dietro",
+   "gruppo": "Sospensioni e sterzo",
+   "livello": 2,
+   "tempo": "1 ora per lato",
+   "vista": "sospensione_post",
+   "passi": [
+    "a_terra",
+    "bulloni_tolti",
+    "ruota_tolta",
+    "vite_alta_tolta",
+    "bullone_basso_tolto",
+    "ammortizzatore_tolto"
+   ],
+   "quando": [
+    "Dietro saltella sulle buche",
+    "Olio sull'ammortizzatore"
+   ],
+   "serve": [
+    "Due ammortizzatori",
+    "Dadi nuovi",
+    "Sbloccante, dato la sera prima"
+   ],
+   "sicurezza": [
+    "Cavalletti sotto la scocca, sempre. Il cric alza, non regge.",
+    "PERICOLO: il cric deve reggere l'assale PRIMA di togliere la vite in alto."
+   ],
+   "extra": [
+    [
+     "ammortizzatore_tolto=1",
+     "confronta"
+    ],
+    [
+     "fine",
+     "altra_ruota"
+    ]
+   ],
+   "pezzi": [
+    "ammortizzatore_post"
+   ]
+  },
+  {
+   "id": "molle_dietro",
+   "titolo": "Cambiare le molle dietro",
+   "gruppo": "Sospensioni e sterzo",
+   "livello": 3,
+   "tempo": "2 ore",
+   "vista": "sospensione_post",
+   "passi": [
+    "a_terra",
+    "bulloni_tolti",
+    "ruota_tolta",
+    "vite_alta_tolta",
+    "bullone_basso_tolto",
+    "ammortizzatore_tolto",
+    "assale_abbassato",
+    "molla_tolta",
+    "tampone_tolto"
+   ],
+   "quando": [
+    "Auto bassa dietro o da un lato",
+    "Molla rotta: spesso si spezza l'ultima spira"
+   ],
+   "serve": [
+    "Due molle",
+    "Tamponi e anelli di gomma",
+    "Un cric robusto per l'assale"
+   ],
+   "sicurezza": [
+    "Cavalletti sotto la scocca, sempre. Il cric alza, non regge.",
+    "PERICOLO: la molla può schizzare via. Si abbassa piano, mani lontane.",
+    "Tubi freno e cavi non devono mai tirare."
+   ],
+   "extra": [
+    [
+     "molla_tolta=1",
+     "confronta"
+    ]
+   ],
+   "pezzi": [
+    "molla_post"
+   ]
+  },
+  {
+   "id": "bielletta",
+   "titolo": "Cambiare la bielletta della barra",
+   "gruppo": "Sospensioni e sterzo",
+   "livello": 1,
+   "tempo": "40 min per lato",
+   "vista": "montati",
+   "passi": [
+    "dado_semiasse_allentato",
+    "a_terra",
+    "bulloni_tolti",
+    "ruota_tolta",
+    "bielletta_tolta"
+   ],
+   "quando": [
+    "Toc toc sulle buche piccole, a bassa velocità"
+   ],
+   "serve": [
+    "Una bielletta per lato, coi suoi dadi",
+    "Sbloccante"
+   ],
+   "sicurezza": [
+    "Cavalletti sotto la scocca, sempre. Il cric alza, non regge."
+   ],
+   "extra": [
+    [
+     "bielletta_tolta=1",
+     "confronta"
+    ],
+    [
+     "fine",
+     "altra_ruota"
+    ]
+   ],
+   "pezzi": [
+    "bielletta_ant"
+   ]
+  },
+  {
+   "id": "testina",
+   "titolo": "Cambiare la testina dello sterzo",
+   "gruppo": "Sospensioni e sterzo",
+   "livello": 2,
+   "tempo": "1 ora",
+   "vista": "montati",
+   "passi": [
+    "dado_semiasse_allentato",
+    "a_terra",
+    "bulloni_tolti",
+    "ruota_tolta",
+    "testina_tolta"
+   ],
+   "quando": [
+    "Volante che balla o scatta",
+    "Ruota con gioco afferrandola ai lati",
+    "Cuffia della testina rotta"
+   ],
+   "serve": [
+    "Testina del lato giusto",
+    "Dado nuovo",
+    "Estrattore per testine"
+   ],
+   "sicurezza": [
+    "Cavalletti sotto la scocca, sempre. Il cric alza, non regge.",
+    "Lo sterzo è sicurezza: dado nuovo e coppia giusta."
+   ],
+   "extra": [
+    [
+     "testina_tolta=1",
+     "conta_giri"
+    ],
+    [
+     "fine",
+     "convergenza"
+    ]
+   ],
+   "pezzi": [
+    "testina_sterzo_ant"
+   ]
+  },
+  {
+   "id": "braccio",
+   "titolo": "Cambiare il braccio della sospensione",
+   "gruppo": "Sospensioni e sterzo",
+   "livello": 3,
+   "tempo": "3 ore per lato",
+   "vista": "montati",
+   "passi": [
+    "dado_semiasse_allentato",
+    "a_terra",
+    "bulloni_tolti",
+    "ruota_tolta",
+    "coppiglia_tolta",
+    "perno_tolto",
+    "apertura",
+    "scostamento",
+    "viti_tolte",
+    "tubo_sganciato",
+    "supporto_tolto",
+    "bielletta_tolta",
+    "bulloni_montante_tolti",
+    "dado_duomo_tolto",
+    "ammortizzatore_tolto",
+    "viti_disco_tolte",
+    "disco_tolto",
+    "sensore_tolto",
+    "testina_tolta",
+    "dado_semiasse_tolto",
+    "bullone_sfera_tolto",
+    "montante_tolto",
+    "bulloni_braccio_tolti",
+    "braccio_tolto"
+   ],
+   "quando": [
+    "Colpo secco frenando o partendo",
+    "Sfera con gioco, boccole strappate",
+    "Auto che tira da un lato"
+   ],
+   "serve": [
+    "Braccio completo, meglio tutti e due",
+    "Bullone della sfera e dadi nuovi",
+    "Dado della semiasse nuovo",
+    "Dinamometrica che arriva a 240 Nm"
+   ],
+   "sicurezza": [
+    "Cavalletti sotto la scocca, sempre. Il cric alza, non regge.",
+    "Qui si smonta tutto fino al montante. Sull'auto vera spesso basta liberare sfera e bulloni: decidi guardando lo spazio."
+   ],
+   "extra": [
+    [
+     "braccio_tolto=1",
+     "confronta"
+    ],
+    [
+     "fine",
+     "convergenza"
+    ]
+   ],
+   "pezzi": [
+    "braccio_ant"
+   ]
+  },
+  {
+   "id": "olio",
+   "titolo": "Cambiare olio e filtro del motore",
+   "gruppo": "Motore",
+   "livello": 1,
+   "tempo": "45 min",
+   "vista": "motore",
+   "passi": [
+    "olio_scolato",
+    "filtro_olio_tolto"
+   ],
+   "quando": [
+    "Ai chilometri del libretto, o una volta l'anno",
+    "Olio nero e sotto il minimo"
+   ],
+   "serve": [
+    "Olio della gradazione del libretto: 2,8 litri col filtro (manuale Fiat)",
+    "Filtro nuovo",
+    "Rondella del tappo",
+    "Vaschetta, imbuto, stracci"
+   ],
+   "sicurezza": [
+    "Olio caldo: guanti.",
+    "L'olio usato va all'isola ecologica, mai nel tombino.",
+    "Cavalletti sotto la scocca, sempre. Il cric alza, non regge."
+   ],
+   "extra": [
+    [
+     "fine",
+     "serraggio_olio"
+    ]
+   ],
+   "pezzi": [
+    "filtro_olio"
+   ],
+   "senza": "Al filtro e al tappo si arriva da sotto: il resto del motore non si tocca."
+  },
+  {
+   "id": "candele",
+   "titolo": "Cambiare le candele",
+   "gruppo": "Motore",
+   "livello": 1,
+   "tempo": "45 min",
+   "vista": "motore",
+   "passi": [
+    "accensione_tolta"
+   ],
+   "quando": [
+    "Ai chilometri del libretto",
+    "Motore che strappa o consuma di più"
+   ],
+   "serve": [
+    "Quattro candele del codice giusto",
+    "Bussola per candele",
+    "Dinamometrica piccola"
+   ],
+   "sicurezza": [
+    "Motore FREDDO: la testata è di alluminio.",
+    "Mai avviare con un cavo staccato."
+   ],
+   "extra": [
+    [
+     "inizio",
+     "prepara_motore"
+    ],
+    [
+     "accensione_tolta=1",
+     "leggi_candele"
+    ],
+    [
+     "fine",
+     "prova_motore"
+    ]
+   ],
+   "pezzi": [
+    "candela"
+   ],
+   "nota": "Per arrivarci si toglie la scatola del filtro: vedi «Cambiare il filtro dell'aria»."
+  },
+  {
+   "id": "filtro_aria",
+   "titolo": "Cambiare il filtro dell'aria",
+   "gruppo": "Motore",
+   "livello": 1,
+   "tempo": "10 min",
+   "vista": "aria",
+   "passi": [
+    "coperchio_tolto",
+    "filtro_tolto"
+   ],
+   "quando": [
+    "Ai chilometri del libretto",
+    "Prima, se giri su strade polverose"
+   ],
+   "serve": [
+    "Filtro nuovo, 282 x 123 x 48 mm",
+    "Panno pulito"
+   ],
+   "sicurezza": [
+    "Motore spento.",
+    "Niente deve cadere nella farfalla."
+   ],
+   "extra": [
+    [
+     "filtro_tolto=1",
+     "confronta"
+    ]
+   ],
+   "pezzi": [
+    "filtro_aria"
+   ]
+  },
+  {
+   "id": "cinghia_servizi",
+   "titolo": "Cambiare la cinghia dei servizi",
+   "gruppo": "Motore",
+   "livello": 1,
+   "tempo": "1 ora",
+   "vista": "motore",
+   "passi": [
+    "servizi_tolti"
+   ],
+   "quando": [
+    "Fischio appena avviato",
+    "Crepe tra le gole",
+    "Spia della batteria accesa"
+   ],
+   "serve": [
+    "Cinghia uguale alla vecchia",
+    "Leva per tenderla"
+   ],
+   "sicurezza": [
+    "Batteria staccata: dietro l'alternatore c'è corrente diretta.",
+    "Dita lontane dalle pulegge a motore acceso."
+   ],
+   "extra": [
+    [
+     "servizi_tolti=1",
+     "confronta"
+    ],
+    [
+     "fine",
+     "prova_motore"
+    ]
+   ],
+   "pezzi": [
+    "cinghia_servizi",
+    "alternatore"
+   ]
+  },
+  {
+   "id": "distribuzione",
+   "titolo": "Cambiare cinghia di distribuzione e pompa dell'acqua",
+   "gruppo": "Motore",
+   "livello": 3,
+   "tempo": "5 ore",
+   "vista": "motore",
+   "passi": [
+    "servizi_tolti",
+    "giri=4",
+    "puleggia_tolta",
+    "carter_tolto",
+    "cinghia_tolta",
+    "pompa_tolta",
+    "giri=6"
+   ],
+   "quando": [
+    "Agli anni o ai chilometri del libretto: NON si aspetta che si rompa",
+    "Prima di un viaggio, su un'auto di cui non sai la storia"
+   ],
+   "serve": [
+    "Kit: cinghia, tenditore, pompa",
+    "Dime di fasatura per il 1.2 8v",
+    "Sigillante per la pompa",
+    "Antigelo e acqua demineralizzata"
+   ],
+   "sicurezza": [
+    "Motore freddo e batteria staccata.",
+    "Un errore qui costa il motore: fatti controllare la fase prima di avviare.",
+    "Motore sempre sostenuto quando togli il supporto."
+   ],
+   "extra": [
+    [
+     "inizio",
+     "prepara_cinghia"
+    ],
+    [
+     "pompa_tolta=1",
+     "confronta"
+    ],
+    [
+     "fine",
+     "riempi_acqua"
+    ],
+    [
+     "fine",
+     "prova_motore"
+    ]
+   ],
+   "pezzi": [
+    "cinghia_distribuzione",
+    "pompa_acqua"
+   ],
+   "stato": {
+    "estratto": 1.0
+   },
+   "senza": "Il motore si vede da solo per mostrare la cinghia: sull'auto resta al suo posto, quindi estrazione, scarico e candele non sono passi di questa lezione."
+  },
+  {
+   "id": "valvole",
+   "titolo": "Controllare il gioco valvole e la guarnizione del coperchio",
+   "gruppo": "Motore",
+   "livello": 2,
+   "tempo": "2 ore",
+   "vista": "motore",
+   "passi": [
+    "accensione_tolta",
+    "coperchio_tolto"
+   ],
+   "quando": [
+    "Ticchettio in alto a motore caldo",
+    "Olio che cola sul motore dal coperchio"
+   ],
+   "serve": [
+    "Guarnizione del coperchio",
+    "Spessimetro",
+    "Carta e penna"
+   ],
+   "sicurezza": [
+    "Motore FREDDO: a caldo le misure sono sbagliate."
+   ],
+   "extra": [
+    [
+     "inizio",
+     "prepara_motore"
+    ],
+    [
+     "coperchio_tolto=1",
+     "gioco"
+    ],
+    [
+     "fine",
+     "prova_motore"
+    ]
+   ],
+   "pezzi": [
+    "coperchio_punterie"
+   ],
+   "stato": {
+    "estratto": 1.0
+   },
+   "senza": "Il motore si vede da solo per far vedere il coperchio: sull'auto si toglie solo la scatola del filtro dell'aria, e quello che dà fastidio sulla tua versione."
+  },
+  {
+   "id": "guarnizione_testata",
+   "titolo": "Cambiare la guarnizione della testata",
+   "gruppo": "Motore",
+   "livello": 3,
+   "tempo": "2 giorni",
+   "vista": "motore",
+   "passi": [
+    "servizi_tolti",
+    "accensione_tolta",
+    "aspirazione_tolta",
+    "scarico_tolto",
+    "giri=4",
+    "puleggia_tolta",
+    "carter_tolto",
+    "cinghia_tolta",
+    "coperchio_tolto",
+    "camme_tolte",
+    "punterie_tolte",
+    "testata_tolta",
+    "giri=6"
+   ],
+   "quando": [
+    "Bolle nella vaschetta a motore acceso",
+    "Olio color caffelatte",
+    "Liquido che cala e fumo bianco dolciastro"
+   ],
+   "serve": [
+    "Serie guarnizioni della testata",
+    "Viti della testata nuove",
+    "Kit distribuzione",
+    "Goniometro e dinamometrica",
+    "Olio, filtro, antigelo"
+   ],
+   "sicurezza": [
+    "Lavoro lungo: fai foto di tutto e sacchetti con le etichette.",
+    "Benzina e liquido scolati prima.",
+    "La prima volta solo con chi l'ha già fatto."
+   ],
+   "extra": [
+    [
+     "inizio",
+     "prepara_cinghia"
+    ],
+    [
+     "testata_tolta=1",
+     "pulisci_testata"
+    ],
+    [
+     "fine",
+     "riempi_acqua"
+    ],
+    [
+     "fine",
+     "serraggio_olio"
+    ]
+   ],
+   "pezzi": [
+    "guarnizione_testata"
+   ],
+   "stato": {
+    "estratto": 1.0
+   },
+   "senza": "Il motore si vede da solo. Le valvole si smontano solo se la rettifica lo chiede: si vedono nella vista Motore dell'Officina libera."
+  },
+  {
+   "id": "liquido",
+   "titolo": "Cambiare il liquido di raffreddamento",
+   "gruppo": "Acqua, benzina e scarico",
+   "livello": 2,
+   "tempo": "1 ora e mezza",
+   "vista": "raffreddamento",
+   "passi": [
+    "tappo_tolto",
+    "spurgo_aperto",
+    "manicotto_basso_tolto",
+    "temperatura=98!",
+    "temperatura=20!"
+   ],
+   "quando": [
+    "Agli anni del libretto",
+    "Liquido marrone o con ruggine",
+    "Dopo aver cambiato un pezzo dell'impianto"
+   ],
+   "serve": [
+    "Antigelo del tipo giusto e acqua demineralizzata: 4,6 litri in tutto (manuale Fiat)",
+    "Bacinella da 6 litri",
+    "Una fascetta nuova"
+   ],
+   "sicurezza": [
+    "PERICOLO: mai aprire il tappo a caldo.",
+    "L'antigelo è velenoso e dolce: lontano da bambini e animali."
+   ],
+   "extra": [],
+   "pezzi": [
+    "liquido"
+   ]
+  },
+  {
+   "id": "radiatore",
+   "titolo": "Cambiare il radiatore",
+   "gruppo": "Acqua, benzina e scarico",
+   "livello": 2,
+   "tempo": "3 ore",
+   "vista": "raffreddamento",
+   "passi": [
+    "tappo_tolto",
+    "spurgo_aperto",
+    "manicotto_basso_tolto",
+    "manicotto_alto_tolto",
+    "ventola_tolta",
+    "radiatore_tolto",
+    "temperatura=98!",
+    "temperatura=20!"
+   ],
+   "quando": [
+    "Perdita dalle alette o dai fianchi",
+    "Motore che scalda con ventola e termostato buoni"
+   ],
+   "serve": [
+    "Radiatore",
+    "Fascette nuove",
+    "Antigelo e acqua demineralizzata"
+   ],
+   "sicurezza": [
+    "Motore freddo e batteria staccata: la ventola può partire da sola.",
+    "Sull'auto prima si tolgono paraurti, staffe e traversa superiore."
+   ],
+   "extra": [
+    [
+     "radiatore_tolto=1",
+     "confronta"
+    ]
+   ],
+   "pezzi": [
+    "radiatore",
+    "elettroventola",
+    "manicotto_superiore",
+    "manicotto_inferiore"
+   ]
+  },
+  {
+   "id": "pompa_benzina",
+   "titolo": "Cambiare la pompa della benzina",
+   "gruppo": "Acqua, benzina e scarico",
+   "livello": 3,
+   "tempo": "1 ora e mezza",
+   "vista": "alimentazione",
+   "passi": [
+    "scaricata",
+    "mandata_staccata",
+    "ghiera_svitata",
+    "pompa_tolta"
+   ],
+   "quando": [
+    "Il motore gira ma non parte, e girando la chiave non si sente ronzare",
+    "Prima controlla fusibile e interruttore inerziale"
+   ],
+   "serve": [
+    "Pompa completa",
+    "Guarnizione della ghiera",
+    "Attrezzo a bracci per la ghiera",
+    "Estintore"
+   ],
+   "sicurezza": [
+    "PERICOLO: benzina. All'aperto, batteria staccata, niente fiamme, niente scintille.",
+    "Serbatoio il più vuoto possibile."
+   ],
+   "extra": [
+    [
+     "pompa_tolta=1",
+     "confronta"
+    ]
+   ],
+   "pezzi": [
+    "pompa_benzina"
+   ],
+   "senza": "Si passa da sotto il sedile dietro: il serbatoio resta al suo posto, quindi i passi per calarlo non servono."
+  },
+  {
+   "id": "silenziatore",
+   "titolo": "Cambiare il silenziatore",
+   "gruppo": "Acqua, benzina e scarico",
+   "livello": 1,
+   "tempo": "1 ora",
+   "vista": "scarico",
+   "passi": [
+    "fascetta_tolta",
+    "gommini_dietro_tolti",
+    "silenziatore_tolto"
+   ],
+   "quando": [
+    "Rumore forte da dietro",
+    "Buco o ruggine passante"
+   ],
+   "serve": [
+    "Silenziatore",
+    "Collare e gommini nuovi",
+    "Pasta per scarichi",
+    "Sbloccante"
+   ],
+   "sicurezza": [
+    "Scarico FREDDO.",
+    "Cavalletti sotto la scocca, sempre. Il cric alza, non regge.",
+    "Motore acceso solo all'aperto."
+   ],
+   "extra": [
+    [
+     "silenziatore_tolto=1",
+     "confronta"
+    ],
+    [
+     "fine",
+     "ascolta_scarico"
+    ]
+   ],
+   "pezzi": [
+    "silenziatore_post"
+   ]
+  },
+  {
+   "id": "tubo_scarico",
+   "titolo": "Cambiare il tubo centrale dello scarico",
+   "gruppo": "Acqua, benzina e scarico",
+   "livello": 2,
+   "tempo": "2 ore, in due",
+   "vista": "scarico",
+   "passi": [
+    "fascetta_tolta",
+    "gommini_dietro_tolti",
+    "silenziatore_tolto",
+    "dadi_flangia_tolti",
+    "gommini_centrali_tolti",
+    "tubo_tolto"
+   ],
+   "quando": [
+    "Soffio sotto il pavimento",
+    "Flessibile strappato"
+   ],
+   "serve": [
+    "Tubo centrale",
+    "Due collari coi dadi",
+    "Gommini nuovi"
+   ],
+   "sicurezza": [
+    "Scarico FREDDO.",
+    "Cavalletti sotto la scocca, sempre. Il cric alza, non regge.",
+    "Se il flessibile si strappa spesso, controlla i supporti del motore."
+   ],
+   "extra": [
+    [
+     "tubo_tolto=1",
+     "confronta"
+    ],
+    [
+     "fine",
+     "ascolta_scarico"
+    ]
+   ],
+   "pezzi": [
+    "tubo_scarico_centrale"
+   ]
+  },
+  {
+   "id": "olio_cambio",
+   "titolo": "Cambiare l'olio del cambio",
+   "gruppo": "Frizione e cambio",
+   "livello": 1,
+   "tempo": "1 ora",
+   "vista": "cambio",
+   "passi": [
+    "olio_scolato"
+   ],
+   "quando": [
+    "Marce dure a freddo",
+    "Perdita dai paraoli, dopo averli cambiati"
+   ],
+   "serve": [
+    "1,65 litri di olio del tipo del libretto (manuale Fiat)",
+    "Siringa o tubo con imbuto",
+    "Vaschetta"
+   ],
+   "sicurezza": [
+    "Cavalletti sotto la scocca, sempre. Il cric alza, non regge.",
+    "Auto in piano, altrimenti il livello è falso."
+   ],
+   "extra": [],
+   "pezzi": [
+    "tappo_cambio"
+   ]
+  },
+  {
+   "id": "frizione",
+   "titolo": "Cambiare la frizione",
+   "gruppo": "Frizione e cambio",
+   "livello": 3,
+   "tempo": "6 ore, in due",
+   "vista": "cambio",
+   "passi": [
+    "olio_scolato",
+    "semiassi_tolte",
+    "cambio_svitato",
+    "cambio_tolto",
+    "spingidisco_tolto"
+   ],
+   "quando": [
+    "Il motore sale di giri e l'auto no",
+    "Pedale duro, strappi in partenza",
+    "Rumore che cambia premendo il pedale"
+   ],
+   "serve": [
+    "Kit: disco, spingidisco, reggispinta",
+    "Attrezzo per centrare il disco",
+    "Olio del cambio, 1,65 litri",
+    "Paraoli e anelli elastici delle semiassi"
+   ],
+   "sicurezza": [
+    "PERICOLO: cambio e motore vanno sostenuti prima di togliere il supporto.",
+    "Il cambio pesa 33 kg: in due, o col cric da cambi.",
+    "Prima si smontano ruote, montanti e motorino d'avviamento: non sono in questa lezione."
+   ],
+   "extra": [
+    [
+     "spingidisco_tolto=1",
+     "reggispinta"
+    ],
+    [
+     "fine",
+     "registra_cavo"
+    ]
+   ],
+   "pezzi": [
+    "disco_frizione",
+    "spingidisco"
+   ]
+  },
+  {
+   "id": "cavo_frizione",
+   "titolo": "Cambiare e regolare il cavo della frizione",
+   "gruppo": "Frizione e cambio",
+   "livello": 2,
+   "tempo": "1 ora e mezza",
+   "vista": "comandi",
+   "passi": [
+    "cavi_marce_staccati",
+    "mollette_tolte",
+    "cavi_marce_tolti",
+    "registro_tolto",
+    "cavo_frizione_tolto"
+   ],
+   "quando": [
+    "Pedale duro o a scatti",
+    "Pedale basso e marce che grattano"
+   ],
+   "serve": [
+    "Cavo della lunghezza giusta",
+    "Metro",
+    "Occhiali"
+   ],
+   "sicurezza": [
+    "Motore spento, freno a mano, marcia in folle.",
+    "Batteria tolta: i cavi passano lì sotto."
+   ],
+   "extra": [
+    [
+     "cavo_frizione_tolto=1",
+     "confronta"
+    ],
+    [
+     "fine",
+     "registra_cavo"
+    ]
+   ],
+   "pezzi": [
+    "cavo_frizione"
+   ]
+  },
+  {
+   "id": "batteria",
+   "titolo": "Cambiare la batteria",
+   "gruppo": "Elettrico",
+   "livello": 1,
+   "tempo": "20 min",
+   "vista": "impianto_elettrico",
+   "passi": [
+    "negativo_staccato",
+    "positivo_staccato",
+    "batteria_tolta"
+   ],
+   "quando": [
+    "Avviamento lento al mattino",
+    "Più di cinque o sei anni",
+    "Meno di 12 volt dopo una notte ferma"
+   ],
+   "serve": [
+    "Batteria con stesse misure e poli dallo stesso lato",
+    "Spazzola, vaselina"
+   ],
+   "sicurezza": [
+    "PRIMA il meno, per ultimo il meno.",
+    "Acido: guanti e occhiali.",
+    "La batteria vecchia va riconsegnata."
+   ],
+   "extra": [
+    [
+     "batteria_tolta=1",
+     "confronta"
+    ]
+   ],
+   "pezzi": [
+    "batteria"
+   ]
+  },
+  {
+   "id": "lampade",
+   "titolo": "Cambiare le lampade davanti",
+   "gruppo": "Elettrico",
+   "livello": 1,
+   "tempo": "15 min",
+   "vista": "impianto_elettrico",
+   "passi": [
+    "lampade_tolte"
+   ],
+   "quando": [
+    "Una luce spenta",
+    "Lampada annerita"
+   ],
+   "serve": [
+    "Lampada con la stessa sigla",
+    "Fazzoletto pulito"
+   ],
+   "sicurezza": [
+    "Luci spente e lampada fredda."
+   ],
+   "extra": [
+    [
+     "inizio",
+     "prepara_lampada"
+    ]
+   ],
+   "pezzi": [
+    "lampada_h4",
+    "lampada_py21w"
+   ]
+  },
+  {
+   "id": "fusibili",
+   "titolo": "Trovare e cambiare un fusibile o un relè",
+   "gruppo": "Elettrico",
+   "livello": 1,
+   "tempo": "10 min",
+   "vista": "impianto_elettrico",
+   "passi": [
+    "centralina_aperta",
+    "fusibili_tolti"
+   ],
+   "quando": [
+    "Smette di funzionare tutto insieme qualcosa di elettrico"
+   ],
+   "serve": [
+    "Fusibili di scorta",
+    "Pinzetta di plastica",
+    "Tester, se ce l'hai"
+   ],
+   "sicurezza": [
+    "Quadro spento.",
+    "Mai un fusibile più grande, mai un filo al suo posto."
+   ],
+   "extra": [],
+   "pezzi": []
+  },
+  {
+   "id": "paraurti",
+   "titolo": "Togliere il paraurti e i fari davanti",
+   "gruppo": "Carrozzeria e interni",
+   "livello": 2,
+   "tempo": "2 ore, in due",
+   "vista": "carrozzeria",
+   "passi": [
+    "leva_tirata",
+    "cofano_aperto",
+    "griglia_tolta",
+    "serratura_tolta",
+    "targa_tolta",
+    "fendinebbia_tolti",
+    "ruote_tolte",
+    "passaruota_tolti",
+    "paraurti_tolto",
+    "fari_tolti"
+   ],
+   "quando": [
+    "Paraurti rotto",
+    "Per arrivare a radiatore, fari e traversa"
+   ],
+   "serve": [
+    "Coperta da mettere per terra",
+    "Clip e viti di scorta",
+    "Torx T30"
+   ],
+   "sicurezza": [
+    "Batteria staccata per fari e fendinebbia.",
+    "Cavalletti sotto la scocca, sempre. Il cric alza, non regge."
+   ],
+   "extra": [],
+   "pezzi": [
+    "paraurti_ant"
+   ]
+  },
+  {
+   "id": "alzacristallo",
+   "titolo": "Cambiare l'alzacristallo",
+   "gruppo": "Carrozzeria e interni",
+   "livello": 2,
+   "tempo": "2 ore",
+   "vista": "porte",
+   "passi": [
+    "porte_aperte",
+    "pannelli_tolti",
+    "vetri_tolti",
+    "alzacristalli_tolti"
+   ],
+   "quando": [
+    "Il motorino gira e il vetro no",
+    "Vetro storto o caduto nella porta"
+   ],
+   "serve": [
+    "Alzacristallo del lato giusto",
+    "Telo per la porta",
+    "Leva di plastica e clip di scorta"
+   ],
+   "sicurezza": [
+    "Batteria staccata.",
+    "Guanti: i bordi del vetro e della lamiera tagliano."
+   ],
+   "extra": [
+    [
+     "alzacristalli_tolti=1",
+     "confronta"
+    ]
+   ],
+   "pezzi": [
+    "alzacristallo_ant"
+   ]
+  },
+  {
+   "id": "serratura",
+   "titolo": "Cambiare la serratura di una porta",
+   "gruppo": "Carrozzeria e interni",
+   "livello": 2,
+   "tempo": "2 ore",
+   "vista": "porte",
+   "passi": [
+    "porte_aperte",
+    "pannelli_tolti",
+    "vetri_tolti",
+    "serrature_tolte"
+   ],
+   "quando": [
+    "La chiusura centralizzata non muove una porta",
+    "Porta che si apre solo da fuori o da dentro"
+   ],
+   "serve": [
+    "Serratura del lato giusto",
+    "Telo per la porta",
+    "Clip di scorta"
+   ],
+   "sicurezza": [
+    "Batteria staccata.",
+    "Prova SEMPRE a porta aperta."
+   ],
+   "extra": [
+    [
+     "serrature_tolte=1",
+     "confronta"
+    ]
+   ],
+   "pezzi": [
+    "serratura_porta"
+   ]
+  },
+  {
+   "id": "molle_portellone",
+   "titolo": "Cambiare le molle a gas del portellone",
+   "gruppo": "Carrozzeria e interni",
+   "livello": 1,
+   "tempo": "15 min, in due",
+   "vista": "porte",
+   "passi": [
+    "portellone_aperto",
+    "molle_tolte"
+   ],
+   "quando": [
+    "Il portellone non resta su"
+   ],
+   "serve": [
+    "Due molle a gas uguali",
+    "Un aiutante"
+   ],
+   "sicurezza": [
+    "Le mani dell'aiutante, non un bastone.",
+    "PERICOLO: molle in pressione, mai aprirle."
+   ],
+   "extra": [
+    [
+     "molle_tolte=1",
+     "confronta"
+    ]
+   ],
+   "pezzi": [
+    "molla_gas_portellone"
+   ]
+  },
+  {
+   "id": "tergilunotto",
+   "titolo": "Cambiare il motorino del tergilunotto",
+   "gruppo": "Carrozzeria e interni",
+   "livello": 2,
+   "tempo": "1 ora",
+   "vista": "porte",
+   "passi": [
+    "portellone_aperto",
+    "pannello_tolto",
+    "braccio_tolto",
+    "motorino_tolto"
+   ],
+   "quando": [
+    "Spazzola ferma, e il fusibile è buono",
+    "Si ferma a metà vetro"
+   ],
+   "serve": [
+    "Motorino",
+    "Gommino dell'albero",
+    "Nastro di carta"
+   ],
+   "sicurezza": [
+    "Quadro spento.",
+    "Prima controlla fusibile e fili nel soffietto."
+   ],
+   "extra": [
+    [
+     "motorino_tolto=1",
+     "confronta"
+    ]
+   ],
+   "pezzi": [
+    "motorino_tergilunotto"
+   ],
+   "senza": "Luci targa e maniglione si possono lasciare: per il motorino basta il pannello."
+  },
+  {
+   "id": "specchio",
+   "titolo": "Cambiare lo specchio esterno",
+   "gruppo": "Carrozzeria e interni",
+   "livello": 1,
+   "tempo": "20 min",
+   "vista": "porte",
+   "passi": [
+    "specchi_tolti"
+   ],
+   "quando": [
+    "Guscio rotto o specchio che non sta fermo"
+   ],
+   "serve": [
+    "Specchio del lato giusto"
+   ],
+   "sicurezza": [
+    "Reggilo da fuori: cadendo riga la porta."
+   ],
+   "extra": [
+    [
+     "specchi_tolti=1",
+     "confronta"
+    ]
+   ],
+   "pezzi": []
+  },
+  {
+   "id": "sedile",
+   "titolo": "Togliere un sedile davanti",
+   "gruppo": "Carrozzeria e interni",
+   "livello": 2,
+   "tempo": "40 min, in due",
+   "vista": "interni",
+   "passi": [
+    "sedili",
+    "viti_davanti_tolte",
+    "viti_dietro_tolte",
+    "sedili_tolti"
+   ],
+   "quando": [
+    "Per pulire o asciugare il tappeto",
+    "Guida del sedile rotta"
+   ],
+   "serve": [
+    "Coperta",
+    "Un aiutante"
+   ],
+   "sicurezza": [
+    "Batteria staccata da dieci minuti: ci sono i pretensionatori.",
+    "Viti del sedile sempre alla coppia: è sicurezza."
+   ],
+   "extra": [
+    [
+     "fine",
+     "radio_airbag"
+    ]
+   ],
+   "pezzi": [
+    "sedile_ant"
+   ]
+  },
+  {
+   "id": "radio",
+   "titolo": "Togliere e rimettere la radio",
+   "gruppo": "Carrozzeria e interni",
+   "livello": 1,
+   "tempo": "15 min",
+   "vista": "plancia",
+   "passi": [
+    "radio_tolta"
+   ],
+   "quando": [
+    "Cambiare la radio",
+    "Un altoparlante muto: prima si guardano le spine"
+   ],
+   "serve": [
+    "Due chiavi a U per autoradio"
+   ],
+   "sicurezza": [
+    "Quadro spento.",
+    "Codice della radio a portata di mano."
+   ],
+   "extra": [],
+   "pezzi": [
+    "autoradio"
+   ]
+  }
+ ],
+ "extra": {
+  "confronta": {
+   "titolo": "Metti vicini vecchio e nuovo",
+   "fai": [
+    "Appoggia i due pezzi uno accanto all'altro",
+    "Stessa forma, stesse misure, stessi attacchi",
+    "Se qualcosa non torna, fermati: si cambia il ricambio, non si adatta l'auto"
+   ],
+   "perche": "È il controllo che costa meno: un pezzo sbagliato si scopre qui, non a lavoro finito."
+  },
+  "prepara_dietro": {
+   "titolo": "Prepara l'auto",
+   "fai": [
+    "Auto in piano, prima inserita",
+    "Cunei davanti e dietro alle ruote anteriori",
+    "Allenta i bulloni ruota a terra, mezzo giro",
+    "Cric sul punto del libretto, poi cavalletti sotto la scocca",
+    "Spingi l'auto con la mano: ferma"
+   ],
+   "perche": "Per lavorare al tamburo il freno a mano va rilasciato: a tenere l'auto restano marcia e cunei.",
+   "attento": "PERICOLO: mai sotto l'auto con il solo cric."
+  },
+  "prepara_motore": {
+   "titolo": "Prepara il motore",
+   "fai": [
+    "Motore freddo, da almeno un paio d'ore",
+    "Chiave tolta",
+    "Stacca il polo meno della batteria",
+    "Togli scatola del filtro aria: sotto ci sono candele e bobina"
+   ],
+   "perche": "Freddo e senza corrente: niente ustioni e niente avviamenti per sbaglio."
+  },
+  "prepara_cinghia": {
+   "titolo": "Prepara il lavoro",
+   "fai": [
+    "Motore freddo, batteria staccata",
+    "Ruota davanti destra e passaruota tolti: la distribuzione sta lì dietro",
+    "Scola il liquido di raffreddamento, se cambi la pompa",
+    "Togli le candele: il motore si gira a mano con meno fatica"
+   ],
+   "perche": "Qui vedi il motore da solo, così la cinghia si vede bene. Sull'auto vera resta al suo posto.",
+   "attento": "Se la cinghia salta anche di un dente il motore può rovinarsi. La prima volta fallo con chi l'ha già fatto."
+  },
+  "prova_freni": {
+   "titolo": "Prova i freni",
+   "fai": [
+    "PRIMA di muovere l'auto premi il pedale tante volte, finché diventa duro",
+    "Guarda il livello del liquido nel serbatoio",
+    "Nessuna goccia attorno alle ruote",
+    "Muoviti a passo d'uomo e frena piano, due o tre volte",
+    "Per i primi 200 km niente frenate violente, se non serve"
+   ],
+   "perche": "Con i pistoncini rientrati il primo colpo di pedale va a vuoto: deve succedere da fermo.",
+   "attento": "PERICOLO: pedale che scende o resta molle = l'auto NON si muove. Si cerca il perché."
+  },
+  "pistoncino": {
+   "titolo": "Controlla disco e pistoncino",
+   "fai": [
+    "Passa il dito sul bordo del disco: scalino alto = disco da cambiare",
+    "Cerca crepe e righe profonde",
+    "Guarda la cuffia del pistoncino: intera e asciutta",
+    "Pulisci le guide del supporto con la spazzola"
+   ],
+   "perche": "Pastiglie nuove su un disco rovinato fischiano e si consumano in fretta."
+  },
+  "altra_ruota": {
+   "titolo": "Ora l'altra ruota",
+   "fai": [
+    "Ripeti tutto dall'altra parte",
+    "Tieni i pezzi delle due ruote separati"
+   ],
+   "perche": "Freni, molle e ammortizzatori si cambiano sempre in coppia sullo stesso assale: altrimenti l'auto tira da un lato."
+  },
+  "convergenza": {
+   "titolo": "Convergenza e prova",
+   "fai": [
+    "Prova a passo d'uomo: nessun colpo",
+    "Volante dritto andando dritti",
+    "Prenota la convergenza dal gommista"
+   ],
+   "perche": "Toccando questi pezzi la ruota cambia direzione di pochi decimi: bastano a mangiare le gomme."
+  },
+  "polvere": {
+   "titolo": "Guarda dentro il freno",
+   "fai": [
+    "Bagna tutto con pulitore freni e raccogli con uno straccio",
+    "Misura il ferodo delle ganasce",
+    "Alza le cuffie del cilindretto: se è bagnato va cambiato anche lui",
+    "Passa l'unghia nel tamburo: niente solchi profondi"
+   ],
+   "perche": "Prima di smontare si decide che cosa ordinare.",
+   "attento": "La polvere dei freni non si respira e non si soffia."
+  },
+  "spurgo_dopo": {
+   "titolo": "Spurga e prova",
+   "fai": [
+    "Rabbocca il serbatoio con liquido nuovo",
+    "Spurga questa ruota, poi quella davanti opposta: guarda la lezione «Spurgare i freni»",
+    "Pedale alto e duro",
+    "Nessuna goccia al cilindretto dopo dieci minuti"
+   ],
+   "perche": "Aprendo il tubo è entrata aria, e l'aria si schiaccia: il pedale diventa molle.",
+   "attento": "PERICOLO: senza spurgo l'auto non si muove."
+  },
+  "riempi_freni": {
+   "titolo": "Prepara lo spurgo",
+   "fai": [
+    "Auto in piano, ruote accessibili",
+    "Aiutante seduto al posto di guida",
+    "Serbatoio pieno di liquido nuovo della classe del libretto",
+    "Copri la vernice vicino al serbatoio",
+    "Trova le quattro viti di spurgo e metti sbloccante"
+   ],
+   "perche": "Il liquido freni assorbe acqua: vecchio, bolle in discesa e il pedale va a fondo.",
+   "attento": "Motore spento."
+  },
+  "serraggio_olio": {
+   "titolo": "Avvia e controlla",
+   "fai": [
+    "Tappo di riempimento chiuso",
+    "Avvia: la spia dell'olio deve spegnersi in pochi secondi",
+    "Minimo per due minuti, guarda filtro e tappo: asciutti",
+    "Spegni, aspetta cinque minuti e rimisura con l'astina",
+    "Porta olio e filtro vecchi all'isola ecologica"
+   ],
+   "perche": "Il filtro nuovo si riempie: dopo il primo avvio il livello scende sempre un poco.",
+   "attento": "Se la spia resta accesa spegni SUBITO."
+  },
+  "prova_motore": {
+   "titolo": "Avvia e ascolta",
+   "fai": [
+    "Riattacca la batteria",
+    "Avvia: deve girare regolare su quattro cilindri",
+    "Nessuna spia, nessun rumore nuovo",
+    "Guarda sotto dopo dieci minuti: asciutto"
+   ],
+   "attento": "Se gira a tre o scoppietta spegni e ricontrolla i cavi delle candele."
+  },
+  "gioco": {
+   "titolo": "Misura il gioco delle valvole",
+   "fai": [
+    "Motore FREDDO",
+    "Gira il motore dalla vite dell'albero, finché la camma punta in alto",
+    "Infila lo spessimetro tra camma e pastiglia: deve strisciare appena",
+    "Aspirazione 0,40 e scarico 0,45 mm, più o meno 0,05: manuale Fiat",
+    "Scrivi tutte e otto le misure",
+    "Fuori misura: si cambia la pastiglia con una più spessa o più sottile"
+   ],
+   "perche": "Troppo gioco ticchetta. Troppo poco è peggio: la valvola non chiude e si brucia.",
+   "attento": "Un'altra pagina del manuale dà 0,30-0,40 e 0,40-0,50: se sei al limite, chiedi."
+  },
+  "pulisci_testata": {
+   "titolo": "Controlla la testata",
+   "fai": [
+    "Pulisci i due piani senza graffiarli",
+    "Riga metallica e spessimetro: in lungo, in largo e in diagonale",
+    "Cerca crepe tra le valvole",
+    "Meglio ancora: portala in rettifica per la prova a pressione"
+   ],
+   "perche": "La guarnizione brucia quasi sempre per un motivo: motore che ha scaldato e testata storta.",
+   "attento": "Rimontare una testata storta vuol dire rifare tutto dopo un mese."
+  },
+  "riempi_acqua": {
+   "titolo": "Riempi e togli l'aria",
+   "fai": [
+    "Versa piano antigelo e acqua demineralizzata, metà e metà",
+    "Apri le due viti di spurgo finché esce senza bolle",
+    "Scalda il motore e aspetta la ventola",
+    "Rabbocca a freddo il giorno dopo"
+   ],
+   "perche": "Guarda la lezione «Cambiare il liquido di raffreddamento»: gli ultimi passi sono gli stessi."
+  },
+  "registra_cavo": {
+   "titolo": "Prova la frizione",
+   "fai": [
+    "Pedale: corsa circa 140 mm",
+    "Prima inserita, pedale giù: l'auto non si muove",
+    "Retromarcia: entra senza grattare",
+    "Parti in piano e in salita: niente strappi, niente odore"
+   ],
+   "perche": "Un disco nuovo si assesta nei primi chilometri: ricontrolla la corsa dopo una settimana."
+  },
+  "prepara_lampada": {
+   "titolo": "Che lampada è?",
+   "fai": [
+    "Fatti aiutare: accendi una luce alla volta e guarda quale manca",
+    "Leggi la sigla sulla lampada vecchia: H4 il faro, P21W gli stop, W5W le posizioni",
+    "Se non si accende nessuna delle due, prima guarda il fusibile"
+   ],
+   "perche": "Due luci morte insieme non sono quasi mai due lampade.",
+   "attento": "I fari si cambiano meglio in coppia: quella vecchia è più gialla."
+  },
+  "radio_airbag": {
+   "titolo": "Guarda il quadro",
+   "fai": [
+    "Quadro acceso: la spia dell'airbag si accende e poi si spegne",
+    "Prova quello che hai staccato"
+   ],
+   "attento": "Spia airbag che resta accesa: serve lo strumento di diagnosi, non si prova a caso."
+  },
+  "ascolta_scarico": {
+   "titolo": "Ricontrolla dopo il primo giro",
+   "fai": [
+    "Scarico di nuovo freddo",
+    "Ristringi i due collari alla coppia",
+    "Guarda che non batta su assale e scocca"
+   ],
+   "perche": "Scaldandosi i pezzi si assestano e i dadi mollano un poco."
+  },
+  "al_banco": {
+   "titolo": "Porta la gamba al banco",
+   "fai": [
+    "Qui la gamba si apre col compressore: è la lezione «Aprire la gamba al banco»",
+    "Cambia l'ammortizzatore, e con lui tampone, cuffia e cuscinetto",
+    "Torna con la gamba già chiusa"
+   ],
+   "perche": "Sono due lavori diversi: uno sotto l'auto, l'altro in morsa."
+  },
+  "conta_giri": {
+   "titolo": "Cambia la testina contando i giri",
+   "fai": [
+    "Allenta il controdado con la chiave da 19, tenendo fermo il tirante",
+    "Svita la testina contando i giri, anche i mezzi",
+    "Scrivi il numero",
+    "Avvita quella nuova degli stessi giri",
+    "Accosta il controdado"
+   ],
+   "perche": "Con gli stessi giri la ruota resta quasi dritta, e puoi arrivare dal gommista."
+  },
+  "leggi_candele": {
+   "titolo": "Leggi le candele",
+   "fai": [
+    "Mettile in fila nell'ordine dei cilindri",
+    "Nocciola chiaro: tutto bene",
+    "Nera e secca: troppa benzina o filtro sporco",
+    "Nera e unta: passa olio",
+    "Bianca: scalda troppo"
+   ],
+   "perche": "Se una sola è diversa dalle altre, il problema è in quel cilindro."
+  },
+  "reggispinta": {
+   "titolo": "Cambia anche il reggispinta",
+   "fai": [
+    "Sfila il reggispinta vecchio dalla sua guida",
+    "Pulisci la guida e metti un velo di grasso",
+    "Infila quello nuovo e prova la leva: scorre senza grattare",
+    "Guarda il paraolio dell'albero motore: se è bagnato si cambia adesso"
+   ],
+   "perche": "Costa poco, e per arrivarci bisogna rifare tutto il lavoro."
+  }
+ },
+ "passi": {
+  "montati": {
+   "dado_semiasse_allentato=1": {
+    "fai": [
+     "Lascia l'auto a terra, freno a mano tirato e prima inserita",
+     "Togli il copriruota e raddrizza il collare ribadito del dado con un cacciavite",
+     "Metti la bussola da 32 con la leva lunga e dai mezzo giro",
+     "Allenta anche i quattro bulloni ruota, mezzo giro ciascuno"
+    ],
+    "perche": "Con la ruota sollevata il dado farebbe girare tutto: è il peso dell'auto che la tiene ferma.",
+    "attento": "Solo allentare: con l'auto a terra il dado e i bulloni devono restare avvitati."
+   },
+   "dado_semiasse_allentato=1*": {
+    "fai": [
+     "Auto in piano, freno a mano tirato e prima inserita",
+     "Metti un cuneo dietro la ruota opposta",
+     "Leva lunga e bussola da 17: mezzo giro a ogni bullone, in croce"
+    ],
+    "perche": "A ruota sollevata girerebbe insieme al bullone. A terra ci pensa il peso dell'auto a tenerla ferma.",
+    "attento": "Mezzo giro e basta. Non togliere nessun bullone finché l'auto è a terra."
+   },
+   "a_terra=0": {
+    "fai": [
+     "Metti il cric nel punto di sollevamento scritto sul libretto",
+     "Alza finché la gomma si stacca dal pavimento",
+     "Metti il cavalletto sotto un punto robusto della scocca e cala l'auto su di lui",
+     "Spingi l'auto con la mano: deve restare ferma"
+    ],
+    "perche": "La sospensione si allunga e la ruota scende: così si scarica e puoi lavorare.",
+    "attento": "PERICOLO: mai sotto l'auto, e mai con le mani nel passaruota, se la regge solo il cric."
+   },
+   "bulloni_tolti=1": {
+    "fai": [
+     "Svita i quattro bulloni in croce",
+     "Lascia per ultimo quello in alto e intanto tieni la ruota con il ginocchio",
+     "Metti i bulloni in una vaschetta, puliti"
+    ],
+    "perche": "In croce la ruota resta appoggiata bene al mozzo fino all'ultimo.",
+    "attento": "Se un bullone gratta mentre esce, guarda il filetto: rovinato si cambia."
+   },
+   "ruota_tolta=1": {
+    "fai": [
+     "Prendi la ruota ai lati, in basso",
+     "Tirala dritta verso di te",
+     "Se è incollata dalla ruggine, colpi con la mano aperta sul fianco della gomma",
+     "Mettila piatta sotto la scocca: è una sicurezza in più"
+    ],
+    "perche": "Sotto l'auto, se il cavalletto cede, la ruota tiene lo spazio",
+    "attento": "Schiena dritta: pesa più di quanto sembri."
+   },
+   "coppiglia_tolta=1": {
+    "fai": [
+     "Trova la coppiglia in fondo al perno della pinza",
+     "Schiaccia le punte con la pinza a becchi e sfilala",
+     "Mettila da parte: se è storta o arrugginita se ne monta una nuova"
+    ],
+    "perche": "La coppiglia impedisce al perno di uscire da solo mentre frenate."
+   },
+   "perno_tolto=1": {
+    "fai": [
+     "Appoggia il cacciaspine sulla punta del perno, dal lato della ruota",
+     "Piccoli colpi: il perno esce verso l'interno",
+     "Pulisci il perno con la spazzola e guarda se è consumato"
+    ],
+    "perche": "Tolto il perno la pinza può aprirsi come uno sportello.",
+    "attento": "Batti sul perno, non sulla pinza."
+   },
+   "apertura=1": {
+    "fai": [
+     "Fai leva piano con un cacciavite tra pinza e pastiglia, per scostarla appena",
+     "Ruota la pinza verso l'alto sul suo perno di guida",
+     "Legala alla molla con un filo di ferro"
+    ],
+    "perche": "Le pastiglie restano nel supporto e si vedono bene.",
+    "attento": "La pinza non deve mai pendere dal tubo del freno: dentro si rovina senza che si veda."
+   },
+   "scostamento=1": {
+    "fai": [
+     "Sfila la pastiglia esterna, poi quella interna",
+     "Segna quale era dentro e quale fuori",
+     "Misura il ferodo: sotto i 2 mm è da cambiare",
+     "Guarda se una è molto più consumata dell'altra"
+    ],
+    "perche": "Una pastiglia consumata più dell'altra vuol dire pinza o guide bloccate: cambiarle e basta non risolve.",
+    "attento": "Da adesso NESSUNO tocchi il pedale: il pistoncino può uscire."
+   },
+   "viti_tolte=1": {
+    "fai": [
+     "Spazzola le due viti dietro il montante e dai lo sbloccante",
+     "Bussola da 18 e leva lunga",
+     "Svitale tutte e due, reggendo il supporto"
+    ],
+    "perche": "Il supporto porta le pastiglie: per sfilare il disco deve togliersi di mezzo."
+   },
+   "tubo_sganciato=1": {
+    "fai": [
+     "Segui il tubo dalla pinza all'ammortizzatore",
+     "Sfila il gommino dalla sua staffa, spingendolo di lato",
+     "Controlla che il tubo non sia screpolato né gonfio"
+    ],
+    "perche": "Con il tubo libero la pinza si può spostare senza tirarlo.",
+    "attento": "Un tubo con crepe si cambia subito: è un pezzo di sicurezza."
+   },
+   "supporto_tolto=1": {
+    "fai": [
+     "Tira il supporto verso di te insieme alla pinza",
+     "Appendi tutto alla molla con un filo di ferro robusto",
+     "Controlla che il tubo non sia né piegato né tirato"
+    ],
+    "perche": "Il circuito resta chiuso: non entra aria e non serve lo spurgo."
+   },
+   "viti_disco_tolte=1": {
+    "fai": [
+     "Pulisci le teste delle due viti",
+     "Bussola da 12: una delle due ha la spina che guida il cerchio",
+     "Se è dura, un colpo secco di martello sulla bussola e riprova"
+    ],
+    "perche": "Le due viti servono solo a tenere il disco fermo quando non c'è la ruota",
+    "attento": "Se la testa si arrotonda, fermati e passa all'estrattore."
+   },
+   "disco_tolto=1": {
+    "fai": [
+     "Spruzza lo sbloccante tra disco e mozzo",
+     "Colpi di mazzuolo di gomma sulla campana, girando il disco ogni volta",
+     "Sfilalo dritto",
+     "Misura lo spessore col calibro in più punti"
+    ],
+    "perche": "Sotto lo spessore minimo scalda troppo e può creparsi.",
+    "attento": "Mai martello di ferro se il disco si deve rimontare."
+   },
+   "sensore_tolto=1": {
+    "fai": [
+     "Pulisci intorno al sensore con la spazzola",
+     "Svita la vite con l'esagono da 5",
+     "Gira il sensore un poco avanti e indietro, poi sfilalo",
+     "Libera il cavo dai fermagli"
+    ],
+    "perche": "Se resta attaccato si strappa quando si toglie il montante.",
+    "attento": "Mai tirare dal cavo: dentro si spezza e la spia ABS resta accesa."
+   },
+   "bielletta_tolta=1": {
+    "fai": [
+     "Spazzola il filetto e dai lo sbloccante",
+     "Tieni fermo il perno con l'esagono da 6",
+     "Svita il dado con la chiave da 16",
+     "Se la barra è in tensione, alza un poco il braccio con il cric"
+    ],
+    "perche": "La bielletta lega la barra stabilizzatrice all'ammortizzatore: è lei che batte sulle buche piccole."
+   },
+   "bulloni_montante_tolti=1": {
+    "fai": [
+     "Segna con il pennarello la posizione dei bulloni",
+     "Chiave 15 ferma sulla testa, 17 sul dado",
+     "Svita i due dadi ma lascia i bulloni infilati",
+     "Sfilali uno alla volta reggendo il montante"
+    ],
+    "perche": "Sono loro a tenere dritta la ruota: i segni ti riportano vicino all'assetto di prima.",
+    "attento": "Lega il montante: senza bulloni cade in fuori e tira la semiasse."
+   },
+   "dado_duomo_tolto=1": {
+    "fai": [
+     "Apri il cofano e trova il centro del duomo",
+     "Tieni fermo lo stelo con l'esagono incassato",
+     "Svita SOLO il dado da 19",
+     "Lascialo per ultimo: un aiutante regge la gamba da sotto"
+    ],
+    "perche": "È l'ultimo punto che tiene su la gamba.",
+    "attento": "PERICOLO: sotto c'è il dado da 27 che trattiene la molla compressa. Non toccarlo con la gamba sull'auto."
+   },
+   "ammortizzatore_tolto=1": {
+    "fai": [
+     "Reggi la gamba con una mano sotto la molla",
+     "Falla scendere, poi inclinala verso di te",
+     "Sfilala dal passaruota senza battere la semiasse",
+     "Appoggiala in piano sul banco"
+    ],
+    "perche": "Ora la molla è ancora compressa ma sta chiusa nella gamba: si apre solo col compressore."
+   },
+   "testina_tolta=1": {
+    "fai": [
+     "Svita il dado da 17 quasi fino in fondo, ma lascialo sul perno",
+     "Monta l'estrattore per testine e stringi finché fa uno schiocco",
+     "Togli il dado e sfila la testina",
+     "Se la cambi: conta i giri mentre la sviti dal tirante"
+    ],
+    "perche": "Il perno è conico e si pianta: l'estrattore lo spinge fuori senza rovinarlo.",
+    "attento": "Il martello sul filetto lo schiaccia, e il dado non entra più."
+   },
+   "dado_semiasse_tolto=1": {
+    "fai": [
+     "Il dado è già allentato: svitalo a mano o col cricchetto",
+     "Buttalo: quello nuovo ha il collare intero",
+     "Prova a spingere la semiasse con il palmo: deve muoversi nel mozzo"
+    ],
+    "perche": "Libera il montante dalla semiasse.",
+    "attento": "Se non si muove, un estrattore: mai martellate sul filetto."
+   },
+   "bullone_sfera_tolto=1": {
+    "fai": [
+     "Chiave 16 ferma da una parte, 13 dall'altra",
+     "Svita e sfila il bullone del tutto",
+     "Allarga appena il morsetto con un cacciavite"
+    ],
+    "perche": "Il bullone passa in una gola del perno della sfera: se resta anche solo a metà, il perno non esce."
+   },
+   "montante_tolto=1": {
+    "fai": [
+     "Fai leva in basso sul braccio finché il perno della sfera esce",
+     "Inclina il montante e sfilalo dalla semiasse",
+     "Lega la semiasse: non deve pendere",
+     "Guarda cuffie e sfera"
+    ],
+    "perche": "Con il montante al banco si cambia il cuscinetto, che vuole la pressa.",
+    "attento": "Non tirare la semiasse verso di te: il giunto interno si apre."
+   },
+   "bulloni_braccio_tolti=1": {
+    "fai": [
+     "Segna il verso dei due bulloni",
+     "Sbloccante e leva lunga",
+     "Svitali e sfilali tenendo su il braccio"
+    ],
+    "perche": "Sono i perni delle due boccole di gomma."
+   },
+   "braccio_tolto=1": {
+    "fai": [
+     "Fai leva piano tra braccio e culla",
+     "Sfilalo verso di te",
+     "Confronta quello nuovo: stesse misure, stessi fori, lato giusto"
+    ],
+    "perche": "Sfera e boccole fanno parte del braccio: si cambia intero, meglio su tutti e due i lati."
+   },
+   "braccio_tolto=0": {
+    "fai": [
+     "Pulisci gli attacchi sulla culla",
+     "Infila prima la boccola davanti, poi quella dietro",
+     "Aiutati con la leva, senza martello"
+    ]
+   },
+   "bulloni_braccio_tolti=0": {
+    "fai": [
+     "Infila i bulloni nello stesso verso di prima",
+     "Avvitali a mano, poi accostali con la chiave",
+     "Fermati lì"
+    ],
+    "perche": "La gomma delle boccole deve essere stretta nella posizione di marcia.",
+    "attento": "La coppia vera si dà con l'auto a terra: stretta adesso, la gomma si strappa in pochi mesi."
+   },
+   "montante_tolto=0": {
+    "fai": [
+     "Un velo di grasso sullo scanalato della semiasse",
+     "Infila la semiasse nel mozzo",
+     "Abbassa il braccio e guida il perno della sfera nel morsetto, fino in fondo"
+    ],
+    "attento": "Prima la semiasse, poi la sfera: al contrario non c'è spazio."
+   },
+   "bullone_sfera_tolto=0": {
+    "fai": [
+     "Controlla che la gola del perno sia davanti al foro",
+     "Bullone nuovo, infilato a mano",
+     "Stringi con la dinamometrica tenendo fermo l'altro capo"
+    ],
+    "perche": "Se il bullone non passa, il perno non è a fondo.",
+    "attento": "Pezzo di sicurezza: se la sfera esce la ruota si piega."
+   },
+   "dado_semiasse_tolto=0": {
+    "fai": [
+     "Dado nuovo, a mano per qualche giro",
+     "Accostalo col cricchetto"
+    ],
+    "perche": "La coppia vera è altissima e vuole la ruota a terra.",
+    "attento": "Mai rimontare il dado vecchio."
+   },
+   "testina_tolta=0": {
+    "fai": [
+     "Pulisci e sgrassa cono e sede",
+     "Infila il perno e avvita il dado nuovo a mano",
+     "Se gira a vuoto, premi la testina verso il basso con una leva",
+     "Stringi con la dinamometrica"
+    ],
+    "attento": "Un cono sporco non si blocca e prende gioco."
+   },
+   "ammortizzatore_tolto=0": {
+    "fai": [
+     "Porta su la gamba e infila lo stelo nel foro del duomo",
+     "Fai entrare il montante tra le due orecchie in basso",
+     "Un aiutante mette subito il dado in alto"
+    ],
+    "perche": "Il segno sul duomo o sul piattello deve tornare dov'era."
+   },
+   "dado_duomo_tolto=0": {
+    "fai": [
+     "Rimetti lo scodellino",
+     "Dado da 19 avvitato a mano",
+     "Accostalo soltanto"
+    ],
+    "perche": "Si stringe a terra, con la molla carica e la gamba nella posizione giusta."
+   },
+   "bulloni_montante_tolti=0": {
+    "fai": [
+     "Infila i due bulloni a mano nello stesso verso di prima",
+     "Porta il montante sui segni del pennarello",
+     "Chiave 15 ferma sulla testa, dinamometrica sul dado"
+    ],
+    "perche": "Da qui dipende l'inclinazione della ruota.",
+    "attento": "A fine lavoro la convergenza va controllata dal gommista."
+   },
+   "bielletta_tolta=0": {
+    "fai": [
+     "Infila il perno nel foro dell'ammortizzatore",
+     "Dado nuovo a mano",
+     "Tieni fermo il perno con l'esagono da 6 e stringi"
+    ],
+    "attento": "Se il perno gira insieme al dado la cuffia si strappa."
+   },
+   "sensore_tolto=0": {
+    "fai": [
+     "Pulisci sede e punta: via la limatura",
+     "Infila il sensore a mano, dritto",
+     "Vite con poca forza",
+     "Cavo in tutti i suoi fermagli"
+    ],
+    "attento": "Limatura o ruggine sulla punta fanno leggere male la velocità."
+   },
+   "disco_tolto=0": {
+    "fai": [
+     "Spazzola la faccia del mozzo fino al metallo pulito",
+     "Sgrassa il disco nuovo con pulitore freni: dal negozio arriva oliato",
+     "Appoggialo allineando i fori delle viti",
+     "Fallo girare: non deve oscillare"
+    ],
+    "attento": "Un granello di ruggine sotto il disco diventa vibrazione al pedale."
+   },
+   "viti_disco_tolte=0": {
+    "fai": [
+     "Pulisci i filetti",
+     "La vite con la spina va nel suo foro",
+     "Avvita a mano, poi poca coppia"
+    ],
+    "perche": "Tengono solo il disco in posizione: la forza vera la fanno i bulloni ruota."
+   },
+   "supporto_tolto=0": {
+    "fai": [
+     "Pulisci con la spazzola le guide dove scorrono le pastiglie",
+     "Un velo di grasso per freni sulle guide, mai sul disco",
+     "Porta il supporto a cavallo del disco"
+    ],
+    "perche": "Le pastiglie devono scorrere con due dita: se si piantano frena una sola."
+   },
+   "tubo_sganciato=0": {
+    "fai": [
+     "Rimetti il gommino nella staffa, a fondo",
+     "Controlla che il tubo non sia attorcigliato",
+     "Gira lo sterzo da un lato all'altro e guarda che non tocchi niente"
+    ]
+   },
+   "viti_tolte=0": {
+    "fai": [
+     "Filetti puliti",
+     "Imbocca tutte e due le viti a mano",
+     "Stringi con la dinamometrica"
+    ],
+    "perche": "Reggono tutta la forza della frenata.",
+    "attento": "Mai stringere la prima a fondo prima di avere imboccato la seconda."
+   },
+   "scostamento=0": {
+    "fai": [
+     "Apri il tappo del serbatoio e guarda il livello",
+     "Spingi indietro il pistoncino, piano e dritto, con la pinza o un attrezzo apposta",
+     "Infila la pastiglia interna, poi l'esterna",
+     "Falle scorrere con le dita"
+    ],
+    "perche": "Le pastiglie nuove sono più spesse: il pistoncino deve rientrare per far posto.",
+    "attento": "Rientrando, il liquido sale nel serbatoio: se arriva all'orlo aspirane un po'. Rovina la vernice."
+   },
+   "apertura=0": {
+    "fai": [
+     "Abbassa la pinza sopra le pastiglie",
+     "Guarda che la cuffia del pistoncino non sia pizzicata",
+     "Il ferodo guarda il disco, da tutte e due le parti"
+    ],
+    "attento": "Se la pinza non chiude, il pistoncino non è rientrato abbastanza: non forzare."
+   },
+   "perno_tolto=0": {
+    "fai": [
+     "Un velo di grasso per freni sul perno",
+     "Allinea la linguetta della pinza con le due orecchie del supporto",
+     "Spingi il perno fino in fondo"
+    ]
+   },
+   "coppiglia_tolta=0": {
+    "fai": [
+     "Infila la coppiglia nel foro in fondo al perno",
+     "Allarga le punte",
+     "Tira il perno con le dita: non deve uscire"
+    ],
+    "attento": "Senza coppiglia il perno si sfila e la pinza si apre mentre vai."
+   },
+   "ruota_tolta=0": {
+    "fai": [
+     "Spazzola la faccia del cerchio e del mozzo",
+     "Alza la ruota e infila il foro sulla spina guida",
+     "Tienila contro il mozzo con il ginocchio"
+    ]
+   },
+   "bulloni_tolti=0": {
+    "fai": [
+     "Metti tutti i bulloni a mano, per qualche giro",
+     "Accostali in croce con la chiave",
+     "Non dare ancora la coppia"
+    ],
+    "perche": "Accostati in croce il cerchio si centra da solo.",
+    "attento": "Niente grasso sui filetti: falserebbe la coppia."
+   },
+   "a_terra=1": {
+    "fai": [
+     "Togli gli attrezzi da sotto",
+     "Alza col cric quanto basta per sfilare il cavalletto",
+     "Cala piano"
+    ],
+    "perche": "Il peso torna sulla molla: ora si danno le coppie finali."
+   },
+   "dado_semiasse_allentato=0": {
+    "fai": [
+     "Freno a mano tirato",
+     "Dado da 32 con la dinamometrica grande",
+     "Ribadisci il collare nella cava della semiasse",
+     "Bulloni ruota in croce, alla coppia",
+     "Stringi ora anche braccio e duomo, se li hai toccati"
+    ],
+    "perche": "Con l'auto a terra tutto è nella posizione di marcia.",
+    "attento": "Dopo 50 km ricontrolla i bulloni ruota. Poi convergenza."
+   },
+   "dado_semiasse_allentato=0*": {
+    "fai": [
+     "Freno a mano tirato",
+     "Dinamometrica regolata alla coppia dei bulloni ruota",
+     "Stringi in croce, un clic per ciascuno",
+     "Dai ora anche le altre coppie rimaste in sospeso"
+    ],
+    "perche": "Stretti tutti uguali il disco non si storta.",
+    "attento": "Dopo 50 km ricontrolla i bulloni."
+   }
+  },
+  "posteriore": {
+   "freno_a_mano_rilasciato=1": {
+    "fai": [
+     "Controlla i cunei davanti e i cavalletti",
+     "Abbassa la leva del freno a mano",
+     "Gira la ruota con la mano: deve essere libera"
+    ],
+    "perche": "Con il freno tirato le ganasce stringono il tamburo e non lo lasciano uscire.",
+    "attento": "Senza freno a mano sono i cunei a tenere ferma l'auto."
+   },
+   "bulloni_tolti=1": {
+    "fai": [
+     "Bussola da 17 sui bulloni già allentati a terra",
+     "Svitali in croce",
+     "Tieni la ruota mentre togli l'ultimo"
+    ]
+   },
+   "ruota_tolta=1": {
+    "fai": [
+     "Afferra la ruota in basso",
+     "Tirala dritta",
+     "Mettila piatta sotto la scocca"
+    ],
+    "attento": "Se il cavalletto cede, la ruota lascia lo spazio per uscire."
+   },
+   "viti_tamburo_tolte=1": {
+    "fai": [
+     "Pulisci le due teste",
+     "Bussola da 12",
+     "Se una è dura, un colpo secco sulla bussola e riprova"
+    ],
+    "perche": "Tengono fermo il tamburo quando manca la ruota."
+   },
+   "tamburo_tolto=1": {
+    "fai": [
+     "Mazzuolo di gomma tutto intorno al bordo",
+     "Tira il tamburo dritto con due mani",
+     "Se si pianta a metà, richiudi un poco il registro delle ganasce",
+     "Bagna la polvere col pulitore freni"
+    ],
+    "perche": "Con gli anni il tamburo fa uno scalino sul bordo, e le ganasce ci si agganciano.",
+    "attento": "Non soffiare la polvere: respirarla fa male."
+   },
+   "coperchietto_tolto=1": {
+    "fai": [
+     "Cacciavite piatto sotto il bordo",
+     "Piccoli colpi girando intorno, finché esce",
+     "Controlla che dentro ci sia grasso e non acqua"
+    ]
+   },
+   "dado_tolto=1": {
+    "fai": [
+     "Raddrizza il collare ribadito",
+     "Bussola da 32 e la leva più lunga che hai",
+     "Un colpo deciso e continuo, spingendo verso il basso"
+    ],
+    "perche": "È uno dei dadi più stretti dell'auto.",
+    "attento": "PERICOLO: prima di tirare così forte prova che l'auto sia ferma sui cavalletti. Il dado si butta."
+   },
+   "mozzo_tolto=1": {
+    "fai": [
+     "Sfila il mozzo dritto; se è duro, l'estrattore",
+     "Guarda il fuso: liscio e senza segni blu",
+     "Fai girare il cuscinetto: deve essere silenzioso"
+    ],
+    "perche": "Mozzo e cuscinetto sono un pezzo solo. Toglierlo dà spazio alle mani."
+   },
+   "molla_bassa_tolta=1": {
+    "fai": [
+     "Fai una foto da vicino e una da lontano",
+     "Metti gli occhiali",
+     "Afferra il gancio della molla con la pinza a becchi, tira e sgancia"
+    ],
+    "perche": "Ogni molla ha il suo foro: la foto vale più della memoria.",
+    "attento": "Le molle saltano verso la faccia."
+   },
+   "fermi_tolti=1": {
+    "fai": [
+     "Un dito dietro il piatto a tenere fermo il perno",
+     "Premi il piattello con la pinza",
+     "Un quarto di giro e lascia: vengono via molla e piattello"
+    ],
+    "perche": "Tengono le ganasce appoggiate al piatto."
+   },
+   "cavo_staccato=1": {
+    "fai": [
+     "Tira indietro la molla del cavo con la pinza",
+     "Sfila l'occhio dalla leva della ganascia dietro"
+    ],
+    "perche": "Il cavo è quello del freno a mano."
+   },
+   "ganasce_tolte=1": {
+    "fai": [
+     "Allarga in alto le due ganasce e scavalca i pistoncini",
+     "Porta via tutto insieme: ganasce, puntone, molla alta",
+     "Metti un elastico robusto attorno al cilindretto"
+    ],
+    "perche": "L'elastico tiene dentro i pistoncini.",
+    "attento": "Da ora il pedale non si tocca."
+   },
+   "ganasce_separate=1": {
+    "fai": [
+     "Appoggia tutto sul banco nello stesso verso",
+     "Sgancia la molla alta",
+     "Togli il puntone e segna da che parte guarda",
+     "Passa la leva del freno a mano sulla ganascia nuova"
+    ],
+    "perche": "Sulla ganascia nuova la leva deve muoversi libera."
+   },
+   "cilindretto_tolto=1": {
+    "fai": [
+     "Metti una vaschetta sotto",
+     "Allenta il raccordo del tubo con la sua chiave, mai quella a forchetta",
+     "Togli le due viti dietro il piatto",
+     "Tappa subito il tubo con un cappuccio"
+    ],
+    "perche": "Se sotto le cuffie c'è bagnato, il cilindretto perde.",
+    "attento": "Il liquido freni mangia la vernice: sciacqua con acqua."
+   },
+   "cilindretto_tolto=0": {
+    "fai": [
+     "Imbocca il raccordo a mano, prima delle viti",
+     "Metti le due viti e stringile",
+     "Poi stringi il raccordo",
+     "Asciuga: servirà a vedere se perde"
+    ],
+    "perche": "Con il cilindretto ancora mobile il raccordo si imbocca dritto.",
+    "attento": "Il circuito è stato aperto: lo spurgo è OBBLIGATORIO."
+   },
+   "ganasce_separate=0": {
+    "fai": [
+     "Pulisci il filetto del puntone e avvitalo tutto",
+     "Rimetti puntone e molla alta come nella foto",
+     "Le ganasce si cambiano su tutte e due le ruote"
+    ],
+    "perche": "Puntone corto = tamburo nuovo che entra senza fatica."
+   },
+   "ganasce_tolte=0": {
+    "fai": [
+     "Un velo di grasso per freni sui punti dove le ganasce strisciano sul piatto",
+     "Allarga in alto e porta le punte sui pistoncini",
+     "Togli l'elastico"
+    ],
+    "perche": "Senza grasso cigolano e tornano indietro male.",
+    "attento": "Neanche un'impronta unta sulle guarnizioni: se succede, pulitore freni."
+   },
+   "cavo_staccato=0": {
+    "fai": [
+     "Comprimi la molla del cavo",
+     "Infila l'occhio nella leva",
+     "Tira il cavo a mano e lascia: la leva deve tornare da sola"
+    ]
+   },
+   "fermi_tolti=0": {
+    "fai": [
+     "Perno da dietro",
+     "Molla e piattello",
+     "Premi, un quarto di giro, lascia",
+     "Prova a tirarlo: deve restare agganciato"
+    ]
+   },
+   "molla_bassa_tolta=0": {
+    "fai": [
+     "Occhiali",
+     "Aggancia prima un capo, poi tira l'altro con la pinza",
+     "Confronta con la foto e con l'altra ruota"
+    ],
+    "perche": "Tiene le ganasce appoggiate in basso."
+   },
+   "mozzo_tolto=0": {
+    "fai": [
+     "Pulisci il fuso e metti un velo d'olio",
+     "Infila il mozzo dritto, premendo sull'anello interno"
+    ],
+    "attento": "Battere sulla flangia rovina le sfere del cuscinetto."
+   },
+   "dado_tolto=0": {
+    "fai": [
+     "Dado NUOVO, a mano",
+     "Dinamometrica grande fino al clic",
+     "Ribadisci il collare nella cava del fuso",
+     "Gira il mozzo: libero e senza gioco"
+    ],
+    "perche": "È lui che tiene la ruota attaccata all'auto.",
+    "attento": "Senza una dinamometrica che arriva a questa coppia, questo passo si lascia all'officina."
+   },
+   "coperchietto_tolto=0": {
+    "fai": [
+     "Appoggialo dritto",
+     "Colpi leggeri di mazzuolo sul bordo, girando intorno"
+    ],
+    "perche": "Tiene fuori acqua e sale."
+   },
+   "tamburo_tolto=0": {
+    "fai": [
+     "Sgrassa l'interno con pulitore freni",
+     "Infila il tamburo",
+     "Se balla libero, toglilo e allunga un poco il puntone",
+     "Ripeti finché striscia appena"
+    ],
+    "perche": "È la registrazione: troppo larga il pedale scende, troppo stretta scalda."
+   },
+   "viti_tamburo_tolte=0": {
+    "fai": [
+     "La vite con la spina nel suo foro",
+     "Tutte e due a mano, poi poca forza"
+    ]
+   },
+   "ruota_tolta=0": {
+    "fai": [
+     "Pulisci la faccia del cerchio",
+     "Infilalo sulla spina guida",
+     "Tieni la ruota contro il tamburo"
+    ]
+   },
+   "bulloni_tolti=0": {
+    "fai": [
+     "Tutti a mano",
+     "Accostali in croce",
+     "La coppia finale si dà a terra"
+    ],
+    "perche": "In croce il cerchio si centra."
+   },
+   "freno_a_mano_rilasciato=0": {
+    "fai": [
+     "Premi il pedale più volte, piano: centra le ganasce",
+     "Tira la leva e conta gli scatti",
+     "Con la leva su, la ruota non deve girare a mano",
+     "A terra: bulloni ruota in croce, alla coppia"
+    ],
+    "perche": "Se la leva sale troppo, prima si guarda il registro delle ganasce.",
+    "attento": "Prima prova da fermo, poi a passo d'uomo, poi in strada."
+   }
+  },
+  "sospensione_post": {
+   "a_terra=0": {
+    "fai": [
+     "Allenta i bulloni ruota a terra",
+     "Prima inserita e cunei alle ruote davanti",
+     "Alza e metti i cavalletti sotto la SCOCCA, non sotto l'assale"
+    ],
+    "perche": "Con l'assale libero di scendere la molla si scarica.",
+    "attento": "PERICOLO: spingi l'auto prima di infilarti sotto."
+   },
+   "bulloni_tolti=1": {
+    "fai": [
+     "Bussola da 17",
+     "Svita in croce",
+     "Tieni la ruota sull'ultimo"
+    ]
+   },
+   "ruota_tolta=1": {
+    "fai": [
+     "Togli tutte e due le ruote dietro",
+     "Mettile piatte sotto la scocca"
+    ],
+    "perche": "L'assale è un pezzo solo: si muove da tutte e due le parti insieme."
+   },
+   "vite_alta_tolta=1": {
+    "fai": [
+     "Metti il cric sotto l'assale e fallo appena toccare",
+     "Spazzola e sbloccante",
+     "Bussola da 15, svita la vite in alto"
+    ],
+    "perche": "L'ammortizzatore è anche il fermo che impedisce all'assale di scendere.",
+    "attento": "Senza cric sotto, l'assale cade di colpo."
+   },
+   "bullone_basso_tolto=1": {
+    "fai": [
+     "Chiave 19 da una parte, una seconda chiave dall'altra",
+     "Svita il dado e sfila il bullone",
+     "Se non esce giralo mentre lo spingi"
+    ],
+    "perche": "Attraversa il longherone: la ruggine lo incolla."
+   },
+   "ammortizzatore_tolto=1": {
+    "fai": [
+     "Sfilalo all'indietro",
+     "Premi lo stelo: deve opporsi con forza costante",
+     "Guarda se è unto d'olio",
+     "Fai lo stesso dall'altra parte"
+    ],
+    "perche": "Gli ammortizzatori si cambiano sempre in coppia: uno nuovo e uno vecchio fanno sbandare."
+   },
+   "assale_abbassato=1": {
+    "fai": [
+     "Cala il cric poco per volta",
+     "Tieni d'occhio tubi freno e cavi del freno a mano",
+     "Fermati appena la molla è lenta"
+    ],
+    "attento": "PERICOLO: se la molla è ancora schiacciata non avvicinare le mani."
+   },
+   "molla_tolta=1": {
+    "fai": [
+     "Segna com'è girata",
+     "Inclinala e sfilala",
+     "Confrontala con quella nuova: stessa altezza, stesso filo"
+    ],
+    "perche": "Come gli ammortizzatori, le molle si cambiano in coppia."
+   },
+   "tampone_tolto=1": {
+    "fai": [
+     "Sfila il tampone dal perno",
+     "Togli l'anello di gomma sopra la molla",
+     "Se si sbriciolano sono da cambiare"
+    ],
+    "perche": "Il tampone ferma la corsa: finito lui, l'auto batte ferro contro ferro."
+   },
+   "tampone_tolto=0": {
+    "fai": [
+     "Pulisci il perno",
+     "Spingi il tampone fino in fondo",
+     "Anello di gomma asciutto contro la scocca"
+    ]
+   },
+   "molla_tolta=0": {
+    "fai": [
+     "Gratta la ruggine dal piatto dell'assale",
+     "Metti la molla girata come prima",
+     "La punta della spira va nella sua sede"
+    ],
+    "attento": "Fuori sede fa rumore e può saltare via."
+   },
+   "assale_abbassato=0": {
+    "fai": [
+     "Alza il cric piano",
+     "Guarda la molla tutto il tempo: deve restare dritta",
+     "Fermati quando i fori dell'ammortizzatore combaciano"
+    ],
+    "attento": "PERICOLO: mani lontane dalle spire."
+   },
+   "ammortizzatore_tolto=0": {
+    "fai": [
+     "Muovilo in su e in giù a mano 3-5 volte, tenendolo dritto",
+     "Infila il corpo in basso e lo stelo in alto"
+    ],
+    "perche": "Pomparlo toglie l'aria che si forma stando sdraiato in magazzino."
+   },
+   "bullone_basso_tolto=0": {
+    "fai": [
+     "Bullone pulito e un velo di grasso sul gambo",
+     "Dado nuovo a mano",
+     "Accosta soltanto"
+    ],
+    "perche": "Le boccole di gomma si stringono all'altezza di marcia."
+   },
+   "vite_alta_tolta=0": {
+    "fai": [
+     "Imboccala a mano",
+     "Alza l'assale col cric di 10-15 cm, all'altezza di marcia",
+     "Stringi con la dinamometrica"
+    ],
+    "attento": "Stretta a ruota appesa la gomma resta sempre storta."
+   },
+   "ruota_tolta=0": {
+    "fai": [
+     "Pulisci la faccia del cerchio",
+     "Infilalo sulla spina guida"
+    ]
+   },
+   "bulloni_tolti=0": {
+    "fai": [
+     "Tutti a mano",
+     "Accostali in croce"
+    ]
+   },
+   "a_terra=1": {
+    "fai": [
+     "Alza, togli i cavalletti, cala piano",
+     "Bulloni ruota alla coppia, in croce",
+     "Stringi il bullone basso dell'ammortizzatore",
+     "Fai dondolare l'auto: deve fermarsi subito"
+    ],
+    "perche": "Ora le boccole sono nella posizione giusta.",
+    "attento": "Provala piano su una strada con qualche buca: nessun colpo."
+   }
+  },
+  "banco": {
+   "compressa=1": {
+    "fai": [
+     "Fissa la gamba in morsa per il corpo, mai per lo stelo",
+     "Metti i due bracci del compressore su spire opposte, più lontani possibile",
+     "Stringi mezzo giro per lato, alternando",
+     "Fermati quando la molla si stacca dal piattello"
+    ],
+    "attento": "PERICOLO: la molla compressa spinge con la forza di centinaia di chili. Mai la faccia sopra lo stelo, mai un compressore rovinato."
+   },
+   "dado_tolto=1": {
+    "fai": [
+     "Prova che il supporto in alto giri a mano: la molla non spinge più",
+     "Tieni fermo lo stelo con l'esagono",
+     "Svita il dado da 27 con la chiave, a mano"
+    ],
+    "perche": "Se il supporto è duro la molla è ancora in tensione.",
+    "attento": "MAI l'avvitatore: fa girare lo stelo e rovina la tenuta."
+   },
+   "testa_tolta=1": {
+    "fai": [
+     "Togli supporto, cuscinetto e piattello, in quest'ordine",
+     "Mettili in fila sul banco",
+     "Gira il cuscinetto con le dita: se gratta è da cambiare"
+    ],
+    "perche": "Il cuscinetto finito fa scattare la molla quando giri lo sterzo."
+   },
+   "tampone_tolto=1": {
+    "fai": [
+     "Sfila tampone e cuffia insieme",
+     "Guarda se il tampone è schiacciato o si sbriciola"
+    ],
+    "perche": "La cuffia protegge lo stelo: strappata, l'ammortizzatore nuovo dura poco."
+   },
+   "rilasciata=1": {
+    "fai": [
+     "Allenta il compressore mezzo giro per lato",
+     "Continua finché la molla è del tutto libera"
+    ],
+    "attento": "Una molla lasciata compressa sul banco è un pericolo per chi passa."
+   },
+   "molla_tolta=1": {
+    "fai": [
+     "Sfila la molla",
+     "Mettila accanto alla nuova: stessa altezza, stesso diametro del filo",
+     "Tieni il verso: la punta in basso va contro il fermo"
+    ]
+   },
+   "molla_tolta=0": {
+    "fai": [
+     "Prova prima l'ammortizzatore nuovo: premi lo stelo 4-5 volte, dritto",
+     "Infila la molla nel piattello in basso"
+    ],
+    "perche": "Così togli l'aria e senti se lavora in modo costante."
+   },
+   "rilasciata=0": {
+    "fai": [
+     "Porta la punta della spira contro il fermo",
+     "Compressore su spire opposte",
+     "Stringi mezzo giro per lato"
+    ],
+    "attento": "Se la punta non è contro il fermo, la molla gira e fa rumore."
+   },
+   "tampone_tolto=0": {
+    "fai": [
+     "Infila il bordo della cuffia nella gola del tampone",
+     "Falli scendere insieme sullo stelo"
+    ]
+   },
+   "testa_tolta=0": {
+    "fai": [
+     "Piattello con il rilievo nella spira alta",
+     "Cuscinetto nel verso giusto",
+     "Supporto"
+    ],
+    "attento": "Il cuscinetto montato al contrario blocca lo sterzo."
+   },
+   "dado_tolto=0": {
+    "fai": [
+     "Dado NUOVO, a mano",
+     "Stelo fermo con l'esagono",
+     "Stringi alla coppia"
+    ],
+    "attento": "Mai l'avvitatore, neanche qui."
+   },
+   "compressa=0": {
+    "fai": [
+     "Allenta mezzo giro per lato, piano",
+     "Guarda che la molla si appoggi bene sotto e sopra",
+     "Togli il compressore solo quando è lento"
+    ],
+    "perche": "La gamba è pronta per tornare sull'auto."
+   }
+  },
+  "impianto_freni": {
+   "serbatoio_svuotato=1": {
+    "fai": [
+     "Copri il parafango con uno straccio bagnato",
+     "Togli il tappo",
+     "Aspira il liquido con una siringa pulita",
+     "Mettilo in un barattolo chiuso: va all'isola ecologica"
+    ],
+    "perche": "Meno liquido resta, meno ne esce staccando i tubi.",
+    "attento": "Mangia la vernice e la pelle: guanti e acqua a portata."
+   },
+   "tubi_pompa_staccati=1": {
+    "fai": [
+     "Segna quale tubo va dove",
+     "Chiave per raccordi, tenendo il tubo dritto",
+     "Svita e scosta appena",
+     "Metti subito un cappuccio a tubi e fori"
+    ],
+    "attento": "Un granello di sporco o l'aria nel gruppo ABS costano cari."
+   },
+   "pompa_tolta=1": {
+    "fai": [
+     "Svita i due dadi",
+     "Tira la pompa in avanti insieme al serbatoio",
+     "Non piegare i tubi rigidi"
+    ],
+    "attento": "Se la faccia dietro è bagnata, la pompa perdeva dentro il servofreno."
+   },
+   "pompa_tolta=0": {
+    "fai": [
+     "Al banco: riempi la pompa nuova e premi il pistone piano finché non escono bolle",
+     "Appoggiala al servofreno con la sua guarnizione",
+     "Due dadi alla coppia"
+    ],
+    "perche": "Riempirla prima accorcia molto lo spurgo."
+   },
+   "tubi_pompa_staccati=0": {
+    "fai": [
+     "Imbocca ogni raccordo con le dita per almeno due giri",
+     "Chiave per raccordi, coppia piccola",
+     "Asciuga tutto: poi vedrai se perde"
+    ],
+    "attento": "Un raccordo imboccato storto rovina il filetto della pompa."
+   },
+   "serbatoio_svuotato=0": {
+    "fai": [
+     "Liquido nuovo della classe scritta sul libretto, da un flacone appena aperto",
+     "Riempi fino al MAX",
+     "Tieni il flacone vicino"
+    ],
+    "attento": "Il liquido assorbe acqua dall'aria: aperto da mesi è già vecchio."
+   },
+   "spurgo=1": {
+    "fai": [
+     "Tubicino trasparente sulla vite di spurgo, l'altro capo nel liquido della bottiglia",
+     "Aiutante: «premi» e tiene giù",
+     "Tu apri mezzo giro, guardi le bolle, richiudi",
+     "Solo ORA l'aiutante lascia il pedale",
+     "Ripeti finché esce pulito"
+    ],
+    "attento": "Se il pedale risale con la vite aperta, l'aria torna dentro."
+   },
+   "spurgo=2": {
+    "fai": [
+     "Rabbocca il serbatoio",
+     "Stesso metodo sulla ruota davanti a sinistra: è sullo stesso circuito"
+    ],
+    "perche": "I due circuiti sono incrociati: una ruota dietro e quella opposta davanti.",
+    "attento": "Se il serbatoio si svuota si ricomincia da capo."
+   },
+   "spurgo=3": {
+    "fai": [
+     "Rabbocca",
+     "Sbloccante sulla vite, chiave a bussola",
+     "Apri e chiudi con l'aiutante, come prima"
+    ],
+    "attento": "Dietro le viti sono piccole e arrugginite: se una si spezza si cambia il cilindretto."
+   },
+   "spurgo=4": {
+    "fai": [
+     "Ultima ruota: davanti a destra",
+     "Vai avanti finché il liquido è chiaro e senza una bolla",
+     "Stringi la vite, poca forza"
+    ]
+   },
+   "spurgo=5": {
+    "fai": [
+     "Cappucci su tutte le viti",
+     "Livello al MAX, tappo chiuso",
+     "Premi forte il pedale per mezzo minuto: non deve scendere",
+     "Cerca gocce a ogni ruota"
+    ],
+    "perche": "Pedale spugnoso = c'è ancora aria.",
+    "attento": "Prima prova da fermo, poi a passo d'uomo in un posto vuoto."
+   }
+  },
+  "motore": {
+   "olio_scolato=1": {
+    "fai": [
+     "Motore tiepido, non bollente: due minuti di minimo bastano",
+     "Auto in piano, su cavalletti se devi passare sotto",
+     "Vaschetta da almeno 4 litri sotto la coppa",
+     "Togli il tappo di riempimento in alto",
+     "Svita il tappo della coppa e gli ultimi giri falli con le dita",
+     "Lascia colare dieci minuti"
+    ],
+    "perche": "Tiepido scorre meglio e porta via lo sporco. In piano esce tutto.",
+    "attento": "L'olio caldo ustiona: guanti, e mano di lato."
+   },
+   "filtro_olio_tolto=1": {
+    "fai": [
+     "Sposta la vaschetta sotto il filtro",
+     "Svitalo con la chiave per filtri",
+     "Tienilo dritto: è pieno d'olio",
+     "Controlla che la guarnizione vecchia sia venuta via con lui"
+    ],
+    "attento": "Due guarnizioni una sull'altra: l'olio esce tutto in un minuto."
+   },
+   "filtro_olio_tolto=0": {
+    "fai": [
+     "Pulisci la faccia del motore con uno straccio",
+     "Un velo d'olio nuovo sulla guarnizione del filtro nuovo",
+     "Avvitalo a MANO finché tocca, poi ancora tre quarti di giro"
+    ],
+    "perche": "L'olio sulla gomma la fa scivolare senza strapparsi.",
+    "attento": "Mai con la chiave: la prossima volta non viene più via."
+   },
+   "olio_scolato=0": {
+    "fai": [
+     "Pulisci il tappo e la sua sede",
+     "Rondella nuova",
+     "Avvitalo a mano, poi alla coppia",
+     "Dall'alto versa circa tre quarti dell'olio nuovo, della gradazione del libretto",
+     "Aspetta due minuti e misura con l'astina",
+     "Aggiungi poco per volta, fino a poco sotto il MAX"
+    ],
+    "perche": "Troppo olio fa schiuma e danno come troppo poco.",
+    "attento": "La coppa ha il filetto tenero: stringere troppo lo rovina."
+   },
+   "servizi_tolti=1": {
+    "fai": [
+     "Stacca prima il polo meno della batteria: dietro l'alternatore c'è corrente diretta",
+     "Fotografa il giro della cinghia",
+     "Allenta le viti dell'alternatore e spingilo verso il motore",
+     "Sfila la cinghia",
+     "Per l'alternatore: stacca i fili, poi le viti"
+    ],
+    "perche": "Lenta la cinghia, alternatore e pulegge girano liberi: falli girare e senti se ronzano."
+   },
+   "servizi_tolti=0": {
+    "fai": [
+     "Cinghia nuova uguale alla vecchia: stesso numero di gole",
+     "Controlla con il dito che stia in TUTTE le gole",
+     "Tira l'alternatore in fuori per tenderla e stringi le viti",
+     "Premi al centro del tratto lungo: deve cedere poco"
+    ],
+    "perche": "Lenta fischia e non carica, troppo tesa mangia i cuscinetti."
+   },
+   "accensione_tolta=1": {
+    "fai": [
+     "Motore FREDDO",
+     "Segna ogni cavo con il numero del cilindro",
+     "Tira il cappuccio, non il cavo",
+     "Soffia via lo sporco attorno alle candele",
+     "Bussola per candele, dritta: svita",
+     "Metti le candele in fila, 1 2 3 4"
+    ],
+    "perche": "Dal colore si legge il motore: nocciola va bene, nera fuma, bianca scalda.",
+    "attento": "Il filetto della testata è di alluminio: a caldo si strappa."
+   },
+   "accensione_tolta=0": {
+    "fai": [
+     "Controlla la distanza degli elettrodi col valore scritto sulla scatola",
+     "Imbocca ogni candela con le DITA, tenendo solo la bussola",
+     "Almeno tre giri a mano",
+     "Poi la dinamometrica",
+     "Ogni cavo al suo cilindro: il cappuccio fa uno scatto"
+    ],
+    "perche": "Se non gira con le dita è storta: torna indietro e riprova.",
+    "attento": "Una candela imboccata con la chiave è il modo più comune di rovinare una testata."
+   },
+   "aspirazione_tolta=1": {
+    "fai": [
+     "Scarica la pressione della benzina",
+     "Straccio sotto i raccordi, niente fiamme",
+     "Stacca la rampa con gli iniettori",
+     "Togli corpo farfallato e collettore",
+     "Tappa i condotti con stracci puliti"
+    ],
+    "perche": "Una vite caduta nel condotto finisce sulla valvola.",
+    "attento": "PERICOLO: benzina. Estintore vicino e batteria staccata."
+   },
+   "scarico_tolto=1": {
+    "fai": [
+     "Sbloccante la sera prima sui dadi",
+     "Stacca le spine delle sonde e segnale",
+     "Svita le sonde con la bussola a cava",
+     "Dadi dal centro verso fuori",
+     "Sostieni il catalizzatore"
+    ],
+    "perche": "Il collettore qui fa un pezzo solo con il catalizzatore."
+   },
+   "giri=4": {
+    "fai": [
+     "Bussola sulla vite dell'albero motore, in basso",
+     "Gira SOLO nel verso di marcia, piano",
+     "Fermati quando le tacche combaciano: cilindro 1 al punto morto superiore"
+    ],
+    "perche": "Da qui parte tutta la fasatura: se è giusta adesso, sarà giusta anche dopo.",
+    "attento": "Mai girare il motore dalla vite delle camme."
+   },
+   "puleggia_tolta=1": {
+    "fai": [
+     "Blocca il motore con una marcia inserita e il freno premuto",
+     "Tre viti da 13",
+     "Sfila la puleggia dritta",
+     "Metti da parte il sensore di giri"
+    ],
+    "perche": "Copre la parte bassa del carter."
+   },
+   "carter_tolto=1": {
+    "fai": [
+     "Cric con un legno largo sotto la coppa: deve appena reggere il motore",
+     "Togli il supporto motore di destra",
+     "Svita il carter e sfilalo"
+    ],
+    "perche": "Dietro il carter c'è la cinghia.",
+    "attento": "Senza il cric, tolto il supporto, il motore cade di lato."
+   },
+   "cinghia_tolta=1": {
+    "fai": [
+     "Monta le dime di fasatura su camme e albero motore",
+     "Controlla ancora le tacche",
+     "Allenta il dado del tenditore e fallo indietreggiare",
+     "Sfila la cinghia partendo dalle camme"
+    ],
+    "perche": "Le dime tengono fermi i due alberi: la cinghia nuova li ritroverà com'erano.",
+    "attento": "Da qui NON girare più niente: camme e pistoni non sono più d'accordo."
+   },
+   "pompa_tolta=1": {
+    "fai": [
+     "Liquido già scolato, vaschetta sotto lo stesso",
+     "Svita le viti della pompa",
+     "Un colpo di mazzuolo di legno per staccarla",
+     "Raschia il sigillante vecchio senza graffiare"
+    ],
+    "perche": "La muove la stessa cinghia. Cambiarla dopo vorrebbe dire rifare tutto il lavoro."
+   },
+   "pompa_tolta=0": {
+    "fai": [
+     "Faccia pulita e asciutta",
+     "Cordone sottile di sigillante, continuo, all'interno dei fori",
+     "Appoggia la pompa e stringi le viti in croce",
+     "Gira la puleggia a mano: libera e silenziosa"
+    ],
+    "attento": "Troppo sigillante si stacca e finisce nel radiatore."
+   },
+   "cinghia_tolta=0": {
+    "fai": [
+     "Guarda la freccia di marcia sulla cinghia nuova e non piegarla mai stretta",
+     "Infilala dal lato teso: albero motore, pompa, camme, e per ultimo il tenditore",
+     "Gira il tenditore finché la lancetta è sulla tacca",
+     "Tieni fermo e stringi il dado",
+     "Togli le dime"
+    ],
+    "perche": "Il lato teso non deve avere la minima pancia: da lì dipende la fase.",
+    "attento": "Tenditore nuovo insieme alla cinghia, sempre."
+   },
+   "carter_tolto=0": {
+    "fai": [
+     "Rimetti il carter: non deve sfiorare la cinghia",
+     "Supporto motore alla coppia",
+     "Togli il cric solo adesso"
+    ]
+   },
+   "puleggia_tolta=0": {
+    "fai": [
+     "Una posizione sola: guarda la spina",
+     "Tre viti alla coppia",
+     "Sensore di giri al suo posto, vicino ai denti senza toccarli"
+    ],
+    "perche": "La centralina legge questi denti: montata storta il motore non parte."
+   },
+   "giri=6": {
+    "fai": [
+     "Con la chiave sulla vite dell'albero, due giri COMPLETI, piano",
+     "Le tacche devono tornare al loro posto",
+     "Ricontrolla la lancetta del tenditore"
+    ],
+    "perche": "È la prova che la fase è giusta, prima di avviare.",
+    "attento": "Se si blocca FERMATI: una valvola tocca. Forzare qui costa il motore."
+   },
+   "coperchio_tolto=1": {
+    "fai": [
+     "Stacca i tubi dei vapori d'olio",
+     "Soffia via lo sporco",
+     "Sei viti da 10, a mezzo giro per volta in croce",
+     "Alza il coperchio; se è incollato, mazzuolo di gomma sul fianco"
+    ],
+    "attento": "Sotto ci sono le camme: con lo spessimetro si misura il gioco delle valvole."
+   },
+   "coperchio_tolto=0": {
+    "fai": [
+     "Togli tutta la guarnizione vecchia e sgrassa la gola",
+     "Guarnizione nuova, asciutta, premuta nella gola",
+     "Appoggia il coperchio senza spostarla",
+     "Viti a mano, poi in croce con poca coppia"
+    ],
+    "perche": "Stringere di più non ferma una perdita: schiaccia la gomma e storta il coperchio."
+   },
+   "camme_tolte=1": {
+    "fai": [
+     "Cinghia già tolta e dime montate",
+     "Segna posto e verso di ogni cappello",
+     "Allenta le viti mezzo giro ciascuna, dal fuori verso il centro",
+     "Continua finché le molle non spingono più",
+     "Alza l'albero dritto"
+    ],
+    "attento": "Le molle spingono in alto: allentando tutto da un lato l'albero si spezza."
+   },
+   "punterie_tolte=1": {
+    "fai": [
+     "Sfila ogni punteria con la ventosa",
+     "Mettila subito in una scatola con otto caselle numerate"
+    ],
+    "perche": "Ognuna si è consumata nella sua sede, con la sua pastiglia."
+   },
+   "testata_tolta=1": {
+    "fai": [
+     "Motore FREDDO, liquido scolato",
+     "Allenta le viti dall'esterno verso il centro, un quarto di giro per volta",
+     "Colpo di mazzuolo di gomma sul lato per scollarla",
+     "In due: alzala dritta",
+     "Posala su due legni"
+    ],
+    "perche": "A caldo, o nell'ordine sbagliato, il piano si deforma.",
+    "attento": "Mai fare leva tra testata e basamento: un graffio e la guarnizione nuova perde."
+   },
+   "testata_tolta=0": {
+    "fai": [
+     "Controlla i piani con riga e spessimetro",
+     "Fori delle viti asciutti: soffia via olio e acqua",
+     "Guarnizione nuova, ASCIUTTA, con la scritta in alto",
+     "Posa la testata in due, senza trascinarla",
+     "Viti a chiocciola dal centro: prima la coppia, poi i gradi, tutte in ogni giro"
+    ],
+    "perche": "Olio in fondo a un foro può creparlo quando stringi.",
+    "attento": "I gradi si danno con il goniometro, non a occhio."
+   },
+   "punterie_tolte=0": {
+    "fai": [
+     "Un velo d'olio",
+     "Ognuna nella sua casella",
+     "Deve scendere da sola: se si pianta è storta"
+    ]
+   },
+   "camme_tolte=0": {
+    "fai": [
+     "Olio su perni e camme",
+     "Appoggia l'albero con le camme del cilindro 1 in alto",
+     "Cappelli nel loro posto e verso",
+     "Stringi poco per volta, dal centro verso fuori",
+     "Puleggia: la vite si stringe con le dime montate"
+    ],
+    "attento": "Senza chiavetta la puleggia tiene solo per la forza della vite."
+   },
+   "aspirazione_tolta=0": {
+    "fai": [
+     "Guarnizioni nuove",
+     "Collettore, poi farfalla",
+     "O-ring degli iniettori nuovi con un velo d'olio",
+     "Rampa al suo posto",
+     "Quadro acceso senza avviare: guarda se perde"
+    ],
+    "attento": "PERICOLO: se vedi benzina spegni il quadro e non avviare."
+   },
+   "scarico_tolto=0": {
+    "fai": [
+     "Guarnizione nuova",
+     "Dadi nuovi, a mano",
+     "Stringi dal centro verso fuori, in due volte",
+     "Sonde a mano per i primi giri, poi alla coppia"
+    ]
+   }
+  },
+  "aria": {
+   "coperchio_tolto=1": {
+    "fai": [
+     "Motore spento",
+     "Apri i due ganci davanti",
+     "Spingi il coperchio INDIETRO di un dito",
+     "Poi alzalo"
+    ],
+    "attento": "Dietro ci sono due linguette: tirando dritto in su si rompono."
+   },
+   "filtro_tolto=1": {
+    "fai": [
+     "Guarda da che parte erano le pieghe",
+     "Alza il filtro senza rovesciare lo sporco",
+     "Copri la farfalla con un panno pulito",
+     "Aspira foglie e polvere dalla scatola"
+    ],
+    "perche": "Un filtro sporco fa consumare e perdere forza.",
+    "attento": "Quello che cade nella farfalla finisce nel motore."
+   },
+   "filtro_tolto=0": {
+    "fai": [
+     "TOGLI IL PANNO",
+     "Metti il filtro nuovo accanto al vecchio: stessa misura",
+     "Appoggialo con le pieghe in giù",
+     "Passa un dito tutto intorno al bordo: deve stare in sede"
+    ],
+    "attento": "Se il bordo è storto entra aria sporca di lato."
+   },
+   "coperchio_tolto=0": {
+    "fai": [
+     "Infila prima le linguette dietro",
+     "Abbassa il davanti",
+     "Chiudi i due ganci",
+     "Accendi e ascolta"
+    ],
+    "attento": "Un fischio vuol dire che l'aria passa di lato: riapri e ricontrolla."
+   }
+  },
+  "raffreddamento": {
+   "tappo_tolto=1": {
+    "fai": [
+     "Motore FREDDO: almeno due ore fermo",
+     "Appoggia uno straccio sul tappo",
+     "Un quarto di giro, aspetta che smetta di soffiare, poi toglilo"
+    ],
+    "perche": "Entra aria e il liquido scende meglio.",
+    "attento": "PERICOLO: a caldo il liquido è in pressione e bolle di colpo. Ustioni gravi."
+   },
+   "spurgo_aperto=1": {
+    "fai": [
+     "Apri di due giri la vite in cima al radiatore",
+     "Trova anche la seconda: è rossa, sul tubo del riscaldamento vicino alla paratia, e apri pure quella"
+    ],
+    "perche": "Sono le uscite dell'aria. Aperte adesso aiutano a vuotare, dopo a riempire."
+   },
+   "manicotto_basso_tolto=1": {
+    "fai": [
+     "Bacinella da 6 litri sotto",
+     "Schiaccia le orecchie della fascetta e falla scorrere indietro",
+     "Gira il manicotto per scollarlo",
+     "Sfilalo e spostati di lato: esce di colpo",
+     "Manopola del riscaldamento sul caldo"
+    ],
+    "perche": "È il punto più basso: da qui si vuota tutto.",
+    "attento": "L'antigelo è velenoso e sa di dolce: lontano da bambini e animali. Va all'isola ecologica."
+   },
+   "manicotto_alto_tolto=1": {
+    "fai": [
+     "Fai scorrere la fascetta",
+     "Ruota il manicotto, non fare leva",
+     "Guardalo dentro: gonfio, screpolato o molle si cambia"
+    ],
+    "attento": "Il bocchettone del radiatore è di plastica: con un cacciavite si spezza."
+   },
+   "ventola_tolta=1": {
+    "fai": [
+     "Chiave tolta e batteria staccata: la ventola può partire da sola",
+     "Stacca la spina",
+     "Quattro viti",
+     "Sfila il telaio dritto in alto, senza strisciare sulle alette"
+    ]
+   },
+   "radiatore_tolto=1": {
+    "fai": [
+     "Togli prima staffe e traversa superiore",
+     "Copri le alette con un cartone",
+     "Alza il radiatore dritto: la vaschetta esce attaccata al suo fianco",
+     "Recupera i gommini in basso"
+    ],
+    "attento": "Le alette si piegano con un dito, e piegate non raffreddano."
+   },
+   "radiatore_tolto=0": {
+    "fai": [
+     "Aggancia la vaschetta al radiatore nuovo",
+     "Gommini in basso al loro posto",
+     "Cala il radiatore finché i pioli entrano",
+     "Deve muoversi appena"
+    ],
+    "attento": "Se resta rigido le vibrazioni lo crepano."
+   },
+   "ventola_tolta=0": {
+    "fai": [
+     "Infila il telaio dall'alto",
+     "Quattro viti nella plastica, poca forza",
+     "Gira la pala a mano: libera",
+     "Riattacca la spina"
+    ]
+   },
+   "manicotto_alto_tolto=0": {
+    "fai": [
+     "Bocchettone pulito",
+     "Manicotto infilato oltre il bordino",
+     "Fascetta DIETRO il bordino"
+    ],
+    "perche": "Sopra il bordino la fascetta scivola via con la pressione."
+   },
+   "manicotto_basso_tolto=0": {
+    "fai": [
+     "Manicotto a fondo e fascetta nuova",
+     "Prepara antigelo del tipo giusto e acqua demineralizzata, metà e metà",
+     "Versa PIANO dalla vaschetta",
+     "Strizza i manicotti con la mano per far salire le bolle"
+    ],
+    "perche": "Versando in fretta si chiude aria dentro, e il motore scalda lo stesso.",
+    "attento": "Mai mescolare antigelo di tipo diverso."
+   },
+   "spurgo_aperto=0": {
+    "fai": [
+     "Continua a versare finché dalla vite in cima al radiatore esce liquido senza bolle",
+     "Chiudila",
+     "Poi quella rossa vicino alla paratia, allo stesso modo"
+    ],
+    "perche": "Poca forza: sono viti di plastica."
+   },
+   "tappo_tolto=0": {
+    "fai": [
+     "Livello tra MIN e MAX",
+     "Tappo pulito, stretto a mano",
+     "Riscaldamento tutto sul caldo"
+    ],
+    "perche": "Così il liquido gira anche nel radiatore dell'abitacolo e spinge fuori l'aria."
+   },
+   "temperatura=98": {
+    "fai": [
+     "Accendi e resta lì a guardare la lancetta",
+     "Tocca il manicotto alto: scalda di colpo quando apre il termostato",
+     "Aspetta che la ventola parta e si fermi",
+     "Guarda sotto: nessuna goccia"
+    ],
+    "perche": "È la prova che non c'è aria e che il termostato lavora.",
+    "attento": "Lancetta nel rosso: spegni SUBITO e lascia raffreddare senza aprire niente."
+   },
+   "temperatura=20": {
+    "fai": [
+     "Aspetta il giorno dopo, a freddo",
+     "Riguarda il livello e rabbocca se serve",
+     "Controlla ancora tra una settimana"
+    ],
+    "perche": "Le ultime bolle escono dopo i primi viaggi.",
+    "attento": "Se scende ancora non rabboccare e basta: c'è una perdita da trovare."
+   }
+  },
+  "cambio": {
+   "olio_scolato=1": {
+    "fai": [
+     "Auto IN PIANO sui cavalletti",
+     "Prova prima il tappo di carico, quello in alto: deve svitarsi",
+     "Vaschetta sotto",
+     "Togli il tappo in basso",
+     "Lascia colare dieci minuti",
+     "Guarda la calamita sul tappo"
+    ],
+    "perche": "Un po' di polvere grigia è normale, le schegge no.",
+    "attento": "Se il tappo di carico è bloccato fermati: vuoteresti un cambio che poi non puoi riempire."
+   },
+   "semiassi_tolte=1": {
+    "fai": [
+     "Ruote, montanti e motorino d'avviamento già via",
+     "Leva corta tra giunto e scatola",
+     "Un colpo secco: l'anello elastico lascia la presa",
+     "Lega le semiassi, non farle pendere",
+     "Tappa i due fori"
+    ],
+    "attento": "Tirando l'albero esce il giunto invece della semiasse."
+   },
+   "cambio_svitato=1": {
+    "fai": [
+     "Sostieni il motore dall'alto con la traversa o una gru",
+     "Cric da cambi sotto la scatola",
+     "Stacca i tre cavi e le spine",
+     "Togli il supporto del cambio",
+     "Svita le viti della campana"
+    ],
+    "attento": "PERICOLO: tolto il supporto, motore e cambio non li regge più niente."
+   },
+   "cambio_tolto=1": {
+    "fai": [
+     "In due",
+     "Tira il cambio dritto, finché l'albero esce dal disco",
+     "Solo dopo abbassa il cric",
+     "Non appoggiarlo mai sul disco"
+    ],
+    "attento": "Pesa 33 kg: mai sulle braccia da sdraiato."
+   },
+   "spingidisco_tolto=1": {
+    "fai": [
+     "Segna la posizione sul volano",
+     "Sei viti da 10, mezzo giro ciascuna, in croce",
+     "Regge il disco: cade per ultimo",
+     "Pulisci la polvere con un panno umido",
+     "Guarda il volano: crepe o macchie blu"
+    ],
+    "perche": "In croce il piatto si scarica tutto insieme e non si storta.",
+    "attento": "Niente aria compressa: quella polvere non si respira."
+   },
+   "spingidisco_tolto=0": {
+    "fai": [
+     "Sgrassa volano e piatto nuovo con pulitore freni",
+     "Disco con il mozzo sporgente verso il cambio",
+     "Centralo con l'attrezzo a spina",
+     "Sei viti a mano, poi in croce alla coppia",
+     "Sfila l'attrezzo"
+    ],
+    "perche": "Se il disco non è al centro, l'albero del cambio non entra.",
+    "attento": "Un'impronta unta sul disco nuovo e la frizione strappa."
+   },
+   "cambio_tolto=0": {
+    "fai": [
+     "Un velo sottile di grasso sullo scanalato",
+     "Porta il cambio dritto e alla stessa altezza",
+     "Spingi a mano; se non entra gira un poco l'albero motore",
+     "Deve accostare DA SOLO"
+    ],
+    "attento": "Tirarlo con le viti piega il disco o spezza la campana."
+   },
+   "cambio_svitato=0": {
+    "fai": [
+     "Tutte le viti a mano, poi alla coppia",
+     "Supporto del cambio",
+     "Cavi e spine",
+     "Togli i sostegni solo alla fine",
+     "Regola il cavo della frizione"
+    ]
+   },
+   "semiassi_tolte=0": {
+    "fai": [
+     "Paraoli nuovi, unti",
+     "Anello elastico nuovo in punta",
+     "Infila dritto e dai una spinta secca: scatta",
+     "Prova a tirare il GIUNTO, non l'albero: non deve uscire"
+    ],
+    "attento": "Se l'anello non scatta, la semiasse si sfila in curva."
+   },
+   "olio_scolato=0": {
+    "fai": [
+     "Calamita pulita, tappo in basso alla coppia",
+     "Olio del tipo scritto sul libretto, dalla bocca di carico",
+     "Riempi finché arriva al bordo del foro e comincia a uscire",
+     "Chiudi il tappo di carico",
+     "A motore spento prova tutte le marce"
+    ],
+    "perche": "Il livello è giusto quando l'olio tocca il bordo del foro, con l'auto in piano."
+   }
+  },
+  "comandi": {
+   "registro_tolto=1": {
+    "fai": [
+     "Sopra il cambio trova il tirante con il dado da 10",
+     "Misura o conta i giri di filetto che sporgono oltre il dado",
+     "Svita il dado e sfila il tirante dalla leva"
+    ],
+    "perche": "Con i giri contati la regolazione di partenza è già quasi giusta."
+   },
+   "cavi_marce_staccati=1": {
+    "fai": [
+     "Marcia in folle",
+     "Leva larga e piatta sotto il terminale",
+     "Poco per volta, finché salta via dalla sfera"
+    ],
+    "attento": "Il terminale è di plastica: con un cacciavite stretto si spezza."
+   },
+   "mollette_tolte=1": {
+    "fai": [
+     "Occhiali",
+     "Pinza sulla molletta e uno straccio davanti",
+     "Sfilala dalla gola",
+     "Conta: sono quattro"
+    ],
+    "attento": "Volano via, e senza una molletta la guaina si muove e le marce diventano dure."
+   },
+   "cavi_marce_tolti=1": {
+    "fai": [
+     "Fotografa il percorso",
+     "Sfila i cavi verso il motore",
+     "Muovi la fune dentro la guaina: deve scorrere liscia"
+    ]
+   },
+   "cavo_frizione_tolto=1": {
+    "fai": [
+     "In abitacolo: sgancia il capo del cavo in cima al pedale",
+     "Dal vano motore tira il cavo attraverso la paratia",
+     "Confronta quello nuovo: stessa lunghezza"
+    ],
+    "attento": "Un cavo sfilacciato rende il pedale duro, poi si rompe di colpo."
+   },
+   "cavo_frizione_tolto=0": {
+    "fai": [
+     "Infila il cavo dal motore verso l'abitacolo",
+     "Curve larghe, lontano da scarico e sterzo",
+     "Aggancia il capo al pedale",
+     "Gommino a posto nella paratia"
+    ],
+    "perche": "Il gommino tiene fuori acqua, rumore e fumi."
+   },
+   "cavi_marce_tolti=0": {
+    "fai": [
+     "Stesso percorso della foto",
+     "Nessuna piega stretta",
+     "Gommini a posto"
+    ]
+   },
+   "mollette_tolte=0": {
+    "fai": [
+     "Ogni guaina nella sua staffa",
+     "Molletta fino in fondo alla gola",
+     "Tira la guaina: non deve muoversi"
+    ]
+   },
+   "cavi_marce_staccati=0": {
+    "fai": [
+     "Leva e cambio in folle",
+     "Ogni terminale sulla sua sfera: le misure sono diverse",
+     "Premi finché scatta"
+    ]
+   },
+   "registro_tolto=0": {
+    "fai": [
+     "Tirante nella leva, bussola e dado",
+     "Riporta il dado ai giri contati prima",
+     "Premi cinque volte il pedale",
+     "Misura la corsa: circa 140 mm",
+     "Avvitando il dado il pedale sale"
+    ],
+    "perche": "Pedale basso: le marce grattano. Troppo alto: la frizione slitta.",
+    "attento": "Prova da fermo: con la prima inserita e il pedale giù l'auto non deve muoversi."
+   }
+  },
+  "scarico": {
+   "fascetta_tolta=1": {
+    "fai": [
+     "Auto sui cavalletti, scarico FREDDO",
+     "Occhiali: cade ruggine",
+     "Sbloccante la sera prima sul dado",
+     "Svita e apri il collare",
+     "Se il dado gira a vuoto, taglialo: il collare si cambia comunque"
+    ],
+    "attento": "Scotta ancora un'ora dopo lo spegnimento."
+   },
+   "gommini_dietro_tolti=1": {
+    "fai": [
+     "Metti un sostegno sotto il silenziatore",
+     "Bagna i gommini con acqua e sapone",
+     "Sfilali dal gancio con una leva tonda",
+     "Guardali: crepati si cambiano"
+    ],
+    "perche": "I gommini tengono su tutto lo scarico e assorbono le vibrazioni."
+   },
+   "silenziatore_tolto=1": {
+    "fai": [
+     "Gira il silenziatore a destra e a sinistra",
+     "Sfilalo all'indietro",
+     "Fallo ruotare per passare sopra l'assale"
+    ],
+    "attento": "Se è saldato dalla ruggine si taglia il capo VECCHIO, mai il tubo che resta."
+   },
+   "dadi_flangia_tolti=1": {
+    "fai": [
+     "Sostieni il tubo",
+     "Spazzola il filetto e dai lo sbloccante",
+     "Un po' avanti e un po' indietro finché il dado viene",
+     "Apri il collare"
+    ],
+    "attento": "Se il bullone si spezza si cambia il collare, non il catalizzatore."
+   },
+   "gommini_centrali_tolti=1": {
+    "fai": [
+     "Reggi il tubo in due punti",
+     "Acqua e sapone, poi sfila i gommini"
+    ],
+    "perche": "Il flessibile non deve reggere peso né piegarsi."
+   },
+   "tubo_tolto=1": {
+    "fai": [
+     "Cala il tubo dritto, in due",
+     "Appoggialo in piano",
+     "Guarda la calza del flessibile: se è strappata il tubo si cambia"
+    ]
+   },
+   "tubo_tolto=0": {
+    "fai": [
+     "Pulisci i due labbri",
+     "Guarnizione nuova dove serve",
+     "Alza il tubo e fai combaciare i labbri",
+     "Flessibile dritto"
+    ]
+   },
+   "gommini_centrali_tolti=0": {
+    "fai": [
+     "Gommini nuovi bagnati con acqua e sapone",
+     "Infilali fino in fondo sui ganci"
+    ],
+    "attento": "Mai grasso o olio: sciolgono la gomma."
+   },
+   "dadi_flangia_tolti=0": {
+    "fai": [
+     "Collare sui due labbri insieme",
+     "Dado nuovo, solo accostato",
+     "Stringerai quando tutto lo scarico è in posizione"
+    ]
+   },
+   "silenziatore_tolto=0": {
+    "fai": [
+     "Pasta per scarichi sull'innesto",
+     "Infila il silenziatore quanto quello vecchio",
+     "Fallo ruotare finché è diritto"
+    ]
+   },
+   "gommini_dietro_tolti=0": {
+    "fai": [
+     "Gommini nuovi, acqua e sapone",
+     "Tutti alla stessa altezza",
+     "Scuoti lo scarico: non deve toccare niente"
+    ]
+   },
+   "fascetta_tolta=0": {
+    "fai": [
+     "Collare a cavallo dei tagli del tubo",
+     "Stringi i dadi partendo dal motore verso la coda",
+     "Accendi ALL'APERTO e passa la mano vicino ai giunti, senza toccare"
+    ],
+    "perche": "Un soffio ritmico è una perdita.",
+    "attento": "PERICOLO: il monossido non ha odore e uccide. Mai motore acceso in garage."
+   }
+  },
+  "impianto_elettrico": {
+   "negativo_staccato=1": {
+    "fai": [
+     "Quadro spento e chiave in tasca",
+     "Aspetta qualche minuto",
+     "Chiave da 10 sul morsetto MENO",
+     "Sfilalo e copri il polo con uno straccio"
+    ],
+    "perche": "Se la chiave tocca la scocca mentre sviti il meno non succede niente. Con il più farebbe un corto.",
+    "attento": "Tieni il codice della radio e della chiave prima di staccare."
+   },
+   "positivo_staccato=1": {
+    "fai": [
+     "Alza il coperchietto rosso",
+     "Allenta e allarga il morsetto",
+     "Sfilalo dritto, senza fare leva sul polo"
+    ]
+   },
+   "batteria_tolta=1": {
+    "fai": [
+     "Togli la vite della fascia che la ferma",
+     "Guanti e occhiali",
+     "Alzala dritta con le due mani"
+    ],
+    "attento": "Pesa una dozzina di chili e dentro c'è acido: non inclinarla."
+   },
+   "batteria_tolta=0": {
+    "fai": [
+     "Pulisci la vaschetta",
+     "Controlla che i poli guardino dalla parte giusta",
+     "Appoggiala e stringi la fascia",
+     "Prova a muoverla: ferma"
+    ],
+    "perche": "Una batteria che balla si rompe dentro."
+   },
+   "positivo_staccato=0": {
+    "fai": [
+     "Spazzola poli e morsetti",
+     "PRIMA il più",
+     "Stringi e chiudi il coperchietto"
+    ]
+   },
+   "negativo_staccato=0": {
+    "fai": [
+     "Per ultimo il meno: una piccola scintilla è normale",
+     "Un velo di vaselina sui morsetti già stretti",
+     "Avvia: spia spenta e circa 14 volt ai poli"
+    ],
+    "perche": "14 volt vuol dire che l'alternatore carica.",
+    "attento": "Rimetti ora e radio."
+   },
+   "centralina_aperta=1": {
+    "fai": [
+     "Quadro spento",
+     "Sgancia la molletta e le linguette",
+     "Gira il coperchio: dentro c'è la legenda"
+    ],
+    "perche": "Ogni fusibile protegge una cosa sola o poche: la legenda ti dice quale."
+   },
+   "fusibili_tolti=1": {
+    "fai": [
+     "Trova il fusibile sulla legenda",
+     "Tiralo su con la pinzetta di plastica",
+     "Guardalo contro luce: il filo dentro deve essere intero",
+     "Prova a scambiare un relè con uno uguale"
+    ],
+    "perche": "Il colore dice gli ampere."
+   },
+   "fusibili_tolti=0": {
+    "fai": [
+     "Fusibile nuovo dello STESSO amperaggio",
+     "Premi fino in fondo: deve entrare duro",
+     "Prova subito quello che non andava"
+    ],
+    "perche": "Un fusibile più grande non salva il filo: lo fa bruciare.",
+    "attento": "Se salta di nuovo c'è un corto: non insistere, cercalo."
+   },
+   "centralina_aperta=0": {
+    "fai": [
+     "Guarnizione pulita",
+     "Coperchio dritto",
+     "Tutte le linguette agganciate, poi la molletta"
+    ],
+    "perche": "L'acqua qui dentro fa guasti che vanno e vengono."
+   },
+   "lampade_tolte=1": {
+    "fai": [
+     "Luci spente e lampada fredda",
+     "Dal vano motore: stacca la spina, togli il cappuccio di gomma",
+     "Sgancia la molletta e sfila la lampada",
+     "Freccia: un quarto di giro al portalampada"
+    ],
+    "perche": "Si cambia da dietro, senza togliere il faro.",
+    "attento": "Mai il vetro con le dita: il grasso lo fa scoppiare quando scalda."
+   },
+   "lampade_tolte=0": {
+    "fai": [
+     "Prendi la lampada nuova dalla base, con un fazzoletto",
+     "Le tre alette hanno larghezze diverse: entra in un verso solo",
+     "Molletta, cappuccio, spina",
+     "Accendi davanti a un muro"
+    ],
+    "perche": "Cappuccio ben chiuso, altrimenti il faro si appanna.",
+    "attento": "Se la luce è più alta o più bassa dell'altra, la lampada non è in sede."
+   }
+  },
+  "alimentazione": {
+   "scaricata=1": {
+    "fai": [
+     "All'aperto, niente fiamme né sigarette, estintore vicino",
+     "Togli il fusibile della pompa",
+     "Avvia e lascia morire il motore",
+     "Fai girare ancora un paio di secondi",
+     "Stacca la batteria"
+    ],
+    "perche": "Nel tubo la benzina è in pressione: così si svuota da sola.",
+    "attento": "PERICOLO: i vapori sono più pesanti dell'aria e restano a terra. Niente lampade a filo."
+   },
+   "mandata_staccata=1": {
+    "fai": [
+     "Alza il sedile dietro e togli il coperchietto",
+     "Soffia via lo sporco",
+     "Straccio attorno al raccordo",
+     "Premi le due linguette e sfila",
+     "Stacca la spina e tappa i tubi"
+    ],
+    "attento": "Qualche goccia esce sempre."
+   },
+   "ghiera_svitata=1": {
+    "fai": [
+     "Segna la posizione della flangia",
+     "Attrezzo a bracci sulla ghiera",
+     "Gira piano in senso antiorario"
+    ],
+    "attento": "Niente martello e cacciavite: fanno scintille proprio sopra la benzina."
+   },
+   "pompa_tolta=1": {
+    "fai": [
+     "Alza la pompa dritta e lasciala sgocciolare",
+     "Quasi in cima inclinala: per ultimo passa il braccio del galleggiante",
+     "Copri subito il foro con uno straccio pulito"
+    ],
+    "attento": "Il braccio del galleggiante si piega con niente, e poi la lancetta mente."
+   },
+   "pompa_tolta=0": {
+    "fai": [
+     "Collo del serbatoio pulito",
+     "Guarnizione NUOVA e asciutta",
+     "Prima il galleggiante, poi il resto",
+     "Flangia sul segno"
+    ],
+    "perche": "La guarnizione vecchia si è gonfiata: rimessa perde vapori."
+   },
+   "ghiera_svitata=0": {
+    "fai": [
+     "Tieni ferma la flangia con una mano",
+     "Avvita la ghiera a mano, poi con l'attrezzo"
+    ],
+    "attento": "Se la flangia gira, l'indicatore del livello segna male."
+   },
+   "mandata_staccata=0": {
+    "fai": [
+     "Premi il raccordo finché scatta",
+     "Tiralo: non deve uscire",
+     "Spina, fusibile, batteria",
+     "Chiave su MAR tre volte SENZA avviare",
+     "Guarda e annusa: tutto asciutto"
+    ],
+    "perche": "Girando la chiave la pompa riempie il tubo.",
+    "attento": "Se senti odore di benzina non avviare: ricontrolla il raccordo."
+   }
+  },
+  "carrozzeria": {
+   "leva_tirata=1": {
+    "fai": [
+     "Sotto la plancia, a sinistra, tira la leva",
+     "Senti lo scatto: il cofano sale di un dito"
+    ],
+    "perche": "Resta agganciato alla sicura: è fatto apposta."
+   },
+   "cofano_aperto=1": {
+    "fai": [
+     "Infila le dita al centro e sposta la sicura",
+     "Alza il cofano",
+     "Metti l'asta nella sua asola, fino al collare",
+     "Prova che regga"
+    ],
+    "attento": "Con il vento forte tienilo anche con una mano."
+   },
+   "griglia_tolta=1": {
+    "fai": [
+     "Quattro viti in alto",
+     "Libera le linguette una alla volta, con le dita",
+     "Sfilala in avanti"
+    ],
+    "attento": "A freddo la plastica si spezza: d'inverno lavora al coperto."
+   },
+   "serratura_tolta=1": {
+    "fai": [
+     "Segna il contorno con il pennarello",
+     "Due viti",
+     "Sgancia il cavo",
+     "Metti un cartello sul volante: NON chiudere il cofano"
+    ],
+    "attento": "Se lo chiudi senza serratura si blocca e non si apre più."
+   },
+   "targa_tolta=1": {
+    "fai": [
+     "Due viti della targa",
+     "Poi il portatarga",
+     "Metti la targa in un posto sicuro, piatta"
+    ],
+    "attento": "Persa o rovinata vuol dire denuncia e reimmatricolazione."
+   },
+   "fendinebbia_tolti=1": {
+    "fai": [
+     "Batteria staccata",
+     "Tre viti della cornice, da davanti",
+     "Tira fuori il faretto quanto basta",
+     "Premi la linguetta e stacca la spina"
+    ],
+    "attento": "Se la tua auto non li ha, trovi un tappo."
+   },
+   "ruote_tolte=1": {
+    "fai": [
+     "Bulloni allentati a terra",
+     "Auto sui cavalletti",
+     "Togli le due ruote davanti"
+    ],
+    "perche": "Serve spazio per le mani dentro il passaruota."
+   },
+   "passaruota_tolti=1": {
+    "fai": [
+     "Pulisci le teste delle viti",
+     "Cinque viti per lato: tre nel paraurti, due nel montante",
+     "Piega il passaruota e sfilalo"
+    ],
+    "attento": "Conta le viti della tua: può averne di diverse."
+   },
+   "paraurti_tolto=1": {
+    "fai": [
+     "Coperta per terra, davanti all'auto",
+     "Tre viti Torx in alto, sei in basso",
+     "Una vite per lato nel parafango",
+     "In due: allarga appena i lati, tira in avanti, poi giù"
+    ],
+    "perche": "La vite nel parafango si arrugginisce: sbloccante la sera prima.",
+    "attento": "Controlla di avere staccato i fendinebbia prima di tirare."
+   },
+   "fari_tolti=1": {
+    "fai": [
+     "Batteria staccata",
+     "Tre viti per faro",
+     "Tira il faro in avanti di poco",
+     "Stacca la spina, poi sfilalo"
+    ],
+    "perche": "Per la sola lampada non serve: si cambia da dietro."
+   },
+   "fari_tolti=0": {
+    "fai": [
+     "Spina fino allo scatto",
+     "Infila il faro e metti le tre viti a mano",
+     "Controlla la luce con cofano e parafango",
+     "Stringi poco: l'orecchia è di plastica",
+     "Fai regolare l'altezza"
+    ],
+    "attento": "Un faro storto abbaglia, e non passa la revisione."
+   },
+   "paraurti_tolto=0": {
+    "fai": [
+     "In due, dal basso verso l'alto",
+     "Le linguette vanno SOPRA la traversa",
+     "Prima le viti in alto, poi i lati, poi sotto",
+     "Tutte a mano prima di stringere"
+    ],
+    "perche": "Accostate tutte, la luce con fari e parafanghi si aggiusta ancora."
+   },
+   "passaruota_tolti=0": {
+    "fai": [
+     "Il bordo va dietro l'orlo del parafango",
+     "Viti a mano, poi poca forza",
+     "Gira lo sterzo da un lato all'altro: non deve toccare"
+    ]
+   },
+   "ruote_tolte=0": {
+    "fai": [
+     "Bulloni a mano, accostati in croce",
+     "Auto a terra",
+     "Stringi in croce alla coppia",
+     "Ricontrolla dopo 50 km"
+    ]
+   },
+   "fendinebbia_tolti=0": {
+    "fai": [
+     "Spina fino allo scatto",
+     "Cornice e tre viti, poca forza",
+     "Accendili davanti a un muro: alla stessa altezza"
+    ]
+   },
+   "targa_tolta=0": {
+    "fai": [
+     "Portatarga, poi la targa piana",
+     "Due viti a mano"
+    ]
+   },
+   "serratura_tolta=0": {
+    "fai": [
+     "Aggancia il cavo",
+     "Riporta la serratura sui segni",
+     "Prova a cofano APERTO: chiudi la forchetta con un cacciavite e tira la leva"
+    ],
+    "attento": "Se non scatta adesso, chiudendo il cofano resteresti fuori."
+   },
+   "griglia_tolta=0": {
+    "fai": [
+     "Linguette nelle loro sedi",
+     "Quattro viti, poca forza"
+    ]
+   },
+   "cofano_aperto=0": {
+    "fai": [
+     "Alza un poco, sfila l'asta e rimettila al suo posto",
+     "Accompagna il cofano fino a un palmo dalla chiusura"
+    ]
+   },
+   "leva_tirata=0": {
+    "fai": [
+     "Lascialo cadere da un palmo",
+     "Prova ad alzarlo con la mano: agganciato",
+     "Guarda la luce ai due lati: uguale"
+    ],
+    "perche": "Premendo con le mani si ammacca."
+   }
+  },
+  "porte": {
+   "porte_aperte=1": {
+    "fai": [
+     "Apri la porta fino al suo fermo",
+     "Alza la porta con la mano: se balla è la cerniera",
+     "Metti nastro di carta dove lavori con la leva"
+    ]
+   },
+   "pannelli_tolti=1": {
+    "fai": [
+     "BATTERIA STACCATA",
+     "Togli la maniglia interna, la manovella dietro e le viti nascoste sotto",
+     "Leva di plastica vicino a ogni clip, una alla volta",
+     "Alza il pannello e stacca le spine",
+     "Taglia piano il telo incollato"
+    ],
+    "perche": "Il telo tiene fuori l'acqua: strappato va rimesso nuovo.",
+    "attento": "Mai fare leva in mezzo tra due clip."
+   },
+   "vetri_tolti=1": {
+    "fai": [
+     "Guanti",
+     "Togli il raschiavetro di fuori",
+     "Porta il vetro a metà corsa",
+     "Liberalo dal corsoio",
+     "Inclinalo e sfilalo in alto"
+    ],
+    "attento": "Il bordo taglia, e il vetro temprato colpito di spigolo scoppia."
+   },
+   "alzacristalli_tolti=1": {
+    "fai": [
+     "Stacca la spina del motorino",
+     "Due dadi alla guida, due al motorino",
+     "Ruota il meccanismo ed esci dal foro grande"
+    ],
+    "attento": "Fuori dall'auto non dargli corrente: il cavetto si accavalla."
+   },
+   "serrature_tolte=1": {
+    "fai": [
+     "Sgancia l'asta della maniglia e quella del cilindretto",
+     "Stacca la spina",
+     "Tre viti sul bordo della porta",
+     "Falla uscire dal foro grande con il suo cavo"
+    ],
+    "perche": "Quando la chiusura centralizzata non muove una porta sola, il guasto di solito è qui."
+   },
+   "serrature_tolte=0": {
+    "fai": [
+     "Infila la serratura e metti le tre viti",
+     "Aggancia asta, cavo e spina",
+     "Prova a porta APERTA: chiudi la forchetta con un cacciavite, poi tira tutte e due le maniglie"
+    ],
+    "attento": "Se chiudi la porta con qualcosa sganciato resti fuori."
+   },
+   "alzacristalli_tolti=0": {
+    "fai": [
+     "Meccanismo dentro dal foro grande",
+     "Quattro dadi solo accostati",
+     "Spina",
+     "Li stringerai dopo aver mosso il vetro"
+    ],
+    "perche": "Muovendosi, il vetro mette in linea la guida."
+   },
+   "vetri_tolti=0": {
+    "fai": [
+     "Guide di gomma pulite, con uno spruzzo di silicone",
+     "Vetro dall'alto, inclinato",
+     "Aggancialo al corsoio",
+     "Prova la corsa intera, poi stringi i dadi",
+     "Raschiavetro"
+    ],
+    "attento": "Se si inclina salendo, allenta i dadi e riprova."
+   },
+   "pannelli_tolti=0": {
+    "fai": [
+     "Telo nuovo ben incollato su tutto il bordo",
+     "Passa le spine dalle loro finestre",
+     "Prova vetro, serratura e altoparlante PRIMA di chiudere",
+     "Clip con un colpo di mano, viti per ultime"
+    ]
+   },
+   "porte_aperte=0": {
+    "fai": [
+     "Accompagna la porta: un rumore solo",
+     "Prova chiave, vetro e maniglie da dentro e da fuori"
+    ]
+   },
+   "portellone_aperto=1": {
+    "fai": [
+     "Apri e lascia salire il portellone",
+     "Se non sta su da solo le molle a gas sono finite",
+     "Guarda gli steli: asciutti"
+    ]
+   },
+   "molle_tolte=1": {
+    "fai": [
+     "Un AIUTANTE regge il portellone con le mani",
+     "Cacciavite piccolo sotto il fermaglio: allargalo, non toglierlo",
+     "Tira la testina via dalla sfera",
+     "Prima una molla e la sua nuova, poi l'altra"
+    ],
+    "perche": "Cambiandole una alla volta il portellone resta sempre retto.",
+    "attento": "PERICOLO: la molla è in pressione. Mai forarla, tagliarla o scaldarla."
+   },
+   "molle_tolte=0": {
+    "fai": [
+     "Un velo di grasso sulla sfera",
+     "Cilindro in alto, stelo in basso",
+     "Premi finché scatta",
+     "Fermaglio chiuso",
+     "Solo adesso l'aiutante lascia"
+    ],
+    "perche": "Con lo stelo in basso l'olio interno bagna la tenuta, e la molla dura di più."
+   },
+   "pannello_tolto=1": {
+    "fai": [
+     "Due viti",
+     "Leva di plastica vicino a ogni bottone",
+     "Tira via il pannello dritto"
+    ],
+    "perche": "Qualche bottone si rompe sempre: tienine di scorta."
+   },
+   "braccio_tolto=1": {
+    "fai": [
+     "Nastro sul vetro dove riposa la spazzola",
+     "Alza il cappuccio",
+     "Svita il dado",
+     "Muovi il braccio di lato finché lascia il millerighe"
+    ],
+    "perche": "Il nastro ti fa rimetterlo nello stesso punto."
+   },
+   "motorino_tolto=1": {
+    "fai": [
+     "Stacca la spina",
+     "Tre viti",
+     "Sfila il motorino verso l'interno",
+     "Guarda il gommino dell'albero"
+    ],
+    "attento": "Se è secco, da lì entra l'acqua che ha rovinato il motorino."
+   },
+   "motorino_tolto=0": {
+    "fai": [
+     "Gommino pulito o nuovo, velo di grasso sull'albero",
+     "Tre viti",
+     "Spina",
+     "Fallo andare e fermare SENZA braccio"
+    ],
+    "perche": "Così l'albero si ferma nella posizione di riposo."
+   },
+   "braccio_tolto=0": {
+    "fai": [
+     "Spazzola sul nastro",
+     "Dado a mano, poi stretto",
+     "Bagna il vetro e prova"
+    ],
+    "attento": "Se batte sul bordo, togli e sposta di un dente."
+   },
+   "pannello_tolto=0": {
+    "fai": [
+     "Prova tergi, luci e serratura",
+     "Bottoni a fondo con un colpo di mano",
+     "Due viti"
+    ]
+   },
+   "portellone_aperto=0": {
+    "fai": [
+     "Chiudi piano la prima volta",
+     "Luce uguale ai due lati",
+     "Riaprilo: deve salire da solo"
+    ]
+   },
+   "specchi_tolti=1": {
+    "fai": [
+     "Togli il triangolino di plastica all'interno della porta",
+     "Con una mano reggi lo specchio da fuori",
+     "Svita le viti"
+    ]
+   },
+   "specchi_tolti=0": {
+    "fai": [
+     "Guarnizione al suo posto",
+     "Viti a mano, poi strette",
+     "Triangolino",
+     "Regola lo specchio seduto al volante"
+    ],
+    "attento": "Senza guarnizione fischia e fa entrare acqua."
+   }
+  },
+  "interni": {
+   "sedili=1": {
+    "fai": [
+     "Batteria staccata da almeno dieci minuti",
+     "Tira la leva e manda il sedile tutto indietro"
+    ],
+    "perche": "Scopre le viti davanti.",
+    "attento": "Sotto il sedile e nelle cinture ci sono cariche esplosive: mai il tester su quelle spine."
+   },
+   "viti_davanti_tolte=1": {
+    "fai": [
+     "Bussola da 13",
+     "Due viti per sedile",
+     "Se una gira a vuoto fermati: è il dado saldato sotto"
+    ]
+   },
+   "sedili=-1": {
+    "fai": [
+     "Manda il sedile tutto avanti",
+     "Ora si vedono le viti dietro"
+    ]
+   },
+   "viti_dietro_tolte=1": {
+    "fai": [
+     "Altre due viti per sedile",
+     "Guarda sotto con una torcia: stacca le spine"
+    ]
+   },
+   "sedili_tolti=1": {
+    "fai": [
+     "Abbassa lo schienale",
+     "Coperta sul sottoporta",
+     "In due, fuori dalla porta"
+    ],
+    "attento": "Le guide sono unte e hanno spigoli: attento a tappezzeria e vernice."
+   },
+   "sedili_tolti=0": {
+    "fai": [
+     "Guide pulite",
+     "Appoggia il sedile e attacca subito le spine",
+     "Guarda che nessun filo resti sotto le guide"
+    ]
+   },
+   "viti_dietro_tolte=0": {
+    "fai": [
+     "Sedile avanti",
+     "Due viti a mano",
+     "Stringi alla coppia: il manuale comincia da queste"
+    ]
+   },
+   "viti_davanti_tolte=0": {
+    "fai": [
+     "Sedile indietro",
+     "Due viti a mano, poi alla coppia",
+     "Lascia la leva e spingi avanti e indietro: bloccato"
+    ],
+    "perche": "Il sedile regge anche la cintura: in un urto tira con una forza enorme."
+   },
+   "sedili=0": {
+    "fai": [
+     "Regolalo al centro",
+     "Ricollega la batteria con nessuno seduto",
+     "Spia dell'airbag spenta dopo qualche secondo"
+    ]
+   }
+  },
+  "plancia": {
+   "radio_tolta=1": {
+    "fai": [
+     "Quadro spento",
+     "Due chiavi a U nei forellini ai lati, fino allo scatto",
+     "Tira dritto",
+     "Fotografa le spine",
+     "Stacca la spina grande e il cavo dell'antenna"
+    ],
+    "perche": "Le chiavi aprono i due fermi di lato.",
+    "attento": "Se la radio ha un codice, cercalo PRIMA di staccarla."
+   },
+   "radio_tolta=0": {
+    "fai": [
+     "Attacca spina e antenna",
+     "Provala prima di infilarla",
+     "Spingi dritto fino ai due scatti"
+    ],
+    "attento": "Se torna indietro i cavi sono piegati dietro: tirala fuori e sistemali."
+   }
+  }
+ }
+}

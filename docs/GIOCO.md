@@ -17,6 +17,8 @@ Arriva un cliente con un sintomo. Si fa la diagnosi, si ordina il pezzo, si smon
 5. **Collaudo**: dice se il difetto e' sparito e quali viti non sono a posto. Pezzo sbagliato: si torna alla diagnosi e lo si e' pagato.
 6. **Consegna**: conto, reputazione, spiegazione del guasto.
 
+**Impara** insegna le procedure passo per passo: `docs/IMPARA.md`.
+
 **Officina libera** e' il gioco di prima, senza soldi. Anche li' un lavoro cominciato con "Lavora" si riprende dal menu.
 Si salva da solo a ogni passo.
 

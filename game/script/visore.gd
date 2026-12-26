@@ -975,10 +975,20 @@ func _lavora(si: bool) -> void:
 
 
 ## Camera su un punto del mondo (m), con distanza e rotazione.
+var _volo: Tween  ## Il movimento di camera in corso: uno solo alla volta, l'ultimo vince.
+
+
+func _nuovo_volo() -> Tween:
+	if _volo:
+		_volo.kill()
+	_volo = create_tween().set_trans(Tween.TRANS_CUBIC)
+	return _volo
+
+
 func vai_a(punto: Vector3, lontano: float, giro: Vector2) -> void:
 	var da := [perno.position, distanza, rotazione]
 	giro.x = da[2].x + wrapf(giro.x - da[2].x, -PI, PI)  # dalla parte piu' corta
-	create_tween().set_trans(Tween.TRANS_CUBIC).tween_method(func(t: float) -> void:
+	_nuovo_volo().tween_method(func(t: float) -> void:
 		perno.position = da[0].lerp(punto, t)
 		distanza = lerpf(da[1], lontano, t)
 		rotazione = da[2].lerp(giro, t)
@@ -1196,23 +1206,26 @@ func _azione() -> void:
 			contenuto.set(p[1], p[2])  # una scelta, non un movimento
 		else:
 			create_tween().set_trans(Tween.TRANS_CUBIC).tween_property(contenuto, p[1], p[2], _durata(p[1]))
-		if p[1] == "ruota_tolta":
+		var lezione: bool = gioco != null and gioco.modo == "impara"  # la camera la porta la Scuola
+		if lezione:
+			pass
+		elif p[1] == "ruota_tolta":
 			create_tween().set_trans(Tween.TRANS_CUBIC).tween_method(_allontana, distanza, distanza / _lontano() if p[2] == 1.0 else distanza * _lontano(), 0.9)
-		if p[1] == "dado_duomo_tolto":
+		elif p[1] == "dado_duomo_tolto":
 			var va: bool = p[2] == 1.0
 			create_tween().set_trans(Tween.TRANS_CUBIC).tween_method(_allontana, distanza, distanza * (1.35 if va else 1 / 1.35), 0.9)
 			create_tween().set_trans(Tween.TRANS_CUBIC).tween_property(perno, "position:y", ALZATA if va else 0.0, 0.9)
-		if p[1] == "testina_tolta":  # dalla gamba si scende a braccio e sterzo
+		elif p[1] == "testina_tolta":  # dalla gamba si scende a braccio e sterzo
 			var giu: bool = p[2] == 1.0
 			create_tween().set_trans(Tween.TRANS_CUBIC).tween_property(perno, "position:y", -0.02 if giu else ALZATA, 0.9)
 			create_tween().set_trans(Tween.TRANS_CUBIC).tween_method(_allontana, distanza, distanza * (0.75 if giu else 1 / 0.75), 0.9)
-		if p[1] == "tamburo_tolto":  # si guarda dentro il freno
+		elif p[1] == "tamburo_tolto":  # si guarda dentro il freno
 			create_tween().set_trans(Tween.TRANS_CUBIC).tween_method(_allontana, distanza, distanza * (0.72 if p[2] == 1.0 else 1 / 0.72), 0.9)
-		if p[1] == "ganasce_tolte":  # si posano sotto al piatto: lo sguardo scende
+		elif p[1] == "ganasce_tolte":  # si posano sotto al piatto: lo sguardo scende
 			var posate: bool = p[2] == 1.0
 			create_tween().set_trans(Tween.TRANS_CUBIC).tween_property(perno, "position:y", -0.08 if posate else 0.0, 0.9)
 			create_tween().set_trans(Tween.TRANS_CUBIC).tween_method(_allontana, distanza, distanza * (1.6 if posate else 1 / 1.6), 0.9)
-		if p[1] == "supporto_tolto":  # arretra per tenere tutto nell'inquadratura
+		elif p[1] == "supporto_tolto":  # arretra per tenere tutto nell'inquadratura
 			create_tween().set_trans(Tween.TRANS_CUBIC).tween_method(_allontana, distanza, distanza * (1.25 if p[2] == 1.0 else 1 / 1.25), 0.9)
 		if vista in AUTO:
 			var chiave: String = "%s %d" % [p[1], p[2]] if p[1] in ["spurgo", "circuito"] else p[1]
@@ -1247,7 +1260,7 @@ func _durata(proprieta: String) -> float:
 func _guarda(meta: Array) -> void:
 	var da := [perno.position, distanza, rotazione]
 	var a: Vector3 = contenuto.basis * (meta[0] - contenuto.centro)
-	create_tween().set_trans(Tween.TRANS_CUBIC).tween_method(func(t: float) -> void:
+	_nuovo_volo().tween_method(func(t: float) -> void:
 		perno.position = da[0].lerp(a, t)
 		distanza = lerpf(da[1], meta[1], t)
 		rotazione = da[2].lerp(meta[2], t)

@@ -225,6 +225,7 @@ func inizio() -> void:
 		if c.libero.get("vista", "") in gioco.visore.PEZZI:
 			_corpo.add_child(_bottone("Riprendi l'officina libera: %s, passo %d" % [gioco.visore.PEZZI[c.libero.vista][0], int(c.libero.passo) + 1], _con_attesa(gioco.officina_libera.bind(true))))
 	_corpo.add_child(_bottone("Nuova partita", _chiedi_nuova if c_e else gioco.nuova_partita, not c_e))
+	_corpo.add_child(_bottone("Impara: le procedure passo per passo", impara))
 	_corpo.add_child(_bottone("Officina libera: guarda e smonta", _con_attesa(gioco.officina_libera)))
 	_corpo.add_child(_bottone("Guida per chi comincia", mostra_guida.bind(0)))
 	_corpo.add_child(_bottone("Opzioni", opzioni))
@@ -232,6 +233,86 @@ func inizio() -> void:
 		_corpo.add_child(_bottone("Esci", func() -> void:
 			gioco.salva()
 			get_tree().quit()))
+
+
+# --- impara ---------------------------------------------------------------------------------------------------------
+
+var _gruppo := ""
+
+
+static func _stelle(n: int) -> String:
+	return ["", "Facile", "Media", "Difficile"][n]
+
+
+## Elenco delle lezioni: a sinistra il tipo di lavoro, a destra le procedure.
+func impara() -> void:
+	gioco.scuola.spegni()
+	gioco.modo = "menu"
+	_apri("impara", "Impara", inizio)
+	var tutte: Array = Scuola.dati().corsi
+	_stato.visible = true
+	_stato.text = "Finite %d su %d" % [tutte.filter(func(c: Dictionary) -> bool: return gioco.scuola.fatto(c.id, "") > 0).size(), tutte.size()]
+	if not _gruppo in Scuola.dati().gruppi:
+		_gruppo = Scuola.dati().gruppi[0]
+	var due := _due_colonne()
+	due[0].size_flags_stretch_ratio = 0.42
+	for g: String in Scuola.dati().gruppi:
+		due[0].add_child(_bottone(g, func() -> void:
+			_gruppo = g
+			impara(), g == _gruppo))
+	for c: Dictionary in tutte.filter(func(x: Dictionary) -> bool: return x.gruppo == _gruppo):
+		var fatte: int = gioco.scuola.fatto(c.id, "")
+		var b := _bottone("%s\n%s, %s%s" % [c.titolo, _stelle(c.livello), c.tempo, ["", ". Fatta in 1 modo su 3", ". Fatta in 2 modi su 3", ". Finita in tutti e 3 i modi"][fatte]], corso.bind(c.id))
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		due[1].add_child(b)
+
+
+## La copertina di una lezione: quando serve, che cosa serve, i pericoli e l'elenco dei passi.
+func corso(id: String, torna := Callable()) -> void:
+	gioco.scuola.spegni()
+	var c := Scuola.corso(id)
+	_gruppo = c.gruppo
+	_apri("corso", c.titolo, torna if torna.is_valid() else impara)
+	_stato.visible = true
+	_stato.text = "%s, %s (stimato)" % [_stelle(c.livello), c.tempo]
+	var due := _due_colonne()
+	var elenco := func(titolo: String, voci: Array, orlo: Color) -> void:
+		var r := _riquadro(due[0], orlo)
+		r.add_child(_testo(titolo, CORPO, orlo if orlo.a > 0.0 else TENUE))
+		for v: String in voci:
+			r.add_child(_testo("- " + v, 20))
+	elenco.call("Quando si fa", c.quando, Color.TRANSPARENT)
+	elenco.call("Prima la sicurezza", c.sicurezza, ROSSO)
+	elenco.call("Da comprare e preparare", c.serve, Color.TRANSPARENT)
+	elenco.call("Attrezzi", Scuola.attrezzi(c), Color.TRANSPARENT)
+	for k in ["nota", "senza"]:
+		if c.has(k):
+			due[0].add_child(_testo(c[k], 20, TENUE))
+	var passi := gioco.scuola.passi_di(c)
+	var r := _riquadro(due[1])
+	r.add_child(_testo("I %d passi" % passi.size(), CORPO, TENUE))
+	for i in passi.size():
+		r.add_child(_testo("%d. %s" % [i + 1, passi[i].p[0]], 20))
+	var qui := gioco.scuola.segnalibro(id)
+	if qui:
+		_piede.add_child(_bottone("Riprendi dal passo %d" % (int(qui.passo) + 1), _con_attesa(gioco.scuola.avvia.bind(id, qui.modo, qui)), true))
+	for m: Array in [["guarda", "Guarda come si fa"], ["fallo", "Fallo tu con gli attrezzi"], ["prova", "Mettiti alla prova"]]:
+		_piede.add_child(_bottone(m[1] + ("  (fatto)" if gioco.scuola.fatto(id, m[0]) else ""), _con_attesa(gioco.scuola.avvia.bind(id, m[0])), m[0] == "guarda" and not qui))
+
+
+func fine_corso(id: String, modo: String, testo: String, bene: bool) -> void:
+	var c := Scuola.corso(id)
+	_apri("fine_corso", "Lezione finita" if bene else "Da ripassare", corso.bind(id))
+	var r := _riquadro(_corpo, VERDE if bene else ARANCIO)
+	r.add_child(_testo(c.titolo, 26))
+	r.add_child(_testo(testo))
+	var s := _riquadro(_corpo, ROSSO)
+	s.add_child(_testo("Sull'auto vera", CORPO, ROSSO))
+	s.add_child(_testo("Questa è una palestra. Prima di provarci davvero rileggi la sicurezza, controlla coppie e capacità sul manuale della tua auto e, la prima volta, fatti affiancare da chi l'ha già fatto."))
+	var poi: Array = {"guarda": ["fallo", "Ora fallo tu con gli attrezzi"], "fallo": ["prova", "Mettiti alla prova"], "prova": ["prova", "Rifai la prova"]}[modo]
+	_piede.add_child(_bottone("Altre lezioni", impara))
+	_piede.add_child(_bottone("Rivedi la lezione", corso.bind(id)))
+	_piede.add_child(_bottone(poi[1], _con_attesa(gioco.scuola.avvia.bind(id, poi[0])), true))
 
 
 func _chiedi_nuova() -> void:
@@ -413,6 +494,9 @@ func _da_riparare(l: Dictionary) -> void:
 		b.disabled = not c.arrivato(l)
 		_piede.add_child(b)
 	else:
+		var lezione := Scuola.per_pezzo(Paziente.dati().sospetti[pezzo].pezzo)
+		if lezione:
+			r.add_child(_bottone("Non l'hai mai fatto? Guarda la lezione: %s" % lezione.titolo, corso.bind(lezione.id, gioco.apri_lavoro.bind(l))))
 		r.add_child(_testo("%d passi, %d viti da togliere e rimettere, circa %d minuti (stimati).%s" % [strada.passi.size() + 1, strada.viti, strada.minuti, " Sei al passo %d." % (int(l.officina.passo) + 1) if l.officina.get("passo", 0) else ""], 20, TENUE))
 		_consiglio("ripara")
 		_piede.add_child(_bottone("Riprendi" if l.officina.get("passo", 0) else "Lavora", _con_attesa(gioco.inizia_riparazione.bind(l)), true))

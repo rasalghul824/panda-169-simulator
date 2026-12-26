@@ -1,6 +1,12 @@
 # Stato del progetto
 
-Aggiornato: 25 dicembre 2026
+Aggiornato: 26 dicembre 2026
+
+## Impara: le procedure passo per passo
+
+Fatto: 41 lezioni in tre modi (guarda, fallo tu, mettiti alla prova). Guida: `docs/IMPARA.md`. Prove: `solo_scuola.gd`. Nella vista Motore ora si scola l'olio e si cambia il filtro senza togliere la coppa.
+
+Ancora aperto: l'albero dello sterzo attraversa il servofreno (`test_col_resto_davanti` in `tests/test_impianto_freni.py`), da quando e' stata corretta la posizione del volante.
 
 ## Grafica realistica: tutti i gruppi fatti
 

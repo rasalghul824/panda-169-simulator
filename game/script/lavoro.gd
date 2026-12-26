@@ -564,8 +564,8 @@ func _posa(f: Dictionary, gradi: float, fuori: float) -> void:
 # --- la camera ------------------------------------------------------------------------------------------------------
 
 ## Le viti ancora da fare piu' vicine alla prima, viste da dove se ne vedono di piu'.
-func _inquadra() -> void:
-	var resto := viti.filter(func(f: Dictionary) -> bool: return not f.fatta)
+func _inquadra(quali := viti) -> void:
+	var resto := quali.filter(func(f: Dictionary) -> bool: return not f.fatta)
 	if resto.is_empty() or DisplayServer.get_name() == "headless" and not visore.is_inside_tree():
 		return
 	var prima: Dictionary = resto[0]
@@ -582,7 +582,9 @@ func _inquadra() -> void:
 	var u := asse.cross(Vector3.UP if absf(asse.y) < 0.9 else Vector3.RIGHT).normalized()
 	var migliore := asse
 	var voto := -INF
-	for inclina: float in [30.0, 50.0]:
+	for inclina: float in [30.0, 50.0, 10.0, 70.0, 88.0]:
+		if inclina == 10.0 and voto > 0.6:
+			break  # qualcosa si vede: gli angoli scomodi servono solo quando e' tutto coperto
 		for i in 12:
 			var d := asse.rotated(u.rotated(asse, TAU * i / 12.0), deg_to_rad(inclina))
 			if absf(d.y) > 0.97:
@@ -590,8 +592,10 @@ func _inquadra() -> void:
 			var viste := 0.0
 			for f in zona:
 				var testa: Vector3 = f.centro + f.asse * (f.punta + 0.004)
-				if not acc.tocca(testa + d * 0.003, testa + d * minf(lontano, 0.7)):
+				if not acc.tocca(testa + d * 0.003, testa + d * minf(lontano * 1.25, 0.7)):
 					viste += 1.0
+				elif not acc.tocca(testa + d * 0.06, testa + d * minf(lontano * 1.25, 0.7)):
+					viste += 0.5  # la vite sta in una nicchia, ma davanti alla camera non c'e' altro
 			viste += d.y * 0.25 - inclina * 0.002  # a parita' si guarda dall'alto e di fronte
 			if viste > voto:
 				voto = viste
@@ -1202,6 +1206,75 @@ func indizio() -> void:
 	if fase == "avvita" and _solo_accosta():
 		t += "\nQui solo accostata: la coppia si dà a terra."
 	di(t)
+
+
+## Gli attrezzi che vanno bene per la vite `f` adesso, dal piu' semplice. Provati uno per uno da Serraggio e Accesso.
+func attrezzi_per(f: Dictionary) -> Array:
+	var tutti := Serraggio.attrezzi()
+	var c: Array = Serraggio.lavori().contrasto.get(f.id, [])
+	var altra := "" if c.is_empty() else ("chiave_%d" if c[0] == "esagono" else "brugola_%d") % c[1]
+	var fai := func(leva: String, bussola := "", prolunghe := [], mano := "", nm := 20.0) -> Dictionary: return {"leva": leva, "bussola": bussola, "prolunghe": prolunghe, "altra": mano, "nm": nm}
+	if fase == "avvita" and f.vite.stato == Serraggio.FUORI:
+		return [fai.call("mani")]
+	var stringe: bool = fase == "avvita" and f.vite.stato == Serraggio.ACCOSTATA
+	var gradi: bool = stringe and f.vite.coppia >= f.vite.nm * 0.9
+	var serve: float = Serraggio.sblocco(f.vite) if fase != "avvita" else f.vite.nm * Serraggio.APPENA
+	var i := Bulloneria.impronta(f.id)
+	var giusto := func(a: Dictionary) -> bool: return a.impronta[0] == i[0] and absf(a.impronta[1] - i[1]) < 0.1
+	var out := []
+	for leva: String in tutti:
+		var a: Dictionary = tutti[leva]
+		if a.famiglia != "leve" or a.get("impulsi", false) or a.has("dinamometrica") != (stringe and not gradi) or gradi and not leva in ["snodato_12", "cricchetto_12"]:
+			continue
+		if a.has("dinamometrica") and (f.vite.nm < a.dinamometrica[0] or f.vite.nm > a.dinamometrica[1]) or a.coppia_max < serve:
+			continue
+		for b: String in tutti:
+			if not tutti[b].famiglia in ["bussole", "inserti"] or tutti[b].attacco != a.attacco or tutti[b].get("impatto", false) or not giusto.call(tutti[b]):
+				continue
+			out.append(fai.call(leva, b, [], "goniometro" if gradi else altra, f.vite.nm))
+			for x: String in tutti:
+				if tutti[x].famiglia == "prolunghe" and tutti[x].attacco == a.attacco and not tutti[x].has("snodo"):
+					out.append(fai.call(leva, b, [x], "goniometro" if gradi else altra, f.vite.nm))
+	for k: String in tutti:
+		if tutti[k].famiglia == "chiavi" and giusto.call(tutti[k]) and tutti[k].coppia_max >= serve:
+			out.append(fai.call(k, "", [], altra))
+	return out
+
+
+## Mette in mano l'attrezzo giusto per la prossima vite, o quello speciale del passo. Vero se c'e'.
+func dammi_attrezzo() -> bool:
+	if occupato:
+		return false
+	_stacca()
+	var resto := viti.filter(func(f: Dictionary) -> bool: return not f.fatta)
+	var trovato := {}
+	if resto.is_empty():
+		var s := speciale(_p) if fase != "avvita" else ""
+		if s:
+			trovato = {"leva": s, "bussola": "", "prolunghe": [], "altra": "", "nm": 20.0}
+	else:
+		var f: Dictionary = viti[_mirata] if _mirata >= 0 and _mirata < viti.size() and not viti[_mirata].fatta else resto[0]
+		var prima := presa
+		for p: Dictionary in attrezzi_per(f):
+			if f.vite.stato != Serraggio.FUORI and Serraggio.adatta(f.vite, p).testo:
+				continue
+			presa = p
+			if accesso(f)[0] == "":
+				trovato = p
+				break
+		presa = prima
+	if trovato.is_empty():
+		di("Qui bastano le mani: premi il pulsante del passo." if resto.is_empty() else "Non trovo un attrezzo adatto: prova con lo sbloccante.")
+		return false
+	aiuti += 1
+	presa = trovato
+	var l := Serraggio.attrezzo(presa.leva)
+	if l.famiglia == "leve":
+		_attacco = l.attacco
+	_segna_presi()
+	_aggiorna()
+	di("In mano: %s.\n%s" % [nome_presa().replace("\n", ", ").to_lower(), "Tocca la vite col cerchio." if resto else "Ora premi il pulsante del passo."])
+	return true
 
 
 func collaudo() -> Array:

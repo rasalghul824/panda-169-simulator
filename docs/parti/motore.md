@@ -1,6 +1,6 @@
 # Motore 1.2 8v
 
-Gruppi **Blocco**, **Testata**, **Distrib.** e **Accessori**; vista **Insieme > Motore**: 64 schede, 212 pezzi montati, 43 passi tra prove, smontaggio completo e rimontaggio, piu' un cursore che gira l'albero motore.
+Gruppi **Blocco**, **Testata**, **Distrib.** e **Accessori**; vista **Insieme > Motore**: 64 schede, 212 pezzi montati, 51 passi tra prove, smontaggio completo e rimontaggio, piu' un cursore che gira l'albero motore.
 
 ![Nell'auto](../img/motore_auto.png)
 ![In trasparenza](../img/motore_dentro.png)

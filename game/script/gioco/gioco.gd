@@ -7,9 +7,10 @@ const NUOVO := ["Monta il pezzo nuovo", "pezzo_nuovo", "monta", "Eccolo in mano.
 
 var visore: Node3D
 var pagine: PagineGioco
+var scuola: Scuola
 var prestazioni := Prestazioni.new()
 var carriera: Carriera
-var modo := "menu"          ## menu, officina, diagnosi, ripara, libero
+var modo := "menu"          ## menu, officina, diagnosi, ripara, libero, impara
 var aperto := {}            ## Il lavoro su cui si sta.
 var file := Salvataggio.FILE
 var avviso := ""            ## Da dire una volta: salvataggio recuperato, giorno nuovo...
@@ -27,6 +28,9 @@ func _ready() -> void:
 	pagine = PagineGioco.new()
 	pagine.gioco = self
 	add_child(pagine)
+	scuola = Scuola.new()
+	scuola.gioco = self
+	add_child(scuola)
 	prestazioni.visore = visore
 	add_child(prestazioni)
 	_torna = visore._pulsante("Menu")
@@ -54,6 +58,7 @@ func _notification(cosa: int) -> void:
 # --- partita --------------------------------------------------------------------------------------------------------
 
 func apri_menu() -> void:
+	scuola.spegni()
 	modo = "menu"
 	aperto = {}
 	pagine.inizio()
@@ -110,6 +115,9 @@ func _metti_da_parte() -> void:
 
 func esci() -> void:
 	salva()
+	if modo == "impara":
+		scuola.chiudi()
+		return
 	if modo in ["diagnosi", "ripara"]:
 		apri_lavoro(aperto)
 	else:
@@ -261,12 +269,12 @@ func _apri_al_passo(vista: String, variante: String, sinistra: bool, dove: Dicti
 
 ## Vuoto = decide il Visore.
 func passi() -> Array:
-	return _passi if modo == "ripara" and visore.vista == _strada.get("vista", "") else []
+	return _passi if modo in ["ripara", "impara"] and visore.vista == _strada.get("vista", "") else []
 
 
 ## Vero se queste viti fanno parte del lavoro. Senza cliente, tutte.
 func riguarda(proprieta: String) -> bool:
-	return modo != "ripara" or _passi.any(func(p: Array) -> bool: return p[1] == proprieta)
+	return not modo in ["ripara", "impara"] or _passi.any(func(p: Array) -> bool: return p[1] == proprieta)
 
 
 ## Le viti che si allentano e si stringono a terra: se il lavoro ne tocca solo una parte, il testo della vista parlerebbe anche delle altre.
@@ -289,6 +297,10 @@ func si_puo() -> bool:
 
 ## Il Visore e' pronto su un passo: quello di prima e' finito, si segna tutto.
 func passo_mostrato() -> void:
+	if modo == "impara":
+		if not _ripresa:
+			scuola.mostrato()
+		return
 	if _ripresa or not modo in ["ripara", "libero"] or not visore.lavoro.attivo:
 		return
 	var l: Lavoro = visore.lavoro
