@@ -2,11 +2,27 @@
 
 importer="3d_texture"
 type="CompressedTexture3D"
+uid="uid://biscmhxeaahev"
+path="res://.godot/imported/ruota_scorta_buona.png-1694175bfb3b8be9b3f6ecf4f93ab0eb.ctex3d"
+metadata={
+"vram_texture": false
+}
+
+[deps]
+
+source_file="res://materiali/campi/ruota_scorta_buona.png"
+dest_files=["res://.godot/imported/ruota_scorta_buona.png-1694175bfb3b8be9b3f6ecf4f93ab0eb.ctex3d"]
 
 [params]
 
 compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/uastc_level=0
+compress/rdo_quality_loss=0.0
+compress/hdr_compression=1
 compress/channel_pack=1
 mipmaps/generate=false
+mipmaps/limit=-1
 slices/horizontal=22
 slices/vertical=6
