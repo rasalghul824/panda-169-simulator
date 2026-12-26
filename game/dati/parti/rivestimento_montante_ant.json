@@ -1,0 +1,62 @@
+{
+  "id": "rivestimento_montante_ant",
+  "nome": "Rivestimento del montante anteriore",
+  "gruppo": "interni",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "lato": "destro; il sinistro e' lo specchio",
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "plastica",
+    "densita_kg_m3": 1050
+  },
+  "quote": {
+    "spessore": {
+      "valore": 2.5,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "buono": {
+      "etichetta": "Buono",
+      "modello": "res://modelli/rivestimento_montante_ant_buono.glb"
+    },
+    "rotto": {
+      "etichetta": "Clip rotte",
+      "modello": "res://modelli/rivestimento_montante_ant_rotto.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Premi in alto e in basso: non deve scricchiolare.",
+    "azione": "Ispeziona",
+    "buono": {
+      "esito": 0,
+      "testo": "Solo a clip. Il manuale vuole la batteria staccata e l'attesa prima di toccarlo: chiede le precauzioni dell'airbag. A sinistra dietro passa il filo della plafoniera"
+    },
+    "rotto": {
+      "esito": 1,
+      "testo": "Clip spezzate: vibra vicino all'orecchio e fischia. Le clip si comprano da sole"
+    }
+  },
+  "mostra": [
+    [
+      "Spessore",
+      "spessore"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "smontaggio": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753207"
+  }
+}

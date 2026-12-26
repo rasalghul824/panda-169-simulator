@@ -3,7 +3,7 @@
 | Blocco | Stato |
 |---|---|
 | 1. Presa accendisigari P50 | Fatto: 3 schede, tavola 18 nello schema, 3 guasti. `docs/parti/accendisigari.md` |
-| 2. Cinture dietro, soglie, alette, specchietto, maniglie, rivestimenti | Da fare |
+| 2. Cinture dietro, soglie, alette, specchietto, maniglie, rivestimenti | Fatto: 16 schede, 4 guasti, cavi delle porte ristesi. `docs/parti/rivestimenti.md` |
 | 3. Guarnizioni delle porte, cilindretti, tiranti | Da fare |
 | 4. Tamponi del portellone, ugello e tubo del lavalunotto | Da fare |
 | 5. Ruota di scorta | Da fare |
@@ -15,7 +15,9 @@
 
 - **La presa segue il mobiletto da sola**: le misure del mobiletto stanno ora in `blender/mobiletto_comune.py`. Spostandolo basta cambiarle li', poi rilanciare `elettrico.py`, `interni.py`, `mobiletto`, `mostrina_tunnel`, `presa_accendisigari`, `accendisigari` e `percorsi_elettrici.py cablaggio_porte`.
 - Sul `mobiletto` ho aggiunto solo un passaggio per il filo. Il disegno Fiat 7040L20 mostra un rivestimento del tunnel piu' lungo (freno a mano in mezzo, portabicchieri dietro, tre dadi): se lo rifate, la mostrina sta subito davanti al freno a mano.
+- **Spostata la plancia, ristendere i cavi**: `percorsi_elettrici.py` senza nomi segue gia' l'ordine giusto. `rivestimento_montante_ant` e `raccordo_soglia` partono dal bordo della plancia di oggi (z 627): i contorni sono in `blender/rivestimenti.py`.
 
 ## Per la chat 2
 
-- Vestiti: `presa_accendisigari`, `accendisigari`. Da vestire col gruppo 11: `mostrina_tunnel`.
+- Vestiti: `presa_accendisigari`, `accendisigari`. Da vestire col gruppo 11: `mostrina_tunnel` e le 16 schede di `docs/parti/rivestimenti.md`.
+- Cambiati di forma e coi campi gia' rifatti: `fiancata`, `tetto`, `sottoporta`, `pianale`, `paratia`.

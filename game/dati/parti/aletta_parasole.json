@@ -1,0 +1,78 @@
+{
+  "id": "aletta_parasole",
+  "nome": "Aletta parasole",
+  "gruppo": "interni",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "lato": "destro; il sinistro e' lo specchio",
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "plastica e schiuma",
+    "densita_kg_m3": 420
+  },
+  "quote": {
+    "larghezza": {
+      "valore": 330.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "altezza": {
+      "valore": 138.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "spessore": {
+      "valore": 13.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "buona": {
+      "etichetta": "Buona",
+      "modello": "res://modelli/aletta_parasole_buona.glb"
+    },
+    "molle": {
+      "etichetta": "Perno lento",
+      "modello": "res://modelli/aletta_parasole_molle.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Abbassala e lasciala a metà: deve restare lì.",
+    "azione": "Ispeziona",
+    "buona": {
+      "esito": 0,
+      "testo": "Una vite nel perno, una nel gancio. Si toglie per abbassare il cielo"
+    },
+    "molle": {
+      "esito": 1,
+      "testo": "Il perno non fa più attrito: cade davanti agli occhi mentre guidi. Il perno non si ripara, si cambia l'aletta"
+    }
+  },
+  "mostra": [
+    [
+      "Larghezza",
+      "larghezza"
+    ],
+    [
+      "Altezza",
+      "altezza"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "smontaggio": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753323"
+  }
+}

@@ -22,6 +22,10 @@ def crea(variante="buono"):
 
     o = tra(f(0.0), f(s))
     meno(o, [G10.box(-44.5, 44.5, -28.5, 28.5, -30.0, 60.0, 0)])      # apertura della plafoniera
+    import rivestimenti as R                        # fori delle viti delle alette
+    from interni import SU, foro
+    for p in R.VITI_ALETTA:
+        meno(o, [foro(A(-p.x, y, p.z), SU, 4.17, 40) for y in (p.y, 2 * M - p.y)])
     return finito(ID, [(o, "tessuto", CHIARO)], 40)
 
 

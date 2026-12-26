@@ -1,0 +1,64 @@
+{
+  "id": "rivestimento_bagagliaio",
+  "nome": "Rivestimento laterale del bagagliaio",
+  "gruppo": "interni",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "lato": "destro; il sinistro e' lo specchio",
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "feltro pressato",
+    "densita_kg_m3": 450
+  },
+  "quote": {
+    "spessore": {
+      "valore": 2.5,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "buono": {
+      "etichetta": "Buono",
+      "modello": "res://modelli/rivestimento_bagagliaio_buono.glb",
+      "modello_sx": "res://modelli/rivestimento_bagagliaio_buono_sx.glb"
+    },
+    "bagnato": {
+      "etichetta": "Bagnato",
+      "modello": "res://modelli/rivestimento_bagagliaio_bagnato.glb",
+      "modello_sx": "res://modelli/rivestimento_bagagliaio_bagnato_sx.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Premi il feltro in basso con la mano.",
+    "azione": "Ispeziona",
+    "buono": {
+      "esito": 0,
+      "testo": "Un bottone a pressione e la guarnizione del portellone. Si toglie per arrivare ai fili del fanale; a sinistra ha l'apertura della luce G40"
+    },
+    "bagnato": {
+      "esito": 1,
+      "testo": "Bagnato in alto: guarnizione del fanale o del portellone. Cercare l'acqua prima di cambiarlo"
+    }
+  },
+  "mostra": [
+    [
+      "Spessore",
+      "spessore"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "smontaggio": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753195"
+  }
+}

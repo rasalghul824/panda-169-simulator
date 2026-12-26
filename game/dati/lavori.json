@@ -16,7 +16,7 @@
   "scocca": {"scarico_tolto": ["leva", "leva"], "serbatoio_tolto": ["cric_cambio", "cric_cambio"]},
   "carrozzeria": {"ruote_tolte": ["chiave_17", "chiave_17"], "parafanghi_tolti": ["raschietto", ""], "griglia_tolta": ["leva_plastica", ""]},
   "porte": {"molle_tolte": ["cacciavite_piatto", ""], "griglia_tolta": ["leva_plastica", ""], "pannelli_tolti": ["leva_plastica", ""], "specchi_tolti": ["cacciavite_croce", "cacciavite_croce"], "pannello_tolto": ["leva_plastica", ""], "luci_targa_tolte": ["cacciavite_piatto", ""]},
-  "interni": {"presa_tolta": ["leva_plastica", ""], "mobiletto_tolto": ["cacciavite_croce", "cacciavite_croce"], "cielo_tolto": ["leva_plastica", ""], "plafoniera_tolta": ["cacciavite_piatto", ""], "luce_bagagliaio_tolta": ["cacciavite_piatto", ""], "seduta_tolta": ["leva_plastica", ""]},
+  "interni": {"montanti_ant_tolti": ["leva_plastica", ""], "quarti_tolti": ["leva_plastica", ""], "fianchi_bagagliaio_tolti": ["leva_plastica", ""], "presa_tolta": ["leva_plastica", ""], "mobiletto_tolto": ["cacciavite_croce", "cacciavite_croce"], "cielo_tolto": ["leva_plastica", ""], "plafoniera_tolta": ["cacciavite_piatto", ""], "luce_bagagliaio_tolta": ["cacciavite_piatto", ""], "seduta_tolta": ["leva_plastica", ""]},
   "plancia": {"volante_tolto": ["cacciavite_croce", ""], "quadro_tolto": ["leva_plastica", ""], "bocchette_tolte": ["leva_plastica", ""], "cassetto_tolto": ["cacciavite_croce", "cacciavite_croce"], "vano_tolto": ["leva_plastica", ""], "comandi_tolti": ["cacciavite_croce", "cacciavite_croce"]},
   "aria": {"tubi_aria_tolti": ["pinza_fascette", "pinza_fascette"], "manicotti_tolti": ["pinza_fascette", "pinza_fascette"], "scatola_aperta": ["cacciavite_piatto", ""]},
   "impianto_elettrico": {"negativo_staccato": ["chiave_10", "chiave_10"], "positivo_staccato": ["chiave_10", "chiave_10"], "fusibili_tolti": ["pinzetta_fusibili", "pinzetta_fusibili"], "centralina_aperta": ["cacciavite_piatto", ""]}
@@ -35,7 +35,7 @@
  "angoli": {"vite_testata": [90, 90], "vite_banco": [90], "vite_ingranaggio": [90]},
  "no_avvitatore": ["dado_stelo_ant", "candela", "sonda_lambda", "sonda_valle", "vite_sensore_ant", "raccordo_tubo_freno_ant", "tappo_scatto"],
  "da_buttare": ["dado_semiasse_ant", "dado_mozzo_post", "dado_testina_ant", "dado_stelo_ant", "dado_bielletta_ant"],
- "serraggio": {"interni.cinture_tolte.vite_sedile": "cintura"},
+ "serraggio": {"interni.cinture_tolte.vite_sedile": "cintura", "interni.pannelli_post_tolti.vite_sedile": "cintura"},
  "usuali": {"tappo_coppa": 20, "tappo_cambio": 25, "sonda_lambda": 40, "sonda_valle": 40, "vite_spurgo_radiatore": 3, "tappo_scatto": 10, "raccordo_tubo_freno_ant": 16, "vite_volante": 50, "vite_paraurti": 4, "vite_paraurti_post": 4},
  "usuali_diametro": [[4.9, 2], [5.1, 5], [6.1, 8], [7.1, 14], [8.1, 24], [9.1, 34], [10.1, 47], [12.1, 80], [14.1, 40], [18.1, 45], [99, 45]],
  "nota_usuali": "Coppie quando la scheda non ne ha: ordine di grandezza per viti 8.8 di quel diametro, NON del manuale Fiat. Il gioco lo scrive ogni volta."
