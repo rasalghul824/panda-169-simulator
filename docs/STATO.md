@@ -147,11 +147,11 @@ Scheda unica: `docs/parti/raffreddamento.md`. In tutto 55 quote da verificare. V
 | Componente | Stato |
 |---|---|
 | Tubo centrale con flessibile, silenziatore | Fatto: 2 schede |
-| Flangia, fascetta, gommini, ganci, dadi | Fatto: 5 schede |
+| Due collari, anello di tenuta, gommini, ganci, dadi | Fatto: 6 schede |
 | Paracalore del catalizzatore e del pavimento, staffa, viti | Fatto: 5 schede |
 | Vista "Scarico" | Fatto: gas in trasparenza, flessibile che si piega; 25 passi |
 
-Scheda unica: `docs/parti/scarico.md`. In tutto 49 quote da verificare.
+Scheda unica: `docs/parti/scarico.md`. In tutto 47 quote da verificare.
 
 ## Gruppo 12: alimentazione benzina
 
@@ -231,7 +231,7 @@ Scheda unica: `docs/parti/aria.md`. In tutto 57 quote da verificare. Filtro e ra
 | Circuito della ventola nella vista "Schema" | Fatto: F08, T08, ventola, resistenza, selettore, massa; 4 guasti |
 | Vista "Plancia" | Fatto: aria in trasparenza, cassetto, bocchette; 33 passi |
 
-Scheda unica: `docs/parti/plancia.md`. In tutto 42 quote, tutte da verificare: online nessuna misura.
+Scheda unica: `docs/parti/plancia.md`. In tutto 46 quote, 40 da verificare; profondita', consolle, radio e bocchette da foto misurate.
 
 ## Gruppo 18: scocca dell'abitacolo
 
@@ -320,11 +320,11 @@ Guarnizioni delle porte, cilindretti, tamponi del portellone, airbag, radio. Ogn
 - **Le cinque domande sull'auto**: il 24 dicembre l'utente ha chiesto di cercare online invece di chiedere a lui. Non chiederle piu'; ecco cosa si e' trovato. Nessun modello e' stato cambiato.
   - **Poli della batteria**: le batterie in vendita per la 1.2 60 CV hanno tutte il piu' a destra guardandola coi poli verso di se' (baterias.com). Il modello e' cosi'. Verso che lato dell'auto guardino i poli: non trovato.
   - **Vaschetta**: esistono tutte e due, anche con lo stesso motore 188A4.000: attaccata al radiatore oppure separata, accanto al duomo dell'ammortizzatore lato passeggero (ilpuntomanutenzione.it, discussione 9201, letta solo in anteprima). Qui e' separata ma a SINISTRA: se e' separata, il posto giusto sembra a destra.
-  - **Dadi della flangia di scarico**: M10 anche su un forum, ma per la 100 HP; il manuale della 1.2 dice M10x1,25 a 40 Nm. Quindi M8 del modello e' probabilmente sbagliato. Quanti sono e che chiave: non trovato.
+  - **Flangia di scarico: risolta**. Non e' una flangia: e' un collare con un dado solo, M10x1,25 a 40 Nm, e ce n'e' un altro uguale al silenziatore. Procedure Fiat 1076B40 e 1076B20 coi loro disegni, tabelle delle coppie, cataloghi: `docs/parti/scarico.md`.
   - **Viti del paraurti in alto**: 3, sotto la griglia, secondo una guida per la 2003-2012 (remont-bampera.com); anche nel disegno Fiat se ne vedono 3. Nel modello sono 4. La stessa guida ne conta 4 sotto, il disegno Fiat 6.
   - **Secondo tubo della paratia**: va a un tubo di ferro che passa dietro il collettore di scarico e si infila accanto alla pompa dell'acqua (fiatforum.com, discussioni 441740 e 511132). **Una** vite da 10, non due: "10" era la chiave. Modellato cosi'.
 - **Ritorno del riscaldamento: rifatto a meta'**. Il tubo di ferro ha la forma vista in foto (pompa, ramo del radiatore, ramo sottile dietro lo scarico fino al cambio) e pesa 359 g contro 360. La gomma e' scesa da 1036 a 735 mm: e' la piu' corta possibile con paratia e tubi dove sono ora. Il ricambio 46806285 e' lungo 265 mm (catalogo): o i tubi del riscaldamento entrano molto di piu' nel vano, o quel pezzo e' un altro tratto. Da misurare: lunghezza dei due manicotti alla paratia e distanza tra paratia e motore. Elenco in `docs/parti/aria.md`.
-- **Profondita' della plancia**: dietro i comandi ci sono 5 cm, una radio ne chiede 16. Riscaldatore troppo indietro o plancia troppo avanti: misurare la distanza tra paratia e faccia della plancia.
+- **Profondita' della plancia: risolta con foto misurate** (`docs/parti/plancia.md`). La radio sta in cima alla consolle, non dietro i comandi; dietro la sua faccia ora ci sono 190 mm liberi. Da confermare sull'auto: dalle feritoie del parabrezza alla faccia della radio (qui 308, foto 325) e larghezza tra gli spigoli (qui 1360, foto 1235). Il riscaldatore vero e' profondo circa 450 mm, qui 215.
 - **Serbatoio**: forma e misure ricavate da capacita', altezza della pompa e spazio libero, nessuna misura di catalogo. Fotografarlo da sotto. Percorsi, bocchettone e filtro a carboni stimati: elenco in `docs/parti/alimentazione.md`.
 - **Tubo freno posteriore destro**: spostato davanti al serbatoio, prima lo attraversava. Percorso da controllare.
 - **Scarico e serbatoio**: lo scarico passa sotto e risale in un incavo del serbatoio, a 12 mm. Spostando uno va controllato l'altro (`test_scarico` in `tests/test_alimentazione.py`).
@@ -332,7 +332,7 @@ Guarnizioni delle porte, cilindretti, tamponi del portellone, airbag, radio. Ogn
 - Coppie di serbatoio (35 Nm) e ghiera (60 Nm): sono della 500L.
 - **Batteria: risolto**, sta a sinistra, lato guidatore (visto sull'auto). E' modellata sopra il cambio. Il libretto la dava a destra. **Fusibili davanti alla batteria: visto sull'auto**, come nel modello. **Da guardare ancora** (vedi 'Le cinque domande'; online nessuna foto che lo dica per la 1.2): da che parte sono i poli (nel modello guardano avanti, col piu' verso il lato guida), dove passano i due tubi freno tra pompa e ABS (ora le girano attorno). Indizio nel disegno Fiat 1048A10: un morsetto coi cavi nell'angolo verso motore e paratia; non si legge quale.
 - **Sonda lambda a valle**: messa sul tubo d'uscita del catalizzatore, prima della flangia. Il manuale Fiat la chiama "sul catalizzatore - 2" e non la nomina smontando il tubo centrale. Punto, inclinazione e posto della spina sono stimati. Cavo di catalogo da 210 mm, ma altri ricambi vanno da 200 a 480.
-- **Flangia del catalizzatore**: la pagina Fiat 2752513 parla di un dado M10x1,25 a 40 Nm; qui ci sono tre M8 a 25 Nm. Riletta due volte: nomina un dado solo. vedi 'Le cinque domande': il modello non e' stato cambiato. Guardare quanti sono e che chiave prendono, poi correggere.
+- **Collari dello scarico**: da guardare solo la chiave dei due dadi (qui 17) e se tra catalizzatore e tubo c'e' un anello di tenuta.
 - **Vaschetta**: qui e' separata, ma molte 1.2 l'hanno attaccata al radiatore. Guardare per prima cosa: vedi 'Le cinque domande'. Indizio: nel disegno Fiat 1048A10 si vede un tappo rotondo davanti a destra, accanto alla traversa. Un proprietario di una 169 su FiatForum la mostra di fianco al radiatore (https://www.fiatforum.com/threads/oil-cap.489678/post-4614278). Posizioni e soglie della ventola sono stimate, il tubo di ferro viene da una foto: elenco in `docs/parti/raffreddamento.md`.
 - **Carrozzeria**: superfici ipotizzate; servono foto di fronte e di fianco. Viti del paraurti in alto (3 o 4), viti e dadi del passaruota, lato dell'asta, sbalzo anteriore (700). Fari, fendinebbia e portatarga sono presi da due foto, in proporzione. Elenco in `docs/parti/carrozzeria.md`.
 - **Porte**: vetri dietro a manovella secondo il manuale, da guardare sull'auto. Posizione di serratura, maniglia interna, pulsantiera e innesti ipotizzata. F47 lato guida e F48 passeggero: ipotesi, controllare sulla legenda. Elenco in `docs/parti/porte.md`.
@@ -340,7 +340,7 @@ Guarnizioni delle porte, cilindretti, tamponi del portellone, airbag, radio. Ogn
 - **Luci interne e tappeto**: guardare se la luce del bagagliaio c'e' e dove, quanto e' grande la plafoniera, se il tappeto e' un pezzo solo. Elenco in `docs/parti/luci_interne.md`.
 - **Scocca**: sagome di traverse, puntoni, supporto batteria e pianale tutte ipotizzate. Coppia delle M8 della traversa superiore: 24 o 40 Nm secondo la pagina del manuale Fiat. Elenco in `docs/parti/scocca.md`.
 - **Litri dell'impianto di raffreddamento**: qui 4,5 (forum), il manuale Fiat (2752378) dice 6,5. Controllare a quale versione si riferisce, poi correggere `liquido_impianto`.
-- **Scarico**: percorso, forma del silenziatore, numero dei prigionieri, lato e posizione dei gommini sono ipotesi. La traversa ha ora un arco per farlo passare. Forma e viti della staffa del catalizzatore e del paracalore sotto il pavimento sono ipotesi. Elenco in `docs/parti/scarico.md`.
+- **Scarico**: percorso, forma del silenziatore, lato e posizione dei gommini sono ipotesi. La traversa ha ora un arco per farlo passare. Forma e viti della staffa del catalizzatore e del paracalore sotto il pavimento sono ipotesi. Elenco in `docs/parti/scarico.md`.
 - **Comandi**: la leva della frizione sul cambio ora guarda a sinistra (in avanti il cavo di catalogo non arrivava): controllare sull'auto. Quale dei due cavi marce sia il lungo e' un'ipotesi. Corsa del pedale 140 o 115 mm. Elenco in `docs/parti/comandi.md`.
 - **Paratia**: sta a z = 310 per ipotesi. Il pedale della frizione a fondo corsa ci arriva vicino.
 - **Cambio**: denti dedotti dai rapporti, disposizione interna, interassi e forma dei getti stimati. Elenco in `docs/parti/cambio.md`.

@@ -30,7 +30,7 @@ Prova nuova: "Prova la presa accendisigari". La usano anche T08 e la massa C20.
 
 - Se l'auto ha l'accendisigari o solo la presa col tappo: secondo un utente di fiatforum.com nel catalogo 2010 l'accendisigari vero era solo sulla 100 HP.
 - Tutte le misure tranne i due diametri; potenza della spirale (120 W) e della luce (1,2 W).
-- Nel disegno Fiat il rivestimento del tunnel è un pezzo lungo, col freno a mano in mezzo e i portabicchieri dietro, fermato da tre dadi. Il mobiletto del modello è più corto: è della chat 4.
+- Nel disegno Fiat il rivestimento del tunnel è un pezzo lungo, col freno a mano in mezzo e i portabicchieri dietro, fermato da tre dadi. Nel modello la torretta della leva arriva fino al freno a mano: vaschetta e presa stanno davanti alla torretta, sotto la consolle.
 
 ## Come è fatto
 

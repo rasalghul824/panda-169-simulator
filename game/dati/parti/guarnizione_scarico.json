@@ -1,13 +1,13 @@
 {
   "id": "guarnizione_scarico",
-  "nome": "Guarnizione della flangia di scarico",
+  "nome": "Anello di tenuta dello scarico",
   "gruppo": "scarico",
   "veicolo": "Fiat Panda (169) 1.2 8v",
   "quantita_per_auto": 1,
   "codici": {"oem": [], "equivalenti": []},
   "materiale": {"nome": "acciaio e grafite", "densita_kg_m3": 4500},
   "quote": {
-    "spessore": {"valore": 1.5, "unita": "mm", "stato": "stimato", "nota": "A flangia stretta. Da misurare."},
+    "spessore": {"valore": 1.5, "unita": "mm", "stato": "stimato", "nota": "A collare stretto. Da misurare. Il manuale non nomina nessuna guarnizione qui: guardare se c'e'."},
     "diametro_foro": {"valore": 43.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
   },
   "varianti": {
@@ -15,10 +15,16 @@
     "bruciata": {"etichetta": "Bruciata", "modello": "res://modelli/guarnizione_scarico_bruciata.glb"}
   },
   "ispezione": {
-    "invito": "Si guarda solo a flangia aperta.",
+    "invito": "Si guarda solo a collare aperto.",
     "azione": "Ispeziona",
-    "nuova": {"esito": 0, "testo": "Sempre nuova a ogni smontaggio"},
-    "bruciata": {"esito": 2, "testo": "Striscia nera dal foro al bordo: da lì soffiava il gas. Controlla anche che le due flange siano piane"}
+    "nuova": {
+      "esito": 0,
+      "testo": "Sempre nuovo a ogni smontaggio"
+    },
+    "bruciata": {
+      "esito": 2,
+      "testo": "Striscia nera dal foro al bordo: da lì soffiava il gas. Controlla anche che i due labbri siano piani"
+    }
   },
   "mostra": [["Spessore", "spessore"], ["Foro", "diametro_foro"]],
   "serraggi": {},

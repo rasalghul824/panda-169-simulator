@@ -274,7 +274,7 @@ def test_smontaggio():
     esce(["cielo"], [(3, 0, 0), (40, 0, 0), (40, 0, 60), (70, 0, 300), (110, 0, 700)])
     m = {k: x for k, x in m.items() if not k.startswith(("tetto", "vite_sedile davanti", "vite_sedile dietro"))}     # il sedile sull'auto esce dalla porta: nel gioco il tetto non c'e'
     for l, s in (("destro", -1), ("sinistro", 1)):
-        esce([f"sedile_ant {l}", f"guida_sedile {l}", f"poggiatesta davanti {l}"], [(-d, s * d / 10, 0) for d in (3, 40, 200, 620)])
+        esce([f"sedile_ant {l}", f"guida_sedile {l}", f"poggiatesta davanti {l}"], [(-d, s * d / 40, 0) for d in (3, 40, 200, 620)])
     esce(["poggiatesta dietro"], [(-d, 0, 0) for d in (3, 40, 320)])
     esce(["sedile_post"], [(-3, 0, 0), (-30, 0, -30), (-120, 0, -120), (-420, 0, -200)])
     m = {k: x for k, x in m.items() if not k.startswith(("vite_cintura_post", "vite_sedile cintura_post"))}

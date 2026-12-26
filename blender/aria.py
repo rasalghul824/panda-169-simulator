@@ -123,7 +123,7 @@ VITI_RIPARO = [(A(su, CASSA[2] - 2.5 - 2 * GIOCO, z), SX) for su, z in ((374.0, 
 VITI_VENTOLA = [(A(ASSE_V[0] + 71.0 * math.sin(math.radians(a)), Y_FLANGIA_V + 4.0 + GIOCO, ASSE_V[1] + 71.0 * math.cos(math.radians(a))), DX) for a in (200.0,)]
 VITI_RESISTENZA = [(RESISTENZA + DX * (3.0 + 2 * GIOCO) + SU * d, DX) for d in (-29.0, 29.0)]
 # Comandi sulla plancia
-PANNELLO = (512.0, 588.0, -768.0, -588.0, 600.0, 605.0)
+PANNELLO = (512.0, 588.0, -768.0, -588.0, 733.0, 738.0)     # sulla consolle centrale, che sporge verso chi guida (blender/plancia.py)
 SU_MANOPOLE = 543.0
 MANOPOLE = {"manopola_temperatura": -738.0, "manopola_ventola": M, "manopola_aria": -618.0}
 GIRO_MANOPOLE = {"manopola_temperatura": 240.0, "manopola_ventola": 180.0, "manopola_aria": 180.0}

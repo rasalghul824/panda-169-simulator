@@ -62,6 +62,7 @@ Solidi chiusi, lunghezze di catalogo, cavi che non si allungano in nessuna marci
 ## Da verificare sull'auto
 
 - **Da che parte guarda la leva della frizione** sul cambio, e quanto e' lunga.
+- **Posizione della leva**: spostata 194 mm piu' indietro insieme alla consolle della plancia. Le lunghezze di catalogo dei cavi marce tornano meglio di prima: percorsi piu' dritti e 18-22 mm d'aria invece di 3. Misurare la distanza tra pomello e manopole.
 - Percorso delle guaine e punto dove passano la paratia.
 - Posizione di leva e pedale, forma di telaio, staffa, rinvio e squadretta: tutte ipotesi.
 - Quale cavo marce e' il lungo: misurarli.

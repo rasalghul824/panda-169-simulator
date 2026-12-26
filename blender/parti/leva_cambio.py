@@ -27,7 +27,7 @@ def crea(variante="nuova"):
     # Telaio di plastica: fondo, anello dello snodo, orecchie della squadretta, due appoggi per le guaine.
     fondo = p.x + 76
     zi, zs = ENTRATA["innesto"].z, ENTRATA["selezione"].z
-    base = blocco((fondo + 2, -699, 574), (2, 75, 134), 0.5)
+    base = blocco((fondo + 2, -692, p.z - 66), (2, 64, 134), 0.5)
     giu = c.x - fondo
     orecchie = [piastra([(-9, -9), (-9, 9), (-giu + 1, 16), (-giu + 1, -16)], c + DX * v, (1, 0, 0), (0, 0, 1), 5, 0.4) for v in (-11, 16.5)]
     anello = asta(p + GIU * 9, p + SU * 9, rs + 6, 48, 0.6)
@@ -43,7 +43,7 @@ def crea(variante="nuova"):
     meno(telaio, [palla(p, rs + larga, 64), asta(p + GIU * 20, p + SU * 20, rs - 2.0, 48, 0.1), blocco(p + SX * 14, (12, 14, 4.2), 0), asta(c - DX * 30, c + DX * 30, 4.06, 32, 0.1)])
     # Svasi per l'inclinazione della leva, e quattro fori per fissarlo.
     meno(telaio, [giro([(0, 6.2), (rs - 2.1, 6.2), (rs + 2.0, 12), (0, 12)], p, v, 48) for v in (SU, GIU)])
-    meno(telaio, [asta((fondo - 10, y, z), (fondo + 15, y, z), 4.5, 32, 0.1) for y in (-762, -636) for z in (zi + 6, 696)])
+    meno(telaio, [asta((fondo - 10, y, z), (fondo + 15, y, z), 4.5, 32, 0.1) for y in (-748, -636) for z in (zi + 6, p.z + 56)])
     return finito(ID, [(leva, "leva", ACCIAIO), (pomello, "pomello", ((0.03, 0.03, 0.033), 0.0, 0.35)), (squadretta, "squadretta", ZINCO), (perno, "perno", ACCIAIO), (telaio, "telaio", PLASTICA)])
 
 

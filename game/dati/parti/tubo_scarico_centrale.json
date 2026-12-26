@@ -15,10 +15,7 @@
     "lunghezza_capo": {"valore": 55.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
     "innesto": {"valore": 50.0, "unita": "mm", "stato": "stimato", "nota": "Quanto il silenziatore entra nel capo. Da misurare."},
     "diametro_flessibile": {"valore": 58.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
-    "lunghezza_flessibile": {"valore": 130.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
-    "spessore_flangia": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
-    "cerchio_prigionieri": {"valore": 72.0, "unita": "mm", "stato": "stimato", "nota": "Diametro del cerchio dei tre prigionieri. Da misurare."},
-    "numero_prigionieri": {"valore": 3, "unita": "n", "stato": "stimato", "nota": "Tre per ipotesi: potrebbero essere due. Guardare sotto l'auto."}
+    "lunghezza_flessibile": {"valore": 130.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
   },
   "varianti": {
     "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/tubo_scarico_centrale_nuovo.glb"},
@@ -32,12 +29,27 @@
   },
   "mostra": [["Lunghezza", "lunghezza"], ["Tubo", "diametro_tubo"], ["Capo", "diametro_capo"]],
   "serraggi": {
-    "dadi_flangia": {"valore": 25, "unita": "Nm", "stato": "da_confermare", "nota": "Nessuna coppia trovata per la 169: ordine di grandezza per un M8. Serve il manuale d'officina."}
+    "collare_davanti": {
+      "valore": 40,
+      "unita": "Nm",
+      "stato": "catalogo",
+      "fonte": "elearn_tubo",
+      "nota": "Un dado M10x1,25, 4 daNm: procedura 1076B40."
+    },
+    "collare_dietro": {
+      "valore": 40,
+      "unita": "Nm",
+      "stato": "catalogo",
+      "fonte": "elearn_silenziatore",
+      "nota": "Un dado M10x1,25, 4 daNm: procedura 1076B20."
+    }
   },
   "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
   "fonti": {
     "elearn_scarico": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752511",
     "tubi": "https://www.auto-doc.ie/car-parts/exhaust-pipes-10415/fiat/panda/panda-169/17628-1-2-169-axb11-169-axb1a",
-    "tubo_oem": "https://www.ebay.co.uk/b/bn_1284799"
+    "tubo_oem": "https://www.ebay.co.uk/b/bn_1284799",
+    "elearn_tubo": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752513",
+    "elearn_silenziatore": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752512"
   }
 }

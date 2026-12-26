@@ -2,7 +2,7 @@
 
 importer="3d_texture"
 type="CompressedTexture3D"
-uid="uid://dqxdfn0ku67iy"
+uid="uid://co8briwamwheo"
 path="res://.godot/imported/volante_nuovo.png-0220aef048ce2e0b315f8baf4605ad9e.ctex3d"
 metadata={
 "vram_texture": false
@@ -24,5 +24,5 @@ compress/hdr_compression=1
 compress/channel_pack=1
 mipmaps/generate=false
 mipmaps/limit=-1
-slices/horizontal=8
+slices/horizontal=7
 slices/vertical=6

@@ -14,16 +14,18 @@
   },
   "quote": {
     "larghezza": {
-      "valore": 144.0,
+      "valore": 92.0,
       "unita": "mm",
-      "stato": "stimato",
-      "nota": "Da misurare."
+      "stato": "da_foto",
+      "nota": "Dalla ricostruzione 3D di tre foto dello stesso ricambio 735320567; scala = apertura radio DIN. +-5 mm.",
+      "fonte": "foto_misurate"
     },
     "altezza": {
-      "valore": 28.0,
+      "valore": 42.0,
       "unita": "mm",
-      "stato": "stimato",
-      "nota": "Da misurare."
+      "stato": "da_foto",
+      "nota": "Dalla ricostruzione 3D di tre foto dello stesso ricambio 735320567; scala = apertura radio DIN. +-5 mm.",
+      "fonte": "foto_misurate"
     },
     "pulsanti": {
       "valore": 5,
@@ -73,6 +75,7 @@
   },
   "fonti": {
     "elearn_fendinebbia": "http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753511",
-    "elearn_pulsantiera": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753189"
+    "elearn_pulsantiera": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753189",
+    "foto_misurate": "https://www.autoricambiservice.com/rivestimento-plastiche-abitacolo/cruscotto/735320567-cruscotto-fiat-panda-van-1-2-b-44kw-5m-5p-2006-ricambio-usato_639722"
   }
 }

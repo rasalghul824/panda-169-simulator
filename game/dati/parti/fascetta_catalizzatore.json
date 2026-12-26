@@ -1,0 +1,36 @@
+{
+  "id": "fascetta_catalizzatore",
+  "nome": "Collare del catalizzatore",
+  "gruppo": "scarico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {"oem": [], "equivalenti": ["Kraft 0558554"]},
+  "materiale": {"nome": "acciaio zincato", "densita_kg_m3": 7850},
+  "quote": {
+    "diametro": {"valore": 55.5, "unita": "mm", "stato": "catalogo", "fonte": "fascette", "nota": "Kraft 0558554, collare a nastro M10 da 55,5 mm, elencato per la 1.2 60 CV. Un altro (Walker 81987) e' da 51,5. Che questo stia al catalizzatore e' una nostra lettura."},
+    "diametro_filetto": {"valore": 10.0, "unita": "mm", "stato": "catalogo", "fonte": "elearn_coppie", "nota": "M10x1,25 nel manuale Fiat; M10 anche nei collari a catalogo per la 1.2 60 CV."},
+    "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "catalogo", "fonte": "elearn_coppie"},
+    "chiave": {"valore": 17.0, "unita": "mm", "stato": "stimato", "nota": "Usuale per M10. Da provare."},
+    "larghezza": {"valore": 15.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+  },
+  "varianti": {
+    "nuova": {"etichetta": "Nuova", "modello": "res://modelli/fascetta_catalizzatore_nuova.glb"},
+    "arrugginita": {"etichetta": "Arrugginita", "modello": "res://modelli/fascetta_catalizzatore_arrugginita.glb"}
+  },
+  "ispezione": {
+    "invito": "Cerca fuliggine attorno alla gola.",
+    "azione": "Ispeziona",
+    "nuova": {"esito": 0, "testo": "La gola a V prende i due labbri e li tira uno contro l'altro. Un dado solo: per questo si può girare e trovare il posto comodo per la chiave"},
+    "arrugginita": {"esito": 2, "testo": "Nastro aperto dalla ruggine: non tira più i labbri e soffia. Si cambia insieme al dado"}
+  },
+  "mostra": [["Diametro", "diametro"], ["Filetto", "diametro_filetto"], ["Chiave", "chiave"]],
+  "serraggi": {
+    "dado": {"valore": 40, "unita": "Nm", "stato": "catalogo", "fonte": "elearn_tubo", "nota": "Dado M10x1,25, 4 daNm: procedura 1076B40 e tabella delle coppie."}
+  },
+  "montaggio": {"origine": "asse del tubo, mezzeria del collare", "assi": "x = bullone, y = orecchie, z = asse del tubo"},
+  "fonti": {
+    "fascette": "https://www.autodoc.co.uk/car-parts/pipe-connector-10423/fiat/panda/panda-169/17628-1-2-169-axb11-169-axb1a",
+    "elearn_tubo": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752513",
+    "elearn_coppie": "http://4cardata.info/elearn/169/2/2009000/2000901/2001392/2751305"
+  }
+}

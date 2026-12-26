@@ -7,7 +7,7 @@
   "codici": {"oem": [], "equivalenti": []},
   "materiale": {"nome": "polipropilene", "densita_kg_m3": 910},
   "quote": {
-    "diametro": {"valore": 90.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro": {"valore": 76.0, "unita": "mm", "stato": "da_foto", "nota": "74 e 79 mm da due foto diverse, con la radio come scala. +-3 mm.", "fonte": "foto_misurate"},
     "rotazione": {"valore": 360.0, "unita": "gradi", "stato": "da_confermare", "nota": "Un ricambio stampato in 3D per la 169 gira di 360 gradi; l'originale e' da provare."}
   },
   "varianti": {
@@ -26,6 +26,7 @@
   "fonti": {
     "bocchette_tonde": "https://www.thingiverse.com/thing:5674115",
     "bocchette_uguali": "https://picclick.it/Bocchette-bocchetta-aria-centrale-laterale-FIAT-Panda-169-395838302981.html",
-    "libretto": "https://aftersales.fiat.com/eLumData/IT/00/169_PANDA/00_169_PANDA_603.81.058_IT_01_03.06_L_LG/00_169_PANDA_603.81.058_IT_01_03.06_L_LG.pdf"
+    "libretto": "https://aftersales.fiat.com/eLumData/IT/00/169_PANDA/00_169_PANDA_603.81.058_IT_01_03.06_L_LG/00_169_PANDA_603.81.058_IT_01_03.06_L_LG.pdf",
+    "foto_misurate": "https://www.autoricambiservice.com/rivestimento-plastiche-abitacolo/cruscotto/735320567-cruscotto-fiat-panda-van-1-2-b-44kw-5m-5p-2006-ricambio-usato_639722"
   }
 }
