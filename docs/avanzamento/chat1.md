@@ -13,6 +13,8 @@
 
 ## Per tutte
 
+- **Tutti gli otto blocchi sono finiti.** `esegui_test.gd` intero dura piu' di 40 minuti e non e' mai arrivato in fondo in questa chat: fatte invece le prove `solo_*` di diagnosi, elettrico, plancia, abitacolo, materiali, gioco e lavoro, piu' tutti i test Python tranne freni (una nota qui sotto) senza errori.
+
 - **Dopo `percorsi_elettrici.py` rilanciare anche `strumenti/percorso_lavalunotto.py`**, poi `tubo_lavalunotto`, `tappeto_pavimento` e `paratia` (il foro e' in `FORI_PARATIA`).
 - **Manca ancora il serbatoio del lavavetri**: il manuale (5050A10) lo mette nel passaruota davanti a destra, due viti. Oggi la pompa N22 e' appesa da sola.
 
