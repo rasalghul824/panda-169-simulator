@@ -248,7 +248,7 @@ func _dove(v: Dictionary) -> Transform3D:
 		var p0 := Vector3(-r * cos(deg_to_rad(moti.fase_cilindri[c])), 0, 0)
 		var piega := -rad_to_deg(asin(r * sin(a) / moti.biella))
 		return Transform3D(Basis(), Vector3(-r * cos(a), 0, -r * sin(a))) * orario(piega) * Transform3D(Basis(), -p0) * m
-	if id.begins_with("valvola") or id in ["punteria", "piattello_valvola", "molla_valvola"]:
+	if id in ["valvola_aspirazione", "valvola_scarico", "punteria", "piattello_valvola", "molla_valvola"]:
 		var giu := alzata(gradi, v.nome.get_slice(" ", 1))
 		if id == "molla_valvola":
 			return m * Transform3D(Basis.from_scale(Vector3((34.5 - giu) / 34.5, 1, 1)), Vector3.ZERO)

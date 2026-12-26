@@ -2,11 +2,27 @@
 
 importer="3d_texture"
 type="CompressedTexture3D"
+uid="uid://be1jvvo8lokb5"
+path="res://.godot/imported/manicotto_sincronizzatore_nuovo.png-7d970088d8135c6b323fa017eb8cc16a.ctex3d"
+metadata={
+"vram_texture": false
+}
+
+[deps]
+
+source_file="res://materiali/campi/manicotto_sincronizzatore_nuovo.png"
+dest_files=["res://.godot/imported/manicotto_sincronizzatore_nuovo.png-7d970088d8135c6b323fa017eb8cc16a.ctex3d"]
 
 [params]
 
 compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/uastc_level=0
+compress/rdo_quality_loss=0.0
+compress/hdr_compression=1
 compress/channel_pack=1
 mipmaps/generate=false
+mipmaps/limit=-1
 slices/horizontal=6
 slices/vertical=21
