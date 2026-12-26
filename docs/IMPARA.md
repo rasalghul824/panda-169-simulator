@@ -1,6 +1,6 @@
 # Impara: le procedure passo per passo
 
-Dal menu, **Impara**: 41 lezioni in sette gruppi, dal cambio di una ruota alla guarnizione della testata.
+Dal menu, **Impara**: 44 lezioni in sette gruppi, dal cambio di una ruota alla guarnizione della testata.
 
 ![L'elenco](img/impara_elenco.jpg)
 ![Una lezione](img/impara_corso.jpg)

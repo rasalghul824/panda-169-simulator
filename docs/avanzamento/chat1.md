@@ -10,15 +10,18 @@
 | 6. Chiavette, interruttore della retro, valvola dell'olio, fascette dei tubi freno | Fatto: 5 schede, 4 guasti, vestiti. Le chiavette sono rulli, molle e cursori (manuale Fiat); l'interruttore I20 c'era gia', col circuito. `docs/parti/cambio.md` |
 | 7. Airbag | Fatto: 8 schede, tavola 19 nello schema, 5 guasti, vestiti. `docs/parti/airbag.md` |
 | 8. Radio e altoparlanti | Fatto: 6 schede (anche antenna), tavola 20 nello schema, 5 guasti, vestiti. `docs/parti/radio.md` |
+| 9. Tergicristallo e lavavetri davanti | Fatto: 11 schede, vista nuova, 6 guasti, 3 prove, vestiti. `docs/parti/tergi.md` |
+| 10. Passi per i pezzi che nessuna vista toglieva | Fatto: 12 passi e i loro contrari in Elettrico, Freni, Porte, Aria e Carrozzeria. Resta a tempo solo cio' che e' saldato |
 
 ## Per tutte
 
 - **Tutti gli otto blocchi sono finiti.** `esegui_test.gd` intero dura piu' di 40 minuti e non e' mai arrivato in fondo in questa chat: fatte invece le prove `solo_*` di diagnosi, elettrico, plancia, abitacolo, materiali, gioco e lavoro, piu' tutti i test Python tranne freni (una nota qui sotto) senza errori.
 
 - **Dopo `percorsi_elettrici.py` rilanciare anche `strumenti/percorso_lavalunotto.py`**, poi `tubo_lavalunotto`, `tappeto_pavimento` e `paratia` (il foro e' in `FORI_PARATIA`).
-- **Manca ancora il serbatoio del lavavetri**: il manuale (5050A10) lo mette nel passaruota davanti a destra, due viti. Oggi la pompa N22 e' appesa da sola.
 
 ## Per la chat 4
+
+- **Tergi davanti (blocco 9)**: N15 spostato e inclinato come la tiranteria; fori nuovi in `cofano_ant` (ugelli), `griglia_parabrezza` (perni), dadi in `paratia` e nel `longherone_ant` destro. La corsa in piu' del cofano, per infilare l'asta, passa da 1,12 a 1,08: a 1,12 toccava i bracci.
 
 - **Airbag e radio**: la plancia ha una finestra per lo sportello dell'airbag, il cassetto un foro per il suo interruttore, `tunnel_pianale` una staffa, le porte tre dadi per altoparlante, il tetto un foro. Nei pannelli delle porte la tasca e' piu' corta e c'e' la griglia.
 

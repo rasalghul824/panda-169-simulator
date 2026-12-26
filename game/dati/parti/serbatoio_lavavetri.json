@@ -1,0 +1,86 @@
+{
+  "id": "serbatoio_lavavetri",
+  "nome": "Serbatoio del lavavetri",
+  "gruppo": "tergi",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [
+      "46804527"
+    ],
+    "equivalenti": [
+      "Metzger 2140418"
+    ]
+  },
+  "materiale": {
+    "nome": "plastica",
+    "densita_kg_m3": 950
+  },
+  "quote": {
+    "capacita": {
+      "valore": 1.8,
+      "unita": "l",
+      "stato": "catalogo",
+      "nota": "Libretto della 1.2, tabella rifornimenti.",
+      "fonte": "libretto"
+    },
+    "spessore": {
+      "valore": 2.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "diametro_collo": {
+      "valore": 30.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "diametro_tappo": {
+      "valore": 46.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "buono": {
+      "etichetta": "Buono",
+      "modello": "res://modelli/serbatoio_lavavetri_buono.glb"
+    },
+    "crepato": {
+      "etichetta": "Crepato",
+      "modello": "res://modelli/serbatoio_lavavetri_crepato.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Rabbocca e guarda sotto l'auto, davanti alla ruota destra.",
+    "azione": "Ispeziona",
+    "buono": {
+      "esito": 0,
+      "testo": "Tiene 1,8 litri, dal libretto. D'estate 30% di liquido e 70% d'acqua, d'inverno metà e metà, sotto i 20 gradi sotto zero liquido puro. Solo acqua: gela e lo spacca"
+    },
+    "crepato": {
+      "esito": 2,
+      "testo": "Crepa in basso: è gelata l'acqua. Si cambia: colla e nastro su questa plastica non tengono"
+    }
+  },
+  "mostra": [
+    [
+      "Capacità",
+      "capacita"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "serbatoio": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752910",
+    "libretto": "https://aftersales.fiat.com/eLumData/IT/00/169_PANDA/00_169_PANDA_603.81.222_IT_01_07.07_L_LG/00_169_PANDA_603.81.222_IT_01_07.07_L_LG.pdf",
+    "metzger": "https://www.auto-doc.it/metzger/20296429"
+  }
+}

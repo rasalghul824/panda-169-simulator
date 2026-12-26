@@ -32,6 +32,10 @@ def crea(variante="nuovo"):
     vuoti = [filettato(p, v, "vite_cerniera_m8") for p, v in lati]
     vuoti += [lastra(rett(ASOLA.z - 17, ASOLA.z + 17, ASOLA.y - 7, ASOLA.y + 7), 42.0, 60.0)]
     vuoti += [asta(A(linea(Z_TAMPONI) - 50, y, Z_TAMPONI), A(linea(Z_TAMPONI) - BOMBATURA_T - 10, y, Z_TAMPONI), 3.1, 24, 0.1) for y in TAMPONI]
+    from tergi import UGELLI, sotto_cofano          # fori degli ugelli del lavacristallo
+    for d in UGELLI[:1] + (-UGELLI[0],):
+        p, v = sotto_cofano(UGELLI[1], d)
+        vuoti.append(asta(p - v * 40.0, p + v * 9.0, 4.8, 32, 0))
     meno(pelle, vuoti)
     # Scontrino: un ponte di tondino.
     r, cima = QH["diametro_scontrino"] / 2, linea(-612.0) - 14.0

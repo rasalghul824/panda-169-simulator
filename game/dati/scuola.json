@@ -795,6 +795,7 @@
    "pezzi": [
     "candela"
    ],
+   "senza": "Il termostato resta al suo posto: con la prolunga ci si passa accanto.",
    "nota": "Per arrivarci si toglie la scatola del filtro: vedi «Cambiare il filtro dell'aria»."
   },
   {
@@ -1477,7 +1478,8 @@
    "extra": [],
    "pezzi": [
     "paraurti_ant"
-   ]
+   ],
+   "senza": "Il cavo del cofano non si toglie: si sgancia insieme alla serratura."
   },
   {
    "id": "alzacristallo",
@@ -1706,6 +1708,113 @@
    "extra": [],
    "pezzi": [
     "autoradio"
+   ]
+  },
+  {
+   "id": "spazzole",
+   "titolo": "Cambiare le spazzole del tergicristallo",
+   "gruppo": "Carrozzeria e interni",
+   "livello": 1,
+   "tempo": "10 min",
+   "vista": "tergi",
+   "passi": [
+    "spazzole_tolte"
+   ],
+   "quando": [
+    "Strisce o velo sul vetro quando piove",
+    "Gomma tagliata o indurita: di solito dura un anno"
+   ],
+   "serve": [
+    "Due spazzole: lunghezze sul libretto",
+    "Uno straccio"
+   ],
+   "sicurezza": [
+    "Quadro spento: un braccio che parte da solo fa male.",
+    "Mai il braccio giù senza spazzola: spacca il vetro."
+   ],
+   "extra": [
+    [
+     "spazzole_tolte=1",
+     "confronta"
+    ]
+   ],
+   "pezzi": []
+  },
+  {
+   "id": "motorino_tergi",
+   "titolo": "Cambiare motorino e tiranteria del tergicristallo",
+   "gruppo": "Carrozzeria e interni",
+   "livello": 3,
+   "tempo": "2 ore",
+   "vista": "tergi",
+   "passi": [
+    "giri=3",
+    "giri=0",
+    "cofano_aperto",
+    "spazzole_tolte",
+    "bracci_tolti",
+    "griglia_tolta",
+    "tiranteria_tolta",
+    "motorino_tolto"
+   ],
+   "quando": [
+    "Spazzole ferme, e il fusibile è buono",
+    "Si sente girare ma un braccio non si muove",
+    "Si fermano a metà vetro"
+   ],
+   "serve": [
+    "Motorino o tiranteria",
+    "Estrattore per bracci",
+    "Nastro di carta",
+    "Grasso"
+   ],
+   "sicurezza": [
+    "Batteria staccata prima di toccare le aste.",
+    "Mai il braccio giù senza spazzola."
+   ],
+   "extra": [
+    [
+     "motorino_tolto=1",
+     "confronta"
+    ]
+   ],
+   "pezzi": [
+    "motorino_tergicristallo",
+    "tiranteria_tergicristallo"
+   ]
+  },
+  {
+   "id": "pompa_lavavetri",
+   "titolo": "Cambiare la pompa del lavavetri",
+   "gruppo": "Carrozzeria e interni",
+   "livello": 2,
+   "tempo": "1 ora",
+   "vista": "tergi",
+   "passi": [
+    "ruota_tolta",
+    "passaruota_tolto",
+    "pompa_tolta"
+   ],
+   "quando": [
+    "Non esce acqua e non si sente ronzare",
+    "Prima: acqua nel serbatoio, fusibile, ugelli liberi"
+   ],
+   "serve": [
+    "Pompa col suo gommino",
+    "Secchio",
+    "Liquido lavavetri"
+   ],
+   "sicurezza": [
+    "Cavalletti sotto la scocca, sempre. Il cric alza, non regge."
+   ],
+   "extra": [
+    [
+     "pompa_tolta=1",
+     "confronta"
+    ]
+   ],
+   "pezzi": [
+    "pompa_lavavetri"
    ]
   }
  ],
@@ -4311,6 +4420,194 @@
      "Spingi dritto fino ai due scatti"
     ],
     "attento": "Se torna indietro i cavi sono piegati dietro: tirala fuori e sistemali."
+   }
+  },
+  "tergi": {
+   "giri=3": {
+    "fai": [
+     "Bagna il vetro con il lavavetri",
+     "Prova tutte le velocità",
+     "Guarda se una spazzola salta, striscia o lascia un velo"
+    ],
+    "perche": "A vetro asciutto la gomma si strappa e il motorino fatica. |"
+   },
+   "giri=0": {
+    "fai": [
+     "Spegni con la levetta, non con la chiave",
+     "Aspetta che i bracci tornino in basso",
+     "Togli la chiave"
+    ],
+    "perche": "Da soli si fermano sempre a riposo: è un contatto dentro il motorino.",
+    "attento": "Se si fermano a metà, il guasto è quel contatto."
+   },
+   "cofano_aperto=1": {
+    "fai": [
+     "Bracci in basso",
+     "Tira la leva sotto la plancia",
+     "Alza il cofano e metti l'asta"
+    ],
+    "perche": "Sotto il bordo ci sono i dadi dei bracci e la griglia.",
+    "attento": "Bracci a metà corsa: il cofano li tocca e graffia la vernice."
+   },
+   "spazzole_tolte=1": {
+    "fai": [
+     "Metti uno straccio piegato sul vetro",
+     "Alza il braccio finché resta su da solo",
+     "Gira la spazzola di traverso",
+     "Premi il fermaglio e sfilala verso il perno"
+    ],
+    "perche": "Le due spazzole hanno lunghezze diverse: quella lunga sta dalla parte di chi guida.",
+    "attento": "Il braccio ha una molla forte: se scatta giù senza spazzola spacca il vetro."
+   },
+   "bracci_tolti=1": {
+    "fai": [
+     "Nastro di carta sul vetro, dove riposa ogni spazzola",
+     "Alza il cappuccio e svita il dado",
+     "Metti l'estrattore e tira finché si stacca"
+    ],
+    "perche": "Il braccio è incastrato su un perno a millerighe: il nastro ti dirà dove rimetterlo.",
+    "attento": "Niente leva contro il vetro o la griglia."
+   },
+   "griglia_tolta=1": {
+    "fai": [
+     "Togli viti e bottoni della griglia",
+     "Libera le linguette con la leva di plastica",
+     "Sfilala verso di te",
+     "Pulisci foglie e fori di scarico"
+    ],
+    "perche": "Gli scarichi tappati fanno ristagnare l'acqua proprio sui perni.",
+    "attento": "La plastica vecchia è fragile: poco per volta."
+   },
+   "tiranteria_tolta=1": {
+    "fai": [
+     "Batteria staccata",
+     "Stacca la spina del motorino",
+     "Svita le due viti",
+     "Sfila il piolo dalla sua sede e tira fuori tutto insieme"
+    ],
+    "perche": "Tiranteria e motorino escono intere: al banco si lavora meglio.",
+    "attento": "Tieni le dita fuori dalle aste: se prendono corrente tagliano."
+   },
+   "motorino_tolto=1": {
+    "fai": [
+     "Segna con la vernice la manovella e il suo perno",
+     "Svita il dado della manovella",
+     "Svita le viti e togli il motorino",
+     "Muovi a mano la tiranteria: deve scorrere"
+    ],
+    "perche": "Se la tiranteria è dura il motorino nuovo si brucia come quello vecchio.",
+    "attento": "Senza il segno le spazzole si fermeranno nel posto sbagliato."
+   },
+   "motorino_tolto=0": {
+    "fai": [
+     "Prima attacca la spina e fallo girare da solo, senza manovella",
+     "Spegnilo: ora è a riposo",
+     "Metti la manovella sui segni e stringi il dado"
+    ],
+    "perche": "Così parte dalla posizione giusta.",
+    "attento": "Mani lontane mentre gira."
+   },
+   "tiranteria_tolta=0": {
+    "fai": [
+     "Un velo di grasso su perni e snodi",
+     "Prima il piolo nella sua sede",
+     "Poi le due viti, alla coppia",
+     "Attacca la spina finché fa clic"
+    ],
+    "perche": "Gli snodi asciutti fischiano e consumano la batteria. |"
+   },
+   "griglia_tolta=0": {
+    "fai": [
+     "Passa i due perni nei loro fori",
+     "Aggancia le linguette",
+     "Viti e bottoni",
+     "Versa un bicchiere d'acqua: deve uscire sotto l'auto"
+    ],
+    "attento": "Se l'acqua resta qui, entra nella ventola dell'abitacolo. |"
+   },
+   "bracci_tolti=0": {
+    "fai": [
+     "Aziona e ferma il motorino PRIMA di montarli",
+     "Infila i bracci con le spazzole sul nastro",
+     "Dado alla coppia, poi il cappuccio"
+    ],
+    "perche": "Il millerighe permette molte posizioni: solo una è giusta.",
+    "attento": "Un dente di errore e la spazzola batte sul montante."
+   },
+   "spazzole_tolte=0": {
+    "fai": [
+     "Spazzola lunga dalla parte di chi guida",
+     "Infilala finché scatta",
+     "Tirala per prova",
+     "Abbassa il braccio accompagnandolo"
+    ],
+    "perche": "Se non è scattata, vola via alla prima pioggia.",
+    "attento": "Togli lo straccio solo quando la spazzola è montata."
+   },
+   "cofano_aperto=0": {
+    "fai": [
+     "Conta gli attrezzi",
+     "Chiudi il cofano",
+     "Bagna il vetro e prova tutte le velocità",
+     "Spegni: i bracci tornano sul nastro"
+    ],
+    "perche": "Se si fermano nel posto giusto puoi togliere il nastro.",
+    "attento": "Mai a vetro asciutto."
+   },
+   "ruota_tolta=1": {
+    "fai": [
+     "Allenta i bulloni a terra",
+     "Alza e metti il cavalletto",
+     "Togli la ruota davanti destra"
+    ],
+    "perche": "Il serbatoio dell'acqua sta tra ruota e paraurti.",
+    "attento": "PERICOLO: mai lavorare nel passaruota con il solo cric."
+   },
+   "passaruota_tolto=1": {
+    "fai": [
+     "Pulisci le teste delle viti",
+     "Togli le cinque viti",
+     "Piega il passaruota e sfilalo"
+    ],
+    "perche": "Dietro c'è tutto il lavavetri: serbatoio, pompa e tubi.",
+    "attento": "Occhiali: cade terra negli occhi."
+   },
+   "pompa_tolta=1": {
+    "fai": [
+     "Secchio sotto",
+     "Stacca la spina",
+     "Segna quale tubo va davanti e quale dietro, poi sfilali",
+     "Tira la pompa in su, dal suo gommino"
+    ],
+    "perche": "Una pompa sola lava davanti e dietro: gira in un verso o nell'altro.",
+    "attento": "Uscirà tutta l'acqua che c'è."
+   },
+   "pompa_tolta=0": {
+    "fai": [
+     "Gommino nuovo, bagnato d'acqua",
+     "Premi la pompa fino in fondo",
+     "Tubi al loro posto e spina",
+     "Versa un litro d'acqua e guarda sotto"
+    ],
+    "perche": "Una goccia adesso si aggiusta in un minuto, dopo no.",
+    "attento": "Mai olio sul gommino: lo gonfia."
+   },
+   "passaruota_tolto=0": {
+    "fai": [
+     "Bordo dietro l'orlo del parafango",
+     "Le cinque viti a mano, poi strette appena",
+     "Controlla che i tubi non tocchino la gomma"
+    ],
+    "attento": "Un passaruota lento lo prende la ruota e lo strappa. |"
+   },
+   "ruota_tolta=0": {
+    "fai": [
+     "Bulloni a mano",
+     "Auto a terra",
+     "In croce alla coppia",
+     "Ricontrolla dopo 50 km"
+    ],
+    "perche": "A ruota sospesa la coppia non si dà bene. |"
    }
   }
  }

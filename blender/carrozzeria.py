@@ -524,7 +524,7 @@ def sedi():
 if __name__ == "__main__":
     r = lambda p: [round(c, 4) for c in p]  # noqa: E731
     voci = [{"nome": n, "id": i, "p": r(p), **({} if m is None else {"base": [[round(c, 6) for c in v] for v in m]}), **({"specchio": True} if s else {})} for n, i, p, m, s in sedi()]
-    moti = {"perno_cofano": r(PERNO), "apertura": APERTURA, "oltre": 1.12, "perno_asta": r(A_PERNO), "alzata_asta": round(ALZATA, 4), "asola": r(ASOLA), "lunghezza_asta": round(L_ASTA, 3),
+    moti = {"perno_cofano": r(PERNO), "apertura": APERTURA, "oltre": 1.08, "perno_asta": r(A_PERNO), "alzata_asta": round(ALZATA, 4), "asola": r(ASOLA), "lunghezza_asta": round(L_ASTA, 3),
             "perno_scrocco": r(A(SCROCCO[1], SCROCCO[0], -606.0)), "giro_scrocco": -45.0, "scontrino": r(A(BARRA_SU, M, -606.0)), "perno_sicura": r(A(SICURA[1], SICURA[0], -621.0)), "giro_sicura": 25.0}
     testo = '{\n"nota": "Scritto da blender/carrozzeria.py: non modificare a mano. mm e gradi, coordinate dell\'auto: x basso, y verso la ruota destra, z indietro.",\n"moti": ' + json.dumps(moti) + ',\n"sedi": [\n  '
     testo += ",\n  ".join(json.dumps(v) for v in voci) + "\n]\n}\n"

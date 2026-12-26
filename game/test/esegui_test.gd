@@ -18,103 +18,10 @@ func _initialize() -> void:
 
 
 func _esegui() -> void:
+	_prova_schede()
+	_prova_banco()
 	var disco := Parte.carica("disco_freno_ant")
 	var past := Parte.carica("pastiglia_freno_ant")
-	_prova_modelli(disco, Vector3(240, 40, 240), 2)
-	_prova_modelli(past, Vector3(114.9, 0, 0), 3)
-	_prova_modelli(Parte.carica("pinza_freno_ant"), Vector3.ZERO, 4)
-	_prova_modelli(Parte.carica("pistoncino_freno_ant"), Vector3(47.9, 50, 47.9), 1)
-	_prova_modelli(Parte.carica("perno_guida_pinza_ant"), Vector3(17, 90, 17), 1)
-	_prova_modelli(Parte.carica("supporto_pinza_ant"), Vector3.ZERO, 2)
-	_prova_modelli(Parte.carica("vite_supporto_ant"), Vector3(0, 32, 0), 1)
-	_prova_modelli(Parte.carica("perno_inferiore_pinza_ant"), Vector3(7, 42, 7), 1)
-	_prova_modelli(Parte.carica("coppiglia_pinza_ant"), Vector3.ZERO, 1)
-	_prova_modelli(Parte.carica("tubo_freno_ant"), Vector3(29, 465, 29), 2)
-	_prova_modelli(Parte.carica("cerchio_ant"), Vector3.ZERO, 3)
-	_prova_modelli(Parte.carica("pneumatico_ant"), Vector3(0, 158.6, 0), 2)
-	_prova_modelli(Parte.carica("bullone_ruota"), Vector3(0, 48.5, 0), 1)
-	_prova_modelli(Parte.carica("mozzo_ant"), Vector3(116, 62.5, 116), 2)
-	_prova_modelli(Parte.carica("cuscinetto_ruota_ant"), Vector3(66, 33, 66), 4)
-	_prova_modelli(Parte.carica("vite_spina_disco_ant"), Vector3(0, 37, 0), 1)
-	_prova_modelli(Parte.carica("vite_disco_ant"), Vector3(0, 19, 0), 1)
-	_prova_modelli(Parte.carica("raccordo_tubo_freno_ant"), Vector3(0, 60, 0), 2)
-
-	_prova_modelli(Parte.carica("montante_ant"), Vector3.ZERO, 2)
-	_prova_modelli(Parte.carica("anello_cuscinetto_ant"), Vector3(0, 2.5, 68.8), 1)
-	_prova_modelli(Parte.carica("bullone_montante_ant"), Vector3(0, 62, 0), 1)
-	_prova_modelli(Parte.carica("dado_montante_ant"), Vector3(0, 10, 0), 1)
-	for v in [["nuovo", 542.0], ["trasudante", 542.0], ["scarico", 383.0]]:
-		var n := Parte.carica("ammortizzatore_ant").modello(v[0])
-		verifica(absf(_mesh(n).get_aabb().size.y * 1000.0 - v[1]) < 0.05 and _mesh(n).mesh.get_surface_count() == 3, "ammortizzatore %s: lungo %.0f mm" % v)
-		n.free()
-
-	for m in [["supporto_ammortizzatore_ant", Vector3(0, 43, 0), 2], ["cuscinetto_ammortizzatore_ant", Vector3(45.3, 20.8, 45.3), 2], ["piattello_superiore_ant", Vector3(132.2, 0, 132.2), 1],
-			["tampone_ant", Vector3(56, 0, 56), 2], ["cuffia_ammortizzatore_ant", Vector3(64, 164.5, 64), 1], ["dado_stelo_ant", Vector3(0, 12, 0), 1], ["dado_duomo_ant", Vector3(0, 10.3, 0), 1],
-			["scodellino_duomo_ant", Vector3(72, 0, 72), 1], ["duomo_ant", Vector3(180, 0, 180), 1]]:
-		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
-	_prova_banco()
-	for m in [["semiasse_ant", Vector3(0, 827, 0), 5], ["dado_semiasse_ant", Vector3(0, 18, 32), 1], ["braccio_ant", Vector3.ZERO, 5], ["bullone_sfera_ant", Vector3(0, 49, 0), 1], ["dado_sfera_ant", Vector3(0, 9, 0), 1],
-			["bullone_braccio_ant", Vector3(0, 82, 0), 1], ["bullone_braccio_ant_post", Vector3(0, 83, 0), 1], ["testina_sterzo_ant", Vector3.ZERO, 3], ["dado_testina_ant", Vector3(0, 10, 0), 1], ["tirante_sterzo_ant", Vector3(0, 242, 35), 3],
-			["bielletta_ant", Vector3.ZERO, 4], ["dado_bielletta_ant", Vector3(0, 9, 0), 1], ["barra_stabilizzatrice_ant", Vector3.ZERO, 3], ["vite_sensore_ant", Vector3(0, 24, 0), 1], ["culla_ant", Vector3.ZERO, 1]]:
-		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
-	for m in [["tamburo_post", Vector3(0, 54, 0), 2], ["ganascia_post", Vector3(0, 32, 0), 2], ["leva_freno_mano_post", Vector3.ZERO, 1], ["cilindretto_post", Vector3.ZERO, 4], ["vite_cilindretto_post", Vector3.ZERO, 1], ["registro_post", Vector3.ZERO, 2],
-			["molla_superiore_post", Vector3.ZERO, 1], ["molla_inferiore_post", Vector3.ZERO, 1], ["fermo_ganascia_post", Vector3.ZERO, 3], ["cavo_freno_mano_post", Vector3.ZERO, 4], ["piatto_post", Vector3(0, 0, 210), 2],
-			["mozzo_post", Vector3(117, 60.8, 117), 4], ["dado_mozzo_post", Vector3.ZERO, 1], ["coperchietto_post", Vector3.ZERO, 1], ["fuso_post", Vector3.ZERO, 1]]:
-		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
-	for m in [["assale_post", Vector3.ZERO, 1], ["boccola_assale_post", Vector3(0, 52, 0), 3], ["staffa_assale_post", Vector3.ZERO, 1], ["molla_post", Vector3(0, 305, 0), 1], ["piattello_molla_post", Vector3(135, 3.3, 135), 1],
-			["tampone_post", Vector3(62, 106, 62), 1], ["ammortizzatore_post", Vector3(0, 417, 0), 7], ["vite_ammortizzatore_post", Vector3.ZERO, 1], ["bullone_ammortizzatore_post", Vector3.ZERO, 1], ["bullone_boccola_post", Vector3.ZERO, 1],
-			["dado_assale_post", Vector3(0, 10, 0), 1], ["vite_staffa_assale_post", Vector3.ZERO, 1], ["scocca_post", Vector3.ZERO, 1]]:
-		if m[0] != "molla_post":  # la mesh con forma chiave ha un ingombro che comprende anche la forma compressa
-			_prova_modelli(Parte.carica(m[0]), m[1], m[2])
-	for m in [["scatola_sterzo_ant", Vector3.ZERO, 4], ["cuffia_sterzo_ant", Vector3(0, 200, 0), 3], ["traversa_ant", Vector3.ZERO, 1], ["vite_scatola_sterzo", Vector3(0, 55, 0), 1], ["albero_sterzo", Vector3.ZERO, 5], ["bullone_snodo_sterzo", Vector3(0, 38, 0), 1],
-			["piantone_sterzo", Vector3.ZERO, 6], ["volante", Vector3.ZERO, 3], ["vite_volante", Vector3(0, 38, 0), 1], ["pedale_freno", Vector3.ZERO, 5], ["servofreno", Vector3(0, 244, 0), 10], ["tubo_depressione", Vector3.ZERO, 4], ["dado_servofreno", Vector3(0, 8, 0), 1], ["pompa_freni", Vector3(0, 0, 150), 3],
-			["dado_pompa_freni", Vector3(0, 8, 0), 1], ["serbatoio_freni", Vector3(0, 0, 108), 5], ["centralina_abs", Vector3.ZERO, 4], ["tubi_freno", Vector3.ZERO, 8], ["tubo_freno_post", Vector3(0, 188, 0), 2], ["tubo_assale_post", Vector3.ZERO, 2], ["leva_freno_mano", Vector3.ZERO, 11],
-			["cavo_freno_mano", Vector3.ZERO, 4], ["bottiglia_spurgo", Vector3(64, 129, 64), 3]]:
-		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
-	for m in [["tubo_scarico_centrale", Vector3.ZERO, 3], ["silenziatore_post", Vector3.ZERO, 3], ["guarnizione_scarico", Vector3.ZERO, 1], ["dado_scarico", Vector3(0, 8, 0), 1], ["fascetta_scarico", Vector3.ZERO, 2], ["fascetta_catalizzatore", Vector3.ZERO, 2], ["gommino_scarico", Vector3(54, 24.8, 43), 1],
-			["gancio_scarico", Vector3.ZERO, 1], ["paracalore_scarico", Vector3(108, 0, 0), 1], ["vite_paracalore", Vector3(0, 16, 0), 1],
-			["staffa_catalizzatore", Vector3.ZERO, 1], ["vite_staffa_scarico", Vector3(0, 24, 0), 1], ["paracalore_pianale", Vector3(0, 190, 355), 1]]:
-		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
-	for m in [["sfera_scatto", Vector3(6, 0, 6), 1], ["tappo_scatto", Vector3(0, 12, 0), 1], ["sensore_velocita", Vector3.ZERO, 0], ["anello_semiasse", Vector3.ZERO, 1], ["molla_scatto", Vector3.ZERO, 1]]:
-		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
-	for m in [["pedale_frizione", Vector3.ZERO, 4], ["cavo_frizione", Vector3.ZERO, 6], ["registro_frizione", Vector3.ZERO, 2], ["leva_cambio", Vector3.ZERO, 5], ["cavo_innesto", Vector3.ZERO, 8], ["cavo_selezione", Vector3.ZERO, 8],
-			["molletta_cavo", Vector3(26, 1.4, 0), 1], ["staffa_cavi", Vector3.ZERO, 1], ["rinvio_selezione", Vector3.ZERO, 2], ["vite_staffa_cavi", Vector3(0, 25, 0), 1]]:
-		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
-	for m in [["radiatore", Vector3.ZERO, 0], ["elettroventola", Vector3.ZERO, 3], ["manicotto_superiore", Vector3.ZERO, 1], ["manicotto_inferiore", Vector3.ZERO, 1], ["tubo_acqua", Vector3.ZERO, 2], ["vite_tubo_acqua", Vector3(0, 24, 0), 1],
-			["vite_ventola", Vector3(0, 22, 0), 1], ["vite_spurgo_radiatore", Vector3(0, 21, 0), 1], ["gommino_radiatore", Vector3.ZERO, 1], ["vaschetta_acqua", Vector3.ZERO, 3], ["tappo_vaschetta", Vector3(0, 39, 50), 3],
-			["fascetta_grande", Vector3.ZERO, 1], ["fascetta_media", Vector3.ZERO, 1]]:
-		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
-	for m in [["serbatoio_benzina", Vector3.ZERO, 0], ["pompa_benzina", Vector3(245, 0, 0), 9], ["guarnizione_pompa", Vector3(0, 6, 0), 1], ["ghiera_pompa", Vector3(155, 30, 155), 1], ["vite_serbatoio", Vector3(0, 33, 0), 1],
-			["bocchettone_benzina", Vector3.ZERO, 2], ["tappo_benzina", Vector3(70, 46, 70), 2], ["manicotto_benzina", Vector3.ZERO, 1], ["fascetta_benzina", Vector3.ZERO, 1], ["tubo_mandata", Vector3.ZERO, 2], ["tubo_sfiato_serbatoio", Vector3.ZERO, 2],
-			["canister", Vector3.ZERO, 0], ["vite_canister", Vector3(0, 22, 0), 1], ["tubo_vapori_serbatoio", Vector3.ZERO, 2], ["tubo_vapori_motore", Vector3.ZERO, 2], ["valvola_vapori", Vector3(0, 80, 0), 0], ["tubo_vapori_aspirazione", Vector3.ZERO, 2],
-			["interruttore_inerziale", Vector3.ZERO, 2]]:
-		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
-	for m in [["longherone_ant", Vector3.ZERO, 1], ["traversa_rinforzo_ant", Vector3.ZERO, 1], ["traversa_superiore_ant", Vector3.ZERO, 1], ["staffa_radiatore", Vector3.ZERO, 1], ["supporto_batteria", Vector3.ZERO, 1],
-			["staffa_batteria", Vector3(0, 28, 0), 1], ["pianale", Vector3(0, 1300, 2260), 1], ["vite_scocca_m6", Vector3(0, 22, 0), 1], ["vite_scocca_m8", Vector3(0, 28, 0), 1], ["vite_scocca_m10", Vector3(0, 35, 0), 1]]:
-		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
-	for m in [["parafango_ant", Vector3.ZERO, 1], ["ossatura_parafango", Vector3.ZERO, 1], ["passaruota_ant", Vector3.ZERO, 1], ["cofano_ant", Vector3(0, 1290, 0), 1], ["cerniera_cofano", Vector3.ZERO, 2], ["asta_cofano", Vector3.ZERO, 1],
-			["tampone_cofano", Vector3(0, 18, 18), 1], ["serratura_cofano", Vector3.ZERO, 3], ["cavo_cofano", Vector3.ZERO, 3], ["griglia_ant", Vector3.ZERO, 1], ["paraurti_ant", Vector3.ZERO, 1], ["fendinebbia", Vector3.ZERO, 3], ["cornice_fendinebbia", Vector3.ZERO, 1], ["portatarga_ant", Vector3(120, 372, 0), 1],
-			["vite_carrozzeria_m6", Vector3(0, 22, 0), 1], ["vite_cerniera_m8", Vector3(0, 28, 0), 1], ["vite_paraurti", Vector3(0, 23, 0), 1], ["vite_autofilettante", Vector3(0, 20.5, 0), 1]]:
-		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
-	for m in [["filtro_aria", Vector3(48, 282, 123), 2], ["scatola_filtro", Vector3.ZERO, 1], ["coperchio_filtro", Vector3.ZERO, 1], ["gancio_filtro", Vector3.ZERO, 1], ["guarnizione_farfalla", Vector3.ZERO, 1], ["vite_filtro_aria", Vector3(0, 22, 0), 1],
-			["manicotto_aria", Vector3.ZERO, 1], ["presa_aria", Vector3.ZERO, 1], ["tubo_vapori_olio", Vector3.ZERO, 0], ["radiatore_riscaldamento", Vector3.ZERO, 2], ["tubi_riscaldamento", Vector3.ZERO, 1], ["riparo_tubi", Vector3.ZERO, 1],
-			["guarnizione_paratia", Vector3(0, 0, 19.5), 1], ["mezza_scatola_dx", Vector3.ZERO, 1], ["mezza_scatola_sx", Vector3.ZERO, 1], ["sportello_miscela", Vector3.ZERO, 1], ["sportelli_aria", Vector3.ZERO, 3], ["ventola_abitacolo", Vector3.ZERO, 3],
-			["resistenza_ventola", Vector3.ZERO, 1], ["comandi_riscaldatore", Vector3.ZERO, 5], ["cavi_riscaldatore", Vector3.ZERO, 3], ["manicotto_riscaldamento", Vector3.ZERO, 1], ["manicotto_ritorno", Vector3.ZERO, 1],
-			["fascetta_riscaldamento", Vector3.ZERO, 1], ["vite_riscaldatore", Vector3(0, 18.5, 0), 1], ["vite_spurgo_riscaldamento", Vector3.ZERO, 1]]:
-		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
-	for m in [["rivestimento_plancia", Vector3(0, 1360, 0), 1], ["cornice_quadro", Vector3.ZERO, 1], ["cassetto_plancia", Vector3.ZERO, 2], ["vano_plancia", Vector3(0, 208, 0), 1], ["bocchetta_plancia", Vector3(76, 18, 76), 2], ["condotto_centrale", Vector3.ZERO, 1],
-			["condotto_laterale", Vector3.ZERO, 1], ["condotto_parabrezza", Vector3(0, 652, 0), 1], ["condotto_piedi", Vector3(0, 342, 0), 1], ["traversa_plancia", Vector3(0, 1450, 0), 1], ["montante_plancia", Vector3.ZERO, 1],
-			["vite_traversa_plancia", Vector3(0, 28, 0), 1], ["dado_piantone", Vector3(0, 8, 0), 1], ["vite_plancia", Vector3(0, 20.5, 0), 1]]:
-		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
-	for m in [["fiancata", Vector3.ZERO, 1], ["pannello_coda", Vector3.ZERO, 1], ["paratia", Vector3.ZERO, 1], ["passaruota_post", Vector3.ZERO, 1], ["sottoporta", Vector3.ZERO, 1], ["tetto", Vector3.ZERO, 1], ["tunnel_pianale", Vector3.ZERO, 1]]:
-		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
-	for m in [["cerniera_porta", Vector3.ZERO, 2], ["griglia_parabrezza", Vector3.ZERO, 1], ["lunotto", Vector3.ZERO, 2], ["maniglia_porta", Vector3.ZERO, 1], ["parabrezza", Vector3.ZERO, 1], ["paraurti_post", Vector3.ZERO, 1], ["porta_ant", Vector3.ZERO, 1], ["porta_post", Vector3.ZERO, 1], ["portellone", Vector3.ZERO, 1], ["specchio_est", Vector3.ZERO, 0], ["sportello_benzina", Vector3.ZERO, 1], ["vetro_laterale", Vector3.ZERO, 1], ["vetro_porta_ant", Vector3.ZERO, 1], ["vetro_porta_post", Vector3.ZERO, 1], ["vite_cerniera_porta", Vector3(0, 28, 0), 1], ["serratura_porta", Vector3.ZERO, 4], ["scontrino_porta", Vector3.ZERO, 1], ["alzacristallo_ant", Vector3.ZERO, 7], ["alzacristallo_post", Vector3.ZERO, 7], ["maniglia_interna", Vector3.ZERO, 2], ["manovella_vetro", Vector3.ZERO, 1], ["cablaggio_porta_ant", Vector3.ZERO, 5], ["cablaggio_porta_post", Vector3.ZERO, 4], ["dado_alzacristallo", Vector3(0, 5, 0), 1], ["vite_scontrino", Vector3(0, 18.5, 0), 1], ["vite_serratura_porta", Vector3(0, 18, 0), 1], ["vite_paraurti_post", Vector3(0, 24, 0), 1], ["serratura_portellone", Vector3.ZERO, 2], ["scontrino_portellone", Vector3.ZERO, 1], ["vite_scontrino_portellone", Vector3(0, 18.5, 0), 1], ["vite_portellone", Vector3(0, 20.5, 0), 1], ["molla_gas_portellone", Vector3.ZERO, 2], ["perno_molla_gas", Vector3.ZERO, 1],
-			["motorino_tergilunotto", Vector3.ZERO, 4], ["braccio_tergilunotto", Vector3.ZERO, 3], ["dado_tergilunotto", Vector3(0, 6, 0), 1], ["cablaggio_portellone", Vector3.ZERO, 9], ["freccia_laterale", Vector3.ZERO, 2], ["lampada_wy5w", Vector3(0, 26.8, 0), 1], ["lampada_py21w", Vector3(0, 50, 0), 2],
-			["pannello_portellone", Vector3(270, 1172, 0), 1], ["bottone_portellone", Vector3(18, 16.8, 18), 1], ["cerniera_portellone", Vector3(0, 70, 85.5), 2], ["vite_cerniera_portellone", Vector3(0, 18.5, 0), 1], ["dado_portellone", Vector3(0, 5, 0), 1], ["guarnizione_portellone", Vector3(0, 1268, 0), 1], ["maniglia_portellone", Vector3(0, 410, 0), 3], ["luce_targa", Vector3(16.5, 70.6, 0), 2],
-			["lampada_c5w", Vector3(11, 36, 11), 3], ["targa_post", Vector3(0, 360, 0), 0], ["terzo_stop", Vector3(0, 184, 0), 2], ["lampada_w5w", Vector3(0, 26.8, 0), 1], ["lampada_p21w", Vector3(0, 50, 0), 2]]:
-		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
-	for m in [["cielo_tetto", Vector3.ZERO, 1], ["cintura_ant", Vector3.ZERO, 4], ["guida_sedile", Vector3.ZERO, 1], ["mensola_bagagli", Vector3.ZERO, 1], ["mobiletto", Vector3.ZERO, 1], ["plafoniera_ant", Vector3(0, 96, 0), 2], ["plafoniera_bagagliaio", Vector3(36.2, 0, 0), 2], ["tappeto_pavimento", Vector3(0, 1292, 0), 1], ["pannello_porta_ant", Vector3.ZERO, 1], ["pannello_porta_post", Vector3.ZERO, 1], ["poggiatesta", Vector3.ZERO, 2], ["schienale_post", Vector3.ZERO, 1], ["sedile_ant", Vector3.ZERO, 2], ["sedile_post", Vector3.ZERO, 1], ["vite_cintura", Vector3(0, 32, 0), 1], ["vite_sedile", Vector3(0, 30, 0), 1]]:
-		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
 	_prova_abitacolo()
 	_prova_aria()
 	_prova_plancia()
@@ -176,169 +83,8 @@ func _esegui() -> void:
 	var visore: Node = load("res://scene/visore.tscn").instantiate()
 	root.add_child(visore)
 	await process_frame
-	for caso in [["disco_freno_ant", 0, "11,00 mm", "utilizzabile"], ["disco_freno_ant", 1, "9,00 mm", "entrambi i dischi"],
-			["pastiglia_freno_ant", 0, "11,50 mm", "utilizzabile"], ["pastiglia_freno_ant", 1, "3,50 mm", "pianificare"],
-			["pastiglia_freno_ant", 2, "1,50 mm", "tutte e 4"], ["pinza_freno_ant", 1, "superficie", "normale"],
-			["pistoncino_freno_ant", 1, "bucata", "sostituire"], ["perno_guida_pinza_ant", 1, "non scorre", "Sostituire"],
-			["supporto_pinza_ant", 1, "incepparsi", "spazzola"], ["perno_inferiore_pinza_ant", 1, "blocca", "perno nuovo"],
-			["vite_supporto_ant", 0, "55 Nm", "manuale"], ["coppiglia_pinza_ant", 0, "riutilizzabile", "sostituirla"],
-			["tubo_freno_ant", 1, "Crepe", "entrambi"], ["tubo_freno_ant", 2, "spugnoso", "Non guidare"], ["cerchio_ant", 1, "perde aria", "Smontare"], ["cerchio_ant", 2, "buca", "sostituisce"], ["pneumatico_ant", 1, "1,6", "sostituire"], ["pneumatico_ant", 2, "sgonfia", "bordi"],
-			["pneumatico_ant", 3, "gonfia", "centro"], ["bullone_ruota", 0, "Non ingrassare", "libretto"], ["mozzo_ant", 1, "vibra", "oscillazione"], ["cuscinetto_ruota_ant", 1, "Ronza", "sostituisce"], ["cuscinetto_ruota_ant", 2, "Due corone", "Pressare"],
-			["montante_ant", 1, "gola", "si sostituisce"], ["anello_cuscinetto_ant", 0, "sensore ABS", "uscire"], ["ammortizzatore_ant", 0, "gas", "Asciutto"],
-			["ammortizzatore_ant", 1, "tenuta", "entrambi"], ["ammortizzatore_ant", 2, "rimbalza", "entrambi"], ["bullone_montante_ant", 0, "75 Nm", "manuale"], ["dado_montante_ant", 0, "autobloccante", "a mano"],
-			["molla_ant", 0, "compressore", "compressa"], ["molla_ant", 1, "spira bassa", "entrambe"], ["supporto_ammortizzatore_ant", 1, "crepata", "cuscinetto"], ["cuscinetto_ammortizzatore_ant", 1, "scatti", "sterzo duro"],
-			["piattello_superiore_ant", 1, "spazzola", "deformato"], ["tampone_ant", 1, "metallo", "cuffia"], ["cuffia_ammortizzatore_ant", 1, "riga lo stelo", "tenuta"], ["dado_stelo_ant", 0, "PERICOLO", "compressore"],
-			["dado_duomo_ant", 0, "scocca", "manuale"], ["scodellino_duomo_ant", 0, "acqua", "gamba"], ["duomo_ant", 0, "crepe", "carrozziere"],
-			["semiasse_ant", 1, "grasso", "giunto"], ["dado_semiasse_ant", 0, "240 Nm", "manuale"], ["dado_semiasse_ant", 1, "raddrizza", "nuovo"], ["braccio_ant", 1, "gioco", "coppia"], ["bullone_sfera_ant", 0, "32 Nm", "manuale"], ["dado_sfera_ant", 0, "13", "32 Nm"],
-			["bullone_braccio_ant", 0, "120 Nm", "posizione di marcia"], ["bullone_braccio_ant_post", 0, "120 Nm", "posizione di marcia"], ["culla_ant", 0, "ipotizzata", "tratto"], ["bielletta_ant", 1, "buche", "coppia"], ["dado_bielletta_ant", 0, "50 Nm", "esagono"],
-			["barra_stabilizzatrice_ant", 0, "curva", "Gommini"], ["testina_sterzo_ant", 1, "gioco", "convergenza"], ["dado_testina_ant", 0, "40 Nm", "manuale"], ["tirante_sterzo_ant", 0, "Filetto", "convergenza"], ["sensore_abs_ant", 1, "spia ABS", "cuscinetto"], ["vite_sensore_ant", 0, "Poca coppia", "manuale"],
-			["tamburo_post", 0, "180,00 mm", "utilizzabile"], ["tamburo_post", 1, "181,50 mm", "tamburi"], ["ganascia_post", 0, "4,50 mm", "utilizzabile"], ["ganascia_post", 1, "1,20 mm", "tutte e 4"],
-			["cilindretto_post", 1, "cuffia", "spurgo"], ["registro_post", 1, "grippato", "pedale"], ["leva_freno_mano_post", 0, "puntone", "ganasce"], ["cavo_freno_mano_post", 0, "strisciano", "scotta"], ["molla_superiore_post", 0, "pistoncini", "snervata"],
-			["molla_inferiore_post", 0, "occhiali", "appoggio"], ["fermo_ganascia_post", 0, "quarto", "piatto"], ["piatto_post", 1, "impuntano", "grasso"], ["mozzo_post", 1, "Ronzio", "intero"], ["dado_mozzo_post", 0, "280 Nm", "manuale"],
-			["coperchietto_post", 0, "acqua", "nuovo"], ["vite_cilindretto_post", 0, "chiave 10", "manuale"], ["fuso_post", 0, "calore", "assale"],
-			["tubo_scarico_centrale", 1, "monossido", "non si viaggia"], ["silenziatore_post", 1, "ruggine", "Si cambia"], ["guarnizione_scarico", 1, "nera", "piani"], ["fascetta_scarico", 1, "seghetto", "si cambia"], ["fascetta_catalizzatore", 1, "soffia", "Si cambia"], ["gommino_scarico", 1, "strappato", "tutti insieme"], ["paracalore_scarico", 1, "vibra", "cavi"], ["staffa_catalizzatore", 1, "collettore", "saldature"], ["vite_staffa_scarico", 0, "Tre M8", "non tira"], ["paracalore_pianale", 1, "rondella", "vibra"],
-			["assale_post", 1, "crepa", "non si salda"], ["molla_post", 1, "spira bassa", "entrambe"], ["ammortizzatore_post", 1, "saltella", "entrambi"], ["boccola_assale_post", 1, "coppia", "a terra"], ["staffa_assale_post", 0, "segna", "ruote"],
-			["tampone_post", 1, "metallo", "coppia"], ["piattello_molla_post", 0, "scocca", "colpo"], ["vite_ammortizzatore_post", 0, "70 Nm", "manuale"], ["bullone_ammortizzatore_post", 0, "65 Nm", "ruggine"], ["bullone_boccola_post", 0, "auto a terra", "manuale"],
-			["dado_assale_post", 0, "Autobloccante", "nuovo"], ["vite_staffa_assale_post", 0, "Tre per lato", "manuale"], ["scocca_post", 0, "ipotizzata", "carrozziere"],
-			["scatola_sterzo_ant", 0, "152 mm", "pignone"], ["scatola_sterzo_ant", 1, "gioco", "convergenza"], ["cuffia_sterzo_ant", 1, "sabbia", "snodo"], ["vite_scatola_sterzo", 0, "batte", "manuale"], ["traversa_ant", 0, "ipotizzata", "scatola"],
-			["albero_sterzo", 0, "Due giunti", "strappi"], ["bullone_snodo_sterzo", 0, "PERICOLO", "gola"], ["piantone_sterzo", 1, "Spia", "sensore di coppia"], ["volante", 0, "airbag", "batteria"], ["vite_volante", 0, "segna", "manuale"],
-			["pedale_freno", 0, "spugnoso", "trafila"], ["servofreno", 1, "duro", "valvola"], ["tubo_depressione", 0, "valvola", "soffia"], ["tubo_depressione", 1, "minimo irregolare", "un pezzo solo"], ["dado_servofreno", 0, "22 Nm", "pedale"], ["pompa_freni", 1, "scende piano", "spurga"], ["dado_pompa_freni", 0, "pompa", "manuale"], ["serbatoio_freni", 1, "perdita", "spurgo"],
-			["centralina_abs", 1, "sensore", "senza ABS"], ["tubi_freno", 0, "incrociato", "opposta"], ["tubi_freno", 1, "scoppiare", "spurga"], ["tubo_freno_post", 1, "Crepe", "spurgare"], ["tubo_assale_post", 1, "Ruggine", "spurgo"], ["leva_freno_mano", 0, "scatti", "ganasce"],
-			["cavo_freno_mano", 0, "guaina", "sinistro"], ["cavo_freno_mano", 1, "27 mm", "corto"], ["bottiglia_spurgo", 0, "immerso", "vernice"],
-			["sfera_scatto", 1, "salta fuori", "tutte e tre"], ["molla_scatto", 1, "leva balla", "pezzo che manca"], ["tappo_scatto", 0, "Frenafiletti", "molla"], ["sensore_velocita", 0, "sensori ABS", "tappo"], ["sensore_velocita", 1, "Olio", "livello"], ["sensore_velocita", 2, "senza ABS", "scatti"], ["anello_semiasse", 0, "scatto", "planetario"], ["anello_semiasse", 1, "sfilarsi", "Si butta"],
-			["pedale_frizione", 1, "liscio", "cavo"], ["cavo_frizione", 1, "Fili rotti", "avviso"], ["registro_frizione", 0, "un giro", "pedale sale"], ["leva_cambio", 1, "balla", "mollette"], ["cavo_innesto", 1, "teflon", "non si ingrassa"],
-			["cavo_selezione", 1, "sfera", "fascetta"], ["molletta_cavo", 0, "quattro", "guaina"], ["staffa_cavi", 0, "tre guaine", "molletta"], ["rinvio_selezione", 1, "arrugginito", "cavi"], ["vite_staffa_cavi", 0, "30 Nm", "Fiat"],
-			["radiatore", 1, "Crosta", "vaschetta"], ["elettroventola", 0, "PERICOLO", "stacca la spina"], ["elettroventola", 1, "resistenza", "fusibile"], ["manicotto_superiore", 1, "scoppiare", "fascette"], ["manicotto_inferiore", 1, "Crepe", "pressione"],
-			["tubo_acqua", 1, "sfoglia", "distribuzione"], ["vite_tubo_acqua", 0, "10 Nm", "guarnizione"], ["vite_ventola", 0, "plastica", "a mano"], ["vite_spurgo_radiatore", 0, "bolle", "riscaldamento"], ["gommino_radiatore", 1, "balla", "tutti e quattro"],
-			["vaschetta_acqua", 1, "crepa", "testata"], ["tappo_vaschetta", 0, "1,4 bar", "PERICOLO"], ["tappo_vaschetta", 1, "screpolata", "bolle"],
-			["fascetta_grande", 0, "bordino", "troppo stretta"], ["fascetta_media", 0, "termostato", "gomma"],
-			["serbatoio_benzina", 1, "PERICOLO", "sostituisce"], ["pompa_benzina", 0, "3,5 bar", "galleggiante"], ["pompa_benzina", 1, "fusibile", "riserva"], ["guarnizione_pompa", 1, "gonfiata", "nuova"], ["ghiera_pompa", 0, "1.870.736.000", "scintille"],
-			["vite_serbatoio", 0, "30 kg", "35 Nm"], ["bocchettone_benzina", 1, "passante", "pompa"], ["tappo_benzina", 0, "libretto", "carboni"], ["tappo_benzina", 1, "spia motore", "giusto"], ["manicotto_benzina", 1, "pieno", "fascette nuove"],
-			["fascetta_benzina", 0, "bordino", "asciutto"], ["tubo_mandata", 0, "PERICOLO", "senza ritorno"], ["tubo_mandata", 1, "Non avviare", "anello"], ["tubo_sfiato_serbatoio", 1, "pistola", "Raddrizzalo"], ["canister", 1, "rabbocchi", "si cambia"],
-			["vite_canister", 0, "fango", "grasso"], ["tubo_vapori_serbatoio", 1, "odore", "sole"], ["tubo_vapori_motore", 1, "minimo", "aria"], ["valvola_vapori", 0, "chiusa", "ticchettio"], ["valvola_vapori", 1, "spenta", "pieno"],
-			["tubo_vapori_aspirazione", 1, "farfalla", "minimo"], ["interruttore_inerziale", 1, "asciutto", "premilo"],
-			["longherone_ant", 0, "colpo", "banco di riscontro"], ["traversa_rinforzo_ant", 1, "acqua", "radiatore"], ["traversa_superiore_ant", 1, "cofano", "serratura"], ["staffa_radiatore", 0, "gola", "ipotesi"],
-			["supporto_batteria", 1, "bicarbonato", "cambio"], ["staffa_batteria", 0, "Chiave da 13", "cassa"], ["staffa_batteria", 1, "urto", "poli"], ["pianale", 0, "quattro dadi", "quattro ganci"], ["pianale", 1, "carrozziere", "revisione"],
-			["parafango_ant", 0, "8 Nm", "sigillante"], ["parafango_ant", 1, "vernice", "ruggine"], ["ossatura_parafango", 0, "cerniera", "luce"], ["passaruota_ant", 1, "gomma", "faro"], ["cofano_ant", 0, "DUE", "quattro viti"], ["cofano_ant", 1, "scontrino", "parabrezza"],
-			["cerniera_cofano", 1, "Sbloccante", "grasso"], ["asta_cofano", 0, "vento", "asola"], ["tampone_cofano", 1, "balla", "Svitalo"], ["serratura_cofano", 0, "sicura", "asole"], ["serratura_cofano", 1, "grasso", "Mai chiudere"],
-			["cavo_cofano", 1, "Fili rotti", "SUBITO"], ["griglia_ant", 1, "linguetta", "vibra"], ["paraurti_ant", 0, "sei sotto", "in avanti"], ["paraurti_ant", 1, "salda", "traversa"], ["vite_carrozzeria_m6", 0, "Ventidue", "sbloccante"],
-			["vite_cerniera_m8", 0, "Otto", "pennarello"], ["vite_paraurti", 0, "T30", "Nove"], ["vite_autofilettante", 0, "Ventisei", "Poca coppia"], ["fendinebbia", 0, "F15", "F16"], ["fendinebbia", 1, "acqua", "faretto intero"], ["cornice_fendinebbia", 0, "Tre viti", "senza togliere il paraurti"], ["portatarga_ant", 1, "Crepa", "perdersi"], ["targa_ant", 0, "360 x 110", "inventata"], ["targa_ant", 1, "denuncia", "reimmatricolazione"],
-			["filtro_aria", 0, "282 x 123", "sigla del motore"], ["filtro_aria", 1, "non si soffia", "fiacco"], ["scatola_filtro", 1, "polvere", "nastro"], ["coperchio_filtro", 1, "linguetta", "indietro"], ["gancio_filtro", 0, "due", "leva"], ["guarnizione_farfalla", 1, "polvere", "minimo"], ["vite_filtro_aria", 0, "Tre", "plastica"], ["manicotto_aria", 1, "calda", "potenza"], ["presa_aria", 0, "guadi", "foglie"], ["tubo_vapori_olio", 1, "paraoli", "condensa"], ["radiatore_riscaldamento", 1, "vetri unti", "tappeto"], ["tubi_riscaldamento", 1, "fare leva", "lungo"], ["riparo_tubi", 0, "tre viti", "radiatore"], ["guarnizione_paratia", 1, "acqua", "nuova"], ["mezza_scatola_dx", 0, "passeggero", "sportelli"], ["mezza_scatola_sx", 0, "guidatore", "plancia"], ["sportello_miscela", 1, "a vuoto", "cavo"], ["sportelli_aria", 0, "appannano", "ricircolo"], ["ventola_abitacolo", 1, "fusibile", "resistenza"], ["resistenza_ventola", 1, "SOLO alla velocità 4", "spina"], ["comandi_riscaldatore", 1, "a vuoto", "cavo"], ["cavi_riscaldatore", 1, "fermaglio", "sportello"], ["vite_riscaldatore", 0, "Dodici", "plastica"], ["manicotto_riscaldamento", 1, "scoppiare", "fascette"], ["manicotto_ritorno", 0, "intasato", "tiepido"], ["manicotto_ritorno", 1, "scarico", "Cambialo"], ["fascetta_riscaldamento", 0, "orecchio", "bordino"], ["vite_spurgo_riscaldamento", 0, "FREDDO", "bolle"], ["vite_spurgo_riscaldamento", 1, "spezza", "pinza"],
-			["traversa_plancia", 1, "Ruggine", "perdita"], ["rivestimento_plancia", 1, "Crepa", "vite"], ["bocchetta_plancia", 1, "difetto tipico", "bocchetta"], ["cassetto_plancia", 1, "maniglia", "gancio"], ["dado_piantone", 0, "Due", "sterzo"], ["vite_plancia", 0, "Otto", "contale"],
-			["paratia", 0, "gommino", "benzina"], ["paratia", 1, "tappeti", "carrozziere"], ["tunnel_pianale", 0, "irrigidisce", "scarico"], ["sottoporta", 0, "scolo", "libretto"], ["sottoporta", 1, "revisione", "carrozziere"], ["fiancata", 1, "arco", "salda"], ["tetto", 1, "centine", "cielo"],
-			["passaruota_post", 0, "fanale", "bagagliaio"], ["pannello_coda", 1, "acqua", "salda"], ["porta_ant", 0, "due", "cerniere"], ["porta_ant", 1, "scolo", "Aprili"], ["porta_post", 0, "sicura", "bambini"], ["vetro_porta_ant", 0, "arco", "gomma"], ["pannello_porta_ant", 0, "viti", "telo"],
-			["cerniera_porta", 0, "32 Nm", "grasso"], ["cerniera_porta", 1, "scende", "serratura"], ["specchio_est", 1, "vetro", "codice"], ["lunotto", 1, "tester", "vernice conduttiva"], ["parabrezza", 0, "Incollato", "colla"], ["parabrezza", 1, "si cambia", "resina"], ["griglia_parabrezza", 0, "foglie", "tergicristallo"],
-			["paraurti_post", 0, "Tre viti per lato", "vano ruota"], ["vite_cerniera_porta", 0, "Ventiquattro", "Segna"], ["vite_paraurti_post", 0, "Sei", "ipotesi"], ["serratura_porta", 0, "forchetta", "body computer"], ["serratura_porta", 1, "a vuoto", "PTFE"], ["scontrino_porta", 1, "scende", "cerniere"], ["alzacristallo_ant", 1, "TIENI", "corsoio"], ["alzacristallo_post", 0, "perno", "manovella"], ["maniglia_interna", 1, "perno", "vetro"], ["manovella_vetro", 0, "straccio", "vetro chiuso"], ["cablaggio_porta_ant", 1, "soffietto", "saldato"], ["dado_alzacristallo", 0, "Sedici", "si allinea"], ["vite_scontrino", 0, "24 Nm", "Otto"], ["vite_serratura_porta", 0, "Dodici", "frenafiletti"], ["serratura_portellone", 0, "N57", "I33"], ["serratura_portellone", 1, "12 volt", "sedili"], ["scontrino_portellone", 0, "8 Nm", "asole"], ["molla_gas_portellone", 0, "280 N", "fermagli"], ["molla_gas_portellone", 1, "in coppia", "PERICOLO"], ["perno_molla_gas", 1, "Sfera", "cade"],
-			["motorino_tergilunotto", 0, "fine corsa", "retromarcia"], ["motorino_tergilunotto", 1, "F52", "gommino"], ["braccio_tergilunotto", 1, "millerighe", "asciutto"], ["cablaggio_portellone", 1, "soffietto", "Si salda"], ["vite_portellone", 0, "Venti", "dadi saldati"], ["pannello_portellone", 1, "bottone", "sospensione"], ["bottone_portellone", 0, "Otto", "scorta"], ["cerniera_portellone", 0, "30 Nm", "asole"], ["cerniera_portellone", 1, "lasco", "In due"], ["vite_cerniera_portellone", 0, "30 Nm", "cielo"], ["dado_portellone", 0, "8 Nm", "contorno"], ["guarnizione_portellone", 0, "scontrino", "senza tirarla"], ["guarnizione_portellone", 1, "scarico", "foglio"], ["maniglia_portellone", 0, "I33", "sbloccato"], ["maniglia_portellone", 1, "spina", "ossida"], ["luce_targa", 1, "verdi", "guarnizione"], ["lampada_c5w", 0, "siluro", "cacciavite"], ["targa_post", 0, "inventata", "denuncia"], ["terzo_stop", 0, "E6", "da confermare"], ["terzo_stop", 1, "bianca", "retromarcia"], ["lampada_w5w", 0, "WY5W", "lente"], ["lampada_p21w", 0, "retronebbia", "PY21W"], ["vite_scontrino_portellone", 0, "8 Nm", "contorno"], ["freccia_laterale", 0, "F20", "WY5W"], ["lampada_py21w", 0, "baionetta", "sfalsati"], ["lampada_wy5w", 1, "vietata", "arancione"], ["interruttore_alzacristallo", 1, "Scambia", "contatto"], ["pulsantiera_plancia", 0, "T14", "posizione"], ["sedile_ant", 0, "dieci minuti", "airbag"], ["guida_sedile", 1, "non si guida", "leva"], ["cintura_ant", 0, "PERICOLO", "pretensionatore"], ["cintura_ant", 1, "urto", "intera"],
-			["sedile_post", 0, "pompa", "Si alza"], ["mobiletto", 0, "cavi", "cambio"], ["cielo_tetto", 1, "spugna", "pannello"], ["plafoniera_ant", 0, "3 minuti", "al centro"], ["plafoniera_ant", 1, "tutte e tre", "batteria"], ["plafoniera_bagagliaio", 0, "W5W", "da confermare"], ["plafoniera_bagagliaio", 1, "umidità", "guarnizione"], ["tappeto_pavimento", 0, "soglie", "fili"], ["tappeto_pavimento", 1, "dolce", "pianale"], ["vite_sedile", 0, "Dodici", "sicurezza"], ["vite_cintura", 0, "pollici", "rovina il dado"],
-			["vite_scocca_m6", 0, "Due", "dado saldato"], ["vite_scocca_m8", 0, "Sette", "fascia"], ["vite_scocca_m10", 0, "Quattro", "puntoni"],
-			["vite_spina_disco_ant", 0, "guida", "allineati"], ["vite_disco_ant", 0, "bulloni", "Poca coppia"], ["raccordo_tubo_freno_ant", 1, "chiave per raccordi", "Sbloccante"]]:
-		_premi_vista(visore, caso[0])
-		visore.get_node("%Varianti").get_child(caso[1]).pressed.emit()
-		visore.get_node("%Azione").pressed.emit()
-		verifica(caso[2] in visore.esito.text and caso[3] in visore.esito.text, "pulsanti: %s, stato %d" % [caso[0], caso[1]])
-	_premi_vista(visore, "montati")
-	# Ordine reale: ogni pezzo si toglie solo dopo quelli che lo bloccano, e si rimonta al contrario.
-	verifica(is_equal_approx(visore.contenuto.a_terra, 1.0) and "Auto a terra" in visore.esito.text, "si comincia con l'auto a terra")
-	var ordine := ["dado_semiasse_allentato", "a_terra", "bulloni_tolti", "ruota_tolta", "coppiglia_tolta", "perno_tolto", "apertura", "scostamento", "viti_tolte", "tubo_sganciato", "supporto_tolto", "viti_disco_tolte", "disco_tolto",
-			"sensore_tolto", "bielletta_tolta", "bulloni_montante_tolti", "dado_duomo_tolto", "ammortizzatore_tolto", "testina_tolta", "dado_semiasse_tolto", "bullone_sfera_tolto", "montante_tolto", "bulloni_braccio_tolti", "braccio_tolto"]
-	verifica(visore.PASSI.size() == ordine.size() * 2, "ogni passo ha il suo contrario")
-	for giro in [[ordine, 1.0], [ordine.duplicate(), 0.0]]:
-		if giro[1] == 0.0:
-			giro[0].reverse()
-		for proprieta in giro[0]:
-			visore.get_node("%Azione").pressed.emit()
-			await create_timer(1.1).timeout
-			var atteso: float = 1.0 - giro[1] if proprieta == "a_terra" else giro[1]
-			verifica(is_equal_approx(visore.contenuto.get(proprieta), atteso), "sequenza: %s = %s" % [proprieta, atteso])
-	verifica("Auto a terra" in visore.esito.text and visore.contenuto.ruota.visible and visore.contenuto.corpo.visible, "sequenza: a fine giro la ruota e' di nuovo montata e a terra")
-	verifica(absf(visore.perno.position.y) < 0.001, "la camera torna all'altezza iniziale")
-	verifica(is_equal_approx(visore.distanza, 0.76 * visore.LONTANO), "la camera torna alla distanza iniziale")
-	for i in 4:
-		visore.get_node("%Azione").pressed.emit()
-		await create_timer(1.1).timeout
-	verifica("2,4 mm" in visore.esito.text and not visore.contenuto.ruota.visible, "tolta la ruota mostra la sporgenza del pistoncino")
-
-	# Viste di tutta l'auto: ogni passo porta la sua proprieta' al valore giusto e la camera torna indietro.
-	for v in ["sterzo", "impianto_freni", "comandi", "alimentazione", "scarico", "scocca", "cellula", "porte", "interni", "carrozzeria", "aria", "plancia", "raffreddamento"]:
-		_premi_vista(visore, v)
-		verifica(not visore.lati.visible and visore.cursore.visible == (v in ["sterzo", "raffreddamento", "alimentazione", "aria"]), v + ": nessun lato da scegliere")
-		for p in visore._passi():
-			visore.get_node("%Azione").pressed.emit()
-			await create_timer(1.1).timeout
-			verifica(is_equal_approx(visore.contenuto.get(p[1]), 0.0 if p[1] == "spurgo" and p[2] == 5.0 else p[2]), "%s: %s = %s" % [v, p[1], p[2]])
-		verifica(visore.passo == 0 and visore.perno.position.length() < 0.001 and is_equal_approx(visore.distanza, visore.PEZZI[v][1]), v + ": a fine giro la camera e' tornata")
-	visore.cursore.value = 100.0
-	verifica(visore.contenuto.ventola == 1 and "prima velocità" in visore.esito.text, "cursore a 100 gradi: ventola alla prima velocita'")
-	visore.cursore.value = 110.0
-	verifica("bollire" in visore.esito.text, "cursore a 110 gradi: avviso")
-	_premi_vista(visore, "alimentazione")
-	verifica(is_equal_approx(visore.cursore.value, 20.0) and visore.cursore.max_value == 35.0, "benzina: il cursore parte da 20 litri")
-	visore.cursore.value = 4.0
-	verifica("riserva" in visore.esito.text and is_equal_approx(visore.contenuto.litri, 4.0), "cursore a 4 litri: spia della riserva")
-	visore.cursore.value = 35.0
-	verifica("primo scatto" in visore.esito.text and not "riserva" in visore.esito.text, "cursore a 35 litri: pieno")
-	_premi_vista(visore, "sterzo")
-	visore.cursore.value = 1.0
-	verifica(is_equal_approx(visore.contenuto.volante_giro, -1.0) and "76 mm" in visore.esito.text, "cursore a destra: volante a destra, 76 mm")
-
-	# Codici del ricambio: ogni lato ha i suoi.
-	for lato in [[false, "77364842"], [true, "77364841"]]:
-		visore.scegli_lato(lato[0])
-		_premi_vista(visore, "pinza_freno_ant")
-		verifica(lato[1] in visore.get_node("%Info").text and visore.lati.visible, "pinza %s: codice %s" % ["sinistra" if lato[0] else "destra", lato[1]])
-		verifica(signf(visore.contenuto.global_basis.determinant()) == (-1.0 if lato[0] else 1.0), "  modello %s" % ("specchiato" if lato[0] else "diritto"))
-	_premi_vista(visore, "disco_freno_ant")
-	verifica(not visore.lati.visible and visore.contenuto.global_basis.determinant() > 0, "il disco e' uguale sui due lati: niente scelta")
-	_premi_vista(visore, "montati")
-	verifica(visore.contenuto.global_basis.determinant() < 0 and visore.contenuto.mano == -1.0, "montati: gruppo sinistro")
-	visore.scegli_lato(false)
-
-	_premi_vista(visore, "banco")
-	verifica("PERICOLO" in visore.esito.text and "N, come" in visore.esito.text, "banco: il primo passo avverte del pericolo")
-	var banco := ["compressa", "dado_tolto", "testa_tolta", "tampone_tolto", "rilasciata", "molla_tolta"]
-	for giro in [[banco, 1.0], [banco.duplicate(), 0.0]]:
-		if giro[1] == 0.0:
-			giro[0].reverse()
-		for proprieta in giro[0]:
-			visore.get_node("%Azione").pressed.emit()
-			await create_timer(1.1).timeout
-			verifica(is_equal_approx(visore.contenuto.get(proprieta), giro[1]), "banco: %s = %s" % [proprieta, giro[1]])
-	_premi_vista(visore, "posteriore")
-	verifica("cunei" in visore.esito.text and "cavalletti" in visore.esito.text, "dietro: prima di tutto l'auto e' messa in sicurezza")
-	var dietro := ["freno_a_mano_rilasciato", "bulloni_tolti", "ruota_tolta", "viti_tamburo_tolte", "tamburo_tolto", "coperchietto_tolto", "dado_tolto", "mozzo_tolto", "molla_bassa_tolta", "fermi_tolti", "cavo_staccato", "ganasce_tolte",
-			"ganasce_separate", "cilindretto_tolto"]
-	verifica(visore.PASSI_POSTERIORE.size() == dietro.size() * 2, "dietro: ogni passo ha il suo contrario")
-	for giro in [[dietro, 1.0], [dietro.duplicate(), 0.0]]:
-		if giro[1] == 0.0:
-			giro[0].reverse()
-		for proprieta in giro[0]:
-			visore.get_node("%Azione").pressed.emit()
-			await create_timer(1.1).timeout
-			verifica(is_equal_approx(visore.contenuto.get(proprieta), giro[1]), "dietro: %s = %s" % [proprieta, giro[1]])
-	verifica(is_equal_approx(visore.distanza, 0.62 * visore.LONTANO) and absf(visore.perno.position.y) < 0.001, "dietro: la camera torna dov'era")
-	_premi_vista(visore, "sospensione_post")
-	verifica("N, come 1" in visore.esito.text, "assale: a terra mostra la spinta della molla")
-	var assale := ["a_terra", "bulloni_tolti", "ruota_tolta", "vite_alta_tolta", "bullone_basso_tolto", "ammortizzatore_tolto", "assale_abbassato", "molla_tolta", "tampone_tolto", "staffa_svitata", "assale_calato", "staffa_tolta"]
-	verifica(visore.PASSI_ASSALE.size() == assale.size() * 2, "assale: ogni passo ha il suo contrario")
-	for giro in [[assale, 1.0], [assale.duplicate(), 0.0]]:
-		if giro[1] == 0.0:
-			giro[0].reverse()
-		for proprieta in giro[0]:
-			if proprieta == "vite_alta_tolta" and giro[1] == 1.0:
-				verifica("cric sotto l'assale" in visore.esito.text, "assale: prima di svitare avverte di sostenerlo")
-			visore.get_node("%Azione").pressed.emit()
-			await create_timer(1.1).timeout
-			var atteso: float = 1.0 - giro[1] if proprieta == "a_terra" else giro[1]
-			verifica(is_equal_approx(visore.contenuto.get(proprieta), atteso), "assale: %s = %s" % [proprieta, atteso])
-	verifica(is_equal_approx(visore.distanza, 0.95 * visore.LONTANO_ASSALE), "assale: la camera torna dov'era")
-	await _prova_pannello(visore)
-	var visti := {}
-	for g in visore.GRUPPI:
-		for id in visore.GRUPPI[g]:
-			visti[id] = visti.get(id, 0) + 1
-	verifica(visti.size() == visore.PEZZI.size() and visti.values().all(func(n): return n == 1), "ogni vista sta in un solo gruppo di pulsanti")
-
+	_prova_testi(visore)
+	await _prova_viste(visore)
 	await _prova_materiali(visore)
 	print("Godot: %d prove, %d errori" % [prove, errori])
 	quit(1 if errori else 0)
@@ -921,6 +667,9 @@ func _prova_impianto_freni() -> void:
 	for p in passi:
 		f.set(p, 1.0)
 	verifica(not f.pezzi["pompa alluminio"].visible and not f.pezzi["servo guscio"].visible and f.pezzi["abs alluminio"].visible, "freni: pompa e servofreno tolti, l'ABS resta")
+	f.abs_tolto = 1.0
+	verifica(not f.pezzi["abs alluminio"].visible, "freni: gruppo ABS tolto")
+	f.abs_tolto = 0.0
 	passi.reverse()
 	for p in passi:
 		f.set(p, 0.0)
@@ -1272,10 +1021,10 @@ func _prova_aria() -> void:
 		e.set(p[1], p[2])
 		fatti.append(p[1])
 		if p[1] == "scatola_aperta" and p[2] == 1.0:
-			var restano := ["mezza_scatola_dx", "sportello_miscela", "sportelli_aria", "presa_aria"]
+			var restano := ["mezza_scatola_dx", "sportello_miscela", "sportelli_aria"]
 			for v in e.voci:
 				if v.proprio:
-					verifica(v.nodo.visible == (v.id in restano or v.nome == "vite_filtro_aria presa zinco"), "aria: smontata, %s" % v.nome)
+					verifica(v.nodo.visible == (v.id in restano), "aria: smontata, %s" % v.nome)
 	verifica(Aria.PASSI.all(func(p): return fatti.count(p[1]) == 2) and fatti.size() == 32, "aria: ogni passo si fa e si disfa una volta")
 	verifica(e.voci.all(func(v): return v.nodo.visible and v.nodo.transform.is_equal_approx(prima[v.nome])), "aria: rimontata, ogni pezzo e' in sede")
 	e.free()
@@ -1323,7 +1072,7 @@ func _prova_plancia() -> void:
 
 ## Cellula, porte e interni: ogni pezzo in sede, moti, smontaggio e ritorno. Stessi numeri di tests/abitacolo.py.
 func _prova_abitacolo() -> void:
-	for e: GruppoAuto in [Cellula.new(), Porte.new(), Interni.new()]:
+	for e: GruppoAuto in [Cellula.new(), Porte.new(), Interni.new(), Tergi.new()]:
 		var chi: String = e.file()
 		root.add_child(e)
 		e.monta(false)
@@ -1378,13 +1127,28 @@ func _prova_abitacolo() -> void:
 			e.sedili = 1.0
 			verifica(is_equal_approx(e.moto("sedile_ant destro tessuto").origin.z, 45.0), "interni: sedili indietro di 45 mm")
 			e.sedili = 0.0
+		if e is Tergi:
+			e.giri = 0.5
+			var su_guida: Vector3 = e.moto("spazzola_tergicristallo_guida gomma") * (e._v(e.moti.guida.cerniera) + Vector3(0, -400, 0))
+			verifica(su_guida.distance_to(e._v(e.moti.guida.cerniera) + Vector3(0, -400, 0)) > 300.0, "tergi: a mezzo giro la spazzola è salita")
+			for g in 24:
+				e.giri = g / 24.0
+				for k in ["guida", "pass"]:  # l'asta lega sempre la leva alla manovella
+					var p: Vector3 = e._v(e.moti[k].perno_asta)
+					verifica((e.moto("tiranteria_tergicristallo asta_" + k) * p).distance_to(e.moto("motorino_tergicristallo manovella") * p) < 0.05, "tergi: l'asta %s resta sulla manovella" % k)
+			e.giri = 1.0
+			verifica(e.moto("braccio_tergicristallo_guida braccio").is_equal_approx(Transform3D()), "tergi: dopo un giro il braccio e' a riposo")
+			e.giri = 0.0
+			e.cofano_aperto = 1.0
+			verifica(e.moto("tubo_lavacristallo scocca").is_equal_approx(Transform3D()) and e.moto("tubo_lavacristallo cofano").is_equal_approx(e.moto("cofano_ant carrozzeria")), "tergi: il tubo si piega con la cerniera del cofano")
+			e.cofano_aperto = 0.0
 		var fatti := []
 		for p in e.PASSI:
 			e.set(p[1], p[2])
 			fatti.append(p[1])
 			for v in e.voci:
 				if v.mosse.any(func(m): return e.get(m[0]) == 1.0 and m[4] == 1.0):
-					verifica(v.nodo.visible == (e is Cellula), "%s: dopo %s, %s" % [chi, p[1], v.nome])
+					verifica(v.nodo.visible == (e is Cellula or v.mosse.all(func(m): return e.get(m[0]) != 1.0 or e.resta(m[0]))), "%s: dopo %s, %s" % [chi, p[1], v.nome])
 		verifica(e.mosse().keys().all(func(k): return fatti.count(k) == 2), "%s: ogni passo si fa e si disfa una volta" % chi)
 		verifica(e.voci.all(func(v): return v.nodo.visible and v.nodo.transform.is_equal_approx(prima[v.nome])), "%s: a fine giro ogni pezzo e' in sede" % chi)
 		e.free()
@@ -1421,14 +1185,14 @@ func _prova_carrozzeria() -> void:
 		e.set(p[1], p[2])
 		fatti.append(p[1])
 		if p[1] == "cofano_tolto" and p[2] == 1.0:
-			var restano: Array = ["longherone_ant", "ossatura_parafango", "cerniera_cofano", "asta_cofano", "cavo_cofano", "vite_cerniera_m8"]
+			var restano: Array = ["longherone_ant", "ossatura_parafango", "cerniera_cofano", "asta_cofano", "vite_cerniera_m8"]
 			for file in Carrozzeria.ATTORNO:
 				restano += Carrozzeria.ATTORNO[file]
 			restano.erase("faro_ant")
 			restano.erase("freccia_laterale")  # escono col parafango
 			for v in e.voci:
 				verifica(v.nodo.visible == (v.id in restano and not v.nome.begins_with("vite_cerniera_m8 cofano")), "carrozzeria: smontata, %s" % v.nome)
-	verifica(Carrozzeria.PASSI.all(func(p): return fatti.count(p[1]) == 2) and fatti.size() == 24, "carrozzeria: ogni passo si fa e si disfa una volta")
+	verifica(Carrozzeria.PASSI.all(func(p): return fatti.count(p[1]) == 2) and fatti.size() == 26, "carrozzeria: ogni passo si fa e si disfa una volta")
 	verifica(e.voci.all(func(v): return v.nodo.visible and v.nodo.transform.is_equal_approx(prima[v.nome])), "carrozzeria: rimontata, ogni pezzo e' in sede")
 	e.free()
 
@@ -1665,3 +1429,273 @@ func _premi_vista(visore: Node, id: String) -> void:
 	for b in visore.get_node("%Viste").get_children():
 		if b.get_meta("vista") == id:
 			b.pressed.emit()
+
+
+## Ogni modello esportato in scala e coi suoi materiali.
+func _prova_schede() -> void:
+	var disco := Parte.carica("disco_freno_ant")
+	var past := Parte.carica("pastiglia_freno_ant")
+	_prova_modelli(disco, Vector3(240, 40, 240), 2)
+	_prova_modelli(past, Vector3(114.9, 0, 0), 3)
+	_prova_modelli(Parte.carica("pinza_freno_ant"), Vector3.ZERO, 4)
+	_prova_modelli(Parte.carica("pistoncino_freno_ant"), Vector3(47.9, 50, 47.9), 1)
+	_prova_modelli(Parte.carica("perno_guida_pinza_ant"), Vector3(17, 90, 17), 1)
+	_prova_modelli(Parte.carica("supporto_pinza_ant"), Vector3.ZERO, 2)
+	_prova_modelli(Parte.carica("vite_supporto_ant"), Vector3(0, 32, 0), 1)
+	_prova_modelli(Parte.carica("perno_inferiore_pinza_ant"), Vector3(7, 42, 7), 1)
+	_prova_modelli(Parte.carica("coppiglia_pinza_ant"), Vector3.ZERO, 1)
+	_prova_modelli(Parte.carica("tubo_freno_ant"), Vector3(29, 465, 29), 2)
+	_prova_modelli(Parte.carica("cerchio_ant"), Vector3.ZERO, 3)
+	_prova_modelli(Parte.carica("pneumatico_ant"), Vector3(0, 158.6, 0), 2)
+	_prova_modelli(Parte.carica("bullone_ruota"), Vector3(0, 48.5, 0), 1)
+	_prova_modelli(Parte.carica("mozzo_ant"), Vector3(116, 62.5, 116), 2)
+	_prova_modelli(Parte.carica("cuscinetto_ruota_ant"), Vector3(66, 33, 66), 4)
+	_prova_modelli(Parte.carica("vite_spina_disco_ant"), Vector3(0, 37, 0), 1)
+	_prova_modelli(Parte.carica("vite_disco_ant"), Vector3(0, 19, 0), 1)
+	_prova_modelli(Parte.carica("raccordo_tubo_freno_ant"), Vector3(0, 60, 0), 2)
+
+	_prova_modelli(Parte.carica("montante_ant"), Vector3.ZERO, 2)
+	_prova_modelli(Parte.carica("anello_cuscinetto_ant"), Vector3(0, 2.5, 68.8), 1)
+	_prova_modelli(Parte.carica("bullone_montante_ant"), Vector3(0, 62, 0), 1)
+	_prova_modelli(Parte.carica("dado_montante_ant"), Vector3(0, 10, 0), 1)
+	for v in [["nuovo", 542.0], ["trasudante", 542.0], ["scarico", 383.0]]:
+		var n := Parte.carica("ammortizzatore_ant").modello(v[0])
+		verifica(absf(_mesh(n).get_aabb().size.y * 1000.0 - v[1]) < 0.05 and _mesh(n).mesh.get_surface_count() == 3, "ammortizzatore %s: lungo %.0f mm" % v)
+		n.free()
+
+	for m in [["supporto_ammortizzatore_ant", Vector3(0, 43, 0), 2], ["cuscinetto_ammortizzatore_ant", Vector3(45.3, 20.8, 45.3), 2], ["piattello_superiore_ant", Vector3(132.2, 0, 132.2), 1],
+			["tampone_ant", Vector3(56, 0, 56), 2], ["cuffia_ammortizzatore_ant", Vector3(64, 164.5, 64), 1], ["dado_stelo_ant", Vector3(0, 12, 0), 1], ["dado_duomo_ant", Vector3(0, 10.3, 0), 1],
+			["scodellino_duomo_ant", Vector3(72, 0, 72), 1], ["duomo_ant", Vector3(180, 0, 180), 1]]:
+		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
+	for m in [["semiasse_ant", Vector3(0, 827, 0), 5], ["dado_semiasse_ant", Vector3(0, 18, 32), 1], ["braccio_ant", Vector3.ZERO, 5], ["bullone_sfera_ant", Vector3(0, 49, 0), 1], ["dado_sfera_ant", Vector3(0, 9, 0), 1],
+			["bullone_braccio_ant", Vector3(0, 82, 0), 1], ["bullone_braccio_ant_post", Vector3(0, 83, 0), 1], ["testina_sterzo_ant", Vector3.ZERO, 3], ["dado_testina_ant", Vector3(0, 10, 0), 1], ["tirante_sterzo_ant", Vector3(0, 242, 35), 3],
+			["bielletta_ant", Vector3.ZERO, 4], ["dado_bielletta_ant", Vector3(0, 9, 0), 1], ["barra_stabilizzatrice_ant", Vector3.ZERO, 3], ["vite_sensore_ant", Vector3(0, 24, 0), 1], ["culla_ant", Vector3.ZERO, 1]]:
+		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
+	for m in [["tamburo_post", Vector3(0, 54, 0), 2], ["ganascia_post", Vector3(0, 32, 0), 2], ["leva_freno_mano_post", Vector3.ZERO, 1], ["cilindretto_post", Vector3.ZERO, 4], ["vite_cilindretto_post", Vector3.ZERO, 1], ["registro_post", Vector3.ZERO, 2],
+			["molla_superiore_post", Vector3.ZERO, 1], ["molla_inferiore_post", Vector3.ZERO, 1], ["fermo_ganascia_post", Vector3.ZERO, 3], ["cavo_freno_mano_post", Vector3.ZERO, 4], ["piatto_post", Vector3(0, 0, 210), 2],
+			["mozzo_post", Vector3(117, 60.8, 117), 4], ["dado_mozzo_post", Vector3.ZERO, 1], ["coperchietto_post", Vector3.ZERO, 1], ["fuso_post", Vector3.ZERO, 1]]:
+		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
+	for m in [["assale_post", Vector3.ZERO, 1], ["boccola_assale_post", Vector3(0, 52, 0), 3], ["staffa_assale_post", Vector3.ZERO, 1], ["molla_post", Vector3(0, 305, 0), 1], ["piattello_molla_post", Vector3(135, 3.3, 135), 1],
+			["tampone_post", Vector3(62, 106, 62), 1], ["ammortizzatore_post", Vector3(0, 417, 0), 7], ["vite_ammortizzatore_post", Vector3.ZERO, 1], ["bullone_ammortizzatore_post", Vector3.ZERO, 1], ["bullone_boccola_post", Vector3.ZERO, 1],
+			["dado_assale_post", Vector3(0, 10, 0), 1], ["vite_staffa_assale_post", Vector3.ZERO, 1], ["scocca_post", Vector3.ZERO, 1]]:
+		if m[0] != "molla_post":  # la mesh con forma chiave ha un ingombro che comprende anche la forma compressa
+			_prova_modelli(Parte.carica(m[0]), m[1], m[2])
+	for m in [["scatola_sterzo_ant", Vector3.ZERO, 4], ["cuffia_sterzo_ant", Vector3(0, 200, 0), 3], ["traversa_ant", Vector3.ZERO, 1], ["vite_scatola_sterzo", Vector3(0, 55, 0), 1], ["albero_sterzo", Vector3.ZERO, 5], ["bullone_snodo_sterzo", Vector3(0, 38, 0), 1],
+			["piantone_sterzo", Vector3.ZERO, 6], ["volante", Vector3.ZERO, 3], ["vite_volante", Vector3(0, 38, 0), 1], ["pedale_freno", Vector3.ZERO, 5], ["servofreno", Vector3(0, 244, 0), 10], ["tubo_depressione", Vector3.ZERO, 4], ["dado_servofreno", Vector3(0, 8, 0), 1], ["pompa_freni", Vector3(0, 0, 150), 3],
+			["dado_pompa_freni", Vector3(0, 8, 0), 1], ["serbatoio_freni", Vector3(0, 0, 108), 5], ["centralina_abs", Vector3.ZERO, 4], ["tubi_freno", Vector3.ZERO, 8], ["tubo_freno_post", Vector3(0, 188, 0), 2], ["tubo_assale_post", Vector3.ZERO, 2], ["leva_freno_mano", Vector3.ZERO, 11],
+			["cavo_freno_mano", Vector3.ZERO, 4], ["bottiglia_spurgo", Vector3(64, 129, 64), 3]]:
+		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
+	for m in [["tubo_scarico_centrale", Vector3.ZERO, 3], ["silenziatore_post", Vector3.ZERO, 3], ["guarnizione_scarico", Vector3.ZERO, 1], ["dado_scarico", Vector3(0, 8, 0), 1], ["fascetta_scarico", Vector3.ZERO, 2], ["fascetta_catalizzatore", Vector3.ZERO, 2], ["gommino_scarico", Vector3(54, 24.8, 43), 1],
+			["gancio_scarico", Vector3.ZERO, 1], ["paracalore_scarico", Vector3(108, 0, 0), 1], ["vite_paracalore", Vector3(0, 16, 0), 1],
+			["staffa_catalizzatore", Vector3.ZERO, 1], ["vite_staffa_scarico", Vector3(0, 24, 0), 1], ["paracalore_pianale", Vector3(0, 190, 355), 1]]:
+		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
+	for m in [["sfera_scatto", Vector3(6, 0, 6), 1], ["tappo_scatto", Vector3(0, 12, 0), 1], ["sensore_velocita", Vector3.ZERO, 0], ["anello_semiasse", Vector3.ZERO, 1], ["molla_scatto", Vector3.ZERO, 1]]:
+		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
+	for m in [["pedale_frizione", Vector3.ZERO, 4], ["cavo_frizione", Vector3.ZERO, 6], ["registro_frizione", Vector3.ZERO, 2], ["leva_cambio", Vector3.ZERO, 5], ["cavo_innesto", Vector3.ZERO, 8], ["cavo_selezione", Vector3.ZERO, 8],
+			["molletta_cavo", Vector3(26, 1.4, 0), 1], ["staffa_cavi", Vector3.ZERO, 1], ["rinvio_selezione", Vector3.ZERO, 2], ["vite_staffa_cavi", Vector3(0, 25, 0), 1]]:
+		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
+	for m in [["radiatore", Vector3.ZERO, 0], ["elettroventola", Vector3.ZERO, 3], ["manicotto_superiore", Vector3.ZERO, 1], ["manicotto_inferiore", Vector3.ZERO, 1], ["tubo_acqua", Vector3.ZERO, 2], ["vite_tubo_acqua", Vector3(0, 24, 0), 1],
+			["vite_ventola", Vector3(0, 22, 0), 1], ["vite_spurgo_radiatore", Vector3(0, 21, 0), 1], ["gommino_radiatore", Vector3.ZERO, 1], ["vaschetta_acqua", Vector3.ZERO, 3], ["tappo_vaschetta", Vector3(0, 39, 50), 3],
+			["fascetta_grande", Vector3.ZERO, 1], ["fascetta_media", Vector3.ZERO, 1]]:
+		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
+	for m in [["serbatoio_benzina", Vector3.ZERO, 0], ["pompa_benzina", Vector3(245, 0, 0), 9], ["guarnizione_pompa", Vector3(0, 6, 0), 1], ["ghiera_pompa", Vector3(155, 30, 155), 1], ["vite_serbatoio", Vector3(0, 33, 0), 1],
+			["bocchettone_benzina", Vector3.ZERO, 2], ["tappo_benzina", Vector3(70, 46, 70), 2], ["manicotto_benzina", Vector3.ZERO, 1], ["fascetta_benzina", Vector3.ZERO, 1], ["tubo_mandata", Vector3.ZERO, 2], ["tubo_sfiato_serbatoio", Vector3.ZERO, 2],
+			["canister", Vector3.ZERO, 0], ["vite_canister", Vector3(0, 22, 0), 1], ["tubo_vapori_serbatoio", Vector3.ZERO, 2], ["tubo_vapori_motore", Vector3.ZERO, 2], ["valvola_vapori", Vector3(0, 80, 0), 0], ["tubo_vapori_aspirazione", Vector3.ZERO, 2],
+			["interruttore_inerziale", Vector3.ZERO, 2]]:
+		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
+	for m in [["longherone_ant", Vector3.ZERO, 1], ["traversa_rinforzo_ant", Vector3.ZERO, 1], ["traversa_superiore_ant", Vector3.ZERO, 1], ["staffa_radiatore", Vector3.ZERO, 1], ["supporto_batteria", Vector3.ZERO, 1],
+			["staffa_batteria", Vector3(0, 28, 0), 1], ["pianale", Vector3(0, 1300, 2260), 1], ["vite_scocca_m6", Vector3(0, 22, 0), 1], ["vite_scocca_m8", Vector3(0, 28, 0), 1], ["vite_scocca_m10", Vector3(0, 35, 0), 1]]:
+		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
+	for m in [["parafango_ant", Vector3.ZERO, 1], ["ossatura_parafango", Vector3.ZERO, 1], ["passaruota_ant", Vector3.ZERO, 1], ["cofano_ant", Vector3(0, 1290, 0), 1], ["cerniera_cofano", Vector3.ZERO, 2], ["asta_cofano", Vector3.ZERO, 1],
+			["tampone_cofano", Vector3(0, 18, 18), 1], ["serratura_cofano", Vector3.ZERO, 3], ["cavo_cofano", Vector3.ZERO, 3], ["griglia_ant", Vector3.ZERO, 1], ["paraurti_ant", Vector3.ZERO, 1], ["fendinebbia", Vector3.ZERO, 3], ["cornice_fendinebbia", Vector3.ZERO, 1], ["portatarga_ant", Vector3(120, 372, 0), 1],
+			["vite_carrozzeria_m6", Vector3(0, 22, 0), 1], ["vite_cerniera_m8", Vector3(0, 28, 0), 1], ["vite_paraurti", Vector3(0, 23, 0), 1], ["vite_autofilettante", Vector3(0, 20.5, 0), 1]]:
+		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
+	for m in [["filtro_aria", Vector3(48, 282, 123), 2], ["scatola_filtro", Vector3.ZERO, 1], ["coperchio_filtro", Vector3.ZERO, 1], ["gancio_filtro", Vector3.ZERO, 1], ["guarnizione_farfalla", Vector3.ZERO, 1], ["vite_filtro_aria", Vector3(0, 22, 0), 1],
+			["manicotto_aria", Vector3.ZERO, 1], ["presa_aria", Vector3.ZERO, 1], ["tubo_vapori_olio", Vector3.ZERO, 0], ["radiatore_riscaldamento", Vector3.ZERO, 2], ["tubi_riscaldamento", Vector3.ZERO, 1], ["riparo_tubi", Vector3.ZERO, 1],
+			["guarnizione_paratia", Vector3(0, 0, 19.5), 1], ["mezza_scatola_dx", Vector3.ZERO, 1], ["mezza_scatola_sx", Vector3.ZERO, 1], ["sportello_miscela", Vector3.ZERO, 1], ["sportelli_aria", Vector3.ZERO, 3], ["ventola_abitacolo", Vector3.ZERO, 3],
+			["resistenza_ventola", Vector3.ZERO, 1], ["comandi_riscaldatore", Vector3.ZERO, 5], ["cavi_riscaldatore", Vector3.ZERO, 3], ["manicotto_riscaldamento", Vector3.ZERO, 1], ["manicotto_ritorno", Vector3.ZERO, 1],
+			["fascetta_riscaldamento", Vector3.ZERO, 1], ["vite_riscaldatore", Vector3(0, 18.5, 0), 1], ["vite_spurgo_riscaldamento", Vector3.ZERO, 1]]:
+		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
+	for m in [["rivestimento_plancia", Vector3(0, 1360, 0), 1], ["cornice_quadro", Vector3.ZERO, 1], ["cassetto_plancia", Vector3.ZERO, 2], ["vano_plancia", Vector3(0, 208, 0), 1], ["bocchetta_plancia", Vector3(76, 18, 76), 2], ["condotto_centrale", Vector3.ZERO, 1],
+			["condotto_laterale", Vector3.ZERO, 1], ["condotto_parabrezza", Vector3(0, 652, 0), 1], ["condotto_piedi", Vector3(0, 342, 0), 1], ["traversa_plancia", Vector3(0, 1450, 0), 1], ["montante_plancia", Vector3.ZERO, 1],
+			["vite_traversa_plancia", Vector3(0, 28, 0), 1], ["dado_piantone", Vector3(0, 8, 0), 1], ["vite_plancia", Vector3(0, 20.5, 0), 1]]:
+		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
+	for m in [["fiancata", Vector3.ZERO, 1], ["pannello_coda", Vector3.ZERO, 1], ["paratia", Vector3.ZERO, 1], ["passaruota_post", Vector3.ZERO, 1], ["sottoporta", Vector3.ZERO, 1], ["tetto", Vector3.ZERO, 1], ["tunnel_pianale", Vector3.ZERO, 1]]:
+		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
+	for m in [["cerniera_porta", Vector3.ZERO, 2], ["griglia_parabrezza", Vector3.ZERO, 1], ["lunotto", Vector3.ZERO, 2], ["maniglia_porta", Vector3.ZERO, 1], ["parabrezza", Vector3.ZERO, 1], ["paraurti_post", Vector3.ZERO, 1], ["porta_ant", Vector3.ZERO, 1], ["porta_post", Vector3.ZERO, 1], ["portellone", Vector3.ZERO, 1], ["specchio_est", Vector3.ZERO, 0], ["sportello_benzina", Vector3.ZERO, 1], ["vetro_laterale", Vector3.ZERO, 1], ["vetro_porta_ant", Vector3.ZERO, 1], ["vetro_porta_post", Vector3.ZERO, 1], ["vite_cerniera_porta", Vector3(0, 28, 0), 1], ["serratura_porta", Vector3.ZERO, 4], ["scontrino_porta", Vector3.ZERO, 1], ["alzacristallo_ant", Vector3.ZERO, 7], ["alzacristallo_post", Vector3.ZERO, 7], ["maniglia_interna", Vector3.ZERO, 2], ["manovella_vetro", Vector3.ZERO, 1], ["cablaggio_porta_ant", Vector3.ZERO, 5], ["cablaggio_porta_post", Vector3.ZERO, 4], ["dado_alzacristallo", Vector3(0, 5, 0), 1], ["vite_scontrino", Vector3(0, 18.5, 0), 1], ["vite_serratura_porta", Vector3(0, 18, 0), 1], ["vite_paraurti_post", Vector3(0, 24, 0), 1], ["serratura_portellone", Vector3.ZERO, 2], ["scontrino_portellone", Vector3.ZERO, 1], ["vite_scontrino_portellone", Vector3(0, 18.5, 0), 1], ["vite_portellone", Vector3(0, 20.5, 0), 1], ["molla_gas_portellone", Vector3.ZERO, 2], ["perno_molla_gas", Vector3.ZERO, 1],
+			["motorino_tergilunotto", Vector3.ZERO, 4], ["braccio_tergilunotto", Vector3.ZERO, 3], ["dado_tergilunotto", Vector3(0, 6, 0), 1], ["cablaggio_portellone", Vector3.ZERO, 9], ["freccia_laterale", Vector3.ZERO, 2], ["lampada_wy5w", Vector3(0, 26.8, 0), 1], ["lampada_py21w", Vector3(0, 50, 0), 2],
+			["pannello_portellone", Vector3(270, 1172, 0), 1], ["bottone_portellone", Vector3(18, 16.8, 18), 1], ["cerniera_portellone", Vector3(0, 70, 85.5), 2], ["vite_cerniera_portellone", Vector3(0, 18.5, 0), 1], ["dado_portellone", Vector3(0, 5, 0), 1], ["guarnizione_portellone", Vector3(0, 1268, 0), 1], ["maniglia_portellone", Vector3(0, 410, 0), 3], ["luce_targa", Vector3(16.5, 70.6, 0), 2],
+			["lampada_c5w", Vector3(11, 36, 11), 3], ["targa_post", Vector3(0, 360, 0), 0], ["terzo_stop", Vector3(0, 184, 0), 2], ["lampada_w5w", Vector3(0, 26.8, 0), 1], ["lampada_p21w", Vector3(0, 50, 0), 2]]:
+		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
+	for m in [["cielo_tetto", Vector3.ZERO, 1], ["cintura_ant", Vector3.ZERO, 4], ["guida_sedile", Vector3.ZERO, 1], ["mensola_bagagli", Vector3.ZERO, 1], ["mobiletto", Vector3.ZERO, 1], ["plafoniera_ant", Vector3(0, 96, 0), 2], ["plafoniera_bagagliaio", Vector3(36.2, 0, 0), 2], ["tappeto_pavimento", Vector3(0, 1292, 0), 1], ["pannello_porta_ant", Vector3.ZERO, 1], ["pannello_porta_post", Vector3.ZERO, 1], ["poggiatesta", Vector3.ZERO, 2], ["schienale_post", Vector3.ZERO, 1], ["sedile_ant", Vector3.ZERO, 2], ["sedile_post", Vector3.ZERO, 1], ["vite_cintura", Vector3(0, 32, 0), 1], ["vite_sedile", Vector3(0, 30, 0), 1]]:
+		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
+
+
+## Il testo di ogni ispezione, premendo i pulsanti veri.
+func _prova_testi(visore: Node) -> void:
+	for caso in [["disco_freno_ant", 0, "11,00 mm", "utilizzabile"], ["disco_freno_ant", 1, "9,00 mm", "entrambi i dischi"],
+			["pastiglia_freno_ant", 0, "11,50 mm", "utilizzabile"], ["pastiglia_freno_ant", 1, "3,50 mm", "pianificare"],
+			["pastiglia_freno_ant", 2, "1,50 mm", "tutte e 4"], ["pinza_freno_ant", 1, "superficie", "normale"],
+			["pistoncino_freno_ant", 1, "bucata", "sostituire"], ["perno_guida_pinza_ant", 1, "non scorre", "Sostituire"],
+			["supporto_pinza_ant", 1, "incepparsi", "spazzola"], ["perno_inferiore_pinza_ant", 1, "blocca", "perno nuovo"],
+			["vite_supporto_ant", 0, "55 Nm", "manuale"], ["coppiglia_pinza_ant", 0, "riutilizzabile", "sostituirla"],
+			["tubo_freno_ant", 1, "Crepe", "entrambi"], ["tubo_freno_ant", 2, "spugnoso", "Non guidare"], ["cerchio_ant", 1, "perde aria", "Smontare"], ["cerchio_ant", 2, "buca", "sostituisce"], ["pneumatico_ant", 1, "1,6", "sostituire"], ["pneumatico_ant", 2, "sgonfia", "bordi"],
+			["pneumatico_ant", 3, "gonfia", "centro"], ["bullone_ruota", 0, "Non ingrassare", "libretto"], ["mozzo_ant", 1, "vibra", "oscillazione"], ["cuscinetto_ruota_ant", 1, "Ronza", "sostituisce"], ["cuscinetto_ruota_ant", 2, "Due corone", "Pressare"],
+			["montante_ant", 1, "gola", "si sostituisce"], ["anello_cuscinetto_ant", 0, "sensore ABS", "uscire"], ["ammortizzatore_ant", 0, "gas", "Asciutto"],
+			["ammortizzatore_ant", 1, "tenuta", "entrambi"], ["ammortizzatore_ant", 2, "rimbalza", "entrambi"], ["bullone_montante_ant", 0, "75 Nm", "manuale"], ["dado_montante_ant", 0, "autobloccante", "a mano"],
+			["molla_ant", 0, "compressore", "compressa"], ["molla_ant", 1, "spira bassa", "entrambe"], ["supporto_ammortizzatore_ant", 1, "crepata", "cuscinetto"], ["cuscinetto_ammortizzatore_ant", 1, "scatti", "sterzo duro"],
+			["piattello_superiore_ant", 1, "spazzola", "deformato"], ["tampone_ant", 1, "metallo", "cuffia"], ["cuffia_ammortizzatore_ant", 1, "riga lo stelo", "tenuta"], ["dado_stelo_ant", 0, "PERICOLO", "compressore"],
+			["dado_duomo_ant", 0, "scocca", "manuale"], ["scodellino_duomo_ant", 0, "acqua", "gamba"], ["duomo_ant", 0, "crepe", "carrozziere"],
+			["semiasse_ant", 1, "grasso", "giunto"], ["dado_semiasse_ant", 0, "240 Nm", "manuale"], ["dado_semiasse_ant", 1, "raddrizza", "nuovo"], ["braccio_ant", 1, "gioco", "coppia"], ["bullone_sfera_ant", 0, "32 Nm", "manuale"], ["dado_sfera_ant", 0, "13", "32 Nm"],
+			["bullone_braccio_ant", 0, "120 Nm", "posizione di marcia"], ["bullone_braccio_ant_post", 0, "120 Nm", "posizione di marcia"], ["culla_ant", 0, "ipotizzata", "tratto"], ["bielletta_ant", 1, "buche", "coppia"], ["dado_bielletta_ant", 0, "50 Nm", "esagono"],
+			["barra_stabilizzatrice_ant", 0, "curva", "Gommini"], ["testina_sterzo_ant", 1, "gioco", "convergenza"], ["dado_testina_ant", 0, "40 Nm", "manuale"], ["tirante_sterzo_ant", 0, "Filetto", "convergenza"], ["sensore_abs_ant", 1, "spia ABS", "cuscinetto"], ["vite_sensore_ant", 0, "Poca coppia", "manuale"],
+			["tamburo_post", 0, "180,00 mm", "utilizzabile"], ["tamburo_post", 1, "181,50 mm", "tamburi"], ["ganascia_post", 0, "4,50 mm", "utilizzabile"], ["ganascia_post", 1, "1,20 mm", "tutte e 4"],
+			["cilindretto_post", 1, "cuffia", "spurgo"], ["registro_post", 1, "grippato", "pedale"], ["leva_freno_mano_post", 0, "puntone", "ganasce"], ["cavo_freno_mano_post", 0, "strisciano", "scotta"], ["molla_superiore_post", 0, "pistoncini", "snervata"],
+			["molla_inferiore_post", 0, "occhiali", "appoggio"], ["fermo_ganascia_post", 0, "quarto", "piatto"], ["piatto_post", 1, "impuntano", "grasso"], ["mozzo_post", 1, "Ronzio", "intero"], ["dado_mozzo_post", 0, "280 Nm", "manuale"],
+			["coperchietto_post", 0, "acqua", "nuovo"], ["vite_cilindretto_post", 0, "chiave 10", "manuale"], ["fuso_post", 0, "calore", "assale"],
+			["tubo_scarico_centrale", 1, "monossido", "non si viaggia"], ["silenziatore_post", 1, "ruggine", "Si cambia"], ["guarnizione_scarico", 1, "nera", "piani"], ["fascetta_scarico", 1, "seghetto", "si cambia"], ["fascetta_catalizzatore", 1, "soffia", "Si cambia"], ["gommino_scarico", 1, "strappato", "tutti insieme"], ["paracalore_scarico", 1, "vibra", "cavi"], ["staffa_catalizzatore", 1, "collettore", "saldature"], ["vite_staffa_scarico", 0, "Tre M8", "non tira"], ["paracalore_pianale", 1, "rondella", "vibra"],
+			["assale_post", 1, "crepa", "non si salda"], ["molla_post", 1, "spira bassa", "entrambe"], ["ammortizzatore_post", 1, "saltella", "entrambi"], ["boccola_assale_post", 1, "coppia", "a terra"], ["staffa_assale_post", 0, "segna", "ruote"],
+			["tampone_post", 1, "metallo", "coppia"], ["piattello_molla_post", 0, "scocca", "colpo"], ["vite_ammortizzatore_post", 0, "70 Nm", "manuale"], ["bullone_ammortizzatore_post", 0, "65 Nm", "ruggine"], ["bullone_boccola_post", 0, "auto a terra", "manuale"],
+			["dado_assale_post", 0, "Autobloccante", "nuovo"], ["vite_staffa_assale_post", 0, "Tre per lato", "manuale"], ["scocca_post", 0, "ipotizzata", "carrozziere"],
+			["scatola_sterzo_ant", 0, "152 mm", "pignone"], ["scatola_sterzo_ant", 1, "gioco", "convergenza"], ["cuffia_sterzo_ant", 1, "sabbia", "snodo"], ["vite_scatola_sterzo", 0, "batte", "manuale"], ["traversa_ant", 0, "ipotizzata", "scatola"],
+			["albero_sterzo", 0, "Due giunti", "strappi"], ["bullone_snodo_sterzo", 0, "PERICOLO", "gola"], ["piantone_sterzo", 1, "Spia", "sensore di coppia"], ["volante", 0, "airbag", "batteria"], ["vite_volante", 0, "segna", "manuale"],
+			["pedale_freno", 0, "spugnoso", "trafila"], ["servofreno", 1, "duro", "valvola"], ["tubo_depressione", 0, "valvola", "soffia"], ["tubo_depressione", 1, "minimo irregolare", "un pezzo solo"], ["dado_servofreno", 0, "22 Nm", "pedale"], ["pompa_freni", 1, "scende piano", "spurga"], ["dado_pompa_freni", 0, "pompa", "manuale"], ["serbatoio_freni", 1, "perdita", "spurgo"],
+			["centralina_abs", 1, "sensore", "senza ABS"], ["tubi_freno", 0, "incrociato", "opposta"], ["tubi_freno", 1, "scoppiare", "spurga"], ["tubo_freno_post", 1, "Crepe", "spurgare"], ["tubo_assale_post", 1, "Ruggine", "spurgo"], ["leva_freno_mano", 0, "scatti", "ganasce"],
+			["cavo_freno_mano", 0, "guaina", "sinistro"], ["cavo_freno_mano", 1, "27 mm", "corto"], ["bottiglia_spurgo", 0, "immerso", "vernice"],
+			["sfera_scatto", 1, "salta fuori", "tutte e tre"], ["molla_scatto", 1, "leva balla", "pezzo che manca"], ["tappo_scatto", 0, "Frenafiletti", "molla"], ["sensore_velocita", 0, "sensori ABS", "tappo"], ["sensore_velocita", 1, "Olio", "livello"], ["sensore_velocita", 2, "senza ABS", "scatti"], ["anello_semiasse", 0, "scatto", "planetario"], ["anello_semiasse", 1, "sfilarsi", "Si butta"],
+			["pedale_frizione", 1, "liscio", "cavo"], ["cavo_frizione", 1, "Fili rotti", "avviso"], ["registro_frizione", 0, "un giro", "pedale sale"], ["leva_cambio", 1, "balla", "mollette"], ["cavo_innesto", 1, "teflon", "non si ingrassa"],
+			["cavo_selezione", 1, "sfera", "fascetta"], ["molletta_cavo", 0, "quattro", "guaina"], ["staffa_cavi", 0, "tre guaine", "molletta"], ["rinvio_selezione", 1, "arrugginito", "cavi"], ["vite_staffa_cavi", 0, "30 Nm", "Fiat"],
+			["radiatore", 1, "Crosta", "vaschetta"], ["elettroventola", 0, "PERICOLO", "stacca la spina"], ["elettroventola", 1, "resistenza", "fusibile"], ["manicotto_superiore", 1, "scoppiare", "fascette"], ["manicotto_inferiore", 1, "Crepe", "pressione"],
+			["tubo_acqua", 1, "sfoglia", "distribuzione"], ["vite_tubo_acqua", 0, "10 Nm", "guarnizione"], ["vite_ventola", 0, "plastica", "a mano"], ["vite_spurgo_radiatore", 0, "bolle", "riscaldamento"], ["gommino_radiatore", 1, "balla", "tutti e quattro"],
+			["vaschetta_acqua", 1, "crepa", "testata"], ["tappo_vaschetta", 0, "1,4 bar", "PERICOLO"], ["tappo_vaschetta", 1, "screpolata", "bolle"],
+			["fascetta_grande", 0, "bordino", "troppo stretta"], ["fascetta_media", 0, "termostato", "gomma"],
+			["serbatoio_benzina", 1, "PERICOLO", "sostituisce"], ["pompa_benzina", 0, "3,5 bar", "galleggiante"], ["pompa_benzina", 1, "fusibile", "riserva"], ["guarnizione_pompa", 1, "gonfiata", "nuova"], ["ghiera_pompa", 0, "1.870.736.000", "scintille"],
+			["vite_serbatoio", 0, "30 kg", "35 Nm"], ["bocchettone_benzina", 1, "passante", "pompa"], ["tappo_benzina", 0, "libretto", "carboni"], ["tappo_benzina", 1, "spia motore", "giusto"], ["manicotto_benzina", 1, "pieno", "fascette nuove"],
+			["fascetta_benzina", 0, "bordino", "asciutto"], ["tubo_mandata", 0, "PERICOLO", "senza ritorno"], ["tubo_mandata", 1, "Non avviare", "anello"], ["tubo_sfiato_serbatoio", 1, "pistola", "Raddrizzalo"], ["canister", 1, "rabbocchi", "si cambia"],
+			["vite_canister", 0, "fango", "grasso"], ["tubo_vapori_serbatoio", 1, "odore", "sole"], ["tubo_vapori_motore", 1, "minimo", "aria"], ["valvola_vapori", 0, "chiusa", "ticchettio"], ["valvola_vapori", 1, "spenta", "pieno"],
+			["tubo_vapori_aspirazione", 1, "farfalla", "minimo"], ["interruttore_inerziale", 1, "asciutto", "premilo"],
+			["longherone_ant", 0, "colpo", "banco di riscontro"], ["traversa_rinforzo_ant", 1, "acqua", "radiatore"], ["traversa_superiore_ant", 1, "cofano", "serratura"], ["staffa_radiatore", 0, "gola", "ipotesi"],
+			["supporto_batteria", 1, "bicarbonato", "cambio"], ["staffa_batteria", 0, "Chiave da 13", "cassa"], ["staffa_batteria", 1, "urto", "poli"], ["pianale", 0, "quattro dadi", "quattro ganci"], ["pianale", 1, "carrozziere", "revisione"],
+			["parafango_ant", 0, "8 Nm", "sigillante"], ["parafango_ant", 1, "vernice", "ruggine"], ["ossatura_parafango", 0, "cerniera", "luce"], ["passaruota_ant", 1, "gomma", "faro"], ["cofano_ant", 0, "DUE", "quattro viti"], ["cofano_ant", 1, "scontrino", "parabrezza"],
+			["cerniera_cofano", 1, "Sbloccante", "grasso"], ["asta_cofano", 0, "vento", "asola"], ["tampone_cofano", 1, "balla", "Svitalo"], ["serratura_cofano", 0, "sicura", "asole"], ["serratura_cofano", 1, "grasso", "Mai chiudere"],
+			["cavo_cofano", 1, "Fili rotti", "SUBITO"], ["griglia_ant", 1, "linguetta", "vibra"], ["paraurti_ant", 0, "sei sotto", "in avanti"], ["paraurti_ant", 1, "salda", "traversa"], ["vite_carrozzeria_m6", 0, "Ventidue", "sbloccante"],
+			["vite_cerniera_m8", 0, "Otto", "pennarello"], ["vite_paraurti", 0, "T30", "Nove"], ["vite_autofilettante", 0, "Ventisei", "Poca coppia"], ["fendinebbia", 0, "F15", "F16"], ["fendinebbia", 1, "acqua", "faretto intero"], ["cornice_fendinebbia", 0, "Tre viti", "senza togliere il paraurti"], ["portatarga_ant", 1, "Crepa", "perdersi"], ["targa_ant", 0, "360 x 110", "inventata"], ["targa_ant", 1, "denuncia", "reimmatricolazione"],
+			["filtro_aria", 0, "282 x 123", "sigla del motore"], ["filtro_aria", 1, "non si soffia", "fiacco"], ["scatola_filtro", 1, "polvere", "nastro"], ["coperchio_filtro", 1, "linguetta", "indietro"], ["gancio_filtro", 0, "due", "leva"], ["guarnizione_farfalla", 1, "polvere", "minimo"], ["vite_filtro_aria", 0, "Tre", "plastica"], ["manicotto_aria", 1, "calda", "potenza"], ["presa_aria", 0, "guadi", "foglie"], ["tubo_vapori_olio", 1, "paraoli", "condensa"], ["radiatore_riscaldamento", 1, "vetri unti", "tappeto"], ["tubi_riscaldamento", 1, "fare leva", "lungo"], ["riparo_tubi", 0, "tre viti", "radiatore"], ["guarnizione_paratia", 1, "acqua", "nuova"], ["mezza_scatola_dx", 0, "passeggero", "sportelli"], ["mezza_scatola_sx", 0, "guidatore", "plancia"], ["sportello_miscela", 1, "a vuoto", "cavo"], ["sportelli_aria", 0, "appannano", "ricircolo"], ["ventola_abitacolo", 1, "fusibile", "resistenza"], ["resistenza_ventola", 1, "SOLO alla velocità 4", "spina"], ["comandi_riscaldatore", 1, "a vuoto", "cavo"], ["cavi_riscaldatore", 1, "fermaglio", "sportello"], ["vite_riscaldatore", 0, "Dodici", "plastica"], ["manicotto_riscaldamento", 1, "scoppiare", "fascette"], ["manicotto_ritorno", 0, "intasato", "tiepido"], ["manicotto_ritorno", 1, "scarico", "Cambialo"], ["fascetta_riscaldamento", 0, "orecchio", "bordino"], ["vite_spurgo_riscaldamento", 0, "FREDDO", "bolle"], ["vite_spurgo_riscaldamento", 1, "spezza", "pinza"],
+			["traversa_plancia", 1, "Ruggine", "perdita"], ["rivestimento_plancia", 1, "Crepa", "vite"], ["bocchetta_plancia", 1, "difetto tipico", "bocchetta"], ["cassetto_plancia", 1, "maniglia", "gancio"], ["dado_piantone", 0, "Due", "sterzo"], ["vite_plancia", 0, "Otto", "contale"],
+			["paratia", 0, "gommino", "benzina"], ["paratia", 1, "tappeti", "carrozziere"], ["tunnel_pianale", 0, "irrigidisce", "scarico"], ["sottoporta", 0, "scolo", "libretto"], ["sottoporta", 1, "revisione", "carrozziere"], ["fiancata", 1, "arco", "salda"], ["tetto", 1, "centine", "cielo"],
+			["passaruota_post", 0, "fanale", "bagagliaio"], ["pannello_coda", 1, "acqua", "salda"], ["porta_ant", 0, "due", "cerniere"], ["porta_ant", 1, "scolo", "Aprili"], ["porta_post", 0, "sicura", "bambini"], ["vetro_porta_ant", 0, "arco", "gomma"], ["pannello_porta_ant", 0, "viti", "telo"],
+			["cerniera_porta", 0, "32 Nm", "grasso"], ["cerniera_porta", 1, "scende", "serratura"], ["specchio_est", 1, "vetro", "codice"], ["lunotto", 1, "tester", "vernice conduttiva"], ["parabrezza", 0, "Incollato", "colla"], ["parabrezza", 1, "si cambia", "resina"], ["griglia_parabrezza", 0, "foglie", "tergicristallo"],
+			["paraurti_post", 0, "Tre viti per lato", "vano ruota"], ["vite_cerniera_porta", 0, "Ventiquattro", "Segna"], ["vite_paraurti_post", 0, "Sei", "ipotesi"], ["serratura_porta", 0, "forchetta", "body computer"], ["serratura_porta", 1, "a vuoto", "PTFE"], ["scontrino_porta", 1, "scende", "cerniere"], ["alzacristallo_ant", 1, "TIENI", "corsoio"], ["alzacristallo_post", 0, "perno", "manovella"], ["maniglia_interna", 1, "perno", "vetro"], ["manovella_vetro", 0, "straccio", "vetro chiuso"], ["cablaggio_porta_ant", 1, "soffietto", "saldato"], ["dado_alzacristallo", 0, "Sedici", "si allinea"], ["vite_scontrino", 0, "24 Nm", "Dodici"], ["vite_serratura_porta", 0, "Dodici", "frenafiletti"], ["serratura_portellone", 0, "N57", "I33"], ["serratura_portellone", 1, "12 volt", "sedili"], ["scontrino_portellone", 0, "8 Nm", "asole"], ["molla_gas_portellone", 0, "280 N", "fermagli"], ["molla_gas_portellone", 1, "in coppia", "PERICOLO"], ["perno_molla_gas", 1, "Sfera", "cade"],
+			["motorino_tergilunotto", 0, "fine corsa", "retromarcia"], ["motorino_tergilunotto", 1, "F52", "gommino"], ["braccio_tergilunotto", 1, "millerighe", "asciutto"], ["cablaggio_portellone", 1, "soffietto", "Si salda"], ["vite_portellone", 0, "Venti", "dadi saldati"], ["pannello_portellone", 1, "bottone", "sospensione"], ["bottone_portellone", 0, "Otto", "scorta"], ["cerniera_portellone", 0, "30 Nm", "asole"], ["cerniera_portellone", 1, "lasco", "In due"], ["vite_cerniera_portellone", 0, "30 Nm", "cielo"], ["dado_portellone", 0, "8 Nm", "contorno"], ["guarnizione_portellone", 0, "scontrino", "senza tirarla"], ["guarnizione_portellone", 1, "scarico", "foglio"], ["maniglia_portellone", 0, "I33", "sbloccato"], ["maniglia_portellone", 1, "spina", "ossida"], ["luce_targa", 1, "verdi", "guarnizione"], ["lampada_c5w", 0, "siluro", "cacciavite"], ["targa_post", 0, "inventata", "denuncia"], ["terzo_stop", 0, "E6", "da confermare"], ["terzo_stop", 1, "bianca", "retromarcia"], ["lampada_w5w", 0, "WY5W", "lente"], ["lampada_p21w", 0, "retronebbia", "PY21W"], ["vite_scontrino_portellone", 0, "8 Nm", "contorno"], ["freccia_laterale", 0, "F20", "WY5W"], ["lampada_py21w", 0, "baionetta", "sfalsati"], ["lampada_wy5w", 1, "vietata", "arancione"], ["interruttore_alzacristallo", 1, "Scambia", "contatto"], ["pulsantiera_plancia", 0, "T14", "posizione"], ["sedile_ant", 0, "dieci minuti", "airbag"], ["guida_sedile", 1, "non si guida", "leva"], ["cintura_ant", 0, "PERICOLO", "pretensionatore"], ["cintura_ant", 1, "urto", "intera"],
+			["sedile_post", 0, "pompa", "Si alza"], ["mobiletto", 0, "cavi", "cambio"], ["cielo_tetto", 1, "spugna", "pannello"], ["plafoniera_ant", 0, "3 minuti", "al centro"], ["plafoniera_ant", 1, "tutte e tre", "batteria"], ["plafoniera_bagagliaio", 0, "W5W", "da confermare"], ["plafoniera_bagagliaio", 1, "umidità", "guarnizione"], ["tappeto_pavimento", 0, "soglie", "fili"], ["tappeto_pavimento", 1, "dolce", "pianale"], ["vite_sedile", 0, "Dodici", "sicurezza"], ["vite_cintura", 0, "pollici", "rovina il dado"],
+			["vite_scocca_m6", 0, "Due", "dado saldato"], ["vite_scocca_m8", 0, "Sette", "fascia"], ["vite_scocca_m10", 0, "Quattro", "puntoni"],
+			["vite_spina_disco_ant", 0, "guida", "allineati"], ["vite_disco_ant", 0, "bulloni", "Poca coppia"], ["raccordo_tubo_freno_ant", 1, "chiave per raccordi", "Sbloccante"]]:
+		_premi_vista(visore, caso[0])
+		visore.get_node("%Varianti").get_child(caso[1]).pressed.emit()
+		visore.get_node("%Azione").pressed.emit()
+		verifica(caso[2] in visore.esito.text and caso[3] in visore.esito.text, "pulsanti: %s, stato %d" % [caso[0], caso[1]])
+
+
+## Ogni vista di tutta l'auto, un pulsante alla volta come fa l'utente.
+func _prova_viste(visore: Node) -> void:
+	_premi_vista(visore, "montati")
+	# Ordine reale: ogni pezzo si toglie solo dopo quelli che lo bloccano, e si rimonta al contrario.
+	verifica(is_equal_approx(visore.contenuto.a_terra, 1.0) and "Auto a terra" in visore.esito.text, "si comincia con l'auto a terra")
+	var ordine := ["dado_semiasse_allentato", "a_terra", "bulloni_tolti", "ruota_tolta", "coppiglia_tolta", "perno_tolto", "apertura", "scostamento", "viti_tolte", "tubo_sganciato", "supporto_tolto", "viti_disco_tolte", "disco_tolto",
+			"sensore_tolto", "bielletta_tolta", "bulloni_montante_tolti", "dado_duomo_tolto", "ammortizzatore_tolto", "testina_tolta", "dado_semiasse_tolto", "bullone_sfera_tolto", "montante_tolto", "bulloni_braccio_tolti", "braccio_tolto"]
+	verifica(visore.PASSI.size() == ordine.size() * 2, "ogni passo ha il suo contrario")
+	for giro in [[ordine, 1.0], [ordine.duplicate(), 0.0]]:
+		if giro[1] == 0.0:
+			giro[0].reverse()
+		for proprieta in giro[0]:
+			visore.get_node("%Azione").pressed.emit()
+			await create_timer(1.1).timeout
+			var atteso: float = 1.0 - giro[1] if proprieta == "a_terra" else giro[1]
+			verifica(is_equal_approx(visore.contenuto.get(proprieta), atteso), "sequenza: %s = %s" % [proprieta, atteso])
+	verifica("Auto a terra" in visore.esito.text and visore.contenuto.ruota.visible and visore.contenuto.corpo.visible, "sequenza: a fine giro la ruota e' di nuovo montata e a terra")
+	verifica(absf(visore.perno.position.y) < 0.001, "la camera torna all'altezza iniziale")
+	verifica(is_equal_approx(visore.distanza, 0.76 * visore.LONTANO), "la camera torna alla distanza iniziale")
+	for i in 4:
+		visore.get_node("%Azione").pressed.emit()
+		await create_timer(1.1).timeout
+	verifica("2,4 mm" in visore.esito.text and not visore.contenuto.ruota.visible, "tolta la ruota mostra la sporgenza del pistoncino")
+
+	# Viste di tutta l'auto: ogni passo porta la sua proprieta' al valore giusto e la camera torna indietro.
+	for v in ["sterzo", "impianto_freni", "comandi", "alimentazione", "scarico", "scocca", "cellula", "porte", "interni", "tergi", "carrozzeria", "aria", "plancia", "raffreddamento"]:
+		_premi_vista(visore, v)
+		verifica(not visore.lati.visible and visore.cursore.visible == (v in ["sterzo", "raffreddamento", "alimentazione", "aria"]), v + ": nessun lato da scegliere")
+		for p in visore._passi():
+			visore.get_node("%Azione").pressed.emit()
+			await create_timer(1.1).timeout
+			verifica(is_equal_approx(visore.contenuto.get(p[1]), 0.0 if p[1] == "spurgo" and p[2] == 5.0 else p[2]), "%s: %s = %s" % [v, p[1], p[2]])
+		verifica(visore.passo == 0 and visore.perno.position.length() < 0.001 and is_equal_approx(visore.distanza, visore.PEZZI[v][1]), v + ": a fine giro la camera e' tornata")
+	visore.cursore.value = 100.0
+	verifica(visore.contenuto.ventola == 1 and "prima velocità" in visore.esito.text, "cursore a 100 gradi: ventola alla prima velocita'")
+	visore.cursore.value = 110.0
+	verifica("bollire" in visore.esito.text, "cursore a 110 gradi: avviso")
+	_premi_vista(visore, "alimentazione")
+	verifica(is_equal_approx(visore.cursore.value, 20.0) and visore.cursore.max_value == 35.0, "benzina: il cursore parte da 20 litri")
+	visore.cursore.value = 4.0
+	verifica("riserva" in visore.esito.text and is_equal_approx(visore.contenuto.litri, 4.0), "cursore a 4 litri: spia della riserva")
+	visore.cursore.value = 35.0
+	verifica("primo scatto" in visore.esito.text and not "riserva" in visore.esito.text, "cursore a 35 litri: pieno")
+	_premi_vista(visore, "sterzo")
+	visore.cursore.value = 1.0
+	verifica(is_equal_approx(visore.contenuto.volante_giro, -1.0) and "76 mm" in visore.esito.text, "cursore a destra: volante a destra, 76 mm")
+
+	# Codici del ricambio: ogni lato ha i suoi.
+	for lato in [[false, "77364842"], [true, "77364841"]]:
+		visore.scegli_lato(lato[0])
+		_premi_vista(visore, "pinza_freno_ant")
+		verifica(lato[1] in visore.get_node("%Info").text and visore.lati.visible, "pinza %s: codice %s" % ["sinistra" if lato[0] else "destra", lato[1]])
+		verifica(signf(visore.contenuto.global_basis.determinant()) == (-1.0 if lato[0] else 1.0), "  modello %s" % ("specchiato" if lato[0] else "diritto"))
+	_premi_vista(visore, "disco_freno_ant")
+	verifica(not visore.lati.visible and visore.contenuto.global_basis.determinant() > 0, "il disco e' uguale sui due lati: niente scelta")
+	_premi_vista(visore, "montati")
+	verifica(visore.contenuto.global_basis.determinant() < 0 and visore.contenuto.mano == -1.0, "montati: gruppo sinistro")
+	visore.scegli_lato(false)
+
+	_premi_vista(visore, "banco")
+	verifica("PERICOLO" in visore.esito.text and "N, come" in visore.esito.text, "banco: il primo passo avverte del pericolo")
+	var banco := ["compressa", "dado_tolto", "testa_tolta", "tampone_tolto", "rilasciata", "molla_tolta"]
+	for giro in [[banco, 1.0], [banco.duplicate(), 0.0]]:
+		if giro[1] == 0.0:
+			giro[0].reverse()
+		for proprieta in giro[0]:
+			visore.get_node("%Azione").pressed.emit()
+			await create_timer(1.1).timeout
+			verifica(is_equal_approx(visore.contenuto.get(proprieta), giro[1]), "banco: %s = %s" % [proprieta, giro[1]])
+	_premi_vista(visore, "posteriore")
+	verifica("cunei" in visore.esito.text and "cavalletti" in visore.esito.text, "dietro: prima di tutto l'auto e' messa in sicurezza")
+	var dietro := ["freno_a_mano_rilasciato", "bulloni_tolti", "ruota_tolta", "viti_tamburo_tolte", "tamburo_tolto", "coperchietto_tolto", "dado_tolto", "mozzo_tolto", "molla_bassa_tolta", "fermi_tolti", "cavo_staccato", "ganasce_tolte",
+			"ganasce_separate", "cilindretto_tolto"]
+	verifica(visore.PASSI_POSTERIORE.size() == dietro.size() * 2, "dietro: ogni passo ha il suo contrario")
+	for giro in [[dietro, 1.0], [dietro.duplicate(), 0.0]]:
+		if giro[1] == 0.0:
+			giro[0].reverse()
+		for proprieta in giro[0]:
+			visore.get_node("%Azione").pressed.emit()
+			await create_timer(1.1).timeout
+			verifica(is_equal_approx(visore.contenuto.get(proprieta), giro[1]), "dietro: %s = %s" % [proprieta, giro[1]])
+	verifica(is_equal_approx(visore.distanza, 0.62 * visore.LONTANO) and absf(visore.perno.position.y) < 0.001, "dietro: la camera torna dov'era")
+	_premi_vista(visore, "sospensione_post")
+	verifica("N, come 1" in visore.esito.text, "assale: a terra mostra la spinta della molla")
+	var assale := ["a_terra", "bulloni_tolti", "ruota_tolta", "vite_alta_tolta", "bullone_basso_tolto", "ammortizzatore_tolto", "assale_abbassato", "molla_tolta", "tampone_tolto", "staffa_svitata", "assale_calato", "staffa_tolta"]
+	verifica(visore.PASSI_ASSALE.size() == assale.size() * 2, "assale: ogni passo ha il suo contrario")
+	for giro in [[assale, 1.0], [assale.duplicate(), 0.0]]:
+		if giro[1] == 0.0:
+			giro[0].reverse()
+		for proprieta in giro[0]:
+			if proprieta == "vite_alta_tolta" and giro[1] == 1.0:
+				verifica("cric sotto l'assale" in visore.esito.text, "assale: prima di svitare avverte di sostenerlo")
+			visore.get_node("%Azione").pressed.emit()
+			await create_timer(1.1).timeout
+			var atteso: float = 1.0 - giro[1] if proprieta == "a_terra" else giro[1]
+			verifica(is_equal_approx(visore.contenuto.get(proprieta), atteso), "assale: %s = %s" % [proprieta, atteso])
+	verifica(is_equal_approx(visore.distanza, 0.95 * visore.LONTANO_ASSALE), "assale: la camera torna dov'era")
+	await _prova_pannello(visore)
+	var visti := {}
+	for g in visore.GRUPPI:
+		for id in visore.GRUPPI[g]:
+			visti[id] = visti.get(id, 0) + 1
+	verifica(visti.size() == visore.PEZZI.size() and visti.values().all(func(n): return n == 1), "ogni vista sta in un solo gruppo di pulsanti")

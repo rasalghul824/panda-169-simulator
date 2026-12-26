@@ -5,7 +5,7 @@ func _esegui() -> void:
 	var v: Node = load("res://scene/visore.tscn").instantiate()
 	root.add_child(v)
 	await process_frame
-	for gruppo in ["Cellula", "Porte", "Interni", "Rivestim."]:
+	for gruppo in ["Cellula", "Porte", "Interni", "Tergi", "Rivestim."]:
 		for id in v.GRUPPI[gruppo]:
 			v.apri(id)
 			for s in v.parte.dati.varianti:

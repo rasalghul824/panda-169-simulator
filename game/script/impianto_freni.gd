@@ -33,6 +33,7 @@ const PASSI := [
 	["Svuota il serbatoio", "serbatoio_svuotato", 1.0, "Per cambiare la pompa: aspira il liquido con una siringa pulita e copri la vernice, perché la corrode."],
 	["Stacca i tubi dalla pompa", "tubi_pompa_staccati", 1.0, "Chiave per raccordi da 11, mai quella a forchetta. Tappa subito tubi e fori: nel gruppo ABS non deve entrare aria né sporco."],
 	["Togli la pompa", "pompa_tolta", 1.0, "Due dadi, poi esce in avanti col serbatoio. Non piegare i tubi rigidi."],
+	["Togli il gruppo ABS", "abs_tolto", 1.0, "Batteria staccata, spina via. Ogni raccordo va segnato PRIMA: scambiarne due vuol dire frenare la ruota sbagliata. Tappa tutti i fori, poi si sfila dalla staffa verso l'alto. Non si apre: si cambia intero."],
 	["Sgancia il pedale", "pedale_sganciato", 1.0, "In abitacolo: via lo spinotto tra pedale e asta, poi i quattro dadi della pedaliera."],
 	["Stacca il tubo", "tubo_staccato", 1.0, "Il tubo di depressione è tutt'uno con la valvola: si fa leva piano sul gommino, senza spezzare il becco di plastica. Tappa il polmone."],
 	["Togli il servofreno", "servofreno_tolto", 1.0, "Estrai il servofreno in avanti, dritto, con la sua asta."],
@@ -40,6 +41,7 @@ const PASSI := [
 	["Riattacca il tubo", "tubo_staccato", 0.0, "Gommino bagnato con acqua, valvola spinta finché è a filo. Prova a soffiare prima di montarla: deve passare in un verso solo."],
 	["Aggancia il pedale", "pedale_sganciato", 0.0, "Quattro dadi M8 a 22 Nm, dal manuale Fiat. Spinotto e fermo: senza il fermo il pedale può staccarsi."],
 	["Rimetti la pompa", "pompa_tolta", 0.0, "Se è nuova, riempila e pompa a mano sul banco finché non fa più bolle: lo spurgo sarà molto più breve."],
+	["Rimetti il gruppo ABS", "abs_tolto", 0.0, "Tubi sui segni, raccordi imboccati con le dita. Quello nuovo va abbinato all'auto con lo strumento, e lo spurgo si fa con lo strumento collegato."],
 	["Avvita i tubi", "tubi_pompa_staccati", 0.0, "Imbocca i raccordi con le dita per non rovinare il filetto, poi 16 Nm, dal manuale Fiat."],
 	["Riempi il serbatoio", "serbatoio_svuotato", 0.0, "Liquido nuovo, da una confezione appena aperta, della classe scritta sul libretto. Il livello va tenuto d'occhio per tutto lo spurgo."],
 	["Spurga dietro a destra", "spurgo", 1.0, "In due: uno preme e tiene, l'altro apre la vite, guarda le bolle e chiude PRIMA che il pedale risalga. Ordine delle ruote da confermare sul manuale."],
@@ -56,6 +58,7 @@ const SGUARDI := {
 	"serbatoio_svuotato": [Vector3(-0.46, -0.88, 0.13), 0.75, Vector2(0.9, 0.45)],
 	"tubi_pompa_staccati": [Vector3(-0.46, -0.88, 0.13), 0.75, Vector2(0.9, 0.45)],
 	"pompa_tolta": [Vector3(-0.46, -0.88, 0.13), 0.85, Vector2(0.9, 0.45)],
+	"abs_tolto": [Vector3(-0.34, -1.06, -0.15), 0.85, Vector2(2.4, 0.5)],
 	"pedale_sganciato": [Vector3(-0.42, -0.9, 0.38), 0.85, Vector2(-0.9, 0.3)],
 	"servo_aperto": [Vector3(-0.45, -0.88, 0.24), 0.58, Vector2(0.25, 0.12)],
 	"pedale_da_vicino": [Vector3(-0.45, -0.88, 0.24), 0.58, Vector2(0.25, 0.12)],
@@ -123,6 +126,10 @@ var tubi_pompa_staccati := 0.0:
 var pompa_tolta := 0.0:
 	set(v):
 		pompa_tolta = v
+		_posa()
+var abs_tolto := 0.0:
+	set(v):
+		abs_tolto = v
 		_posa()
 var pedale_sganciato := 0.0:
 	set(v):
@@ -268,6 +275,9 @@ func _posa() -> void:
 		if n.begins_with("servo "):
 			_sposta(n, via_servo)
 			_nascondi(n, servofreno_tolto)
+		elif n.begins_with("abs "):
+			_sposta(n, Vector3(-0.3, 0, 0) * abs_tolto)
+			_nascondi(n, abs_tolto)
 		elif n.begins_with("tubo "):
 			_sposta(n, Vector3(-0.16, 0, -0.03) * tubo_staccato)
 			_nascondi(n, tubo_staccato)

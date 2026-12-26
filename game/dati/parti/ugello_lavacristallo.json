@@ -1,0 +1,79 @@
+{
+  "id": "ugello_lavacristallo",
+  "nome": "Ugello del lavacristallo",
+  "gruppo": "tergi",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "plastica",
+    "densita_kg_m3": 1100
+  },
+  "quote": {
+    "larghezza": {
+      "valore": 22.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "lunghezza": {
+      "valore": 26.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "altezza": {
+      "valore": 9.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "diametro_gambo": {
+      "valore": 9.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "buono": {
+      "etichetta": "Buono",
+      "modello": "res://modelli/ugello_lavacristallo_buono.glb"
+    },
+    "otturato": {
+      "etichetta": "Otturato",
+      "modello": "res://modelli/ugello_lavacristallo_otturato.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Aziona e guarda dove arriva il getto.",
+    "azione": "Ispeziona",
+    "buono": {
+      "esito": 0,
+      "testo": "Due, sul cofano, a scatto. Il getto deve cadere in alto sul vetro: si orienta con uno spillo"
+    },
+    "otturato": {
+      "esito": 1,
+      "testo": "Calcare. Spillo sottile dal foro verso dentro, poi un colpo d'aria al contrario, col tubo staccato"
+    }
+  },
+  "mostra": [
+    [
+      "Larghezza",
+      "larghezza"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "ugelli": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752912"
+  }
+}

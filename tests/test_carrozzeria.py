@@ -130,7 +130,7 @@ def test_serratura_tiene(fermo):
     assert urti(montati(alzato=0.02, sicura=1)) == {}
 
 
-@pytest.mark.parametrize("a", (0.03, 0.06, 0.1, 0.2, 0.4, 0.7, 1.0, 1.12))
+@pytest.mark.parametrize("a", (0.03, 0.06, 0.1, 0.2, 0.4, 0.7, 1.0, 1.08))
 def test_cofano_si_apre(auto, a):
     m = montati(alzato=a, sicura=1)
     assert urti(m) == {}

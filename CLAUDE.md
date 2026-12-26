@@ -46,10 +46,11 @@ L'utente ha approvato lo stile realistico e il 25 dicembre 2026 ha chiesto di es
 - Filtro aria e riscaldamento: come sopra, con `blender/aria.py` e `game/dati/aria.json`.
 - Plancia, condotti e traversa: come sopra, con `blender/plancia.py` e `game/dati/plancia.json`. Il pezzo si chiama `rivestimento_plancia`.
 - Scocca dell'abitacolo, porte e interni: come sopra, con `blender/cellula.py`, `porte.py`, `interni.py` e i loro json; superfici comuni in `blender/superfici.py`. Pannelli di lamiera con `scatolato`.
+- Tergicristallo e lavavetri davanti: come sopra, con `blender/tergi.py` e `game/dati/tergi.json`. I bracci seguono il parabrezza: se cambia, rifarli.
 - Portellone (serratura, molle a gas, tergilunotto, fili): posizioni in `blender/portellone_comune.py`, montate da `porte.py`.
 - Schema elettrico: i nomi dei nodi valgono per tutte le tavole, mai riusarne uno per sbaglio.
 - Diagnosi: guasti e prove in `game/dati/diagnosi.json`, conti in `paziente.gd` e `tests/paziente.py` (cambiarli insieme). Ogni pezzo o circuito nuovo che si guasta va aggiunto anche li'. Dopo, cancellare `game/test/attesi_diagnosi.json` e rilanciare `tests/test_diagnosi.py`.
-- Attrezzi e modalita' Lavora: `docs/parti/attrezzi.md`. Le viti di un passo le trova da solo `Bulloneria`; un passo nuovo che vuole un attrezzo speciale va in `game/dati/lavori.json`. Ogni vite nuova ha `chiave` (o `impronta`) e `serraggi` nella scheda. Dopo, lanciare `solo_lavoro.gd`.
+- Attrezzi e modalita' Lavora: `docs/parti/attrezzi.md`. Le viti di un passo le trova da solo `Bulloneria`; un passo nuovo che vuole un attrezzo speciale va in `game/dati/lavori.json`. Ogni vite nuova ha `chiave` (o `impronta`) e `serraggi` nella scheda. Dopo, lanciare `solo_lavoro.gd`. Prove rapide per gruppo: `game/test/solo_*.gd` (`solo_schede` modelli e testi, `solo_viste` tutti i pulsanti).
 - Lezioni di Impara: `docs/IMPARA.md`. Un passo nuovo o cambiato in una vista usata da una lezione vuole il suo testo in `game/dati/scuola.json`; poi lanciare `solo_scuola.gd`.
 - Materiali realistici: `game/script/libreria_materiali.gd` sceglie texture e usura dal nome del materiale nel GLB. Mai mettere texture nuove nei GLB. Cambiata la forma di un pezzo gia' rifatto, rilanciare `strumenti/campi.py <id>`. Regole in `docs/GRAFICA.md`.
 - Importare `bpy` prima di `bmesh`.

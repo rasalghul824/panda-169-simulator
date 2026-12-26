@@ -30,6 +30,10 @@ def crea(variante="nuovo", sinistra=False):
     if sinistra:
         di_qua = lambda p: Vector((p.x, altro_lato(p.y), p.z))  # noqa: E731
         viti += [(di_qua(p), SU, "vite_scocca_m8", quote("supporto_batteria")["spessore"] + s + 2 * GIOCO) for p in PIEDE_B]
+    if not sinistra:                                 # le due viti del serbatoio lavavetri
+        from tergi import VITI_SERBATOIO
+        from scocca import DX
+        viti += [(p, DX, "vite_lavavetri", 3.0 + s + 2 * GIOCO) for p in VITI_SERBATOIO]
     for v in viti:
         fondi(corpo, dado_saldato(*v))
     meno(corpo, [filettato(*v[:3]) for v in viti])

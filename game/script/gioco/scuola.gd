@@ -9,7 +9,7 @@ const VITI := "res://dati/scuola_viti.json"
 const RICORDO := "user://scuola.cfg"
 const LARGO := 396.0
 const CORPO := 18
-const DA_QUI := {"montati.sensore_tolto": Vector2(5.1, 0.35)}  ## Viti che la camera non trova da sola: da che parte guardarle.
+const DA_QUI := {"montati.sensore_tolto": Vector2(5.1, 0.35), "tergi.pompa_tolta": Vector2(-1.35, -0.1)}  ## Viti e pezzi che la camera non trova da sola: da che parte guardarle.
 const PICCOLO := 0.3         ## Metri: un pezzo piu' grande si vede da solo, non serve segnarlo.
 
 static var _dati := {}
@@ -420,7 +420,7 @@ func _guarda(da_lontano := false) -> void:
 		var k: String = "%s %d" % [p[1], p[2]] if p[1] == "spurgo" else p[1]
 		var meta: Array = v.contenuto.SGUARDI.get(k, [v.contenuto.centro, v.PEZZI[lezione.vista][1], v.PEZZI[lezione.vista][2]])
 		if _mosso.has_volume() and not mostrato_ora:  # si va dritti sul pezzo, dalla parte che la vista ha gia' scelto
-			meta = [v.contenuto.basis.inverse() * _mosso.get_center() + v.contenuto.centro, minf(meta[1], maxf(0.6, _mosso.get_longest_axis_size() * 4.0)), meta[2]]
+			meta = [v.contenuto.basis.inverse() * _mosso.get_center() + v.contenuto.centro, minf(meta[1], maxf(0.6, _mosso.get_longest_axis_size() * 4.0)), DA_QUI.get("%s.%s" % [lezione.vista, p[1]], meta[2])]
 		v._guarda(meta)
 	elif _mosso.has_volume():
 		v.vai_a(_mosso.get_center(), clampf(_mosso.get_longest_axis_size() * 4.0, 0.55, 1.2), v.PEZZI[lezione.vista][2])
