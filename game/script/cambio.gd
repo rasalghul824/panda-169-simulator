@@ -9,11 +9,11 @@ const DX := Vector3(0, 1, 0)
 const DIETRO := Vector3(0, 0, 1)
 const CUSCINETTI := ["cuscinetto_primario", "cuscinetto_secondario", "cuscinetto_differenziale"]
 ## Materiali che si muovono rispetto al resto del pezzo.
-const MOBILI := {"reggispinta": ["anello"], "spingidisco": ["piatto", "diaframma"], "forcella_frizione": ["forcella"], "rinvio_selezione": ["leva"],
+const MOBILI := {"cursore_sincronizzatore": ["sfera"], "reggispinta": ["anello"], "spingidisco": ["piatto", "diaframma"], "forcella_frizione": ["forcella"], "rinvio_selezione": ["leva"],
 	"cuscinetto_primario": ["anello_interno", "rulli"], "cuscinetto_secondario": ["anello_interno", "rulli"], "cuscinetto_differenziale": ["anello_interno", "rulli"]}
 const CON_VOLANO := ["spingidisco", "vite_spingidisco"]
 const CON_PRIMARIO := ["albero_primario", "conduttore_quinta", "disco_frizione", "dado_quinta primario"]
-const CON_SECONDARIO := ["albero_secondario", "mozzo_", "manicotto_", "anello_sincronizzatore", "dado_quinta secondario"]
+const CON_SECONDARIO := ["rullo_sincronizzatore", "molla_sincronizzatore", "cursore_sincronizzatore", "albero_secondario", "mozzo_", "manicotto_", "anello_sincronizzatore", "dado_quinta secondario"]
 const CON_CORONA := ["corona_differenziale", "scatola_differenziale", "perno_satelliti", "vite_corona"]
 const FOLLI := {"ingranaggio_prima": "1", "ingranaggio_seconda": "2", "ingranaggio_terza": "3", "ingranaggio_quarta": "4", "ingranaggio_quinta": "5"}
 const VERSO := {"1": 1.0, "3": 1.0, "5": 1.0, "2": -1.0, "4": -1.0, "R": -1.0}  ## +1 = asta verso il motore.
@@ -32,7 +32,7 @@ const MOSSE := {
 	"spingidisco_tolto": [["vite_spingidisco", "vite", 0.0, 0.5], ["spingidisco", -DX * 170, 0.4, 1.0], ["disco_frizione", -DX * 120, 0.5, 1.0]],
 	"reggispinta_tolto": [["reggispinta", DX * 130, 0.0, 0.5], ["forcella_frizione", SU * 260, 0.4, 0.9], ["forcella_frizione forcella", DX * 140, 0.6, 1.0]],
 	"quinta_tolta": [["vite_coperchio_quinta", "vite", 0.0, 0.3], ["coperchio_quinta", -DX * 220, 0.2, 0.5], ["dado_quinta", "vite", 0.4, 0.6], ["forcella_5", -DX * 170, 0.55, 0.9], ["manicotto_sincronizzatore 5", -DX * 170, 0.55, 0.9],
-		["mozzo_5", -DX * 170, 0.55, 0.9], ["anello_sincronizzatore quinta", -DX * 160, 0.6, 0.95], ["ingranaggio_quinta", -DX * 150, 0.65, 1.0], ["conduttore_quinta", -DX * 150, 0.65, 1.0]],
+		["mozzo_5", -DX * 170, 0.55, 0.9], ["rullo_sincronizzatore 5", -DX * 170, 0.55, 0.9], ["molla_sincronizzatore 5", -DX * 170, 0.55, 0.9], ["anello_sincronizzatore quinta", -DX * 160, 0.6, 0.95], ["ingranaggio_quinta", -DX * 150, 0.65, 1.0], ["conduttore_quinta", -DX * 150, 0.65, 1.0]],
 	"comando_tolto": [["vite_staffa_cavi", "vite", 0.0, 0.3], ["staffa_cavi", SU * 230, 0.25, 0.75], ["rinvio_selezione", SU * 230, 0.25, 0.75], ["albero_comando", SU * 210, 0.5, 1.0]],
 	"campana_tolta": [["vite_cambio", "vite", 0.0, 0.4], ["campana_cambio", DX * 260, 0.3, 1.0], ["perno_retro", DX * 260, 0.3, 1.0], ["paraolio_primario", DX * 260, 0.3, 1.0], ["paraolio_semiasse 0", DX * 260, 0.3, 1.0],
 		["cuscinetto_primario 0", DX * 260, 0.3, 1.0], ["cuscinetto_secondario 0", DX * 260, 0.3, 1.0], ["cuscinetto_differenziale 0", DX * 260, 0.3, 1.0]],
@@ -44,8 +44,8 @@ const MOSSE := {
 		["cuscinetto_primario 1", -DX * 330, 0.2, 1.0], ["cuscinetto_secondario 1", -DX * 330, 0.2, 1.0], ["cuscinetto_differenziale 1", -DX * 330, 0.2, 1.0]],
 	"forcelle_tolte": [["ingranaggio_retro", SU * 130, 0.0, 0.6], ["leva_retro", SU * 160, 0.0, 0.7], ["telaio_forcelle", DIETRO * 170, 0.2, 1.0], ["forcella_12", DIETRO * 170, 0.2, 1.0], ["forcella_34", DIETRO * 170, 0.2, 1.0], ["asta_5r", DIETRO * 170, 0.2, 1.0]],
 	"primario_tolto": [["albero_primario", -DIETRO * 200, 0.0, 1.0]],
-	"marce_tolte": [["ingranaggio_quarta", -DX * 180, 0.0, 0.3], ["anello_sincronizzatore quarta", -DX * 180, 0.05, 0.35], ["manicotto_sincronizzatore 34", -DX * 190, 0.1, 0.45], ["mozzo_34", -DX * 190, 0.15, 0.5], ["anello_sincronizzatore terza", -DX * 200, 0.2, 0.55],
-		["ingranaggio_terza", -DX * 210, 0.25, 0.6], ["ingranaggio_seconda", -DX * 230, 0.35, 0.7], ["anello_sincronizzatore seconda", -DX * 240, 0.4, 0.75], ["manicotto_12", -DX * 250, 0.45, 0.8], ["mozzo_12", -DX * 250, 0.5, 0.85],
+	"marce_tolte": [["ingranaggio_quarta", -DX * 180, 0.0, 0.3], ["anello_sincronizzatore quarta", -DX * 180, 0.05, 0.35], ["manicotto_sincronizzatore 34", -DX * 190, 0.1, 0.45], ["mozzo_34", -DX * 190, 0.15, 0.5], ["rullo_sincronizzatore 34", -DX * 190, 0.12, 0.47], ["molla_sincronizzatore 34", -DX * 190, 0.14, 0.49], ["anello_sincronizzatore terza", -DX * 200, 0.2, 0.55],
+		["ingranaggio_terza", -DX * 210, 0.25, 0.6], ["ingranaggio_seconda", -DX * 230, 0.35, 0.7], ["anello_sincronizzatore seconda", -DX * 240, 0.4, 0.75], ["manicotto_12", -DX * 250, 0.45, 0.8], ["mozzo_12", -DX * 250, 0.5, 0.85], ["cursore_sincronizzatore", -DX * 250, 0.47, 0.82],
 		["anello_sincronizzatore prima", -DX * 260, 0.55, 0.9], ["ingranaggio_prima", -DX * 270, 0.65, 1.0]],
 }
 const PASSI := [
@@ -75,7 +75,7 @@ const PASSI := [
 	["Togli la frizione", "spingidisco_tolto", 1.0, "Sei viti da 10, mezzo giro ciascuna, in croce. Il disco cade: tienilo. Polvere: panno umido, mai aria compressa. Guarda la faccia del volano."],
 	["Porta il cambio al banco", "al_banco", 1.0, "Per la frizione basta così. Il resto è il cambio aperto: lavoro lungo, fotografa ogni pezzo e segna i versi."],
 	["Togli il reggispinta", "reggispinta_tolto", 1.0, "Scorre sulla guida. Si cambia sempre insieme alla frizione. La leva: tolta la spina, l'albero esce dall'alto. Se è dura, pulisci e ingrassa le boccole."],
-	["Togli la quinta", "quinta_tolta", 1.0, "Lamierino, poi i due dadi ribaditi: innesta due marce insieme per bloccare gli alberi. Togli la spina della forcella e sfila tutto."],
+	["Togli la quinta", "quinta_tolta", 1.0, "Lamierino, poi i due dadi ribaditi: innesta due marce insieme per bloccare gli alberi. Togli la spina della forcella e sfila tutto, manicotto IN FOLLE e straccio attorno: sotto ci sono tre rulli con tre molle, e saltano."],
 	["Togli il comando", "comando_tolto", 1.0, "Tre viti, poi la staffa dei cavi col suo rinvio. L'albero esce dall'alto, ma solo in folle: altrimenti il dito resta agganciato alle aste."],
 	["Togli la campana", "campana_tolta", 1.0, "Dieci viti, poi mazzuolo di gomma. Mai cacciaviti tra i piani: lì tiene solo il sigillante."],
 	["Togli il differenziale", "differenziale_tolto", 1.0, "Esce girando un poco: i denti della corona sono inclinati, come una vite."],
@@ -84,8 +84,8 @@ const PASSI := [
 	["Togli la scatola", "scatola_tolta", 1.0, "Prima le due viti del telaio delle forcelle, da davanti. Poi gli alberi escono dalla scatola tutti insieme, con le forcelle."],
 	["Togli le forcelle", "forcelle_tolte", 1.0, "Tre aste per cinque marce e la retro. La leva piatta rovescia il movimento: quinta e retro stanno sulla stessa asta."],
 	["Togli il primario", "primario_tolto", 1.0, "I pignoni sono ricavati nell'albero: un dente scheggiato vuol dire albero nuovo."],
-	["Sfila le marce", "marce_tolte", 1.0, "Quarta, terza, seconda, prima. Per ogni anello d'ottone: premilo sul cono e misura il gioco con lo spessimetro."],
-	["Rimetti le marce", "marce_tolte", 0.0, "Piste oliate, anelli bagnati d'olio. Ogni anello torna sul suo cono."],
+	["Sfila le marce", "marce_tolte", 1.0, "Quarta, terza, seconda, prima. Per ogni anello d'ottone: premilo sul cono e misura il gioco con lo spessimetro. Rulli e molle della 3-4 e i tre cursori della 1-2 in sacchetti segnati."],
+	["Rimetti le marce", "marce_tolte", 0.0, "Piste oliate, anelli bagnati d'olio. Ogni anello torna sul suo cono. Molle, poi manicotto coi segni davanti alle molle, poi rulli: ordine del manuale Fiat."],
 	["Rimetti il primario", "primario_tolto", 0.0, "I due alberi vanno accostati insieme, coi denti in presa."],
 	["Rimetti le forcelle", "forcelle_tolte", 0.0, "Ogni forcella nella sua gola. Tutto in folle."],
 	["Infila nella scatola", "scatola_tolta", 0.0, "Alberi e forcelle in un colpo solo, dritti. Due viti sul telaio, con frenafiletti."],
@@ -347,6 +347,18 @@ func alzata_sfera(corsa: float) -> float:
 	return h - r + sqrt(r * r - (bordo - x) ** 2) if x < bordo else h
 
 
+## Quanto rientra il rullo (o la pallina del cursore) col manicotto spostato: esce dalla tacca, scorre sotto i denti, in fondo si affaccia dal bordo.
+func rientro(corsa: float, k: String) -> float:
+	var r: float = moti.sincro.raggio
+	var h: float = moti.sincro.scende
+	var x := absf(corsa)
+	var meta: float = moti.sincro.meta[k]
+	var bordo := sqrt(r * r - (r - h) ** 2)
+	if x < bordo:
+		return h - r + sqrt(r * r - (bordo - x) ** 2)
+	return h if x <= meta else h - r + sqrt(r * r - minf(x - meta, r) ** 2)
+
+
 ## Altezza del dito del comando: prima si sceglie il piano, poi si innesta.
 func piano() -> float:
 	return lerpf(moti.piano_folle, moti.piani[marcia] if marcia else moti.piano_folle, minf(innesto * 5.0, 1.0))
@@ -441,6 +453,15 @@ func _dove(v: Dictionary) -> Transform3D:
 		return Motore.orario(primario) * m
 	if FOLLI.has(id):
 		return Motore.orario(primario * _rapporto(FOLLI[id]), sec[0], sec[1]) * m
+	if id in ["rullo_sincronizzatore", "molla_sincronizzatore", "cursore_sincronizzatore"]:
+		var k: String = v.nome.get_slice(" ", 1)
+		var giu := rientro(corsa_asta("5r" if k == "5" else k), k)
+		var dentro := Transform3D()
+		if id == "molla_sincronizzatore":
+			dentro.basis = Basis.from_scale(Vector3(1, 1.0 - giu / moti.sincro.molla, 1))
+		elif id == "rullo_sincronizzatore" or v.materiale == "sfera":
+			dentro.origin.y = -giu
+		return Motore.orario(secondario, sec[0], sec[1]) * m * dentro
 	if _comincia(v.nome, CON_SECONDARIO):
 		var via := 0.0
 		if id.begins_with("manicotto"):

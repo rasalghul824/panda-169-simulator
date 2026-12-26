@@ -364,6 +364,7 @@
   {"nome": "blocco_motore", "id": "blocco_motore", "p": [0.0, 0.0, 0.0]},
   {"nome": "albero_motore", "id": "albero_motore", "p": [0.0, 0.0, 0.0]},
   {"nome": "pompa_olio", "id": "pompa_olio", "p": [0.0, 0.0, 0.0]},
+  {"nome": "valvola_olio", "id": "valvola_olio", "p": [0.0, 0.0, 0.0]},
   {"nome": "pescante_olio", "id": "pescante_olio", "p": [0.0, 0.0, 0.0]},
   {"nome": "coppa_olio", "id": "coppa_olio", "p": [0.0, 0.0, 0.0]},
   {"nome": "flangia_paraolio", "id": "flangia_paraolio", "p": [0.0, 0.0, 0.0]},

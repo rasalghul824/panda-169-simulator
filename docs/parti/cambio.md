@@ -148,9 +148,19 @@ Solidi chiusi, quote, denti contati sulle sezioni, rapporti alle ruote, **nessun
 - Olio: 1,65 litri per il C514 in generale. Controllare libretto e livello.
 - Un inserzionista vende un C514 "solo per frizione idraulica": sulla 1.2 60 CV i cataloghi danno il cavo (995/625 mm). Guardare l'auto.
 
+## Pre-sincronizzatori
+
+![Rulli e molle](../img/cambio_rulli.png)
+
+Dal manuale Fiat (2110B20, disegni 2046569-2046592): **non sono chiavette**. Terza-quarta e quinta hanno tre **rulli** spinti da tre **molle** nelle tacche del manicotto; prima-seconda ha tre **cursori** con la pallina dentro. Il manicotto va tenuto in folle quando si sfila, altrimenti saltano via; al rimontaggio i segni del manicotto stanno davanti alle molle.
+
+`rullo_sincronizzatore` (6), `molla_sincronizzatore` (6), `cursore_sincronizzatore` (3). Innestando, il rullo esce dalla tacca e rientra di 2 mm: stessi conti in `tests/cambio.py` e `cambio.gd` (`rientro`). Misure stimate.
+
+**Differenza dal vero**: nei disegni Fiat il mozzo di terza e quarta sta sul **primario**; qui sta sul secondario. Rifarlo cambia mezzo cambio: segnalato alla chat 4.
+
 ## Non modellati
 
-Pedale, leva e cavi stanno in `comandi.md`. Mancano: blocco tra le aste, chiavette dei sincronizzatori, interruttore della retro, sfiato, fissaggi dell'avviamento, olio.
+Pedale, leva e cavi stanno in `comandi.md`. L'interruttore della retro (I20) sta nella vista "Elettrico". Mancano: blocco tra le aste, linguette degli anelli, flangia che tiene i rulli della quinta, sfiato, fissaggi dell'avviamento, olio.
 
 ## Fonti
 

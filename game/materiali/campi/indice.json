@@ -13943,5 +13943,155 @@
   ],
   "passo_mm": 1.48,
   "raggio_mm": 1.48
+ },
+ "rullo_sincronizzatore_consumato": {
+  "file": "rullo_sincronizzatore_consumato",
+  "min_mm": [
+   -3.47,
+   -3.07,
+   -3.07
+  ],
+  "lati_mm": [
+   7.0,
+   5.6,
+   7.0
+  ],
+  "passo_mm": 0.35,
+  "raggio_mm": 0.35
+ },
+ "rullo_sincronizzatore_nuovo": {
+  "file": "rullo_sincronizzatore_nuovo",
+  "min_mm": [
+   -3.47,
+   -3.07,
+   -3.07
+  ],
+  "lati_mm": [
+   7.0,
+   6.3,
+   7.0
+  ],
+  "passo_mm": 0.35,
+  "raggio_mm": 0.35
+ },
+ "molla_sincronizzatore_nuova": {
+  "file": "molla_sincronizzatore_nuova",
+  "min_mm": [
+   -2.6652,
+   -0.7188,
+   -2.6672
+  ],
+  "lati_mm": [
+   5.6,
+   6.3,
+   7.0
+  ],
+  "passo_mm": 0.35,
+  "raggio_mm": 0.35
+ },
+ "molla_sincronizzatore_rotta": {
+  "file": "molla_sincronizzatore_rotta",
+  "min_mm": [
+   -2.6595,
+   -0.7188,
+   -2.6629
+  ],
+  "lati_mm": [
+   5.6,
+   4.55,
+   5.6
+  ],
+  "passo_mm": 0.35,
+  "raggio_mm": 0.35
+ },
+ "cursore_sincronizzatore_consumato": {
+  "file": "cursore_sincronizzatore_consumato",
+  "min_mm": [
+   -4.17,
+   19.83,
+   -11.07
+  ],
+  "lati_mm": [
+   8.4,
+   8.75,
+   25.2
+  ],
+  "passo_mm": 0.35,
+  "raggio_mm": 0.35
+ },
+ "cursore_sincronizzatore_nuovo": {
+  "file": "cursore_sincronizzatore_nuovo",
+  "min_mm": [
+   -4.17,
+   19.83,
+   -11.07
+  ],
+  "lati_mm": [
+   8.4,
+   9.45,
+   25.2
+  ],
+  "passo_mm": 0.35,
+  "raggio_mm": 0.35
+ },
+ "valvola_olio_bloccata": {
+  "file": "valvola_olio_bloccata",
+  "min_mm": [
+   29.258,
+   168.058,
+   -100.342
+  ],
+  "lati_mm": [
+   21.96,
+   21.96,
+   49.41
+  ],
+  "passo_mm": 0.61,
+  "raggio_mm": 0.61
+ },
+ "valvola_olio_buona": {
+  "file": "valvola_olio_buona",
+  "min_mm": [
+   29.258,
+   168.058,
+   -100.342
+  ],
+  "lati_mm": [
+   21.96,
+   21.96,
+   54.9
+  ],
+  "passo_mm": 0.61,
+  "raggio_mm": 0.61
+ },
+ "fascetta_tubi_freno_buona": {
+  "file": "fascetta_tubi_freno_buona",
+  "min_mm": [
+   -46.534,
+   -19.034,
+   -8.034
+  ],
+  "lati_mm": [
+   53.11,
+   38.07,
+   16.92
+  ],
+  "passo_mm": 0.47,
+  "raggio_mm": 0.47
+ },
+ "fascetta_tubi_freno_rotta": {
+  "file": "fascetta_tubi_freno_rotta",
+  "min_mm": [
+   -46.534,
+   -19.034,
+   -8.034
+  ],
+  "lati_mm": [
+   53.11,
+   38.07,
+   16.92
+  ],
+  "passo_mm": 0.47,
+  "raggio_mm": 0.47
  }
 }

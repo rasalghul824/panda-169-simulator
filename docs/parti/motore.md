@@ -150,7 +150,7 @@ Solidi chiusi, quote, cilindrata e compressione, **nessun contatto tra i 213 pez
 
 ## Non modellati
 
-Valvola di sovrapressione della pompa e by-pass del filtro, cablaggi, dime di fasatura, supporto sul cambio, fissaggi di bobina, avviamento e termostato, chiavetta dell'ingranaggio.
+La valvola di pressione dell'olio c'e' (`valvola_olio`: tappo, molla, pistoncino nel corpo della pompa), ma posto e misure sono ipotesi: il manuale Fiat da' solo le pressioni. Mancano: by-pass del filtro, cablaggi, dime di fasatura, supporto sul cambio, fissaggi di bobina, avviamento e termostato, chiavetta dell'ingranaggio.
 
 ## Fonti
 

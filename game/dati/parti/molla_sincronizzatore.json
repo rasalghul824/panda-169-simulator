@@ -1,0 +1,81 @@
+{
+  "id": "molla_sincronizzatore",
+  "nome": "Molla del sincronizzatore",
+  "gruppo": "cambio",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 6,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "acciaio",
+    "densita_kg_m3": 7850
+  },
+  "quote": {
+    "lunghezza": {
+      "valore": 4.6,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Montata, in folle. Da misurare."
+    },
+    "diametro_esterno": {
+      "valore": 3.8,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "diametro_filo": {
+      "valore": 0.5,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "spire": {
+      "valore": 4,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "nuova": {
+      "etichetta": "Buona",
+      "modello": "res://modelli/molla_sincronizzatore_nuova.glb"
+    },
+    "rotta": {
+      "etichetta": "Rotta",
+      "modello": "res://modelli/molla_sincronizzatore_rotta.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Mettile in fila sul banco: devono essere lunghe uguali.",
+    "azione": "Ispeziona",
+    "nuova": {
+      "esito": 0,
+      "testo": "Una sotto ogni rullo, dentro il mozzo. Sfilando il manicotto saltano via: metti uno straccio attorno prima di tirare"
+    },
+    "rotta": {
+      "esito": 2,
+      "testo": "Spezzata: quel rullo non spinge più. Cerca il pezzo mancante prima di chiudere, gira tra i denti"
+    }
+  },
+  "mostra": [
+    [
+      "Lunghezza",
+      "lunghezza"
+    ],
+    [
+      "Diametro",
+      "diametro_esterno"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "capo contro il tappo, spire verso -Y",
+    "asse_godot": "+Y"
+  },
+  "fonti": {
+    "smontaggio": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753392"
+  }
+}

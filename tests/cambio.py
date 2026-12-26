@@ -20,9 +20,9 @@ Q = {i: {k: v["valore"] for k, v in d["quote"].items()} for i, d in S.items()}
 R, T = trimesh.transformations.rotation_matrix, trimesh.transformations.translation_matrix
 SEC, DIFF, RINVIO = MOTI["secondario"], MOTI["differenziale"], MOTI["rinvio"]
 CUSCINETTI = ("cuscinetto_primario", "cuscinetto_secondario", "cuscinetto_differenziale")
-MOBILI = {"rinvio_selezione": ("leva",), "reggispinta": ("anello",), "spingidisco": ("piatto", "diaframma"), **{c: ("anello_interno", "rulli") for c in CUSCINETTI}}
+MOBILI = {"cursore_sincronizzatore": ("sfera",), "rinvio_selezione": ("leva",), "reggispinta": ("anello",), "spingidisco": ("piatto", "diaframma"), **{c: ("anello_interno", "rulli") for c in CUSCINETTI}}
 CON_PRIMARIO = ("albero_primario", "conduttore_quinta", "disco_frizione", "dado_quinta primario")
-CON_SECONDARIO = ("albero_secondario", "mozzo_", "manicotto_", "anello_sincronizzatore", "dado_quinta secondario")
+CON_SECONDARIO = ("rullo_sincronizzatore", "molla_sincronizzatore", "cursore_sincronizzatore", "albero_secondario", "mozzo_", "manicotto_", "anello_sincronizzatore", "dado_quinta secondario")
 CON_CORONA = ("corona_differenziale", "scatola_differenziale", "perno_satelliti", "vite_corona")
 CON_VOLANO = ("spingidisco", "vite_spingidisco")
 FOLLI = {"prima": "1", "seconda": "2", "terza": "3", "quarta": "4", "quinta": "5"}
@@ -70,6 +70,16 @@ def alzata_sfera(corsa):
     return h - r + np.sqrt(r * r - (bordo - x) ** 2) if x < bordo else h
 
 
+def rientro(corsa, k):
+    """Quanto rientra il rullo (o la pallina) col manicotto spostato di `corsa`: esce dalla tacca, scorre sotto i denti, e in fondo si affaccia dal bordo."""
+    s = MOTI["sincro"]
+    r, h, x, meta = s["raggio"], s["scende"], abs(corsa), s["meta"][k]
+    bordo = np.sqrt(r * r - (r - h) ** 2)
+    if x < bordo:
+        return h - r + np.sqrt(r * r - (bordo - x) ** 2)
+    return h if x <= meta else h - r + np.sqrt(r * r - min(x - meta, r) ** 2)
+
+
 class Stato:
     def __init__(self, marcia="", innesto=1.0, primario=0.0, sec=0.0, pedale=0.0, volano=None, ruote=None):
         self.marcia, self.innesto, self.primario, self.pedale = marcia, innesto if marcia else 0.0, primario, pedale
@@ -115,6 +125,15 @@ def dove(nome, st, materiale=None):
     if nome.startswith("manicotto_"):
         k = {"manicotto_12": "12", "manicotto_sincronizzatore 34": "34", "manicotto_sincronizzatore 5": "5r"}[nome]
         return T([0, st.asta[k], 0]) @ orario(st.sec, *SEC) @ m
+    if nome.startswith(("rullo_sincronizzatore", "molla_sincronizzatore", "cursore_sincronizzatore")):
+        k = nome.split()[1]
+        giu = rientro(st.asta["5r" if k == "5" else k], k)
+        dentro = np.eye(4)
+        if i == "molla_sincronizzatore":
+            dentro[1, 1] = 1 - giu / MOTI["sincro"]["molla"]
+        elif i == "rullo_sincronizzatore" or materiale == "sfera":
+            dentro[1, 3] = -giu
+        return orario(st.sec, *SEC) @ m @ dentro
     if comincia(CON_SECONDARIO):
         return orario(st.sec, *SEC) @ m
     if nome.startswith(("forcella_", "asta_")):

@@ -1,0 +1,69 @@
+{
+  "id": "rullo_sincronizzatore",
+  "nome": "Rullo del sincronizzatore",
+  "gruppo": "cambio",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 6,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "acciaio",
+    "densita_kg_m3": 7850
+  },
+  "quote": {
+    "diametro": {
+      "valore": 4.6,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "lunghezza": {
+      "valore": 5.4,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "nuovo": {
+      "etichetta": "Buono",
+      "modello": "res://modelli/rullo_sincronizzatore_nuovo.glb"
+    },
+    "consumato": {
+      "etichetta": "Consumato",
+      "modello": "res://modelli/rullo_sincronizzatore_consumato.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Fallo rotolare sul banco: deve essere tondo e lucido.",
+    "azione": "Ispeziona",
+    "nuovo": {
+      "esito": 0,
+      "testo": "Tre per la terza e quarta, tre per la quinta. La molla lo spinge nella tacca del manicotto: in folle lo tiene fermo, innestando preme per primo l'anello d'ottone"
+    },
+    "consumato": {
+      "esito": 2,
+      "testo": "Appiattito: scivola fuori dalla tacca senza spingere l'anello, e la marcia gratta. Si cambiano tutti e tre con le molle"
+    }
+  },
+  "mostra": [
+    [
+      "Diametro",
+      "diametro"
+    ],
+    [
+      "Lunghezza",
+      "lunghezza"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "capo contro il tappo, spire verso -Y",
+    "asse_godot": "+Y"
+  },
+  "fonti": {
+    "smontaggio": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753392"
+  }
+}

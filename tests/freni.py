@@ -5,7 +5,7 @@ from misure import scheda, solidi
 from sterzo import MEZZO, P, R, T, base, specchia, unit
 
 CENTRALI = ["pedale_freno", "servofreno", "pompa_freni", "serbatoio_freni", "centralina_abs", "tubi_freno", "tubo_depressione", "leva_freno_mano"]
-IDS = CENTRALI + ["cavo_freno_mano", "tubo_freno_post", "tubo_assale_post", "bottiglia_spurgo", "dado_servofreno", "dado_pompa_freni"]
+IDS = CENTRALI + ["cavo_freno_mano", "tubo_freno_post", "tubo_assale_post", "bottiglia_spurgo", "dado_servofreno", "dado_pompa_freni", "fascetta_tubi_freno"]
 S = {i: scheda(i) for i in IDS}
 QI = {i: {k: v["valore"] for k, v in d["quote"].items()} for i, d in S.items()}
 SERVO, ABS = P["servofreno"], P["abs"]
@@ -49,10 +49,17 @@ def dadi():
     return out | {f"dado pompa {k}": p.copy().apply_transform(T(POMPA + [0, d * j, -10.05]) @ base((0, 0, 1), (0, 1, 0))) for k, d in enumerate((-1, 1))}
 
 
+FASCETTE = [(25.0, -1092.0, z) for z in (470.0, 760.0, 1050.0, 1340.0)]        # come blender/freni.py
+
+
+def fascette(n=0):
+    return {f"fascetta {k}": m.copy().apply_translation(p) for k, p in enumerate(FASCETTE) for m in pezzi("fascetta_tubi_freno", n).values()}
+
+
 def davanti(n=0):
     """Pedale, servofreno, pompa, serbatoio, ABS, tubi e dadi."""
     out = {f"{i.split('_')[0]} {k}": m for i in CENTRALI[:-1] for k, m in pezzi(i, n).items()}
-    return out | dadi()
+    return out | dadi() | fascette(n)
 
 
 def freno_a_mano():

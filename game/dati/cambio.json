@@ -79,6 +79,16 @@
   16,
   11
  ],
+ "sincro": {
+  "raggio": 2.3,
+  "scende": 2.03,
+  "molla": 4.65,
+  "meta": {
+   "12": 12.0,
+   "34": 7.0,
+   "5": 7.0
+  }
+ },
  "scatto": {
   "sfera": 3.0,
   "gola": 1.2,
@@ -134,6 +144,21 @@
   {"nome": "forcella_frizione", "id": "forcella_frizione", "p": [0.0, 0.0, 0.0]},
   {"nome": "manicotto_sincronizzatore 34", "id": "manicotto_sincronizzatore", "p": [14.9534, -410.0, 73.4942]},
   {"nome": "manicotto_sincronizzatore 5", "id": "manicotto_sincronizzatore", "p": [14.9534, -501.0, 73.4942]},
+  {"nome": "cursore_sincronizzatore 12 0", "id": "cursore_sincronizzatore", "p": [14.9534, -334.0, 73.4942], "base": [[-0.34202, 0.0, -0.939693], [-0.939693, 0.0, 0.34202], [0.0, 1.0, 0.0]]},
+  {"nome": "cursore_sincronizzatore 12 1", "id": "cursore_sincronizzatore", "p": [14.9534, -334.0, 73.4942], "base": [[-0.642788, 0.0, 0.766044], [0.766044, 0.0, 0.642788], [0.0, 1.0, -0.0]]},
+  {"nome": "cursore_sincronizzatore 12 2", "id": "cursore_sincronizzatore", "p": [14.9534, -334.0, 73.4942], "base": [[0.984808, -0.0, 0.173648], [0.173648, 0.0, -0.984808], [0.0, 1.0, 0.0]]},
+  {"nome": "rullo_sincronizzatore 34 0", "id": "rullo_sincronizzatore", "p": [-9.4786, -410.0, 82.3867], "base": [[-0.34202, 0.0, -0.939693], [-0.939693, 0.0, 0.34202], [0.0, 1.0, 0.0]]},
+  {"nome": "molla_sincronizzatore 34 0", "id": "molla_sincronizzatore", "p": [-2.9477, -410.0, 80.0097], "base": [[-0.34202, 0.0, -0.939693], [-0.939693, 0.0, 0.34202], [0.0, 1.0, 0.0]]},
+  {"nome": "rullo_sincronizzatore 34 1", "id": "rullo_sincronizzatore", "p": [34.8706, -410.0, 90.2067], "base": [[-0.642788, 0.0, 0.766044], [0.766044, 0.0, 0.642788], [0.0, 1.0, -0.0]]},
+  {"nome": "molla_sincronizzatore 34 1", "id": "molla_sincronizzatore", "p": [29.5466, -410.0, 85.7393], "base": [[-0.642788, 0.0, 0.766044], [0.766044, 0.0, 0.642788], [0.0, 1.0, -0.0]]},
+  {"nome": "rullo_sincronizzatore 34 2", "id": "rullo_sincronizzatore", "p": [19.4683, -410.0, 47.8892], "base": [[0.984808, -0.0, 0.173648], [0.173648, 0.0, -0.984808], [0.0, 1.0, 0.0]]},
+  {"nome": "molla_sincronizzatore 34 2", "id": "molla_sincronizzatore", "p": [18.2614, -410.0, 54.7336], "base": [[0.984808, -0.0, 0.173648], [0.173648, 0.0, -0.984808], [0.0, 1.0, 0.0]]},
+  {"nome": "rullo_sincronizzatore 5 0", "id": "rullo_sincronizzatore", "p": [-9.4786, -501.0, 82.3867], "base": [[-0.34202, 0.0, -0.939693], [-0.939693, 0.0, 0.34202], [0.0, 1.0, 0.0]]},
+  {"nome": "molla_sincronizzatore 5 0", "id": "molla_sincronizzatore", "p": [-2.9477, -501.0, 80.0097], "base": [[-0.34202, 0.0, -0.939693], [-0.939693, 0.0, 0.34202], [0.0, 1.0, 0.0]]},
+  {"nome": "rullo_sincronizzatore 5 1", "id": "rullo_sincronizzatore", "p": [34.8706, -501.0, 90.2067], "base": [[-0.642788, 0.0, 0.766044], [0.766044, 0.0, 0.642788], [0.0, 1.0, -0.0]]},
+  {"nome": "molla_sincronizzatore 5 1", "id": "molla_sincronizzatore", "p": [29.5466, -501.0, 85.7393], "base": [[-0.642788, 0.0, 0.766044], [0.766044, 0.0, 0.642788], [0.0, 1.0, -0.0]]},
+  {"nome": "rullo_sincronizzatore 5 2", "id": "rullo_sincronizzatore", "p": [19.4683, -501.0, 47.8892], "base": [[0.984808, -0.0, 0.173648], [0.173648, 0.0, -0.984808], [0.0, 1.0, 0.0]]},
+  {"nome": "molla_sincronizzatore 5 2", "id": "molla_sincronizzatore", "p": [18.2614, -501.0, 54.7336], "base": [[0.984808, -0.0, 0.173648], [0.173648, 0.0, -0.984808], [0.0, 1.0, 0.0]]},
   {"nome": "anello_sincronizzatore prima", "id": "anello_sincronizzatore", "p": [14.9534, -313.0, 73.4942], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
   {"nome": "anello_sincronizzatore seconda", "id": "anello_sincronizzatore", "p": [14.9534, -355.0, 73.4942], "base": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]},
   {"nome": "anello_sincronizzatore terza", "id": "anello_sincronizzatore", "p": [14.9534, -393.0, 73.4942], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},

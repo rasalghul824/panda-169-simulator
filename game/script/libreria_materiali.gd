@@ -338,6 +338,7 @@ const PEZZI := {
 	"centralina_abs": {
 		"alluminio": ["alluminio", {}, V_VANO], "motore": ["vernice", SATINATA, V_VANO],
 		"centralina": ["plastica", {}, V_VANO_PLASTICA], "staffa": ["zincato", {}, V_VANO]},
+	"fascetta_tubi_freno": {"plastica": PLASTICA_FUORI},
 	"tubi_freno": {
 		"mandata_a": TUBO_RIGIDO, "mandata_b": TUBO_RIGIDO, "ant_sx": TUBO_RIGIDO, "ant_dx": TUBO_RIGIDO, "post_sx": TUBO_RIGIDO, "post_dx": TUBO_RIGIDO,
 		"raccordi": ["zincato", {}, V_ZINCO], "raccordi_pompa": ["zincato", {}, V_VANO]},
@@ -711,6 +712,7 @@ const PEZZI := {
 		"rotore_interno": ["lavorato", {"tinta": Color(0.76, 0.76, 0.78)}, V_OLIO], "rotore_esterno": ["lavorato", {"tinta": Color(0.76, 0.76, 0.78)}, V_OLIO],
 		"paraolio": ["gomma", {}, {"olio": 0.6}]},
 	"vite_pompa_olio": VITE_OLIO,
+	"valvola_olio": {"tappo": ["zincato", {}, V_VITE_MOTORE], "pistoncino": ["acciaio", {}, V_OLIO], "molla": ["acciaio", {}, V_OLIO]},
 	"pescante_olio": {"acciaio": ["zincato", {}, V_OLIO], "retina": ["acciaio", {}, V_OLIO, {"intasato": {"carbone": 0.75}}]},
 	"coppa_olio": {"lamiera": ["vernice", SATINATA, {"macchia_mm": 105.0, "ruvido_min": 0.32, "ruvido_max": 0.80, "ruggine": 0.34, "ruggine_angoli": 0.20, "ruggine_spigoli": 0.30, "ruggine_viva": 0.35, "polvere": 0.62, "sporco_angoli": 0.75, "grasso": 0.42}]},
 	"vite_coppa": VITE_MOTORE,
@@ -843,6 +845,9 @@ const PEZZI := {
 	"mozzo_12": DENTI,
 	"mozzo_34": DENTI,
 	"mozzo_5": DENTI,
+	"rullo_sincronizzatore": DENTI,
+	"molla_sincronizzatore": DENTI,
+	"cursore_sincronizzatore": {"corpo": ["cementato", {}, V_CAMBIO], "sfera": ["cementato", {}, V_CAMBIO]},
 	"anello_sincronizzatore": {"ottone": ["ottone", {}, {"tinta": Color(0.74, 0.62, 0.40), "olio": 0.6}, {"consumato": {"ruvido_min": 0.10, "ruvido_max": 0.32}}]},
 	"cuscinetto_primario": CUSCINETTO,
 	"cuscinetto_secondario": CUSCINETTO,

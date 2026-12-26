@@ -1,0 +1,78 @@
+{
+  "id": "fascetta_tubi_freno",
+  "nome": "Fascetta dei tubi freno",
+  "gruppo": "impianto_freni",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 4,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "plastica",
+    "densita_kg_m3": 1300
+  },
+  "quote": {
+    "larghezza": {
+      "valore": 36.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "spessore": {
+      "valore": 14.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "diametro_tubo": {
+      "valore": 4.75,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Come i tubi rigidi."
+    }
+  },
+  "varianti": {
+    "buona": {
+      "etichetta": "Buona",
+      "modello": "res://modelli/fascetta_tubi_freno_buona.glb"
+    },
+    "rotta": {
+      "etichetta": "Rotta",
+      "modello": "res://modelli/fascetta_tubi_freno_rotta.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Da sotto, muovi i tubi con un dito vicino a ogni fascetta.",
+    "azione": "Ispeziona",
+    "buona": {
+      "esito": 0,
+      "testo": "Tiene i due tubi che vanno dietro staccati tra loro e dalla lamiera. Il manuale la fa aprire prima di sfilare un tubo"
+    },
+    "rotta": {
+      "esito": 1,
+      "testo": "Spezzata: i tubi battono sul pianale. Prima fanno rumore, poi la vernice se ne va e comincia la ruggine. Costa pochi centesimi, il tubo no"
+    }
+  },
+  "mostra": [
+    [
+      "Larghezza",
+      "larghezza"
+    ],
+    [
+      "Tubo",
+      "diametro_tubo"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "smontaggio": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752748",
+    "dietro": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752751"
+  }
+}

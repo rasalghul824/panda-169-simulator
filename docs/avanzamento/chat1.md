@@ -7,7 +7,7 @@
 | 3. Guarnizioni delle porte, cilindretti, tiranti | Fatto: 4 schede, 3 guasti, vestiti. `docs/parti/porte.md` |
 | 4. Tamponi del portellone, ugello e tubo del lavalunotto | Fatto: 3 schede, 3 guasti, vestiti. `docs/parti/portellone.md` |
 | 5. Ruota di scorta | Fatto: 4 schede, 2 guasti, vestiti. Sta nel bagagliaio, dove prevista. `docs/parti/ruota_scorta.md` |
-| 6. Chiavette, interruttore della retro, valvola dell'olio, fascette dei tubi freno | Da fare |
+| 6. Chiavette, interruttore della retro, valvola dell'olio, fascette dei tubi freno | Fatto: 5 schede, 4 guasti, vestiti. Le chiavette sono rulli, molle e cursori (manuale Fiat); l'interruttore I20 c'era gia', col circuito. `docs/parti/cambio.md` |
 | 7. Airbag | Da fare |
 | 8. Radio e altoparlanti | Aspetta "PLANCIA PRONTA" della chat 4 |
 
@@ -17,6 +17,9 @@
 - **Manca ancora il serbatoio del lavavetri**: il manuale (5050A10) lo mette nel passaruota davanti a destra, due viti. Oggi la pompa N22 e' appesa da sola.
 
 ## Per la chat 4
+
+- **`test_impianto_freni.py::test_col_resto_davanti` non passa su main**: l'asta dell'albero dello sterzo attraversa il servofreno (1690 mm3), dopo lo spostamento del volante. Non l'ho toccato.
+- **Terza e quarta**: nei disegni Fiat 2046586-2046589 il loro mozzo sta sul primario, da noi sul secondario.
 
 - **La presa segue il mobiletto da sola**: le misure del mobiletto stanno ora in `blender/mobiletto_comune.py`. Spostandolo basta cambiarle li', poi rilanciare `elettrico.py`, `interni.py`, `mobiletto`, `mostrina_tunnel`, `presa_accendisigari`, `accendisigari` e `percorsi_elettrici.py cablaggio_porte`.
 - Sul `mobiletto` ho aggiunto solo un passaggio per il filo. Il disegno Fiat 7040L20 mostra un rivestimento del tunnel piu' lungo (freno a mano in mezzo, portabicchieri dietro, tre dadi): se lo rifate, la mostrina sta subito davanti al freno a mano.

@@ -62,6 +62,37 @@ R_INNESTO, R_INNESTO_FONDO, N_INNESTO = 27.9, 26.2, int(quote("ingranaggio_prima
 # Anelli sincronizzatori: (faccia dell'ingranaggio, verso del mozzo lungo s).
 ANELLI = {"prima": (313.0, 1), "seconda": (355.0, -1), "terza": (393.0, 1), "quarta": (427.0, -1), "quinta": (484.0, 1)}
 
+# Pre-sincronizzatori (manuale Fiat 2110B20): molla e rullo in tre tasche dei mozzi 3-4 e 5, tre cursori con pallina nel mozzo 1-2.
+QRU, QMO, QCU = quote("rullo_sincronizzatore"), quote("molla_sincronizzatore"), quote("cursore_sincronizzatore")
+R_RULLO = QRU["diametro"] / 2
+R_PRESSORE, FONDO_TASCA = 26.0, R_INNESTO_FONDO - 0.2 - R_RULLO * 2 - QMO["lunghezza"] + 2.25      # raggio del centro del rullo in folle, fondo della tasca
+TACCA_M = R_RULLO + 0.1
+SCENDE = R_PRESSORE + R_RULLO - R_INNESTO_FONDO - 0.07       # quanto rientra quando il manicotto gli scorre sopra
+ANGOLI = [math.radians(20.0 + 120.0 * k) for k in range(3)]
+META_MANICOTTO = {"12": (MOZZI["12"][1] - MOZZI["12"][0]) / 2 + 1.0, "34": quote("manicotto_sincronizzatore")["larghezza"] / 2, "5": quote("manicotto_sincronizzatore")["larghezza"] / 2}
+
+
+def raggio(a):
+    return P(math.cos(a), 0, math.sin(a))
+
+
+def _pezzo_radiale(centro, a, r0, r1, tang, s0, s1):
+    """Parallelepipedo lungo il raggio: tang = mezza larghezza di traverso, s0-s1 lungo l'albero."""
+    from auto import piastra
+    v = raggio(a)
+    t = DX.cross(v)
+    return piastra([(r0, -tang), (r1, -tang), (r1, tang), (r0, tang)], P(centro[0], -s1, centro[1]), v, t, s1 - s0, 0) if v.cross(t).y > 0 else piastra([(r0, -tang), (r1, -tang), (r1, tang), (r0, tang)], P(centro[0], -s0, centro[1]), v, t, s1 - s0, 0)
+
+
+def tacche(asse, s):
+    """Utensili: le tre tacche dentro il manicotto, in mezzo."""
+    fuori = []
+    for a in ANGOLI:
+        t, c = DX.cross(raggio(a)), P(asse[0], -s, asse[1]) + raggio(a) * R_PRESSORE
+        fuori.append(cil(c, t, -3.4, 3.4, TACCA_M, 40, 0))
+    return fuori
+
+
 # --- Forcelle e comando -----------------------------------------------------------------------------------------------
 Z_ASTE = 146.0
 ASTE = {"12": 6.0, "34": 22.0, "5r": 38.0}   # altezza (su) di ogni asta
@@ -293,15 +324,23 @@ def mozzo_sincro(id_, chiave, n, re, ri):
         if chiave == "5" and a > s1:
             continue
         sottrai(o, G(SECONDARIO, [(23.0, da), (25.0, da), (25.0, a), (23.0, a)]))
+    m = (s0 + s1) / 2
+    for a in ANGOLI:
+        if chiave == "12":
+            sottrai(o, _pezzo_radiale(SECONDARIO, a, 20.5, 32.0, QCU["larghezza"] / 2 + 0.1, s0 - 4, s1 + 4))
+        else:
+            sottrai(o, _pezzo_radiale(SECONDARIO, a, FONDO_TASCA, 32.0, QRU["lunghezza"] / 2 + 0.15, m - R_RULLO - 0.15, m + R_RULLO + 0.15))
     scanala(o, n, re, ri, SECONDARIO, s0 - 3, s1 + 3)
     return pezzo(id_, [(o, "acciaio", TEMPRATO)])
 
 
-def manicotto(asse, s0, s1, r, gola):
+def manicotto(asse, s0, s1, r, gola, tacca=None):
     """Manicotto scorrevole con la gola della forcella."""
     o = C(asse, s0, s1, r, 96, 0.8)
     sottrai(o, G(asse, [(r - 4.5, gola - 3), (r + 6, gola - 3), (r + 6, gola + 3), (r - 4.5, gola + 3)]))
     sottrai(o, elicoidale(millerighe(N_INNESTO, R_INNESTO, R_INNESTO_FONDO, asse, 0.12), s0 - 3, s1 + 3))
+    for u in tacche(asse, gola if tacca is None else tacca):
+        sottrai(o, u)
     return o
 
 
@@ -476,6 +515,16 @@ def sedi():
         metti(id_, id_)
     for k, s in (("34", 410.0), ("5", 501.0)):
         metti(f"manicotto_sincronizzatore {k}", "manicotto_sincronizzatore", P(SECONDARIO[0], -s, SECONDARIO[1]))
+    for k in ("12", "34", "5"):
+        s = (MOZZI[k][0] + MOZZI[k][1]) / 2
+        for j, a in enumerate(ANGOLI):
+            c, v = P(SECONDARIO[0], -s, SECONDARIO[1]), raggio(a)
+            base = verso_y(v, DX)
+            if k == "12":
+                out.append((f"cursore_sincronizzatore {k} {j}", "cursore_sincronizzatore", c, base))
+                continue
+            out.append((f"rullo_sincronizzatore {k} {j}", "rullo_sincronizzatore", c + v * R_PRESSORE, base))
+            out.append((f"molla_sincronizzatore {k} {j}", "molla_sincronizzatore", c + v * FONDO_TASCA, base))
     for n, (s, v) in ANELLI.items():
         metti(f"anello_sincronizzatore {n}", "anello_sincronizzatore", P(SECONDARIO[0], -s, SECONDARIO[1]), SX if v > 0 else DX)
     for k, asse in (("primario", PRIMARIO), ("secondario", SECONDARIO), ("differenziale", DIFF)):
@@ -528,6 +577,7 @@ def moti():
             "piano_folle": ASTE["34"], "comando": list(COMANDO), "raggio_dito": R_DITO, "fulcro": list(FULCRO), "braccio_asta": QL["braccio_asta"],
             "rinvio_selezione": {"perno": list(PERNO_RINVIO), "braccio": QR["braccio_forca"]},
             "bevel": [int(quote("planetario")["denti"]), int(quote("satellite")["denti"])],
+            "sincro": {"raggio": R_RULLO, "scende": round(SCENDE, 4), "molla": round(R_PRESSORE - R_RULLO - FONDO_TASCA, 4), "meta": META_MANICOTTO},
             "scatto": {"sfera": R_SFERA, "gola": GOLA_SCATTO, "molla": QMS["lunghezza"]},
             "frizione": {"albero": list(ALBERO_FRIZIONE), "angolo": QF["angolo"], "braccio": QF["braccio_interno"], "pattino": PATTINO, "fulcro": QG["raggio_fulcro"], "punte": QG["raggio_punte"], "piatto": QG["raggio_piatto"]}}
 

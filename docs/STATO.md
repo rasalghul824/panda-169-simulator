@@ -89,7 +89,7 @@ Scheda unica: `docs/parti/sterzo.md`.
 | Gruppo ABS, tubi rigidi, flessibili posteriori | Fatto, 6 quote da verificare |
 | Leva e cavi del freno a mano | Fatto, 8 quote da verificare |
 | Spurgo | Fatto: una ruota alla volta, con bottiglia |
-| Vista "Freni" | Fatto: tutta l'auto, 21 passi |
+| Vista "Freni" | Fatto: tutta l'auto, 29 passi |
 
 Scheda unica: `docs/parti/impianto_freni.md`. Freni, sospensioni e sterzo sono completi, salvo i pezzi elencati in Questioni aperte.
 
@@ -102,7 +102,7 @@ Scheda unica: `docs/parti/impianto_freni.md`. Freni, sospensioni e sterzo sono c
 | Distribuzione | Fatto: 13 schede, 33 quote da verificare |
 | Accessori | Fatto: 17 schede, 28 quote da verificare. Due sonde lambda; fori filettati per i sensori |
 | Passaggi dell'olio | Fatto: fori veri dalla pompa alle camme, percorso ipotizzato; passo "Segui l'olio" |
-| Vista "Motore" | Fatto: gira davvero (cursore), trasparenza, 43 passi |
+| Vista "Motore" | Fatto: gira davvero (cursore), trasparenza, 47 passi |
 
 Scheda unica: `docs/parti/motore.md`. Versione: 188A4.000 dal motore 2533529 (valvole con gambo da 5, cinghia larga 22), senza clima.
 
@@ -114,6 +114,7 @@ Scheda unica: `docs/parti/motore.md`. Versione: 188A4.000 dal motore 2533529 (va
 | Involucro, forcelle e comando | Fatto: 17 schede, 52 quote da verificare |
 | Scatti (sfere, molle, tappi), sede del sensore di velocita', anelli delle semiassi | Fatto: 5 schede, 17 quote da verificare |
 | Alberi, cinque marce, retro, sincronizzatori | Fatto: 20 schede, 59 quote da verificare |
+| Rulli, molle e cursori dei sincronizzatori | Fatto: 3 schede, 2 guasti, si muovono innestando |
 | Differenziale | Fatto: 8 schede, 20 quote da verificare |
 | Vista "Cambio" | Fatto: frizione, marce e differenziale funzionano; 51 passi |
 
@@ -272,6 +273,7 @@ Schede: `docs/parti/porte.md` e `portellone.md`. 113 quote da verificare. Cernie
 | Guarnizioni delle porte, cilindretti, tiranti | Fatto: 4 schede, 3 guasti, vestiti. In `docs/parti/porte.md` |
 | Tamponi del portellone, ugello e tubo del lavalunotto | Fatto: 3 schede, 3 guasti, vestiti. In `docs/parti/portellone.md` |
 | Ruotino di scorta, fermo, attrezzi, cric | Fatto: 4 schede, 2 guasti, vestiti. Non tutte le Panda ce l'hanno: da guardare. `docs/parti/ruota_scorta.md` |
+| Valvola di pressione dell'olio, fascette dei tubi freno | Fatto: 2 schede, 2 guasti, vestiti |
 | Vista "Interni" | Fatto: 62 passi, si arriva alla pompa della benzina e al pianale |
 
 Scheda unica: `docs/parti/interni.md`. 42 quote da verificare. Coppie dal manuale Fiat.
@@ -281,7 +283,7 @@ Scheda unica: `docs/parti/interni.md`. 42 quote da verificare. Coppie dal manual
 | Componente | Stato |
 |---|---|
 | Presa di diagnosi e tavola "Presa" nello schema | Fatto: 1 scheda, 4 guasti elettrici nuovi |
-| Vista "Diagnosi" | Fatto: 132 guasti su tutta l'auto, 76 prove, strumento con valori ed errori, giro guidato |
+| Vista "Diagnosi" | Fatto: 136 guasti su tutta l'auto, 78 prove, strumento con valori ed errori, giro guidato |
 
 Scheda unica: `docs/parti/diagnosi.md`. Compressione, codici P e posto della presa da confermare.
 
@@ -368,7 +370,7 @@ Airbag, radio, serbatoio del lavavetri (la pompa N22 c'e'). Ogni circuito o pezz
 - Coppie senza fonte: viti della scatola, snodi interni, giunto, volante, dadi della pompa.
 - Ordine di spurgo da confermare.
 - **Tubo di depressione**: percorso, lunghezza e punto sul collettore stimati.
-- Non modellati: sensore ABS posteriore, fascette dei tubi.
+- Non modellati: sensore ABS posteriore, riparo dei tubi sotto il pianale. Fascette: quattro, posizioni stimate (manuale Fiat 3330E51).
 
 - **Assale posteriore**: sagoma da foto, in proporzione al tamburo.
 - Corsa posteriore a terra (molla 267 mm) calcolata da rigidita' e peso: misurarla.

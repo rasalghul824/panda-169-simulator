@@ -2,7 +2,7 @@
 import manifold3d
 import numpy as np
 import pytest
-from cambio import (ASTA, alzata_sfera, DIFF, FOLLI, IDS, MOTI, Q, R, RINVIO, S, SEC, SEDI, VERSO, Stato, T, _manifold, corpi, corsa_frizione, finale, giro_folle, montati, orario,
+from cambio import (ASTA, rientro, alzata_sfera, DIFF, FOLLI, IDS, MOTI, Q, R, RINVIO, S, SEC, SEDI, VERSO, Stato, T, _manifold, corpi, corsa_frizione, finale, giro_folle, montati, orario,
                     secondario, solido, urti)
 from misure import insieme, scheda, solidi
 
@@ -175,6 +175,23 @@ def test_sincronizzazione():
     assert finale(secondario("R", 360.0, 94.0)) < -20, "retro: al contrario"
 
 
+def test_presincronizzatori():
+    """In folle rulli e palline stanno nella tacca del manicotto: spostandolo di poco li tocca. Innestando rientrano, le molle si accorciano e non arrivano a pacco."""
+    f = montati(Stato())
+    for k, dove in (("12", "manicotto_12"), ("34", "manicotto_sincronizzatore 34"), ("5", "manicotto_sincronizzatore 5")):
+        for j in range(3):
+            x = f[f"cursore_sincronizzatore 12 {j} sfera" if k == "12" else f"rullo_sincronizzatore {k} {j}"]
+            for y in (-0.8, 0.8):
+                assert (f[dove].translate([0, y, 0]) ^ x).volume() > 0.05, (k, j, "la tacca lo tiene")
+            if k != "12":
+                m = f[f"molla_sincronizzatore {k} {j}"]
+                assert m.min_gap(x, 3) < 0.2 and m.min_gap(f["mozzo_34" if k == "34" else "mozzo_5"], 3) < 0.2
+    s = MOTI["sincro"]
+    assert rientro(0.0, "34") == pytest.approx(0, abs=1e-6) and rientro(4.0, "34") == s["scende"]
+    q = Q["molla_sincronizzatore"]
+    assert q["lunghezza"] - s["scende"] > q["spire"] * q["diametro_filo"], "non va a pacco"
+
+
 def test_griglia_delle_marce():
     """1, 3 e 5 dalla stessa parte, 2, 4 e R dall'altra; 5 e R sulla stessa asta."""
     assert {VERSO[k] for k in "135"} == {1} and {VERSO[k] for k in "24R"} == {-1}
@@ -255,7 +272,7 @@ def test_si_apre(fermo):
     for y in (-5, -20, -60):
         assert urti({k: fermo[k].translate([0, y, 0]) for k in cambio}, fermi) == {}, y
     scatola = {"scatola_cambio": fermo["scatola_cambio"]}
-    pacco = ("albero_primario", "albero_secondario", "ingranaggio_prima", "ingranaggio_seconda", "ingranaggio_terza", "ingranaggio_quarta", "ingranaggio_retro", "mozzo_12", "mozzo_34", "manicotto_12", "manicotto_sincronizzatore 34",
+    pacco = ("albero_primario", "albero_secondario", "ingranaggio_prima", "ingranaggio_seconda", "ingranaggio_terza", "ingranaggio_quarta", "ingranaggio_retro", "mozzo_12", "mozzo_34", "manicotto_12", "manicotto_sincronizzatore 34", "cursore_sincronizzatore", "rullo_sincronizzatore 34", "molla_sincronizzatore 34",
              "forcella_12", "forcella_34", "asta_5r", "telaio_forcelle", "leva_retro")
     for y in (3, 15, 40, 90, 160):
         assert urti(fuori(pacco, y), scatola) == {}, y

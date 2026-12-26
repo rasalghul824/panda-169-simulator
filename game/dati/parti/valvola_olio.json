@@ -1,0 +1,91 @@
+{
+  "id": "valvola_olio",
+  "nome": "Valvola di pressione dell'olio",
+  "gruppo": "motore",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "acciaio",
+    "densita_kg_m3": 7850
+  },
+  "quote": {
+    "diametro_pistoncino": {
+      "valore": 9.8,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "diametro_filetto": {
+      "valore": 12.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "passo_filetto": {
+      "valore": 1.5,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "lunghezza_filetto": {
+      "valore": 10.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "chiave": {
+      "valore": 16.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "buona": {
+      "etichetta": "Buona",
+      "modello": "res://modelli/valvola_olio_buona.glb"
+    },
+    "bloccata": {
+      "etichetta": "Bloccata aperta",
+      "modello": "res://modelli/valvola_olio_bloccata.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Svita il tappo e fai scorrere il pistoncino col dito.",
+    "azione": "Ispeziona",
+    "buona": {
+      "esito": 0,
+      "testo": "Pistoncino, molla, tappo, nel corpo della pompa. Quando la pressione è troppa il pistoncino arretra e rimanda l'olio indietro: protegge filtro e paraoli a freddo"
+    },
+    "bloccata": {
+      "esito": 2,
+      "testo": "Una scheggia lo tiene aperto: l'olio torna indietro prima di arrivare ai perni. Pressione bassa a TUTTI i giri. Si pulisce e si controlla la sede; se è rigata, pompa nuova"
+    }
+  },
+  "mostra": [
+    [
+      "Pistoncino",
+      "diametro_pistoncino"
+    ],
+    [
+      "Filetto",
+      "diametro_filetto"
+    ],
+    [
+      "Chiave",
+      "chiave"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "sistema del motore: asse dell'albero, supporto di banco centrale",
+    "alto_godot": "-X",
+    "indietro_godot": "+Z",
+    "distribuzione_godot": "+Y"
+  },
+  "fonti": {}
+}

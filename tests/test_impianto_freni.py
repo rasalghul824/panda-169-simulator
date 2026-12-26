@@ -141,6 +141,18 @@ def test_circuiti_incrociati():
         assert np.linalg.norm(v - (POMPA + [0, 27, -78]), axis=1).min() < 45 and np.linalg.norm(v - P["abs"], axis=1).min() < 70, k
 
 
+def test_fascette(imp):
+    """Quattro, sotto il pianale: ogni fascetta abbraccia i due tubi senza schiacciarli e il bottone sta nel suo foro."""
+    from freni import FASCETTE
+    assert len(FASCETTE) == S["fascetta_tubi_freno"]["quantita_per_auto"]
+    pianale = solidi(scheda("pianale"), "nuovo")["vernice_scocca"]
+    for k, p in enumerate(FASCETTE):
+        f = imp[f"fascetta {k}"]
+        for t in ("tubi post_sx", "tubi post_dx"):
+            assert compenetrazione(f, imp[t]) < 0.5 and compenetrazione(sp(f, 0, 0.6, 0), imp[t]) + compenetrazione(sp(f, 0, -0.6, 0), imp[t]) > 2, (k, t)
+        assert compenetrazione(f, pianale) < 0.5 and compenetrazione(sp(f, 1.5, 0, 0), pianale) > 2, k
+
+
 def test_quote_condivise():
     assert SERVO[2] == P["servofreno"][2] and set(CENTRALI) <= set(IDS)
     q = scheda("cilindretto_post")["quote"]

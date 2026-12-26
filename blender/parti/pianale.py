@@ -55,6 +55,9 @@ def crea(variante="nuovo"):
     # Quattro distanziali filettati per il paracalore dello scarico.
     for p in VITI_SCUDO:
         fondi(o, asta(A(SU_SCUDO + GIOCO, p.y, p.z), A(SU_DAVANTI + 0.8, p.y, p.z), 8, 32, 0.3))
+    from freni import FASCETTE_TUBI, fascette      # fori delle fascette dei tubi freno
+    c, _, _ = fascette()
+    meno(o, [foro(A(SU_DAVANTI, c.y, z), SU, 3.2, 20) for z in FASCETTE_TUBI])
     marcio = variante != "nuovo"
     if marcio:                                      # bucato dalla ruggine vicino al sottoporta
         meno(o, [foro(A(SU_DAVANTI, -62.0 - 8 * (k % 2), 700.0 + 14.3 * k), SU, 13.1 - 1.7 * abs(k - 2), 12 + k) for k in range(5)])

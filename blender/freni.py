@@ -91,6 +91,19 @@ def fine_nel_freno(lato):
     return (s, v, dentro, coperto + (p[-1] - p[-2]).length) if lato > 0 else (specchio(s), _s(v), dentro, coperto + (p[-1] - p[-2]).length)
 
 
+# Fascette dei due tubi che corrono sotto il pianale verso le ruote dietro: z di ognuna.
+FASCETTE_TUBI = (470.0, 760.0, 1050.0, 1340.0)
+
+
+def fascette():
+    """(centro tra i due tubi, mezza distanza, faccia bassa del pianale)"""
+    from scocca import SU_DAVANTI, quote as q
+    l = linee()
+    y = [next(p.y for p in l[n][0] if p.z > 330) for n in ("post_dx", "post_sx")]
+    x = next(p.x for p in l["post_dx"][0] if p.z > 330)
+    return Vector((x, sum(y) / 2, 0)), abs(y[0] - y[1]) / 2, SU_DAVANTI - q("pianale")["spessore"]
+
+
 def cavo(lato, totale, guaina):
     """Linea della guaina dal freno alla scocca e punto dove si aggancia la fune. Le lunghezze sono quelle di catalogo."""
     from auto import lunghezza

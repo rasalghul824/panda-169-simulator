@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
-from motore import ACCIAIO_SCURO, DX, FONDO, GETTO, GIU, GOMMA, LAVORATO, MEZZO_BLOCCO, P, Point, Polygon, SU, VITI_COPPA, VITI_POMPA_OLIO, affinity, box, cil, fetta, fondi, fora_olio, giro, meno, passante, pezzo, sottrai, unary_union  # noqa: E402
+from motore import FONDO_VALVOLA, VERSO_VALVOLA, VALVOLA_OLIO, foro as foro_vite, ACCIAIO_SCURO, DX, FONDO, GETTO, GIU, GOMMA, LAVORATO, MEZZO_BLOCCO, P, Point, Polygon, SU, VITI_COPPA, VITI_POMPA_OLIO, affinity, box, cil, fetta, fondi, fora_olio, giro, meno, passante, pezzo, sottrai, unary_union  # noqa: E402
 from minuteria import genera, quote  # noqa: E402
 
 ID = "pompa_olio"
@@ -37,6 +37,8 @@ def crea(variante="nuova"):
     vuoti += [passante(P(FONDO - 6.5, y, z), GIU, 3.05, 2, 20) for z, y in VITI_COPPA if y > 170]
     meno(o, vuoti)
     fora_olio(o, ID)
+    sottrai(o, cil(VALVOLA_OLIO, VERSO_VALVOLA, -FONDO_VALVOLA, -5.0, quote("valvola_olio")["diametro_pistoncino"] / 2 + 0.1, 36, 0.1))
+    sottrai(o, foro_vite(quote("valvola_olio"), VALVOLA_OLIO, VERSO_VALVOLA, 12.0))
     piastra_ = giro([(rs + 1, 168.05), (38, 168.05), (38, 170.9), (rs + 1, 170.9)], (0, 0, 0), DX, 64)
     sottrai(piastra_, cil(P(-60, 174.5, 0), SU, 0, 34, 8.05, 32, 0.1))
     ri = fetta(interno, 171.1, 178.9, 0)

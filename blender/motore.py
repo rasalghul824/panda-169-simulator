@@ -135,6 +135,10 @@ def anello(p, verso, da, a, r0, r1, lati=48):
     return giro([(r0, da), (r1, da), (r1, a), (r0, a)], p, verso, lati)
 
 
+# Valvola di pressione dell'olio, di traverso in basso nel corpo della pompa, davanti (dietro c'e' il sensore di giri): faccia del tappo e profondita' del foro.
+VALVOLA_OLIO, VERSO_VALVOLA, FONDO_VALVOLA = P(-40.2, 179.0, -92.0), Vector((0, 0, -1)), 40.0
+
+
 def verso_y(asse, z=(0, 0, 1)):
     """Base con +Y del pezzo (il verso della testa di una vite) lungo asse. Colonne x, y, z."""
     y = Vector(asse).normalized()
@@ -492,7 +496,7 @@ def sedi():
 
     def metti(nome, id_, p=(0, 0, 0), asse=None):
         out.append((nome, id_, Vector(p), None if asse is None else verso_y(asse)))
-    for id_ in ("blocco_motore", "albero_motore", "pompa_olio", "pescante_olio", "coppa_olio", "flangia_paraolio", "volano", "guarnizione_testata", "testata",
+    for id_ in ("blocco_motore", "albero_motore", "pompa_olio", "valvola_olio", "pescante_olio", "coppa_olio", "flangia_paraolio", "volano", "guarnizione_testata", "testata",
                 "albero_camme", "coperchio_punterie", "puleggia_camme", "ingranaggio_albero_motore", "cinghia_distribuzione", "tenditore", "pompa_acqua", "carter_distribuzione",
                 "puleggia_albero_motore", "cinghia_servizi", "alternatore", "motorino_avviamento", "collettore_aspirazione", "corpo_farfallato", "rampa_iniettori",
                 "collettore_scarico", "sonda_valle", "termostato", "bobina_accensione", "astina_olio", "supporto_motore"):

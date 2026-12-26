@@ -10,7 +10,7 @@ const CON_CAMME := ["albero_camme", "puleggia_camme", "vite_puleggia_camme"]
 const MOBILI := {"pompa_acqua": ["puleggia", "girante"], "tenditore": ["rullo"], "alternatore": ["puleggia", "tacca"], "pompa_olio": ["rotore_interno", "rotore_esterno"], "biella": ["cappello"]}
 const ECCENTRICITA_POMPA := -2.6
 const VELATI := ["sonda_lambda", "sonda_valle", "blocco_motore", "testata", "coperchio_punterie", "coppa_olio", "carter_distribuzione", "collettore_aspirazione", "collettore_scarico", "corpo_farfallato", "rampa_iniettori",
-	"bobina_accensione", "alternatore", "motorino_avviamento", "supporto_motore", "termostato", "astina_olio", "filtro_olio", "pompa_olio", "flangia_paraolio", "vite_accessori", "vite_coppa", "vite_pompa_olio"]
+	"bobina_accensione", "alternatore", "motorino_avviamento", "supporto_motore", "termostato", "astina_olio", "filtro_olio", "pompa_olio", "valvola_olio", "flangia_paraolio", "vite_accessori", "vite_coppa", "vite_pompa_olio"]
 const FASI := ["scoppio", "scarico", "aspirazione", "compressione"]
 const SU := Vector3(-1, 0, 0)
 const DX := Vector3(0, 1, 0)
@@ -34,6 +34,7 @@ const MOSSE := {
 	"coppa_tolta": [["tappo_coppa", "vite", 0.0, 0.3], ["filtro_olio", "filtro", 0.0, 0.4], ["astina_olio", SU * 150, 0.1, 0.4], ["vite_coppa", "vite", 0.2, 0.6], ["coppa_olio", -SU * 200, 0.5, 0.8], ["pescante_olio", -SU * 160, 0.7, 1.0]],
 	"pistoni_tolti": [["vite_biella", "vite", 0.0, 0.4], ["biella cappello", -SU * 130, 0.3, 0.6], ["semicuscinetto_biella basso", -SU * 110, 0.3, 0.6], ["biella", SU * 330, 0.5, 1.0], ["semicuscinetto_biella alto", SU * 330, 0.5, 1.0], ["pistone", SU * 330, 0.5, 1.0], ["fasce_pistone", SU * 330, 0.5, 1.0]],
 	"volano_tolto": [["motorino_avviamento", DIETRO * 170, 0.0, 0.4], ["vite_volano", "vite", 0.2, 0.7], ["volano", -DX * 170, 0.5, 1.0]],
+	"valvola_olio_tolta": [["valvola_olio", -DIETRO * 130, 0.0, 1.0]],
 	"pompa_olio_tolta": [["vite_ingranaggio", "vite", 0.0, 0.3], ["ingranaggio_albero_motore", DX * 120, 0.2, 0.5], ["vite_pompa_olio", "vite", 0.3, 0.7], ["pompa_olio", DX * 140, 0.6, 1.0], ["flangia_paraolio", -DX * 140, 0.6, 1.0]],
 	"albero_tolto": [["vite_banco", "vite", 0.0, 0.4], ["cappello_banco", -SU * 160, 0.3, 0.7], ["semicuscinetto_banco basso", -SU * 140, 0.3, 0.7], ["albero_motore", -SU * 220, 0.6, 1.0], ["semicuscinetto_banco alto", -SU * 130, 0.8, 1.0]],
 }
@@ -61,10 +62,12 @@ const PASSI := [
 	["Togli la coppa", "coppa_tolta", 1.0, "Olio scolato e consegnato all'isola ecologica. La coppa è incollata dal sigillante: taglialo con una lama sottile, senza piegare il bordo."],
 	["Sfila i pistoni", "pistoni_tolti", 1.0, "Numera i cappelli. Prima togli lo scalino di morchia in cima al cilindro, poi spingi da sotto col manico di legno: escono dall'alto."],
 	["Togli il volano", "volano_tolto", 1.0, "Bloccalo per la corona e svita in croce. Pesa quasi 5 kg: non farlo cadere sui piedi."],
+	["Togli la valvola dell'olio", "valvola_olio_tolta", 1.0, "Un tappo in basso nel corpo della pompa: sotto, molla e pistoncino. Deve uscire da solo e scorrere liscio: se è incollato hai trovato la pressione che manca. Posizione ipotizzata."],
 	["Togli la pompa olio", "pompa_olio_tolta", 1.0, "Vite centrale, ingranaggio, poi la pompa infilata sull'albero. Dietro c'è la flangia con l'altro paraolio."],
 	["Togli l'albero motore", "albero_tolto", 1.0, "Cappelli numerati e nel loro verso. Solleva l'albero dritto. Ora resta il basamento nudo: si misurano cilindri e sedi."],
 	["Posa l'albero motore", "albero_tolto", 0.0, "Semicuscinetti asciutti dietro, oliati davanti. Viti di banco 20 Nm + 90°, dal centro verso fuori: manuale Fiat. Dopo ogni cappello l'albero deve girare a mano."],
 	["Rimonta la pompa olio", "pompa_olio_tolta", 0.0, "Riempila d'olio, paraolio nuovo con il labbro unto. Vite centrale 20 Nm + 90°, da confermare."],
+	["Rimonta la valvola dell'olio", "valvola_olio_tolta", 0.0, "Pistoncino oliato, col fondo verso l'interno, poi molla e tappo con rondella nuova. Mai allungare la molla per alzare la pressione: rovini filtro e paraoli."],
 	["Rimonta il volano", "volano_tolto", 0.0, "Frenafiletti e viti in croce: 44 Nm, dal manuale Fiat."],
 	["Infila i pistoni", "pistoni_tolti", 0.0, "Aperture delle fasce a 120°, olio nei cilindri, fascia stringi-segmenti. Freccia verso la distribuzione. Cappelli di biella: 41 Nm, da confermare."],
 	["Chiudi la coppa", "coppa_tolta", 0.0, "Gommino nuovo sul pescante, cordone di sigillante continuo, viti in croce. Filtro nuovo a mano, tappo con rondella nuova."],
@@ -92,7 +95,7 @@ const VICINO := {
 	"puleggia_tolta": [Vector3(-60, 230, 0), 0.77, Vector2(0.5, 0.15)], "carter_tolto": [Vector3(-170, 220, 0), 0.89, Vector2(0.45, 0.15)], "cinghia_tolta": [Vector3(-180, 210, 0), 0.81, Vector2(0.4, 0.12)], "pompa_tolta": [Vector3(-130, 200, -40), 0.68, Vector2(0.45, 0.12)],
 	"coperchio_tolto": [Vector3(-330, 0, 0), 0.81, Vector2(0.6, 0.75)], "camme_tolte": [Vector3(-330, 20, 0), 0.89, Vector2(0.6, 0.6)], "punterie_tolte": [Vector3(-330, 0, 0), 0.72, Vector2(0.6, 0.8)],
 	"testata_tolta": [Vector3(-330, 0, 0), 1.10, Vector2(0.6, 0.3)], "valvole_tolte": [Vector3(-400, 0, 0), 1.06, Vector2(0.6, 0.15)], "coppa_tolta": [Vector3(20, 0, 0), 1.02, Vector2(0.6, -0.35)],
-	"pistoni_tolti": [Vector3(-200, 0, 0), 1.19, Vector2(0.6, 0.35)], "volano_tolto": [Vector3(0, -160, 30), 0.81, Vector2(-2.2, 0.2)], "pompa_olio_tolta": [Vector3(0, 100, 0), 0.81, Vector2(0.5, 0.1)], "albero_tolto": [Vector3(20, 0, 0), 0.98, Vector2(0.6, -0.45)],
+	"pistoni_tolti": [Vector3(-200, 0, 0), 1.19, Vector2(0.6, 0.35)], "volano_tolto": [Vector3(0, -160, 30), 0.81, Vector2(-2.2, 0.2)], "valvola_olio_tolta": [Vector3(30, 180, -80), 0.6, Vector2(0.9, 0.0)], "pompa_olio_tolta": [Vector3(0, 100, 0), 0.81, Vector2(0.5, 0.1)], "albero_tolto": [Vector3(20, 0, 0), 0.98, Vector2(0.6, -0.45)],
 }
 const DURATE := {"giri": 5.0, "olio": 3.0, "camme_tolte": 1.4, "testata_tolta": 1.2, "valvole_tolte": 1.6, "pistoni_tolti": 1.4}
 

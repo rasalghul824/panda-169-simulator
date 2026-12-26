@@ -6,6 +6,7 @@ extends Montaggio
 const FLANGIA_POMPA := 106.0   ## Dalla paratia.
 const FACCIA_DADO_SERVO := 6.05
 const FACCIA_DADO_POMPA := 10.05
+const FASCETTE := [470.0, 760.0, 1050.0, 1340.0]  ## Sotto il pianale, sui due tubi che vanno dietro. Come blender/freni.py.
 const COL_PEDALE := ["asta", "puntale", "piatto", "corpo_valvola", "filtro", "piattello", "disco"]  ## Pezzi del servofreno che avanzano col pedale.
 const MOLLA_SERVO := Vector2(15.8, 104.35)  ## Dalla paratia: appoggio della molla sul piatto e sul guscio davanti.
 const LUCE_PISTONI := 14.0     ## Tra il pistone di dietro e quello davanti, a riposo.
@@ -27,6 +28,8 @@ const PASSI := [
 	["Ripara la perdita", "guasto", 0.0, "Tubo nuovo e spurgo. Le prove su pedale e tubi si fanno sempre prima di muovere l'auto."],
 	["Tira il freno a mano", "leva_tirata", 1.0, "La leva tira il bilanciere, che divide la forza sui due cavi. Dietro, le leve allargano le ganasce: niente liquido, è un impianto meccanico."],
 	["Rilascia il freno a mano", "leva_tirata", 0.0, "Ruote dietro libere. Se la leva sale troppo, prima si controllano le ganasce e i loro registri; il dado in fondo al tirante si tocca per ultimo."],
+	["Sgancia le fascette", "fascette_tolte", 1.0, "Sotto il pianale i due tubi per le ruote dietro sono tenuti da fascette di plastica: si aprono a mano o con un cacciavite, poi il tubo scende. Dove manca una fascetta guarda bene: lì il tubo ha battuto."],
+	["Riaggancia le fascette", "fascette_tolte", 0.0, "Tubi puliti e dritti nelle loro sedi, uno scatto per ognuno. Non devono toccarsi tra loro né toccare la lamiera."],
 	["Svuota il serbatoio", "serbatoio_svuotato", 1.0, "Per cambiare la pompa: aspira il liquido con una siringa pulita e copri la vernice, perché la corrode."],
 	["Stacca i tubi dalla pompa", "tubi_pompa_staccati", 1.0, "Chiave per raccordi da 11, mai quella a forchetta. Tappa subito tubi e fori: nel gruppo ABS non deve entrare aria né sporco."],
 	["Togli la pompa", "pompa_tolta", 1.0, "Due dadi, poi esce in avanti col serbatoio. Non piegare i tubi rigidi."],
@@ -48,6 +51,7 @@ const PASSI := [
 
 ## Dove guarda la camera in ogni passo: punto (m), distanza, rotazione. Gli altri passi mostrano tutta l'auto.
 const SGUARDI := {
+	"fascette_tolte": [Vector3(0.03, -1.05, 0.9), 1.5, Vector2(-2.3, -0.35)],
 	"leva_tirata": [Vector3(-0.02, -0.69, 1.62), 2.0, Vector2(0.75, 0.6)],
 	"serbatoio_svuotato": [Vector3(-0.46, -0.88, 0.13), 0.75, Vector2(0.9, 0.45)],
 	"tubi_pompa_staccati": [Vector3(-0.46, -0.88, 0.13), 0.75, Vector2(0.9, 0.45)],
@@ -124,6 +128,10 @@ var pedale_sganciato := 0.0:
 	set(v):
 		pedale_sganciato = v
 		_posa()
+var fascette_tolte := 0.0:
+	set(v):
+		fascette_tolte = v
+		_posa()
 var servofreno_tolto := 0.0:
 	set(v):
 		servofreno_tolto = v
@@ -161,6 +169,8 @@ func monta(usato: bool) -> void:
 	var j := _quota("pompa_freni", "interasse_fori") / 2.0
 	for n in 2:
 		_aggiungi("Dado pompa %d" % n, "dado_pompa_freni", usato, Transform3D(Basis(Vector3.RIGHT, PI / 2.0), servo + Vector3(0, (2 * n - 1) * j, -FLANGIA_POMPA - FACCIA_DADO_POMPA)))
+	for n in FASCETTE.size():
+		_aggiungi("Fascetta %d" % n, "fascetta_tubi_freno", usato, Transform3D(Basis(), Vector3(25.0, -1092.0, FASCETTE[n])))
 	for c in CIRCUITI:
 		var m := StandardMaterial3D.new()  # luce sommata al tubo vero, solo quando c'e' pressione
 		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -261,6 +271,9 @@ func _posa() -> void:
 		elif n.begins_with("tubo "):
 			_sposta(n, Vector3(-0.16, 0, -0.03) * tubo_staccato)
 			_nascondi(n, tubo_staccato)
+	for n in FASCETTE.size():
+		_sposta("Fascetta %d" % n, Vector3(0.12, 0, 0) * fascette_tolte)
+		_nascondi("Fascetta %d" % n, fascette_tolte)
 	for n in COL_PEDALE:
 		pezzi["servo " + n].position.z -= avanzamento[0] / 1000.0
 	# Molla di ritorno: ferma davanti, dietro segue il piatto.

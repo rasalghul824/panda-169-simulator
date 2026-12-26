@@ -19,7 +19,7 @@ def sfasamento():
 
 def crea(variante="nuovo"):
     s0, s1 = MOZZI["12"]
-    o = manicotto(SECONDARIO, s0 - 1, s1 + 1, 40.0, GOLE["12"])
+    o = manicotto(SECONDARIO, s0 - 1, s1 + 1, 40.0, GOLE["12"], (s0 + s1) / 2)
     # Un dente guarda il rinvio, che li' ha un vano.
     a = R_RINVIO + R_MANICOTTO
     fase = direzione(SECONDARIO, RINVIO) + sfasamento()
