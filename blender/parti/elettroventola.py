@@ -19,7 +19,7 @@ def crea(variante="nuova"):
     quadro = box(Y_SX + LARGA / 2 + 4 - C.y, giu, Y_DX - LARGA / 2 - 4 - C.y, su_).buffer(-12).buffer(12)
     orecchi = [LineString([p(v), (p(v)[0] + (22 if v.y < C.y else -34), p(v)[1])]).buffer(10, 16) for v in VITI_VENTOLA]
     # Fori per l'aria che in marcia non passa dalla ventola.
-    finestre = [box(rf + 26, u, rf + 118, u + 44).buffer(-6).buffer(6) for u in (-130, -72, 28, 86)]
+    finestre = [box(rf + 26, u, min(rf + 118, Y_DX - LARGA / 2 - 18 - C.y), u + 44).buffer(-6).buffer(6) for u in (-130, -72, 28, 86)]
     lastra = lambda s, z, h, sm=0.4: _lastra(s, C, z, h, sm)  # noqa: E731
     telaio = lastra(unary_union([quadro] + orecchi).difference(Point(0, 0).buffer(rf + 1.2, 48)).difference(unary_union(finestre)), z0, 2.9)
     fondi(telaio, giro([(rf - 0.02, z0), (rf + 2.5, z0), (rf + 2.5, zf), (rf - 0.02, zf)], C, IND, 96))

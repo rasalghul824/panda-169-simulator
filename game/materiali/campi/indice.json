@@ -3677,32 +3677,32 @@
  "termostato_bloccato": {
   "file": "termostato_bloccato",
   "min_mm": [
-   -265.4822,
-   -225.388,
-   -40.6189
+   -265.8782,
+   -242.3205,
+   -38.492
   ],
   "lati_mm": [
-   70.84,
-   61.6,
-   138.6
+   70.52,
+   79.12,
+   137.6
   ],
-  "passo_mm": 1.54,
-  "raggio_mm": 1.54
+  "passo_mm": 1.72,
+  "raggio_mm": 1.72
  },
  "termostato_nuovo": {
   "file": "termostato_bloccato",
   "min_mm": [
-   -265.4822,
-   -225.388,
-   -40.6189
+   -265.8782,
+   -242.3205,
+   -38.492
   ],
   "lati_mm": [
-   70.84,
-   61.6,
-   138.6
+   70.52,
+   79.12,
+   137.6
   ],
-  "passo_mm": 1.54,
-  "raggio_mm": 1.54
+  "passo_mm": 1.72,
+  "raggio_mm": 1.72
  },
  "testata_crepata": {
   "file": "testata_crepata",
@@ -4037,38 +4037,38 @@
  "radiatore_nuovo": {
   "file": "radiatore_nuovo",
   "min_mm": [
-   -340.898,
-   -958.898,
-   -555.898
+   -340.766,
+   -997.766,
+   -555.766
   ],
   "lati_mm": [
-   384.13,
-   635.43,
-   125.65
+   384.77,
+   603.63,
+   123.55
   ],
-  "passo_mm": 3.59,
-  "raggio_mm": 3.59
+  "passo_mm": 3.53,
+  "raggio_mm": 3.53
  },
  "radiatore_perde": {
   "file": "radiatore_nuovo",
   "min_mm": [
-   -340.898,
-   -958.898,
-   -555.898
+   -340.766,
+   -997.766,
+   -555.766
   ],
   "lati_mm": [
-   384.13,
-   635.43,
-   125.65
+   384.77,
+   603.63,
+   123.55
   ],
-  "passo_mm": 3.59,
-  "raggio_mm": 3.59
+  "passo_mm": 3.53,
+  "raggio_mm": 3.53
  },
  "elettroventola_bruciata": {
   "file": "elettroventola_bruciata",
   "min_mm": [
    -314.128,
-   -901.1281,
+   -974.128,
    -507.578
   ],
   "lati_mm": [
@@ -4083,7 +4083,7 @@
   "file": "elettroventola_bruciata",
   "min_mm": [
    -314.128,
-   -901.1281,
+   -974.128,
    -507.578
   ],
   "lati_mm": [
@@ -4127,62 +4127,62 @@
  "manicotto_superiore_gonfio": {
   "file": "manicotto_superiore_gonfio",
   "min_mm": [
-   -351.1213,
-   -924.5052,
-   -494.802
+   -352.4205,
+   -996.4447,
+   -495.242
   ],
   "lati_mm": [
-   98.81,
-   209.67,
-   347.04
+   101.79,
+   266.22,
+   347.13
   ],
-  "passo_mm": 2.41,
-  "raggio_mm": 2.41
+  "passo_mm": 2.61,
+  "raggio_mm": 2.61
  },
  "manicotto_superiore_nuovo": {
   "file": "manicotto_superiore_nuovo",
   "min_mm": [
-   -351.1213,
-   -924.5003,
-   -494.802
+   -352.4205,
+   -993.9406,
+   -495.242
   ],
   "lati_mm": [
-   96.4,
-   209.67,
-   347.04
+   96.57,
+   263.61,
+   347.13
   ],
-  "passo_mm": 2.41,
-  "raggio_mm": 2.41
+  "passo_mm": 2.61,
+  "raggio_mm": 2.61
  },
  "manicotto_inferiore_crepato": {
   "file": "manicotto_inferiore_crepato",
   "min_mm": [
-   -153.7286,
-   -468.9311,
-   -495.924
+   -198.3265,
+   -462.8798,
+   -494.956
   ],
   "lati_mm": [
-   169.36,
-   146.0,
-   122.64
+   213.28,
+   101.68,
+   124.0
   ],
-  "passo_mm": 2.92,
-  "raggio_mm": 2.92
+  "passo_mm": 2.48,
+  "raggio_mm": 2.48
  },
  "manicotto_inferiore_nuovo": {
   "file": "manicotto_inferiore_nuovo",
   "min_mm": [
-   -153.7286,
-   -468.9311,
-   -495.924
+   -198.3265,
+   -462.8798,
+   -494.956
   ],
   "lati_mm": [
-   169.36,
-   146.0,
-   122.64
+   213.28,
+   101.68,
+   124.0
   ],
-  "passo_mm": 2.92,
-  "raggio_mm": 2.92
+  "passo_mm": 2.48,
+  "raggio_mm": 2.48
  },
  "manicotto_riscaldamento_gonfio": {
   "file": "manicotto_riscaldamento_gonfio",
@@ -4244,66 +4244,6 @@
   "passo_mm": 3.78,
   "raggio_mm": 3.78
  },
- "tubo_vaschetta_indurito": {
-  "file": "tubo_vaschetta_indurito",
-  "min_mm": [
-   -339.472,
-   -1116.2828,
-   -552.1515
-  ],
-  "lati_mm": [
-   328.44,
-   199.92,
-   257.04
-  ],
-  "passo_mm": 4.76,
-  "raggio_mm": 4.76
- },
- "tubo_vaschetta_nuovo": {
-  "file": "tubo_vaschetta_indurito",
-  "min_mm": [
-   -339.472,
-   -1116.2828,
-   -552.1515
-  ],
-  "lati_mm": [
-   328.44,
-   199.92,
-   257.04
-  ],
-  "passo_mm": 4.76,
-  "raggio_mm": 4.76
- },
- "tubo_sfiato_nuovo": {
-  "file": "tubo_sfiato_nuovo",
-  "min_mm": [
-   -405.5416,
-   -1088.3341,
-   -539.8286
-  ],
-  "lati_mm": [
-   124.74,
-   172.26,
-   160.38
-  ],
-  "passo_mm": 2.97,
-  "raggio_mm": 2.97
- },
- "tubo_sfiato_otturato": {
-  "file": "tubo_sfiato_nuovo",
-  "min_mm": [
-   -405.5416,
-   -1088.3341,
-   -539.8286
-  ],
-  "lati_mm": [
-   124.74,
-   172.26,
-   160.38
-  ],
-  "passo_mm": 2.97,
-  "raggio_mm": 2.97
- },
  "fascetta_grande_nuova": {
   "file": "fascetta_grande_nuova",
   "min_mm": [
@@ -4334,21 +4274,6 @@
   "passo_mm": 0.41,
   "raggio_mm": 0.41
  },
- "fascetta_piccola_nuova": {
-  "file": "fascetta_piccola_nuova",
-  "min_mm": [
-   -15.688,
-   -6.358,
-   -22.988
-  ],
-  "lati_mm": [
-   32.76,
-   12.87,
-   40.95
-  ],
-  "passo_mm": 0.39,
-  "raggio_mm": 0.39
- },
  "fascetta_riscaldamento_nuova": {
   "file": "fascetta_riscaldamento_nuova",
   "min_mm": [
@@ -4367,14 +4292,14 @@
  "tubo_acqua_arrugginito": {
   "file": "tubo_acqua_arrugginito",
   "min_mm": [
-   -237.3,
+   -240.7526,
    -770.6,
-   -433.5
+   -418.5
   ],
   "lati_mm": [
-   133.5,
-   385.5,
-   210.0
+   94.5,
+   430.5,
+   216.0
   ],
   "passo_mm": 1.5,
   "raggio_mm": 1.5
@@ -4382,14 +4307,14 @@
  "tubo_acqua_nuovo": {
   "file": "tubo_acqua_arrugginito",
   "min_mm": [
-   -237.3,
+   -240.7526,
    -770.6,
-   -433.5
+   -418.5
   ],
   "lati_mm": [
-   133.5,
-   385.5,
-   210.0
+   94.5,
+   430.5,
+   216.0
   ],
   "passo_mm": 1.5,
   "raggio_mm": 1.5
@@ -4427,14 +4352,14 @@
  "vaschetta_acqua_crepata": {
   "file": "vaschetta_acqua_crepata",
   "min_mm": [
-   -444.64,
-   -1140.6401,
-   -412.64
+   -443.9253,
+   -427.64,
+   -557.64
   ],
   "lati_mm": [
-   140.4,
-   192.0,
-   168.0
+   393.6,
+   130.8,
+   115.2
   ],
   "passo_mm": 1.2,
   "raggio_mm": 1.2
@@ -4442,14 +4367,14 @@
  "vaschetta_acqua_nuova": {
   "file": "vaschetta_acqua_nuova",
   "min_mm": [
-   -444.64,
-   -1140.6401,
-   -412.64
+   -443.9253,
+   -427.64,
+   -557.64
   ],
   "lati_mm": [
-   140.4,
-   192.0,
-   168.0
+   393.6,
+   130.8,
+   115.2
   ],
   "passo_mm": 1.2,
   "raggio_mm": 1.2
@@ -8192,21 +8117,6 @@
   ],
   "passo_mm": 1.0,
   "raggio_mm": 1.0
- },
- "staffa_vaschetta_nuova": {
-  "file": "staffa_vaschetta_nuova",
-  "min_mm": [
-   -356.646,
-   -1202.696,
-   -347.696
-  ],
-  "lati_mm": [
-   120.96,
-   255.36,
-   84.0
-  ],
-  "passo_mm": 1.68,
-  "raggio_mm": 1.68
  },
  "supporto_batteria_corroso": {
   "file": "supporto_batteria_corroso",

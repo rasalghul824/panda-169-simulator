@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parent / "parti")]
-from raffreddamento import A, AV, DX, FASE, GIU, IND, PIOLI, SU, SX, VASCHETTA, CORPO_Y, QW, SU_FONDO, asta, b, blocco, femmina, finito, fondi, genera, meno, piastra, posa, punto, quote, somma, verso_y  # noqa: E402,F401
+from raffreddamento import A, AV, DX, FASE, GIU, IND, PIOLI, SU, SX, asta, b, blocco, femmina, finito, fondi, genera, meno, piastra, posa, punto, quote, somma, verso_y  # noqa: E402,F401
 from alimentazione import POMPA_Y, POMPA_Z, VITI_SERBATOIO  # noqa: E402
 from elettrico import BATTERIA, QB  # noqa: E402
 from scarico import APPESI, QM, QN, SU_SCUDO, VITI_SCUDO, centro_perno  # noqa: E402
@@ -22,7 +22,7 @@ NERO_LAMIERA = ((0.04, 0.04, 0.045), 0.4, 0.5)
 RUGGINE = ((0.27, 0.13, 0.06), 0.3, 0.9)
 PLASTICA_FASCIA = ((0.035, 0.035, 0.038), 0.0, 0.6)
 GIOCO = 0.05                                        # tra due lamiere strette da una vite
-QP, QR, QT, QSR, QSV, QSB, QC, QPI = (quote(i) for i in ("longherone_ant", "traversa_rinforzo_ant", "traversa_superiore_ant", "staffa_radiatore", "staffa_vaschetta", "supporto_batteria", "staffa_batteria", "pianale"))
+QP, QR, QT, QSR, QSB, QC, QPI = (quote(i) for i in ("longherone_ant", "traversa_rinforzo_ant", "traversa_superiore_ant", "staffa_radiatore", "supporto_batteria", "staffa_batteria", "pianale"))
 
 
 def scatola(su0, su1, y0, y1, z0, z1, smusso=0.8):
@@ -91,13 +91,6 @@ Z_STAFFE = TRAVE[3] + GIOCO                         # faccia dietro della traver
 SU_VITE_STAFFA = 374.0
 VITI_STAFFE = [A(SU_VITE_STAFFA, PIOLI[k][0].y - 6.0, Z_STAFFE + QSR["spessore"] + GIOCO) for k in (0, 1)]
 
-# --- Vaschetta --------------------------------------------------------------------------------------------------------
-SOTTO_ORECCHIE = SU_FONDO + 18.0 - GIOCO
-_sp = QW["lunghezza"] / 2 - CORPO_Y
-ORECCHIE = [VASCHETTA.y + v * (CORPO_Y + _sp * 0.55) for v in (-1, 1)]
-VITI_VASCHETTA = [A(SU_FONDO + 22.0 + GIOCO, y, VASCHETTA.z) for y in ORECCHIE]
-PIEDE_V = [A(SOPRA + GIOCO + QSV["spessore"] + GIOCO, y, -325.0) for y in (-1187.0, -1157.0)]
-
 # --- Batteria ---------------------------------------------------------------------------------------------------------
 SU_PIANO_B = -BATTERIA.o.x - 1.6 - GIOCO            # sotto la lamiera della vaschetta
 PIEDE_B = [A(SOPRA + GIOCO + QSB["spessore"] + GIOCO, -1090.0, z) for z in (-42.0, 12.0)]
@@ -134,15 +127,13 @@ def sedi():
     """[(nome, id, posizione, base, specchiato)]. base None = gia' in sede."""
     zero = Vector((0, 0, 0))
     out = [("longherone_ant destro", "longherone_ant", zero, None, False), ("longherone_ant sinistro", "longherone_ant", zero, None, True)]
-    out += [(i, i, zero, None, False) for i in ("traversa_rinforzo_ant", "traversa_superiore_ant", "staffa_vaschetta", "supporto_batteria", "staffa_batteria", "pianale")]
+    out += [(i, i, zero, None, False) for i in ("traversa_rinforzo_ant", "traversa_superiore_ant", "supporto_batteria", "staffa_batteria", "pianale")]
     out += [(f"staffa_radiatore {k}", "staffa_radiatore", Vector((0, PIOLI[k][0].y, 0)), None, False) for k in (0, 1)]
     viti = [(f"vite_scocca_m10 {k}", "vite_scocca_m10", p, AV) for k, p in enumerate(VITI_M10)]
     viti += [(f"vite_scocca_m8 traversa {k}", "vite_scocca_m8", p, SU) for k, p in enumerate(VITI_TRAVERSA)]
     viti += [(f"vite_scocca_m8 supporto {k}", "vite_scocca_m8", p, SU) for k, p in enumerate(PIEDE_B)]
     viti += [("vite_scocca_m8 batteria", "vite_scocca_m8", VITE_CINGHIA, SU)]
     viti += [(f"vite_scocca_m6 radiatore {k}", "vite_scocca_m6", p, IND) for k, p in enumerate(VITI_STAFFE)]
-    viti += [(f"vite_scocca_m6 vaschetta {k}", "vite_scocca_m6", p, SU) for k, p in enumerate(VITI_VASCHETTA)]
-    viti += [(f"vite_scocca_m6 piede {k}", "vite_scocca_m6", p, SU) for k, p in enumerate(PIEDE_V)]
     return out + [(n, i, p, verso_y(v), False) for n, i, p, v in viti]
 
 

@@ -3,7 +3,7 @@
   "nome": "Vite M6 della scocca",
   "gruppo": "scocca",
   "veicolo": "Fiat Panda (169) 1.2 8v",
-  "quantita_per_auto": 6,
+  "quantita_per_auto": 2,
   "codici": {"oem": [], "equivalenti": []},
   "materiale": {"nome": "acciaio zincato", "densita_kg_m3": 7850},
   "quote": {
@@ -20,7 +20,7 @@
   "ispezione": {
     "invito": "Guarda filetto e ruggine.",
     "azione": "Ispeziona",
-    "nuova": {"esito": 0, "testo": "Sei: due per le staffe del radiatore, quattro per la vaschetta. A mano per i primi giri: il dado saldato si strappa facilmente"}
+    "nuova": {"esito": 0, "testo": "Due, per le staffe del radiatore. A mano per i primi giri: il dado saldato si strappa facilmente"}
   },
   "mostra": [["Filetto", "diametro_filetto"], ["Lunghezza", "lunghezza"], ["Chiave", "chiave"]],
   "serraggi": {},

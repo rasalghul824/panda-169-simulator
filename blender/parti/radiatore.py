@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
-from raffreddamento import A, ALTO, BASSO, DIETRO_VASCHETTE, ENTRATA, FERRO, FONDA, GIU, IND, LARGA, MASSA, MEZZA_H, MEZZA_L, MEZZO_S, PIOLI, PLASTICA_NERA, PORTA, PRESA_SFIATO, PRESA_VASCHETTA, QF, QR, QW, SPURGO, SU, SX, USCITA, VITI_VENTOLA, Y_DX, Y_SX, Z_TELAIO, asta, blocco, bocchettone, dipingi, femmina, fondi, genera, giro, meno, pezzo, posa, quote, somma, b, FASE  # noqa: E402
+from raffreddamento import A, DX, ALTO, BASSO, BICCHIERE, DIETRO_VASCHETTE, ENTRATA, FERRO, FONDA, GIU, IND, LARGA, MASSA, MEZZA_H, MEZZA_L, MEZZO_S, PIOLI, PLASTICA_NERA, PORTA, PRESA_SFIATO, PRESA_VASCHETTA, QR, R_PERNO, R_SPINA, SPURGO, SU, SX, USCITA, VITI_VENTOLA, Y_DX, Y_SX, Z_TELAIO, asta, blocco, bocchettone, dipingi, femmina, fondi, genera, giro, meno, pezzo, posa, quote, somma, b, FASE  # noqa: E402
 
 ID = "radiatore"
 
@@ -33,7 +33,7 @@ def crea(variante="nuovo"):
         for p in VITI_VENTOLA:
             if abs(p.y - y) < LARGA:
                 fondi(o, asta((p.x, p.y, DIETRO_VASCHETTE - 5), (p.x, p.y, Z_TELAIO), 8.5, 40, 0.5))
-        porte = [(ENTRATA, IND, q["diametro_bocchettone"], PORTA, 2.8), (PRESA_VASCHETTA, SX, QW["diametro_bocchettone"], 34.0, 2.5), (PRESA_SFIATO, SX, QF["diametro_interno"], 22.0, 1.5)] if v < 0 else [(USCITA, IND, q["diametro_bocchettone"], PORTA, 2.8)]
+        porte = [(ENTRATA, IND, q["diametro_bocchettone"], PORTA, 2.8)] if v < 0 else [(USCITA, IND, q["diametro_bocchettone"], PORTA, 2.8)]
         for p, verso, d, lungo_, _ in porte:
             fondi(o, giro([(0, -4), (d / 2 + 4, -4), (d / 2 + 4, 1.5), (0, 1.5)], p, verso, 48))
             fondi(o, giro(bocchettone(d, lungo_), p, verso, 48))
@@ -48,6 +48,11 @@ def crea(variante="nuovo"):
             vuoti.append(_filetto("vite_spurgo_radiatore", SPURGO, SU, 1.0, 24.0))
             vuoti.append(asta(SPURGO + GIU * 2.6, SPURGO + SU * 5, 5.25, 40, 0.1))
         meno(o, vuoti)
+        if v > 0:       # bicchiere e foro a scatto per la vaschetta di espansione
+            fondi(o, asta(PRESA_VASCHETTA + SX * 12, PRESA_VASCHETTA + DX * BICCHIERE, R_SPINA + 3.0, 48, 0.4))
+            fondi(o, asta(PRESA_SFIATO + SX * 12, PRESA_SFIATO + SX * 1, R_PERNO + 3.5, 40, 0.4))
+            meno(o, [asta(PRESA_VASCHETTA + SX * 16, PRESA_VASCHETTA + DX * (BICCHIERE + 4), R_SPINA + 0.15, 48, 0.1), asta(PRESA_SFIATO + SX * 16, PRESA_SFIATO + DX * 4, R_PERNO + 0.15, 40, 0.1),
+                     asta(PRESA_SFIATO + SX * 9.1, PRESA_SFIATO + SX * 6.7, R_PERNO + 1.15, 40, 0.1)])
         vaschette.append(o)
     perde = variante != "nuovo"
     colata = [("crosta", ((0.52, 0.20, 0.25), 0.0, 0.9), lambda c, n: -45 < c[0] - 60 < 40 and c[1] > Y_DX - LARGA / 2 - 3 and c[1] < Y_DX - LARGA / 2 + 6)] if perde else []

@@ -7,10 +7,10 @@
   "codici": {"oem": [], "equivalenti": ["STC T409380"]},
   "materiale": {"nome": "EPDM", "densita_kg_m3": 1200},
   "quote": {
-    "lunghezza": {"valore": 370.0, "unita": "mm", "stato": "catalogo", "fonte": "manicotto", "nota": "Altri ricambi: 394 o 410."},
+    "lunghezza": {"valore": 410.0, "unita": "mm", "stato": "catalogo", "fonte": "lunghezza", "nota": "I cataloghi danno 370, 394, 404 e 410 mm per ricambi della stessa auto. Col radiatore spostato a sinistra per far posto alla vaschetta arriva solo il piu' lungo (interno 33 e 28). Da misurare."},
     "diametro_radiatore": {"valore": 33.0, "unita": "mm", "stato": "catalogo", "fonte": "manicotto", "nota": "Interno a riposo: sul bocchettone da 35 si allarga."},
     "diametro_motore": {"valore": 26.0, "unita": "mm", "stato": "catalogo", "fonte": "manicotto", "nota": "Interno a riposo. Altri: 28."},
-    "massa": {"valore": 210.0, "unita": "g", "stato": "catalogo", "fonte": "manicotto"},
+    "massa": {"valore": 210.0, "unita": "g", "stato": "catalogo", "fonte": "manicotto", "nota": "Del ricambio lungo 370 mm: quello da 410 pesa in proporzione, circa 233 g."},
     "spessore": {"valore": 4.4, "unita": "mm", "stato": "stimato", "nota": "Ricavato dal peso. Da misurare."}
   },
   "varianti": {
@@ -27,6 +27,7 @@
   "serraggi": {},
   "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
   "fonti": {
-    "manicotto": "https://www.auto-doc.it/pezzi-di-ricambio/flessibili-condotti-acqua-di-raffreddamento-10200/fiat/panda/panda-169/17628-1-2-169-axb11-169-axb1a"
+    "manicotto": "https://www.auto-doc.it/pezzi-di-ricambio/flessibili-condotti-acqua-di-raffreddamento-10200/fiat/panda/panda-169/17628-1-2-169-axb11-169-axb1a",
+    "lunghezza": "https://www.auto-doc.it/pezzi-di-ricambio/flessibili-condotti-acqua-di-raffreddamento-10200/fiat/panda/panda-169"
   }
 }
