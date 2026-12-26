@@ -19,7 +19,7 @@ GRUPPI = {
     7: ("Benzina e scarico", ["alimentazione", "scarico"]),
     8: ("Impianto elettrico", ["elettrico"]),
     9: ("Scocca e cellula", ["scocca", "cellula"]),
-    10: ("Carrozzeria, porte e vetri", ["carrozzeria", "porte"]),
+    10: ("Carrozzeria, porte e vetri", ["carrozzeria", "porte", "tergi"]),
     11: ("Plancia e interni", ["plancia", "interni"]),
 }
 

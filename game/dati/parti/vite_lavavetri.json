@@ -1,0 +1,87 @@
+{
+  "id": "vite_lavavetri",
+  "nome": "Vite del serbatoio lavavetri",
+  "gruppo": "tergi",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "acciaio zincato",
+    "densita_kg_m3": 7850
+  },
+  "quote": {
+    "diametro_filetto": {
+      "valore": 6.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "passo_filetto": {
+      "valore": 1.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "lunghezza": {
+      "valore": 14.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "chiave": {
+      "valore": 10.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "altezza_testa": {
+      "valore": 4.5,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "diametro_flangia": {
+      "valore": 12.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "nuova": {
+      "etichetta": "Nuova",
+      "modello": "res://modelli/vite_lavavetri_nuova.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Due, si vedono solo senza il passaruota.",
+    "azione": "Ispeziona",
+    "nuova": {
+      "esito": 0,
+      "testo": "Due, dal disegno Fiat. Il manuale non dà la coppia: tiene plastica, poca forza"
+    }
+  },
+  "mostra": [
+    [
+      "Filetto",
+      "diametro_filetto"
+    ],
+    [
+      "Chiave",
+      "chiave"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "serbatoio": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752910"
+  }
+}

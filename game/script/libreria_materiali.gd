@@ -574,6 +574,20 @@ const PEZZI := {
 	"tirante_porta": {"attacco": ["vernice", SATINATA, V_VERNICE], "braccio": ["zincato", {}, V_ZINCO, {"buono": {"grasso": 0.40}}], "guida": ["zincato", {}, V_ZINCO]},
 	"tampone_portellone": {"gomma": ["gomma", {}, V_GOMMA]},
 	"ugello_lavalunotto": {"plastica": PLASTICA_FUORI},
+	"ugello_lavacristallo": {"plastica": PLASTICA_FUORI, "calcare": ["smalto_chiaro", {}, {}]},
+	"tubo_lavacristallo": {"scocca": ["gomma", {}, V_GOMMA], "cofano": ["gomma", {}, V_GOMMA]},
+	"serbatoio_lavavetri": {  # polietilene bianco, si vede il livello
+		"plastica": ["plastica", {"tinta": Color(0.80, 0.81, 0.78), "opaco": 0.35, "smusso": 0.0, "rilievo": 0.3}, {"tinta": Color(0.62, 0.58, 0.47), "opaco": 0.65, "smusso": 0.0, "rilievo": 0.4, "polvere": 0.45, "sporco_angoli": 0.6}],
+		"tappo": ["plastica", {"tinta": Color(0.025, 0.09, 0.34)}, {"tinta": Color(0.07, 0.13, 0.30), "ruvido_min": 0.45, "ruvido_max": 0.85, "polvere": 0.5, "sporco_angoli": 0.75}],
+		"liquido": ["plastica", {"tinta": Color(0.16, 0.34, 0.62), "opaco": 0.35, "rilievo": 0.0, "ruvido_min": 0.05, "ruvido_max": 0.1, "smusso": 0.0}, {"tinta": Color(0.16, 0.34, 0.62), "opaco": 0.35, "rilievo": 0.0, "ruvido_min": 0.05, "ruvido_max": 0.1, "smusso": 0.0}]},
+	"tiranteria_tergicristallo": {"telaio": ["zincato", {}, V_ZINCO], "leva_guida": ["zincato", {}, V_ZINCO], "asta_guida": ["vernice", SATINATA, V_VANO], "leva_pass": ["zincato", {}, V_ZINCO], "asta_pass": ["vernice", SATINATA, V_VANO]},
+	"braccio_tergicristallo_guida": {"attacco": ["vernice", SATINATA, V_VERNICE], "braccio": ["vernice", SATINATA, V_VERNICE]},
+	"braccio_tergicristallo_pass": {"attacco": ["vernice", SATINATA, V_VERNICE], "braccio": ["vernice", SATINATA, V_VERNICE]},
+	"spazzola_tergicristallo_guida": {"telaio": ["vernice", SATINATA, V_VERNICE], "gomma": ["gomma", {}, V_GOMMA]},
+	"spazzola_tergicristallo_pass": {"telaio": ["vernice", SATINATA, V_VERNICE], "gomma": ["gomma", {}, V_GOMMA]},
+	"dado_tergicristallo": ZINCO,
+	"vite_tergicristallo": VANO_ZINCO,
+	"vite_lavavetri": VANO_ZINCO,
 	"tubo_lavalunotto": {"scocca": ["gomma", {}, V_GOMMA], "portellone": ["gomma", {}, V_GOMMA]},
 	"guarnizione_portellone": {"gomma": ["gomma", {}, V_GOMMA]},
 	"tampone_cofano": {"gomma": ["gomma", {}, V_GOMMA]},
@@ -911,7 +925,7 @@ const CARROZZERIA := ["lacca", "antirombo", "sigillante", "schizzi", "uniforme",
 ## Inizio delle varianti che NON contano come pezzo vecchio. Il cerchio storto ha solo un difetto di forma.
 const FRESCHE := ["nuov", "buon", "san", "storto", "destro", "sinistro", "carica", "attrezzo", "tappo", "sensore"]
 ## Viste con piu' pezzi rifatte per intero: usano l'officina. "usurati" li' invecchia tutto.
-const VISTE := ["montati", "banco", "posteriore", "sospensione_post", "sterzo", "impianto_freni", "motore", "cambio", "comandi", "raffreddamento", "aria", "impianto_elettrico", "carrozzeria", "cassetta", "alimentazione", "scarico", "scocca", "cellula", "porte", "plancia", "interni"]
+const VISTE := ["montati", "banco", "posteriore", "sospensione_post", "sterzo", "impianto_freni", "motore", "cambio", "comandi", "raffreddamento", "aria", "impianto_elettrico", "carrozzeria", "cassetta", "alimentazione", "scarico", "scocca", "cellula", "porte", "plancia", "interni", "tergi"]
 
 ## Mesh che portano con se' punto e normale di partenza: vedi a_riposo.
 const FORMATO_RIPOSO := (Mesh.ARRAY_CUSTOM_RGB_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT) | (Mesh.ARRAY_CUSTOM_RGB_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM1_SHIFT)

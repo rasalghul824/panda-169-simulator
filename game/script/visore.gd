@@ -464,6 +464,17 @@ const PEZZI := {
 	"vite_cerniera_portellone": ["Vite M8", 0.07, Vector2(0.6, 0.35)],
 	"dado_portellone": ["Dado M6", 0.04, Vector2(0.6, 0.6)],
 	"tampone_portellone": ["Tampone", 0.08, Vector2(0.6, 0.35)],
+	"serbatoio_lavavetri": ["Serb. lavavetri", 1.2, Vector2(-0.6, 0.2)],
+	"vite_lavavetri": ["Vite serbat.", 0.07, Vector2(0.6, 0.35)],
+	"tubo_lavacristallo": ["Tubo lavavetri", 1.5, Vector2(2.6, 0.5)],
+	"ugello_lavacristallo": ["Ugello dav.", 0.07, Vector2(2.6, 0.5)],
+	"tiranteria_tergicristallo": ["Tiranteria", 1.3, Vector2(2.6, 0.7)],
+	"vite_tergicristallo": ["Vite M6 tergi", 0.07, Vector2(0.6, 0.35)],
+	"dado_tergicristallo": ["Dado braccio", 0.07, Vector2(0.6, 0.35)],
+	"braccio_tergicristallo_guida": ["Braccio guida", 0.95, Vector2(2.6, 0.7)],
+	"braccio_tergicristallo_pass": ["Braccio pass.", 0.8, Vector2(2.6, 0.7)],
+	"spazzola_tergicristallo_guida": ["Spazz. guida", 1.2, Vector2(2.6, 0.7)],
+	"spazzola_tergicristallo_pass": ["Spazz. pass.", 0.9, Vector2(2.6, 0.7)],
 	"ugello_lavalunotto": ["Ugello", 0.07, Vector2(-1.1, 0.35)],
 	"tubo_lavalunotto": ["Tubo acqua", 3.6, Vector2(0.6, 0.3)],
 	"guarnizione_portellone": ["Guarnizione", 1.7, Vector2(-0.8, 0.25)],
@@ -523,6 +534,7 @@ const PEZZI := {
 	"cellula": ["Cellula", 4.4, Vector2(2.3, 0.35)],
 	"porte": ["Porte", 4.6, Vector2(2.2, 0.3)],
 	"interni": ["Interni", 3.6, Vector2(0.4, 0.3)],
+	"tergi": ["Tergi e lavavetri", 2.8, Vector2(2.6, 0.5)],
 	"plancia": ["Plancia", 2.2, Vector2(-0.45, 0.3)],
 	"aria": ["Aria", 1.95, Vector2(-2.35, 0.45)],
 	"carrozzeria": ["Carrozz.", 3.6, Vector2(2.45, 0.35)],
@@ -576,6 +588,7 @@ const GRUPPI := {
 	"Scarico": ["tubo_scarico_centrale", "silenziatore_post", "guarnizione_scarico", "dado_scarico", "fascetta_catalizzatore", "fascetta_scarico", "gommino_scarico", "gancio_scarico", "paracalore_scarico", "vite_paracalore", "staffa_catalizzatore", "vite_staffa_scarico", "paracalore_pianale"],
 	"Scocca": ["longherone_ant", "traversa_rinforzo_ant", "traversa_superiore_ant", "staffa_radiatore", "supporto_batteria", "staffa_batteria", "pianale", "vite_scocca_m6", "vite_scocca_m8", "vite_scocca_m10"],
 	"Carrozz.": ["cofano_ant", "cerniera_cofano", "asta_cofano", "tampone_cofano", "serratura_cofano", "cavo_cofano", "griglia_ant", "paraurti_ant", "fendinebbia", "cornice_fendinebbia", "portatarga_ant", "targa_ant", "parafango_ant", "passaruota_ant", "ossatura_parafango", "vite_carrozzeria_m6", "vite_cerniera_m8", "vite_paraurti", "vite_autofilettante"],
+	"Tergi": ["tiranteria_tergicristallo", "braccio_tergicristallo_guida", "braccio_tergicristallo_pass", "spazzola_tergicristallo_guida", "spazzola_tergicristallo_pass", "dado_tergicristallo", "vite_tergicristallo", "serbatoio_lavavetri", "vite_lavavetri", "tubo_lavacristallo", "ugello_lavacristallo"],
 	"Aria": ["filtro_aria", "scatola_filtro", "coperchio_filtro", "gancio_filtro", "guarnizione_farfalla", "vite_filtro_aria", "manicotto_aria", "presa_aria", "tubo_vapori_olio"],
 	"Riscald.": ["radiatore_riscaldamento", "tubi_riscaldamento", "riparo_tubi", "guarnizione_paratia", "mezza_scatola_dx", "mezza_scatola_sx", "sportello_miscela", "sportelli_aria", "ventola_abitacolo", "resistenza_ventola", "comandi_riscaldatore", "cavi_riscaldatore", "manicotto_riscaldamento", "manicotto_ritorno", "fascetta_riscaldamento", "vite_riscaldatore", "vite_spurgo_riscaldamento"],
 	"Plancia": ["rivestimento_plancia", "cornice_quadro", "cassetto_plancia", "vano_plancia", "bocchetta_plancia", "condotto_centrale", "condotto_laterale", "condotto_parabrezza", "condotto_piedi", "traversa_plancia", "montante_plancia", "vite_traversa_plancia", "dado_piantone", "vite_plancia"],
@@ -586,7 +599,7 @@ const GRUPPI := {
 	"Portell.": ["portellone", "serratura_portellone", "scontrino_portellone", "molla_gas_portellone", "perno_molla_gas", "motorino_tergilunotto", "braccio_tergilunotto", "cablaggio_portellone", "vite_portellone", "vite_scontrino_portellone", "dado_tergilunotto", "pannello_portellone", "bottone_portellone", "cerniera_portellone", "vite_cerniera_portellone", "dado_portellone", "guarnizione_portellone", "tampone_portellone", "ugello_lavalunotto", "tubo_lavalunotto", "maniglia_portellone", "luce_targa", "lampada_c5w", "targa_post", "terzo_stop", "lampada_w5w", "lunotto"],
 	"Interni": ["sedile_ant", "guida_sedile", "poggiatesta", "sedile_post", "schienale_post", "cintura_ant", "mobiletto", "mensola_bagagli", "plafoniera_ant", "plafoniera_bagagliaio", "presa_accendisigari", "accendisigari", "ruota_scorta", "contenitore_attrezzi", "cric", "fermo_ruota_scorta", "specchietto_int", "aletta_parasole", "maniglia_tetto", "cintura_post", "fibbia_post", "vite_cintura_post", "vite_sedile", "vite_cintura"],
 	"Rivestim.": ["soglia", "raccordo_soglia", "rivestimento_montante_ant", "rivestimento_montante_sup", "rivestimento_montante_inf", "pannello_laterale_post", "rivestimento_quarto", "rivestimento_bagagliaio", "tappeto_bagagliaio", "tappeto_pavimento", "cielo_tetto", "pannello_porta_ant", "pannello_porta_post", "mostrina_tunnel", "vite_rivestimento"],
-	"Insieme": ["motore", "cambio", "comandi", "raffreddamento", "alimentazione", "scarico", "scocca", "cellula", "porte", "interni", "carrozzeria", "aria", "plancia", "impianto_elettrico", "schema_elettrico", "diagnosi", "cassetta", "montati", "posteriore", "sospensione_post", "banco", "sterzo", "impianto_freni"],
+	"Insieme": ["motore", "cambio", "comandi", "raffreddamento", "alimentazione", "scarico", "scocca", "cellula", "porte", "interni", "carrozzeria", "tergi", "aria", "plancia", "impianto_elettrico", "schema_elettrico", "diagnosi", "cassetta", "montati", "posteriore", "sospensione_post", "banco", "sterzo", "impianto_freni"],
 }
 ## Sequenza di smontaggio: testo del pulsante, proprieta' animata, valore finale, spiegazione.
 const PASSI := [
@@ -737,11 +750,12 @@ const AUTO := {
 	"cellula": ["Scocca dell'abitacolo", "Paratia, pianale, sottoporta, fiancate, tetto: è tutto saldato, i passi la aprono solo per vederla.\n\nGrigio: struttura. Blu: lamiera a vista.\n\nAltezza, larghezza, lunghezza e passo dal libretto. Le sagome sono stimate."],
 	"porte": ["Porte e vetri", "Porte con serrature e alzacristalli, vetri, portellone e paraurti dietro.\n\nCerniere a 32 Nm, scontrini a 24, numero di viti e dadi dal manuale Fiat.\n\nMolle a gas di catalogo. Forme stimate. Portellone completo: cerniere a 30 Nm, dadi a 8. Tiranti 25 e 12 Nm."],
 	"interni": ["Interni", "Sedili, cinture, rivestimenti, soglie, mobiletto, cielo e mensola. Tetto e fiancata destra non sono disegnati, per guardare dentro.\n\nViti dei sedili 24 Nm, cinture 40 e 20 Nm dal manuale Fiat.\n\nForme e posizioni stimate. Airbag e radio sono nella vista 'Plancia'."],
+	"tergi": ["Tergi e lavavetri", "Tiranteria, bracci, spazzole, serbatoio, pompa e ugelli davanti. Il primo passo li aziona.\n\nPerni a 16 Nm, tiranteria a 10 dal manuale Fiat. Spazzole da 575 e 400 mm di catalogo, serbatoio da 1,8 litri dal libretto.\n\nForme e posizioni stimate."],
 	"plancia": ["Plancia", "Rivestimento, bocchette, condotti dell'aria e la traversa d'acciaio che regge tutto.\n\nPezzi e ordine dei lavori dal manuale Fiat, uscite dell'aria dal libretto.\n\nProfondità e consolle da foto misurate, le altre forme e il numero delle viti sono stimati. PERICOLO: airbag solo a batteria staccata da 10 minuti, mai col tester."],
 	"aria": ["Aria e riscaldamento", "Trascina il cursore: è la manopola della temperatura.\n\nLa plancia ha la sua vista. In trasparenza gli sportelli sono segnati in ocra: quelli veri sono neri.\n\nFiltro e radiatore di catalogo; sagome stimate."],
 }
 ## Viste e gruppi con la vernice lucida dell'auto.
-const VERNICIATE := ["cellula", "carrozzeria", "porte", "interni"]
+const VERNICIATE := ["cellula", "carrozzeria", "porte", "interni", "tergi"]
 ## Con la ruota montata, o con il duomo in vista, la camera arretra.
 const LONTANO := 1.95
 const LONTANO_ASSALE := 1.2
@@ -894,7 +908,7 @@ func _ambienta() -> void:
 			contenuto.rivesti(officina.leggera, variante == "usurati")
 		if contenuto.has_method("rivestito"):
 			contenuto.rivestito()
-		officina.allarga({"sterzo": 1.7, "impianto_freni": 2.6, "raffreddamento": 1.3, "aria": 1.4, "impianto_elettrico": 2.3, "scocca": 2.4, "cellula": 2.7, "carrozzeria": 2.3, "porte": 2.7, "interni": 2.3, "plancia": 1.7, "alimentazione": 2.4, "scarico": 2.4, "cassetta": 1.7}.get(vista, 1.0 if vista in AUTO else clampf(PEZZI[vista][1] / 1.25, 1.0, 2.6)))
+		officina.allarga({"sterzo": 1.7, "impianto_freni": 2.6, "raffreddamento": 1.3, "aria": 1.4, "impianto_elettrico": 2.3, "scocca": 2.4, "cellula": 2.7, "carrozzeria": 2.3, "porte": 2.7, "interni": 2.3, "tergi": 2.3, "plancia": 1.7, "alimentazione": 2.4, "scarico": 2.4, "cassetta": 1.7}.get(vista, 1.0 if vista in AUTO else clampf(PEZZI[vista][1] / 1.25, 1.0, 2.6)))
 		officina.specchia(0.0 if vista in VERNICIATE or parte and parte.dati.gruppo in VERNICIATE else 1.0)
 		officina.posa(_suolo())
 		for n: MeshInstance3D in contenuto.find_children("Terra", "MeshInstance3D", true, false):
@@ -915,7 +929,7 @@ func _suolo() -> float:
 		return (contenuto.transform * Vector3(contenuto.suolo(), 0, 0)).y
 	if vista in ["raffreddamento", "aria", "impianto_elettrico", "scocca", "cellula", "carrozzeria", "porte", "interni", "plancia"]:  # gomme a terra
 		return (contenuto.transform * Vector3(0.289, 0, 0)).y
-	if vista in ["comandi", "posteriore", "sterzo", "impianto_freni"]:  # auto sul ponte, gomme a 10 cm da terra
+	if vista in ["comandi", "posteriore", "sterzo", "impianto_freni", "tergi"]:  # auto sul ponte, gomme a 10 cm da terra
 		return (contenuto.transform * Vector3(0.385, 0, 0)).y
 	if contenuto is Cassetta:
 		return contenuto.centro.x
@@ -961,7 +975,7 @@ func _mostra_gruppo(g: String) -> void:
 func _passi() -> Array:
 	if gioco and gioco.passi():
 		return gioco.passi()
-	return {"montati": PASSI, "posteriore": PASSI_POSTERIORE, "sospensione_post": PASSI_ASSALE, "banco": PASSI_BANCO, "sterzo": Sterzo.PASSI, "impianto_freni": ImpiantoFreni.PASSI, "motore": Motore.PASSI, "cambio": Cambio.PASSI, "comandi": Comandi.PASSI, "raffreddamento": Raffreddamento.PASSI, "alimentazione": Alimentazione.PASSI, "scarico": Scarico.PASSI, "scocca": Scocca.PASSI, "carrozzeria": Carrozzeria.PASSI, "aria": Aria.PASSI, "plancia": Plancia.PASSI, "cellula": Cellula.PASSI, "porte": Porte.PASSI, "interni": Interni.PASSI, "impianto_elettrico": ImpiantoElettrico.PASSI, "schema_elettrico": contenuto.passi if contenuto is SchemaElettrico else SchemaElettrico.PASSI, "diagnosi": contenuto.passi if contenuto is DiagnosiAuto else DiagnosiAuto.PASSI, "cassetta": Cassetta.PASSI}.get(vista, [])
+	return {"montati": PASSI, "posteriore": PASSI_POSTERIORE, "sospensione_post": PASSI_ASSALE, "banco": PASSI_BANCO, "sterzo": Sterzo.PASSI, "impianto_freni": ImpiantoFreni.PASSI, "motore": Motore.PASSI, "cambio": Cambio.PASSI, "comandi": Comandi.PASSI, "raffreddamento": Raffreddamento.PASSI, "alimentazione": Alimentazione.PASSI, "scarico": Scarico.PASSI, "scocca": Scocca.PASSI, "carrozzeria": Carrozzeria.PASSI, "aria": Aria.PASSI, "plancia": Plancia.PASSI, "cellula": Cellula.PASSI, "porte": Porte.PASSI, "interni": Interni.PASSI, "tergi": Tergi.PASSI, "impianto_elettrico": ImpiantoElettrico.PASSI, "schema_elettrico": contenuto.passi if contenuto is SchemaElettrico else SchemaElettrico.PASSI, "diagnosi": contenuto.passi if contenuto is DiagnosiAuto else DiagnosiAuto.PASSI, "cassetta": Cassetta.PASSI}.get(vista, [])
 
 
 ## Si puo' lavorare nelle viste coi passi di smontaggio: non nello schema, nella diagnosi e nella cassetta.
@@ -1114,7 +1128,7 @@ func mostra(nome: String) -> void:
 		contenuto = assale
 		passo = 0
 	elif vista in AUTO:
-		contenuto = {"sterzo": Sterzo, "impianto_freni": ImpiantoFreni, "motore": Motore, "cambio": Cambio, "comandi": Comandi, "raffreddamento": Raffreddamento, "alimentazione": Alimentazione, "scarico": Scarico, "scocca": Scocca, "carrozzeria": Carrozzeria, "aria": Aria, "plancia": Plancia, "cellula": Cellula, "porte": Porte, "interni": Interni, "impianto_elettrico": ImpiantoElettrico, "schema_elettrico": SchemaElettrico, "diagnosi": DiagnosiAuto, "cassetta": Cassetta}[vista].new()
+		contenuto = {"sterzo": Sterzo, "impianto_freni": ImpiantoFreni, "motore": Motore, "cambio": Cambio, "comandi": Comandi, "raffreddamento": Raffreddamento, "alimentazione": Alimentazione, "scarico": Scarico, "scocca": Scocca, "carrozzeria": Carrozzeria, "aria": Aria, "plancia": Plancia, "cellula": Cellula, "porte": Porte, "interni": Interni, "tergi": Tergi, "impianto_elettrico": ImpiantoElettrico, "schema_elettrico": SchemaElettrico, "diagnosi": DiagnosiAuto, "cassetta": Cassetta}[vista].new()
 		if contenuto is DiagnosiAuto:
 			contenuto.guarda_pezzo.connect(_guarda_pezzo)
 			contenuto.dove = _dove_diagnosi
@@ -1137,7 +1151,7 @@ func mostra(nome: String) -> void:
 		contenuto = parte.modello(nome, sinistra and parte.ha_lato())
 		if sinistra and parte.ha_lato():
 			contenuto.scale.z *= -1.0
-		if parte.dati.gruppo in ["motore", "cambio", "frizione", "comandi", "raffreddamento", "alimentazione", "scarico", "scocca", "carrozzeria", "aria", "plancia", "elettrico", "cellula", "porte", "interni"] and parte.dati.montaggio.has("alto_godot"):
+		if parte.dati.gruppo in ["motore", "cambio", "frizione", "comandi", "raffreddamento", "alimentazione", "scarico", "scocca", "carrozzeria", "aria", "plancia", "elettrico", "cellula", "porte", "interni", "tergi"] and parte.dati.montaggio.has("alto_godot"):
 			# In piedi, come sull'auto; a sinistra specchiato di lato.
 			contenuto.basis = Basis(Vector3.DOWN, Vector3.BACK, Vector3.LEFT) * Basis.from_scale(Vector3(1, -1 if sinistra and parte.ha_lato() else 1, 1))
 		var prova: Dictionary = parte.dati.get("ispezione", parte.dati.get("controllo"))

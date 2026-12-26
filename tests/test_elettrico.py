@@ -87,6 +87,14 @@ def test_varianti_senza_contatti():
     assert urti(m) == {} and urti(m, vicini()) == {}
 
 
+def test_col_tergicristallo():
+    """Fili, motorino e pompa non toccano la tiranteria e il serbatoio, neanche mentre gira."""
+    from tergi import montati as tergi, motorino
+    m = montati(senza=("motorino_tergicristallo",))
+    for g in (0.0, 0.25, 0.5, 0.75):
+        assert urti(m, tergi(giro=g) | motorino(g)) == {}, g
+
+
 def test_spine_infilate(cavi):
     """Ogni spina tocca il suo pezzo se la si spinge di 3 mm."""
     from abitacolo import montati as abitacolo

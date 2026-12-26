@@ -1,0 +1,69 @@
+{
+  "id": "spazzola_tergicristallo_pass",
+  "nome": "Spazzola del passeggero",
+  "gruppo": "tergi",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "gomma e acciaio",
+    "densita_kg_m3": 2400
+  },
+  "quote": {
+    "lunghezza": {
+      "valore": 400.0,
+      "unita": "mm",
+      "stato": "catalogo",
+      "nota": "Coppia Bosch Twin 3 397 118 304: 575 e 400 mm.",
+      "fonte": "bosch"
+    },
+    "altezza": {
+      "valore": 17.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "nuova": {
+      "etichetta": "Buona",
+      "modello": "res://modelli/spazzola_tergicristallo_pass_nuova.glb"
+    },
+    "indurita": {
+      "etichetta": "Indurita",
+      "modello": "res://modelli/spazzola_tergicristallo_pass_indurita.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Passa un dito sul filo della gomma, poi prova sul vetro bagnato.",
+    "azione": "Ispeziona",
+    "nuova": {
+      "esito": 0,
+      "testo": "Filo dritto e morbido. Si cambiano tutte e due insieme, una volta l'anno"
+    },
+    "indurita": {
+      "esito": 1,
+      "testo": "Gomma tagliata o dura: lascia righe e salta. Prima pulisci vetro e filo con l'alcol: se non basta, si cambia"
+    }
+  },
+  "mostra": [
+    [
+      "Lunghezza",
+      "lunghezza"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "spazzola": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752915",
+    "bosch": "https://www.auto-doc.it/champion/8216447"
+  }
+}

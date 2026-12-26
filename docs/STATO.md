@@ -209,6 +209,16 @@ Scheda unica: `docs/parti/scocca.md`. In tutto 27 quote da verificare, e tutte l
 
 Scheda unica: `docs/parti/carrozzeria.md`. In tutto 57 quote da verificare. Numero e posto delle viti dai disegni Fiat, pesi dai cataloghi, superfici ipotizzate.
 
+## Tergicristallo e lavavetri davanti
+
+| Componente | Stato |
+|---|---|
+| Tiranteria, bracci, spazzole, dadi, viti | Fatto: 7 schede |
+| Serbatoio, viti, tubo, ugelli | Fatto: 4 schede |
+| Vista "Tergi e lavavetri" | Fatto: si aziona, segue il vetro, 24 passi |
+
+Scheda unica: `docs/parti/tergi.md`. 36 quote da verificare.
+
 ## Gruppo 16: aria
 
 | Componente | Stato |
@@ -285,7 +295,7 @@ Scheda unica: `docs/parti/interni.md`. 42 quote da verificare. Coppie dal manual
 | Componente | Stato |
 |---|---|
 | Presa di diagnosi e tavola "Presa" nello schema | Fatto: 1 scheda, 4 guasti elettrici nuovi |
-| Vista "Diagnosi" | Fatto: 146 guasti su tutta l'auto, 81 prove, strumento con valori ed errori, giro guidato |
+| Vista "Diagnosi" | Fatto: 152 guasti su tutta l'auto, 84 prove, strumento con valori ed errori, giro guidato |
 
 Scheda unica: `docs/parti/diagnosi.md`. Compressione, codici P e posto della presa da confermare.
 
@@ -324,7 +334,7 @@ Codice pinza: Febi, Brembo e quasi tutti i rivenditori danno 77364842 a destra; 
 
 ## Gruppi successivi
 
-Serbatoio del lavavetri (la pompa N22 c'e'). Ogni circuito o pezzo nuovo porta anche i suoi guasti in `game/dati/diagnosi.json`.
+Ogni circuito o pezzo nuovo porta anche i suoi guasti in `game/dati/diagnosi.json`.
 
 ## Questioni aperte
 

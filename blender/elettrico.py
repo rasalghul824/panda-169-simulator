@@ -166,7 +166,7 @@ K72 = Terna(V((-60.0, -16.0, 2250.0)), SU, DIETRO)
 F11 = Terna(V((-430.0, -75.0, -560.0)), SX, SU)                # w = avanti; il faro destro
 F31 = Terna(V((-790.0, 20.0, 2740.0)), DX, SU)                 # w = indietro; il fanale destro
 N30 = Terna(V((-240.0, -1130.0, -520.0)), SX, SU)
-N15 = Terna(V((-700.0, -560.0, 250.0)), SX, SU)
+N15 = Terna(V((-790.0, -678.0, 222.0)) + V((-0.5896 * -72.0 - 0.8077 * -96.0, -286.0, 0.8077 * -72.0 - 0.5896 * -96.0)), SX, V((-0.8077, 0, -0.5896)))      # u = sinistra, v = verso il vetro; stesso posto di MANOVELLA e W_MOTORE in blender/tergi.py
 N22 = Terna(V((-90.0, 5.0, -500.0)), DX, DIETRO)
 # Comandi sulla faccia della plancia: w = verso chi guida. Tutti sulla consolle centrale (CONSOLLE in blender/plancia.py), posti misurati in foto.
 H42 = Terna(V((-484.0, MEZZERIA - 93.0, 745.0)), DX, SU)      # alzacristallo di chi guida, in fondo alla consolle; H43, del passeggero, e' lo specchio
@@ -232,7 +232,7 @@ PORTE = {
     "F11 a": (F11.p(0, 0, -72.2), DIETRO, 3, DX, None),
     "F11 b": (F11.p(80, 45, -44.2), DIETRO, 2, DX, None),
     "N30": (N30.p(0, 34.2, -14), SU, 2, DX, None),
-    "N15": (N15.p(-10, 0, 0) + SX * 92.2, SX, 4, SU, None),
+    "N15": (N15.p(82.2, 0, 0), SX, 4, N15.v, None),
     "N22": (V((-122.2, 5.0, -500.0)), SU, 2, DX, None),
     "F31": (F31.p(0, -30, -40.2), AVANTI, 6, SU, None),
     "N12": (V((-245.0, -523.0, -484.0)), DIETRO, 4, DX, None),      # blocchetto sul telaio dell'elettroventola

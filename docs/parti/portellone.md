@@ -112,7 +112,7 @@ La massa del fanale destro ora fa accendere fioca anche la freccia: la corrente 
 
 ## Non modellati
 
-Cilindretto, fermagli delle molle, viti della targa, serbatoio del liquido lavavetri.
+Cilindretto, fermagli delle molle, viti della targa.
 
 ## Come e' fatto
 

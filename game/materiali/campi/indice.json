@@ -5837,32 +5837,32 @@
  "motorino_tergicristallo_bloccato": {
   "file": "motorino_tergicristallo_bloccato",
   "min_mm": [
-   -760.158,
-   -646.3581,
-   211.842
+   -733.0718,
+   -1051.018,
+   174.4625
   ],
   "lati_mm": [
-   94.5,
-   173.88,
-   85.05
+   102.93,
+   175.2,
+   98.55
   ],
-  "passo_mm": 1.89,
-  "raggio_mm": 1.89
+  "passo_mm": 2.19,
+  "raggio_mm": 2.19
  },
  "motorino_tergicristallo_nuovo": {
   "file": "motorino_tergicristallo_bloccato",
   "min_mm": [
-   -760.158,
-   -646.3581,
-   211.842
+   -733.0718,
+   -1051.018,
+   174.4625
   ],
   "lati_mm": [
-   94.5,
-   173.88,
-   85.05
+   102.93,
+   175.2,
+   98.55
   ],
-  "passo_mm": 1.89,
-  "raggio_mm": 1.89
+  "passo_mm": 2.19,
+  "raggio_mm": 2.19
  },
  "faro_ant_nuovo": {
   "file": "faro_ant_nuovo",
@@ -8258,12 +8258,12 @@
  "paratia_marcia": {
   "file": "paratia_marcia",
   "min_mm": [
-   -790.6,
+   -795.8001,
    -1345.5999,
    206.4
   ],
   "lati_mm": [
-   792.0,
+   800.0,
    1336.0,
    144.0
   ],
@@ -8274,12 +8274,12 @@
  "paratia_nuova": {
   "file": "paratia_nuova",
   "min_mm": [
-   -790.6,
+   -795.8001,
    -1345.5999,
    206.4
   ],
   "lati_mm": [
-   792.0,
+   800.0,
    1336.0,
    144.0
   ],
@@ -8801,7 +8801,7 @@
  "griglia_parabrezza_buona": {
   "file": "griglia_parabrezza_buona",
   "min_mm": [
-   -773.2241,
+   -773.2099,
    -1267.224,
    163.776
   ],
@@ -8816,7 +8816,7 @@
  "griglia_parabrezza_rotta": {
   "file": "griglia_parabrezza_rotta",
   "min_mm": [
-   -773.2241,
+   -773.2099,
    -1267.224,
    163.776
   ],
@@ -14348,5 +14348,200 @@
   ],
   "passo_mm": 0.35,
   "raggio_mm": 0.35
+ },
+ "ugello_lavacristallo_buono": {
+  "file": "ugello_lavacristallo_buono",
+  "min_mm": [
+   -12.496,
+   -37.496,
+   -14.496
+  ],
+  "lati_mm": [
+   25.16,
+   48.28,
+   34.0
+  ],
+  "passo_mm": 0.68,
+  "raggio_mm": 0.68
+ },
+ "ugello_lavacristallo_otturato": {
+  "file": "ugello_lavacristallo_otturato",
+  "min_mm": [
+   -12.496,
+   -37.496,
+   -14.496
+  ],
+  "lati_mm": [
+   25.16,
+   48.28,
+   34.0
+  ],
+  "passo_mm": 0.68,
+  "raggio_mm": 0.68
+ },
+ "serbatoio_lavavetri_buono": {
+  "file": "serbatoio_lavavetri_buono",
+  "min_mm": [
+   -574.252,
+   -166.202,
+   -524.252
+  ],
+  "lati_mm": [
+   554.54,
+   200.38,
+   205.04
+  ],
+  "passo_mm": 4.66,
+  "raggio_mm": 4.66
+ },
+ "serbatoio_lavavetri_crepato": {
+  "file": "serbatoio_lavavetri_crepato",
+  "min_mm": [
+   -574.252,
+   -166.202,
+   -524.252
+  ],
+  "lati_mm": [
+   554.54,
+   200.38,
+   205.04
+  ],
+  "passo_mm": 4.66,
+  "raggio_mm": 4.66
+ },
+ "tiranteria_tergicristallo_buona": {
+  "file": "tiranteria_tergicristallo_buona",
+  "min_mm": [
+   -790.3654,
+   -1210.5801,
+   170.6618
+  ],
+  "lati_mm": [
+   129.6,
+   585.6,
+   100.8
+  ],
+  "passo_mm": 2.4,
+  "raggio_mm": 2.4
+ },
+ "tiranteria_tergicristallo_grippata": {
+  "file": "tiranteria_tergicristallo_buona",
+  "min_mm": [
+   -790.3654,
+   -1210.5801,
+   170.6618
+  ],
+  "lati_mm": [
+   129.6,
+   585.6,
+   100.8
+  ],
+  "passo_mm": 2.4,
+  "raggio_mm": 2.4
+ },
+ "braccio_tergicristallo_guida_nuovo": {
+  "file": "braccio_tergicristallo_guida_nuovo",
+  "min_mm": [
+   -862.2092,
+   -1162.01,
+   197.1483
+  ],
+  "lati_mm": [
+   104.55,
+   453.05,
+   86.1
+  ],
+  "passo_mm": 2.05,
+  "raggio_mm": 2.05
+ },
+ "braccio_tergicristallo_guida_piegato": {
+  "file": "braccio_tergicristallo_guida_piegato",
+  "min_mm": [
+   -862.2092,
+   -1162.01,
+   197.1483
+  ],
+  "lati_mm": [
+   104.55,
+   453.05,
+   86.1
+  ],
+  "passo_mm": 2.05,
+  "raggio_mm": 2.05
+ },
+ "braccio_tergicristallo_pass_nuovo": {
+  "file": "braccio_tergicristallo_pass_nuovo",
+  "min_mm": [
+   -838.7565,
+   -700.7781,
+   201.664
+  ],
+  "lati_mm": [
+   77.48,
+   362.07,
+   62.58
+  ],
+  "passo_mm": 1.49,
+  "raggio_mm": 1.49
+ },
+ "braccio_tergicristallo_pass_piegato": {
+  "file": "braccio_tergicristallo_pass_piegato",
+  "min_mm": [
+   -838.7565,
+   -700.7781,
+   201.664
+  ],
+  "lati_mm": [
+   77.48,
+   362.07,
+   62.58
+  ],
+  "passo_mm": 1.49,
+  "raggio_mm": 1.49
+ },
+ "dado_tergicristallo_nuovo": {
+  "file": "dado_tergicristallo_nuovo",
+  "min_mm": [
+   -8.2756,
+   -5.37,
+   -7.27
+  ],
+  "lati_mm": [
+   16.8,
+   6.3,
+   15.4
+  ],
+  "passo_mm": 0.35,
+  "raggio_mm": 0.35
+ },
+ "vite_tergicristallo_nuova": {
+  "file": "vite_tergicristallo_nuova",
+  "min_mm": [
+   -6.924,
+   -14.924,
+   -6.924
+  ],
+  "lati_mm": [
+   13.86,
+   20.58,
+   14.7
+  ],
+  "passo_mm": 0.42,
+  "raggio_mm": 0.42
+ },
+ "vite_lavavetri_nuova": {
+  "file": "vite_lavavetri_nuova",
+  "min_mm": [
+   -6.924,
+   -14.924,
+   -6.924
+  ],
+  "lati_mm": [
+   13.86,
+   20.58,
+   14.7
+  ],
+  "passo_mm": 0.42,
+  "raggio_mm": 0.42
  }
 }

@@ -1,0 +1,84 @@
+{
+  "id": "dado_tergicristallo",
+  "nome": "Dado del braccio tergicristallo",
+  "gruppo": "tergi",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "acciaio zincato",
+    "densita_kg_m3": 7850
+  },
+  "quote": {
+    "diametro_filetto": {
+      "valore": 8.0,
+      "unita": "mm",
+      "stato": "catalogo",
+      "nota": "Da misurare.",
+      "fonte": "braccio"
+    },
+    "passo_filetto": {
+      "valore": 1.25,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "altezza": {
+      "valore": 4.6,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Basso: sopra passa il bordo del cofano."
+    },
+    "chiave": {
+      "valore": 13.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "nuovo": {
+      "etichetta": "Nuovo",
+      "modello": "res://modelli/dado_tergicristallo_nuovo.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Sta sotto un cappuccio.",
+    "azione": "Ispeziona",
+    "nuovo": {
+      "esito": 0,
+      "testo": "M8 a 16 Nm, dal manuale Fiat. Lento: il braccio slitta sul millerighe e la spazzola non fa più il suo giro"
+    }
+  },
+  "mostra": [
+    [
+      "Filetto",
+      "diametro_filetto"
+    ],
+    [
+      "Chiave",
+      "chiave"
+    ]
+  ],
+  "serraggi": {
+    "braccio": {
+      "valore": 16,
+      "unita": "Nm",
+      "stato": "catalogo",
+      "fonte": "braccio",
+      "nota": "Manuale Fiat."
+    }
+  },
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "braccio": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752916"
+  }
+}

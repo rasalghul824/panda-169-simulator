@@ -260,7 +260,7 @@ func _esegui() -> void:
 	verifica("2,4 mm" in visore.esito.text and not visore.contenuto.ruota.visible, "tolta la ruota mostra la sporgenza del pistoncino")
 
 	# Viste di tutta l'auto: ogni passo porta la sua proprieta' al valore giusto e la camera torna indietro.
-	for v in ["sterzo", "impianto_freni", "comandi", "alimentazione", "scarico", "scocca", "cellula", "porte", "interni", "carrozzeria", "aria", "plancia", "raffreddamento"]:
+	for v in ["sterzo", "impianto_freni", "comandi", "alimentazione", "scarico", "scocca", "cellula", "porte", "interni", "tergi", "carrozzeria", "aria", "plancia", "raffreddamento"]:
 		_premi_vista(visore, v)
 		verifica(not visore.lati.visible and visore.cursore.visible == (v in ["sterzo", "raffreddamento", "alimentazione", "aria"]), v + ": nessun lato da scegliere")
 		for p in visore._passi():
@@ -1323,7 +1323,7 @@ func _prova_plancia() -> void:
 
 ## Cellula, porte e interni: ogni pezzo in sede, moti, smontaggio e ritorno. Stessi numeri di tests/abitacolo.py.
 func _prova_abitacolo() -> void:
-	for e: GruppoAuto in [Cellula.new(), Porte.new(), Interni.new()]:
+	for e: GruppoAuto in [Cellula.new(), Porte.new(), Interni.new(), Tergi.new()]:
 		var chi: String = e.file()
 		root.add_child(e)
 		e.monta(false)
@@ -1378,13 +1378,28 @@ func _prova_abitacolo() -> void:
 			e.sedili = 1.0
 			verifica(is_equal_approx(e.moto("sedile_ant destro tessuto").origin.z, 45.0), "interni: sedili indietro di 45 mm")
 			e.sedili = 0.0
+		if e is Tergi:
+			e.giri = 0.5
+			var su_guida: Vector3 = e.moto("spazzola_tergicristallo_guida gomma") * (e._v(e.moti.guida.cerniera) + Vector3(0, -400, 0))
+			verifica(su_guida.distance_to(e._v(e.moti.guida.cerniera) + Vector3(0, -400, 0)) > 300.0, "tergi: a mezzo giro la spazzola è salita")
+			for g in 24:
+				e.giri = g / 24.0
+				for k in ["guida", "pass"]:  # l'asta lega sempre la leva alla manovella
+					var p: Vector3 = e._v(e.moti[k].perno_asta)
+					verifica((e.moto("tiranteria_tergicristallo asta_" + k) * p).distance_to(e.moto("motorino_tergicristallo manovella") * p) < 0.05, "tergi: l'asta %s resta sulla manovella" % k)
+			e.giri = 1.0
+			verifica(e.moto("braccio_tergicristallo_guida braccio").is_equal_approx(Transform3D()), "tergi: dopo un giro il braccio e' a riposo")
+			e.giri = 0.0
+			e.cofano_aperto = 1.0
+			verifica(e.moto("tubo_lavacristallo scocca").is_equal_approx(Transform3D()) and e.moto("tubo_lavacristallo cofano").is_equal_approx(e.moto("cofano_ant carrozzeria")), "tergi: il tubo si piega con la cerniera del cofano")
+			e.cofano_aperto = 0.0
 		var fatti := []
 		for p in e.PASSI:
 			e.set(p[1], p[2])
 			fatti.append(p[1])
 			for v in e.voci:
 				if v.mosse.any(func(m): return e.get(m[0]) == 1.0 and m[4] == 1.0):
-					verifica(v.nodo.visible == (e is Cellula), "%s: dopo %s, %s" % [chi, p[1], v.nome])
+					verifica(v.nodo.visible == (e is Cellula or v.mosse.all(func(m): return e.get(m[0]) != 1.0 or e.resta(m[0]))), "%s: dopo %s, %s" % [chi, p[1], v.nome])
 		verifica(e.mosse().keys().all(func(k): return fatti.count(k) == 2), "%s: ogni passo si fa e si disfa una volta" % chi)
 		verifica(e.voci.all(func(v): return v.nodo.visible and v.nodo.transform.is_equal_approx(prima[v.nome])), "%s: a fine giro ogni pezzo e' in sede" % chi)
 		e.free()
