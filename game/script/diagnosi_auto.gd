@@ -11,8 +11,8 @@ const TENUE := Color("9fb0c0")
 const PIENO := Color("ffb340")
 const BUONO := Color("6fcf97")
 const ROSSO := Color("ff7b72")
-const PAGINE := ["Auto", "Scanner", "Prove", "Quaderno", "Sostituisci", "Multimetro", "Oscilloscopio", "Cavi"]
-const IN_FILA := [0, 1, 5, 6, 7, 2, 3, 4]  ## Ordine delle linguette: gli strumenti stanno insieme.
+const PAGINE := ["Auto", "Scanner", "Prove", "Quaderno", "Sostituisci", "Multimetro", "Oscilloscopio", "Cavi", "Ascolta"]
+const IN_FILA := [0, 8, 1, 5, 6, 7, 2, 3, 4]  ## Ordine delle linguette: gli strumenti stanno insieme.
 const TUTTI := "Tutta l'auto"
 const COLLEGA := 5         ## Minuti per collegare lo strumento.
 const SPIE := {"batteria": ROSSO, "motore": PIENO, "olio": ROSSO, "temperatura": ROSSO, "chiave": PIENO, "ABS": PIENO, "servosterzo": ROSSO, "avaria luci": PIENO, "airbag": ROSSO, "freni": ROSSO}
@@ -58,6 +58,7 @@ var scanner: Scanner
 var multimetro: Multimetro
 var oscilloscopio: Oscilloscopio
 var banco: BancoCavi
+var ascolto: Ascolto
 var riparati := {}           ## Fili tagliati o rifatti: id -> ohm.
 var _nuova := {}             ## Strumenti da azzerare: l'auto e' cambiata.
 var _linguette := []
@@ -171,7 +172,7 @@ func _visita() -> void:
 	quaderno = {}
 	appunti = {}
 	misurati = {}
-	_nuova = {1: true, 5: true, 6: true, 7: true}
+	_nuova = {1: true, 5: true, 6: true, 7: true, 8: true}
 	riparati = {}
 	collegato = false
 	cancellati = false
@@ -279,10 +280,10 @@ func mostra_pagina(i: int) -> void:
 		(_linguette[k] as Button).modulate = BUONO if k == i else Color.WHITE
 	for n in _corpo.get_children():
 		_corpo.remove_child(n)
-		if not n in [scanner, multimetro, oscilloscopio, banco]:  # gli strumenti restano com'erano
+		if not n in [scanner, multimetro, oscilloscopio, banco, ascolto]:  # gli strumenti restano com'erano
 			n.queue_free()
 	(_linguette[4] as Button).disabled = not esercizio or risolto
-	[_pagina_auto, _pagina_strumento, _pagina_prove, _pagina_quaderno, _pagina_pezzi, _pagina_multimetro, _pagina_oscilloscopio, _pagina_cavi][i].call()
+	[_pagina_auto, _pagina_strumento, _pagina_prove, _pagina_quaderno, _pagina_pezzi, _pagina_multimetro, _pagina_oscilloscopio, _pagina_cavi, _pagina_ascolta][i].call()
 	if a_lezione:
 		_da_telefono(i)
 	_scrivi_conto()
@@ -290,7 +291,7 @@ func mostra_pagina(i: int) -> void:
 
 ## Testi piu' grandi, e la pagina scorre: i pezzi elettrici sono cinquanta. Ogni pagina ricorda dov'era.
 func _da_telefono(i: int) -> void:
-	if i in [1, 5, 6, 7]:
+	if i in [1, 5, 6, 7, 8]:
 		return  # gli strumenti hanno le loro misure
 	if _corpo.get_child(0) is ScrollContainer:
 		return  # gia' fatto: cambiando pagina si passa di qui due volte
@@ -433,6 +434,23 @@ func _pagina_cavi() -> void:
 		_messaggio = ""
 
 
+func _pagina_ascolta() -> void:
+	if ascolto == null:
+		ascolto = Ascolto.new(self)
+	_corpo.add_child(ascolto)
+	if _nuova.get(8, false):
+		_nuova.erase(8)
+		ascolto.nuovo()
+	else:
+		ascolto.scrivi()
+
+
+## Dalla prova si va ad ascoltare, con l'auto gia' messa come serve.
+func ascolta(id: String) -> void:
+	mostra_pagina(8)
+	ascolto.prepara(SuoniAuto.dati().prove[id])
+
+
 ## Un filo e' stato giuntato bene. Se era lui il malato l'auto e' guarita, se no si e' tagliato un filo sano.
 func filo_rifatto(c: Dictionary, malato: bool, _euro: float) -> void:
 	annota("Filo rifatto: " + c.nome, "giunta buona")
@@ -483,6 +501,8 @@ func _pagina_prove() -> void:
 	if quaderno.has(d.id):
 		r.add_child(_testo(quaderno[d.id], 20, PIENO))
 		r.add_child(_testo("Buono: " + buono(d), 14, TENUE))
+		if SuoniAuto.dati().prove.has(d.id):
+			r.add_child(_bottone("Ascoltala", ascolta.bind(d.id), 40))
 	else:
 		r.add_child(_bottone("Fai la prova (%d minuti)" % d.minuti, func() -> void: prova(d.id), 40))
 	if a_lezione:

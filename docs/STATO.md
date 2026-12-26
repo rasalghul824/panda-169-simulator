@@ -10,7 +10,11 @@ Corretto il 26 dicembre: l'albero dello sterzo attraversava il servofreno. Il gi
 
 ## Impara: come funziona, e diagnosi meccanica
 
-Fatto il 26 dicembre: 14 temi di teoria con disegni che si muovono (`solo_teoria.gd`) e 12 lezioni di diagnosi meccanica (`solo_elettrica.gd`). Guida: `docs/IMPARA.md`. Mancano ancora: suoni dell'auto, guasti doppi e intermittenti, un esame finale, clima e convergenza.
+Fatto il 26 dicembre: 14 temi di teoria con disegni che si muovono (`solo_teoria.gd`) e 12 lezioni di diagnosi meccanica (`solo_elettrica.gd`). Guida: `docs/IMPARA.md`. Mancano ancora: guasti doppi e intermittenti, un esame finale, clima e convergenza.
+
+## Suoni dell'auto
+
+Fatto il 26 dicembre: pagina "Ascolta" nella Diagnosi, 27 regole tra guasto e rumore, due lezioni e "Allena l'orecchio". Guida: `docs/SUONI.md`. Prove: `solo_suoni.gd`, `tests/test_suoni.py`. Il timbro e' ricostruito: da confrontare con l'auto vera.
 
 ## Freni davanti: ordine del manuale
 

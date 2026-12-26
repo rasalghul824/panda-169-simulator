@@ -77,6 +77,10 @@ func _lezione(c: Dictionary) -> void:
 			e.fallo_per_me()
 			var manca := e.condizioni(x).filter(func(q: Array) -> bool: return not q[1].call()).map(func(q: Array) -> String: return q[0])
 			verifica(manca.is_empty() and int(e.diagnosi.pagina) == DiagnosiAuto.PAGINE.find(x.vuole.pagina), "%s, «Fallo per me» %s" % [dove, manca])
+			if x.get("sente"):
+				var ora := SuoniAuto.livelli(e.diagnosi.paziente, e.diagnosi.ascolto.suoni.stato)
+				var chi: String = x.sente.trim_prefix("!")
+				verifica(ora.has(chi) != x.sente.begins_with("!") and ora.get(chi, [1.0])[0] > 0.1, "%s: si sente %s" % [dove, ora])
 			if x.has("dice"):
 				verifica(x.dice in e.lettura(), "%s: «%s»" % [dove, e.lettura()])
 			if x.has("atteso") or x.has("basso"):

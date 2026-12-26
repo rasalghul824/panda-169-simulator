@@ -32,6 +32,7 @@ static func guida() -> Dictionary:
 func _ready() -> void:
 	layer = 5
 	_applica_testo(testo_grande())
+	_applica_suoni(suoni_accesi())
 
 
 func chiudi() -> void:
@@ -284,6 +285,10 @@ func impara() -> void:
 	elif _gruppo in [ScuolaElettrica.GRUPPO, ScuolaElettrica.MECCANICA]:
 		due[1].add_child(_testo("Orecchie, mani e manometro: prima l'auto sana, poi quelle malate. Ogni prova dice qualcosa e toglie di mezzo il resto." if _gruppo == ScuolaElettrica.MECCANICA else "Un componente alla volta: lo schema dice dove misurare, multimetro e oscilloscopio dicono che cosa succede. Vai in ordine.", 20, TENUE))
 		schemi = ScuolaElettrica.del_gruppo(_gruppo)
+		if _gruppo == ScuolaElettrica.MECCANICA:
+			var o := _bottone("Allena l'orecchio\nDieci rumori a caso: indovina chi è.%s" % (" Il tuo massimo: %d su 10." % Orecchio.massimo() if Orecchio.massimo() else ""), orecchio)
+			o.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			due[1].add_child(o)
 		for i in schemi.size():
 			var c: Dictionary = schemi[i]
 			var b := _bottone("%d. %s\n%s%s" % [i + 1, c.titolo, c.breve, ["", ". Fatta", ". Fatta, anche da solo"][gioco.elettrica.fatto(c.id)]], corso_elettrico.bind(c.id))
@@ -329,6 +334,13 @@ func fine_elettrica(id: String, solo: bool, testo: String) -> void:
 	if i < tutte.size() - 1:
 		_piede.add_child(_bottone("Prossima: %s" % tutte[i + 1].titolo, corso_elettrico.bind(tutte[i + 1].id), solo))
 	_piede.add_child(_bottone("Un altro guasto" if solo else "Ora da solo", _con_attesa(gioco.elettrica.avvia.bind(id, true)), not solo))
+
+
+## Dieci rumori da riconoscere.
+func orecchio() -> void:
+	_gruppo = ScuolaElettrica.MECCANICA
+	_apri("orecchio", "Allena l'orecchio", impara)
+	_corpo.add_child(Orecchio.new(self))
 
 
 ## Finita una teoria: quello che resta in testa, e dove metterlo in pratica.
@@ -432,8 +444,25 @@ func opzioni() -> void:
 	_corpo.add_child(_bottone("Testi: %s" % ("grandi" if testo_grande() else "normali"), func() -> void:
 		_applica_testo(not testo_grande(), true)
 		opzioni()))
+	_corpo.add_child(_bottone("Suoni: %s" % ("accesi" if suoni_accesi() else "spenti"), func() -> void:
+		_applica_suoni(not suoni_accesi(), true)
+		opzioni()))
 	_corpo.add_child(_testo("Testi grandi ingrandisce tutto il gioco: adatto ai telefoni.", CORPO, TENUE))
 	_piede.add_child(_bottone("Fatto", inizio, true))
+
+
+static func suoni_accesi() -> bool:
+	var f := ConfigFile.new()
+	return f.get_value("suoni", "accesi", true) if f.load(OPZIONI) == OK else true
+
+
+func _applica_suoni(accesi: bool, ricorda := false) -> void:
+	AudioServer.set_bus_mute(0, not accesi)
+	if ricorda:
+		var f := ConfigFile.new()
+		f.load(OPZIONI)
+		f.set_value("suoni", "accesi", accesi)
+		f.save(OPZIONI)
 
 
 ## Sul telefono parte coi testi grandi.

@@ -1256,6 +1256,329 @@
      "dopo": "Causa comune a tutte. Si guardano cavo e registro prima di dare la colpa al cambio."
     }
    ]
+  },
+  {
+   "id": "orecchio_motore",
+   "gruppo": "Diagnosi meccanica",
+   "titolo": "L'orecchio sul motore",
+   "breve": "Che cosa cambia coi giri, col freddo, col posto da cui ascolti.",
+   "capire": "Un rumore ha tre indirizzi: QUANDO c'è, CHE COSA segue, DA DOVE viene. Cambi una cosa alla volta: se il rumore cambia con lei, il pezzo è legato a quella cosa. I giri fanno cantare tutto quello che gira col motore, anche da fermi.",
+   "sicurezza": "Orecchio vicino al motore acceso: maniche strette, capelli legati, niente sciarpa. All'aperto o con l'aspiratore: lo scarico uccide. Un bastone di legno o uno stetoscopio tiene lontana la testa.",
+   "guasti": [
+    "valvola_bruciata",
+    "cinghia_servizi",
+    "tenditore",
+    "flessibile",
+    "reggispinta",
+    "supporto_motore"
+   ],
+   "passi": [
+    {
+     "titolo": "La chiave",
+     "testo": "Prima il motorino, poi il motore che prende.",
+     "vuole": {
+      "pagina": "Ascolta",
+      "fai": "avvia"
+     },
+     "sente": null,
+     "dopo": "Gira svelto, ansima a ogni compressione, parte subito. Questo è il suono buono: tienilo in testa.",
+     "legge": false
+    },
+    {
+     "titolo": "Il minimo buono",
+     "testo": "Orecchio sul motore. Guarda anche l'onda.",
+     "vuole": {
+      "pagina": "Ascolta",
+      "motore": 1,
+      "dove": "cofano"
+     },
+     "sente": "minimo",
+     "dopo": "Colpi uguali, a distanza uguale.",
+     "legge": false
+    },
+    {
+     "titolo": "Un colpo che manca",
+     "testo": "Altra auto. Ascolta e conta: uno, due, tre... vuoto.",
+     "vuole": {
+      "pagina": "Ascolta",
+      "motore": 1,
+      "dove": "cofano"
+     },
+     "sente": "minimo_tre",
+     "dopo": "Zoppica sempre nello stesso punto: un cilindro non lavora. Nell'onda si vede il buco.",
+     "legge": false,
+     "auto": "valvola_bruciata"
+    },
+    {
+     "titolo": "Al mattino fischia",
+     "testo": "Altra auto, motore freddo.",
+     "vuole": {
+      "pagina": "Ascolta",
+      "motore": 1,
+      "dove": "cofano",
+      "freddo": 1
+     },
+     "sente": "cinghia",
+     "dopo": "Stride a scatti: la cinghia slitta sulla puleggia.",
+     "legge": false,
+     "auto": "cinghia_servizi"
+    },
+    {
+     "titolo": "E da calda?",
+     "testo": "Cambia una cosa sola: il motore caldo.",
+     "vuole": {
+      "pagina": "Ascolta",
+      "motore": 1,
+      "dove": "cofano",
+      "freddo": 0
+     },
+     "sente": "!cinghia",
+     "dopo": "Sparito. Un difetto che c'è solo a freddo va cercato a freddo.",
+     "legge": false
+    },
+    {
+     "titolo": "Un fischio fermo",
+     "testo": "Altra auto, dallo stesso lato. Alza i giri.",
+     "vuole": {
+      "pagina": "Ascolta",
+      "motore": 1,
+      "dove": "cofano",
+      "giri": 1800
+     },
+     "sente": "tenditore",
+     "dopo": "Nota continua, che sale coi giri. Non stride a scatti: è un cuscinetto, non la cinghia.",
+     "legge": false,
+     "auto": "tenditore"
+    },
+    {
+     "titolo": "Da dove viene?",
+     "testo": "Altra auto: rumore da trattore. Spostati sotto.",
+     "vuole": {
+      "pagina": "Ascolta",
+      "motore": 1,
+      "dove": "sotto"
+     },
+     "sente": "trattore",
+     "dopo": "Sotto è fortissimo: lo scarico è aperto davanti, al flessibile.",
+     "legge": false,
+     "auto": "flessibile"
+    },
+    {
+     "titolo": "Il pedale parla",
+     "testo": "Altra auto. Premi la frizione.",
+     "vuole": {
+      "pagina": "Ascolta",
+      "motore": 1,
+      "dove": "abitacolo",
+      "frizione": 1
+     },
+     "sente": "reggispinta",
+     "dopo": "Nasce premendo il pedale: il reggispinta. Se sparisse premendo, sarebbe un cuscinetto del cambio.",
+     "legge": false,
+     "auto": "reggispinta"
+    },
+    {
+     "titolo": "Segue i giri",
+     "domanda": "Da fermo in folle, il rumore sale coi giri. Quale di questi è innocente?",
+     "risposte": [
+      "Il cuscinetto della ruota",
+      "L'alternatore",
+      "La pompa dell'acqua"
+     ],
+     "giusta": 0,
+     "dopo": "Le ruote sono ferme. Tutto ciò che la cinghia muove, invece, sale coi giri."
+    }
+   ]
+  },
+  {
+   "id": "orecchio_ruote",
+   "gruppo": "Diagnosi meccanica",
+   "titolo": "L'orecchio sulle ruote",
+   "breve": "In folle, a motore spento, in curva: separare le ruote dal motore.",
+   "capire": "In folle puoi cambiare i giri senza cambiare la velocità. Se il rumore resta uguale, il motore è innocente. Poi si sterza: il peso va dalla parte opposta e carica quella ruota. Poi si frena, e per ultimo si cerca la strada rotta.",
+   "sicurezza": "Queste prove si fanno in una strada chiusa o in un piazzale. A motore spento il servofreno smette di aiutare e lo sterzo si indurisce: mai farlo nel traffico. Sul ponte, dita lontane dalle ruote che girano.",
+   "guasti": [
+    "cuscinetto",
+    "semiasse",
+    "bielletta",
+    "duomo",
+    "pastiglie_finite",
+    "disco_storto",
+    "sincronizzatore"
+   ],
+   "passi": [
+    {
+     "titolo": "La strada sana",
+     "testo": "A 60 all'ora.",
+     "vuole": {
+      "pagina": "Ascolta",
+      "motore": 1,
+      "dove": "abitacolo",
+      "kmh": 60
+     },
+     "sente": "rotolamento",
+     "dopo": "Gomme, aria e motore. È il fondo: il difetto è quello che c'è in più.",
+     "legge": false
+    },
+    {
+     "titolo": "Un ronzio in più",
+     "testo": "Altra auto, stessa velocità.",
+     "vuole": {
+      "pagina": "Ascolta",
+      "motore": 1,
+      "dove": "abitacolo",
+      "kmh": 60
+     },
+     "sente": "cuscinetto",
+     "dopo": "Un rombo sotto a tutto. Motore o ruote?",
+     "legge": false,
+     "auto": "cuscinetto"
+    },
+    {
+     "titolo": "Spegni il motore",
+     "testo": "In discesa, in folle. Resta solo quello che fanno le ruote.",
+     "vuole": {
+      "pagina": "Ascolta",
+      "motore": 0,
+      "dove": "abitacolo",
+      "kmh": 60
+     },
+     "sente": "cuscinetto",
+     "dopo": "C'è ancora: sono le ruote.",
+     "legge": false
+    },
+    {
+     "titolo": "Quale lato?",
+     "testo": "Sterza a sinistra: il peso va a destra.",
+     "vuole": {
+      "pagina": "Ascolta",
+      "dove": "abitacolo",
+      "kmh": 60,
+      "sterzo": -1
+     },
+     "sente": "cuscinetto",
+     "dopo": "Più forte. Il sospetto è la ruota destra.",
+     "legge": false
+    },
+    {
+     "titolo": "L'altra curva",
+     "testo": "Adesso a destra.",
+     "vuole": {
+      "pagina": "Ascolta",
+      "dove": "abitacolo",
+      "kmh": 60,
+      "sterzo": 1
+     },
+     "sente": "cuscinetto",
+     "dopo": "Quasi sparisce: la ruota destra si è scaricata.",
+     "legge": false
+    },
+    {
+     "titolo": "La prova sul ponte",
+     "testo": "Orecchio alla ruota destra.",
+     "vuole": {
+      "pagina": "Ascolta",
+      "dove": "ruota_dx",
+      "kmh": 40,
+      "sterzo": 0
+     },
+     "sente": "cuscinetto",
+     "dopo": "Eccolo, nudo. Confronta con la sinistra prima di firmare la diagnosi.",
+     "legge": false
+    },
+    {
+     "titolo": "A ruote girate",
+     "testo": "Altra auto: piano, sterzo a sinistra.",
+     "vuole": {
+      "pagina": "Ascolta",
+      "dove": "abitacolo",
+      "kmh": 12,
+      "sterzo": -1
+     },
+     "sente": "semiasse",
+     "dopo": "Tac tac tac che va con le ruote: giunto della semiasse.",
+     "legge": false,
+     "auto": "semiasse"
+    },
+    {
+     "titolo": "Dritto",
+     "testo": "Raddrizza e basta.",
+     "vuole": {
+      "pagina": "Ascolta",
+      "dove": "abitacolo",
+      "kmh": 12,
+      "sterzo": 0
+     },
+     "sente": "!semiasse",
+     "dopo": "Tace. Il giunto batte quando lavora piegato.",
+     "legge": false
+    },
+    {
+     "titolo": "Strada rotta",
+     "testo": "Altra auto, 20 all'ora.",
+     "vuole": {
+      "pagina": "Ascolta",
+      "dove": "abitacolo",
+      "kmh": 20,
+      "buche": 1
+     },
+     "sente": "toc_secco",
+     "dopo": "Secco e doppio: la bielletta, metallo su metallo.",
+     "legge": false,
+     "auto": "bielletta"
+    },
+    {
+     "titolo": "Un altro colpo",
+     "testo": "Altra auto, stessa strada.",
+     "vuole": {
+      "pagina": "Ascolta",
+      "dove": "abitacolo",
+      "kmh": 20,
+      "buche": 1
+     },
+     "sente": "colpo_sordo",
+     "dopo": "Sordo e lungo: gomma schiacciata. È il supporto alto dell'ammortizzatore.",
+     "legge": false,
+     "auto": "duomo"
+    },
+    {
+     "titolo": "Frena",
+     "testo": "Altra auto, a 50.",
+     "vuole": {
+      "pagina": "Ascolta",
+      "dove": "abitacolo",
+      "kmh": 50,
+      "freno": 1
+     },
+     "sente": "stridio",
+     "dopo": "Ferro sul disco: pastiglie finite. Non si aspetta domani.",
+     "legge": false,
+     "auto": "pastiglie_finite"
+    },
+    {
+     "titolo": "Le marce",
+     "testo": "Altra auto, prova tutte e cinque.",
+     "vuole": {
+      "pagina": "Ascolta",
+      "fai": "marce"
+     },
+     "sente": null,
+     "dopo": "Quattro entrano con un colpo solo, la seconda gratta: il suo sincronizzatore.",
+     "legge": false,
+     "auto": "sincronizzatore"
+    },
+    {
+     "titolo": "Chi segue che cosa?",
+     "domanda": "A 60 in folle alzi i giri a 3000. Il ronzio non cambia. Dove cerchi?",
+     "risposte": [
+      "Nelle ruote",
+      "Nell'alternatore",
+      "Nella frizione"
+     ],
+     "giusta": 0,
+     "dopo": "La velocità è rimasta uguale, i giri no: il rumore è fedele alla velocità."
+    }
+   ]
   }
  ]
 }

@@ -225,6 +225,10 @@ func condizioni(x: Dictionary) -> Array:
 		out.append(["Filo: %s" % RiparaFilo.scheda(v.cavo).nome, func() -> bool: return b.cavo == v.cavo, func() -> void: b.scegli(v.cavo), []])
 		if v.has("fin_qui"):
 			out.append([BancoCavi.TITOLI[v.fin_qui], func() -> bool: return b.arrivato(v.fin_qui), func() -> void: b.fai_bene(v.fin_qui), []])
+	elif v.get("pagina", "") == "Ascolta":
+		if d.ascolto == null or d._nuova.get(8, false):
+			return out
+		_dell_ascolto(v, out)
 	elif v.has("prova"):
 		var s := Paziente.scheda_prova(v.prova)
 		out.append(["Scheda «%s»" % s.area, func() -> bool: return d.area_prove == s.area, func() -> void:
@@ -294,6 +298,34 @@ func _del_multimetro(v: Dictionary, out: Array) -> void:
 		out.append(["Tocca il simbolo %s" % v.pezzo, func() -> bool: return m.foglio.scelto == v.pezzo, func() -> void:
 			m.foglio.scelto = v.pezzo
 			m.foglio._aggiorna(), [v.pezzo]])
+
+
+const TASTI := {"avvia": "Avvia", "pompa": "Pompa in MAR", "parti": "Parti da fermo", "marce": "Passa le marce"}
+const SI_NO := {"frizione": ["Pedale su", "Frizione giù"], "freno": ["Lascia il freno", "Frena"], "buche": ["Strada liscia", "Strada rotta"], "freddo": ["Motore caldo", "Motore freddo"]}
+
+
+func _dell_ascolto(v: Dictionary, out: Array) -> void:
+	var a := diagnosi.ascolto
+	var s := a.suoni.stato
+	if v.has("fai"):
+		out.append(["Premi «%s» e ascolta" % TASTI[v.fai], func() -> bool: return a.fatti.has(v.fai), func() -> void: a.fai(v.fai), []])
+	if v.has("motore"):
+		out.append(["Avvia il motore" if v.motore else "Motore spento", func() -> bool: return int(s.motore) == int(v.motore), func() -> void:
+			a.suoni.spegni()
+			if v.motore:
+				a.suoni.accendi()
+			a.scrivi(), []])
+	if v.has("dove"):
+		out.append(["Ascolta: %s" % SuoniAuto.dati().posti[v.dove].to_lower(), func() -> bool: return s.dove == v.dove, func() -> void: a.metti("dove", v.dove), []])
+	if v.has("giri"):
+		out.append(["Porta il motore oltre %d giri" % v.giri if v.giri > 1000 else "Torna al minimo", func() -> bool: return s.giri >= v.giri if v.giri > 1000 else s.giri < 1000.0, func() -> void: a.metti("giri", maxf(v.giri, a.suoni.minimo) if v.giri > 1000 else a.suoni.minimo), []])
+	if v.has("kmh"):
+		out.append(["Velocità attorno a %d" % v.kmh if v.kmh > 0 else "Ruote ferme", func() -> bool: return absf(s.kmh - v.kmh) <= (8.0 if v.kmh > 0 else 0.5), func() -> void: a.metti("kmh", float(v.kmh)), []])
+	if v.has("sterzo"):
+		out.append([["Sterza a sinistra", "Raddrizza", "Sterza a destra"][int(v.sterzo) + 1], func() -> bool: return int(s.sterzo) == int(v.sterzo), func() -> void: a.metti("sterzo", int(v.sterzo)), []])
+	for k: String in SI_NO:
+		if v.has(k):
+			out.append([SI_NO[k][int(v[k])], func() -> bool: return int(s[k]) == int(v[k]), func() -> void: a.metti(k, int(v[k])), []])
 
 
 func _dell_oscilloscopio(v: Dictionary, out: Array) -> void:
@@ -383,6 +415,8 @@ func lettura() -> String:
 			return diagnosi.oscilloscopio.letture[0] if diagnosi.oscilloscopio else ""
 		"Cavi":
 			return Paziente.virgola(diagnosi.banco.caduta(), 2) + " V di caduta" if diagnosi.banco and diagnosi.banco.fase() == "collauda" else ""
+		"Ascolta":
+			return ""
 		"Prove":
 			return diagnosi.quaderno.get(x.vuole.prova, "")
 		"Scanner":

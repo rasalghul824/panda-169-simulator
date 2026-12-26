@@ -1,0 +1,140 @@
+{
+ "nota": "Che cosa si sente, dove e quando. I file li fa strumenti/suoni.py. `con` = condizioni [da, a]; `segue` = giri o kmh, `base` = a quanto e' stato fatto il suono; `dove` = quanto si sente da quel posto; `sterzo` = quanto cambia sterzando (-1 sinistra). Volumi stimati. Buche e rotolamento solo in abitacolo: gli altri posti sono sul ponte.",
+ "posti": {
+  "abitacolo": "In abitacolo",
+  "cofano": "Sul motore",
+  "sotto": "Da sotto",
+  "ruota_dx": "Ruota destra",
+  "ruota_sx": "Ruota sinistra",
+  "dietro": "Allo scarico"
+ },
+ "marce": {
+  "sincronizzatore": [
+   2
+  ],
+  "rulli_sincro": [
+   3,
+   4
+  ],
+  "cursori_sincro": [
+   1,
+   2
+  ]
+ },
+ "prove": {
+  "minimo": {
+   "dove": "cofano",
+   "giri": 1
+  },
+  "strada": {
+   "dove": "abitacolo",
+   "giri": 1,
+   "kmh": 50
+  },
+  "sotto_cofano": {
+   "dove": "cofano",
+   "giri": 1
+  },
+  "avviamento": {
+   "fai": "avvia"
+  },
+  "pompa": {
+   "fai": "pompa"
+  },
+  "scarico": {
+   "dove": "sotto",
+   "giri": 1,
+   "freddo": 1
+  },
+  "cinghia_servizi": {
+   "dove": "cofano",
+   "giri": 1,
+   "freddo": 1
+  },
+  "ronzio": {
+   "dove": "ruota_dx",
+   "kmh": 40
+  },
+  "frizione_rumore": {
+   "dove": "abitacolo",
+   "giri": 1,
+   "frizione": 1
+  },
+  "innesti": {
+   "fai": "marce"
+  },
+  "supporti": {
+   "fai": "parti"
+  },
+  "duomo": {
+   "dove": "cofano",
+   "sterzo": 1
+  },
+  "trafilaggi": {
+   "dove": "cofano",
+   "giri": 1
+  },
+  "plastiche": {
+   "dove": "abitacolo",
+   "giri": 1,
+   "kmh": 40,
+   "buche": 1
+  },
+  "tubi_rigidi": {
+   "dove": "abitacolo",
+   "giri": 1,
+   "kmh": 30,
+   "buche": 1
+  }
+ },
+ "regole": [
+  {"suono": "cinghia", "guasti": ["cinghia_servizi"], "dove": {"cofano": 1, "abitacolo": 0.45, "sotto": 0.4, "ruota_dx": 0.35}, "volume": 1.0, "segue": "giri", "base": 820, "con": {"giri": [400, 9000], "freddo": [1, 1]}},
+  {"suono": "tenditore", "guasti": ["tenditore"], "dove": {"cofano": 1, "abitacolo": 0.35, "sotto": 0.4, "ruota_dx": 0.45}, "volume": 1.0, "segue": "giri", "base": 820, "con": {"giri": [400, 9000]}},
+  {"suono": "sibilo", "guasti": ["aria_servofreno"], "dove": {"cofano": 1, "abitacolo": 0.35}, "volume": 1.0, "con": {"giri": [400, 2000]}},
+  {"suono": "sibilo", "guasti": ["guarnizione_farfalla"], "dove": {"cofano": 0.45, "abitacolo": 0.05}, "volume": 1.0, "con": {"giri": [400, 1500]}},
+  {"suono": "soffio_pedale", "guasti": ["servofreno"], "dove": {"abitacolo": 1, "cofano": 0.15}, "volume": 1.0, "con": {"giri": [400, 9000]}},
+  {"suono": "crepa", "guasti": ["collettore_crepato"], "dove": {"cofano": 1, "sotto": 0.6, "abitacolo": 0.5, "ruota_dx": 0.3}, "volume": 1.0, "segue": "giri", "base": 820, "con": {"giri": [400, 9000], "freddo": [1, 1]}},
+  {"suono": "punterie", "guasti": ["pompa_olio"], "dove": {"cofano": 1, "abitacolo": 0.4, "sotto": 0.4}, "volume": 1.0, "segue": "giri", "base": 820, "con": {"giri": [400, 9000], "freddo": [0, 0]}},
+  {"suono": "trattore", "guasti": ["flessibile"], "dove": {"sotto": 1, "abitacolo": 0.85, "cofano": 0.5, "ruota_dx": 0.4, "ruota_sx": 0.4, "dietro": 0.35}, "volume": 1.0, "segue": "giri", "base": 820, "con": {"giri": [400, 9000]}},
+  {"suono": "marmitta", "guasti": ["silenziatore"], "dove": {"dietro": 1, "sotto": 0.5, "abitacolo": 0.45}, "volume": 1.0, "segue": "giri", "base": 820, "con": {"giri": [400, 9000]}},
+  {"suono": "barattolo", "guasti": ["catalizzatore", "scarico_tappato"], "dove": {"sotto": 1, "cofano": 0.45, "abitacolo": 0.2}, "volume": 1.0, "segue": "giri", "base": 820, "con": {"giri": [400, 2600]}},
+  {"suono": "reggispinta", "guasti": ["reggispinta"], "dove": {"abitacolo": 0.6, "cofano": 0.7, "sotto": 1, "ruota_sx": 0.4}, "volume": 1.0, "segue": "giri", "base": 820, "con": {"giri": [400, 9000], "frizione": [1, 1]}},
+  {"suono": "fischio_radio", "guasti": ["diodo_alternatore"], "dove": {"abitacolo": 1}, "volume": 1.0, "segue": "giri", "base": 820, "con": {"giri": [400, 9000]}},
+  {"suono": "cuscinetto", "guasti": ["cuscinetto"], "dove": {"abitacolo": 0.6, "ruota_dx": 1, "ruota_sx": 0.12, "sotto": 0.4, "cofano": 0.15, "dietro": 0.05}, "volume": 1.0, "segue": "kmh", "base": 60, "con": {"kmh": [8, 200]}, "cresce": 1.0, "sterzo": {"-1": 1.6, "0": 1.0, "1": 0.35}},
+  {"suono": "strofina", "guasti": ["perno_grippato"], "dove": {"abitacolo": 0.35, "ruota_dx": 1, "ruota_sx": 0.08, "sotto": 0.4}, "volume": 1.0, "segue": "kmh", "base": 60, "con": {"kmh": [4, 200]}},
+  {"suono": "semiasse", "guasti": ["semiasse"], "dove": {"abitacolo": 0.8, "ruota_dx": 1, "ruota_sx": 0.15, "sotto": 0.6, "cofano": 0.4}, "volume": 1.0, "segue": "kmh", "base": 12, "con": {"kmh": [2, 40], "sterzo": [-1, 1]}, "sterzo": {"-1": 1.0, "0": 0.0, "1": 0.7}},
+  {"suono": "stridio", "guasti": ["pastiglie_finite"], "dove": {"abitacolo": 0.8, "ruota_dx": 1, "ruota_sx": 1, "sotto": 0.5}, "volume": 1.0, "segue": "kmh", "base": 50, "con": {"kmh": [4, 200], "freno": [1, 1]}},
+  {"suono": "disco_storto", "guasti": ["disco_storto"], "dove": {"abitacolo": 1, "ruota_dx": 0.8, "ruota_sx": 0.8}, "volume": 1.0, "segue": "kmh", "base": 100, "con": {"kmh": [50, 200], "freno": [1, 1]}},
+  {"suono": "braccio", "guasti": ["braccio"], "dove": {"abitacolo": 1, "ruota_dx": 1, "sotto": 0.6}, "volume": 1.0, "con": {"kmh": [8, 200], "freno": [1, 1]}},
+  {"suono": "toc_secco", "guasti": ["bielletta"], "dove": {"abitacolo": 1}, "volume": 1.0, "con": {"kmh": [5, 60], "buche": [1, 1]}},
+  {"suono": "colpo_sordo", "guasti": ["duomo"], "dove": {"abitacolo": 1}, "volume": 1.0, "con": {"kmh": [5, 200], "buche": [1, 1]}},
+  {"suono": "molla_scatta", "guasti": ["duomo"], "dove": {"abitacolo": 0.5, "cofano": 1, "ruota_dx": 0.8, "ruota_sx": 0.1}, "volume": 1.0, "con": {"kmh": [0, 3], "sterzo": [-1, 1]}, "sterzo": {"-1": 1.0, "0": 0.0, "1": 1.0}},
+  {"suono": "tintinnio", "guasti": ["fascetta_freno"], "dove": {"abitacolo": 0.8}, "volume": 1.0, "con": {"kmh": [5, 200], "buche": [1, 1], "freno": [0, 0]}},
+  {"suono": "mensola", "guasti": ["mensola_batte"], "dove": {"abitacolo": 1}, "volume": 1.0, "con": {"kmh": [5, 200], "buche": [1, 1]}},
+  {"suono": "tonfo", "guasti": ["fermo_scorta"], "dove": {"abitacolo": 1}, "volume": 1.0, "con": {"kmh": [5, 200], "buche": [1, 1]}},
+  {"suono": "lamiera", "guasti": ["tamponi_portellone", "cerniera_portellone"], "dove": {"abitacolo": 1}, "volume": 1.0, "con": {"kmh": [5, 200], "buche": [1, 1]}},
+  {"suono": "plastica", "guasti": ["montante_vibra"], "dove": {"abitacolo": 1}, "volume": 1.0, "con": {"kmh": [10, 200]}},
+  {"suono": "fischio_vento", "guasti": ["guarnizione_porta"], "dove": {"abitacolo": 1}, "volume": 1.0, "segue": "kmh", "base": 100, "con": {"kmh": [85, 200]}}
+ ],
+ "quiz": [
+  {"tipo": "motore", "guasto": "valvola_bruciata", "stato": {"motore": 1, "dove": "cofano"}, "situazione": "Motore caldo, al minimo. Orecchio sul cofano.", "giusta": "Un cilindro non scoppia: va a tre", "perche": "Manca un colpo ogni quattro, sempre lo stesso. Regolare come uno zoppo."},
+  {"tipo": "motore", "guasto": "bobina", "stato": {"motore": 1, "dove": "cofano"}, "situazione": "Motore al minimo, trema tutta.", "giusta": "Due cilindri spenti insieme: bobina", "perche": "Manca un colpo sì e uno no. Due cilindri insieme fanno pensare alla bobina."},
+  {"tipo": "motore", "guasto": "cinghia_servizi", "stato": {"motore": 1, "dove": "cofano", "freddo": 1}, "situazione": "Primo avvio del mattino, cofano aperto.", "giusta": "La cinghia dei servizi che slitta", "perche": "Stride a scatti, a ogni passaggio, e a caldo sparisce."},
+  {"tipo": "motore", "guasto": "tenditore", "stato": {"motore": 1, "giri": 1600, "dove": "cofano"}, "situazione": "Dal lato delle cinghie. Sale coi giri.", "giusta": "Un cuscinetto che ulula: tenditore o puleggia", "perche": "Nota ferma e continua, che sale coi giri. La cinghia che slitta invece va a scatti."},
+  {"tipo": "motore", "guasto": "aria_servofreno", "stato": {"motore": 1, "dove": "cofano"}, "situazione": "Minimo che va su e giù.", "giusta": "Un tubo che aspira aria", "perche": "Un sibilo continuo, e i giri che ballano: aria che entra dopo la farfalla."},
+  {"tipo": "motore", "guasto": "collettore_crepato", "stato": {"motore": 1, "dove": "cofano", "freddo": 1}, "situazione": "A freddo. Tra dieci minuti sarà sparito.", "giusta": "Il collettore di scarico crepato", "perche": "Un ticchettio secco a ogni giro della camma: lo scoppio di un cilindro scappa dalla crepa."},
+  {"tipo": "motore", "guasto": "pompa_olio", "stato": {"motore": 1, "dove": "cofano"}, "situazione": "Motore ben caldo, al minimo.", "giusta": "Le punterie senza olio", "perche": "Ticchettio fitto, uno per valvola. Prima cosa: la pressione dell'olio."},
+  {"tipo": "motore", "guasto": "flessibile", "stato": {"motore": 1, "dove": "sotto"}, "situazione": "Da sotto, al minimo.", "giusta": "Lo scarico aperto davanti: il flessibile", "perche": "Rauco e forte: i colpi escono prima del silenziatore."},
+  {"tipo": "motore", "guasto": "catalizzatore", "stato": {"motore": 1, "dove": "sotto"}, "situazione": "Da sotto, al minimo.", "giusta": "Il catalizzatore rotto dentro", "perche": "Pezzetti che ballano in un barattolo, a ogni colpo di scarico."},
+  {"tipo": "motore", "guasto": "reggispinta", "stato": {"motore": 1, "dove": "sotto", "frizione": 1}, "situazione": "In folle, pedale della frizione GIÙ. Col pedale su tace.", "giusta": "Il reggispinta", "perche": "C'è solo col pedale giù: gira lui."},
+  {"tipo": "ruote", "guasto": "cuscinetto", "stato": {"kmh": 70, "dove": "abitacolo", "sterzo": -1}, "situazione": "A 70 in discesa, motore spento, curva a sinistra.", "giusta": "Il cuscinetto della ruota destra", "perche": "Rombo che segue la velocità e cresce in curva. A sinistra il peso va a destra."},
+  {"tipo": "ruote", "guasto": "semiasse", "stato": {"kmh": 12, "dove": "abitacolo", "sterzo": 1}, "situazione": "Uscendo dal parcheggio a ruote girate.", "giusta": "Il giunto della semiasse", "perche": "Tac tac tac che va con le ruote, solo sterzando."},
+  {"tipo": "ruote", "guasto": "bielletta", "stato": {"motore": 1, "kmh": 20, "dove": "abitacolo", "buche": 1}, "situazione": "Pavé, 20 all'ora.", "giusta": "La bielletta della barra", "perche": "Colpi secchi e doppi, sulle buche piccole."},
+  {"tipo": "ruote", "guasto": "duomo", "stato": {"motore": 1, "kmh": 30, "dove": "abitacolo", "buche": 1}, "situazione": "Strada rotta, 30 all'ora.", "giusta": "Il supporto alto dell'ammortizzatore", "perche": "Colpo sordo e profondo, non secco."},
+  {"tipo": "ruote", "guasto": "pastiglie_finite", "stato": {"motore": 1, "kmh": 50, "dove": "abitacolo", "freno": 1}, "situazione": "Frenando, a 50.", "giusta": "Le pastiglie finite: ferro sul disco", "perche": "Striscia e stride solo col freno premuto."},
+  {"tipo": "ruote", "guasto": "disco_storto", "stato": {"motore": 1, "kmh": 100, "dove": "abitacolo", "freno": 1}, "situazione": "Frenando da 100, il volante trema.", "giusta": "Un disco che oscilla", "perche": "Un battito lento che va con le ruote, solo frenando."},
+  {"tipo": "ruote", "guasto": "perno_grippato", "stato": {"kmh": 40, "dove": "ruota_dx"}, "situazione": "Sul ponte, ruota destra girata a mano. Nessuno frena.", "giusta": "La pinza che non lascia il disco", "perche": "Uno struscio che viene e va a ogni giro."},
+  {"tipo": "ruote", "guasto": "fascetta_freno", "stato": {"motore": 1, "kmh": 40, "dove": "abitacolo", "buche": 1}, "situazione": "Strada rotta. Sparisce se freni.", "giusta": "Un tubo dei freni senza fascetta", "perche": "Tintinnio sottile e lungo, da metallo leggero."},
+  {"tipo": "ruote", "guasto": "fermo_scorta", "stato": {"motore": 1, "kmh": 30, "dove": "abitacolo", "buche": 1}, "situazione": "Strada rotta, il colpo viene da dietro.", "giusta": "La ruota di scorta sciolta", "perche": "Tonfo pesante e cupo, uno per buca."}
+ ]
+}
