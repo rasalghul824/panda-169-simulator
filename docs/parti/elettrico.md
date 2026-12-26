@@ -1,6 +1,6 @@
 # Impianto elettrico
 
-Gruppi **Batteria**, **Elettrico**, **Sensori**; viste **Insieme > Elettrico** (tutta l'auto, 34 passi) e **Insieme > Schema** (schema calcolato, tester, 18 tavole, 56 guasti da trovare). In tutto 46 schede, 32 metri di fasci e cavi, 68 connettori, piu' i fili dentro le porte.
+Gruppi **Batteria**, **Elettrico**, **Sensori**; viste **Insieme > Elettrico** (tutta l'auto, 35 passi) e **Insieme > Schema** (schema calcolato, tester, 18 tavole, 56 guasti da trovare). In tutto 46 schede, 32 metri di fasci e cavi, 68 connettori, piu' i fili dentro le porte.
 
 Pompa benzina (N40), elettrovalvola dei vapori (L10) e interruttore inerziale (I50) sono nel gruppo Benzina; le sonde lambda (K17, K18) nel gruppo Motore.
 
@@ -102,7 +102,7 @@ Pompa benzina (N40), elettrovalvola dei vapori (L10) e interruttore inerziale (I
 - Relè, comandi delle centraline, alternatore e fusibili si aggiornano finché nulla cambia più: un corto fa davvero bruciare il fusibile, e quello nuovo brucia di nuovo.
 - `richiami` in una tavola: rami di un'altra tavola ridisegnati li' per non perdere il filo (per esempio F31). Il conto li ha una volta sola.
 - "Trova il guasto": sintomo raccontato dal cliente, comandi, tester e pinza amperometrica. I colori dei fili spariscono: si trova solo misurando.
-- Limiti: corrente continua e sole resistenze; la pompa resta accesa in MAR (sull'auto si ferma dopo due secondi); le frecce restano accese invece di lampeggiare; telecomando, airbag, radio e rete CAN non ci sono; masse di fari e fanali e comandi del body computer semplificati.
+- Limiti: corrente continua e sole resistenze; la pompa resta accesa in MAR (sull'auto si ferma dopo due secondi); le frecce restano accese invece di lampeggiare; telecomando, radio e rete CAN non ci sono; masse di fari e fanali e comandi del body computer semplificati.
 
 ## Come sono stesi i cavi
 
@@ -140,7 +140,7 @@ Solidi chiusi, quote, quantità; **nessun contatto tra cavi, pezzi nuovi e tutto
 
 ## Non modellati
 
-Radio, airbag, fermagli dei cavi, molletta e cappuccio della H4.
+Radio, fermagli dei cavi, molletta e cappuccio della H4.
 
 ## Fonti
 

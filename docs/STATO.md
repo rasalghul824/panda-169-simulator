@@ -174,9 +174,9 @@ Scheda unica: `docs/parti/alimentazione.md`. In tutto 58 quote da verificare.
 | Batteria, morsetti, cavi grossi, centralina fusibili, 35 fusibili e 8 relè | Fatto: 11 schede |
 | Centraline, presa di diagnosi, quadro, chiave, devioguida, luci, clacson, tergi, lavavetri, interruttori dei vetri, pulsantiera | Fatto: 14 schede |
 | Sensori e interruttori | Fatto: 10 schede, avvitati in fori veri |
-| Sette cablaggi con 68 connettori | Fatto: 7 schede, percorsi calcolati senza contatti |
-| Vista "Elettrico" | Fatto: diciotto circuiti da seguire, smontaggio, 34 passi |
-| Vista "Schema" | Fatto: schema calcolato, tester, diciotto tavole (anche presa di diagnosi, fendinebbia, retronebbia, alzacristalli, serrature, frecce, portellone, tergilunotto, targa e terzo stop, luci interne, accendisigari), 56 guasti da trovare |
+| Otto cablaggi con 78 connettori | Fatto: 8 schede, percorsi calcolati senza contatti |
+| Vista "Elettrico" | Fatto: diciannove circuiti da seguire, smontaggio, 35 passi |
+| Vista "Schema" | Fatto: schema calcolato, tester, diciannove tavole (anche presa di diagnosi, fendinebbia, retronebbia, alzacristalli, serrature, frecce, portellone, tergilunotto, targa e terzo stop, luci interne, accendisigari, airbag), 61 guasti da trovare |
 
 Scheda unica: `docs/parti/elettrico.md`. In tutto 116 quote da verificare. Pompa, valvola dei vapori e interruttore inerziale sono quelli del gruppo Benzina: i cavi arrivano li'.
 
@@ -230,7 +230,8 @@ Scheda unica: `docs/parti/aria.md`. In tutto 57 quote da verificare. Filtro e ra
 | Traversa con le staffe di piantone, riscaldatore e body computer; attacchi ai montanti | Fatto: 2 schede |
 | Viti e dadi | Fatto: 3 schede |
 | Circuito della ventola nella vista "Schema" | Fatto: F08, T08, ventola, resistenza, selettore, massa; 4 guasti |
-| Vista "Plancia" | Fatto: aria in trasparenza, cassetto, bocchette; 33 passi |
+| Vista "Plancia" | Fatto: aria in trasparenza, cassetto, bocchette; 39 passi |
+| Airbag di guida e passeggero, centralina, interruttore, cavi | Fatto: 8 schede, tavola nello schema, 5 guasti, vestiti. Misure stimate, laterali non modellati. `docs/parti/airbag.md` |
 
 Scheda unica: `docs/parti/plancia.md`. In tutto 46 quote, 40 da verificare; profondita', consolle, radio e bocchette da foto misurate.
 
@@ -283,7 +284,7 @@ Scheda unica: `docs/parti/interni.md`. 42 quote da verificare. Coppie dal manual
 | Componente | Stato |
 |---|---|
 | Presa di diagnosi e tavola "Presa" nello schema | Fatto: 1 scheda, 4 guasti elettrici nuovi |
-| Vista "Diagnosi" | Fatto: 136 guasti su tutta l'auto, 78 prove, strumento con valori ed errori, giro guidato |
+| Vista "Diagnosi" | Fatto: 141 guasti su tutta l'auto, 79 prove, strumento con valori ed errori, giro guidato |
 
 Scheda unica: `docs/parti/diagnosi.md`. Compressione, codici P e posto della presa da confermare.
 
@@ -322,7 +323,7 @@ Codice pinza: Febi, Brembo e quasi tutti i rivenditori danno 77364842 a destra; 
 
 ## Gruppi successivi
 
-Airbag, radio, serbatoio del lavavetri (la pompa N22 c'e'). Ogni circuito o pezzo nuovo porta anche i suoi guasti in `game/dati/diagnosi.json`.
+Radio, serbatoio del lavavetri (la pompa N22 c'e'). Ogni circuito o pezzo nuovo porta anche i suoi guasti in `game/dati/diagnosi.json`.
 
 ## Questioni aperte
 

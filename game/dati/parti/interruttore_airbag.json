@@ -1,0 +1,68 @@
+{
+  "id": "interruttore_airbag",
+  "nome": "Interruttore dell'airbag passeggero (H75)",
+  "gruppo": "elettrico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "plastica",
+    "densita_kg_m3": 1300
+  },
+  "quote": {
+    "diametro": {
+      "valore": 21.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Del corpo. Da misurare."
+    },
+    "diametro_flangia": {
+      "valore": 28.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "buono": {
+      "etichetta": "Buono",
+      "modello": "res://modelli/interruttore_airbag_buono.glb"
+    },
+    "ossidato": {
+      "etichetta": "Ossidato",
+      "modello": "res://modelli/interruttore_airbag_ossidato.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Quadro acceso: gira la chiave nell'interruttore e guarda la spia.",
+    "azione": "Ispeziona",
+    "buono": {
+      "esito": 0,
+      "testo": "Nel cassetto. Con la chiave dell'auto spegne l'airbag del passeggero: serve col seggiolino girato all'indietro. La spia gialla deve dirlo chiaro. Tolto il seggiolino, si riattiva"
+    },
+    "ossidato": {
+      "esito": 2,
+      "testo": "Contatti ossidati: la centralina legge una resistenza che non conosce e accende l'avaria. Si cambia, non si ponticella"
+    }
+  },
+  "mostra": [
+    [
+      "Diametro",
+      "diametro"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "interruttore": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753011",
+    "piedini": "https://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753560"
+  }
+}

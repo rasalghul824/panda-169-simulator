@@ -14,7 +14,7 @@ const ROSSO := Color("ff7b72")
 const PAGINE := ["Auto", "Strumento", "Prove", "Quaderno", "Sostituisci"]
 const TUTTI := "Tutta l'auto"
 const COLLEGA := 5         ## Minuti per collegare lo strumento.
-const SPIE := {"batteria": ROSSO, "motore": PIENO, "olio": ROSSO, "temperatura": ROSSO, "chiave": PIENO, "ABS": PIENO, "servosterzo": ROSSO, "avaria luci": PIENO, "freni": ROSSO}
+const SPIE := {"batteria": ROSSO, "motore": PIENO, "olio": ROSSO, "temperatura": ROSSO, "chiave": PIENO, "ABS": PIENO, "servosterzo": ROSSO, "avaria luci": PIENO, "airbag": ROSSO, "freni": ROSSO}
 const PASSI := [
 	["Avvia e ascolta", "fai_prova", "avviamento", "Quest'auto è sana: serve a imparare come si comporta. Una diagnosi comincia SEMPRE da qui: sentire il cliente, poi provare di persona."],
 	["Collega lo strumento", "pagina", 1.0, "La prima domanda è una sola: gira? parte? Se il motorino non gira si cerca in batteria, morsetti, masse. Se gira e non parte: pompa, scintilla, benzina."],

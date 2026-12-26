@@ -1,0 +1,68 @@
+{
+  "id": "airbag_guida",
+  "nome": "Airbag di chi guida",
+  "gruppo": "plancia",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "acciaio e tessuto",
+    "densita_kg_m3": 3000
+  },
+  "quote": {
+    "diametro": {
+      "valore": 120.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "altezza": {
+      "valore": 17.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Ripiegato. Quello vero e' piu' spesso: qui sta nel coperchio del volante. Da misurare."
+    }
+  },
+  "varianti": {
+    "buono": {
+      "etichetta": "Buono",
+      "modello": "res://modelli/airbag_guida_buono.glb"
+    },
+    "scaduto": {
+      "etichetta": "Da controllare",
+      "modello": "res://modelli/airbag_guida_scaduto.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "NON aprirlo e NON misurarlo. Si guarda solo l'etichetta e la spina.",
+    "azione": "Ispeziona",
+    "buono": {
+      "esito": 0,
+      "testo": "Cuscino ripiegato e generatore di gas, dietro il coperchio del volante. Tre ganci lo tengono: si sbloccano dai fori dietro il volante. Batteria staccata e 10 minuti di attesa, poi si appoggia col cuscino in SU"
+    },
+    "scaduto": {
+      "esito": 2,
+      "testo": "Etichetta oltre i 14 anni segnati dal manuale, o scatola ammaccata: si cambia. Non si butta nei rifiuti e non si vende usato: è una carica esplosiva, la ritira un'officina autorizzata"
+    }
+  },
+  "mostra": [
+    [
+      "Diametro",
+      "diametro"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "modulo_guida": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753009",
+    "descrizione": "https://4cardata.info/elearn/169/2/2009000/2000901/2001393/2751643"
+  }
+}

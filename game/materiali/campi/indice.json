@@ -8290,14 +8290,14 @@
  "tunnel_pianale_unica": {
   "file": "tunnel_pianale_unica",
   "min_mm": [
-   -122.75,
+   -134.0,
    -822.8,
    461.2
   ],
   "lati_mm": [
-   116.0,
+   128.0,
    248.0,
-   448.0
+   480.0
   ],
   "passo_mm": 4.0,
   "raggio_mm": 9.0,
@@ -14093,5 +14093,170 @@
   ],
   "passo_mm": 0.47,
   "raggio_mm": 0.47
+ },
+ "airbag_guida_buono": {
+  "file": "airbag_guida_buono",
+  "min_mm": [
+   -754.9963,
+   -1052.5102,
+   750.555
+  ],
+  "lati_mm": [
+   116.48,
+   131.04,
+   87.36
+  ],
+  "passo_mm": 2.08,
+  "raggio_mm": 2.08
+ },
+ "airbag_guida_scaduto": {
+  "file": "airbag_guida_buono",
+  "min_mm": [
+   -754.9963,
+   -1052.5102,
+   750.555
+  ],
+  "lati_mm": [
+   116.48,
+   131.04,
+   87.36
+  ],
+  "passo_mm": 2.08,
+  "raggio_mm": 2.08
+ },
+ "airbag_passeggero_buono": {
+  "file": "airbag_passeggero_buono",
+  "min_mm": [
+   -702.028,
+   -448.328,
+   618.972
+  ],
+  "lati_mm": [
+   90.48,
+   229.68,
+   76.56
+  ],
+  "passo_mm": 1.74,
+  "raggio_mm": 1.74
+ },
+ "airbag_passeggero_scaduto": {
+  "file": "airbag_passeggero_scaduto",
+  "min_mm": [
+   -702.028,
+   -448.328,
+   618.972
+  ],
+  "lati_mm": [
+   90.48,
+   229.68,
+   76.56
+  ],
+  "passo_mm": 1.74,
+  "raggio_mm": 1.74
+ },
+ "staffa_airbag_unica": {
+  "file": "staffa_airbag_unica",
+  "min_mm": [
+   -766.312,
+   -448.312,
+   450.0751
+  ],
+  "lati_mm": [
+   72.52,
+   229.32,
+   235.2
+  ],
+  "passo_mm": 1.96,
+  "raggio_mm": 1.96
+ },
+ "vite_airbag_nuova": {
+  "file": "vite_airbag_nuova",
+  "min_mm": [
+   -6.924,
+   -12.924,
+   -6.924
+  ],
+  "lati_mm": [
+   13.86,
+   18.06,
+   14.7
+  ],
+  "passo_mm": 0.42,
+  "raggio_mm": 0.42
+ },
+ "centralina_airbag_buona": {
+  "file": "centralina_airbag_buona",
+  "min_mm": [
+   -153.074,
+   -793.0739,
+   463.226
+  ],
+  "lati_mm": [
+   39.78,
+   188.37,
+   122.85
+  ],
+  "passo_mm": 1.17,
+  "raggio_mm": 1.17
+ },
+ "centralina_airbag_urtata": {
+  "file": "centralina_airbag_urtata",
+  "min_mm": [
+   -153.074,
+   -793.0739,
+   463.226
+  ],
+  "lati_mm": [
+   39.78,
+   175.5,
+   117.0
+  ],
+  "passo_mm": 1.17,
+  "raggio_mm": 1.17
+ },
+ "dado_airbag_nuovo": {
+  "file": "dado_airbag_nuovo",
+  "min_mm": [
+   -6.5435,
+   -5.77,
+   -5.77
+  ],
+  "lati_mm": [
+   13.3,
+   6.65,
+   12.25
+  ],
+  "passo_mm": 0.35,
+  "raggio_mm": 0.35
+ },
+ "interruttore_airbag_buono": {
+  "file": "interruttore_airbag_buono",
+  "min_mm": [
+   -567.782,
+   -59.382,
+   606.218
+  ],
+  "lati_mm": [
+   31.59,
+   30.78,
+   34.02
+  ],
+  "passo_mm": 0.81,
+  "raggio_mm": 0.81
+ },
+ "interruttore_airbag_ossidato": {
+  "file": "interruttore_airbag_buono",
+  "min_mm": [
+   -567.782,
+   -59.382,
+   606.218
+  ],
+  "lati_mm": [
+   31.59,
+   30.78,
+   34.02
+  ],
+  "passo_mm": 0.81,
+  "raggio_mm": 0.81
  }
 }

@@ -13,7 +13,7 @@ def crea(variante="nuovo"):
     q, t = quote(ID), E50                 # w = avanti: le facce che si leggono stanno dal lato -w
     a, k, s = q["larghezza"] / 2, q["altezza"] / 2, q["spessore"]
     cassa = t.lastra(tondo(a, k, 40, 8), s - 55 + 4, s - 29, 1.5)
-    prese = presa("E50", 8.1)
+    prese = unisci([presa(p, 8.1) for p in ("E50", "E50 B")], "prese")
     cornice = t.lastra(tondo(a + 3, k + 3, 42, 8), -16, 3.9, 1.2)
     sottrai(cornice, t.lastra(tondo(a - 6, k - 6, 36, 8), -30, 1, 0.3))
     acceso = variante == "nuovo"

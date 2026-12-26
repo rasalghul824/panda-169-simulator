@@ -26,7 +26,7 @@ def crea(variante="nuovo"):
     meno(corona, [asta(p(a, 34, CIMA + 5), p(a, R - 3.9, -2), 6.6, 24, 0.1) for a in (0.12, math.pi - 0.12, -math.pi / 2 - 0.2, -math.pi / 2 + 0.2)])
     # Coperchio con l'airbag dentro: guscio cavo che copre mozzo e vite.
     fuori = giro([(0, -28), (74, -28), (78, -22), (76, -4), (60, 6), (0, 9)], VOLANTE, PIANTONE, 64)
-    meno(fuori, [giro([(0, -40), (70, -40), (70, -12), (0, -12)], VOLANTE, PIANTONE, 64)] + [asta(p(a, 34, CIMA + 5), p(a, R - 3.9, -2), 8, 24, 0.1) for a in (0.12, math.pi - 0.12, -math.pi / 2 - 0.2, -math.pi / 2 + 0.2)])
+    meno(fuori, [giro([(0, -40), (70, -40), (70, -10), (57, -0.5), (0, 3)], VOLANTE, PIANTONE, 64)] + [asta(p(a, 34, CIMA + 5), p(a, R - 3.9, -2), 8, 24, 0.1) for a in (0.12, math.pi - 0.12, -math.pi / 2 - 0.2, -math.pi / 2 + 0.2)])
     return finito(ID, [(corona, "corona", ((0.03, 0.03, 0.032), 0, 0.65)), (mozzo, "razze", ((0.12, 0.12, 0.125), 0.6, 0.5)), (fuori, "coperchio", ((0.05, 0.05, 0.053), 0, 0.55))])
 
 

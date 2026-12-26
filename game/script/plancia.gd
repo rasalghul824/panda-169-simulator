@@ -6,29 +6,33 @@ extends Montaggio
 const SU := Vector3(-1, 0, 0)
 const DX := Vector3(0, 1, 0)
 const DIETRO := Vector3(0, 0, 1)
+const ASSE_VOLANTE := Vector3(-0.5446, -0.0071, 0.8387)    ## Dal piantone verso chi guida.
 const ARIA := Color(0.35, 0.75, 1.0)
 const PALLINE := 42
 ## Pezzi di altri gruppi: file -> id.
 const ATTORNO := {
 	"aria": ["mezza_scatola_dx", "mezza_scatola_sx", "tubi_riscaldamento", "riparo_tubi", "ventola_abitacolo", "resistenza_ventola", "comandi_riscaldatore", "cavi_riscaldatore"],
-	"elettrico": ["quadro_strumenti", "blocchetto_accensione", "devioguida", "body_computer", "presa_diagnosi", "cablaggio_plancia", "cablaggio_porte", "interruttore_alzacristallo", "pulsantiera_plancia"],
+	"elettrico": ["quadro_strumenti", "blocchetto_accensione", "devioguida", "body_computer", "presa_diagnosi", "cablaggio_plancia", "cablaggio_porte", "interruttore_alzacristallo", "pulsantiera_plancia", "centralina_airbag", "dado_airbag", "interruttore_airbag", "cablaggio_airbag"],
 }
 const IN_SEDE := ["piantone_sterzo", "volante"]
 const VELATI := ["rivestimento_plancia", "condotto_parabrezza", "condotto_centrale", "condotto_laterale", "condotto_piedi", "mezza_scatola_dx", "mezza_scatola_sx", "vano_plancia"]
 ## Per ogni passo: [inizio del nome, "vite" o spostamento in mm, da, a]. Il pezzo sparisce quando ha finito tutte le mosse di un passo.
 const MOSSE := {
-	"volante_tolto": [["volante", DIETRO * 260, 0.0, 0.6], ["devioguida", DIETRO * 220, 0.5, 1.0]],
+	"airbag_guida_tolto": [["volante coperchio", ASSE_VOLANTE * 260, 0.0, 1.0], ["airbag_guida", ASSE_VOLANTE * 260, 0.0, 1.0]],
+	"volante_tolto": [["volante corona", DIETRO * 260, 0.0, 0.6], ["volante razze", DIETRO * 260, 0.0, 0.6], ["devioguida", DIETRO * 220, 0.5, 1.0]],
 	"quadro_tolto": [["cornice_quadro", DIETRO * 200, 0.0, 0.5], ["quadro_strumenti", DIETRO * 220, 0.5, 1.0]],
-	"cassetto_tolto": [["cassetto_plancia", DIETRO * 260, 0.0, 1.0]],
+	"cassetto_tolto": [["interruttore_airbag", -DX * 60, 0.0, 0.2], ["interruttore_airbag", DIETRO * 260, 0.2, 0.5], ["cassetto_plancia", DIETRO * 260, 0.4, 1.0]],
+	"airbag_pass_tolto": [["vite_airbag", "vite", 0.0, 0.4], ["airbag_passeggero", DIETRO * 260, 0.4, 1.0]],
 	"bocchette_tolte": [["bocchetta_plancia", DIETRO * 160, 0.0, 1.0]],
 	"vano_tolto": [["vano_plancia", DIETRO * 160, 0.0, 1.0]],
 	"comandi_tolti": [["comandi_riscaldatore", DIETRO * 220, 0.0, 1.0], ["cavi_riscaldatore", DIETRO * 220, 0.0, 1.0], ["interruttore_alzacristallo", DIETRO * 160, 0.0, 1.0], ["pulsantiera_plancia", DIETRO * 160, 0.0, 1.0]],
 	"plancia_tolta": [["vite_plancia cielo", "vite", 0.0, 0.35], ["vite_plancia fianco", "vite", 0.0, 0.35], ["rivestimento_plancia", SU * 60 + DIETRO * 45, 0.35, 0.55], ["rivestimento_plancia", DIETRO * 375, 0.55, 1.0]],
 	"condotti_tolti": [["condotto_laterale destro", DX * 14, 0.0, 0.15], ["condotto_laterale destro", DIETRO * 260, 0.15, 0.5], ["condotto_laterale sinistro", SU * 45 - DX * 14, 0.0, 0.15], ["condotto_laterale sinistro", DIETRO * 260, 0.15, 0.5],
 		["condotto_centrale", DIETRO * 260, 0.4, 0.8], ["condotto_piedi", DIETRO * 60 + DX * 240, 0.4, 0.8], ["condotto_parabrezza", SU * 220, 0.6, 1.0]],
+	"centralina_tolta": [["dado_airbag", "vite", 0.0, 0.4], ["centralina_airbag", SU * 14, 0.4, 0.5], ["centralina_airbag", DX * 330, 0.5, 1.0]],
 	"piantone_calato": [["dado_piantone", "vite", 0.0, 0.3], ["vite_traversa_plancia piantone", "vite", 0.1, 0.4], ["blocchetto_accensione", -SU * 260, 0.4, 1.0], ["piantone_sterzo", -SU * 260, 0.4, 1.0]],
-	"body_tolto": [["vite_plancia body", "vite", 0.0, 0.4], ["body_computer", DIETRO * 220, 0.4, 0.8], ["presa_diagnosi", DIETRO * 220, 0.4, 0.8], ["cablaggio_plancia", -SU * 200, 0.4, 1.0], ["cablaggio_porte", -SU * 200, 0.4, 1.0]],
-	"traversa_tolta": [["vite_plancia riscaldatore", "vite", 0.0, 0.3], ["vite_traversa_plancia destra", "vite", 0.0, 0.4], ["vite_traversa_plancia sinistra", "vite", 0.0, 0.4], ["traversa_plancia", SU * 90, 0.4, 0.55], ["traversa_plancia", DIETRO * 420, 0.55, 1.0]],
+	"body_tolto": [["vite_plancia body", "vite", 0.0, 0.4], ["body_computer", DIETRO * 220, 0.4, 0.8], ["presa_diagnosi", DIETRO * 220, 0.4, 0.8], ["cablaggio_plancia", -SU * 200, 0.4, 1.0], ["cablaggio_porte", -SU * 200, 0.4, 1.0], ["cablaggio_airbag", -SU * 200, 0.4, 1.0]],
+	"traversa_tolta": [["vite_plancia riscaldatore", "vite", 0.0, 0.3], ["vite_traversa_plancia destra", "vite", 0.0, 0.4], ["vite_traversa_plancia sinistra", "vite", 0.0, 0.4], ["traversa_plancia", SU * 90, 0.4, 0.55], ["traversa_plancia", DIETRO * 420, 0.55, 1.0], ["staffa_airbag", SU * 90, 0.4, 0.55], ["staffa_airbag", DIETRO * 420, 0.55, 1.0]],
 }
 const PASSI := [
 	["Guarda dentro", "spaccato", 1.0, "Il guscio di plastica non regge niente: dietro c'è un tubo d'acciaio da montante a montante. In trasparenza vedi i condotti dell'aria."],
@@ -42,28 +46,34 @@ const PASSI := [
 	["Apri il cassetto", "cassetto_aperto", 1.0, "Dietro il cassetto c'è la ventola con la sua resistenza."],
 	["Chiudi il cassetto", "cassetto_aperto", 0.0, "Se non si aggancia, guarda la maniglia prima dello sportello."],
 	["Richiudi", "spaccato", 0.0, "Ora si smonta. PERICOLO AIRBAG: chiave tolta, batteria staccata, ALMENO 10 minuti di attesa. Lavoro da fare con chi l'ha già fatto."],
-	["Togli il volante", "volante_tolto", 1.0, "Ruote dritte. Airbag, volante, rivestimento del piantone, leve. L'airbag si appoggia con la faccia in SU, lontano da te. Anche quello del passeggero va tolto: qui non è disegnato."],
+	["Togli l'airbag di guida", "airbag_guida_tolto", 1.0, "Tre ganci a molla, si premono dai fori dietro il volante. Poi la spina gialla: prima la sicura, poi si sfila. Si appoggia col cuscino in SU, lontano da te e da fonti di calore. MAI il tester su quella spina."],
+	["Togli il volante", "volante_tolto", 1.0, "Ruote dritte, poi volante, rivestimento del piantone, leve. Nel devioguida c'è il contatto a spirale: bloccalo col nastro adesivo, se gira da solo poi si strappa."],
 	["Togli il quadro", "quadro_tolto", 1.0, "Prima la cornice, a scatto, poi il quadro. Il connettore ha una leva: non tirare i fili."],
-	["Togli il cassetto", "cassetto_tolto", 1.0, "Intero. Qui sono sparite anche le viti che lo tengono: contale tu."],
+	["Togli il cassetto", "cassetto_tolto", 1.0, "Prima l'interruttore dell'airbag, a scatto, e la sua spina. Poi il cassetto intero. Qui sono sparite anche le viti che lo tengono: contale tu."],
+	["Togli l'airbag passeggero", "airbag_pass_tolto", 1.0, "Dal vano del cassetto, tre viti dal basso nella staffa della traversa. Spina gialla, poi esce con il suo sportello. Stesse regole: sportello in SU, nessuno davanti."],
 	["Togli le bocchette", "bocchette_tolte", 1.0, "Spatola di plastica e nastro sulla plancia: il cacciavite lascia il segno."],
 	["Togli il vano centrale", "vano_tolto", 1.0, "In cima alla consolle: portadocumenti sopra, vano della radio DIN sotto. Il manuale sfila prima la radio (due linguette e le spine), poi svita il vano. Dietro, in questo modello, ci sono due viti della plancia."],
 	["Togli i comandi", "comandi_tolti", 1.0, "Sgancia i tre cavi e la spina H80 della ventola. Fotografa prima quale cavo va dove. Sotto gli interruttori dei vetri, sopra la mostrina dei pulsanti, tra le due bocchette: escono a scatto, prima la cornicetta."],
 	["Togli la plancia", "plancia_tolta", 1.0, "Quattro viti in questo modello, due nei fianchi: si vedono a porte aperte. In due, verso di te. Se non viene c'è ancora una vite o una spina: NON forzare."],
 	["Togli i condotti", "condotti_tolti", 1.0, "Si sfilano senza attrezzi. Segna destra e sinistra e guarda dentro: foglie, monete, penne."],
+	["Togli la centralina airbag", "centralina_tolta", 1.0, "Tre dadi sul tunnel e due spine gialle. Dentro ci sono i sensori d'urto: non farla cadere. La freccia va verso il muso. Lì accanto c'è la sua massa, C50."],
 	["Cala il piantone", "piantone_calato", 1.0, "Dadi davanti e viti dietro, dice il manuale: qui due e due. Appoggialo sul pavimento, senza tirare i cavi. La sua vite in basso sull'albero può restare."],
 	["Togli il body computer", "body_tolto", 1.0, "Due viti e undici connettori: etichette su tutti. Poi si libera il cablaggio dalla traversa."],
 	["Togli la traversa", "traversa_tolta", 1.0, "Prima le porte davanti, secondo il manuale. Quattro viti ai montanti, due sul riscaldatore. In due: pesa quasi cinque chili ed è larga quanto l'abitacolo."],
 	["Rimetti la traversa", "traversa_tolta", 0.0, "Tutte le viti a mano, poi si stringono. Il riscaldatore va appeso prima di chiudere: controlla la spugna sulla paratia."],
 	["Rimetti il body computer", "body_tolto", 0.0, "Cablaggio nelle sue fascette, lontano dagli spigoli. Connettori a fondo, uno per etichetta."],
+	["Rimonta la centralina airbag", "centralina_tolta", 0.0, "Freccia avanti, piano pulito, tre dadi stretti. Batteria ancora staccata: mai collegarla con la centralina libera, un colpo può far scoppiare tutto."],
 	["Rimonta il piantone", "piantone_calato", 0.0, "Dadi davanti accostati, poi viti dietro, poi coppia dal manuale d'officina. Qui c'è lo sterzo: nessuna vite \"a occhio\"."],
 	["Rimetti i condotti", "condotti_tolti", 0.0, "Parabrezza, piedi, centrale, poi i rami laterali: devono infilarsi. Un condotto sfilato adesso vuol dire rismontare tutto."],
 	["Rimetti la plancia", "plancia_tolta", 0.0, "Prima di stringere tira fuori ogni spina dalla sua finestra: quadro, comandi, interruttori. Contale."],
 	["Rimetti i comandi", "comandi_tolti", 0.0, "Aggancia i tre cavi e prova: caldo, freddo, parabrezza, piedi. Meglio scoprirlo adesso."],
 	["Rimetti il vano", "vano_tolto", 0.0, "Prima le due viti dietro, poi le spine della radio verso di te, poi il vano."],
 	["Rimetti le bocchette", "bocchette_tolte", 0.0, "Entrano a scatto. Accendi la ventola e senti l'aria da tutte e quattro."],
-	["Rimetti il cassetto", "cassetto_tolto", 0.0, "Deve aprirsi senza grattare."],
+	["Rimetti l'airbag passeggero", "airbag_pass_tolto", 0.0, "Spina fino allo scatto, sicura chiusa, TUTTE e tre le viti. La coppia si legge sul manuale: qui non si va a occhio."],
+	["Rimetti il cassetto", "cassetto_tolto", 0.0, "Deve aprirsi senza grattare. Per ultimo l'interruttore dell'airbag, con la sua spina: lascialo su ON, OFF serve solo col seggiolino girato all'indietro."],
 	["Rimetti il quadro", "quadro_tolto", 0.0, "Connettore a fondo, poi la cornice."],
-	["Rimetti il volante", "volante_tolto", 0.0, "Ruote dritte e razze dritte. Batteria per ultima, con NESSUNO seduto davanti. Poi il controllo airbag con lo strumento, come chiede il manuale."],
+	["Rimetti il volante", "volante_tolto", 0.0, "Ruote dritte, razze dritte, spirale centrata: via il nastro adesivo solo adesso."],
+	["Rimetti l'airbag di guida", "airbag_guida_tolto", 0.0, "Spina e sicura, poi premi finché scattano tutti e tre i ganci. Batteria per ultima, con NESSUNO seduto davanti. Poi il controllo airbag con lo strumento, come chiede il manuale."],
 ]
 ## Dove guarda la camera: punto (m), distanza, rotazione.
 const GUIDA := [Vector3(-0.68, -0.98, 0.65), 1.25, Vector2(-0.35, 0.25)]
@@ -71,7 +81,7 @@ const CENTRO := [Vector3(-0.66, -0.68, 0.7), 1.15, Vector2(-0.3, 0.2)]
 const PASSEGGERO := [Vector3(-0.6, -0.28, 0.65), 1.2, Vector2(0.35, 0.2)]
 const TUTTA := [Vector3(-0.68, -0.68, 0.5), 2.3, Vector2(-0.45, 0.3)]
 const SGUARDI := {
-	"cassetto_aperto": PASSEGGERO, "cassetto_tolto": PASSEGGERO, "volante_tolto": GUIDA, "quadro_tolto": GUIDA, "vano_tolto": [Vector3(-0.75, -0.68, 0.72), 1.0, Vector2(-0.4, 0.25)], "comandi_tolti": CENTRO, "bocchette_girate": CENTRO,
+	"cassetto_aperto": PASSEGGERO, "cassetto_tolto": PASSEGGERO, "volante_tolto": GUIDA, "airbag_guida_tolto": GUIDA, "airbag_pass_tolto": PASSEGGERO, "centralina_tolta": [Vector3(-0.2, -0.62, 0.52), 1.0, Vector2(0.75, 0.45)], "quadro_tolto": GUIDA, "vano_tolto": [Vector3(-0.75, -0.68, 0.72), 1.0, Vector2(-0.4, 0.25)], "comandi_tolti": CENTRO, "bocchette_girate": CENTRO,
 	"bocchette_tolte": TUTTA, "plancia_tolta": TUTTA, "condotti_tolti": TUTTA, "traversa_tolta": TUTTA,
 	"piantone_calato": [Vector3(-0.6, -0.98, 0.55), 1.4, Vector2(-0.9, 0.15)], "body_tolto": [Vector3(-0.5, -1.2, 0.42), 1.3, Vector2(-0.6, 0.2)],
 }
@@ -205,7 +215,7 @@ func _posa() -> void:
 				t.origin += m[2] * k
 			elif k > 0.0:
 				# Le viti escono dalla parte della testa, i dadi dall'altra.
-				var verso := -1.0 if v.id == "dado_piantone" else 1.0
+				var verso := -1.0 if v.id in ["dado_piantone", "dado_airbag"] else 1.0
 				t = t * Transform3D(Basis(Vector3.UP, verso * TAU * 8.0 * k), Vector3(0, verso * 60.0 * k, 0))
 		t.origin /= 1000.0
 		v.nodo.transform = t

@@ -1,0 +1,72 @@
+{
+  "id": "cablaggio_airbag",
+  "nome": "Cablaggio dell'airbag",
+  "gruppo": "elettrico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "rame e plastica",
+    "densita_kg_m3": 2500
+  },
+  "quote": {
+    "diametro_filo": {
+      "valore": 2.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Medio, con l'isolante."
+    },
+    "raggio_curva": {
+      "valore": 20,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Minimo tenuto nel modello."
+    }
+  },
+  "varianti": {
+    "nuovo": {
+      "etichetta": "Buono",
+      "modello": "res://modelli/cablaggio_airbag_nuovo.glb"
+    },
+    "rovinato": {
+      "etichetta": "Rovinato",
+      "modello": "res://modelli/cablaggio_airbag_rovinato.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Guarda le spine gialle, senza staccarle e senza infilarci niente.",
+    "azione": "Ispeziona",
+    "nuovo": {
+      "esito": 0,
+      "testo": "Dalla centralina sul tunnel ai due airbag, ai pretensionatori delle cinture, all'interruttore nel cassetto e al quadro. MAI il tester su questi fili: la sua corrente può bastare a far scoppiare un airbag"
+    },
+    "rovinato": {
+      "esito": 2,
+      "testo": "Guaina rotta: si cambia il cablaggio intero. Su questi fili non si fanno giunte né saldature"
+    }
+  },
+  "mostra": [
+    [
+      "Filo medio",
+      "diametro_filo"
+    ],
+    [
+      "Curva minima",
+      "raggio_curva"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "schema": "https://4cardata.info/elearn/169/2/2009000/2000901/2001393/2751644",
+    "piedini": "https://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753560"
+  }
+}

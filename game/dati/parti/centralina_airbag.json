@@ -1,0 +1,79 @@
+{
+  "id": "centralina_airbag",
+  "nome": "Centralina dell'airbag (M60)",
+  "gruppo": "elettrico",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "alluminio e plastica",
+    "densita_kg_m3": 1500
+  },
+  "quote": {
+    "lunghezza": {
+      "valore": 96.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "larghezza": {
+      "valore": 154.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "altezza": {
+      "valore": 34.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "buona": {
+      "etichetta": "Buona",
+      "modello": "res://modelli/centralina_airbag_buona.glb"
+    },
+    "urtata": {
+      "etichetta": "Urtata",
+      "modello": "res://modelli/centralina_airbag_urtata.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Guarda se è ben ferma sul tunnel e se la freccia è verso il muso.",
+    "azione": "Ispeziona",
+    "buona": {
+      "esito": 0,
+      "testo": "Al centro dell'auto, avvitata alla scocca: ha dentro i sensori di decelerazione, quindi deve essere rigida e nel verso giusto. MAI picchiarla o muoverla a chiave inserita"
+    },
+    "urtata": {
+      "esito": 2,
+      "testo": "Dado mancante o scatola ammaccata: legge male la decelerazione. Si cambia, e quella nuova va programmata con lo strumento. Dopo un urto grave resta bloccata e non si ripara"
+    }
+  },
+  "mostra": [
+    [
+      "Lunghezza",
+      "lunghezza"
+    ],
+    [
+      "Larghezza",
+      "larghezza"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "centralina": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753008",
+    "piedini": "https://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753560",
+    "schema": "https://4cardata.info/elearn/169/2/2009000/2000901/2001393/2751644"
+  }
+}

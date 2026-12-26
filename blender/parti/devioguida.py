@@ -14,7 +14,7 @@ def crea(variante="nuovo"):
     corpo = t.lastra(tondo(48, 30, 8), -20, 8, 1.0)
     sottrai(corpo, t.cil((0, 0, -40), (0, 0, 40), r, 64, 0.2))
     spirale = giro([(r, 8.05), (43, 8.05), (43, 24), (41, 26), (r + 2, 26), (r, 24)], t.o, t.w, 64)
-    prese = presa("H5", 8.1)
+    prese = unisci([presa(p, 8.1) for p in ("H5", "D110")], "prese")
     leve = []
     for d in (-1, 1):
         rotta = variante != "nuovo" and d < 0

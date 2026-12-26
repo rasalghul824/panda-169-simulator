@@ -93,6 +93,7 @@ const OCCHIELLO := ["zincato", {}, V_VANO]
 const STAGNATO := ["zincato", {"tinta": Color(0.90, 0.90, 0.90)}, {"tinta": Color(0.66, 0.65, 0.62), "ruvido_max": 0.7}]
 const OTTONE := ["bronzo", {"tinta": Color(0.92, 0.72, 0.34)}, {"tinta": Color(0.58, 0.44, 0.22), "ruvido_min": 0.35, "ruvido_max": 0.8, "polvere": 0.4, "sporco_angoli": 0.6}]
 const OSSIDO := ["smalto_chiaro", {"tinta": Color(0.60, 0.80, 0.74), "rilievo": 1.0, "ruvido_min": 0.85, "ruvido_max": 1.0}, {"tinta": Color(0.60, 0.80, 0.74), "rilievo": 1.0, "ruvido_min": 0.85, "ruvido_max": 1.0}]
+const SPINA_GIALLA := ["plastica", {"tinta": Color(0.86, 0.60, 0.02)}, {"tinta": Color(0.68, 0.48, 0.06), "polvere": 0.4, "polvere_colore": POLVERE_CASA}]  ## Il giallo dell'airbag.
 const GRIGIA := {"tinta": Color(0.20, 0.21, 0.22)}
 const GRIGIA_GOMMA := {"tinta": Color(0.70, 0.71, 0.73)}
 const TOCCATA := {"ruvido_min": 0.14, "ruvido_max": 0.40, "rilievo": 0.3, "sporco_angoli": 0.45, "polvere_colore": POLVERE_CASA}  ## Lucida dove passano le dita.
@@ -425,6 +426,7 @@ const PEZZI := {
 	"cablaggio_posteriore": {"tratto": NASTRO, "spine": ["plastica", {"tinta": Color(0.085, 0.085, 0.09)}, V_VANO_PLASTICA], "occhielli": OCCHIELLO},
 	"cablaggio_fendinebbia": {"tratto": NASTRO, "spine": ["plastica", {"tinta": Color(0.085, 0.085, 0.09)}, V_VANO_PLASTICA], "occhielli": OCCHIELLO},
 	"cablaggio_porte": {"tratto": NASTRO, "spine": ["plastica", {"tinta": Color(0.085, 0.085, 0.09)}, V_VANO_PLASTICA], "occhielli": OCCHIELLO},
+	"cablaggio_airbag": {"tratto": NASTRO, "spine": SPINA_GIALLA, "occhielli": OCCHIELLO},
 	"cablaggio_frecce": {"tratto": NASTRO, "spine": ["plastica", {"tinta": Color(0.085, 0.085, 0.09)}, V_VANO_PLASTICA], "occhielli": OCCHIELLO},
 	"cavo_positivo": {"tratto": GUAINA_ROSSA, "occhielli": OCCHIELLO},
 	"cavo_alternatore": {"tratto": GUAINA_ROSSA, "occhielli": OCCHIELLO},
@@ -640,6 +642,13 @@ const PEZZI := {
 	"rivestimento_plancia": {"plastica": PLASTICA_NERA},
 	"cornice_quadro": {"plastica": PLASTICA_GRIGIA},
 	"vano_plancia": {"plastica": PLASTICA_GRIGIA},
+	"airbag_guida": {"scatola": ["zincato", {}, V_DENTRO], "generatore": ["acciaio", {}, V_DENTRO], "cuscino": ["tessuto", {"tinta": Color(0.80, 0.78, 0.72)}, {"tinta": Color(0.70, 0.66, 0.57), "polvere": 0.3, "polvere_colore": POLVERE_CASA}]},
+	"airbag_passeggero": {"scatola": ["zincato", {}, V_DENTRO], "cuscino": ["tessuto", {"tinta": Color(0.80, 0.78, 0.72)}, {"tinta": Color(0.70, 0.66, 0.57), "polvere": 0.3, "polvere_colore": POLVERE_CASA}], "sportello": PLASTICA_GRIGIA},
+	"staffa_airbag": {"vernice": ["vernice", SATINATA, V_DENTRO]},
+	"vite_airbag": DENTRO_ZINCO,
+	"centralina_airbag": {"cassa": ["alluminio", {}, V_DENTRO], "freccia": ["smalto_chiaro", {}, {"polvere": 0.4, "polvere_colore": POLVERE_CASA}], "prese": SPINA_GIALLA},
+	"dado_airbag": DENTRO_ZINCO,
+	"interruttore_airbag": {"corpo": ["plastica", GRIGIA, V_DENTRO], "rotore": ["zincato", {}, V_DENTRO]},
 	"cassetto_plancia": {"vano": PLASTICA_NERA, "sportello": PLASTICA_GRIGIA},
 	"bocchetta_plancia": {"ghiera": ["plastica", GOFFRATA, TOCCATA], "alette": PLASTICA_GRIGIA},
 	"condotto_centrale": {"plastica": PLASTICA_CONDOTTO},

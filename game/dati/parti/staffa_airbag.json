@@ -1,0 +1,53 @@
+{
+  "id": "staffa_airbag",
+  "nome": "Staffa dell'airbag del passeggero",
+  "gruppo": "plancia",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "acciaio",
+    "densita_kg_m3": 7850
+  },
+  "quote": {
+    "spessore": {
+      "valore": 2.5,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "unica": {
+      "etichetta": "Buona",
+      "modello": "res://modelli/staffa_airbag_unica.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Guarda le saldature sulla traversa.",
+    "azione": "Ispeziona",
+    "unica": {
+      "esito": 0,
+      "testo": "Lega l'airbag alla traversa d'acciaio, non alla plastica: quando il cuscino esce, la spinta deve finire sulla scocca. Se è storta dopo un urto si cambia la traversa"
+    }
+  },
+  "mostra": [
+    [
+      "Spessore",
+      "spessore"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "modulo_passeggero": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753010"
+  }
+}

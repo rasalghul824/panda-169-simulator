@@ -16,6 +16,7 @@ const CONTROLLATE := ["LRN", "LTs", "LTd", "S3", "D40s", "D40t", "SD", "SS", "PD
 const FRECCE := {1: ["sinistra", ["LSf", "LPs", "F20"]], 2: ["destra", ["LDf", "LPd", "F21"]]}
 const NON_PARTE := "Non si può fare: il motore non parte"
 const NON_GIRA := "Non si può fare: il motorino non gira"
+const AIRBAG := [["ag1", "airbag di chi guida"], ["ag4", "airbag del passeggero"], ["ag5", "pretensionatore di guida"], ["ag6", "pretensionatore del passeggero"], ["ag7", "interruttore del passeggero"]]
 const CON_MOTORE := ["strada", "fumo", "bolle", "manicotto", "pedale_tenuto", "pedale_servo", "sterzo_aiuto", "supporti", "contropressione", "scarico", "calore_ruote", "frizione_slitta", "frizione_rumore"]
 
 static var _dati := {}
@@ -256,6 +257,14 @@ func altre_centraline() -> Array:
 		out.append("ABS: segnale assente, %s" % p.abs)
 	if p.sterzo:
 		out.append("Servosterzo: guasto interno del piantone")
+	metti("mar")
+	if circuito.v("ab", "31F") < 6.0:
+		out.append("Airbag: nessuna risposta dalla centralina")
+	else:
+		for x in AIRBAG:
+			if circuito.v(x[0], "31F") > 6.0:
+				out.append("Airbag: %s, circuito interrotto" % x[1])
+	metti(prima[0], prima[1])
 	return out
 
 
@@ -282,6 +291,8 @@ func spie() -> Array:
 		out.append("motore spenta anche in MAR")
 	if ([CONTROLLATE] + FRECCE.values().map(func(f: Array) -> Array: return f[1])).any(func(f: Array) -> bool: return f.any(func(i: String) -> bool: return circuito.e[i].get("r", 0.0) >= 1e9)):  # le controlla il body computer, da solo
 		out.append("avaria luci")
+	if circuito.luce("E50a") > 0.5:
+		out.append("airbag")
 	for x in [[p.abs != "", "ABS"], [p.sterzo, "servosterzo"], [p.livello_freni, "freni"]]:
 		if x[0]:
 			out.append(x[1])
@@ -495,6 +506,14 @@ func _luci_interne() -> String:
 		return "Ogni porta accende, tutto chiuso si spegne"
 	var testo := "; ".join(male)
 	return testo[0].to_upper() + testo.substr(1).to_lower()
+
+
+func _spia_airbag() -> String:
+	metti("mar")
+	var out := "Avaria accesa fissa" if circuito.luce("E50a") > 0.5 else "Avaria spenta"
+	var accesa := circuito.comanda({"airbag_pass": 1}).luce("E50d") > 0.5
+	var spenta := circuito.comanda({"airbag_pass": 0}).luce("E50d") < 0.5
+	return out + (", la spia gialla segue l'interruttore" if accesa and spenta else ", la spia gialla non si accende")
 
 
 func _presa_corrente() -> String:

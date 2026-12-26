@@ -14,6 +14,7 @@ ARIA, PASSI, COLLETTORE = 8.0, 45.0, 360.0      # al minimo da sano: aria in kg/
 PORTE = {"N50": "serratura guida", "N51": "serratura passeggero", "N55": "serratura dietro a sinistra", "N56": "serratura dietro a destra"}
 FRECCE = {1: ("sinistra", "LSf LPs F20"), 2: ("destra", "LDf LPd F21")}
 CONTROLLATE = "LRN LTs LTd S3 D40s D40t SD SS PD PS PAD PAS"      # oltre alle frecce: il body computer ne sente l'assorbimento
+AIRBAG = [("ag1", "airbag di chi guida"), ("ag4", "airbag del passeggero"), ("ag5", "pretensionatore di guida"), ("ag6", "pretensionatore del passeggero"), ("ag7", "interruttore del passeggero")]
 LIMITE, SOGLIA = 25.0, 18.0                     # correzione massima della miscela, e oltre quale si accende la spia (%)
 
 
@@ -186,6 +187,13 @@ class Paziente:
             out.append("ABS: segnale assente, %s" % self.p["abs"])
         if self.p["sterzo"]:
             out.append("Servosterzo: guasto interno del piantone")
+        prima = (self.stato, self.caldo)
+        c = self.metti("mar").circuito
+        if c.v("ab", "31F") < 6:
+            out.append("Airbag: nessuna risposta dalla centralina")
+        else:
+            out += ["Airbag: %s, circuito interrotto" % n for k, n in AIRBAG if c.v(k, "31F") > 6]
+        self.metti(*prima)
         return out
 
     def spie(self):
@@ -211,6 +219,8 @@ class Paziente:
             out.append("motore spenta anche in MAR")
         if any(c.e[i].get("r", 0) >= 1e9 for lampade in [CONTROLLATE, *[x for _, x in FRECCE.values()]] for i in lampade.split()):      # le controlla il body computer, da solo
             out.append("avaria luci")
+        if c.luce("E50a") > 0.5:
+            out.append("airbag")
         for v, n in ((p["abs"], "ABS"), (p["sterzo"], "servosterzo"), (p["livello_freni"], "freni")):
             if v:
                 out.append(n)
@@ -376,6 +386,13 @@ class Paziente:
             male.append("bagagliaio buio, spia " + ("accesa" if c.luce("E50p") > 0.5 else "spenta"))
         c.comanda(bagagliaio=0)
         return "; ".join(male).capitalize() if male else "Ogni porta accende, tutto chiuso si spegne"
+
+    def _spia_airbag(self):
+        c = self.metti("mar").circuito
+        out = ["Avaria accesa fissa" if c.luce("E50a") > 0.5 else "Avaria spenta"]
+        gialla = [c.comanda(airbag_pass=k).luce("E50d") > 0.5 for k in (1, 0)]
+        out.append("la spia gialla segue l'interruttore" if gialla == [True, False] else "la spia gialla non si accende")
+        return ", ".join(out)
 
     def _presa_corrente(self):
         self.metti("mar")

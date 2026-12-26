@@ -8,7 +8,7 @@
 | 4. Tamponi del portellone, ugello e tubo del lavalunotto | Fatto: 3 schede, 3 guasti, vestiti. `docs/parti/portellone.md` |
 | 5. Ruota di scorta | Fatto: 4 schede, 2 guasti, vestiti. Sta nel bagagliaio, dove prevista. `docs/parti/ruota_scorta.md` |
 | 6. Chiavette, interruttore della retro, valvola dell'olio, fascette dei tubi freno | Fatto: 5 schede, 4 guasti, vestiti. Le chiavette sono rulli, molle e cursori (manuale Fiat); l'interruttore I20 c'era gia', col circuito. `docs/parti/cambio.md` |
-| 7. Airbag | Da fare |
+| 7. Airbag | Fatto: 8 schede, tavola 19 nello schema, 5 guasti, vestiti. `docs/parti/airbag.md` |
 | 8. Radio e altoparlanti | Aspetta "PLANCIA PRONTA" della chat 4 |
 
 ## Per tutte

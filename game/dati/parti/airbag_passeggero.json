@@ -1,0 +1,78 @@
+{
+  "id": "airbag_passeggero",
+  "nome": "Airbag del passeggero",
+  "gruppo": "plancia",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "acciaio e tessuto",
+    "densita_kg_m3": 1500
+  },
+  "quote": {
+    "larghezza": {
+      "valore": 182.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Scatola. Sportello da foto: 224 mm. Da misurare."
+    },
+    "altezza": {
+      "valore": 70.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "profondita": {
+      "valore": 53.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "buono": {
+      "etichetta": "Buono",
+      "modello": "res://modelli/airbag_passeggero_buono.glb"
+    },
+    "scaduto": {
+      "etichetta": "Da controllare",
+      "modello": "res://modelli/airbag_passeggero_scaduto.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Guarda lo sportello: deve essere intero, senza adesivi e senza niente appoggiato sopra.",
+    "azione": "Ispeziona",
+    "buono": {
+      "esito": 0,
+      "testo": "Una scatola con cuscino e generatore, avvitata alla traversa con la sua staffa: tre viti. Si arriva da sotto, tolto il cassetto. Con un seggiolino girato all'indietro va DISATTIVATO con la chiave"
+    },
+    "scaduto": {
+      "esito": 2,
+      "testo": "Oltre la data dell'etichetta o sportello crepato: si cambia intero, mai incollare lo sportello. Lo ritira un'officina autorizzata"
+    }
+  },
+  "mostra": [
+    [
+      "Larghezza",
+      "larghezza"
+    ],
+    [
+      "Altezza",
+      "altezza"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "modulo_passeggero": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753010",
+    "descrizione": "https://4cardata.info/elearn/169/2/2009000/2000901/2001393/2751643"
+  }
+}

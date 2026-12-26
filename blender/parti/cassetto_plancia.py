@@ -16,6 +16,8 @@ def crea(variante="buono"):
     z0 = z1 - q["profondita"]
     vano = scatola(498.0, 602.0, m - h, m + h, z0, z1, 1.0)
     meno(vano, [scatola(500.5, 599.5, m - h + 2.5, m + h - 2.5, z0 + 2.5, z1 + 20, 0)])
+    from elettrico import H75                       # foro dell'interruttore dell'airbag
+    meno(vano, [H75.cil((0, 0, -20), (0, 0, 20), 10.9, 40, 0)])
     sportello = profilo(lamiera(PELLE, -S_PL), y0 + 1.5, y1 - 1.5)
     meno(sportello, [scatola(300, su0 + 6.0, -900, 300, 300, 800, 0), scatola(su1 - 1.5, 1000, -900, 300, 300, 800, 0)])
     if variante == "buono":

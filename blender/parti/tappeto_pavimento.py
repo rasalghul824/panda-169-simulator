@@ -18,6 +18,7 @@ TAGLI = [(TUNNEL[2] - 26.0, TUNNEL[3] + 26.0, 446.0, 912.0),          # leva e m
          (-1052.0, -968.0, 890.0, 978.0),                             # interruttore inerziale
          (-1340.0, -1262.0, 320.0, 622.0),                            # il fascio sale al body computer
          (-130.0, -62.0, 320.0, 448.0), (-302.0, -258.0, 1440.0, 1510.0),     # il tubo del lavalunotto scende dalla paratia e sale sul gradino
+         (-62.0, -20.0, 1276.0, 1400.0), (-1336.0, -1294.0, 1276.0, 1400.0),     # i cavi dei pretensionatori escono sotto i montanti
          (-645.0, -555.0, 1256.0, 1510.0)]                            # il fascio sale sul gradino
 
 

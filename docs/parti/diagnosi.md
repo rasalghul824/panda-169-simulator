@@ -64,4 +64,4 @@ Sette guasti e due prove: vedi `luci_interne.md`.
 
 ## Non simulato
 
-Un guasto alla volta. Niente chiave non riconosciuta (CODE), airbag, clima, difetti che vanno e vengono, errori vecchi rimasti in memoria. La presa non ha un ramo del cablaggio disegnato.
+Un guasto alla volta. Niente chiave non riconosciuta (CODE), clima, difetti che vanno e vengono, errori vecchi rimasti in memoria. La presa non ha un ramo del cablaggio disegnato.

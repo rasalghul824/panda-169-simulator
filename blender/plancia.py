@@ -137,6 +137,9 @@ FINESTRA_QUADRO = (698.0, 840.0, -1146.0, -830.0)       # su0, su1, y0, y1
 VARCO_PIANTONE = (686.0, -1112.0, -850.0)               # fino a questa altezza: su, y0, y1
 VARCO_COMANDI = (508.0, 592.0, -773.0, -583.0)
 FINESTRA_CASSETTO = (490.0, 606.0, -385.0, -45.0)
+FINESTRA_AIRBAG = (614.5, 699.5, -446.0, -222.0)      # sportello dell'airbag del passeggero, dalle foto
+MODULO_AIRBAG = (626.0, 696.3, -425.0, -243.0, 622.8, 676.0)      # su0, su1, y0, y1, z0, z1 della scatola
+VITI_AIRBAG = [(640.0, -434.0), (666.0, -434.0), (652.0, -234.0)]        # z, y; da sotto
 CERNIERA = (491.0, 671.0)                               # su, z dell'asse dello sportello del cassetto
 FESSURA = (408.0, 426.0, M - 322.0, M + 322.0)          # z0, z1, y0, y1: aria al parabrezza
 FESSURA_LATO = (706.0, 764.0, 594.0, 614.0)             # su, z: aria al vetro della porta
@@ -177,7 +180,7 @@ def parabrezza():
 def sedi():
     """[(nome, id, posizione, base, specchiato)]. base None = gia' in sede."""
     zero = Vector((0, 0, 0))
-    out = [(i, i, zero, None, False) for i in ("traversa_plancia", "rivestimento_plancia", "cornice_quadro", "cassetto_plancia", "vano_plancia", "condotto_parabrezza", "condotto_centrale", "condotto_piedi")]
+    out = [(i, i, zero, None, False) for i in ("traversa_plancia", "rivestimento_plancia", "cornice_quadro", "cassetto_plancia", "vano_plancia", "condotto_parabrezza", "condotto_centrale", "condotto_piedi", "airbag_guida", "airbag_passeggero", "staffa_airbag")]
     for i in ("montante_plancia", "condotto_laterale"):
         out += [(f"{i} destro", i, zero, None, False), (f"{i} sinistro", i, zero, None, True)]
     out += [(f"bocchetta_plancia {n}", "bocchetta_plancia", A(*bocca(n)) + IND * GIOCO, verso_y(IND), False) for n in BOCCHETTE]
@@ -188,6 +191,7 @@ def sedi():
     viti += [(f"vite_plancia cielo {k}", "vite_plancia", p, IND) for k, p in enumerate(VITI_CIELO)]
     viti += [("vite_plancia fianco destro", "vite_plancia", VITE_FIANCO, DX), ("vite_plancia fianco sinistro", "vite_plancia", specchio(VITE_FIANCO), SX)]
     viti += [(f"vite_plancia riscaldatore {k}", "vite_plancia", p, SU) for k, p in enumerate(VITI_RISCALDATORE)]
+    viti += [(f"vite_airbag {k}", "vite_airbag", A(MODULO_AIRBAG[1] + 0.05, y, z), GIU) for k, (z, y) in enumerate(VITI_AIRBAG)]
     viti += [(f"vite_plancia body {k}", "vite_plancia", p, IND) for k, p in enumerate(VITI_BODY)]
     return out + [(n, i, p, verso_y(v, SU if abs(v.dot(SU)) < 0.95 else IND), False) for n, i, p, v in viti]
 

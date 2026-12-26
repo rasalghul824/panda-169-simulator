@@ -171,7 +171,11 @@ G10 = Terna(V((-1258.2, MEZZERIA, 1040.0)), DX, V((-0.0938, 0, 1.0)))
 G40 = Terna(V((-660.0, -1380.4, 2470.0)), SU, V((0, 0.05, 1.0)))
 # Presa accendisigari, in piedi nella mostrina davanti alla torretta della leva (nel disegno Fiat 7040L20 sta davanti al freno a mano). w = su, v = avanti; w = 0 = faccia della mostrina.
 P50 = Terna(V((-(VASCHETTA_SU[1] + 3.0), sum(VASCHETTA_Y) / 2, Z_PRESA)), DX, AVANTI)
-MASSE = {"C3": (V((-250.0, 2 * MEZZERIA + 40.0, -420.0)), SU), "C2": (V((-262.0, -985.0, 60.0)), SU), "C60": (V((-470.0, -330.0, 300.0)), AVANTI),
+# Airbag (E7030). M60 sul tunnel, sotto il riscaldatore; H75 nel fianco destro del cassetto, w = verso la porta.
+M60 = (116.0, 466.0, 562.0, -776.0, -622.0)                   # su della base, z0, z1, y0, y1
+DADI_M60 = [(478.0, -782.5), (550.0, -782.5), (514.0, -615.5)]  # z, y
+H75 = Terna(V((-552.0, -53.0, 622.0)), SU, DIETRO)
+MASSE = {"C50": (V((-117.2, -704.0, 582.0)), SU, DIETRO), "C3": (V((-250.0, 2 * MEZZERIA + 40.0, -420.0)), SU), "C2": (V((-262.0, -985.0, 60.0)), SU), "C60": (V((-470.0, -330.0, 300.0)), AVANTI),
          "C15": (V((-330.0, -1370.0, 420.0)), DIETRO), "C16": (V((-470.0, -300.0, 320.0)), DIETRO), "C11": (V((-130.0, -150.9, -400.0)), DX), "C20": (V((-160.0, 19.5, 375.0)), SX), "C30": (V((-20.0, -1330.0, 1900.0)), SU)}
 
 # punto della faccia, verso, vie, lato lungo, verso del cavo (None = dritto)
@@ -240,10 +244,19 @@ PORTE = {
     "PTL": (V((-1150.0, MEZZERIA - 566.0, 2556.0)), GIU, 16, DIETRO, None),
     "G10": (G10.p(-42.2, 0, -12.0), -G10.u, 4, DIETRO, None),
     "G40": (G40.p(-18.2, 0, 9.5), GIU, 2, DIETRO, None),
+    # Airbag: due spine della centralina, body computer (F50 e presa di diagnosi), quadro, contatto a spirale, modulo, interruttore, arrotolatori.
+    "M60 A": (V((-(M60[0] + 18.0), -738.0, M60[1] - 0.2)), AVANTI, 24, DX, None),
+    "M60 B": (V((-(M60[0] + 18.0), -660.0, M60[1] - 0.2)), AVANTI, 24, DX, None),
+    "M1 G": (M1.p(35, -43, 26.2), AVANTI, 6, DX, None),
+    "E50 B": (E50.p(62, -10, 34.2), AVANTI, 4, DX, None),
+    "D110": (H5.p(36, -38.2, -4), -H5.v, 2, LATO, None),
+    "Q11": (V((-660.0, -234.6, 646.0)), DX, 2, DIETRO, None),
+    "H75": (V((-552.0, -31.0, 622.0)), DX, 2, SU, None),
+    "Q21": (V((-91.8, 9.5, 1318.0)), GIU, 2, DIETRO, None),
     "P50": (P50.p(0, 15.2, -50.0), AVANTI, 3, DX, None),
     "K18": (M.SPINA_VALLE + MOTORE, M.SPINA_VALLE_VERSO, 4, DX, None),      # sonda a valle, in fondo al suo cavo
 }
-for _n, _s in (("F11 a", "F10 a"), ("F11 b", "F10 b"), ("F31", "F30"), ("F16", "F15"), ("D31", "D30"), ("D36", "D35"), ("F21", "F20")):   # il lato sinistro e' lo specchio
+for _n, _s in (("F11 a", "F10 a"), ("F11 b", "F10 b"), ("F31", "F30"), ("F16", "F15"), ("D31", "D30"), ("D36", "D35"), ("F21", "F20"), ("Q21", "Q20")):   # il lato sinistro e' lo specchio
     _p, _v, _k, _l, _e = PORTE[_n]
     PORTE[_s] = (V((_p.x, 2 * MEZZERIA - _p.y, _p.z)), V((_v[0], -_v[1], _v[2])), _k, _l, _e)
 
@@ -284,7 +297,7 @@ def sedi():
                "blocchetto_accensione", "devioguida", "sensore_temperatura", "sensore_pressione", "pressostato_olio", "sensore_detonazione", "sensore_farfalla", "attuatore_minimo", "interruttore_retromarcia", "interruttore_stop",
                "interruttore_freno_mano", "clacson", "motorino_tergicristallo", "pompa_lavavetri",
                "cablaggio_motore", "cablaggio_anteriore", "cablaggio_plancia", "cablaggio_posteriore",
-               "cablaggio_fendinebbia", "cablaggio_porte", "cablaggio_frecce", "pulsantiera_plancia"]
+               "cablaggio_fendinebbia", "cablaggio_porte", "cablaggio_frecce", "pulsantiera_plancia", "cablaggio_airbag", "centralina_airbag", "interruttore_airbag"]
     out = [(i, i, zero, None, False) for i in in_sede]
     for i in ("faro_ant", "lampada_h4", "fanale_post", "sensore_abs_post", "freccia_laterale"):
         out += [(f"{i} destro", i, zero, None, False), (f"{i} sinistro", i, zero, None, True)]
@@ -298,6 +311,7 @@ def sedi():
     # P21W trasparenti: retronebbia solo nel fanale sinistro, retromarcia in quello destro.
     z = -fondo + 0.05
     out += [(f"lampada_p21w {n}", "lampada_p21w", F31.p(u, v, z), (SU, DIETRO, SU.cross(DIETRO)), s) for n, u, v, s in (("retronebbia", 0, -108, True), ("retromarcia", 28, -25, False))]
+    out += [(f"dado_airbag {k}", "dado_airbag", V((-(M60[0] + 3.1), y, z)), (V((0, 0, -1)), SU * -1.0, V((0, 0, -1)).cross(SU * -1.0)), False) for k, (z, y) in enumerate(DADI_M60)]
     for n in FILE_MINI + FILE_PLANCIA:
         out.append((f"fusibile {n}", "fusibile", *sede_fusibile(n), False))
     out += [(f"fusibile {n}", "maxifusibile", *sede_fusibile(n), False) for n in MAXI]
@@ -317,7 +331,7 @@ def fascio(id_, variante="nuovo", rovinato=None):
     spine = [spina(p) for p in c["porte"]]
     voci.append((unisci(spine, "spine"), "spine", ((0.10, 0.10, 0.11), 0.0, 0.5)))
     if c["masse"]:
-        voci.append((unisci([occhiello(*MASSE[m], 4.2) for m in c["masse"]], "occhielli"), "occhielli", ((0.62, 0.62, 0.60), 1.0, 0.35)))
+        voci.append((unisci([occhiello(*MASSE[m]) for m in c["masse"]], "occhielli"), "occhielli", ((0.62, 0.62, 0.60), 1.0, 0.35)))
     return voci
 
 
@@ -368,13 +382,13 @@ def cavo_grosso(id_):
         if k == c["sorgente"]:
             p, v = capo(k)
             capi.append(asta(p, p + v * 9, 7.2, 24, 0.4))
-    capi += [occhiello(*MASSE[m], 4.2) for m in c["masse"]]
+    capi += [occhiello(*MASSE[m]) for m in c["masse"]]
     return voci + [(unisci(capi, "occhielli"), "occhielli", RAME)]
 
 
-def occhiello(p, verso, r):
+def occhiello(p, verso, largo=None, r=4.2):
     """Capocorda ad anello stretto da una vite: il cavo arriva di lato."""
-    t = terna_porta(p, verso)
+    t = terna_porta(p, verso, largo)
     o = t.cil((0, 0, 0), (0, 0, 2.0), r + 4.5, 32, 0.2)
     fondi(o, t.cil((0, 0, 1.0), (0, 0, 7.0), r + 2.6, 6, 0.4))
     fondi(o, t.box(-3.2, 3.2, 0, r + 14, 0.15, 1.85, 0.2))
@@ -392,7 +406,7 @@ if __name__ == "__main__":
     r = lambda p: [round(c, 3) for c in p]  # noqa: E731
     voci = [{"nome": n, "id": i, "p": r(p), **({} if m is None else {"base": [[round(c, 6) for c in v] for v in m]}), **({"specchio": True} if s else {}), **({"ampere": AMPERE[n[-3:]]} if n[-3:] in AMPERE else {})} for n, i, p, m, s in sedi()]
     porte = {n: {"p": r(p), "verso": [round(c, 5) for c in V(v).normalized()], "vie": k, "spina": ingombro(n), "cavo": [r(c) for c in uscita_cavo(n)]} for n, (p, v, k, _, _) in PORTE.items()}
-    masse = {n: {"p": r(p), "cavo": [r(c) for c in capo_massa(n)]} for n, (p, _) in MASSE.items()}
+    masse = {n: {"p": r(p), "cavo": [r(c) for c in capo_massa(n)]} for n, (p, *_) in MASSE.items()}
     capi = {n: [r(c) for c in capo(n)] for n in (*CAPICORDA, *DAI_POLI)}
     testo = '{\n"nota": "Scritto da blender/elettrico.py: non modificare a mano. mm, coordinate dell\'auto: x basso, y verso la ruota destra, z indietro.",\n"poli": ' + json.dumps({"+": r(POLO_P), "-": r(POLO_N)})
     for titolo, d in (("porte", porte), ("masse", masse), ("capi", capi)):

@@ -269,3 +269,21 @@ def test_presa_accendisigari():
     assert c.v("pc", "31D") > 12 and c.corrente("ACC") == 0
     c = Circuito("luce_presa").comanda(chiave=1, luci=1)
     assert c.v("pe7", "31D") > 11 and c.luce("LP50") == 0
+
+
+def test_airbag():
+    """La corrente di prova passa in ogni innesco ed e' minuscola; un ramo aperto accende la spia; l'interruttore ha due resistenze."""
+    c = Circuito()
+    assert c.luce("E50a") < 0.01 and c.v("ab", "31") < 0.1, "a chiave tolta dorme"
+    c = motore_acceso()
+    assert all(0.005 < c.corrente(i) < 0.03 for i in ("D110", "Q10", "Q11", "Q20", "Q21")) and c.corrente("F50") < 1
+    assert c.luce("E50a") < 0.01 and c.luce("E50d") < 0.01
+    on = c.v("ag7", "31F")
+    assert c.comanda(airbag_pass=1).luce("E50d") > 0.8 and c.luce("E50a") < 0.01 and c.v("ag7", "31F") > on + 1
+    for g, n in (("spirale_airbag", "ag1"), ("pretensionatore", "ag6"), ("interruttore_airbag", "ag7")):
+        c = Circuito(g).comanda(chiave=1)
+        assert c.luce("E50a") > 0.8 and c.v(n, "31F") > 11, g
+    assert Circuito("interruttore_airbag").comanda(chiave=1, airbag_pass=1).luce("E50d") < 0.01
+    assert Circuito("fusibile_airbag").comanda(chiave=1).luce("E50a") > 0.8 and abs(Circuito("fusibile_airbag").comanda(chiave=1).v("ab", "31")) < 0.1
+    c = Circuito("massa_airbag").comanda(chiave=1)
+    assert c.luce("E50a") > 0.8 and c.v("31F", "31") > 6 and c.v("ab", "31") > 11, "12 volt arrivano, la massa no"

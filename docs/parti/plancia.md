@@ -1,6 +1,6 @@
 # Plancia: rivestimento, bocchette, condotti e traversa
 
-Gruppo **Plancia**; vista **Insieme > Plancia**: 14 schede, 32 pezzi montati, 33 passi. Il circuito della ventola e' nella vista **Schema**, tavola "Ventola int.".
+Gruppo **Plancia**; vista **Insieme > Plancia**: 14 schede piu' gli airbag (`airbag.md`), 39 passi. Il circuito della ventola e' nella vista **Schema**, tavola "Ventola int.".
 
 ![Chiusa](../img/plancia_chiusa.png)
 ![In trasparenza, ventola accesa](../img/plancia_dentro.png)
@@ -105,7 +105,7 @@ Solidi chiusi, viti in presa e che stringono davvero, **nessun contatto con tutt
 
 ## Non modellati
 
-Airbag, radio, pulsanti, mostrina del cambio, rivestimento del piantone, gambe della traversa verso il tunnel, condotti per i piedi di dietro, luce dei comandi, bretella D8, presa diagnosi.
+Radio, pulsanti, mostrina del cambio, rivestimento del piantone, gambe della traversa verso il tunnel, condotti per i piedi di dietro, luce dei comandi, bretella D8, presa diagnosi.
 
 ## Fonti
 

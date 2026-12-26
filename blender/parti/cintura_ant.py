@@ -21,6 +21,8 @@ def crea(variante="buona"):
     (sb, _), (sa, _) = VITI_CINTURA
     # Arrotolatore con la linguetta forata sotto.
     cassa = scatola(100.0, 172.0, y(130, 122.0), y(130, 77.0), Z_CINTURA - 30, Z_CINTURA + 30, 3)
+    from elettrico import presa, PORTE as SPINE    # spina del pretensionatore (Q21, l'altra e' lo specchio)
+    fondi(cassa, presa("Q21", 8.4))
     fondi(cassa, scatola(sb - 16, 104.0, y(sb, SOTTO_VITE - 0.05), y(sb, SOTTO_VITE - 3.4), Z_CINTURA - 16, Z_CINTURA + 16, 0.5))
     # Il montante e' inclinato: il rinvio ha la faccia piana sotto la vite e l'altra che segue la lamiera.
     ferri = scatola(sa - 16, sa + 24, y(sa, SOTTO_VITE - 0.05), y(sa, 60.0), Z_CINTURA - 26, Z_CINTURA + 26, 0.5)

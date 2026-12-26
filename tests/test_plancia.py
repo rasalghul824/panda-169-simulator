@@ -6,6 +6,7 @@ import elettrico as E
 from cambio import solido
 from misure import GAME, scheda
 from motore import urti
+from sterzo import PIANTONE
 from plancia import DATI, IDS, Q, S, SEDI, mesh, montati
 
 CONDOTTI = ("condotto_", "bocchetta_plancia", "rivestimento_plancia", "cornice", "traversa_plancia", "vano_plancia", "aria mezza_scatola", "aria cavi", "comandi leva_cambio")
@@ -178,7 +179,7 @@ def test_quadro_leggibile(fermo):
 def test_smontaggio(auto):
     """Ordine del manuale 7040A10 e 7040A98: ogni pezzo esce senza toccare cio' che resta. Volante, leve, quadro e pulsanti sono gia' tolti."""
     m = montati()
-    resto = {k: x for k, x in (auto | E.montati(senza=E.CABLAGGI)).items() if not k.startswith(("volante", "vite volante", "devioguida", "quadro", "interruttore_alzacristallo", "pulsantiera", "aria comandi", "aria cavi", "blocchetto"))}
+    resto = {k: x for k, x in (auto | E.montati(senza=E.CABLAGGI)).items() if not k.startswith(("volante", "vite volante", "devioguida", "quadro", "interruttore_alzacristallo", "pulsantiera", "aria comandi", "aria cavi", "blocchetto", "interruttore_airbag"))}
 
     def esce(nomi, passi):
         nonlocal m
@@ -191,8 +192,11 @@ def test_smontaggio(auto):
             assert urti(mossi, resto) == {}, (nomi, p)
 
     indietro = [(0, 0, d) for d in (3, 20, 60, 150, 300)]
+    m = via(m, "airbag_guida")
     esce(("cornice_quadro",), indietro)
     esce(("cassetto_plancia",), indietro)
+    m = via(m, "vite_airbag")
+    esce(("airbag_passeggero",), [(0, 0, d) for d in (1, 5, 15, 30, 60, 150, 300)])      # passa dalla finestra del suo sportello
     esce(("bocchetta_plancia",), indietro)
     esce(("vano_plancia",), indietro)
     m = via(m, "vite_plancia cielo", "vite_plancia fianco")
@@ -204,7 +208,38 @@ def test_smontaggio(auto):
     esce(("condotto_parabrezza",), [(-d, 0, 0) for d in (3, 15, 60, 200)])
     m = via(m, "vite", "dado")
     resto = {k: x for k, x in resto.items() if not k.startswith(("piantone", "albero", "crociera", "body_computer", "fusibile", "carrozzeria cavo_cofano"))}     # il cavo del cofano e' una guaina: si scosta
-    esce(("traversa_plancia",), [(-4, 0, 0), (-30, 0, 0), (-90, 0, 0), (-90, 0, 60), (-90, 0, 300)])
+    esce(("traversa_plancia", "staffa_airbag"), [(-4, 0, 0), (-30, 0, 0), (-90, 0, 0), (-90, 0, 60), (-90, 0, 300)])
+
+
+def test_airbag_si_toglie(fermo, auto):
+    """Coperchio e modulo di guida escono insieme lungo il piantone; l'interruttore entra nel cassetto; la centralina si alza dai prigionieri ed esce verso il passeggero."""
+    tutti = fermo | auto | E.montati(senza=E.CABLAGGI)
+
+    def esce(nomi, via_, passi):
+        fuori = {k: x for k, x in tutti.items() if k.startswith(nomi)}
+        resto = {k: x for k, x in tutti.items() if not k.startswith(nomi + via_)}
+        assert fuori
+        for p in passi:
+            assert urti({k: x.translate([float(c) for c in p]) for k, x in fuori.items()}, resto) == {}, (nomi, p)
+
+    esce(("volante coperchio", "airbag_guida"), (), [PIANTONE * d for d in (1, 5, 10, 20, 40, 120)])
+    esce(("interruttore_airbag",), (), [(0, -d, 0) for d in (8, 30, 60)])      # i denti si schiacciano nei primi millimetri
+    esce(("centralina_airbag",), ("dado_airbag", "condotto_piedi"), [(-d, 0, 0) for d in (1, 6, 14)] + [(-14, d, 0) for d in (20, 80, 200, 330)])
+
+
+def test_airbag_avvitati(fermo):
+    """Tre viti in presa nei dadi della staffa e la flangia premuta; tre dadi sui prigionieri del tunnel."""
+    from abitacolo import montati as abitacolo
+    viti = [k for k in fermo if k.startswith("vite_airbag")]
+    assert len(viti) == 3
+    for k in viti:
+        asse = np.array(SEDI[k.rsplit(" ", 1)[0]]["base"][1])
+        assert tocca(fermo[k], fermo["staffa_airbag vernice"], asse * 0.4) > 0.8 and tocca(fermo[k], fermo["airbag_passeggero scatola"], asse * -0.3) > 5.0, k
+    m, tunnel = E.montati(senza=E.CABLAGGI), abitacolo(("cellula",))["tunnel_pianale vernice_scocca"]
+    dadi = [k for k in m if k.startswith("dado_airbag")]
+    assert len(dadi) == 3
+    for k in dadi:
+        assert tocca(m[k], tunnel, (-0.4, 0, 0)) > 0.8 and tocca(m[k], m["centralina_airbag cassa"], (0.3, 0, 0)) > 5.0, k
 
 
 def test_posto_per_la_radio(fermo, auto):
