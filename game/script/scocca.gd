@@ -26,7 +26,7 @@ const MOSSE := {
 	"serbatoio_tolto": [["vite_serbatoio", "vite", 0.0, 0.4], ["serbatoio_benzina", -SU * 380, 0.4, 1.0], ["pompa_benzina", -SU * 380, 0.4, 1.0], ["guarnizione_pompa", -SU * 380, 0.4, 1.0], ["ghiera_pompa", -SU * 380, 0.4, 1.0]],
 }
 const PASSI := [
-	["Guarda attraverso", "spaccato", 1.0, "Arancione la scocca saldata, nero ciò che si svita. Col pianale in trasparenza vedi che cosa ci sta appeso sotto: serbatoio e scarico."],
+	["Guarda attraverso", "spaccato", 1.0, "Grigia la scocca saldata, nero ciò che si svita. Col pianale in trasparenza vedi che cosa ci sta appeso sotto: serbatoio e scarico."],
 	["Richiudi", "spaccato", 0.0, "Le sagome sono ipotesi, ricavate dai pezzi che devono reggere. Viti della traversa e ordine dei lavori vengono dal manuale Fiat."],
 	["Togli la fascia della batteria", "fascia_tolta", 1.0, "Prima i morsetti: meno, poi più (vista 'Elettrico'). Poi una vite sola, chiave 13: la fascia è agganciata dietro, sotto il supporto."],
 	["Togli la batteria", "batteria_tolta", 1.0, "Dritta, con guanti e occhiali: contiene acido e pesa una dozzina di chili. I fusibili le stanno davanti, visto sulla tua auto."],

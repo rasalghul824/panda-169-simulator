@@ -135,6 +135,7 @@ VITI = [("vite_cerniera_porta scocca ant", "carrozzeria ossatura_parafango", "ce
         ("vite_cerniera_portellone", "tetto", "cerniera_portellone"), ("dado_portellone", "portellone carrozzeria", "cerniera_portellone"), ("vite_scontrino_portellone", "pannello_coda", "scontrino_portellone"),
         ("perno_molla_gas portellone", "portellone carrozzeria", "portellone carrozzeria"), ("perno_molla_gas scocca", "fiancata", "fiancata"),
         ("vite_scontrino ant", "fiancata", "scontrino_porta ant"), ("vite_scontrino post", "fiancata", "scontrino_porta post"),
+        ("vite_scontrino tirante ant", "carrozzeria ossatura_parafango", "tirante_porta ant"), ("vite_scontrino tirante post", "fiancata", "tirante_porta post"), ("vite_portellone tirante ant", "tirante_porta ant", "porta_ant"), ("vite_portellone tirante post", "tirante_porta post", "porta_post"),
         ("vite_serratura_porta ant", "serratura_porta ant", "porta_ant"), ("vite_serratura_porta post", "serratura_porta post", "porta_post"),
         ("vite_paraurti_post sopra", "pannello_coda", "paraurti_post"), ("vite_paraurti_post sotto", "pannello_coda", "paraurti_post"), ("vite_paraurti_post lato", "paraurti_post", "pannello_coda"),
         ("vite_sedile davanti", "scocca pianale", "guida_sedile"), ("vite_sedile dietro", "scocca pianale", "guida_sedile"), ("vite_sedile cintura destro", "fiancata", "cintura_ant"), ("vite_sedile cintura sinistro", "fiancata", "cintura_ant"), ("vite_cintura destro", "fiancata", "cintura_ant"), ("vite_cintura sinistro", "fiancata", "cintura_ant"),
@@ -296,6 +297,43 @@ def test_smontaggio():
     esce(["griglia_parabrezza"], [(-d, 0, -d / 4) for d in (1, 10, 100)])
     for l, s in (("destra", 1), ("sinistra", -1)):
         esce([f"specchio_est {l}"], [(0, s * d, 0) for d in (1, 30, 200)])
+    m = {k: x for k, x in m.items() if not k.startswith(("vite_scontrino tirante", "vite_portellone tirante", "tirante_porta", "porta_", "pannello_porta", "vetro_porta"))}
+    for l, s in (("destra", 1), ("sinistra", -1)):
+        for p in ("ant", "post"):
+            esce([f"guarnizione_porta_{p} {l}"], [(0, s * d, 0) for d in (1, 10, 30, 320)], ("cerniera_porta", "vite_cerniera", "cablaggio_porta", "serratura_porta", "vite_serratura", "maniglia_", "alzacristallo", "dado_alzac", "cilindretto", "manovella", "scontrino", "vite_scontrino"))
+
+
+def test_guarnizioni_delle_porte(fermo):
+    """A porta chiusa la gomma sta tra porta e scocca quasi per tutto il giro. Tagliata ne manca un pezzo."""
+    for p, l in lati():
+        s, lato = (1, "destro") if l == "destra" else (-1, "sinistro")
+        g = fermo[f"guarnizione_porta_{p} {l} gomma"]
+        assert tocca(g, fermo[f"porta_{p} {l} carrozzeria"], 0, 1.0 * s, 0) > 8000 and tocca(g, fermo[f"fiancata {lato} carrozzeria"], 0, -2.0 * s, 0) > 8000, (p, l)
+    for p in ("ant", "post"):
+        n, t = (B.mesh(f"guarnizione_porta_{p}", k)["gomma"] for k in (0, 1))
+        assert t.volume < n.volume - 300
+
+
+@pytest.mark.parametrize("a", (0.0, 0.25, 0.5, 0.75, 1.0))
+def test_tirante_della_porta(a):
+    """A ogni apertura il braccio passa nella bocca della scatolina; il fermo ci arriva contro solo a porta tutta aperta."""
+    m = B.montati(("porte",), porte=a)
+    for p, l in lati():
+        b, g = m[f"tirante_porta {p} {l} braccio"], m[f"tirante_porta {p} {l} guida"]
+        assert (g.hull() ^ b).volume() > 60 and (g ^ b).volume() < 1e-3, (p, l)
+        spinto = b.translate([float(c) for c in (B.moto(f"tirante_porta {p} {l} braccio", porte=a)[:3, 2] * -2.5)])
+        assert ((spinto ^ g).volume() > 5) == (a == 1.0), (p, l, "fermo")
+
+
+def test_cilindretto(fermo):
+    """Sta accanto alla maniglia, attraversa la lamiera e la sua asta arriva sopra la serratura."""
+    for l in ("destra", "sinistra"):
+        s = 1 if l == "destra" else -1
+        c = {k: fermo[f"cilindretto_porta {l} {k}"] for k in ("testa", "corpo", "molletta", "asta")}
+        assert c["asta"].min_gap(fermo[f"serratura_porta ant {l} scatola"], 5) < 0.6 and c["asta"].min_gap(c["corpo"], 5) < 0.6
+        assert tocca(c["corpo"], c["molletta"], 0, 2.5 * s, 0) > 5, "la molletta lo tiene"
+        assert tocca(c["testa"], fermo[f"porta_ant {l} carrozzeria"], 0, -0.6 * s, 0) > 5
+        assert c["testa"].min_gap(fermo[f"maniglia_porta ant {l} plastica"], 20) < 8
 
 
 # --- Portellone -------------------------------------------------------------------------------------------------------

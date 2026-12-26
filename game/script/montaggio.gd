@@ -88,6 +88,19 @@ func _vetro(quanto: float) -> Material:
 	return _vetri.vetro
 
 
+## Vetro colorato per le viste che velano con material_override: un materiale per chiave, che poi si puo' solo sbiadire.
+func _vetro_colorato(chiave: Variant, colore: Color, quanto: float, fondo := 0.05) -> ShaderMaterial:
+	if not _vetri.has(chiave):
+		var v := ShaderMaterial.new()
+		v.shader = load("res://materiali/shader/velo.gdshader")
+		v.set_shader_parameter("lucido", 0.15)
+		_vetri[chiave] = v
+	_vetri[chiave].set_shader_parameter("fondo", fondo)
+	_vetri[chiave].set_shader_parameter("tinta", colore)
+	_vetri[chiave].set_shader_parameter("quanto", quanto)
+	return _vetri[chiave]
+
+
 func _velo_piatto(m: BaseMaterial3D, quanto: float) -> Material:
 	if not _vetri.has(m):
 		var c := m.duplicate() as BaseMaterial3D

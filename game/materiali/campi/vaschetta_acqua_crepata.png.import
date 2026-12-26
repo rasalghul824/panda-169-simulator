@@ -2,7 +2,7 @@
 
 importer="3d_texture"
 type="CompressedTexture3D"
-uid="uid://6y8jivx4o2m6"
+uid="uid://bp7n28tuipwe"
 path="res://.godot/imported/vaschetta_acqua_crepata.png-afabb7728b9ab92f60987ac6389fe46f.ctex3d"
 metadata={
 "vram_texture": false
@@ -24,5 +24,5 @@ compress/hdr_compression=1
 compress/channel_pack=1
 mipmaps/generate=false
 mipmaps/limit=-1
-slices/horizontal=14
-slices/vertical=10
+slices/horizontal=6
+slices/vertical=16

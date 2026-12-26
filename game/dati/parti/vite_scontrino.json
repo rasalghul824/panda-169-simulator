@@ -3,7 +3,7 @@
   "nome": "Vite M8 dello scontrino",
   "gruppo": "porte",
   "veicolo": "Fiat Panda (169) 1.2 8v",
-  "quantita_per_auto": 8,
+  "quantita_per_auto": 12,
   "codici": {
     "oem": [],
     "equivalenti": []
@@ -62,7 +62,7 @@
     "azione": "Ispeziona",
     "nuova": {
       "esito": 0,
-      "testo": "Otto, due per porta: 24 Nm dal manuale Fiat. Prima segna il contorno dello scontrino, poi allenta"
+      "testo": "Dodici: due per scontrino, 24 Nm, e una per tirante, 25 Nm, dal manuale Fiat. Prima segna il contorno dello scontrino, poi allenta"
     }
   },
   "mostra": [
@@ -86,6 +86,13 @@
       "stato": "catalogo",
       "fonte": "elearn_scontrino",
       "nota": "Scontrino sul montante della porta anteriore. Dietro si usa lo stesso valore: da confermare."
+    },
+    "tirante": {
+      "valore": 25,
+      "unita": "Nm",
+      "stato": "catalogo",
+      "fonte": "tirante",
+      "nota": "Tirante della porta, dal manuale Fiat."
     }
   },
   "montaggio": {
@@ -93,6 +100,7 @@
     "asse_godot": "gambo verso -Y"
   },
   "fonti": {
-    "elearn_scontrino": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753035"
+    "elearn_scontrino": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753035",
+    "tirante": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753032"
   }
 }

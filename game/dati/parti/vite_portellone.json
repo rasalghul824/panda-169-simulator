@@ -3,7 +3,7 @@
   "nome": "Vite M6 del portellone",
   "gruppo": "porte",
   "veicolo": "Fiat Panda (169) 1.2 8v",
-  "quantita_per_auto": 12,
+  "quantita_per_auto": 20,
   "codici": {
     "oem": [],
     "equivalenti": []
@@ -61,7 +61,7 @@
     "azione": "Ispeziona",
     "nuova": {
       "esito": 0,
-      "testo": "Dodici: tre alla serratura, tre al motorino del tergilunotto, due al maniglione, due al pannello e due al terzo stop. Il manuale non dà la coppia: poca, si avvitano in dadi saldati alla lamiera o nella plastica"
+      "testo": "Venti: otto ai tiranti delle porte, a 12 Nm; sul portellone tre alla serratura, tre al motorino del tergilunotto, due al maniglione, due al pannello e due al terzo stop. Sul portellone il manuale non dà la coppia: poca, si avvitano in dadi saldati alla lamiera o nella plastica"
     }
   },
   "mostra": [
@@ -78,12 +78,21 @@
       "chiave"
     ]
   ],
-  "serraggi": {},
+  "serraggi": {
+    "tirante": {
+      "valore": 12,
+      "unita": "Nm",
+      "stato": "catalogo",
+      "fonte": "tirante",
+      "nota": "Tirante della porta, dal manuale Fiat."
+    }
+  },
   "montaggio": {
     "origine": "sotto la testa",
     "asse_godot": "gambo verso -Y"
   },
   "fonti": {
-    "elearn_tergilunotto": "http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753518"
+    "elearn_tergilunotto": "http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2753518",
+    "tirante": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753032"
   }
 }

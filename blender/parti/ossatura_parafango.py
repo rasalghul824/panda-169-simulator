@@ -25,6 +25,8 @@ def crea(variante="nuova"):
     viti = [(p, v, "vite_carrozzeria_m6", m6) for p, v in VITI_P[:6]] + [(p, v, "vite_cerniera_m8", QE["spessore"] + 2 * GIOCO + s) for p, v in VITI_C]
     viti += [(p, IND, "vite_cerniera_porta", quote("cerniera_porta")["spessore"] + 2 * GIOCO + s) for p in VITI_CERNIERE]
     viti.append((*VITI_F[2], "vite_carrozzeria_m6", S_ORECCHIA + 2 * GIOCO + s))       # faro, di lato
+    from porte import S_SCONTRINO, VITE_TIR_SCOCCA
+    viti.append((VITE_TIR_SCOCCA, IND, "vite_scontrino", S_SCONTRINO + 2 * GIOCO + s))      # tirante della porta
     for v in viti:
         fondi(corpo, dado_saldato(*v))
     meno(corpo, [filettato(*v[:3]) for v in viti] + [filettato(p, v, "vite_autofilettante") for p, v in VITI_L[3:]])

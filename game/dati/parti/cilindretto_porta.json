@@ -1,0 +1,68 @@
+{
+  "id": "cilindretto_porta",
+  "nome": "Cilindretto della porta",
+  "gruppo": "porte",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "lato": "destro; il sinistro e' lo specchio",
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "zama e plastica",
+    "densita_kg_m3": 3500
+  },
+  "quote": {
+    "diametro": {
+      "valore": 15.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "lunghezza": {
+      "valore": 38.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "buono": {
+      "etichetta": "Buono",
+      "modello": "res://modelli/cilindretto_porta_buono.glb"
+    },
+    "duro": {
+      "etichetta": "Duro",
+      "modello": "res://modelli/cilindretto_porta_duro.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Infila la chiave e girala piano.",
+    "azione": "Ispeziona",
+    "buono": {
+      "esito": 0,
+      "testo": "Sta nella testa fissa della maniglia. Una molletta lo ferma da dentro; un'asta lo collega alla serratura. Per toglierlo la chiave deve essere INFILATA, altrimenti cadono le lamelle"
+    },
+    "duro": {
+      "esito": 1,
+      "testo": "Lamelle impastate: chi usa sempre il telecomando non lo gira mai. Grafite o spray secco, non olio. Il giorno che si scarica la batteria si entra solo da qui"
+    }
+  },
+  "mostra": [
+    [
+      "Diametro",
+      "diametro"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "smontaggio": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753039"
+  }
+}

@@ -229,8 +229,8 @@ func _esegui() -> void:
 			["passaruota_post", 0, "fanale", "bagagliaio"], ["pannello_coda", 1, "acqua", "salda"], ["porta_ant", 0, "due", "cerniere"], ["porta_ant", 1, "scolo", "Aprili"], ["porta_post", 0, "sicura", "bambini"], ["vetro_porta_ant", 0, "arco", "gomma"], ["pannello_porta_ant", 0, "viti", "telo"],
 			["cerniera_porta", 0, "32 Nm", "grasso"], ["cerniera_porta", 1, "scende", "serratura"], ["specchio_est", 1, "vetro", "codice"], ["lunotto", 1, "tester", "vernice conduttiva"], ["parabrezza", 0, "Incollato", "colla"], ["parabrezza", 1, "si cambia", "resina"], ["griglia_parabrezza", 0, "foglie", "tergicristallo"],
 			["paraurti_post", 0, "Tre viti per lato", "vano ruota"], ["vite_cerniera_porta", 0, "Ventiquattro", "Segna"], ["vite_paraurti_post", 0, "Sei", "ipotesi"], ["serratura_porta", 0, "forchetta", "body computer"], ["serratura_porta", 1, "a vuoto", "PTFE"], ["scontrino_porta", 1, "scende", "cerniere"], ["alzacristallo_ant", 1, "TIENI", "corsoio"], ["alzacristallo_post", 0, "perno", "manovella"], ["maniglia_interna", 1, "perno", "vetro"], ["manovella_vetro", 0, "straccio", "vetro chiuso"], ["cablaggio_porta_ant", 1, "soffietto", "saldato"], ["dado_alzacristallo", 0, "Sedici", "si allinea"], ["vite_scontrino", 0, "24 Nm", "Otto"], ["vite_serratura_porta", 0, "Dodici", "frenafiletti"], ["serratura_portellone", 0, "N57", "I33"], ["serratura_portellone", 1, "12 volt", "sedili"], ["scontrino_portellone", 0, "8 Nm", "asole"], ["molla_gas_portellone", 0, "280 N", "fermagli"], ["molla_gas_portellone", 1, "in coppia", "PERICOLO"], ["perno_molla_gas", 1, "Sfera", "cade"],
-			["motorino_tergilunotto", 0, "fine corsa", "retromarcia"], ["motorino_tergilunotto", 1, "F52", "gommino"], ["braccio_tergilunotto", 1, "millerighe", "asciutto"], ["cablaggio_portellone", 1, "soffietto", "Si salda"], ["vite_portellone", 0, "Dodici", "dadi saldati"], ["pannello_portellone", 1, "bottone", "sospensione"], ["bottone_portellone", 0, "Otto", "scorta"], ["cerniera_portellone", 0, "30 Nm", "asole"], ["cerniera_portellone", 1, "lasco", "In due"], ["vite_cerniera_portellone", 0, "30 Nm", "cielo"], ["dado_portellone", 0, "8 Nm", "contorno"], ["guarnizione_portellone", 0, "scontrino", "senza tirarla"], ["guarnizione_portellone", 1, "scarico", "foglio"], ["maniglia_portellone", 0, "I33", "sbloccato"], ["maniglia_portellone", 1, "spina", "ossida"], ["luce_targa", 1, "verdi", "guarnizione"], ["lampada_c5w", 0, "siluro", "cacciavite"], ["targa_post", 0, "inventata", "denuncia"], ["terzo_stop", 0, "E6", "da confermare"], ["terzo_stop", 1, "bianca", "retromarcia"], ["lampada_w5w", 0, "WY5W", "lente"], ["lampada_p21w", 0, "retronebbia", "PY21W"], ["vite_scontrino_portellone", 0, "8 Nm", "contorno"], ["freccia_laterale", 0, "F20", "WY5W"], ["lampada_py21w", 0, "baionetta", "sfalsati"], ["lampada_wy5w", 1, "vietata", "arancione"], ["interruttore_alzacristallo", 1, "Scambia", "contatto"], ["pulsantiera_plancia", 0, "T14", "posizione"], ["sedile_ant", 0, "dieci minuti", "airbag"], ["guida_sedile", 1, "non si guida", "leva"], ["cintura_ant", 0, "PERICOLO", "pretensionatore"], ["cintura_ant", 1, "urto", "intera"],
-			["sedile_post", 0, "pompa", "Si alza"], ["mobiletto", 0, "cavi", "cambio"], ["cielo_tetto", 1, "spugna", "pannello"], ["plafoniera_ant", 0, "3 minuti", "al centro"], ["plafoniera_ant", 1, "tutte e tre", "batteria"], ["plafoniera_bagagliaio", 0, "W5W", "da confermare"], ["plafoniera_bagagliaio", 1, "umidità", "guarnizione"], ["tappeto_pavimento", 0, "soglie", "fili"], ["tappeto_pavimento", 1, "dolce", "pianale"], ["vite_sedile", 0, "Dieci", "sicurezza"], ["vite_cintura", 0, "pollici", "rovina il dado"],
+			["motorino_tergilunotto", 0, "fine corsa", "retromarcia"], ["motorino_tergilunotto", 1, "F52", "gommino"], ["braccio_tergilunotto", 1, "millerighe", "asciutto"], ["cablaggio_portellone", 1, "soffietto", "Si salda"], ["vite_portellone", 0, "Venti", "dadi saldati"], ["pannello_portellone", 1, "bottone", "sospensione"], ["bottone_portellone", 0, "Otto", "scorta"], ["cerniera_portellone", 0, "30 Nm", "asole"], ["cerniera_portellone", 1, "lasco", "In due"], ["vite_cerniera_portellone", 0, "30 Nm", "cielo"], ["dado_portellone", 0, "8 Nm", "contorno"], ["guarnizione_portellone", 0, "scontrino", "senza tirarla"], ["guarnizione_portellone", 1, "scarico", "foglio"], ["maniglia_portellone", 0, "I33", "sbloccato"], ["maniglia_portellone", 1, "spina", "ossida"], ["luce_targa", 1, "verdi", "guarnizione"], ["lampada_c5w", 0, "siluro", "cacciavite"], ["targa_post", 0, "inventata", "denuncia"], ["terzo_stop", 0, "E6", "da confermare"], ["terzo_stop", 1, "bianca", "retromarcia"], ["lampada_w5w", 0, "WY5W", "lente"], ["lampada_p21w", 0, "retronebbia", "PY21W"], ["vite_scontrino_portellone", 0, "8 Nm", "contorno"], ["freccia_laterale", 0, "F20", "WY5W"], ["lampada_py21w", 0, "baionetta", "sfalsati"], ["lampada_wy5w", 1, "vietata", "arancione"], ["interruttore_alzacristallo", 1, "Scambia", "contatto"], ["pulsantiera_plancia", 0, "T14", "posizione"], ["sedile_ant", 0, "dieci minuti", "airbag"], ["guida_sedile", 1, "non si guida", "leva"], ["cintura_ant", 0, "PERICOLO", "pretensionatore"], ["cintura_ant", 1, "urto", "intera"],
+			["sedile_post", 0, "pompa", "Si alza"], ["mobiletto", 0, "cavi", "cambio"], ["cielo_tetto", 1, "spugna", "pannello"], ["plafoniera_ant", 0, "3 minuti", "al centro"], ["plafoniera_ant", 1, "tutte e tre", "batteria"], ["plafoniera_bagagliaio", 0, "W5W", "da confermare"], ["plafoniera_bagagliaio", 1, "umidità", "guarnizione"], ["tappeto_pavimento", 0, "soglie", "fili"], ["tappeto_pavimento", 1, "dolce", "pianale"], ["vite_sedile", 0, "Dodici", "sicurezza"], ["vite_cintura", 0, "pollici", "rovina il dado"],
 			["vite_scocca_m6", 0, "Due", "dado saldato"], ["vite_scocca_m8", 0, "Sette", "fascia"], ["vite_scocca_m10", 0, "Quattro", "puntoni"],
 			["vite_spina_disco_ant", 0, "guida", "allineati"], ["vite_disco_ant", 0, "bulloni", "Poca coppia"], ["raccordo_tubo_freno_ant", 1, "chiave per raccordi", "Sbloccante"]]:
 		_premi_vista(visore, caso[0])
@@ -389,8 +389,9 @@ func _prova_materiali(visore: Node) -> void:
 		_prova_elettrico_realistico(visore)
 		_prova_carrozzeria_realistica(visore)
 		_prova_attrezzi_realistici(visore)
-		_premi_vista(visore, "silenziatore_post")
-		verifica(not visore.officina.visible and visore.get_node("Luce").visible, "gli altri gruppi tengono la luce di prima")
+		_prova_benzina_realistica(visore)
+		_premi_vista(visore, "schema_elettrico")
+		verifica(not visore.officina.visible and visore.get_node("Luce").visible, "lo schema e' un foglio: tiene la luce di prima")
 	visore.officina.leggera = false
 	var alti := []
 	for g in visore.GRUPPI:  # anche la scelta del pezzo deve stare nello schermo
@@ -432,6 +433,18 @@ func _prova_attrezzi_realistici(visore: Node) -> void:
 	verifica(cromata.get_shader_parameter("ha_campo"), "gli attrezzi hanno il loro campo: spigoli smussati")
 	visore.mostra("usurati")
 	verifica((visore.contenuto.posti["bussola_12_17"].get_surface_override_material(0) as ShaderMaterial).get_shader_parameter("grasso") != null, "attrezzi usati: unti")
+
+
+## Benzina: il livello si rifa' a ogni litro e tiene il materiale; in trasparenza niente materiali vecchi.
+func _prova_benzina_realistica(visore: Node) -> void:
+	_premi_vista(visore, "alimentazione")
+	var a: Alimentazione = visore.contenuto
+	a.litri = 12.0
+	verifica(a._benzina.material_override is ShaderMaterial and a._benzina.mesh.surface_get_material(0).resource_name == "benzina", "la benzina resta vestita quando cambia il livello")
+	a.spaccato = 1.0
+	verifica(a.pezzi["serbatoio_benzina plastica"].material_override is ShaderMaterial and _nudi(a).is_empty(), "serbatoio di vetro in trasparenza %s" % [_nudi(a)])
+	a.spaccato = 0.0
+	verifica(a.pezzi["serbatoio_benzina plastica"].material_override == null, "serbatoio richiuso")
 
 
 ## Impianto elettrico: fasci neri col colore sommato, fusibili del colore dei loro ampere, cavo che si piega con la sua grana.
