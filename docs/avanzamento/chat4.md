@@ -55,6 +55,21 @@ Trovato (posizioni nelle coordinate dell'auto, z = indietro dall'asse anteriore)
 - **Sbalzo davanti 713** (era 700) e dietro 526: paraurti, targa, fendinebbia e i loro fili spostati.
 - Non concordano, lasciate e annotate nella scheda: stelo valvole (5 o 7), alzata camme, molle, barra stabilizzatrice (19 o 20), dischi frizione, spinotto e piede di biella.
 
+## Da misurare sull'auto
+
+| Cosa guardare | Attrezzo | Nel modello |
+|---|---|---|
+| Vaschetta attaccata al fianco destro del radiatore? Diametro e altezza del cilindro | occhi, calibro o metro da sarta | attaccata, 96 e 202 mm |
+| Numero del motore: prima o dopo 2533529 | torcia | stelo valvole da 5 mm (dopo); prima e' da 7 |
+| I due manicotti alla paratia hanno una giunta a meta'? Lunghezza dei tratti | torcia, metro da sarta | un pezzo solo, 735 e 387 mm |
+| Manicotto alto del radiatore: lunghezza | metro da sarta | 410 mm (ricambi: 370-410) |
+| Plancia: dalle feritoie del parabrezza alla faccia della radio; larghezza tra gli spigoli | metro rigido | 308 e 1360 mm (foto: 325 e 1235) |
+| Dadi dei due collari dello scarico: chiave | calibro o chiavi 15 e 17, auto sui cavalletti | 17 |
+| Barra stabilizzatrice: diametro | calibro, auto sui cavalletti | 19 mm (Fiat: 20) |
+| Molle: filo e spire, davanti e dietro | calibro, auto sui cavalletti | 12 mm e 5,8 spire (Fiat: 11,6 e 4,09; dietro 12 e 4,5) |
+
+Volante (dado M16 o vite M12?): solo quando si smonta per altri motivi, perche' c'e' l'airbag.
+
 ## Fonte nuova per tutti
 
 Il manuale si scarica anche dalla shell con `curl`, disegni compresi: `https://4cardata.info/elearn/169/2/2009000/2000901/2001392` (dati tecnici: coppie, quote del motore, capacita', dimensioni) e `https://4cardata.info/image/schemes/fiat/<numero>.png`.
