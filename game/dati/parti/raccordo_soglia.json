@@ -1,0 +1,62 @@
+{
+  "id": "raccordo_soglia",
+  "nome": "Raccordo della soglia, ai piedi",
+  "gruppo": "interni",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "lato": "destro; il sinistro e' lo specchio",
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "plastica",
+    "densita_kg_m3": 1050
+  },
+  "quote": {
+    "spessore": {
+      "valore": 2.5,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "buono": {
+      "etichetta": "Buono",
+      "modello": "res://modelli/raccordo_soglia_buono.glb"
+    },
+    "rotto": {
+      "etichetta": "Rotto",
+      "modello": "res://modelli/raccordo_soglia_rotto.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Guarda dietro: qui arrivano i fili della porta.",
+    "azione": "Ispeziona",
+    "buono": {
+      "esito": 0,
+      "testo": "Fianchetto ai piedi, sotto la plancia. Va tolto PRIMA della soglia. Dietro ci sono l'innesto dei fili della porta e, a destra, la massa C20"
+    },
+    "rotto": {
+      "esito": 1,
+      "testo": "Spaccato attorno alla vite: vibra contro il piede e lascia scoperti i fili della porta"
+    }
+  },
+  "mostra": [
+    [
+      "Spessore",
+      "spessore"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "smontaggio": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753219"
+  }
+}

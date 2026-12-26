@@ -1,0 +1,100 @@
+{
+  "id": "vite_cintura_post",
+  "nome": "Vite M10 della cintura posteriore",
+  "gruppo": "interni",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 4,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "acciaio zincato",
+    "densita_kg_m3": 7850
+  },
+  "quote": {
+    "diametro_filetto": {
+      "valore": 10.0,
+      "unita": "mm",
+      "stato": "catalogo",
+      "nota": "Manuale Fiat: M10 x 1,25.",
+      "fonte": "cintura"
+    },
+    "passo_filetto": {
+      "valore": 1.25,
+      "unita": "mm",
+      "stato": "catalogo",
+      "nota": "Manuale Fiat: M10 x 1,25.",
+      "fonte": "cintura"
+    },
+    "lunghezza": {
+      "valore": 24.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "chiave": {
+      "valore": 15.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Usuale per M10 con flangia; nel disegno l'arrotolatore sembra avere una Torx. Guardarla."
+    },
+    "altezza_testa": {
+      "valore": 9.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "diametro_flangia": {
+      "valore": 21.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "nuova": {
+      "etichetta": "Nuova",
+      "modello": "res://modelli/vite_cintura_post_nuova.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Guarda filetto e segni di torsione.",
+    "azione": "Ispeziona",
+    "nuova": {
+      "esito": 0,
+      "testo": "Quattro: due arrotolatori e due fibbie, tutte a 40 Nm. NON è uguale a quella davanti, che è in pollici: scambiarle rovina il dado"
+    }
+  },
+  "mostra": [
+    [
+      "Filetto",
+      "diametro_filetto"
+    ],
+    [
+      "Lunghezza",
+      "lunghezza"
+    ],
+    [
+      "Chiave",
+      "chiave"
+    ]
+  ],
+  "serraggi": {
+    "cintura_post": {
+      "valore": 40,
+      "unita": "Nm",
+      "stato": "catalogo",
+      "fonte": "cintura",
+      "nota": "Arrotolatore e fibbia, dal manuale Fiat."
+    }
+  },
+  "montaggio": {
+    "origine": "sotto la testa",
+    "asse_godot": "gambo verso -Y"
+  },
+  "fonti": {
+    "cintura": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753317",
+    "fibbia": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753318"
+  }
+}

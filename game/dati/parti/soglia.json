@@ -1,0 +1,62 @@
+{
+  "id": "soglia",
+  "nome": "Soglia della porta anteriore",
+  "gruppo": "interni",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "lato": "destro; il sinistro e' lo specchio",
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "plastica",
+    "densita_kg_m3": 1050
+  },
+  "quote": {
+    "spessore": {
+      "valore": 2.5,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "buona": {
+      "etichetta": "Buona",
+      "modello": "res://modelli/soglia_buona.glb"
+    },
+    "rotta": {
+      "etichetta": "Agganci rotti",
+      "modello": "res://modelli/soglia_rotta.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Passa la mano sul bordo: non deve alzarsi.",
+    "azione": "Ispeziona",
+    "buona": {
+      "esito": 0,
+      "testo": "Copre il sottoporta, dove passano i fili della porta dietro. Una vite dietro, un perno e due agganci: prima la vite, poi si tira in su"
+    },
+    "rotta": {
+      "esito": 1,
+      "testo": "Agganci spezzati: la calpesti e si alza, e il piede tira i fili di sotto. Costa poco, si cambia"
+    }
+  },
+  "mostra": [
+    [
+      "Spessore",
+      "spessore"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "smontaggio": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753218"
+  }
+}

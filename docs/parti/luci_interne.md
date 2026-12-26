@@ -52,7 +52,7 @@ Il radiatore del riscaldamento che perde ora si vede anche dal tappeto: acqua un
 
 ## Non modellati
 
-Soglie, tappeto e rivestimenti del bagagliaio, feltro, alette, maniglie, specchietto interno, luce del cassetto.
+Feltro sotto il tappeto, luce del cassetto.
 
 ## Fonti
 

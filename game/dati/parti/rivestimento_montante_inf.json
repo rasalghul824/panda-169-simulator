@@ -1,0 +1,62 @@
+{
+  "id": "rivestimento_montante_inf",
+  "nome": "Rivestimento basso del montante centrale",
+  "gruppo": "interni",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "lato": "destro; il sinistro e' lo specchio",
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "plastica",
+    "densita_kg_m3": 1050
+  },
+  "quote": {
+    "spessore": {
+      "valore": 2.5,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "buono": {
+      "etichetta": "Buono",
+      "modello": "res://modelli/rivestimento_montante_inf_buono.glb"
+    },
+    "rotto": {
+      "etichetta": "Rotto",
+      "modello": "res://modelli/rivestimento_montante_inf_rotto.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Premi sui fianchi.",
+    "azione": "Ispeziona",
+    "buono": {
+      "esito": 0,
+      "testo": "Copre l'arrotolatore col pretensionatore. Una vite in basso, poi due bottoni in alto. Per toglierlo si scostano le guarnizioni delle due porte"
+    },
+    "rotto": {
+      "esito": 1,
+      "testo": "Crepato: qui dietro c'è il pretensionatore, il nastro deve scorrere libero. Si cambia"
+    }
+  },
+  "mostra": [
+    [
+      "Spessore",
+      "spessore"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "smontaggio": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753208"
+  }
+}

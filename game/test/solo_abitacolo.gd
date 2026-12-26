@@ -5,13 +5,15 @@ func _esegui() -> void:
 	var v: Node = load("res://scene/visore.tscn").instantiate()
 	root.add_child(v)
 	await process_frame
-	for gruppo in ["Cellula", "Porte", "Interni"]:
+	for gruppo in ["Cellula", "Porte", "Interni", "Rivestim."]:
 		for id in v.GRUPPI[gruppo]:
 			v.apri(id)
 			for s in v.parte.dati.varianti:
 				v.mostra(s)
 				v._azione()
 				verifica(v.esito.text.length() > 40, "pulsanti: %s %s" % [id, s])
+		if gruppo == "Rivestim.":  # solo pezzi, la vista e' "Interni"
+			continue
 		v.apri(gruppo.to_lower())
 		for p in v._passi():
 			v._azione()

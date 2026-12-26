@@ -31,8 +31,8 @@ def crea(variante="buona"):
     for o, su, z, r in fori:
         meno(o, [foro(A(su, y(su, SOTTO_VITE), z), DX, r, 9)])
     w, s = q["larghezza_nastro"], q["spessore_nastro"]
-    n = nastro([(173.0 + (sa + 34 - 173.0) * k / 22, Z_CINTURA, FONDO_C + 8.0 * (k > 19)) for k in range(23)], w, s)
-    giu = [(sa + 34 - (sa + 34 - (sv + 26)) * k / 24, Z_CINTURA + (zv - Z_CINTURA) * (k / 24) ** 2, FONDO_C + 8.0 + 6.0 * (k > 0) - 9.0 * (k > 22)) for k in range(25)]
+    n = nastro([(173.0 + (sa + 34 - 173.0) * k / 66, Z_CINTURA, FONDO_C + 8.0 * (k > 57)) for k in range(67)], w, s)
+    giu = [(sa + 34 - (sa + 34 - (sv + 26)) * k / 72, Z_CINTURA + (zv - Z_CINTURA) * (k / 72) ** 2, FONDO_C + 8.0 + 6.0 * min(1.0, k / 3) - 9.0 * (k > 67)) for k in range(73)]
     fondi(n, nastro(giu, w, s))
     if variante != "buona":                         # sfilacciata sul bordo
         meno(n, [scatola(640.0 + 23 * k, 646.0 + 23 * k, -120.0, 120.0, Z_CINTURA + w / 2 - 7 - 2 * (k % 3), Z_CINTURA + w / 2 + 30, 0) for k in range(6)])

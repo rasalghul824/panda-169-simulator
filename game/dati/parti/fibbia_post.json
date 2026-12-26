@@ -1,0 +1,76 @@
+{
+  "id": "fibbia_post",
+  "nome": "Fibbia della cintura posteriore",
+  "gruppo": "interni",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 2,
+  "lato": "destro; il sinistro e' lo specchio",
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "acciaio e plastica",
+    "densita_kg_m3": 2300
+  },
+  "quote": {
+    "larghezza": {
+      "valore": 48.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "altezza": {
+      "valore": 74.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Solo la testa. Da misurare."
+    }
+  },
+  "varianti": {
+    "buona": {
+      "etichetta": "Buona",
+      "modello": "res://modelli/fibbia_post_buona.glb"
+    },
+    "bloccata": {
+      "etichetta": "Non aggancia",
+      "modello": "res://modelli/fibbia_post_bloccata.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Aggancia, tira forte, sgancia. Dieci volte.",
+    "azione": "Ispeziona",
+    "buona": {
+      "esito": 0,
+      "testo": "Avvitata al piano, tra seduta e schienale. Rimettendo la seduta va tirata FUORI: se resta sotto, chi siede dietro non può legarsi"
+    },
+    "bloccata": {
+      "esito": 2,
+      "testo": "Briciole e bibite dentro la fibbia: non scatta. Soffia, prova con spray al silicone, mai olio. Se non basta si cambia: alla revisione non passa"
+    }
+  },
+  "mostra": [
+    [
+      "Larghezza",
+      "larghezza"
+    ]
+  ],
+  "serraggi": {
+    "fibbia": {
+      "valore": 40,
+      "unita": "Nm",
+      "stato": "catalogo",
+      "fonte": "fibbia",
+      "nota": "Vite M10 x 1,25."
+    }
+  },
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "fibbia": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753318"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "id": "vite_rivestimento",
+  "nome": "Vite M5 dei rivestimenti",
+  "gruppo": "interni",
+  "veicolo": "Fiat Panda (169) 1.2 8v",
+  "quantita_per_auto": 20,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "acciaio zincato",
+    "densita_kg_m3": 7850
+  },
+  "quote": {
+    "diametro_filetto": {
+      "valore": 5.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Il manuale non la dice. Da misurare."
+    },
+    "passo_filetto": {
+      "valore": 0.8,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Passo usuale per M5. Da misurare."
+    },
+    "lunghezza": {
+      "valore": 25.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "chiave": {
+      "valore": 8.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Nel disegno Fiat ha la testa esagonale; sulle maniglie è a croce. Guardarla."
+    },
+    "altezza_testa": {
+      "valore": 4.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "diametro_flangia": {
+      "valore": 10.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    }
+  },
+  "varianti": {
+    "nuova": {
+      "etichetta": "Nuova",
+      "modello": "res://modelli/vite_rivestimento_nuova.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Prova ad avvitarla a mano nella sua molletta o nel dado.",
+    "azione": "Ispeziona",
+    "nuova": {
+      "esito": 0,
+      "testo": "Venti: maniglie, alette, soglie, pannelli dietro e montanti. Stringe plastica: appena ferma, basta. Se gira a vuoto è la molletta dietro, non la vite"
+    }
+  },
+  "mostra": [
+    [
+      "Filetto",
+      "diametro_filetto"
+    ],
+    [
+      "Lunghezza",
+      "lunghezza"
+    ],
+    [
+      "Chiave",
+      "chiave"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "sotto la testa",
+    "asse_godot": "gambo verso -Y"
+  },
+  "fonti": {
+    "pannello": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753210",
+    "maniglia": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2753321"
+  }
+}

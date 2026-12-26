@@ -3,7 +3,7 @@
   "nome": "Vite M8 di sedili e cinture",
   "gruppo": "interni",
   "veicolo": "Fiat Panda (169) 1.2 8v",
-  "quantita_per_auto": 10,
+  "quantita_per_auto": 12,
   "codici": {
     "oem": [],
     "equivalenti": []
@@ -62,7 +62,7 @@
     "azione": "Ispeziona",
     "nuova": {
       "esito": 0,
-      "testo": "Dieci: quattro per sedile e una per l'attacco basso di ogni cintura. Sono viti di sicurezza: pulite, a mano per i primi giri"
+      "testo": "Dodici: quattro per sedile e una per l'attacco basso di ogni cintura. Sono viti di sicurezza: pulite, a mano per i primi giri"
     }
   },
   "mostra": [
