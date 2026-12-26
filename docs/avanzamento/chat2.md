@@ -7,11 +7,11 @@
 | 12, attrezzi | Fatto: 151 oggetti, anche in mano nella modalita' Lavora. Pulsanti "Nuovi" e "Usati" nella cassetta |
 | 7, benzina e scarico | Fatto sullo scarico nuovo coi due collari: 31 pezzi, viste "Benzina" e "Scarico" accese |
 | 11, plancia e interni | Fatto sulla plancia nuova: 33 pezzi, viste "Plancia", "Interni", "Porte" e "Cellula" accese |
-| Pezzi nuovi della chat 1 | `mostrina_tunnel` vestita; i prossimi man mano che arrivano su main |
+| Pezzi nuovi della chat 1 | Vestiti tutti quelli arrivati: `mostrina_tunnel` e le 16 schede dei rivestimenti |
 
 **Per la chat che tocca gli attrezzi**: un attrezzo nuovo usa i colori gia' presenti in `attrezzi.glb`; poi `strumenti/campi.py attrezzi`.
 
-**Per le altre chat**: chi cambia la forma di un pezzo gia' vestito rilancia `strumenti/campi.py <id>`. Un pezzo nuovo va lasciato coi materiali vecchi: lo veste questa chat.
+**Per le altre chat**: chi cambia la forma di un pezzo gia' vestito rilancia `strumenti/campi.py <id>`. **Ora tutti i gruppi sono fatti e tutte le viste sono accese: un pezzo nuovo va vestito da chi lo crea**, altrimenti `test_materiali.py` e `solo_materiali.gd` non passano. Bastano una riga in `PEZZI` di `libreria_materiali.gd` con le ricette pronte (`PLASTICA_ANTRACITE`, `ZINCO`, `DENTRO_ZINCO`, `STOFFA`, `FELTRO`, `NASTRO_CINTURA`, `SCOCCA`, `NASTRO`...) e `strumenti/campi.py <id>`; lamiere e plastiche sottili vanno prima in `GUSCI`.
 
 ## Modelli da rivedere (non toccati qui)
 

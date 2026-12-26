@@ -2,7 +2,7 @@
 
 importer="3d_texture"
 type="CompressedTexture3D"
-uid="uid://cc13nbt4juqme"
+uid="uid://dnylrtmb45vm1"
 path="res://.godot/imported/vano_plancia_buono.png-6b605edb131c21d0f9db270ef0ffab7d.ctex3d"
 metadata={
 "vram_texture": false
@@ -24,5 +24,5 @@ compress/hdr_compression=1
 compress/channel_pack=1
 mipmaps/generate=false
 mipmaps/limit=-1
-slices/horizontal=9
-slices/vertical=5
+slices/horizontal=6
+slices/vertical=4

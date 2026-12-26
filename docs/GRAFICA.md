@@ -1,6 +1,6 @@
 # Grafica realistica
 
-Stato: stile approvato dall'utente. Dal 25 dicembre 2026 si estende a tutti i pezzi, un gruppo per volta.
+Stato: tutti i gruppi fatti il 26 dicembre 2026. I pezzi nuovi si vestono subito, con le stesse regole.
 
 ## Gruppi
 

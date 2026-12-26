@@ -102,7 +102,7 @@ func _esegui() -> void:
 			["resistenza_ventola", Vector3.ZERO, 1], ["comandi_riscaldatore", Vector3.ZERO, 5], ["cavi_riscaldatore", Vector3.ZERO, 3], ["manicotto_riscaldamento", Vector3.ZERO, 1], ["manicotto_ritorno", Vector3.ZERO, 1],
 			["fascetta_riscaldamento", Vector3.ZERO, 1], ["vite_riscaldatore", Vector3(0, 18.5, 0), 1], ["vite_spurgo_riscaldamento", Vector3.ZERO, 1]]:
 		_prova_modelli(Parte.carica(m[0]), m[1], m[2])
-	for m in [["rivestimento_plancia", Vector3(0, 1360, 0), 1], ["cornice_quadro", Vector3.ZERO, 1], ["cassetto_plancia", Vector3.ZERO, 2], ["vano_plancia", Vector3(0, 316, 0), 1], ["bocchetta_plancia", Vector3(90, 18, 90), 2], ["condotto_centrale", Vector3.ZERO, 1],
+	for m in [["rivestimento_plancia", Vector3(0, 1360, 0), 1], ["cornice_quadro", Vector3.ZERO, 1], ["cassetto_plancia", Vector3.ZERO, 2], ["vano_plancia", Vector3(124, 208, 0), 1], ["bocchetta_plancia", Vector3(76, 18, 76), 2], ["condotto_centrale", Vector3.ZERO, 1],
 			["condotto_laterale", Vector3.ZERO, 1], ["condotto_parabrezza", Vector3(0, 652, 0), 1], ["condotto_piedi", Vector3(0, 342, 0), 1], ["traversa_plancia", Vector3(0, 1450, 0), 1], ["montante_plancia", Vector3.ZERO, 1],
 			["vite_traversa_plancia", Vector3(0, 28, 0), 1], ["dado_piantone", Vector3(0, 8, 0), 1], ["vite_plancia", Vector3(0, 20.5, 0), 1]]:
 		_prova_modelli(Parte.carica(m[0]), m[1], m[2])

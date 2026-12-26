@@ -139,6 +139,8 @@ const PLASTICA_GRIGIA := ["plastica", {"passo_mm": 34.0, "rilievo": 1.0, "ruvido
 const PLASTICA_ANTRACITE := ["plastica", {"passo_mm": 34.0, "rilievo": 1.0, "ruvido_min": 0.44, "ruvido_max": 0.76, "macchia_mm": 90.0, "tinta": Color(0.135, 0.139, 0.145)}, {"passo_mm": 34.0, "rilievo": 0.7, "ruvido_min": 0.30, "ruvido_max": 0.72, "macchia_mm": 260.0, "chiazza_mm": 600.0, "polvere": 0.11, "sporco_angoli": 0.35, "polvere_colore": POLVERE_CASA, "tinta": Color(0.145, 0.146, 0.148)}]
 const PLASTICA_CONDOTTO := ["plastica", {"tinta": Color(0.10, 0.105, 0.112), "ruvido_min": 0.30, "ruvido_max": 0.52}, {"tinta": Color(0.11, 0.11, 0.112), "ruvido_min": 0.40, "ruvido_max": 0.76, "polvere": 0.55, "sporco_angoli": 0.7, "polvere_colore": POLVERE_CASA}]
 const STOFFA := ["tessuto", {"tinta": Color(0.27, 0.30, 0.37), "passo_mm": 62.0, "smusso": 0.0}, {"tinta": Color(0.30, 0.315, 0.355), "passo_mm": 62.0, "smusso": 0.0, "macchia_mm": 140.0, "chiazza_mm": 420.0, "polvere": 0.15, "sporco_angoli": 0.30, "polvere_colore": POLVERE_CASA, "grasso": 0.16}, {"consumato": {"tinta": Color(0.37, 0.375, 0.395), "rilievo": 0.45, "ruvido_min": 0.5, "ruvido_max": 0.8, "grasso": 0.26}}]
+const NASTRO_CINTURA := ["tessuto", {"tinta": Color(0.42, 0.42, 0.43), "passo_mm": 26.0, "ruvido_min": 0.40, "ruvido_max": 0.75, "smusso": 0.0}, {"tinta": Color(0.48, 0.46, 0.43), "passo_mm": 26.0, "ruvido_min": 0.45, "ruvido_max": 0.85, "smusso": 0.0, "polvere": 0.22, "polvere_colore": POLVERE_CASA, "grasso": 0.20}]
+const FELTRO := ["feltro", {"tinta": Color(0.58, 0.58, 0.59), "passo_mm": 150.0, "rilievo": 0.6, "smusso": 0.0}, {"tinta": Color(0.68, 0.66, 0.62), "passo_mm": 150.0, "rilievo": 0.6, "smusso": 0.0, "chiazza_mm": 500.0, "polvere": 0.26, "polvere_colore": POLVERE_CASA}, {"bagnato": {"tinta": Color(0.40, 0.39, 0.37), "ruvido_min": 0.22, "ruvido_max": 0.55, "polvere": 0.12, "olio": 0.55, "olio_colore": Color(0.86, 0.80, 0.70)}}]
 const ACCIAIO_BRUNO := ["fosfatato", {}, V_DENTRO, {"arrugginita": {"ruggine": 0.60, "ruggine_viva": 0.42}}]
 
 ## Attrezzi (attrezzi.glb): un modello solo per tutti, quindi una ricetta per colore. Da usati: graffi, unto delle mani, cromo opaco.
@@ -645,7 +647,7 @@ const PEZZI := {
 	"pannello_porta_ant": {"plastica": PLASTICA_ANTRACITE},
 	"pannello_porta_post": {"plastica": PLASTICA_ANTRACITE},
 	"cielo_tetto": {"tessuto": ["tessuto", {"tinta": Color(0.78, 0.77, 0.74), "passo_mm": 36.0, "rilievo": 0.5, "smusso": 0.0}, {"tinta": Color(0.74, 0.70, 0.62), "passo_mm": 36.0, "rilievo": 0.5, "smusso": 0.0, "macchia_mm": 160.0, "chiazza_mm": 700.0, "polvere": 0.16, "polvere_colore": POLVERE_CASA}]},
-	"mensola_bagagli": {"feltro": ["feltro", {"tinta": Color(0.58, 0.58, 0.59), "passo_mm": 150.0, "rilievo": 0.6, "smusso": 0.0}, {"tinta": Color(0.68, 0.66, 0.62), "passo_mm": 150.0, "rilievo": 0.6, "smusso": 0.0, "chiazza_mm": 500.0, "polvere": 0.26, "polvere_colore": POLVERE_CASA}]},
+	"mensola_bagagli": {"feltro": FELTRO},
 	"tappeto_pavimento": {"moquette": ["feltro", {"tinta": Color(0.62, 0.62, 0.64), "passo_mm": 170.0, "smusso": 0.0}, {"tinta": Color(0.72, 0.70, 0.66), "passo_mm": 170.0, "smusso": 0.0, "macchia_mm": 160.0, "chiazza_mm": 600.0, "polvere": 0.22, "sporco_angoli": 0.6, "polvere_colore": POLVERE_CASA}, {"bagnato": {"tinta": Color(0.42, 0.41, 0.40), "ruvido_min": 0.22, "ruvido_max": 0.55, "polvere": 0.18, "olio": 0.55, "olio_colore": Color(0.86, 0.80, 0.70)}}]},
 	"sedile_ant": {"tessuto": STOFFA, "telaio": ["vernice", SATINATA, V_DENTRO]},
 	"sedile_post": {"tessuto": STOFFA},
@@ -654,7 +656,25 @@ const PEZZI := {
 	"guida_sedile": {"acciaio": ACCIAIO_BRUNO},
 	"cintura_ant": {
 		"arrotolatore": ["plastica", GOFFRATA, V_GOFFRATA_DENTRO], "rinvio": ACCIAIO_BRUNO, "attacco": ACCIAIO_BRUNO,
-		"nastro": ["tessuto", {"tinta": Color(0.42, 0.42, 0.43), "passo_mm": 26.0, "ruvido_min": 0.40, "ruvido_max": 0.75, "smusso": 0.0}, {"tinta": Color(0.48, 0.46, 0.43), "passo_mm": 26.0, "ruvido_min": 0.45, "ruvido_max": 0.85, "smusso": 0.0, "polvere": 0.22, "polvere_colore": POLVERE_CASA, "grasso": 0.20}]},
+		"nastro": NASTRO_CINTURA},
+	"pannello_laterale_post": {"plastica": PLASTICA_ANTRACITE},
+	"raccordo_soglia": {"plastica": PLASTICA_ANTRACITE},
+	"rivestimento_montante_ant": {"plastica": PLASTICA_ANTRACITE},
+	"rivestimento_montante_inf": {"plastica": PLASTICA_ANTRACITE},
+	"rivestimento_montante_sup": {"plastica": PLASTICA_ANTRACITE},
+	"rivestimento_quarto": {"plastica": PLASTICA_ANTRACITE},
+	"soglia": {"plastica": PLASTICA_ANTRACITE},
+	"maniglia_tetto": {"plastica": PLASTICA_ANTRACITE, "tappo": PLASTICA_ANTRACITE},
+	"vite_cintura_post": DENTRO_ZINCO,
+	"vite_rivestimento": DENTRO_ZINCO,
+	"aletta_parasole": {"tavoletta": ["plastica", {"tinta": Color(0.60, 0.585, 0.55), "passo_mm": 30.0, "rilievo": 1.2, "ruvido_min": 0.50, "ruvido_max": 0.80}, {"tinta": Color(0.56, 0.53, 0.46), "passo_mm": 30.0, "rilievo": 0.9, "ruvido_min": 0.40, "ruvido_max": 0.76, "macchia_mm": 140.0, "polvere": 0.12, "sporco_angoli": 0.4, "polvere_colore": POLVERE_CASA}], "perno": PLASTICA_ANTRACITE, "gancio": PLASTICA_ANTRACITE},
+	"cintura_post": {"arrotolatore": ["plastica", GOFFRATA, V_GOFFRATA_DENTRO], "attacco": ACCIAIO_BRUNO, "nastro": NASTRO_CINTURA},
+	"fibbia_post": {"attacco": ACCIAIO_BRUNO, "testa": ["plastica", GOFFRATA, TOCCATA], "tasto": ["plastica", {"tinta": Color(0.62, 0.035, 0.03), "ruvido_min": 0.2, "ruvido_max": 0.4, "rilievo": 0.3}, {"tinta": Color(0.50, 0.05, 0.04), "ruvido_min": 0.16, "ruvido_max": 0.42, "rilievo": 0.3, "sporco_angoli": 0.5, "polvere_colore": POLVERE_CASA}]},
+	"specchietto_int": {
+		"piastrina": ACCIAIO_BRUNO, "attacco": PLASTICA_ANTRACITE, "corpo": PLASTICA_ANTRACITE,
+		"specchio": ["cromo", {"ruvido_min": 0.0, "ruvido_max": 0.02, "rilievo": 0.0, "tinta": Color(0.90, 0.93, 0.94)}, {"ruvido_min": 0.0, "ruvido_max": 0.10, "rilievo": 0.0, "tinta": Color(0.88, 0.91, 0.91), "polvere": 0.12, "polvere_colore": POLVERE_CASA}]},
+	"rivestimento_bagagliaio": {"feltro": FELTRO},
+	"tappeto_bagagliaio": {"feltro": FELTRO},
 	# --- Gruppo 4: motore. Basamento e manovellismo
 	"blocco_motore": {
 		"ghisa": ["ghisa", {"passo_mm": 80.0, "tinta": Color(0.40, 0.40, 0.41), "ruvido_min": 0.52, "ruvido_max": 0.85}, V_BLOCCO],

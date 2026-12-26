@@ -2,7 +2,7 @@
 
 importer="3d_texture"
 type="CompressedTexture3D"
-uid="uid://d2q6iosrsqyvs"
+uid="uid://6d5wy008qvkj"
 path="res://.godot/imported/cornice_quadro_buona.png-4dc27f841de412bea272b3411c0ac3a3.ctex3d"
 metadata={
 "vram_texture": false
@@ -24,5 +24,5 @@ compress/hdr_compression=1
 compress/channel_pack=1
 mipmaps/generate=false
 mipmaps/limit=-1
-slices/horizontal=9
-slices/vertical=4
+slices/horizontal=7
+slices/vertical=3

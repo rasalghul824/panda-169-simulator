@@ -2,7 +2,7 @@
 
 importer="3d_texture"
 type="CompressedTexture3D"
-uid="uid://5hp6wst80li8"
+uid="uid://uj4rpul4j64"
 path="res://.godot/imported/mobiletto_buono.png-ca10d64b4aac3b43c1e92883bede64f2.ctex3d"
 metadata={
 "vram_texture": false
@@ -25,4 +25,4 @@ compress/channel_pack=1
 mipmaps/generate=false
 mipmaps/limit=-1
 slices/horizontal=8
-slices/vertical=10
+slices/vertical=9

@@ -2,7 +2,7 @@
 
 importer="3d_texture"
 type="CompressedTexture3D"
-uid="uid://mg4q57sdo144"
+uid="uid://b4squhpha0blv"
 path="res://.godot/imported/mobiletto_rotto.png-87c67b986d227be533e9506c3dd9337b.ctex3d"
 metadata={
 "vram_texture": false
@@ -25,4 +25,4 @@ compress/channel_pack=1
 mipmaps/generate=false
 mipmaps/limit=-1
 slices/horizontal=8
-slices/vertical=10
+slices/vertical=9
