@@ -2,7 +2,7 @@
 
 | Gruppo | Stato |
 |---|---|
-| 9, scocca e cellula | Fatto: 18 pezzi. Viste "Scocca" e "Cellula" accese |
+| 9, scocca e cellula | Fatto: 17 pezzi (la staffa della vaschetta non esiste piu'). Viste "Scocca" e "Cellula" accese |
 | 10, carrozzeria, porte e vetri | Fatto: 68 pezzi, vista "Carrozz." accesa |
 | 12, attrezzi | Fatto: 151 oggetti, anche in mano nella modalita' Lavora. Pulsanti "Nuovi" e "Usati" nella cassetta |
 | 7, benzina e scarico | Fatto sullo scarico nuovo coi due collari: 31 pezzi, viste "Benzina" e "Scarico" accese |

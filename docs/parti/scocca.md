@@ -1,10 +1,10 @@
 # Scocca anteriore e pianale
 
-Gruppo **Scocca**; vista **Insieme > Scocca**: 11 schede, 27 pezzi montati, 24 passi. Regge quello che prima era sospeso in aria: radiatore, vaschetta, batteria, scarico, serbatoio.
+Gruppo **Scocca**; vista **Insieme > Scocca**: 10 schede, 22 pezzi montati, 20 passi. Regge quello che prima era sospeso in aria: radiatore, vaschetta, batteria, scarico, serbatoio.
 
 ![Tutto insieme](../img/scocca_insieme.png)
 ![Pianale in trasparenza: serbatoio e scarico appesi](../img/scocca_spaccato.png)
-![Batteria, fascia, supporto e vaschetta](../img/scocca_batteria.png)
+![Batteria, fascia e supporto](../img/scocca_batteria.png)
 ![Traversa superiore tolta](../img/scocca_muso.png)
 ![Dadi del serbatoio e ganci, da sotto](../img/scocca_smontata.png)
 
@@ -14,11 +14,10 @@ Gruppo **Scocca**; vista **Insieme > Scocca**: 11 schede, 27 pezzi montati, 24 p
 | Traversa di rinforzo | 1 | nessuna | 1 su 1 |
 | Traversa superiore | 1 | nessuna | 2 su 2 |
 | Staffa alta del radiatore | 2 | nessuna | 1 su 1 |
-| Staffa della vaschetta | 1 | nessuna | 1 su 1 |
 | Supporto della batteria | 1 | nessuna | 1 su 1 |
 | Fascia della batteria | 1 | nessuna | 2 su 2 |
 | Pianale | 1 | nessuna | 3 su 3 |
-| Vite M6 | 6 | nessuna | 6 su 6 |
+| Vite M6 | 2 | nessuna | 6 su 6 |
 | Vite M8 | 7 | diametro filetto 8 | 5 su 6 |
 | Vite M10 | 4 | diametro filetto 10 | 5 su 6 |
 
@@ -41,7 +40,7 @@ In tutto 28 quote da verificare. **Le sagome non sono nelle quote: sono tutte ip
 |---|---|
 | Radiatore, sotto | i due pioli nei gommini, i gommini nella mensola della traversa di rinforzo |
 | Radiatore, sopra | due staffe a L: la lamiera sta nella gola del gommino |
-| Vaschetta | due orecchie avvitate alla staffa, che ha il piede sul puntone sinistro |
+| Vaschetta | niente: sta attaccata al radiatore |
 | Batteria | vaschetta, supporto, due M8 sul longherone sinistro; la fascia la preme dall'alto |
 | Scarico | quattro ganci saldati al pianale |
 | Serbatoio | quattro dadi saldati: due su mensole del gradino, due su piedi dietro |
@@ -72,7 +71,6 @@ Solidi chiusi e in un pezzo solo, filetti in presa, ogni gommino trattenuto nei 
 - Come e' fermata la batteria: fascia sopra o staffa al piede.
 - Traversa superiore: dritta o ad arco, e dove si avvita.
 - Quante staffe tengono il radiatore in alto, o se i pioli entrano direttamente nella traversa.
-- Vaschetta separata o attaccata al radiatore: se e' attaccata la sua staffa va tolta.
 - Pianale: altezze, tunnel centrale, se c'e' il coperchio della pompa sotto il sedile.
 - Spessori delle lamiere, sui bordi liberi.
 

@@ -16,16 +16,14 @@ const TINTA_CALDA := Color(0.95, 0.2, 0.08)
 const CHIARI := ["elettroventola girante", "elettroventola motore"]
 ## Pezzi che diventano trasparenti: "id materiale".
 ## La vaschetta e' gia' di plastica trasparente: il livello si legge sempre da fuori.
-const VELATI := ["radiatore vaschette", "radiatore tubi", "radiatore alette", "elettroventola telaio", "manicotto_superiore gomma", "manicotto_inferiore gomma", "tubo_vaschetta gomma", "tubo_sfiato gomma", "tubo_acqua ferro"]
+const VELATI := ["radiatore vaschette", "radiatore tubi", "radiatore alette", "elettroventola telaio", "manicotto_superiore gomma", "manicotto_inferiore gomma", "tubo_acqua ferro"]
 ## Per ogni passo: [inizio del nome, "vite" o spostamento in mm, da, a].
 const MOSSE := {
 	"tappo_tolto": [["tappo_vaschetta", SU * 130, 0.0, 1.0]],
 	"manicotto_basso_tolto": [["fascetta_grande manicotto_inferiore", DIETRO * 40 - SU * 170, 0.0, 0.5], ["fascetta_media manicotto_inferiore", -DIETRO * 40 - SU * 170, 0.0, 0.5], ["manicotto_inferiore", -SU * 260, 0.4, 1.0]],
 	"manicotto_alto_tolto": [["fascetta_grande manicotto_superiore", SU * 170, 0.0, 0.5], ["fascetta_media manicotto_superiore", SU * 170, 0.0, 0.5], ["manicotto_superiore", SU * 260, 0.4, 1.0]],
 	"ventola_tolta": [["vite_ventola", "vite", 0.0, 0.4], ["elettroventola", SU * 420, 0.4, 1.0]],
-	"tubetti_tolti": [["fascetta_piccola", -DX * 120, 0.0, 0.5], ["tubo_vaschetta", -DX * 260, 0.4, 1.0], ["tubo_sfiato", SU * 160, 0.2, 0.8]],
-	"radiatore_tolto": [["vite_spurgo_radiatore", "vite", 0.0, 0.3], ["gommino_radiatore 0", SU * 120, 0.2, 0.5], ["gommino_radiatore 1", SU * 120, 0.2, 0.5], ["radiatore", SU * 480, 0.4, 0.9], ["gommino_radiatore 2", -SU * 80, 0.7, 1.0], ["gommino_radiatore 3", -SU * 80, 0.7, 1.0]],
-	"vaschetta_tolta": [["vaschetta_acqua", SU * 260, 0.0, 1.0]],
+	"radiatore_tolto": [["vite_spurgo_radiatore", "vite", 0.0, 0.3], ["gommino_radiatore 0", SU * 120, 0.2, 0.5], ["gommino_radiatore 1", SU * 120, 0.2, 0.5], ["radiatore", SU * 480, 0.4, 0.9], ["vaschetta_acqua", SU * 480, 0.4, 0.9], ["gommino_radiatore 2", -SU * 80, 0.7, 1.0], ["gommino_radiatore 3", -SU * 80, 0.7, 1.0]],
 	"tubo_acqua_tolto": [["vite_tubo_acqua", "vite", 0.0, 0.4], ["tubo_acqua", -DX * 16, 0.4, 0.6], ["tubo_acqua", SU * 55, 0.6, 1.0]],
 }
 const PASSI := [
@@ -39,17 +37,13 @@ const PASSI := [
 	["Richiudi", "spaccato", 0.0, "Adesso si smonta. Chiave tolta, spina della ventola staccata: può partire da sola."],
 	["Togli il tappo", "tappo_tolto", 1.0, "Solo a motore freddo, con uno straccio, piano. Si toglie per primo: entra aria e l'acqua scende meglio."],
 	["Apri lo spurgo", "spurgo_aperto", 1.0, "La vite in cima al radiatore. L'altra è rossa, sul tubo del riscaldamento vicino alla paratia: si vede nella vista 'Aria'."],
-	["Scola l'impianto", "manicotto_basso_tolto", 1.0, "Bacinella da 6 litri sotto, poi stacca il manicotto basso dal radiatore. L'antigelo è velenoso e dolce: lontano da bambini e animali. Va all'isola ecologica. Rovina anche la vernice."],
+	["Scola l'impianto", "manicotto_basso_tolto", 1.0, "Nell'impianto ci sono 4,6 litri. Bacinella da 6 litri sotto, poi stacca il manicotto basso dal radiatore. L'antigelo è velenoso e dolce: lontano da bambini e animali. Va all'isola ecologica. Rovina anche la vernice."],
 	["Togli il manicotto alto", "manicotto_alto_tolto", 1.0, "Allenta le fascette e falle scorrere. Se la gomma è incollata ruotala, non fare leva: il bocchettone di plastica si spezza."],
 	["Togli la ventola", "ventola_tolta", 1.0, "Quattro viti nella plastica. Sfila il telaio verso l'alto senza strisciare sulle alette."],
-	["Stacca i tubetti", "tubetti_tolti", 1.0, "Quello grosso va alla vaschetta, quello sottile è lo sfiato. Segna dove passano."],
-	["Togli il radiatore", "radiatore_tolto", 1.0, "Sta appoggiato su gommini. Copri le alette con un cartone: si piegano con niente. Sull'auto prima vanno tolte staffe e traversa superiore: vista 'Scocca'."],
-	["Togli la vaschetta", "vaschetta_tolta", 1.0, "Lavala con acqua calda. Se è gialla e opaca non leggi più il livello: cambiala."],
+	["Togli il radiatore", "radiatore_tolto", 1.0, "Esce con la vaschetta attaccata al fianco destro: la stacchi sul banco e la lavi con acqua calda. Se è gialla e opaca non leggi più il livello: cambiala. Sta appoggiato su gommini. Copri le alette con un cartone: si piegano con niente. Sull'auto prima vanno tolte staffe e traversa superiore: vista 'Scocca'."],
 	["Togli il tubo di ferro", "tubo_acqua_tolto", 1.0, "Solo se è arrugginito o perde. Motore FREDDO: passa dietro lo scarico. Via il paracalore e il manicotto del riscaldamento, poi la vite da 10: se è dura si spezza. Tira verso il cambio finché esce dalla pompa, poi giralo e sfilalo."],
 	["Rimetti il tubo di ferro", "tubo_acqua_tolto", 0.0, "Togli la guarnizione vecchia se è rimasta nella sede. Quella nuova con un velo d'acqua saponata, mai olio minerale. Spingi il tubo verso la distribuzione finché la staffa combacia col suo foro."],
-	["Rimetti la vaschetta", "vaschetta_tolta", 0.0, "Tubi rivolti dalla parte giusta prima di fissarla."],
-	["Rimetti il radiatore", "radiatore_tolto", 0.0, "Gommini morbidi e al loro posto, sotto e sopra: deve muoversi appena, non ballare."],
-	["Attacca i tubetti", "tubetti_tolti", 0.0, "Lontano dalla ventola e dallo scarico."],
+	["Rimetti il radiatore", "radiatore_tolto", 0.0, "Vaschetta già agganciata al suo fianco. Gommini morbidi e al loro posto, sotto e sopra: deve muoversi appena, non ballare."],
 	["Rimetti la ventola", "ventola_tolta", 0.0, "Girala a mano: non deve toccare il telaio. Viti nella plastica, poca coppia. Riattacca la spina."],
 	["Metti il manicotto alto", "manicotto_alto_tolto", 0.0, "Infilalo tutto, oltre il bordino. La fascetta va dietro il bordino, non sopra."],
 	["Metti il manicotto basso", "manicotto_basso_tolto", 0.0, "Fascetta nuova. Ora riempi piano dalla vaschetta: PARAFLU UP e acqua demineralizzata, metà e metà. Non mescolare antigelo di altro tipo."],
@@ -60,14 +54,12 @@ const PASSI := [
 ]
 ## Dove guarda la camera: punto (m), distanza, rotazione.
 const SGUARDI := {
-	"tappo_tolto": [Vector3(-0.38, -1.0, -0.36), 0.85, Vector2(2.6, 0.55)],
+	"tappo_tolto": [Vector3(-0.38, -0.34, -0.5), 0.85, Vector2(2.6, 0.55)],
 	"spurgo_aperto": [Vector3(-0.33, -0.95, -0.45), 0.8, Vector2(2.6, 0.55)],
 	"manicotto_basso_tolto": [Vector3(-0.1, -0.4, -0.42), 0.75, Vector2(0.15, 0.1)],
 	"manicotto_alto_tolto": [Vector3(-0.3, -0.83, -0.33), 0.85, Vector2(-1.9, 0.75)],
 	"ventola_tolta": [Vector3(-0.25, -0.66, -0.45), 1.35, Vector2(-0.8, 0.5)],
-	"tubetti_tolti": [Vector3(-0.22, -1.02, -0.42), 0.95, Vector2(-2.7, 0.3)],
 	"radiatore_tolto": [Vector3(-0.3, -0.66, -0.48), 1.6, Vector2(2.3, 0.3)],
-	"vaschetta_tolta": [Vector3(-0.38, -1.0, -0.36), 1.0, Vector2(2.6, 0.45)],
 	"tubo_acqua_tolto": [Vector3(-0.2, -0.6, -0.3), 1.0, Vector2(1.45, 0.12)],
 }
 
@@ -260,9 +252,11 @@ func _posa() -> void:
 		v.nodo.transform = t
 		v.nodo.visible = r[1]
 		if v.nome == "vaschetta_acqua liquido":
-			# Il fondo sta fermo, la superficie sale. Impianto scolato: vaschetta vuota.
+			# Si muove solo il liquido sopra la spalla: il fondo sta fermo, la superficie sale. Impianto scolato: vaschetta vuota.
 			var k := (_alto_a_freddo + salita()) / _alto_a_freddo
 			v.nodo.transform = t * Transform3D(Basis.from_scale(Vector3(k, 1, 1)), Vector3(_fondo * (1.0 - k), 0, 0))
+			v.nodo.visible = r[1] and not scolato()
+		elif v.nome == "vaschetta_acqua liquido_sotto":
 			v.nodo.visible = r[1] and not scolato()
 	_gira()
 	_vela()

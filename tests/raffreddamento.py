@@ -50,6 +50,6 @@ def montati(variante=0):
     for n, v in SEDI.items():
         k = min(variante, len(S[v["id"]]["varianti"]) - 1)
         for m in pezzi(v["id"], list(S[v["id"]]["varianti"])[k]):
-            if m != "liquido":
+            if not m.startswith("liquido"):
                 out[f"{n} {m}"] = _manifold(v["id"], k, m).transform(sede(v)[:3])
     return out

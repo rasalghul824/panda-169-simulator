@@ -28,7 +28,7 @@ VUOTO = {"collettore_scarico": 55.0, "tubo_scarico": 60.0, "silenziatore": 60.0,
 # Zone dove un cavo non deve passare. min, max.
 RISERVATE = {
     "aria dell'abitacolo": ((-1236, -1236, 640), (-700, -120, 2500)), "davanti al parabrezza": ((-1236, -1236, 180), (-800, -120, 641)),
-    "davanti al radiatore": ((-345, -960, -760), (90, -320, -545)),
+    "davanti al radiatore": ((-345, -1000, -760), (90, -400, -545)),
     "fuori sotto": ((95, -1560, -760), (330, 200, 2960)),
     "ruota ant dx": ((-300, -150, -310), (330, 200, 310)), "ruota ant sx": ((-300, -1560, -310), (330, -1206, 310)),
     "ruota post dx": ((-290, -20, 1990), (330, 200, 2610)), "ruota post sx": ((-290, -1560, 1990), (330, -1336, 2610)),

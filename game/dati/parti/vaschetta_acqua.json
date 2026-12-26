@@ -4,17 +4,20 @@
   "gruppo": "raffreddamento",
   "veicolo": "Fiat Panda (169) 1.2 8v",
   "quantita_per_auto": 1,
-  "codici": {"oem": [], "equivalenti": ["Ridex 397E0031", "Metzger 2140072"]},
+  "codici": {"oem": [], "equivalenti": []},
   "materiale": {"nome": "polipropilene", "densita_kg_m3": 910},
   "quote": {
-    "lunghezza": {"valore": 186.0, "unita": "mm", "stato": "catalogo", "fonte": "vaschetta"},
-    "larghezza": {"valore": 146.0, "unita": "mm", "stato": "catalogo", "fonte": "vaschetta"},
-    "altezza": {"valore": 135.0, "unita": "mm", "stato": "catalogo", "fonte": "vaschetta", "nota": "Presa come ingombro con attacchi, senza tappo."},
-    "capacita": {"valore": 0.92, "unita": "l", "stato": "catalogo", "fonte": "vaschetta", "nota": "Un altro ricambio: 1,1."},
+    "diametro": {"valore": 96.0, "unita": "mm", "stato": "da_foto", "fonte": "disegno", "nota": "Dal disegno Fiat 2046255, in proporzione al tappo da 50: circa 10 per cento in piu' o in meno. Da misurare."},
+    "diametro_sotto": {"valore": 71.0, "unita": "mm", "stato": "da_foto", "fonte": "disegno", "nota": "Dal disegno Fiat 2046255, in proporzione al tappo da 50: circa 10 per cento in piu' o in meno. Da misurare."},
+    "altezza": {"valore": 202.0, "unita": "mm", "stato": "da_foto", "fonte": "disegno", "nota": "Dal disegno Fiat 2046255, in proporzione al tappo da 50: circa 10 per cento in piu' o in meno Dal fondo al bordo, senza collo. Da misurare."},
+    "altezza_sotto": {"valore": 57.0, "unita": "mm", "stato": "da_foto", "fonte": "disegno", "nota": "Dal disegno Fiat 2046255, in proporzione al tappo da 50: circa 10 per cento in piu' o in meno. Da misurare."},
+    "lunghezza_collo": {"valore": 143.0, "unita": "mm", "stato": "da_foto", "fonte": "disegno", "nota": "Dal disegno Fiat 2046255, in proporzione al tappo da 50: circa 10 per cento in piu' o in meno. Da misurare."},
+    "inclinazione_collo": {"valore": 18.0, "unita": "gradi", "stato": "da_foto", "fonte": "disegno", "nota": "Dal disegno Fiat 2046255: il collo pende verso l'esterno dell'auto."},
+    "capacita": {"valore": 1.1, "unita": "l", "stato": "stimato", "nota": "Calcolata dal modello, fino al bordo. La vaschetta separata delle versioni col clima e' di 0,92 o 1,1 litri (cataloghi)."},
     "spessore": {"valore": 2.5, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
-    "diametro_bocchettone": {"valore": 19.0, "unita": "mm", "stato": "stimato", "nota": "Ricavato dal tubo da 18,5. Da misurare."},
     "diametro_collo": {"valore": 40.0, "unita": "mm", "stato": "stimato", "nota": "Sotto il tappo da 50,5. Da misurare."},
-    "passo_filetto": {"valore": 4.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+    "passo_filetto": {"valore": 4.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+    "diametro_bocchettone": {"valore": 19.0, "unita": "mm", "stato": "stimato", "nota": "Passaggio in basso verso il radiatore. Da misurare."}
   },
   "varianti": {
     "nuova": {"etichetta": "Buona", "modello": "res://modelli/vaschetta_acqua_nuova.glb"},
@@ -26,10 +29,11 @@
     "nuova": {"esito": 0, "testo": "Livello tra MIN e MAX, liquido pulito. A caldo sale: è normale, l'acqua si dilata"},
     "crepata": {"esito": 2, "testo": "Plastica ingiallita e crepa sul fianco: a caldo è in pressione, si apre. Si cambia insieme al tappo. Se il livello cala senza tracce fuori, sospetta la guarnizione della testata"}
   },
-  "mostra": [["Lunghezza", "lunghezza"], ["Larghezza", "larghezza"], ["Altezza", "altezza"], ["Capacità", "capacita"]],
+  "mostra": [["Diametro", "diametro"], ["Altezza", "altezza"], ["Collo", "lunghezza_collo"], ["Capacità", "capacita"]],
   "serraggi": {},
   "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
   "fonti": {
-    "vaschetta": "https://www.autoparti.it/fiat/panda-169/17628/10212/serbatoio-di-compensazione"
+    "disegno": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752537",
+    "vaschetta_separata": "https://www.autoparti.it/fiat/panda-169/17628/10212/serbatoio-di-compensazione"
   }
 }
