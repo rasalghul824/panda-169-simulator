@@ -21,6 +21,7 @@ DEST = GAME / "materiali" / "campi"
 # Tutti i pezzi della libreria hanno un campo. Qui solo quelli con misure scelte a mano; per gli altri vedi misure().
 # id: (passo mm, raggio piccolo mm, raggio grande mm)
 PEZZI = {
+    "cerchio_ant": (2.0, 1.8, 7.0), "pneumatico_ant": (2.8, 2.4, 6.0), "bullone_ruota": (0.4, 0.4, 2.0),
     "disco_freno_ant": (1.6, 1.4, 5.0),
     # piu' fitti del solito: col passo automatico gli spigoli dei getti sembrano ondulati
     "pinza_freno_ant": (1.1, 1.2, 4.5),

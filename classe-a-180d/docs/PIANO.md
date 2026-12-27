@@ -6,8 +6,8 @@ Un passo per chat, il primo non finito. Troppo grande: dividerlo in a, b, c. La 
 |---|---|---|
 | 0 | Le basi | **Fatto** il 27 dicembre 2026 |
 | 1a | Freno anteriore: disco, pastiglie, pinza, supporto, mozzo | **Fatto** il 27 dicembre 2026 |
-| 1b | Ruota anteriore: cerchio, gomma, bulloni, valvola | **Prossimo** |
-| 1c | Tubo del freno, sensore giri, parapolvere, spia pastiglie, spaccato del cuscinetto |  |
+| 1b | Ruota anteriore: cerchio, gomma, bulloni, valvola | **Fatto** il 27 dicembre 2026 |
+| 1c | Tubo del freno, sensore giri, parapolvere, spia pastiglie, spaccato del cuscinetto | **Prossimo** |
 | 2 | Sospensione anteriore e semiassi |  |
 | 3 | Ruota e freno posteriore, freno di stazionamento |  |
 | 4 | Sospensione posteriore |  |
@@ -38,10 +38,11 @@ Un passo per chat, il primo non finito. Troppo grande: dividerlo in a, b, c. La 
 
 Cose lasciate indietro nel passo 0 ("gioco vicino" = quello nella cartella `game/` della repo).
 
-- **1b**: Vista `freno_anteriore.gd`: aggiungere la ruota in testa ai passi. Origine gia' a meta' gomma; il disco sporge fino a z 51, ET 44. La pinza arriva a 179 mm dall'asse: controllare che stia nel cerchio da 16. Bulloni: `"ordine": {"bullone_ruota": "croce"}` in `lavori.json`, e rimettere in `prova_lavoro.gd` la prova dell'ordine in croce. Dati gia' trovati in `FONTI.md`.
-- **1c**: Il foro del tubo nella pinza e' chiuso da un tappo arancione: toglierlo. Tubo: 550 o 575 mm, da chiarire.
-- **2**: Rifare `montante_ant` (provvisorio) e togliere `cavalletto_freno`; il gancio della pinza va sulla molla. Il mozzo si smonta qui.
+- **1c**: Il foro del tubo nella pinza e' chiuso da un tappo arancione: toglierlo. Tubo: 550 o 575 mm, da chiarire. Tubo, sensore e parapolvere devono stare dentro il cerchio (raggio 181 davanti, 188 dietro) e lasciar uscire la ruota: aggiungerli a `montato()` in `test_freno_ant.py`, cosi' li controlla anche `test_ruota_ant.py`.
+- **2**: L'ammortizzatore deve passare tra gomma e montante: la gomma arriva a z -102 nel sistema del disco. `alzata` oggi muove il pavimento: con l'auto intera va rifatta.
+  Rifare `montante_ant` (provvisorio) e togliere `cavalletto_freno`; il gancio della pinza va sulla molla. Il mozzo si smonta qui.
   Portare `soffietto.gd` se serve per le cuffie. `tubo_flessibile.gd` c'e' gia'.
+- **3**: Cerchio, gomma, bulloni e valvola sono gia' pronti: riusarli.
 - **4**: Prima leggere "Sospensioni" in `AUTO.md`: ponte torcente, salvo codice U55.
 - **18**: Portare il banco dei cavi (`script/cavi/`) e `strumenti/percorsi_elettrici.py`.
 - **19**: Il banco da esercizio di `schema_elettrico.json` diventa lo schema vero.

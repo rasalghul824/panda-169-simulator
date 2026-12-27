@@ -185,6 +185,15 @@ const SATINATA_BLU := {"tinta": Color(0.03, 0.12, 0.34), "ruvido_min": 0.30, "ru
 const PASTIGLIA := {"piastra": ["vernice", SATINATA, V_VERNICE], "attrito": ["attrito", {}, {"tinta": Color(0.80, 0.76, 0.72), "ruvido_min": 0.42, "ruvido_max": 0.8, "polvere": 0.4}], "lamierino": ["fosfatato", {}, {"polvere": 0.7, "sporco_angoli": 0.8, "ruggine": 0.3, "ruggine_viva": 0.3}]}
 ## id -> materiale del GLB -> [base, ritocchi da nuovo, ritocchi da usato, {variante: altri ritocchi}]
 const PEZZI := {
+	"cerchio_ant": {
+		"vernice": ["vernice", {"tinta": Color(0.50, 0.51, 0.525), "metallo": 0.55, "ruvido_min": 0.46, "ruvido_max": 0.58, "rilievo": 0.20, "lacca": 0.10, "scaglie": 0.6, "uniforme": 1.0},
+			{"tinta": Color(0.36, 0.355, 0.35), "metallo": 0.45, "ruvido_min": 0.52, "ruvido_max": 0.74, "rilievo": 0.25, "lacca": 0.0, "scaglie": 0.3, "uniforme": 0.8, "macchia_mm": 190.0, "chiazza_mm": 500.0, "polvere": 0.44, "polvere_colore": Color(0.060, 0.047, 0.038), "sporco_angoli": 0.95}],
+		"tappo": ["plastica", {}, {"polvere": 0.5}]},
+	"pneumatico_ant": {
+		"battistrada": ["gomma", {"smusso": 0.0}, {"smusso": 0.0, "polvere": 0.45, "sporco_angoli": 0.8, "tinta": Color(0.55, 0.54, 0.52)}],
+		"fianco": ["gomma", {"fianco": true, "smusso": 0.0, "ruvido_min": 0.30, "ruvido_max": 0.85, "rilievo": 0.22}, {"fianco": true, "smusso": 0.0, "rilievo": 0.35, "polvere": 0.48, "polvere_colore": Color(0.17, 0.155, 0.135), "tinta": Color(0.60, 0.585, 0.56)}]},
+	"bullone_ruota": {"zinco": ["fosfatato", {"tinta": Color(0.20, 0.20, 0.21)}, {"tinta": Color(0.30, 0.27, 0.24), "ruggine": 0.55, "ruggine_viva": 0.42, "polvere": 0.45, "sporco_angoli": 0.65}]},
+	"valvola_ruota": {"alluminio": ["alluminio", {}, {"tinta": Color(0.62, 0.62, 0.60), "ruvido_min": 0.55, "ruvido_max": 0.95, "polvere": 0.45, "polvere_colore": Color(0.62, 0.62, 0.58), "sporco_angoli": 0.8}], "gomma": ["gomma", {}, V_GOMMA], "tappo": ["plastica", {}, {"polvere": 0.5}], "plastica": ["plastica", {}, V_PLASTICA]},
 	"disco_freno_ant": {
 		"ghisa_grezza": ["ghisa", {"tinta": Color(0.17, 0.165, 0.16), "ruvido_min": 0.65, "ruvido_max": 0.95, "smusso": 0.0}, {"tinta": Color(0.16, 0.12, 0.10), "ruvido_min": 0.7, "ruvido_max": 1.0, "ruggine": 0.70, "polvere": 0.7, "smusso": 0.0}],
 		"ghisa_tornita": ["tornito", {}, {}],
@@ -200,7 +209,7 @@ const PEZZI := {
 	"cuffia_perno_ant": {"gomma": ["gomma", {}, V_GOMMA]},
 	"mozzo_ant": {"tornito": ["tornito", {}, {"ruggine": 0.46, "ruggine_viva": 0.35, "polvere": 0.45, "sporco_angoli": 0.6}], "lavorato": ["lavorato", {}, {"tinta": Color(0.62, 0.58, 0.54), "ruggine": 0.42, "ruggine_viva": 0.4, "polvere": 0.55, "sporco_angoli": 0.7}], "forgiato": ["forgiato", {}, {"ruggine": 0.48, "ruggine_viva": 0.3, "polvere": 0.6, "sporco_angoli": 0.8}], "gomma": ["gomma", {}, V_GOMMA]},
 	"montante_ant": {"fusione": ["alluminio", {}, V_GETTO], "lavorato": ["lavorato", {}, {"tinta": Color(0.70, 0.70, 0.69), "polvere": 0.5, "sporco_angoli": 0.7}]},
-	"cavalletto_freno": {"vernice": ["vernice", SATINATA_BLU, SATINATA_BLU], "acciaio": ["zincato", {}, {}]},
+	"cavalletto_freno": {"vernice": ["vernice", SATINATA_BLU, SATINATA_BLU], "base": ["vernice", SATINATA_BLU, SATINATA_BLU], "acciaio": ["zincato", {}, {}]},
 	"vite_pinza_ant": ZINCO,
 	"vite_supporto_ant": ZINCO,
 	"vite_mozzo_ant": ZINCO,

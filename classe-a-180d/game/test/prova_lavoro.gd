@@ -15,6 +15,7 @@ func _prove() -> void:
 			for g in guai.slice(0, 12):
 				print("      ", g)
 			verifica(guai.is_empty(), "lavoro: %s, %s: smontata e rimontata, %d viti a posto" % [vista, stato, v.lavoro.collaudo().size()])
+	_ruota(v)
 	_a_mano(v)
 
 
@@ -47,12 +48,91 @@ func _regole() -> void:
 	verifica(S.avvita(v, _presa("dinamo_340", "bussola_12_18", [], "", 260.0)).errore and v.spezzata and S.giudizio(v) == "spezzata", "piu' del doppio: spezzata")
 
 
-## Leva tirata col dito, viti nuove e contrasto sul perno. (L'ordine in croce torna coi bulloni della ruota.)
+func _a_passo(visore: Node, proprieta: String, valore: float) -> void:
+	var passi: Array = visore._passi()
+	for i in passi.size():
+		if passi[i][1] == proprieta and passi[i][2] == valore:
+			visore.passo = i
+			visore._mostra_passo()
+			return
+		visore.contenuto.set(passi[i][1], passi[i][2])
+
+
+## Bulloni ruota: si allentano a terra, si accostano in aria, si stringono a terra in due giri e in diagonale.
+func _ruota(visore: Node) -> void:
+	var l: Lavoro = visore.lavoro
+	visore.apri("freno_anteriore")
+	visore.attrezzi.button_pressed = true
+	visore.mostra("nuovi")
+	verifica(l.fase == "allenta" and l.viti.size() == 5 and not l.premi(), "a terra: cinque bulloni da allentare prima di alzare")
+	verifica(Serraggio.coppia("bullone_ruota") == [130.0, "manuale"], "130 Nm, dal manuale d'uso ufficiale")
+	l.presa = _presa("cricchetto_12", "lunga_12_17")
+	l.lavora(0)
+	verifica(not l.viti[0].fatta and l.messaggio.contains("leva più lunga"), "il cricchetto non basta")
+	l.presa = _presa("snodato_12", "bussola_12_17")
+	l.lavora(0)
+	verifica(not l.viti[0].fatta and l.messaggio.contains("prolunga"), "bullone nel pozzetto: con la bussola corta la leva tocca le razze")
+	l.presa = _presa("snodato_12", "lunga_12_17")
+	l.lavora(0)
+	l.ripeti()
+	verifica(l.viti.all(func(f: Dictionary) -> bool: return f.fatta and f.vite.stato == Serraggio.ALLENTATA), "leva lunga: allentati tutti")
+	for i in visore._passi().size() - 1:
+		var p: Array = visore._passi()[visore.passo]
+		if l.fase in ["svita", "allenta"]:
+			_finisci(l, "freno_anteriore", p[1])
+		if l.speciale(p):
+			l.prendi(l.speciale(p))
+		l.premi()
+		visore.contenuto.set(p[1], p[2])
+		visore.passo += 1
+		if l.in_sospeso():
+			l.dopo_il_movimento()
+			_finisci(l, "freno_anteriore", p[1])
+			if p[1] == "bulloni_ruota_tolti":
+				verifica(l.viti.all(func(f: Dictionary) -> bool: return f.vite.stato == Serraggio.ACCOSTATA and f.vite.coppia < 50.0), "in aria solo accostati")
+			l.premi()
+		else:
+			visore._mostra_passo()
+	l.premi()
+	visore.contenuto.alzata = 0.0
+	l.dopo_il_movimento()
+	verifica(l.fase == "avvita" and l.viti.size() == 5, "a terra: cinque da stringere")
+	var mezzo: Vector3 = l.viti.reduce(func(s: Vector3, f: Dictionary) -> Vector3: return s + f.centro / 5.0, Vector3.ZERO)
+	var vicino := func(da: int) -> int:
+		var k := range(5).filter(func(i: int) -> bool: return i != da)
+		k.sort_custom(func(a: int, b: int) -> bool: return l.viti[a].centro.distance_to(l.viti[da].centro) < l.viti[b].centro.distance_to(l.viti[da].centro))
+		return k[0]
+	l.presa = _presa("dinamo_200", "lunga_12_17", [], "", 80.0)
+	l.lavora(0)
+	verifica(l.messaggio.contains("primo giro") and not l.viti[0].fatta, "80 Nm: primo giro, non ancora finito")
+	var prima := l.errori
+	l.lavora(vicino.call(0))
+	verifica(l.errori == prima + 1 and l.messaggio.contains("OPPOSTA"), "stringere quello accanto e' un errore")
+	l.ripeti()
+	verifica(l.viti.all(func(f: Dictionary) -> bool: return is_equal_approx(f.vite.coppia, 80.0)) and l.errori == prima + 1, "ripetendo va in diagonale da solo")
+	l.presa.nm = 130.0
+	l._ultima = {}
+	var fatte := [0]
+	l.lavora(0)
+	while fatte.size() < 5:  # a stella: ogni volta uno dei due piu' lontani
+		var resto := range(5).filter(func(i: int) -> bool: return not i in fatte)
+		resto.sort_custom(func(a: int, b: int) -> bool: return (l.viti[a].centro - mezzo).angle_to(l.viti[fatte[-1]].centro - mezzo) > (l.viti[b].centro - mezzo).angle_to(l.viti[fatte[-1]].centro - mezzo) + 0.01)
+		l.lavora(resto[0])
+		fatte.append(resto[0])
+	verifica(l.viti.all(func(f: Dictionary) -> bool: return f.fatta) and l.errori == prima + 1, "secondo giro a stella, 130 Nm: a posto")
+	var v := Serraggio.vite("bullone_ruota")
+	v.stato = Serraggio.ACCOSTATA
+	v.coppia = 39.0
+	verifica(Serraggio.avvita(v, _presa("dinamo_200", "lunga_12_17", [], "", 130.0)).testo.contains("due giri") and Serraggio.giusta(v), "subito a 130: coppia giusta, ma il gioco ricorda i due giri")
+
+
+## Leva tirata col dito, viti nuove e contrasto sul perno.
 func _a_mano(visore: Node) -> void:
 	var l: Lavoro = visore.lavoro
 	visore.apri("freno_anteriore")
 	visore.attrezzi.button_pressed = true
 	visore.mostra("nuovi")
+	_a_passo(visore, "viti_pinza_tolte", 1.0)
 	verifica(l.fase == "svita" and l.viti.size() == 2, "due viti della pinza da svitare")
 	verifica(not l.premi() and l.messaggio.contains("Mancano 2"), "il passo aspetta le viti")
 	l.presa = _presa("cricchetto_38", "bussola_38_13")

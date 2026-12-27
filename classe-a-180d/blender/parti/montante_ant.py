@@ -13,7 +13,7 @@ from comune import (chiudi, cilindro, come_fusione, estruso, fondi, materiale, n
                     tornito, uv_cubica, vesti)
 
 ID = "montante_ant"
-MORSETTO = (-62.0, -188.0, -120.0)  # z dell'asse dell'ammortizzatore, da x a x
+MORSETTO = (-62.0, -152.0, -106.0)  # z dell'asse dell'ammortizzatore, da x a x: sta dentro il cerchio
 SFERA = (106.0, -34.0)              # x, z della sfera in basso
 TESTINA = (30.0, -128.0, -48.0)     # x, y, z dell'attacco dello sterzo
 
@@ -68,7 +68,7 @@ def crea(variante="nuovo"):
     taglia(cilindro((xa - 10, 0, zm), (xb + 6, 0, zm), rm, 64, 0.1))
     taglia(M.fascia(Polygon([(xa - 5, zm - 90), (xb + 5, zm - 90), (xb + 5, zm - 10), (xa - 5, zm - 10)]), "y", -2, 2))
     xm = (xa + xb) / 2
-    for dx in (-18, 18):
+    for dx in (-12, 12):
         taglia(cilindro((xm + dx, -30, zm - rm - 14), (xm + dx, 30, zm - rm - 14), 5.2, 32, 0.1))
     taglia(cilindro((xs - 30, 0, zs), (xs + 30, 0, zs), 10.1, 40, 0.1))
     taglia(cilindro((xt - 30, yt, zt), (xt + 30, yt, zt), 6.2, 40, 0.1))

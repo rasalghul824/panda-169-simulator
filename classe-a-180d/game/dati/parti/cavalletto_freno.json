@@ -15,10 +15,10 @@
  },
  "quote": {
   "altezza_asse": {
-   "valore": 326.0,
+   "valore": 326.2,
    "unita": "mm",
    "stato": "stimato",
-   "nota": "Raggio della ruota 205/60 R16 scarica, calcolato dalla sigla."
+   "nota": "Raggio della ruota 205/60 R16 scarica, calcolato dalla sigla: cosi' la ruota tocca terra."
   },
   "diametro_canna": {
    "valore": 51.0,

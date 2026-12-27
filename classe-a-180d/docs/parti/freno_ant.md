@@ -1,6 +1,6 @@
 # Freno anteriore
 
-Vista `freno_anteriore`, 18 passi, due lati. Posti e strade di uscita: `game/dati/freno_ant.json`, letto da Blender, prove e gioco. Sagome comuni: `blender/freno_ant.py`.
+Vista `freno_anteriore`, 24 passi con la ruota (`ruota_ant.md`), due lati. Posti e strade di uscita: `game/dati/freno_ant.json`, letto da Blender, prove e gioco. Sagome comuni: `blender/freno_ant.py`.
 
 ## Da catalogo
 
@@ -30,4 +30,3 @@ Disco consumato, pastiglie finite, perno piantato.
 ![Nuovo](../img/freno_nuovo.jpg)
 ![Usato](../img/freno_usato.jpg)
 ![Pinza appesa](../img/freno_pinza_appesa.jpg)
-![Con gli attrezzi](../img/lavora.jpg)

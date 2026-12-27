@@ -10,6 +10,10 @@ const PRIMO := "disco_freno_ant"   ## Pezzo che si vede all'avvio.
 
 ## id: [nome sul pulsante, distanza della camera (m), giro e inclinazione]
 const PEZZI := {
+	"cerchio_ant": ["Cerchio", 0.85, Vector2(0.55, 0.3)],
+	"pneumatico_ant": ["Gomma", 1.2, Vector2(0.9, 0.25)],
+	"bullone_ruota": ["Bullone", 0.13, Vector2(0.6, 0.35)],
+	"valvola_ruota": ["Valvola", 0.17, Vector2(0.7, 0.3)],
 	"disco_freno_ant": ["Disco", 0.56, Vector2(0.75, 0.5)],
 	"pastiglia_int_ant": ["Past. interna", 0.32, Vector2(0.75, 0.35)],
 	"pastiglia_est_ant": ["Past. esterna", 0.32, Vector2(0.75, 0.35)],
@@ -28,10 +32,11 @@ const PEZZI := {
 	"schema_elettrico": ["Schema", 1.0, Vector2.ZERO],
 	"diagnosi": ["Diagnosi", 1.0, Vector2.ZERO],
 	"cassetta": ["Attrezzi", 2.7, Vector2(0.3, 0.3)],
-	"freno_anteriore": ["Freno ant.", 1.05, Vector2(0.75, 0.22)],
+	"freno_anteriore": ["Ruota e freno", 1.55, Vector2(0.75, 0.16)],
 }
 ## Pulsanti divisi per gruppo: se ne vede uno alla volta. Ogni voce di PEZZI sta in un gruppo.
 const GRUPPI := {
+	"Ruota": ["cerchio_ant", "pneumatico_ant", "valvola_ruota", "bullone_ruota"],
 	"Freno ant.": ["disco_freno_ant", "pastiglia_int_ant", "pastiglia_est_ant", "pinza_freno_ant", "pistoncino_freno_ant", "supporto_pinza_ant", "perno_guida_ant", "cuffia_perno_ant"],
 	"Mozzo": ["mozzo_ant", "montante_ant", "cavalletto_freno"],
 	"Viti": ["vite_pinza_ant", "vite_supporto_ant", "vite_disco_ant", "vite_mozzo_ant"],
@@ -39,9 +44,9 @@ const GRUPPI := {
 }
 ## Viste coi passi: [titolo, spiegazione, com'e' allargata l'officina, si vede da destra e da sinistra, cursore (minimo, massimo) o null]
 const VISTE := {
-	"freno_anteriore": ["Freno anteriore", "Pinza flottante con un pistoncino da 60, disco autoventilato 305 x 28.\n\nPremendo il pedale il pistoncino spinge la pastiglia interna; la pinza scivola sui perni e tira quella esterna.\n\nLe forme di pinza e supporto sono stimate, le coppie da confermare. Montante provvisorio e cavalletto: finché non c'è la sospensione.", 1.0, true, null],
+	"freno_anteriore": ["Ruota e freno anteriore", "Cerchio in lega 6,5J x 16 ET 44, gomma 205/60 R16, cinque bulloni M14 a sede sferica.\n\nPinza flottante con un pistoncino da 60, disco autoventilato 305 x 28.\n\nPremendo il pedale il pistoncino spinge la pastiglia interna; la pinza scivola sui perni e tira quella esterna.\n\nLe forme di pinza, supporto e razze sono stimate, le coppie del freno da confermare. Montante provvisorio e cavalletto: finché non c'è la sospensione.", 1.0, true, null],
 	"schema_elettrico": ["Banco elettrico", "Un circuito da esercizio: batteria, interruttori, fusibili, relè, lampada, motorino.\n\nNON è lo schema dell'auto: quello arriva al passo 19.\n\nTocca un filo per misurarlo, un simbolo per sapere cos'è.", 1.0, false, null],
-	"diagnosi": ["Diagnosi", "Prove, multimetro, oscilloscopio e quaderno.\n\nPer ora c'è un guasto solo, sul disco. Gli altri arrivano ai passi 22 e 23.", 1.0, false, null],
+	"diagnosi": ["Diagnosi", "Prove, multimetro, oscilloscopio e quaderno.\n\nPer ora ci sono i guasti di freni e ruote. Gli altri arrivano ai passi 22 e 23.", 1.0, false, null],
 	"cassetta": ["Cassetta degli attrezzi", "Tutti gli attrezzi del meccanico: tocca un pezzo per sapere a cosa serve.\n\nPer usarli apri una vista di 'Insieme' e premi 'Lavora', in alto.\n\nMisure di bussole, leve e chiavi da catalogo dove ci sono, le altre stimate.", 1.7, false, null],
 }
 ## Fogli, non oggetti 3D: niente attrezzi.

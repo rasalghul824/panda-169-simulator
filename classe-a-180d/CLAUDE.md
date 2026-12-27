@@ -46,7 +46,7 @@ Una classe in `game/script/` che eredita da `Montaggio` (o da `GruppoAuto` per t
 - `const PASSI`: `[pulsante, proprieta', valore, spiegazione]`. Ogni proprieta' va da 0 a 1 e alla fine del giro torna a 0.
 - `const SGUARDI`: dove guarda la camera, `{proprieta': [punto, distanza, giro]}`.
 - `var centro`, `func monta(usato, sinistra)`. Se servono: `suolo()`, `impronta()`, `cursore(v)`, `valori(proprieta')`, `const DURATE`.
-- Le viti le trova da sole `Bulloneria`: vanno tolte con `_svita` e hanno `chiave` (o `impronta`) nella scheda. Attrezzi speciali, ordine e viti da buttare: `game/dati/lavori.json`.
+- Le viti le trova da sole `Bulloneria`: vanno tolte con `_svita` e hanno `chiave` (o `impronta`) nella scheda. Attrezzi speciali, ordine e viti da buttare: `game/dati/lavori.json`. Viti che si allentano o si stringono in un altro passo: `allenta`, `accosta`, `riprendi`; coppia in due giri: `primo_giro`.
 
 ## Convenzioni
 

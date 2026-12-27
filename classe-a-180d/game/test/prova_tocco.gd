@@ -55,6 +55,10 @@ func _vai() -> void:
 	var l: Lavoro = v.lavoro
 	await _premi(v.attrezzi)
 	_ok(l.attivo, "il pulsante Lavora accende la modalita'")
+	for i in 3:  # la ruota e' gia' via: qui si provano le viti della pinza
+		v.contenuto.set(v._passi()[i][1], 1.0)
+	v.passo = 3
+	v._mostra_passo()
 	await create_timer(1.0).timeout
 	_ok(l.fase == "svita", "passo delle viti")
 	await _premi(l._in_mano)

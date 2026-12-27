@@ -1,9 +1,54 @@
 {
  "nota": "Lezioni di Impara: come si fa ogni passo, e quali passi fanno un lavoro. Regole in docs/IMPARA.md.",
  "gruppi": [
+  "Ruote",
   "Freni"
  ],
  "corsi": [
+  {
+   "id": "ruota_ant",
+   "titolo": "Togliere e rimettere una ruota",
+   "gruppo": "Ruote",
+   "livello": 1,
+   "tempo": "20 min per ruota",
+   "vista": "freno_anteriore",
+   "passi": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta"
+   ],
+   "quando": [
+    "Gomma bucata, consumata o da invertire",
+    "Prima di ogni lavoro su freni e sospensione"
+   ],
+   "serve": [
+    "Bussola lunga da 17 (o una prolunga), leva lunga, dinamometrica",
+    "Cric, cavalletti, cunei per le ruote ferme",
+    "Spazzola per la faccia del mozzo",
+    "Manometro"
+   ],
+   "sicurezza": [
+    "Mai sotto l'auto col solo cric. Cavalletti sui punti indicati dalla casa.",
+    "Bulloni asciutti: olio o grasso sul filetto falsano la coppia e la ruota si può allentare.",
+    "Bulloni a sfera su cerchi a sfera. Quelli a cono non vanno."
+   ],
+   "extra": [
+    [
+     "ruota_tolta=1",
+     "guarda_ruota"
+    ],
+    [
+     "fine",
+     "dopo_la_ruota"
+    ]
+   ],
+   "pezzi": [
+    "pneumatico_ant",
+    "cerchio_ant",
+    "valvola_ruota"
+   ],
+   "nota": "Cambiare gomma, cerchio o valvola vuole la macchina smontagomme e l'equilibratrice: qui la ruota arriva già montata."
+  },
   {
    "id": "pastiglie_ant",
    "titolo": "Cambiare le pastiglie davanti",
@@ -12,6 +57,9 @@
    "tempo": "1 ora per ruota",
    "vista": "freno_anteriore",
    "passi": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
     "viti_pinza_tolte",
     "pinza_tolta",
     "pistoncino_dentro",
@@ -45,7 +93,7 @@
     "pastiglia_int_ant",
     "pastiglia_est_ant"
    ],
-   "nota": "La ruota è già tolta: arriva col passo dopo."
+   "nota": ""
   },
   {
    "id": "dischi_ant",
@@ -55,6 +103,9 @@
    "tempo": "1 ora e mezza per ruota",
    "vista": "freno_anteriore",
    "passi": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
     "viti_pinza_tolte",
     "pinza_tolta",
     "pistoncino_dentro",
@@ -101,6 +152,9 @@
    "tempo": "45 min per ruota",
    "vista": "freno_anteriore",
    "passi": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
     "viti_pinza_tolte",
     "pinza_tolta",
     "pistoncino_dentro",
@@ -168,10 +222,79 @@
     "Un velo di grasso per freni"
    ],
    "perche": "Il perno nuovo in una sede sporca si pianta come quello vecchio."
+  },
+  "guarda_ruota": {
+   "titolo": "Guarda la ruota",
+   "fai": [
+    "Battistrada in tre punti: bordi e centro",
+    "Bordo interno del cerchio: è lì che si piega",
+    "Base della valvola: niente ossido bianco"
+   ],
+   "perche": "La faccia che non si vede da fuori è quella che si rompe per prima."
+  },
+  "dopo_la_ruota": {
+   "titolo": "Prima di partire",
+   "fai": [
+    "Pressione come sull'etichetta dell'auto",
+    "Riavvia il controllo della pressione dal menu",
+    "Ricontrolla la coppia dopo 50-100 km"
+   ],
+   "perche": "Cerchio e mozzo si assestano. Il ricontrollo è buona pratica d'officina: il manuale d'uso letto non lo nomina."
   }
  },
  "passi": {
   "freno_anteriore": {
+   "alzata=1": {
+    "fai": [
+     "Freno di stazionamento e cunei alle ruote che restano a terra",
+     "Leva lunga: mezzo giro per bullone",
+     "Alza, metti il cavalletto, prova a scuotere l'auto"
+    ],
+    "perche": "A terra la gomma tiene ferma la ruota. In aria girerebbe con la chiave.",
+    "attento": "Il cric alza, il cavalletto regge."
+   },
+   "bulloni_ruota_tolti=1": {
+    "fai": [
+     "Togli i bulloni, per ultimo uno di quelli in alto",
+     "Tieni la ruota con una mano",
+     "Mettili su un panno pulito"
+    ],
+    "perche": "Con l'ultimo in alto la ruota resta appesa e non cade sui piedi."
+   },
+   "ruota_tolta=1": {
+    "fai": [
+     "Tira dritto, a due mani",
+     "Non toccare il disco con la ruota",
+     "Appoggiala sdraiata, faccia bella in alto"
+    ],
+    "perche": "Il cerchio in lega si riga e il disco non vuole colpi."
+   },
+   "ruota_tolta=0": {
+    "fai": [
+     "Spazzola la faccia del disco e quella del cerchio",
+     "Valvola in linea coi segni che avevi fatto",
+     "Un perno di centraggio in un foro alto aiuta a infilarla"
+    ],
+    "perche": "Un granello tra cerchio e disco fa allentare i bulloni."
+   },
+   "bulloni_ruota_tolti=0": {
+    "fai": [
+     "Tutti e cinque con le dita, filetti asciutti",
+     "Accostali in diagonale con la chiave",
+     "Non dare ancora la coppia"
+    ],
+    "perche": "La sfera centra la ruota: se ne stringi uno solo resta storta.",
+    "attento": "Niente olio, niente grasso, niente avvitatore per stringere."
+   },
+   "alzata=0": {
+    "fai": [
+     "Abbassa finché la gomma tocca e non gira",
+     "Dinamometrica a 80, in diagonale",
+     "Poi a 130, stesso ordine"
+    ],
+    "perche": "In due giri e in diagonale il cerchio appoggia piano su tutta la faccia.",
+    "attento": "Se la coppia non è sicura, l'auto non si muove."
+   },
    "viti_pinza_tolte=1": {
     "fai": [
      "Chiave sull'esagono del perno, per tenerlo fermo",

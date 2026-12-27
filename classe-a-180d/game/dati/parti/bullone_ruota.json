@@ -1,0 +1,138 @@
+{
+ "id": "bullone_ruota",
+ "nome": "Bullone ruota",
+ "gruppo": "ruote",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 20,
+ "nota": "Se c'è l'antifurto, uno per ruota è diverso e vuole la sua chiave.",
+ "massa_catalogo_kg": 0.08,
+ "massa_catalogo_nota": "Vaico: 1,6 kg per venti.",
+ "massa_catalogo_fonte": [
+  "vaico_bulloni"
+ ],
+ "codici": {
+  "oem": [
+   "A 000 990 49 07"
+  ],
+  "equivalenti": [
+   "Vaico V30-2312-20",
+   "Eibach S1-7-14-50-27-17",
+   "Topran 411 099"
+  ]
+ },
+ "materiale": {
+  "nome": "acciaio zincato, classe 10.9",
+  "densita_kg_m3": 7850
+ },
+ "quote": {
+  "diametro_filetto": {
+   "valore": 14.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_bulloni_010"
+  },
+  "passo_filetto": {
+   "valore": 1.5,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_bulloni_010"
+  },
+  "chiave": {
+   "valore": 17.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_bulloni_010"
+  },
+  "raggio_sfera": {
+   "valore": 14.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_bulloni_010",
+   "nota": "Sede sferica, non conica: coi bulloni a cono il cerchio appoggia male."
+  },
+  "lunghezza": {
+   "valore": 27.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_bulloni_010",
+   "nota": "LE FONTI NON CONCORDANO: gambo 27 Eibach, 26 Vaico, 28 Topran."
+  },
+  "lunghezza_totale": {
+   "valore": 49.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "vaico_bulloni",
+   "nota": "Topran scrive 46."
+  },
+  "altezza_esagono": {
+   "valore": 13.0,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Quanto della testa entra nella bussola."
+  },
+  "diametro_collare": {
+   "valore": 24.6,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "vaico_bulloni"
+  }
+ },
+ "varianti": {
+  "nuovo": {
+   "etichetta": "Nuovo",
+   "modello": "res://modelli/bullone_ruota_nuovo.glb"
+  },
+  "arrugginito": {
+   "etichetta": "Arrugginito",
+   "modello": "res://modelli/bullone_ruota_arrugginito.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Guarda filetto e sede sferica.",
+  "nuovo": {
+   "esito": 0,
+   "testo": "Buono. Filetto e sfera puliti e ASCIUTTI: niente olio né grasso."
+  },
+  "arrugginito": {
+   "esito": 1,
+   "testo": "Spazzola il filetto e provalo a mano: se non gira libero, si cambia."
+  }
+ },
+ "mostra": [
+  [
+   "Filetto",
+   "diametro_filetto"
+  ],
+  [
+   "Gambo",
+   "lunghezza"
+  ],
+  [
+   "Chiave",
+   "chiave"
+  ],
+  [
+   "Raggio della sfera",
+   "raggio_sfera"
+  ]
+ ],
+ "serraggi": {
+  "ruota": {
+   "valore": 130,
+   "unita": "Nm",
+   "stato": "catalogo",
+   "fonte": "manuale_uso",
+   "nota": "Manuale d'uso ufficiale in linea, Classe A 5 porte, edizione aprile 2024 (restyling): prima 80 Nm al massimo, poi 130 Nm, sempre in diagonale, ad auto abbassata."
+  }
+ },
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {
+  "autodoc_bulloni_010": "https://www.autodoc.co.uk/car-parts/wheel-bolt-and-wheel-nuts-10313/mercedes-benz/a-class/a-class-w177/142476-a-180-d-177-010",
+  "vaico_bulloni": "https://www.pkwteile.de/vaico/16630761",
+  "manuale_uso": "https://www.mercedes-benz.co.uk/passengercars/services/manuals.html/a-class-hatchback-2024-04-w177-mbux/wheel-change/lowering-the-vehicle-after-a-wheel-change"
+ }
+}

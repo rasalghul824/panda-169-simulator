@@ -20,6 +20,11 @@
    121.52,
    "winparts",
    "due dischi, se 60,76 è il prezzo di uno"
+  ],
+  "cerchio_ant": [
+   289.9,
+   "hirschvogel",
+   "un cerchio nudo: senza gomma, valvola e bulloni"
   ]
  },
  "stime": {
@@ -31,7 +36,9 @@
   "cuffia": 8,
   "pinza": 180,
   "mozzo": 120,
-  "supporto": 60
+  "supporto": 60,
+  "pneumatico": 110,
+  "valvola": 45
  },
  "stime_gruppo": {},
  "altro": 60,
@@ -43,6 +50,10 @@
   "missionline": [
    "https://www.missionline.it/?p=148609",
    "Tariffa oraria media delle officine affiliate AsConAuto, 2026"
+  ],
+  "hirschvogel": [
+   "https://hirschvogel-autoteile.de/original-mercedes-benz-alufelge-6-5-j-x-16-et-44-a-klasse-177-b-klasse-247-cla-118-a17740101007x45.html",
+   "Hirschvogel, cerchio originale, 27 dicembre 2026"
   ]
  }
 }

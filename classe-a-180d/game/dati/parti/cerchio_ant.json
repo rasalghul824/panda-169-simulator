@@ -1,0 +1,196 @@
+{
+ "id": "cerchio_ant",
+ "nome": "Cerchio in lega da 16",
+ "gruppo": "ruote",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 4,
+ "nota": "6,5J x 16 ET 44, per 205/60 R16. Kunzmann: non va sulle auto col freno sportivo (codice U29), che hanno il disco più grande. Altri cerchi possibili: 17 e 18 pollici.",
+ "massa_catalogo_kg": 7.88,
+ "massa_catalogo_nota": "Negozio ufficiale della casa, senza coprimozzo, valvola e bulloni.",
+ "massa_catalogo_fonte": [
+  "negozio_casa"
+ ],
+ "codici": {
+  "oem": [
+   "A 177 401 01 00"
+  ],
+  "equivalenti": []
+ },
+ "materiale": {
+  "nome": "lega di alluminio",
+  "densita_kg_m3": 2680
+ },
+ "quote": {
+  "larghezza_canale": {
+   "valore": 165.1,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "negozio_casa",
+   "nota": "6,5 pollici tra i bordi."
+  },
+  "diametro_calettamento": {
+   "valore": 405.6,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "16 pollici nominali (catalogo). 405,6 e' la sede del tallone, valore a memoria delle norme."
+  },
+  "campanatura_et": {
+   "valore": 44.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "negozio_casa"
+  },
+  "numero_fori": {
+   "valore": 5,
+   "unita": "n",
+   "stato": "catalogo",
+   "fonte": "meinik"
+  },
+  "interasse_fori": {
+   "valore": 112.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "meinik"
+  },
+  "diametro_foro_centrale": {
+   "valore": 66.6,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "meinik"
+  },
+  "razze": {
+   "valore": 10,
+   "unita": "n",
+   "stato": "da_foto",
+   "fonte": "negozio_casa",
+   "nota": "Cinque coppie. Il disegno delle razze e' nostro, non copia quello della casa."
+  },
+  "raggio_valvola": {
+   "valore": 184.0,
+   "unita": "mm",
+   "stato": "da_foto",
+   "fonte": "negozio_casa",
+   "nota": "Dall'asse al cappuccio della valvola, che sta in linea con un bullone. Misura presa sulla foto ufficiale: qualche millimetro di errore."
+  },
+  "altezza_bordo": {
+   "valore": 17.5,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Valore usuale del bordo J."
+  },
+  "spessore_canale": {
+   "valore": 5.0,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Scelto perche' il peso torni."
+  },
+  "gioco_pinza": {
+   "valore": 181.6,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Raggio interno del pozzo del canale. La pinza arriva a 178: resta poca aria, come sulle auto vere."
+  },
+  "diametro_sede": {
+   "valore": 29.4,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Pozzetto del bullone: ci deve entrare la bussola da 17."
+  },
+  "raggio_sfera_sede": {
+   "valore": 14.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_bulloni_010",
+   "nota": "Eibach: sfera di raggio 14."
+  },
+  "diametro_foro_bullone": {
+   "valore": 15.3,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_coprimozzo": {
+   "valore": 75.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_mozzo_cerchio": {
+   "valore": 156.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_foro_valvola": {
+   "valore": 11.5,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Misura comune delle valvole."
+  }
+ },
+ "varianti": {
+  "nuovo": {
+   "etichetta": "Nuovo",
+   "modello": "res://modelli/cerchio_ant_nuovo.glb"
+  },
+  "ossidato": {
+   "etichetta": "Ossidato",
+   "modello": "res://modelli/cerchio_ant_ossidato.glb"
+  },
+  "storto": {
+   "etichetta": "Storto",
+   "modello": "res://modelli/cerchio_ant_storto.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Guarda il bordo, la sede del tallone, le sedi sferiche dei bulloni e la faccia che appoggia sul disco.",
+  "nuovo": {
+   "esito": 0,
+   "testo": "Bordo dritto, sedi dei bulloni pulite."
+  },
+  "ossidato": {
+   "esito": 1,
+   "testo": "Ossido bianco sotto la vernice e polvere dei freni. Se arriva alla sede del tallone perde aria piano. Spazzola la faccia d'appoggio prima di rimontarlo."
+  },
+  "storto": {
+   "esito": 2,
+   "testo": "Bordo interno piegato da una buca: da fuori, a ruota montata, non si vede. La ruota vibra e può perdere aria. Un cerchio in lega piegato si sostituisce."
+  }
+ },
+ "mostra": [
+  [
+   "Canale",
+   "larghezza_canale"
+  ],
+  [
+   "Campanatura ET",
+   "campanatura_et"
+  ],
+  [
+   "Interasse fori",
+   "interasse_fori"
+  ],
+  [
+   "Foro centrale",
+   "diametro_foro_centrale"
+  ]
+ ],
+ "serraggi": {
+  "bulloni": {
+   "valore": 130,
+   "unita": "Nm",
+   "stato": "catalogo",
+   "fonte": "manuale_uso",
+   "nota": "Manuale d'uso ufficiale in linea, Classe A 5 porte, edizione aprile 2024 (restyling): prima 80 Nm al massimo, poi 130 Nm, sempre in diagonale, ad auto abbassata."
+  }
+ },
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {
+  "negozio_casa": "https://store.mercedes-benz.no/5-twin-spoke-wheel-40.6-cm-16-inch/A17740101007X45",
+  "kunzmann": "https://www.kunzmann.de/shop/de/felgen-raeder/felgen/16-zoll-felgen-satz-a-klasse-177-5-doppel-speichen-rad-vanadiumsilber-original-mercedes-benz.htm",
+  "meinik": "https://meinikreifen.de/alufelgen/5219-original-mercedes-a-klasse-w177-16-zoll-alufelgen-a1774010100-65jx16-et44.html",
+  "autodoc_bulloni_010": "https://www.autodoc.co.uk/car-parts/wheel-bolt-and-wheel-nuts-10313/mercedes-benz/a-class/a-class-w177/142476-a-180-d-177-010",
+  "manuale_uso": "https://www.mercedes-benz.co.uk/passengercars/services/manuals.html/a-class-hatchback-2024-04-w177-mbux/wheel-change/lowering-the-vehicle-after-a-wheel-change"
+ }
+}

@@ -2,8 +2,9 @@
 
 Simulatore didattico di meccanica: una sola auto, la Classe A 180 d del 2025, da smontare, rimontare e diagnosticare.
 
-**In costruzione.** Per ora ci sono le basi e il freno anteriore completo.
+**In costruzione.** Per ora ci sono le basi, la ruota e il freno anteriore.
 
+![La ruota anteriore](docs/img/ruota_nuova.jpg)
 ![Il freno anteriore](docs/img/freno_nuovo.jpg)
 ![Con gli attrezzi](docs/img/lavora.jpg)
 

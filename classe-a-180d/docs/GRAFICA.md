@@ -6,5 +6,6 @@
 - **Superfici tagliate**: dare un materiale all'utensile prima di `sottrai`, cosi' i grezzi di fusione restano opachi (esempio: canali del disco).
 - **Vista con piu' pezzi**: metterla in `VISTE`, o resta con la luce semplice.
 - **Trasparenza**: `velo.gdshader`, dalle funzioni di `Montaggio`. Colori di spiegazione sempre con `LibreriaMateriali.strato`.
+- **Scritte sulla gomma**: `strumenti/fianco.py`, con gli stessi raggi di `superficie.gdshaderinc`. Un'altra misura di gomma: cambiarli tutti e due.
 - Le varianti che non cominciano come in `FRESCHE` contano come vecchie.
 - Pezzi mancanti: `python3 strumenti/grafica_mancante.py`. Texture e licenze: `game/materiali/FONTI.md`.

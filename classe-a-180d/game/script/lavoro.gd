@@ -667,7 +667,7 @@ func accesso(f: Dictionary) -> Array:
 	if chiave:
 		var g := a.giro_libero(punta, f.asse, -0.006, 0.0, lungo * 0.9, 0.009)
 		return [_senza_posto(a, punta, f, "La chiave non ha spazio per girare."), g[1], 60.0] if g[0] < 30.0 else ["", g[1], g[0]]
-	var alto := _altezza()
+	var alto := _altezza(f)
 	var raggio: float = Serraggio.attrezzo(presa.bussola).quote.bocca.valore / 2000.0 + 0.0005 if presa.bussola else 0.01
 	if not a.asse_libero(punta, f.asse, -0.001, alto + 0.02, raggio):
 		return [_senza_posto(a, punta, f, "Non entra dritto: qualcosa sta davanti alla vite. %s" % ("Togli la prolunga, o prova la chiave combinata." if presa.prolunghe else "Prova una bussola più piccola di attacco, o la chiave combinata.")), Vector3.ZERO, 360.0]
@@ -729,17 +729,19 @@ func _senza_posto(a: Accesso, punta: Vector3, f: Dictionary, testo: String) -> S
 
 
 ## Dalla punta della vite alla spalla della leva (m).
-func _altezza() -> float:
+func _altezza(f: Dictionary) -> float:
 	var h := 0.0
 	if presa.bussola:
-		h = Serraggio.lunghezza(presa.bussola) - _calzata()
+		h = Serraggio.lunghezza(presa.bussola) - _calzata(f)
 	for x in presa.prolunghe:
 		h += Serraggio.lunghezza(x)
 	return h / 1000.0
 
 
-func _calzata() -> float:
-	return Serraggio.attrezzo(presa.bussola).quote.profondita.valore
+## Quanto entra la testa nella bussola (mm): una bussola lunga non scende sotto il collare del bullone.
+func _calzata(f: Dictionary) -> float:
+	var testa: Dictionary = Parte.carica(f.id).dati.quote.get("altezza_esagono", {"valore": INF})
+	return minf(Serraggio.attrezzo(presa.bussola).quote.profondita.valore, testa.valore)
 
 
 ## Un tocco: l'attrezzo fa il lavoro intero su una vite.
@@ -800,7 +802,7 @@ var _ultima := {}
 func _avvisa_ordine(f: Dictionary) -> void:
 	_ordine_sbagliato = ""
 	var come: String = Serraggio.lavori().ordine.get(f.id, "")
-	if come == "" or f.vite.stato != Serraggio.ACCOSTATA or _solo_accosta() or f.fatta or f.vite.coppia > f.vite.nm * 0.5:
+	if come == "" or f.vite.stato != Serraggio.ACCOSTATA or _solo_accosta() or f.fatta or f.vite.coppia > f.vite.nm * (0.95 if Serraggio.lavori().primo_giro.has(f.id) else 0.5):
 		return
 	var simili := viti.filter(func(x: Dictionary) -> bool: return x.id == f.id and x.proprieta == f.proprieta)
 	if simili.size() < 4:
@@ -808,9 +810,11 @@ func _avvisa_ordine(f: Dictionary) -> void:
 	var mezzo := Vector3.ZERO
 	for x in simili:
 		mezzo += x.centro / simili.size()
+	# Nel primo dei due giri quelle gia' passate non contano piu'.
+	var manca := func(x: Dictionary) -> bool: return not x.fatta and (not Serraggio.attrezzo(presa.leva).has("dinamometrica") or x.vite.coppia < presa.nm * 0.95)
 	if come == "croce" and _ultima.get("vite", null) != null and _ultima.vite in simili:
 		var angolo: float = (_ultima.vite.centro - mezzo).angle_to(f.centro - mezzo)
-		if angolo < deg_to_rad(100.0) and simili.any(func(x: Dictionary) -> bool: return x != f and not x.fatta and (_ultima.vite.centro - mezzo).angle_to(x.centro - mezzo) > angolo + 0.3):
+		if angolo < deg_to_rad(100.0) and simili.any(func(x: Dictionary) -> bool: return x != f and manca.call(x) and (_ultima.vite.centro - mezzo).angle_to(x.centro - mezzo) > angolo + 0.3):
 			_ordine_sbagliato = "\nMa andava stretta quella OPPOSTA: in croce il pezzo appoggia piano, in tondo si storce."
 			errori += 1
 	elif come == "centro":
@@ -895,7 +899,7 @@ func _monta_attrezzo(f: Dictionary, direzione: Vector3) -> void:
 		_pezzo(presa.leva, 0.0)
 	elif l.famiglia == "leve":
 		if presa.bussola:
-			inizio = f.punta - minf(_calzata() / 1000.0, f.punta - 0.0005)
+			inizio = f.punta - minf(_calzata(f) / 1000.0, f.punta - 0.0005)
 			_pezzo(presa.bussola, 0.0)
 			y += Serraggio.lunghezza(presa.bussola) / 1000.0
 		for x in presa.prolunghe:

@@ -88,7 +88,9 @@ Come saperlo in un minuto: cercare U54 o U55 nella lista degli equipaggiamenti (
 
 ## Ruote
 
-Gomme 205/60 R16 di serie (adac), cerchio 6,5J x 16 (autodata, versione sorella). Altre misure possibili: 17 e 18 pollici. Sensori di pressione nelle ruote (adac).
+Gomme 205/60 R16 di serie (adac), cerchio in lega 6,5J x 16 ET 44, codice A 177 401 01 00 (negozio_casa, kunzmann). Altre misure possibili: 17 e 18 pollici. Bulloni M14x1,5 a sfera, 130 Nm in due giri (manuale_uso). Sensori di pressione nelle ruote (adac); il manuale d'uso parla anche di auto senza.
+
+Pressione delle gomme: non raccolta. Vale l'etichetta sull'auto.
 
 ## Liquidi e gas
 

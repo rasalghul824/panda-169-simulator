@@ -62,7 +62,7 @@ uniform bool guscio = false;             // lamiera sottile: il campo tiene il v
 group_uniforms pneumatico;
 uniform bool fianco = false;
 uniform sampler2D t_fianco : filter_linear_mipmap_anisotropic, repeat_enable;
-uniform float mezzeria_mm = -35.0;
+uniform float mezzeria_mm = -44.0;
 
 #ifdef CARROZZERIA
 group_uniforms carrozzeria;              // qui +X del pezzo e' il basso dell'auto
@@ -289,10 +289,10 @@ void fragment() {
 	if (fianco) {
 		bool fuori = pos.y > mezzeria_mm;
 		float verso = fuori ? 1.0 : -1.0;
-		vec2 uv = vec2(ang * verso, (290.0 - r) / 125.0);
+		vec2 uv = vec2(ang * verso, (326.0 - r) / 125.0);
 		vec2 ux = vec2(ax * verso, -dot(dx, radiale) / 125.0), uy = vec2(ay * verso, -dot(dy, radiale) / 125.0);
 		vec3 a = textureGrad(t_fianco, uv, ux, uy).rgb;
-		float dentro = smoothstep(168.0, 172.0, r) * smoothstep(284.0, 279.0, r);
+		float dentro = smoothstep(204.0, 208.0, r) * smoothstep(320.0, 315.0, r);
 		vec2 d = (a.xy * 2.0 - 1.0) * dentro;
 		pend += giro * d.x * verso + radiale * d.y;
 		schiarita = a.b * dentro;

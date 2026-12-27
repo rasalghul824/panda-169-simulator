@@ -1,0 +1,110 @@
+{
+ "id": "valvola_ruota",
+ "nome": "Valvola con sensore di pressione",
+ "gruppo": "ruote",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 4,
+ "nota": "LE FONTI NON CONCORDANO sul codice: rdks-shop dà A0009054104 / A0009057205 per la Classe A dal 2018, altri venditori A0009052102. Il manuale d'uso parla di due sistemi: con i sensori nelle ruote, oppure senza (solo avviso di perdita). La scheda ADAC dà i sensori: controllare sull'auto.",
+ "codici": {
+  "oem": [
+   "A 000 905 41 04",
+   "A 000 905 72 05"
+  ],
+  "equivalenti": []
+ },
+ "materiale": {
+  "nome": "alluminio, plastica",
+  "densita_kg_m3": {
+   "alluminio": 2700,
+   "plastica": 1500,
+   "gomma": 1200,
+   "tappo": 1100
+  }
+ },
+ "quote": {
+  "diametro_stelo": {
+   "valore": 8.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "sporgenza": {
+   "valore": 33.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "chiave_dado": {
+   "valore": 12.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "lunghezza_sensore": {
+   "valore": 46.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "larghezza_sensore": {
+   "valore": 24.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "altezza_sensore": {
+   "valore": 13.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "frequenza": {
+   "valore": 433,
+   "unita": "MHz",
+   "stato": "da_confermare",
+   "nota": "Letto nell'estratto di più venditori."
+  }
+ },
+ "varianti": {
+  "nuova": {
+   "etichetta": "Nuova",
+   "modello": "res://modelli/valvola_ruota_nuova.glb"
+  },
+  "corrosa": {
+   "etichetta": "Corrosa",
+   "modello": "res://modelli/valvola_ruota_corrosa.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Prova con acqua e sapone",
+  "invito": "Bagna la valvola e il bordo del cerchio: le bolle dicono dove perde.",
+  "nuova": {
+   "esito": 0,
+   "testo": "Nessuna bolla. Il cappuccio va sempre rimesso: tiene fuori acqua e sale."
+  },
+  "corrosa": {
+   "esito": 2,
+   "testo": "Bolle dalla base: alluminio corroso dal sale. Si cambia, sgonfiando prima la gomma del tutto."
+  }
+ },
+ "mostra": [
+  [
+   "Sporgenza",
+   "sporgenza"
+  ],
+  [
+   "Frequenza",
+   "frequenza"
+  ]
+ ],
+ "serraggi": {
+  "dado": {
+   "valore": 8,
+   "unita": "Nm",
+   "stato": "da_confermare",
+   "nota": "Valvole aftermarket per la W177: 8 Nm (Kaguma e altri), qualcuna 6. Letto solo nell'estratto. Dado e valvola si toccano solo con la gomma smontata."
+  }
+ },
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {
+  "rdks_shop": "https://www.rdks-shop.de/reifendrucksensor/mercedes-rdks-tpms-sensor/",
+  "kaguma": "https://www.kaguma.de/de/Mercedes-RDKS/l-MERCEDES-RDKS"
+ }
+}

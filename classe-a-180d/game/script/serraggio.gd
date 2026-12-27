@@ -204,10 +204,16 @@ static func avvita(v: Dictionary, p: Dictionary, solo_accosta := false) -> Dicti
 				return esito.call(false, "Con lo snodo la dinamometrica sbaglia: usa una prolunga dritta.", 0, true)
 		if v.coppia > p.nm * 1.05:
 			return esito.call(true, "Clic subito, senza girare: era già più stretta di così. Va allentata e rifatta.", 5, true)
+		var primo: float = lavori().primo_giro.get(v.id, 0.0)
+		var subito: bool = primo > 0.0 and v.coppia < primo * 0.9 and p.nm > primo * 1.05
 		v.coppia = p.nm
 		if v.coppia > v.nm * SPEZZA:
 			v.spezzata = true
 			return esito.call(true, "SPEZZATA a %s Nm. Rileggi la coppia prima di regolare." % Lavoro.num(p.nm), 30, true)
+		if primo > 0.0 and absf(p.nm - primo) < 1.0:
+			return esito.call(true, "CLIC a %s Nm. È il primo giro: fallo su tutti, in diagonale. Poi il secondo a %s." % [Lavoro.num(p.nm), Lavoro.num(v.nm)], 20)
+		if subito and giusta(v, true):
+			return esito.call(true, "CLIC a %s Nm. La coppia è giusta, ma il manuale vuole due giri: prima %s, poi %s. Così il cerchio appoggia piano." % [Lavoro.num(p.nm), Lavoro.num(primo), Lavoro.num(v.nm)], 20)
 		return esito.call(true, "CLIC a %s Nm.%s" % [Lavoro.num(p.nm), "" if giusta(v, true) else " Ma la coppia non è quella giusta."] + (" Adesso i gradi: snodato, e goniometro nell'altra mano." if angoli else ""), 20)
 	if l.famiglia == "chiavi" and v.senza_dinamo and v.coppia < v.nm * 0.5:
 		v.coppia = v.nm

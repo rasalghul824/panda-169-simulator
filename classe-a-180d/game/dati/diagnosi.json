@@ -2,7 +2,7 @@
  "nota": "Diagnosi su tutta l'auto. Una prova ha `sano`; un guasto dice in `esiti` che cosa si legge di diverso. Conti in game/script/paziente.gd.",
  "attendibilita": {
   "catalogo": "Spessori del disco: Brembo. Spessore delle pastiglie nuove: cataloghi.",
-  "stimato": "Minuti delle prove, valori letti, sintomi. Minimo dell'attrito: da confermare."
+  "stimato": "Minuti delle prove, valori letti, sintomi. Minimo dell'attrito: da confermare. Limite di 1,6 mm del battistrada: da confermare."
  },
  "prove": [
   {
@@ -49,6 +49,42 @@
    "come": "Cofano aperto, auto in piano. Non rabboccare: prima capisci perché è sceso.",
    "buono": "Tra MIN e MAX",
    "sano": "Poco sotto il MAX"
+  },
+  {
+   "id": "battistrada",
+   "area": "Ruote",
+   "nome": "Battistrada delle gomme davanti",
+   "minuti": 5,
+   "come": "Profondimetro in tre punti: bordo esterno, centro, bordo interno. Ripeti in altri due punti del giro.",
+   "buono": "Uguale nei tre punti e sopra 1,6 mm, limite di legge (da confermare)",
+   "sano": "6 mm, uguale nei tre punti"
+  },
+  {
+   "id": "pressione_gomme",
+   "area": "Ruote",
+   "nome": "Pressione delle gomme",
+   "minuti": 5,
+   "come": "Gomme fredde, manometro. Il valore giusto è sull'etichetta dell'auto, non sul fianco della gomma.",
+   "buono": "Come dice l'etichetta, uguale a destra e a sinistra",
+   "sano": "Tutte come sull'etichetta"
+  },
+  {
+   "id": "bolle_ruota",
+   "area": "Ruote",
+   "nome": "Acqua e sapone sulla ruota",
+   "minuti": 10,
+   "come": "Bagna valvola, bordo del cerchio davanti e dietro, battistrada. Aspetta: una perdita piccola fa bolle lente.",
+   "buono": "Nessuna bolla",
+   "sano": "Nessuna bolla"
+  },
+  {
+   "id": "giro_ruota",
+   "area": "Ruote",
+   "nome": "Fai girare la ruota alzata",
+   "minuti": 10,
+   "come": "Auto sui cavalletti. Tieni fermo un cacciavite vicino al bordo del cerchio, dentro e fuori, e gira la ruota a mano.",
+   "buono": "Il bordo resta sempre alla stessa distanza",
+   "sano": "Gira dritta"
   }
  ],
  "sospetti": {
@@ -66,6 +102,21 @@
    "area": "Freni",
    "pezzo": "perno_guida_ant",
    "variante": "grippato"
+  },
+  "pneumatico_ant": {
+   "area": "Ruote",
+   "pezzo": "pneumatico_ant",
+   "variante": "bordi"
+  },
+  "cerchio_ant": {
+   "area": "Ruote",
+   "pezzo": "cerchio_ant",
+   "variante": "storto"
+  },
+  "valvola_ruota": {
+   "area": "Ruote",
+   "pezzo": "valvola_ruota",
+   "variante": "corrosa"
   }
  },
  "guasti": [
@@ -116,6 +167,53 @@
    },
    "sintomo": "Dopo un viaggio una ruota davanti è molto più calda dell'altra, e il cerchio è sempre nero di polvere.",
    "spiegazione": "Il perno arrugginito non lascia scorrere la pinza: spinge solo il pistoncino e lavora la pastiglia interna. Mettere pastiglie nuove non basta, si consumano storte di nuovo. Perni e cuffie nuovi, sedi pulite, grasso per freni."
+  },
+  {
+   "id": "gomma_bordi",
+   "colpevole": "pneumatico_ant",
+   "chiave": [
+    "battistrada"
+   ],
+   "esclude": [
+    "bolle_ruota"
+   ],
+   "esiti": {
+    "battistrada": "Centro 6 mm, i due bordi 1,8",
+    "pressione_gomme": "Quella davanti è sotto l'etichetta"
+   },
+   "sintomo": "Sul bagnato davanti scivola, e in curva la gomma fischia. L'ultima volta che ho gonfiato non me la ricordo.",
+   "spiegazione": "Tutti e due i bordi consumati e il centro buono: ha girato a lungo sgonfia. Non perde: nessuno la controllava. Le gomme si cambiano a coppie sullo stesso asse. Nel gioco se ne monta una, già sul suo cerchio: in officina serve la macchina smontagomme."
+  },
+  {
+   "id": "cerchio_storto",
+   "colpevole": "cerchio_ant",
+   "chiave": [
+    "giro_ruota"
+   ],
+   "esclude": [
+    "battistrada"
+   ],
+   "esiti": {
+    "giro_ruota": "Il bordo interno si avvicina e si allontana di parecchi millimetri: è piegato"
+   },
+   "sintomo": "Ho preso una buca forte. Da allora sopra i 90 all'ora trema il volante.",
+   "spiegazione": "Il bordo interno del cerchio è piegato: da fuori non si vede. La ruota non gira dritta e non si può equilibrare. Un cerchio in lega piegato si sostituisce, poi si equilibra la ruota."
+  },
+  {
+   "id": "valvola_perde",
+   "colpevole": "valvola_ruota",
+   "chiave": [
+    "bolle_ruota"
+   ],
+   "esclude": [
+    "giro_ruota"
+   ],
+   "esiti": {
+    "bolle_ruota": "Bolle lente dalla base della valvola",
+    "pressione_gomme": "Una davanti è molto sotto l'etichetta"
+   },
+   "sintomo": "Ogni due settimane si accende la spia della pressione, sempre la stessa ruota. La gonfio e poi torna.",
+   "spiegazione": "La valvola di alluminio è corrosa dal sale e perde alla base. Gonfiare non basta. Si cambia la valvola col suo sensore, a gomma sgonfia e smontata, e poi si riavvia il controllo della pressione."
   }
  ]
 }

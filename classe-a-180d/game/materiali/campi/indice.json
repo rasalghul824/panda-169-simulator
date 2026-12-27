@@ -2717,12 +2717,12 @@
  "montante_ant_nuovo": {
   "file": "montante_ant_nuovo",
   "min_mm": [
-   -195.0619,
+   -159.062,
    -119.0618,
    -95.4678
   ],
   "lati_mm": [
-   324.21,
+   288.9,
    134.82,
    250.38
   ],
@@ -2732,12 +2732,12 @@
  "montante_ant_usato": {
   "file": "montante_ant_nuovo",
   "min_mm": [
-   -195.0619,
+   -159.062,
    -119.0618,
    -95.4678
   ],
   "lati_mm": [
-   324.21,
+   288.9,
    134.82,
    250.38
   ],
@@ -2747,17 +2747,17 @@
  "cavalletto_freno_nuova": {
   "file": "cavalletto_freno_nuova",
   "min_mm": [
-   -288.004,
-   -411.004,
-   -358.6037
+   -287.41,
+   -400.41,
+   -358.0097
   ],
   "lati_mm": [
-   650.1,
-   508.26,
-   661.92
+   646.8,
+   496.65,
+   646.8
   ],
-  "passo_mm": 11.82,
-  "raggio_mm": 11.82
+  "passo_mm": 11.55,
+  "raggio_mm": 11.55
  },
  "vite_pinza_ant_nuova": {
   "file": "vite_pinza_ant_nuova",
@@ -2893,5 +2893,170 @@
   ],
   "passo_mm": 2.77,
   "raggio_mm": 2.77
+ },
+ "cerchio_ant_nuovo": {
+  "file": "cerchio_ant_nuovo",
+  "min_mm": [
+   -224.7,
+   -139.55,
+   -224.7
+  ],
+  "lati_mm": [
+   450.0,
+   194.0,
+   460.0
+  ],
+  "passo_mm": 2.0,
+  "raggio_mm": 1.8
+ },
+ "cerchio_ant_ossidato": {
+  "file": "cerchio_ant_nuovo",
+  "min_mm": [
+   -224.7,
+   -139.55,
+   -224.7
+  ],
+  "lati_mm": [
+   450.0,
+   194.0,
+   460.0
+  ],
+  "passo_mm": 2.0,
+  "raggio_mm": 1.8
+ },
+ "cerchio_ant_storto": {
+  "file": "cerchio_ant_storto",
+  "min_mm": [
+   -224.7,
+   -139.55,
+   -224.7
+  ],
+  "lati_mm": [
+   450.0,
+   194.0,
+   460.0
+  ],
+  "passo_mm": 2.0,
+  "raggio_mm": 1.8
+ },
+ "pneumatico_ant_bordi": {
+  "file": "pneumatico_ant_bordi",
+  "min_mm": [
+   -330.3599,
+   -156.66,
+   -330.3494
+  ],
+  "lati_mm": [
+   660.8,
+   226.8,
+   680.4
+  ],
+  "passo_mm": 2.8,
+  "raggio_mm": 2.4
+ },
+ "pneumatico_ant_centro": {
+  "file": "pneumatico_ant_centro",
+  "min_mm": [
+   -328.9014,
+   -156.66,
+   -328.8909
+  ],
+  "lati_mm": [
+   658.0,
+   226.8,
+   680.4
+  ],
+  "passo_mm": 2.8,
+  "raggio_mm": 2.4
+ },
+ "pneumatico_ant_consumato": {
+  "file": "pneumatico_ant_consumato",
+  "min_mm": [
+   -326.76,
+   -156.66,
+   -326.7496
+  ],
+  "lati_mm": [
+   655.2,
+   226.8,
+   655.2
+  ],
+  "passo_mm": 2.8,
+  "raggio_mm": 2.4
+ },
+ "pneumatico_ant_nuovo": {
+  "file": "pneumatico_ant_nuovo",
+  "min_mm": [
+   -332.3599,
+   -156.66,
+   -332.3493
+  ],
+  "lati_mm": [
+   666.4,
+   226.8,
+   680.4
+  ],
+  "passo_mm": 2.8,
+  "raggio_mm": 2.4
+ },
+ "bullone_ruota_arrugginito": {
+  "file": "bullone_ruota_arrugginito",
+  "min_mm": [
+   -13.18,
+   -27.88,
+   -13.18
+  ],
+  "lati_mm": [
+   26.4,
+   50.8,
+   28.8
+  ],
+  "passo_mm": 0.4,
+  "raggio_mm": 0.4
+ },
+ "bullone_ruota_nuovo": {
+  "file": "bullone_ruota_arrugginito",
+  "min_mm": [
+   -13.18,
+   -27.88,
+   -13.18
+  ],
+  "lati_mm": [
+   26.4,
+   50.8,
+   28.8
+  ],
+  "passo_mm": 0.4,
+  "raggio_mm": 0.4
+ },
+ "valvola_ruota_corrosa": {
+  "file": "valvola_ruota_corrosa",
+  "min_mm": [
+   -19.6013,
+   -37.8208,
+   -24.716
+  ],
+  "lati_mm": [
+   29.64,
+   74.88,
+   50.7
+  ],
+  "passo_mm": 0.78,
+  "raggio_mm": 0.78
+ },
+ "valvola_ruota_nuova": {
+  "file": "valvola_ruota_corrosa",
+  "min_mm": [
+   -19.6013,
+   -37.8208,
+   -24.716
+  ],
+  "lati_mm": [
+   29.64,
+   74.88,
+   50.7
+  ],
+  "passo_mm": 0.78,
+  "raggio_mm": 0.78
  }
 }

@@ -1,11 +1,14 @@
 class_name FrenoAnteriore
 extends Montaggio
-## Freno anteriore, ruota gia' tolta: pinza flottante con un pistoncino, supporto, pastiglie, disco, mozzo.
+## Ruota e freno anteriore: cerchio, gomma, valvola e bulloni, poi pinza flottante con un pistoncino, supporto, pastiglie, disco, mozzo.
 ## Origine: asse ruota, piano di mezzo della gomma. Posti e strade di uscita in dati/freno_ant.json, gli stessi delle prove in tests/.
 ## La pinza segue la pastiglia esterna, il pistoncino quella interna: coi pezzi consumati si spostano da soli.
 
 const PASSI := [
-	["Svita la pinza", "viti_pinza_tolte", 1.0, "Ruota già tolta, auto sui cavalletti. Due viti dal lato interno: tieni fermo il perno con la chiave da 15."],
+	["Allenta a terra", "alzata", 1.0, "Auto a terra, freno di stazionamento tirato. Mezzo giro per bullone, in diagonale. Poi si alza. Mai sotto l'auto col solo cric: servono i cavalletti."],
+	["Togli i bulloni", "bulloni_ruota_tolti", 1.0, "Cinque da 17. Lasciane per ultimo uno in alto: tiene la ruota mentre togli gli altri."],
+	["Togli la ruota", "ruota_tolta", 1.0, "Circa 17 chili: due mani, schiena dritta. Se è incollata, colpi di mazzuolo sulla gomma, mai sul cerchio."],
+	["Svita la pinza", "viti_pinza_tolte", 1.0, "Due viti dal lato interno: tieni fermo il perno con la chiave da 15."],
 	["Togli la pinza", "pinza_tolta", 1.0, "Sfilala in avanti e appendila al gancio: non deve mai pendere dal tubo. Da ora non premere il pedale."],
 	["Pistoncino indietro", "pistoncino_dentro", 1.0, "Sporge di %s mm. Rientra piano con l'arretratore. Il liquido torna su nella vaschetta: guarda che non trabocchi."],
 	["Togli le pastiglie", "pastiglie_tolte", 1.0, "Restano nel supporto. L'interna esce verso l'auto, l'esterna verso di te. Segna dove stava ognuna."],
@@ -23,8 +26,14 @@ const PASSI := [
 	["Rimetti la pinza", "pinza_tolta", 0.0, "Staccala dal gancio e infilala sulle pastiglie. Il tubo non deve essere girato."],
 	["Avvita la pinza", "viti_pinza_tolte", 0.0, "Viti nuove. Tieni fermo il perno, o la cuffia si attorciglia."],
 	["Premi il pedale", "pistoncino_dentro", 0.0, "Più volte, finché diventa duro: il pistoncino torna contro la pastiglia. Se lo dimentichi, alla prima frenata il pedale va a fondo."],
+	["Rimetti la ruota", "ruota_tolta", 0.0, "Facce di disco e cerchio pulite e asciutte. Il foro centrale la porta, i bulloni la centrano."],
+	["Accosta i bulloni", "bulloni_ruota_tolti", 0.0, "Tutti a mano, SENZA olio né grasso. Poi accostali in diagonale: la coppia si dà a terra."],
+	["Stringi a terra", "alzata", 0.0, "Abbassa l'auto. In diagonale, due giri: prima 80 Nm, poi 130. Alla fine controlla la pressione e riavvia il controllo gomme dal menu."],
 ]
 const SGUARDI := {
+	"alzata": [Vector3(0.04, 0.02, 0.0), 1.55, Vector2(0.6, 0.12)],
+	"bulloni_ruota_tolti": [Vector3(0.0, 0.05, 0.0), 0.72, Vector2(0.4, 0.15)],
+	"ruota_tolta": [Vector3(0.0, 0.12, -0.02), 1.75, Vector2(0.85, 0.18)],
 	"viti_pinza_tolte": [Vector3(0.0, -0.05, -0.14), 0.62, Vector2(2.55, 0.25)],
 	"pinza_tolta": [Vector3(-0.05, -0.02, -0.17), 1.0, Vector2(0.75, 0.25)],
 	"pistoncino_dentro 1": [Vector3(-0.09, -0.04, -0.30), 0.55, Vector2(0.95, 0.1)],
@@ -36,13 +45,31 @@ const SGUARDI := {
 	"vite_disco_tolta": [Vector3(0.0, 0.03, 0.0), 0.6, Vector2(0.35, 0.2)],
 	"disco_tolto": [Vector3(-0.02, 0.05, -0.04), 1.05, Vector2(0.6, 0.22)],
 }
+const BULLONI := 5
+const ALZATA := 60.0  ## mm: di quanto sale il cavalletto, cioe' di quanto scende il pavimento.
 const DOVE := "res://dati/freno_ant.json"
 
 static var _posti := {}
 
-var centro := Vector3(-0.04, -0.03, -0.08)
+var centro := Vector3(-0.02, -0.02, -0.03)
 var sporgenza := 0.0    ## Quanto esce il pistoncino, mm.
 var scorre := 0.0       ## Quanto e' scivolata la pinza verso l'auto, mm.
+## 0 = la ruota poggia a terra, 1 = alzata. Si muove il pavimento, col basamento del cavalletto: il resto sta fermo davanti alla camera.
+var alzata := 0.0:
+	set(v):
+		alzata = v
+		_sposta("cavalletto base", Vector3(ALZATA * v / 1000.0, 0, 0))
+var bulloni_ruota_tolti := 0.0:
+	set(v):
+		bulloni_ruota_tolti = v
+		for i in BULLONI:
+			_svita("bullone ruota %d" % i, 70.0 * v, 13.0, 1.5)
+			_nascondi("bullone ruota %d" % i, v)
+var ruota_tolta := 0.0:
+	set(v):
+		ruota_tolta = v
+		_via("ruota", v)
+		_nascondi("ruota", v)
 var viti_pinza_tolte := 0.0:
 	set(v):
 		viti_pinza_tolte = v
@@ -127,7 +154,8 @@ func monta(usato: bool, sinistra := false) -> void:
 	sporgenza = interna - bocca
 	var fermo := Basis()
 	var girata := Basis(Vector3.RIGHT, PI)  ## Viti con la testa verso l'auto.
-	_aggiungi("cavalletto", "cavalletto_freno", usato, Transform3D(fermo, qui(0, 0, 0)))
+	_parti("cavalletto", "cavalletto_freno", "nuova", self, Transform3D(fermo, qui(0, 0, 0)))
+	_ruota(usato)
 	_aggiungi("montante", "montante_ant", usato, Transform3D(fermo, qui(0, 0, 0)))
 	_aggiungi("mozzo", "mozzo_ant", usato, Transform3D(fermo, qui(0, 0, p.mozzo)))
 	_aggiungi("disco", "disco_freno_ant", usato, Transform3D(fermo, qui(0, 0, 0)))
@@ -157,6 +185,20 @@ func monta(usato: bool, sinistra := false) -> void:
 		_aggiungi("vite supporto " + ("alta" if alto else "bassa"), "vite_supporto_ant", usato, Transform3D(girata, qui(s * p.viti_supporto[0], p.viti_supporto[1], p.vite_supporto_z)))
 
 
+## Cerchio, gomma e valvola escono insieme; i bulloni prima, da soli.
+func _ruota(usato: bool) -> void:
+	var p := posti()
+	var c := Parte.carica("cerchio_ant")
+	var r := c.quota("interasse_fori") / 2.0
+	_metti("ruota", Node3D.new(), Transform3D(Basis(), qui(0, 0, p.ruota)))
+	_aggiungi("cerchio", "cerchio_ant", usato, Transform3D(), pezzi["ruota"])
+	_aggiungi("gomma", "pneumatico_ant", usato, Transform3D(Basis.from_scale(Vector3(1, 1, mano)), Vector3.ZERO), pezzi["ruota"])  # a sinistra le scritte non si specchiano
+	_aggiungi("valvola", "valvola_ruota", usato, Transform3D(Basis(Vector3.BACK, deg_to_rad(p.valvola[2])), Vector3(p.valvola[0], p.valvola[1], 0)), pezzi["ruota"])
+	for i in BULLONI:
+		var a := TAU * i / BULLONI
+		_aggiungi("bullone ruota %d" % i, "bullone_ruota", usato, Transform3D(Basis(), qui(r * cos(a), r * sin(a), p.ruota + p.sede_bullone)))
+
+
 func _via(nome: String, v: float, in_piu := Vector3.ZERO, strada := "") -> void:
 	_sposta(nome, (_lungo(strada if strada else nome, v) + in_piu) / 1000.0)
 
@@ -182,4 +224,9 @@ func valori(proprieta: String) -> String:
 
 ## Il cavalletto poggia a terra: -X e' l'alto.
 func suolo() -> float:
-	return Parte.carica("cavalletto_freno").quota("altezza_asse") / 1000.0
+	return (Parte.carica("cavalletto_freno").quota("altezza_asse") + ALZATA * alzata) / 1000.0
+
+
+## Ombra sotto la gomma: c'e' solo quando poggia.
+func impronta() -> Array:
+	return [Vector3(suolo(), 0, 0), 1.0 - alzata] if ruota_tolta == 0.0 else []

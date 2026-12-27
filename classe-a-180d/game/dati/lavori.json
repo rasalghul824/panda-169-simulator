@@ -25,15 +25,16 @@
  "nota_servono": "Passi che vengono prima, detti a mano. Senza questa voce li trova Smontaggi.",
  "servono": {
   "freno_anteriore": {
-   "pastiglie_tolte": ["viti_pinza_tolte", "pinza_tolta", "pistoncino_dentro"],
-   "disco_tolto": ["viti_pinza_tolte", "pinza_tolta", "pistoncino_dentro", "pastiglie_tolte", "viti_supporto_tolte", "supporto_tolto", "vite_disco_tolta"]
+   "pastiglie_tolte": ["alzata", "bulloni_ruota_tolti", "ruota_tolta", "viti_pinza_tolte", "pinza_tolta", "pistoncino_dentro"],
+   "disco_tolto": ["alzata", "bulloni_ruota_tolti", "ruota_tolta", "viti_pinza_tolte", "pinza_tolta", "pistoncino_dentro", "pastiglie_tolte", "viti_supporto_tolte", "supporto_tolto", "vite_disco_tolta"]
   }
  },
  "nota_allenta": "Passo -> proprieta' di cui si allentano solo le viti, senza toglierle.",
- "allenta": {},
+ "allenta": {"freno_anteriore": {"alzata": ["bulloni_ruota_tolti"]}},
  "nota_accosta": "Vista -> proprieta' le cui viti si accostano e basta: la coppia si da' dopo.",
- "accosta": {},
- "riprendi": {},
+ "accosta": {"freno_anteriore": ["bulloni_ruota_tolti"]},
+ "nota_riprendi": "Passo -> proprieta' di cui si danno adesso le coppie rimaste in sospeso.",
+ "riprendi": {"freno_anteriore": {"alzata": ["bulloni_ruota_tolti"]}},
  "escludi": {},
  "nota_contrasto": "Vite -> che cosa tiene fermo l'altro capo: [\"esagono\" o \"brugola\", mm].",
  "contrasto": {
@@ -45,7 +46,9 @@
  "candele": [],
  "sonde": [],
  "raccordi": [],
- "ordine": {},
+ "ordine": {"bullone_ruota": "croce"},
+ "nota_primo_giro": "Vite -> Nm del primo giro, quando la casa vuole la coppia in due volte. Bulloni ruota: manuale d'uso ufficiale (docs/FONTI.md, manuale_uso).",
+ "primo_giro": {"bullone_ruota": 80},
  "angoli": {},
  "no_avvitatore": [],
  "da_buttare": [
