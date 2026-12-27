@@ -9,8 +9,9 @@ Nella **Diagnosi**, anche su quella dei clienti: Scanner, Multimetro, Oscillosco
 ## Che cosa fanno
 
 - **Scanner**: scansione di cinque centraline, errori con quadro del momento e "da dove cominciare", 13 valori, grafici, nove comandi (anche "spegni un iniettore alla volta" per trovare il cilindro morto), monitor antinquinamento.
-- **Multimetro**: V, V alternati, Hz, ohm, continuita', 10 A in serie. Sullo schema (20 tavole, coi comandi dell'auto) o sulla spina di un sensore. Sbagliando insegna: niente ohm con la tensione, fusibile interno che salta sopra 10 A, mai l'ohmmetro sugli airbag.
+- **Multimetro**: V, V alternati, Hz, ohm, continuita', 10 A in serie. Sullo schema (21 tavole, coi comandi dell'auto) o sulla spina di un sensore. Sbagliando insegna: niente ohm con la tensione, fusibile interno che salta sopra 10 A, mai l'ohmmetro sugli airbag.
 - **Oscilloscopio**: due canali, 28 punti, volt, tempo, posizione, aggancio, cursori, fermo immagine. **BUONA** sovrappone in grigio la stessa misura su un'auto sana.
+- **Gas clima**: la stazione di ricarica, coi manometri veri e una logica che lascia sbagliare. Vedi `docs/parti/clima.md`.
 - **FOTO** e **Segna** scrivono sul Quaderno. Ogni misura nuova costa minuti, rifarla no.
 
 ## Come e' fatto

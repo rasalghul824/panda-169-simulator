@@ -1,0 +1,25 @@
+{
+ "id": "seeger_clima",
+ "nome": "Anello elastico della puleggia",
+ "gruppo": "clima",
+ "veicolo": "Fiat Panda (169) 1.2 8v, versione col climatizzatore manuale",
+ "quantita_per_auto": 1,
+ "codici": {"oem": [], "equivalenti": []},
+ "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+ "quote": {
+  "diametro": {"valore": 42.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "spessore": {"valore": 1.6, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+ },
+ "varianti": {
+  "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/seeger_clima_nuovo.glb"}
+ },
+ "ispezione": {
+  "invito": "Guardalo da vicino.",
+  "azione": "Ispeziona",
+  "nuovo": {"esito": 0, "testo": "Il lato smussato va in fuori. Pinza da anelli esterni e occhiali: scappa"}
+ },
+ "mostra": [["Diametro", "diametro"]],
+ "serraggi": {},
+ "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+ "fonti": {}
+}

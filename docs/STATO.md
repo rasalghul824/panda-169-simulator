@@ -1,6 +1,10 @@
 # Stato del progetto
 
-Aggiornato: 26 dicembre 2026
+Aggiornato: 27 dicembre 2026
+
+## Climatizzatore
+
+Fatto il 27 dicembre: 41 pezzi, vista "Clima", stazione di ricarica usabile (Diagnosi, scheda "Gas clima"), 21 guasti e 16 prove, tavola dello schema, 14 lezioni. Guida: `docs/parti/clima.md`. Prove: `solo_clima.gd`, `tests/test_clima.py`, `tests/test_clima_gas.py`. E' la versione col clima: il resto del gioco resta quella senza. La convergenza non si fa: l'utente non la vuole.
 
 ## Impara: le procedure passo per passo
 
@@ -10,7 +14,7 @@ Corretto il 26 dicembre: l'albero dello sterzo attraversava il servofreno. Il gi
 
 ## Impara: come funziona, e diagnosi meccanica
 
-Fatto il 26 dicembre: 14 temi di teoria con disegni che si muovono (`solo_teoria.gd`) e 12 lezioni di diagnosi meccanica (`solo_elettrica.gd`). Guida: `docs/IMPARA.md`. Mancano ancora: clima e convergenza.
+Fatto il 26 dicembre: 14 temi di teoria con disegni che si muovono (`solo_teoria.gd`) e 12 lezioni di diagnosi meccanica (`solo_elettrica.gd`). Guida: `docs/IMPARA.md`.
 
 ## Casi difficili ed esame finale
 

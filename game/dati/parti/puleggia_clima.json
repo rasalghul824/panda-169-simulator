@@ -1,0 +1,32 @@
+{
+ "id": "puleggia_clima",
+ "nome": "Puleggia del compressore",
+ "gruppo": "clima",
+ "veicolo": "Fiat Panda (169) 1.2 8v, versione col climatizzatore manuale",
+ "quantita_per_auto": 1,
+ "codici": {"oem": [], "equivalenti": []},
+ "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+ "quote": {
+  "diametro": {"valore": 100.0, "unita": "mm", "stato": "catalogo", "fonte": "compressore"},
+  "gole": {"valore": 5, "unita": "n", "stato": "catalogo", "fonte": "compressore"},
+  "larghezza": {"valore": 24.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "diametro_cuscinetto": {"valore": 35.0, "unita": "mm", "stato": "stimato", "nota": "Foro del cuscinetto. Da misurare."},
+  "traferro": {"valore": 0.5, "unita": "mm", "stato": "stimato", "nota": "Distanza tra puleggia e piattello a corrente staccata. Di solito 0,35-0,65 mm: valore usuale per questi compressori, da confermare."}
+ },
+ "varianti": {
+  "nuova": {"etichetta": "Buona", "modello": "res://modelli/puleggia_clima_nuova.glb"},
+  "rumorosa": {"etichetta": "Cuscinetto finito", "modello": "res://modelli/puleggia_clima_rumorosa.glb"}
+ },
+ "ispezione": {
+  "invito": "Cinghia tolta: girala e prova se balla.",
+  "azione": "Ispeziona",
+  "nuova": {"esito": 0, "testo": "Gira libera e zitta sul suo cuscinetto anche a clima spento: gira sempre, insieme alla cinghia"},
+  "rumorosa": {"esito": 2, "testo": "Ronza e balla: il cuscinetto è finito. Il rumore c'è anche a clima SPENTO, e questo lo distingue dal compressore. Se si blocca, brucia la cinghia e ti lascia senza alternatore"}
+ },
+ "mostra": [["Diametro", "diametro"], ["Gole", "gole"], ["Traferro", "traferro"]],
+ "serraggi": {},
+ "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+ "fonti": {
+  "compressore": "https://www.espertoautoricambi.it/fiat-ricambi/panda-169/17628/10454/compressore-componenti"
+ }
+}

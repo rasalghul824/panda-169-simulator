@@ -3151,6 +3151,382 @@
    ]
   },
   {
+   "id": "clima_corrente",
+   "titolo": "Il compressore del clima",
+   "breve": "Pulsante, termostato, sensore di pressione, relè T05, frizione L20.",
+   "capire": "Il pulsante non accende il compressore: lo CHIEDE. La richiesta passa dal termostato dell'evaporatore e arriva alla centralina motore. Lei guarda la pressione del gas e il motore, e solo se tutto va bene chiude T05. Un permesso negato sembra un guasto, e a volte invece ha ragione lei.",
+   "sicurezza": "Il motore è acceso: puntali, capelli e maniche lontani da cinghia e ventola. La ventola del radiatore parte insieme al clima.",
+   "guasti": [
+    "fusibile_clima",
+    "rele_clima",
+    "bobina_clima",
+    "termostato_clima",
+    "filo_clima",
+    "sensore_gas"
+   ],
+   "passi": [
+    {
+     "titolo": "La richiesta",
+     "testo": "Motore acceso, ventola alla 1, clima premuto.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "clima",
+      "acceso": true,
+      "comandi": {
+       "chiave": 1,
+       "ventola": 1,
+       "clima": 1
+      }
+     },
+     "segui": [
+      [
+       "H80a",
+       "Il pulsante, con la ventola almeno alla 1."
+      ],
+      [
+       "N86",
+       "Il termostato sull'evaporatore: chiuso se non gela."
+      ],
+      [
+       "M10q",
+       "La centralina motore riceve la richiesta."
+      ]
+     ],
+     "colori": true
+    },
+    {
+     "titolo": "Il comando",
+     "testo": "Stesso stato.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "clima",
+      "acceso": true,
+      "comandi": {
+       "chiave": 1,
+       "ventola": 1,
+       "clima": 1
+      }
+     },
+     "segui": [
+      [
+       "T05b M10k",
+       "La centralina porta a massa la bobina di T05."
+      ],
+      [
+       "F19",
+       "Il fusibile del compressore, 7,5 ampere."
+      ],
+      [
+       "T05",
+       "Il relè chiude."
+      ],
+      [
+       "W20",
+       "Il filo fino al compressore."
+      ],
+      [
+       "L20",
+       "La bobina della frizione."
+      ],
+      [
+       "W21",
+       "La sua massa."
+      ]
+     ],
+     "colori": true
+    },
+    {
+     "titolo": "Alla spina",
+     "testo": "Filo cl6: la corrente che arriva alla frizione.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "clima",
+      "acceso": true,
+      "comandi": {
+       "chiave": 1,
+       "ventola": 1,
+       "clima": 1
+      },
+      "rosso": "cl6",
+      "nero": "31A",
+      "manopola": "V"
+     },
+     "atteso": [
+      13,
+      14.4
+     ],
+     "dopo": "Tensione piena: comando, fusibile, relè e filo sono tutti buoni."
+    },
+    {
+     "titolo": "La corrente",
+     "testo": "Multimetro al posto di F19.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "clima",
+      "acceso": true,
+      "comandi": {
+       "chiave": 1,
+       "ventola": 1,
+       "clima": 1
+      },
+      "manopola": "A",
+      "pezzo": "F19"
+     },
+     "atteso": [
+      3.2,
+      3.9
+     ],
+     "dopo": "Circa 3,6 ampere: 13,4 volt diviso 3,7 ohm. La frizione tira con tutta la sua forza."
+    },
+    {
+     "titolo": "Togli il permesso",
+     "testo": "Spegni il clima e guarda il comando, filo cl3.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "clima",
+      "acceso": true,
+      "comandi": {
+       "chiave": 1,
+       "ventola": 1,
+       "clima": 0
+      },
+      "rosso": "cl3",
+      "nero": "31",
+      "manopola": "V"
+     },
+     "atteso": [
+      12.5,
+      14.4
+     ],
+     "dopo": "Dodici volt: la centralina ha lasciato andare la bobina di T05. Acceso c'era zero."
+    },
+    {
+     "titolo": "Poco gas",
+     "testo": "Clima premuto, ma la pressione è troppo bassa.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "clima",
+      "acceso": true,
+      "comandi": {
+       "chiave": 1,
+       "ventola": 1,
+       "clima": 1,
+       "pressione_gas": 1
+      },
+      "rosso": "cl3",
+      "nero": "31",
+      "manopola": "V"
+     },
+     "atteso": [
+      12.5,
+      14.4
+     ],
+     "dopo": "Il pulsante chiede, la centralina dice no. Relè, fusibile e bobina sono buoni: qui il meccanico frettoloso cambia il relè per niente."
+    },
+    {
+     "titolo": "Niente clac",
+     "testo": "La spia si accende, l'aria è calda. Il comando, filo cl3.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "clima",
+      "acceso": true,
+      "comandi": {
+       "chiave": 1,
+       "ventola": 1,
+       "clima": 1,
+       "pressione_gas": 0
+      },
+      "rosso": "cl3",
+      "nero": "31",
+      "manopola": "V"
+     },
+     "atteso": [
+      -0.1,
+      1
+     ],
+     "dopo": "Zero: la centralina comanda. Quindi richiesta, termostato e pressione vanno bene. Il guasto sta dopo.",
+     "auto": "rele_clima"
+    },
+    {
+     "titolo": "Prima del relè",
+     "testo": "Filo cl4, dopo il fusibile.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "clima",
+      "acceso": true,
+      "comandi": {
+       "chiave": 1,
+       "ventola": 1,
+       "clima": 1
+      },
+      "rosso": "cl4",
+      "nero": "31",
+      "manopola": "V"
+     },
+     "atteso": [
+      13,
+      14.4
+     ],
+     "dopo": "F19 è buono."
+    },
+    {
+     "titolo": "Dopo il relè",
+     "testo": "Filo cl5.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "clima",
+      "acceso": true,
+      "comandi": {
+       "chiave": 1,
+       "ventola": 1,
+       "clima": 1
+      },
+      "rosso": "cl5",
+      "nero": "31",
+      "manopola": "V"
+     },
+     "atteso": [
+      -0.1,
+      0.5
+     ],
+     "dopo": "Entrano e non escono: il contatto di T05 è bruciato. Trovato con tre misure."
+    },
+    {
+     "titolo": "Spia accesa, altra auto",
+     "testo": "Il comando, filo cl3.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "clima",
+      "acceso": true,
+      "comandi": {
+       "chiave": 1,
+       "ventola": 1,
+       "clima": 1
+      },
+      "rosso": "cl3",
+      "nero": "31",
+      "manopola": "V"
+     },
+     "atteso": [
+      12.5,
+      14.4
+     ],
+     "dopo": "Stavolta la centralina NON comanda. Le manca un permesso: si torna indietro.",
+     "auto": "termostato_clima"
+    },
+    {
+     "titolo": "La richiesta parte?",
+     "testo": "Filo cl1, dopo il pulsante.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "clima",
+      "acceso": true,
+      "comandi": {
+       "chiave": 1,
+       "ventola": 1,
+       "clima": 1
+      },
+      "rosso": "cl1",
+      "nero": "31",
+      "manopola": "V"
+     },
+     "atteso": [
+      13,
+      14.4
+     ],
+     "dopo": "Il pulsante la manda."
+    },
+    {
+     "titolo": "La richiesta arriva?",
+     "testo": "Filo cl2, dopo il termostato.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "clima",
+      "acceso": true,
+      "comandi": {
+       "chiave": 1,
+       "ventola": 1,
+       "clima": 1
+      },
+      "rosso": "cl2",
+      "nero": "31",
+      "manopola": "V"
+     },
+     "atteso": [
+      -0.1,
+      1
+     ],
+     "dopo": "Si ferma nel termostato N86. La centralina non sa nemmeno che hai premuto."
+    },
+    {
+     "titolo": "Stride e puzza",
+     "testo": "Attacca, ma slitta. La corrente al posto di F19.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "clima",
+      "acceso": true,
+      "comandi": {
+       "chiave": 1,
+       "ventola": 1,
+       "clima": 1
+      },
+      "manopola": "A",
+      "pezzo": "F19"
+     },
+     "atteso": [
+      1.8,
+      2.5
+     ],
+     "dopo": "Due ampere invece di tre e mezzo: la bobina tira a metà forza.",
+     "auto": "filo_clima"
+    },
+    {
+     "titolo": "Chi si mangia i volt?",
+     "testo": "Rosso su cl5, nero su cl6: ai due capi del filo, col carico acceso.",
+     "vuole": {
+      "pagina": "Multimetro",
+      "tavola": "clima",
+      "acceso": true,
+      "comandi": {
+       "chiave": 1,
+       "ventola": 1,
+       "clima": 1
+      },
+      "rosso": "cl5",
+      "nero": "cl6",
+      "manopola": "V"
+     },
+     "atteso": [
+      4.5,
+      6.5
+     ],
+     "dopo": "Più di 5 volt persi in un filo: il buono è sotto 0,3. Cambiando la frizione brucerebbe anche quella nuova."
+    },
+    {
+     "titolo": "La bobina è buona?",
+     "domanda": "Alla spina arrivano 13 volt e la corrente è zero. Chi è?",
+     "risposte": [
+      "La bobina della frizione: interrotta",
+      "Il fusibile F19",
+      "Il sensore di pressione"
+     ],
+     "giusta": 0,
+     "dopo": "Volt pieni e zero ampere: la strada è aperta dentro il pezzo. Conferma con l'ohmmetro a spina staccata: 3,7 ohm se è buona."
+    },
+    {
+     "titolo": "Quale strumento per primo?",
+     "domanda": "Compressore fermo, spia accesa. Da dove cominci?",
+     "risposte": [
+      "Dallo scanner: che pressione legge la centralina?",
+      "Dal cambiare il relè",
+      "Dal ricaricare il gas"
+     ],
+     "giusta": 0,
+     "dopo": "Una lettura sola dice se la centralina ha un motivo per dire no. Poi il confronto col manometro dice se il motivo è vero, o se mente il sensore."
+    }
+   ]
+  },
+  {
    "id": "luci",
    "titolo": "Fanali e masse",
    "breve": "Le luci strane: quando si accende quello che non deve.",

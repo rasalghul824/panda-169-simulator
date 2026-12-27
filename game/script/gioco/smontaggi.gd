@@ -183,6 +183,9 @@ static func studia(visore: Node, vista: String) -> Dictionary:
 
 ## Indietro dal passo che interessa: serve chi ha gia' spostato gli stessi pezzi, e chi tocca o copre qualcosa che si deve muovere.
 static func _servono(andata: Dictionary, k: int, passi: Array, vista: String) -> Array:
+	var detti: Dictionary = Serraggio.lavori().get("servono", {}).get(vista, {})
+	if detti.has(passi[k][1]):
+		return andata.keys().filter(func(i: int) -> bool: return i == k or i < k and passi[i][1] in detti[passi[k][1]])
 	var servono := [k]
 	var scatole: Array = andata[k].scatole.duplicate()
 	var nodi: Dictionary = andata[k].nodi.duplicate()

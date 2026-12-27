@@ -1,0 +1,34 @@
+{
+ "id": "condensatore_clima",
+ "nome": "Condensatore",
+ "gruppo": "clima",
+ "veicolo": "Fiat Panda (169) 1.2 8v, versione col climatizzatore manuale",
+ "quantita_per_auto": 1,
+ "codici": {"oem": [], "equivalenti": ["Nissens 94670", "NRF 35921"]},
+ "materiale": {"nome": "alluminio", "densita_kg_m3": 2700},
+ "quote": {
+  "larghezza": {"valore": 560.0, "unita": "mm", "stato": "catalogo", "fonte": "condensatore"},
+  "altezza": {"valore": 312.0, "unita": "mm", "stato": "catalogo", "fonte": "condensatore"},
+  "spessore": {"valore": 16.0, "unita": "mm", "stato": "catalogo", "fonte": "condensatore"},
+  "raccordi": {"valore": 15.5, "unita": "mm", "stato": "catalogo", "fonte": "condensatore"},
+  "passo_tubi": {"valore": 9.5, "unita": "mm", "stato": "stimato", "nota": "Tubi piatti a tanti canalini. Da contare."},
+  "massa": {"valore": 2.2, "unita": "kg", "stato": "catalogo", "fonte": "condensatore", "nota": "Dai ricambi, col filtro. L'elenco e' della versione Natural Power."}
+ },
+ "varianti": {
+  "nuovo": {"etichetta": "Buono", "modello": "res://modelli/condensatore_clima_nuovo.glb"},
+  "bucato": {"etichetta": "Bucato", "modello": "res://modelli/condensatore_clima_bucato.glb"}
+ },
+ "ispezione": {
+  "invito": "Cerca olio e alette schiacciate, in controluce.",
+  "azione": "Ispeziona",
+  "nuovo": {"esito": 0, "testo": "Asciutto e con le alette dritte. Qui il gas caldo diventa liquido: sopra deve scottare, sotto essere tiepido"},
+  "bucato": {"esito": 2, "testo": "Macchia d'olio scura e appiccicosa: il gas esce e l'olio resta. Un sasso dalla griglia basta. Non si ripara, si cambia"}
+ },
+ "mostra": [["Larghezza", "larghezza"], ["Altezza", "altezza"], ["Spessore", "spessore"]],
+ "serraggi": {},
+ "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+ "fonti": {
+  "condensatore": "https://www.autoparti.it/fiat/panda-169/26621/10455/condensatore",
+  "condensatore_rr": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752879"
+ }
+}

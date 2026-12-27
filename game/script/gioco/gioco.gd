@@ -192,6 +192,13 @@ func filo_rifatto(l: Dictionary, euro: float) -> void:
 	apri_lavoro(l)
 
 
+## La carica sbagliata e' stata rifatta con la stazione, durante la diagnosi.
+func gas_rifatto(l: Dictionary) -> void:
+	carriera.giunta(l, Listino.stimato("gas_clima"), "carica_gas")
+	salva()
+	apri_lavoro(l)
+
+
 # --- diagnosi -------------------------------------------------------------------------------------------------------
 
 func inizia_diagnosi(l: Dictionary) -> void:

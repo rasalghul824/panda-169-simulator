@@ -237,6 +237,10 @@ func condizioni(x: Dictionary) -> Array:
 		if d.ascolto == null or d._nuova.get(8, false):
 			return out
 		_dell_ascolto(v, out)
+	elif v.get("pagina", "") == "Gas clima":
+		if d.stazione == null or d._nuova.get(9, false):
+			return out
+		_della_stazione(v, out)
 	elif v.has("provoca"):
 		out.append(["Tocca «%s»" % DiagnosiAuto.prova_per(v.provoca).nome, func() -> bool: return d.provate.has(v.provoca), func() -> void: d.provoca(v.provoca), []])
 	elif v.has("cambia"):
@@ -315,6 +319,41 @@ func _del_multimetro(v: Dictionary, out: Array) -> void:
 		out.append(["Tocca il simbolo %s" % v.pezzo, func() -> bool: return m.foglio.scelto == v.pezzo, func() -> void:
 			m.foglio.scelto = v.pezzo
 			m.foglio._aggiorna(), [v.pezzo]])
+
+
+## La stazione: ogni passo dice tutto lo stato che vuole, cosi' si riprende anche da meta' lezione. Caricato il gas, vuoto e olio non si chiedono piu'.
+func _della_stazione(v: Dictionary, out: Array) -> void:
+	var s := diagnosi.stazione
+	var gia := func() -> bool: return v.has("carica") and s.lavoro.caricati > 0.0
+	if v.get("dopo_riparazione", false):
+		out.append(["Impianto riaperto dopo la riparazione", func() -> bool: return s.da_riparazione, func() -> void: diagnosi.ricarica_dopo(), []])
+	out.append(["Attacca i due tubi", func() -> bool: return s.lavoro.attaccata, func() -> void: s.fai("attacca"), []])
+	if v.get("girato", false):
+		out.append(["Accendi il clima, leggi, poi spegni", func() -> bool: return s.fatti.has("accendi"), func() -> void: s.fai("accendi"), []])
+	if v.has("acceso") and not v.acceso:
+		out.append(["Motore spento", func() -> bool: return not s.lavoro.acceso, func() -> void: s.fai("accendi"), []])
+	if v.has("vuota") or v.has("carica"):
+		out.append(["Circuito senza gas: Recupera", func() -> bool: return gia.call() or s.lavoro.vuota_di_gas(), func() -> void:
+			if s.lavoro.acceso:
+				s.fai("accendi")
+			s.fai("recupera"), []])
+	if v.has("pompa") or v.has("carica"):
+		var quanto: float = v.get("pompa", 30.0)
+		out.append(["Vuoto, almeno %d minuti" % int(quanto), func() -> bool: return gia.call() or s.lavoro.minuti_vuoto >= quanto, func() -> void:
+			while s.lavoro.minuti_vuoto < quanto and s.lavoro.vuota_di_gas():
+				s.fai("pompa"), []])
+	if v.has("provata") or v.has("carica"):
+		out.append(["Prova di tenuta", func() -> bool: return gia.call() or s.lavoro.provata, func() -> void: s.fai("tenuta"), []])
+	if v.has("olio") or v.has("carica"):
+		out.append(["Olio: %d cm³, poco più o poco meno" % roundi(s.lavoro.da_mettere), func() -> bool: return gia.call() or absf(s.lavoro.olio - s.lavoro.da_mettere) <= 5.0, func() -> void: s.fai("olio", snappedf(s.lavoro.da_mettere, 5.0) - s.lavoro.olio), []])
+	if v.has("tracciante"):
+		out.append(["Tracciante", func() -> bool: return s.lavoro.tracciante, func() -> void: s.fai("tracciante"), []])
+	if v.has("carica"):
+		out.append(["Carica %d grammi" % int(v.carica), func() -> bool: return absf(s.lavoro.caricati - v.carica) < 1.0, func() -> void:
+			s.dose = float(v.carica)
+			s.fai("carica"), []])
+	if v.get("finita", false):
+		out.append(["Accendi e leggi", func() -> bool: return s.lavoro.finita, func() -> void: s.fai("accendi"), []])
 
 
 const TASTI := {"avvia": "Avvia", "pompa": "Pompa in MAR", "parti": "Parti da fermo", "marce": "Passa le marce"}
@@ -442,6 +481,8 @@ func lettura() -> String:
 			return Paziente.virgola(diagnosi.banco.caduta(), 2) + " V di caduta" if diagnosi.banco and diagnosi.banco.fase() == "collauda" else ""
 		"Ascolta":
 			return ""
+		"Gas clima":
+			return diagnosi.stazione.lavoro.detto if diagnosi.stazione else ""
 		"Prove":
 			return diagnosi.quaderno.get(x.vuole.prova, "")
 		"Scanner":

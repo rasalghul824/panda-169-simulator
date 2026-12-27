@@ -1,0 +1,27 @@
+{
+ "id": "staffa_filtro_clima",
+ "nome": "Fascetta del filtro",
+ "gruppo": "clima",
+ "veicolo": "Fiat Panda (169) 1.2 8v, versione col climatizzatore manuale",
+ "quantita_per_auto": 1,
+ "codici": {"oem": [], "equivalenti": []},
+ "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+ "quote": {
+  "spessore": {"valore": 1.5, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "larghezza": {"valore": 22.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+ },
+ "varianti": {
+  "nuova": {"etichetta": "Buona", "modello": "res://modelli/staffa_filtro_clima_nuova.glb"}
+ },
+ "ispezione": {
+  "invito": "Guardalo da vicino.",
+  "azione": "Ispeziona",
+  "nuova": {"esito": 0, "testo": "Due viti: tiene fermo il filtro, che è avvitato da sotto nel condensatore"}
+ },
+ "mostra": [["Spessore", "spessore"]],
+ "serraggi": {},
+ "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+ "fonti": {
+  "filtro_rr": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752880"
+ }
+}

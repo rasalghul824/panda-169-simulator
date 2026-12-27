@@ -5,6 +5,7 @@ Un guasto cambia le condizioni del motore ('p'), il circuito elettrico ('circuit
 import json
 from math import sqrt
 
+import clima_gas as G
 from circuito import Circuito
 from misure import GAME
 
@@ -325,7 +326,7 @@ class Paziente:
     def _rele(self):
         self.metti("minimo")
         c, out = self.circuito, set()
-        for k in ({"luci": 3, "clacson": 1, "motore_caldo": 1, "fendinebbia": 1}, {"motore_caldo": 2}):
+        for k in ({"luci": 3, "clacson": 1, "motore_caldo": 1, "fendinebbia": 1, "ventola": 1, "clima": 1}, {"motore_caldo": 2}):
             c.comanda(**k)
             out |= {i for i, d in c.e.items() if d["tipo"] == "rele" and i[0] == "T" and c.chiusi[i] and d.get("r", 0) >= 1e9}
         return "Scatta ma non fa passare corrente: " + ", ".join(sorted(out)) if out else "Tutti chiudono"
@@ -548,6 +549,99 @@ class Paziente:
         if not self.metti("minimo").acceso:
             return "Non si può fare: il motore non parte"
         return "%s bar al minimo, %s a 4000 giri" % (virgola(self.p["olio"][0], 2), virgola(self.p["olio"][1]))
+
+    # --- climatizzatore: fisica in clima_gas.py ----------------------------------------------------------------------
+    def clima(self):
+        """Clima acceso, ventola alla terza, motore al minimo. None se il motore non parte. perche: "va", "poco gas", "troppa pressione", "gela", "ghiaccio", "corrente"."""
+        if not self.metti("minimo").acceso:
+            return None
+        c, p = self.circuito.comanda(ventola=3, clima=1), self.p
+        x = {k: p["cl_" + k] for k in ("gas", "aria", "acqua", "valvola", "strozza", "spirali", "flusso", "sensore")}
+        x |= {"ventola": abs(c.ampere["N12a"]) > 3.0, "slitta": p["cl_traferro"] > 0.9 or 0.5 < abs(c.ampere["L20"]) < 2.6}
+        perche = G.stato(x)
+        if perche == "poco gas":
+            c.comanda(pressione_gas=1)
+        va = abs(c.ampere["L20"]) > 1.0
+        return {"x": x, "va": va, "spia": c.luce("H80l") > 0.3, "perche": perche if va or perche == "poco gas" else "corrente", "volt": c.v("cl6", "31A"), "r": G.regime(x)}
+
+    def _clima_comando(self):
+        k = self.clima()
+        if k is None:
+            return "Non si può fare: il motore non parte"
+        if not k["spia"]:
+            return "La spia del pulsante non si accende, nessun clac"
+        if not k["va"]:
+            return "Spia accesa, nessun clac: il compressore non attacca"
+        if k["x"]["slitta"]:
+            return "Clac, poi stride e puzza di bruciato"
+        return {"ghiaccio": "Clac, aria fredda. Dopo dieci minuti si scalda, poi torna fredda da sola", "gela": "Clac, poi attacca e stacca di continuo",
+                "troppa pressione": "Clac, dopo un minuto stacca, poi riattacca"}.get(k["perche"], "Clac, i giri calano un attimo e tornano su")
+
+    def _clima_bocchette(self):
+        k = self.clima()
+        if k is None:
+            return "Non si può fare: il motore non parte"
+        t = k["r"]["bocchette"] if k["va"] else G.FUORI
+        return "%d °C, fuori ce ne sono 25" % round(t) + (", ma a volte sale a 20" if k["perche"] == "ghiaccio" else "") + (", e ne esce poca" if k["x"]["flusso"] < 0.6 else "")
+
+    def _clima_fermo(self):
+        x = {"gas": self.p["cl_gas"], "aria": self.p["cl_aria"]}
+        return "%s bar su tutti e due" % virgola(G.fermo(x))
+
+    def _clima_manometri(self):
+        k = self.clima()
+        if k is None:
+            return "Non si può fare: il motore non parte"
+        if not k["va"]:
+            return "Fermi tutti e due a %s bar" % virgola(G.fermo(k["x"]))
+        b, a = virgola(k["r"]["bassa"]), virgola(k["r"]["alta"])
+        if k["perche"] == "troppa pressione":
+            return f"Bassa {b}, alta sale fino a 28 bar e il compressore stacca"
+        return f"Bassa {b}, alta {a} bar" + (". Dopo dieci minuti la bassa crolla sotto zero, poi si riprende" if k["perche"] == "ghiaccio" else "")
+
+    def _clima_tubi(self):
+        k = self.clima()
+        if k is None:
+            return "Non si può fare: il motore non parte"
+        if not k["va"]:
+            return "Tutti a 25 °C"
+        r = k["r"]
+        return "Mandata %d, liquido %d, ritorno %d °C" % (round(r["mandata"]), round(r["liquido"]), round(r["ritorno"])) + (". Il tubo del liquido è freddo dopo la piega" if self.p["cl_strozza"] < 0.6 else ". Brina sulla valvola" if self.p["cl_valvola"] < 0.6 else "")
+
+    def _clima_perdite(self):
+        return "Suona e luccica: " + self.p["cl_dove"] if self.p["cl_dove"] else "Nessuna traccia"
+
+    def _clima_recupero(self):
+        return "%d grammi" % (round(self.p["cl_gas"] / 10) * 10) + (", e molta aria" if self.p["cl_aria"] > 0.3 else "")
+
+    def _clima_tenuta(self):
+        x = {"gas": 0.0, "aria": 0.0, "acqua": self.p["cl_acqua"]}
+        m = G.vuoto(x, 1013.0, 15.0, self.p["cl_perde"])
+        return "%d mbar, dopo dieci minuti %d" % (round(m), round(G.tenuta(x, m, 10.0, self.p["cl_perde"])))
+
+    def _clima_sensore(self):
+        if not self.metti("mar").dialoga():
+            return "Non si può fare: lo strumento non dialoga"
+        x = {"gas": self.p["cl_gas"], "aria": self.p["cl_aria"], "sensore": self.p["cl_sensore"]}
+        v = max(G.fermo(x), 0.0)
+        return "Strumento %s, manometro %s bar" % (virgola(G.sensore(x, v)), virgola(v))
+
+    def _clima_traferro(self):
+        return virgola(self.p["cl_traferro"]) + " mm"
+
+    def _clima_bobina(self):
+        self.metti("fermo")
+        r = self.circuito.e["L20"].get("r", 0)
+        return "interrotta" if r >= 1e9 else "3,7 ohm"
+
+    def _clima_volt(self):
+        k = self.clima()
+        if k is None:
+            return "Non si può fare: il motore non parte"
+        return "Più di 12 V" if k["volt"] > 12 else virgola(abs(k["volt"])) + " V"
+
+    def _clima_filtro(self):
+        return "Pulito, aria forte" if self.p["cl_flusso"] > 0.9 else "Intasato di foglie e polvere, aria fiacca" if self.p["cl_flusso"] < 0.6 else "Pulito, ma l'aria è un po' fiacca"
 
     # --- tutto insieme ---------------------------------------------------------------------------------------------
     def firma(self):

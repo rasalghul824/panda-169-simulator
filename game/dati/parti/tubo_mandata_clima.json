@@ -1,0 +1,31 @@
+{
+ "id": "tubo_mandata_clima",
+ "nome": "Tubo di mandata",
+ "gruppo": "clima",
+ "veicolo": "Fiat Panda (169) 1.2 8v, versione col climatizzatore manuale",
+ "quantita_per_auto": 1,
+ "codici": {"oem": [], "equivalenti": []},
+ "materiale": {"nome": "alluminio", "densita_kg_m3": 2700},
+ "quote": {
+  "diametro": {"valore": 13.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "spessore": {"valore": 1.3, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "olio_ricambio": {"valore": 5, "unita": "cm3/m", "stato": "catalogo", "fonte": "ricarica", "nota": "Per ogni metro di tubo cambiato."}
+ },
+ "varianti": {
+  "nuovo": {"etichetta": "Buono", "modello": "res://modelli/tubo_mandata_clima_nuovo.glb"},
+  "unto": {"etichetta": "Unto alla bussola", "modello": "res://modelli/tubo_mandata_clima_unto.glb"}
+ },
+ "ispezione": {
+  "invito": "Cerca olio attorno alle bussole pressate.",
+  "azione": "Ispeziona",
+  "nuovo": {"esito": 0, "testo": "SCOTTA: 60-80 gradi. Porta il gas compresso al condensatore. Qui c'è la presa di servizio rossa"},
+  "unto": {"esito": 2, "testo": "Olio attorno alla bussola pressata: la gomma perde lì. Non si ripara con una fascetta"}
+ },
+ "mostra": [["Diametro", "diametro"], ["Olio per metro", "olio_ricambio"]],
+ "serraggi": {},
+ "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+ "fonti": {
+  "mandata_rr": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752881",
+  "ricarica": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752386"
+ }
+}

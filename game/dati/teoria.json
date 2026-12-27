@@ -1554,6 +1554,283 @@
      "cursori": []
     }
    ]
+  },
+  {
+   "id": "clima",
+   "titolo": "Il climatizzatore",
+   "breve": "Non crea il freddo: porta via il caldo da dentro a fuori.",
+   "disegno": "clima",
+   "ricorda": [
+    "Un liquido che bolle ruba calore. Un gas che torna liquido lo restituisce.",
+    "Compressore, condensatore, valvola, evaporatore: sempre in questo giro.",
+    "A motore spento la pressione dice la temperatura, non quanto gas c'è.",
+    "Si carica a PESO: 500 grammi. Troppo gas raffredda meno."
+   ],
+   "numeri": "Pressioni e temperature dell'R134a da tabella pubblicata, dose dal manuale Fiat. Come cambiano coi difetti è un modello semplice, tarato sui valori usuali d'officina.",
+   "poi": [
+    [
+     "diagnosi",
+     "clima_ricarica"
+    ],
+    [
+     "diagnosi",
+     "clima_manometri"
+    ],
+    [
+     "diagnosi",
+     "clima_corrente"
+    ],
+    [
+     "pratica",
+     "clima_filtro"
+    ]
+   ],
+   "pagine": [
+    {
+     "titolo": "Bollire raffredda",
+     "par": {
+      "acceso": 0,
+      "gas": 500,
+      "aria": 0,
+      "valvola": 1,
+      "ventola": 1,
+      "fuori": 25,
+      "curva": 1
+     },
+     "cursori": [
+      [
+       "fuori",
+       "Temperatura",
+       -20,
+       80,
+       1,
+       "°C"
+      ]
+     ],
+     "testo": "Alcol sulla pelle: evapora e senti freddo. Il gas del clima, l'R134a, fa lo stesso, ma bolle a meno 26 gradi. Se lo tieni in pressione bolle più in alto. La curva dice a che pressione, per ogni temperatura.",
+     "fai": "Porta la temperatura sotto i 5 gradi.",
+     "vuole": {
+      "fuori": [
+       -20,
+       5
+      ]
+     },
+     "dopo": "Circa 2 bar: è la pressione della parte fredda. Decidendo la pressione si decide a che temperatura bolle."
+    },
+    {
+     "titolo": "Il giro completo",
+     "par": {
+      "acceso": 1,
+      "gas": 500,
+      "aria": 0,
+      "valvola": 1,
+      "ventola": 1,
+      "fuori": 25,
+      "curva": 0
+     },
+     "cursori": [],
+     "testo": "1. Il compressore schiaccia il gas: esce a 12 bar e più di 70 gradi. 2. Nel condensatore, davanti al radiatore, l'aria di fuori lo raffredda e torna liquido. 3. La valvola lo fa passare da un buchino: la pressione crolla. 4. Nell'evaporatore bolle e ruba calore all'aria dell'abitacolo."
+    },
+    {
+     "titolo": "Dove diventa freddo?",
+     "par": {
+      "acceso": 1,
+      "gas": 500,
+      "aria": 0,
+      "valvola": 1,
+      "ventola": 1,
+      "fuori": 25,
+      "curva": 0
+     },
+     "cursori": [],
+     "testo": "Guarda i due manometri e i colori.",
+     "domanda": "In quale punto il gas passa da caldo a gelato?",
+     "risposte": [
+      "Nella valvola di espansione",
+      "Nel compressore",
+      "Nel condensatore"
+     ],
+     "giusta": 0,
+     "dopo": "Dalla parte alta alla parte bassa si passa di lì. Per questo se si tappa si riempie di brina."
+    },
+    {
+     "titolo": "Fuori fa caldo",
+     "par": {
+      "acceso": 1,
+      "gas": 500,
+      "aria": 0,
+      "valvola": 1,
+      "ventola": 1,
+      "fuori": 25,
+      "curva": 0
+     },
+     "cursori": [
+      [
+       "fuori",
+       "Temperatura fuori",
+       15,
+       42,
+       1,
+       "°C"
+      ]
+     ],
+     "testo": "Il condensatore deve essere più caldo dell'aria, altrimenti non le cede niente.",
+     "fai": "Porta fuori a 38 gradi o più.",
+     "vuole": {
+      "fuori": [
+       38,
+       42
+      ]
+     },
+     "dopo": "L'alta sale da sola. Un valore giusto a 20 gradi non lo è a 40: prima dei manometri si legge il termometro."
+    },
+    {
+     "titolo": "Spento non dice niente",
+     "par": {
+      "acceso": 0,
+      "gas": 500,
+      "aria": 0,
+      "valvola": 1,
+      "ventola": 1,
+      "fuori": 25,
+      "curva": 0
+     },
+     "cursori": [
+      [
+       "gas",
+       "Gas dentro",
+       100,
+       800,
+       10,
+       "g"
+      ]
+     ],
+     "testo": "Clima spento da un'ora: le due pressioni sono uguali.",
+     "fai": "Togli gas fino a 250 grammi.",
+     "vuole": {
+      "gas": [
+       150,
+       250
+      ]
+     },
+     "dopo": "La pressione non si è mossa! Finché dentro resta una goccia di liquido la decide la temperatura. Per sapere quanto gas c'è si recupera e si pesa."
+    },
+    {
+     "titolo": "Troppo gas",
+     "par": {
+      "acceso": 1,
+      "gas": 500,
+      "aria": 0,
+      "valvola": 1,
+      "ventola": 1,
+      "fuori": 25,
+      "curva": 0
+     },
+     "cursori": [
+      [
+       "gas",
+       "Gas dentro",
+       100,
+       800,
+       10,
+       "g"
+      ]
+     ],
+     "testo": "Con la bomboletta fai da te si aggiunge a occhio.",
+     "fai": "Carica oltre 700 grammi.",
+     "vuole": {
+      "gas": [
+       700,
+       800
+      ]
+     },
+     "dopo": "Il condensatore si riempie di liquido e non ha più posto per lavorare: l'alta sale molto, l'aria esce MENO fredda, il compressore soffre."
+    },
+    {
+     "titolo": "La ventola ferma",
+     "par": {
+      "acceso": 1,
+      "gas": 500,
+      "aria": 0,
+      "valvola": 1,
+      "ventola": 1,
+      "fuori": 25,
+      "curva": 0
+     },
+     "cursori": [
+      [
+       "ventola",
+       "Ventola del radiatore",
+       0,
+       1,
+       1,
+       ""
+      ]
+     ],
+     "testo": "Fermo in coda, sul condensatore passa solo l'aria della ventola.",
+     "fai": "Ferma la ventola.",
+     "vuole": {
+      "ventola": [
+       0,
+       0
+      ]
+     },
+     "dopo": "L'alta sale fino a quasi 30 bar e la centralina stacca il compressore. Clima buono in marcia e caldo in coda: si comincia dalla ventola."
+    },
+    {
+     "titolo": "Aria nel circuito",
+     "par": {
+      "acceso": 1,
+      "gas": 500,
+      "aria": 0,
+      "valvola": 1,
+      "ventola": 1,
+      "fuori": 25,
+      "curva": 0
+     },
+     "cursori": [
+      [
+       "aria",
+       "Aria rimasta dentro",
+       0,
+       1.5,
+       0.1,
+       "bar"
+      ]
+     ],
+     "testo": "Ricaricato senza fare il vuoto.",
+     "fai": "Lascia dentro almeno 0,8 bar d'aria.",
+     "vuole": {
+      "aria": [
+       0.8,
+       1.5
+      ]
+     },
+     "dopo": "L'aria non diventa mai liquida: resta nel condensatore e occupa posto. Alta troppo alta e poco freddo. E l'aria porta acqua."
+    },
+    {
+     "titolo": "Metti insieme",
+     "par": {
+      "acceso": 1,
+      "gas": 500,
+      "aria": 0,
+      "valvola": 0.15,
+      "ventola": 1,
+      "fuori": 25,
+      "curva": 0
+     },
+     "cursori": [],
+     "testo": "Guarda bene questi due manometri. La bilancia ha detto 500 grammi giusti.",
+     "domanda": "Bassa quasi a zero, gas giusto. Che cos'è?",
+     "risposte": [
+      "La valvola di espansione è quasi chiusa",
+      "Manca gas",
+      "Il compressore è stanco"
+     ],
+     "giusta": 0,
+     "dopo": "Con poco gas la bassa sarebbe uguale: è il peso che decide. Il compressore stanco farebbe il contrario, bassa ALTA."
+    }
+   ]
   }
  ]
 }

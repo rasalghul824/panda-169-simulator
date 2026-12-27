@@ -1,0 +1,31 @@
+{
+ "id": "tubo_aspirazione_clima",
+ "nome": "Tubo di aspirazione",
+ "gruppo": "clima",
+ "veicolo": "Fiat Panda (169) 1.2 8v, versione col climatizzatore manuale",
+ "quantita_per_auto": 1,
+ "codici": {"oem": [], "equivalenti": []},
+ "materiale": {"nome": "alluminio", "densita_kg_m3": 2700},
+ "quote": {
+  "diametro": {"valore": 16.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "spessore": {"valore": 1.4, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "olio_ricambio": {"valore": 5, "unita": "cm3/m", "stato": "catalogo", "fonte": "ricarica", "nota": "Per ogni metro di tubo cambiato."}
+ },
+ "varianti": {
+  "nuovo": {"etichetta": "Buono", "modello": "res://modelli/tubo_aspirazione_clima_nuovo.glb"},
+  "corroso": {"etichetta": "Corroso", "modello": "res://modelli/tubo_aspirazione_clima_corroso.glb"}
+ },
+ "ispezione": {
+  "invito": "Toccalo col clima acceso, poi cerca unto.",
+  "azione": "Ispeziona",
+  "nuovo": {"esito": 0, "testo": "Il più grosso: porta gas freddo a bassa pressione. Col clima acceso è gelato e suda. Qui c'è la presa di servizio blu"},
+  "corroso": {"esito": 2, "testo": "Alluminio bianco e farinoso sotto la fascetta, unto attorno: perde piano, mezza carica all'anno"}
+ },
+ "mostra": [["Diametro", "diametro"], ["Olio per metro", "olio_ricambio"]],
+ "serraggi": {},
+ "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+ "fonti": {
+  "aspirazione_rr": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752882",
+  "ricarica": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752386"
+ }
+}

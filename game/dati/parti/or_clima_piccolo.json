@@ -1,0 +1,30 @@
+{
+ "id": "or_clima_piccolo",
+ "nome": "Anello O-ring piccolo",
+ "gruppo": "clima",
+ "veicolo": "Fiat Panda (169) 1.2 8v, versione col climatizzatore manuale",
+ "quantita_per_auto": 2,
+ "codici": {"oem": [], "equivalenti": []},
+ "materiale": {"nome": "gomma", "densita_kg_m3": 1300},
+ "quote": {
+  "diametro": {"valore": 10.2, "unita": "mm", "stato": "catalogo", "fonte": "valvola"},
+  "corda": {"valore": 1.8, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+ },
+ "varianti": {
+  "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/or_clima_piccolo_nuovo.glb"},
+  "schiacciato": {"etichetta": "Schiacciato", "modello": "res://modelli/or_clima_piccolo_schiacciato.glb"}
+ },
+ "ispezione": {
+  "invito": "Guardalo da vicino.",
+  "azione": "Ispeziona",
+  "nuovo": {"esito": 0, "testo": "Verde: resiste all'R134a. Quelli neri comuni si gonfiano. Bagnalo con olio da compressori prima di montarlo"},
+  "schiacciato": {"esito": 1, "testo": "Piatto e duro: ha preso la forma. Si cambia SEMPRE quando si apre un raccordo"}
+ },
+ "mostra": [["Diametro", "diametro"], ["Corda", "corda"]],
+ "serraggi": {},
+ "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+ "fonti": {
+  "ricarica": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752386",
+  "valvola": "https://www.espertoautoricambi.it/ricambi-online/valvola-espansione-climatizzatore/fiat-panda/panda-169"
+ }
+}

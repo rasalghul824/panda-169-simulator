@@ -1,0 +1,34 @@
+{
+ "id": "stazione_clima",
+ "nome": "Stazione di ricarica",
+ "gruppo": "clima",
+ "veicolo": "Fiat Panda (169) 1.2 8v, versione col climatizzatore manuale",
+ "quantita_per_auto": 1,
+ "codici": {"oem": [], "equivalenti": []},
+ "materiale": {"nome": "plastica", "densita_kg_m3": 1100},
+ "quote": {
+  "altezza": {"valore": 1080.0, "unita": "mm", "stato": "stimato", "nota": "Misure di una stazione da officina qualunque."},
+  "larghezza": {"valore": 560.0, "unita": "mm", "stato": "stimato", "nota": "Come sopra."},
+  "profondita": {"valore": 620.0, "unita": "mm", "stato": "stimato", "nota": "Come sopra."},
+  "bombola": {"valore": 12.0, "unita": "kg", "stato": "stimato", "nota": "Capacità della bombola interna."},
+  "attacco_basso": {"valore": 13.2, "unita": "mm", "stato": "catalogo", "fonte": "attacchi", "nota": "Diametro interno minimo dell'attacco."},
+  "attacco_alto": {"valore": 16.2, "unita": "mm", "stato": "catalogo", "fonte": "attacchi", "nota": "Come sopra."},
+  "gas_impianto": {"valore": 500, "unita": "g", "stato": "catalogo", "fonte": "gas", "nota": "Più o meno 40 grammi."}
+ },
+ "varianti": {
+  "pronta": {"etichetta": "Pronta", "modello": "res://modelli/stazione_clima_pronta.glb"}
+ },
+ "ispezione": {
+  "invito": "Manometri a zero prima di attaccare?",
+  "azione": "Ispeziona",
+  "pronta": {"esito": 0, "testo": "Recupera il gas e lo ripulisce, fa il vuoto, prova la tenuta, mette olio e tracciante, carica i grammi giusti. In Europa chi la usa sui clima delle auto deve avere l'attestato F-gas"}
+ },
+ "mostra": [["Bassa", "attacco_basso"], ["Alta", "attacco_alto"], ["Carica della Panda", "gas_impianto"]],
+ "serraggi": {},
+ "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+ "fonti": {
+  "attacchi": "https://www.scribd.com/document/756130330/sae-Safety-Standards-for-Motor-Vehicle-Refrigerant-Vapor-Compresssions-Systems",
+  "gas": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2751365",
+  "ricarica": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752386"
+ }
+}

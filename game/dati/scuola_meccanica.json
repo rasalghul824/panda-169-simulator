@@ -1806,6 +1806,548 @@
      "legge": false
     }
    ]
+  },
+  {
+   "id": "clima_basi",
+   "gruppo": "Diagnosi meccanica",
+   "titolo": "Il clima: prima delle pressioni",
+   "breve": "Filtro, odore, acqua, rumori: metà dei difetti non sta nel gas.",
+   "capire": "Prima di attaccare i manometri si guarda quello che non costa niente: quanta aria esce, che odore ha, dove finisce l'acqua, chi fa rumore. Aprire il circuito è l'ultima cosa.",
+   "sicurezza": "Guanti e occhiali: il gas liquido congela. Motore acceso: tubi e maniche lontani da cinghia e ventola. Chi maneggia il gas per mestiere ha l'attestato F-gas.",
+   "guasti": [
+    "filtro_pieno",
+    "condensa_tappata",
+    "evaporatore_muffa",
+    "puleggia_ronza",
+    "tenditore_ronza",
+    "frizione_consumata"
+   ],
+   "passi": [
+    {
+     "titolo": "Il clac",
+     "testo": "Auto sana. Premi il pulsante e ascolta dal cofano.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "clima_comando"
+     },
+     "dice": "i giri calano",
+     "dopo": "La frizione attacca, il compressore chiede fatica, i giri scendono e la centralina li rialza. Senza clac è un problema di comando."
+    },
+    {
+     "titolo": "Quanto fredda",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "clima_bocchette"
+     },
+     "dice": "6 °C",
+     "dopo": "Circa 6 gradi con 25 fuori. Sotto i 3 rischia di gelare, sopra i 12 qualcosa non va."
+    },
+    {
+     "titolo": "L'acqua sotto l'auto",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "clima_condensa"
+     },
+     "dice": "Gocciola sotto",
+     "dopo": "È giusto così: è l'umidità dell'aria. In estate può fare una pozza."
+    },
+    {
+     "titolo": "Poca aria",
+     "testo": "Altra auto. Prima cosa da guardare, dieci minuti.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "clima_filtro"
+     },
+     "dice": "Intasato",
+     "dopo": "Filtro pieno: poca aria sull'evaporatore, che gela, e il compressore attacca e stacca.",
+     "auto": "filtro_pieno"
+    },
+    {
+     "titolo": "Aria a 4 gradi, ma il cliente ha caldo",
+     "domanda": "Alle bocchette misuri 4 gradi. Il clima è rotto?",
+     "risposte": [
+      "No, è fredda ma ne esce troppo poca",
+      "Sì, deve stare a zero",
+      "Sì, manca gas"
+     ],
+     "giusta": 0,
+     "dopo": "Il termometro da solo inganna: conta anche quanta aria esce."
+    },
+    {
+     "titolo": "Tappeto bagnato",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "clima_condensa"
+     },
+     "dice": "zuppo",
+     "dopo": "Scarico della condensa tappato. Acqua pulita, solo d'estate. Se fosse dolce sarebbe il riscaldamento.",
+     "auto": "condensa_tappata"
+    },
+    {
+     "titolo": "Ronza sempre",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "clima_puleggia"
+     },
+     "dice": "puleggia del compressore gratta",
+     "dopo": "A cinghia tolta ogni cuscinetto si sente da solo. Questo gira sempre, anche a clima spento.",
+     "auto": "puleggia_ronza"
+    },
+    {
+     "titolo": "Stride quando attacca",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "clima_traferro"
+     },
+     "dice": "1,1",
+     "dopo": "Il gioco buono è tra 0,35 e 0,65. Così lontano la bobina non ce la fa a tenere il piattello: slitta e brucia.",
+     "auto": "frizione_consumata"
+    },
+    {
+     "titolo": "Rumore che sparisce",
+     "domanda": "Ronzio che quasi scompare ACCENDENDO il clima. Chi è?",
+     "risposte": [
+      "Il cuscinetto della puleggia del compressore",
+      "Le spirali del compressore",
+      "La ventola del radiatore"
+     ],
+     "giusta": 0,
+     "dopo": "A clima acceso puleggia e albero girano insieme e il cuscinetto non lavora più. Le spirali invece farebbero rumore SOLO a clima acceso."
+    }
+   ]
+  },
+  {
+   "id": "clima_manometri",
+   "gruppo": "Diagnosi meccanica",
+   "titolo": "Il clima coi due manometri",
+   "breve": "Alta, bassa e temperatura fuori: insieme dicono quale pezzo.",
+   "capire": "Un manometro da solo dice poco, due insieme raccontano il giro. Bassa: quanto bolle l'evaporatore. Alta: quanto fatica il condensatore. Prima si legge il termometro: i numeri di queste lezioni valgono con 25 gradi.",
+   "sicurezza": "Guanti e occhiali: il gas liquido congela. Motore acceso: tubi e maniche lontani da cinghia e ventola. Chi maneggia il gas per mestiere ha l'attestato F-gas.",
+   "guasti": [
+    "valvola_chiusa",
+    "compressore_stanco",
+    "gas_di_troppo",
+    "aria_nel_gas",
+    "acqua_nel_gas",
+    "tubo_piegato",
+    "anello_perde"
+   ],
+   "passi": [
+    {
+     "titolo": "A clima spento",
+     "testo": "Auto sana.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "clima_fermo"
+     },
+     "dice": "5,6",
+     "dopo": "Uguali, e 5,6 bar a 25 gradi. Vuol dire solo che un po' di liquido c'è. Quanto? Non si sa."
+    },
+    {
+     "titolo": "A clima acceso",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "clima_manometri"
+     },
+     "dice": "alta 12,1",
+     "dopo": "Bassa 2, alta 12. Tienili a mente: tutto il resto è confronto."
+    },
+    {
+     "titolo": "Coi termometri",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "clima_tubi"
+     },
+     "dice": "liquido 44",
+     "dopo": "Mandata che scotta, liquido tiepido, ritorno gelato. Dove la temperatura salta a metà tubo, lì c'è una strozzatura."
+    },
+    {
+     "titolo": "Bassa quasi a zero",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "clima_manometri"
+     },
+     "dice": "Bassa 0,2",
+     "dopo": "Il gas non arriva all'evaporatore. O ce n'è poco, o qualcosa lo ferma prima.",
+     "auto": "valvola_chiusa"
+    },
+    {
+     "titolo": "Quale delle due?",
+     "testo": "La bilancia decide.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "clima_recupero"
+     },
+     "dice": "500",
+     "dopo": "Il gas c'è tutto. Allora qualcosa lo ferma: valvola, o tubo."
+    },
+    {
+     "titolo": "Dove si ferma",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "clima_tubi"
+     },
+     "dice": "Brina sulla valvola",
+     "dopo": "Il freddo comincia dove il gas si strozza. Qui è la valvola."
+    },
+    {
+     "titolo": "La stessa cosa, ma prima",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "clima_tubi"
+     },
+     "dice": "dopo la piega",
+     "dopo": "Stessi manometri della valvola chiusa, più o meno. Ma il tubo diventa freddo a metà strada: è schiacciato lì.",
+     "auto": "tubo_piegato"
+    },
+    {
+     "titolo": "Troppo vicini",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "clima_manometri"
+     },
+     "dice": "Bassa 3,6",
+     "dopo": "Bassa troppo alta e alta troppo bassa: il compressore gira e non schiaccia.",
+     "auto": "compressore_stanco"
+    },
+    {
+     "titolo": "Tutti e due alti",
+     "testo": "Ricaricato ieri con la bomboletta.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "clima_manometri"
+     },
+     "dice": "alta 22",
+     "dopo": "Troppo gas, o condensatore che non si raffredda.",
+     "auto": "gas_di_troppo"
+    },
+    {
+     "titolo": "Pesiamolo",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "clima_recupero"
+     },
+     "dice": "720",
+     "dopo": "Ne vuole 500. Si recupera tutto e si ricarica a peso."
+    },
+    {
+     "titolo": "Spento, ma troppo alto",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "clima_fermo"
+     },
+     "dice": "6,6",
+     "dopo": "A 25 gradi il gas puro non può superare 5,6. Il resto è aria: qualcuno non ha fatto il vuoto.",
+     "auto": "aria_nel_gas"
+    },
+    {
+     "titolo": "Freddo, poi caldo, poi freddo",
+     "testo": "Il cliente dice: va bene dieci minuti, poi smette.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "clima_tenuta"
+     },
+     "dice": "dopo dieci minuti 29",
+     "dopo": "Risale fino a 30 millibar e si ferma: è acqua che bolle. Nella valvola gela e la tappa. Un buco invece risalirebbe sempre.",
+     "auto": "acqua_nel_gas"
+    },
+    {
+     "titolo": "La domanda che fa risparmiare",
+     "domanda": "Clima spento, 5,6 bar giusti. Il collega dice: il gas è a posto. È vero?",
+     "risposte": [
+      "Non si sa: bisogna pesarlo",
+      "Sì, la pressione è quella giusta",
+      "No, ne manca di sicuro"
+     ],
+     "giusta": 0,
+     "dopo": "Con 250 grammi leggeresti lo stesso numero. È l'errore più comune di tutti."
+    }
+   ]
+  },
+  {
+   "id": "clima_perdite",
+   "gruppo": "Diagnosi meccanica",
+   "titolo": "Il clima perde: dove?",
+   "breve": "Cercafughe, lampada UV, vuoto e bilancia.",
+   "capire": "Il gas non si consuma. Se manca, è uscito. Ricaricare senza cercare vuol dire rifare tutto fra un anno e inquinare. Una perdita grossa si vede subito, una piccola si cerca con pazienza.",
+   "sicurezza": "Guanti e occhiali: il gas liquido congela. Motore acceso: tubi e maniche lontani da cinghia e ventola. Chi maneggia il gas per mestiere ha l'attestato F-gas.",
+   "guasti": [
+    "condensatore_bucato",
+    "anello_perde",
+    "tubo_corroso"
+   ],
+   "passi": [
+    {
+     "titolo": "Vuoto di colpo",
+     "testo": "Il cliente: ieri andava, oggi no.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "clima_fermo"
+     },
+     "dice": "0,4",
+     "dopo": "Quasi zero: è uscito tutto. Il compressore non attacca apposta, per non girare senza olio.",
+     "auto": "condensatore_bucato"
+    },
+    {
+     "titolo": "Trovala",
+     "testo": "Con così poco gas si riempie prima di azoto e si ascolta. Qui il tracciante c'è già.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "clima_perdite"
+     },
+     "dice": "condensatore",
+     "dopo": "È il pezzo più esposto: sta davanti, prende sassi e sale. La macchia d'olio con la polvere si vede anche a occhio."
+    },
+    {
+     "titolo": "Un po' ogni anno",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "clima_manometri"
+     },
+     "dice": "Bassa 1,0",
+     "dopo": "Bassa un po' bassa, aria tiepida.",
+     "auto": "anello_perde"
+    },
+    {
+     "titolo": "Quanto ne manca",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "clima_recupero"
+     },
+     "dice": "290",
+     "dopo": "Ne mancano 210. In un anno: perdita piccola."
+    },
+    {
+     "titolo": "Il vuoto non basta sempre",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "clima_tenuta"
+     },
+     "dice": "65",
+     "dopo": "Risale piano e non si ferma: un buco c'è. Ma il vuoto non dice DOVE."
+    },
+    {
+     "titolo": "Sotto i raccordi",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "clima_perdite"
+     },
+     "dice": "raccordo di mandata",
+     "dopo": "Un anello verde da pochi centesimi. Si cambia, si rifà il vuoto, si ricarica."
+    },
+    {
+     "titolo": "Dove passi il cercafughe?",
+     "domanda": "Il raccordo è orizzontale. Da che parte lo cerchi?",
+     "risposte": [
+      "Sotto: il gas pesa più dell'aria",
+      "Sopra: il gas caldo sale",
+      "Davanti: lo spinge la ventola"
+     ],
+     "giusta": 0,
+     "dopo": "L'R134a pesa circa quattro volte l'aria e cade. E a motore spento, senza vento."
+    },
+    {
+     "titolo": "Il tubo umido",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "clima_perdite"
+     },
+     "dice": "tubo di aspirazione",
+     "dopo": "L'alluminio corroso trasuda. Qui non basta un anello: tubo nuovo.",
+     "auto": "tubo_corroso"
+    },
+    {
+     "titolo": "Il turafalle",
+     "domanda": "Nella bomboletta c'è scritto: chiude le perdite. La usi?",
+     "risposte": [
+      "No: può tappare la valvola e rovinare la stazione",
+      "Sì, se la perdita è piccola",
+      "Sì, ma con il motore acceso"
+     ],
+     "giusta": 0,
+     "dopo": "Indurisce con l'umidità, anche dove non deve. Molte officine poi si rifiutano di attaccare la loro stazione."
+    }
+   ]
+  },
+  {
+   "id": "clima_ricarica",
+   "gruppo": "Diagnosi meccanica",
+   "titolo": "La stazione di ricarica",
+   "breve": "Recupero, vuoto, tenuta, olio, 500 grammi: tutto il lavoro, con la macchina vera.",
+   "capire": "La stazione fa quattro cose: tira fuori il gas e lo pesa, fa il vuoto, rimette l'olio, carica a peso. La macchina è comoda, ma non sa se hai riparato la perdita e non sa se hai avuto fretta. Quello è il tuo mestiere.",
+   "sicurezza": "Guanti e occhiali: il gas liquido congela. Motore acceso: tubi e maniche lontani da cinghia e ventola. Chi maneggia il gas per mestiere ha l'attestato F-gas.",
+   "guasti": [
+    "gas_di_troppo",
+    "aria_nel_gas",
+    "acqua_nel_gas"
+   ],
+   "passi": [
+    {
+     "titolo": "Attacca i tubi",
+     "testo": "Rosso sull'alta, blu sulla bassa. A motore spento.",
+     "vuole": {
+      "pagina": "Gas clima",
+      "attaccata": true
+     },
+     "dopo": "Due numeri uguali: 5,6 bar. Il manuale Fiat dice che le due prese sono di misura diversa: non si scambiano.",
+     "legge": false
+    },
+    {
+     "titolo": "Fallo girare",
+     "testo": "Dieci minuti col clima acceso, poi spegni.",
+     "vuole": {
+      "pagina": "Gas clima",
+      "attaccata": true,
+      "girato": true,
+      "acceso": false
+     },
+     "dopo": "Serve a due cose: vedi i due manometri al lavoro, e l'olio torna in giro col gas.",
+     "legge": false
+    },
+    {
+     "titolo": "Recupera",
+     "testo": "Motore spento. La macchina aspira, pulisce e pesa.",
+     "vuole": {
+      "pagina": "Gas clima",
+      "attaccata": true,
+      "acceso": false,
+      "vuota": true
+     },
+     "dopo": "500 grammi: la carica era giusta. Guarda anche l'olio uscito: quello va rimesso.",
+     "legge": false
+    },
+    {
+     "titolo": "Il vuoto",
+     "testo": "Almeno mezz'ora: due volte quindici minuti.",
+     "vuole": {
+      "pagina": "Gas clima",
+      "attaccata": true,
+      "acceso": false,
+      "vuota": true,
+      "pompa": 30
+     },
+     "dopo": "Pochi millibar. L'aria è uscita subito, l'acqua ha bisogno di TEMPO per bollire via.",
+     "legge": false
+    },
+    {
+     "titolo": "La tenuta",
+     "testo": "Pompa ferma, dieci minuti d'attesa.",
+     "vuole": {
+      "pagina": "Gas clima",
+      "attaccata": true,
+      "acceso": false,
+      "vuota": true,
+      "pompa": 30,
+      "provata": true
+     },
+     "dopo": "Non si è mossa: niente buchi, niente acqua. Solo adesso ha senso metterci il gas.",
+     "legge": false
+    },
+    {
+     "titolo": "Olio e tracciante",
+     "testo": "L'olio che era uscito, e una dose di tracciante. A circuito in vuoto entrano da soli.",
+     "vuole": {
+      "pagina": "Gas clima",
+      "attaccata": true,
+      "acceso": false,
+      "vuota": true,
+      "pompa": 30,
+      "provata": true,
+      "olio": true,
+      "tracciante": true
+     },
+     "dopo": "Olio PAG 46. Poco: il compressore si consuma. Troppo: il clima rende meno.",
+     "legge": false
+    },
+    {
+     "titolo": "Carica",
+     "testo": "500 grammi, motore spento. Poi aspetta cinque minuti.",
+     "vuole": {
+      "pagina": "Gas clima",
+      "attaccata": true,
+      "carica": 500
+     },
+     "dopo": "Si carica liquido dalla parte alta. A peso: i manometri non dicono quanto gas c'è.",
+     "legge": false
+    },
+    {
+     "titolo": "La prova",
+     "testo": "Accendi e leggi.",
+     "vuole": {
+      "pagina": "Gas clima",
+      "attaccata": true,
+      "carica": 500,
+      "acceso": true,
+      "finita": true
+     },
+     "dopo": "Bassa 2, alta 12, aria a 6 gradi. Finito: cercafughe, tappi, etichetta.",
+     "legge": false
+    },
+    {
+     "titolo": "Senza vuoto?",
+     "domanda": "Un amico ha una bomboletta e il tubo, ma non la pompa. Il circuito è stato aperto. Che cosa gli dici?",
+     "risposte": [
+      "Senza vuoto non si carica: dentro c'è aria e acqua",
+      "Va bene, se riempie piano",
+      "Va bene, se poi sfiata un po' di gas"
+     ],
+     "giusta": 0,
+     "dopo": "Aria: alta pressione e poco freddo. Acqua: gelo nella valvola e acido che mangia i tubi."
+    },
+    {
+     "titolo": "Il condensatore bucato",
+     "testo": "Altra auto. Il pezzo nuovo è pronto: cambialo.",
+     "vuole": {
+      "cambia": "condensatore_clima"
+     },
+     "dopo": "Pezzo montato. Ma il circuito è pieno d'aria: il lavoro è a metà.",
+     "auto": "condensatore_bucato",
+     "legge": false
+    },
+    {
+     "titolo": "Da impianto aperto",
+     "testo": "Attacca, vuoto lungo, tenuta.",
+     "vuole": {
+      "pagina": "Gas clima",
+      "dopo_riparazione": true,
+      "attaccata": true,
+      "vuota": true,
+      "pompa": 30,
+      "provata": true
+     },
+     "dopo": "Qui dentro c'era aria e umidità vere. Con quindici minuti soli sarebbe risalito a 30: prova, quando sei da solo.",
+     "legge": false
+    },
+    {
+     "titolo": "L'olio dei pezzi nuovi",
+     "testo": "Condensatore 40 cm³, filtro disidratatore 15: li dà il manuale.",
+     "vuole": {
+      "pagina": "Gas clima",
+      "dopo_riparazione": true,
+      "attaccata": true,
+      "vuota": true,
+      "pompa": 30,
+      "provata": true,
+      "olio": true
+     },
+     "dopo": "55 in tutto. L'olio del condensatore vecchio è rimasto nel condensatore vecchio.",
+     "legge": false
+    },
+    {
+     "titolo": "Carica e prova",
+     "testo": "500 grammi, cinque minuti, poi accendi.",
+     "vuole": {
+      "pagina": "Gas clima",
+      "dopo_riparazione": true,
+      "attaccata": true,
+      "carica": 500,
+      "acceso": true,
+      "finita": true
+     },
+     "dopo": "Raffredda. Domani, lampada UV sui raccordi: è la prova che l'hai chiuso bene.",
+     "legge": false
+    }
+   ]
   }
  ]
 }

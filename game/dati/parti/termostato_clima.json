@@ -1,0 +1,33 @@
+{
+ "id": "termostato_clima",
+ "nome": "Termostato antigelo",
+ "gruppo": "clima",
+ "veicolo": "Fiat Panda (169) 1.2 8v, versione col climatizzatore manuale",
+ "quantita_per_auto": 1,
+ "codici": {"oem": [], "equivalenti": []},
+ "materiale": {"nome": "plastica", "densita_kg_m3": 1100},
+ "quote": {
+  "lunghezza": {"valore": 46.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "larghezza": {"valore": 30.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "spessore": {"valore": 16.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "stacca": {"valore": 2.0, "unita": "gradi", "stato": "stimato", "nota": "Sotto questa temperatura delle alette stacca il compressore. Valore usuale, da confermare."},
+  "attacca": {"valore": 4.5, "unita": "gradi", "stato": "stimato", "nota": "Come sopra."},
+  "sezione_fili": {"valore": 0.5, "unita": "mm2", "stato": "catalogo", "fonte": "schema_aria"}
+ },
+ "varianti": {
+  "nuovo": {"etichetta": "Buono", "modello": "res://modelli/termostato_clima_nuovo.glb"},
+  "guasto": {"etichetta": "Guasto", "modello": "res://modelli/termostato_clima_guasto.glb"}
+ },
+ "ispezione": {
+  "invito": "Misura piedino 1 e piedino 2.",
+  "azione": "Ispeziona",
+  "nuovo": {"esito": 0, "testo": "Scatolina bianca con la sonda infilata nelle alette. Riceve la richiesta dal comando e la passa alla centralina solo se l'evaporatore non sta gelando"},
+  "guasto": {"esito": 2, "testo": "Non passa la richiesta: il pulsante si accende ma il compressore non attacca. O il contrario: non stacca mai e l'evaporatore si riempie di ghiaccio"}
+ },
+ "mostra": [["Stacca a", "stacca"], ["Riattacca a", "attacca"]],
+ "serraggi": {},
+ "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+ "fonti": {
+  "schema_aria": "https://4cardata.info/elearn/169/2/2009000/2000901/2001393/2751603"
+ }
+}

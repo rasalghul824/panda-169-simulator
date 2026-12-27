@@ -1,0 +1,30 @@
+{
+ "id": "puleggia_motore_clima",
+ "nome": "Puleggia motore col clima",
+ "gruppo": "clima",
+ "veicolo": "Fiat Panda (169) 1.2 8v, versione col climatizzatore manuale",
+ "quantita_per_auto": 1,
+ "codici": {"oem": [], "equivalenti": []},
+ "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+ "quote": {
+  "diametro": {"valore": 150.0, "unita": "mm", "stato": "stimato", "nota": "Come quella senza clima. Da misurare."},
+  "spessore": {"valore": 39.5, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "gole": {"valore": 5, "unita": "n", "stato": "catalogo", "fonte": "cinghia"},
+  "denti_fonica": {"valore": 58, "unita": "n", "stato": "stimato", "nota": "Come quella senza clima: 60 meno due."}
+ },
+ "varianti": {
+  "nuova": {"etichetta": "Buona", "modello": "res://modelli/puleggia_motore_clima_nuova.glb"}
+ },
+ "ispezione": {
+  "invito": "Guardalo da vicino.",
+  "azione": "Ispeziona",
+  "nuova": {"esito": 0, "testo": "Uguale all'altra ma con cinque gole. Porta anche la ruota dentata del sensore di giri"}
+ },
+ "mostra": [["Diametro", "diametro"], ["Gole", "gole"]],
+ "serraggi": {},
+ "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+ "fonti": {
+  "cinghia": "https://www.autoparti.it/fiat/panda-169/26621/10531/cinghia-poly-v",
+  "puleggia_rr": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752554"
+ }
+}

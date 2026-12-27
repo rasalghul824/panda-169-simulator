@@ -1,0 +1,32 @@
+{
+ "id": "filtro_disidratatore",
+ "nome": "Filtro disidratatore",
+ "gruppo": "clima",
+ "veicolo": "Fiat Panda (169) 1.2 8v, versione col climatizzatore manuale",
+ "quantita_per_auto": 1,
+ "codici": {"oem": [], "equivalenti": ["Van Wezel 1700D344"]},
+ "materiale": {"nome": "alluminio", "densita_kg_m3": 2700},
+ "quote": {
+  "diametro": {"valore": 37.0, "unita": "mm", "stato": "catalogo", "fonte": "filtro"},
+  "altezza": {"valore": 190.0, "unita": "mm", "stato": "catalogo", "fonte": "filtro"},
+  "olio_ricambio": {"valore": 15, "unita": "cm3", "stato": "catalogo", "fonte": "ricarica", "nota": "Olio da aggiungere quando lo si cambia."}
+ },
+ "varianti": {
+  "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/filtro_disidratatore_nuovo.glb"},
+  "saturo": {"etichetta": "Saturo", "modello": "res://modelli/filtro_disidratatore_saturo.glb"}
+ },
+ "ispezione": {
+  "invito": "Da quanto tempo è aperto l'impianto?",
+  "azione": "Ispeziona",
+  "nuovo": {"esito": 0, "testo": "Sigillato fino all'ultimo minuto: i granelli dentro bevono l'acqua dell'aria. Aperto sul banco per un'ora è già da buttare"},
+  "saturo": {"esito": 2, "testo": "Impianto rimasto aperto: pieno d'acqua. L'acqua gela nella valvola e col gas fa acido. Si cambia sempre quando si apre l'impianto"}
+ },
+ "mostra": [["Diametro", "diametro"], ["Altezza", "altezza"], ["Olio da aggiungere", "olio_ricambio"]],
+ "serraggi": {},
+ "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+ "fonti": {
+  "filtro": "https://www.motordoctor.it/essiccatore-aria-condizionata/fiat/panda",
+  "filtro_rr": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752880",
+  "ricarica": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752386"
+ }
+}

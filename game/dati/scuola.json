@@ -6,6 +6,7 @@
   "Motore",
   "Acqua, benzina e scarico",
   "Frizione e cambio",
+  "Climatizzatore",
   "Elettrico",
   "Carrozzeria e interni"
  ],
@@ -1823,6 +1824,363 @@
    "pezzi": [
     "pompa_lavavetri"
    ]
+  },
+  {
+   "id": "clima_filtro",
+   "titolo": "Cambiare il filtro abitacolo",
+   "gruppo": "Climatizzatore",
+   "livello": 1,
+   "tempo": "15 min",
+   "vista": "clima",
+   "passi": [
+    "filtro_tolto"
+   ],
+   "quando": [
+    "Ogni 20.000 km",
+    "Esce poca aria o i vetri si appannano",
+    "Cattivo odore"
+   ],
+   "serve": [
+    "Filtro abitacolo, 205 x 177 x 18 mm"
+   ],
+   "sicurezza": [
+    "Chiave tolta: la ventola non deve partire con le dita dentro."
+   ],
+   "extra": [
+    [
+     "filtro_tolto=1",
+     "confronta"
+    ]
+   ],
+   "pezzi": [
+    "filtro_abitacolo"
+   ]
+  },
+  {
+   "id": "clima_cinghia",
+   "titolo": "Cambiare cinghia e tenditore, auto col clima",
+   "gruppo": "Climatizzatore",
+   "livello": 2,
+   "tempo": "1 ora e mezza",
+   "vista": "clima",
+   "passi": [
+    "ruota_via",
+    "cinghia_tolta",
+    "tenditore_tolto"
+   ],
+   "quando": [
+    "Cinghia con crepe o gole mancanti",
+    "Fischio accendendo il clima"
+   ],
+   "serve": [
+    "Cinghia 5PK1145",
+    "Tenditore, se il rullo fa rumore"
+   ],
+   "sicurezza": [
+    "Batteria staccata.",
+    "Cavalletti sotto la scocca: la ruota destra va tolta."
+   ],
+   "extra": [
+    [
+     "tenditore_tolto=1",
+     "confronta"
+    ]
+   ],
+   "pezzi": [
+    "cinghia_clima",
+    "tenditore_clima"
+   ]
+  },
+  {
+   "id": "clima_frizione",
+   "titolo": "Rifare la frizione del compressore",
+   "gruppo": "Climatizzatore",
+   "livello": 3,
+   "tempo": "2 ore",
+   "vista": "clima",
+   "passi": [
+    "ruota_via",
+    "cinghia_tolta",
+    "frizione_tolta"
+   ],
+   "quando": [
+    "Il clima stride e puzza di bruciato",
+    "Ronzio della puleggia, anche a clima spento",
+    "Bobina interrotta"
+   ],
+   "serve": [
+    "Kit frizione, o solo il pezzo rotto",
+    "Spessimetro",
+    "Pinza per anelli elastici"
+   ],
+   "sicurezza": [
+    "Batteria staccata.",
+    "Il gas non si tocca: non allentare nessun raccordo."
+   ],
+   "extra": [
+    [
+     "frizione_tolta=1",
+     "confronta"
+    ]
+   ],
+   "pezzi": [
+    "piattello_clima",
+    "puleggia_clima",
+    "bobina_clima"
+   ]
+  },
+  {
+   "id": "clima_compressore",
+   "titolo": "Cambiare il compressore del clima",
+   "gruppo": "Climatizzatore",
+   "livello": 3,
+   "tempo": "4 ore più la ricarica",
+   "vista": "clima",
+   "passi": [
+    "collegata",
+    "vuotato",
+    "ruota_via",
+    "cinghia_tolta",
+    "tubi_tolti",
+    "compressore_tolto",
+    "acceso"
+   ],
+   "quando": [
+    "Gira ma non comprime: le due pressioni sono vicine",
+    "Grippato o rumoroso dentro"
+   ],
+   "serve": [
+    "Compressore, con l'olio PAG 46",
+    "Filtro disidratatore NUOVO",
+    "Anelli verdi nuovi"
+   ],
+   "sicurezza": [
+    "Il gas liquido congela: guanti e occhiali.",
+    "Prima si recupera, poi si apre. Mai il contrario.",
+    "Chi recupera e ricarica per mestiere ha l'attestato F-gas."
+   ],
+   "extra": [
+    [
+     "inizio",
+     "prepara_clima"
+    ],
+    [
+     "compressore_tolto=1",
+     "confronta"
+    ],
+    [
+     "fine",
+     "cerca_perdite"
+    ]
+   ],
+   "pezzi": [
+    "compressore_clima"
+   ],
+   "senza": "Il filtro disidratatore va cambiato insieme: è nella lezione del condensatore."
+  },
+  {
+   "id": "clima_condensatore",
+   "titolo": "Cambiare condensatore e filtro disidratatore",
+   "gruppo": "Climatizzatore",
+   "livello": 3,
+   "tempo": "3 ore più la ricarica",
+   "vista": "clima",
+   "passi": [
+    "collegata",
+    "vuotato",
+    "ruota_via",
+    "tubi_tolti",
+    "sensore_tolto",
+    "liquido_tolto",
+    "condensatore_tolto",
+    "acceso"
+   ],
+   "quando": [
+    "Bucato da un sasso",
+    "Alette marce",
+    "Filtro: ogni volta che il circuito resta aperto"
+   ],
+   "serve": [
+    "Condensatore",
+    "Filtro disidratatore",
+    "Anelli verdi, 55 cm³ di olio PAG 46"
+   ],
+   "sicurezza": [
+    "Il gas liquido congela: guanti e occhiali.",
+    "Prima si recupera, poi si apre. Mai il contrario.",
+    "Chi recupera e ricarica per mestiere ha l'attestato F-gas.",
+    "Paraurti e griglia vanno tolti prima: gruppo 'Carrozzeria e interni'."
+   ],
+   "extra": [
+    [
+     "inizio",
+     "prepara_clima"
+    ],
+    [
+     "condensatore_tolto=1",
+     "confronta"
+    ],
+    [
+     "fine",
+     "cerca_perdite"
+    ]
+   ],
+   "pezzi": [
+    "condensatore_clima",
+    "filtro_disidratatore",
+    "tubo_mandata_clima",
+    "tubo_liquido_clima"
+   ],
+   "senza": "Paraurti, griglia e ripari: nel gioco sono nella vista Carrozzeria."
+  },
+  {
+   "id": "clima_valvola",
+   "titolo": "Cambiare la valvola di espansione",
+   "gruppo": "Climatizzatore",
+   "livello": 3,
+   "tempo": "2 ore più la ricarica",
+   "vista": "clima",
+   "passi": [
+    "collegata",
+    "vuotato",
+    "ruota_via",
+    "tubi_tolti",
+    "sensore_tolto",
+    "liquido_tolto",
+    "valvola_tolta",
+    "acceso"
+   ],
+   "quando": [
+    "Bassa vicina a zero con la carica giusta",
+    "Brina sul corpo della valvola"
+   ],
+   "serve": [
+    "Valvola di espansione",
+    "Quattro anelli verdi, olio PAG 46"
+   ],
+   "sicurezza": [
+    "Il gas liquido congela: guanti e occhiali.",
+    "Prima si recupera, poi si apre. Mai il contrario.",
+    "Chi recupera e ricarica per mestiere ha l'attestato F-gas."
+   ],
+   "extra": [
+    [
+     "inizio",
+     "prepara_clima"
+    ],
+    [
+     "valvola_tolta=1",
+     "confronta"
+    ],
+    [
+     "fine",
+     "cerca_perdite"
+    ]
+   ],
+   "pezzi": [
+    "valvola_espansione",
+    "tubo_aspirazione_clima"
+   ],
+   "senza": "Nel gioco i due tubi si tolgono interi: sull'auto basta staccarli dalla valvola."
+  },
+  {
+   "id": "clima_evaporatore",
+   "titolo": "Cambiare l'evaporatore",
+   "gruppo": "Climatizzatore",
+   "livello": 3,
+   "tempo": "Un giorno intero",
+   "vista": "clima",
+   "passi": [
+    "collegata",
+    "vuotato",
+    "ruota_via",
+    "tubi_tolti",
+    "sensore_tolto",
+    "liquido_tolto",
+    "valvola_tolta",
+    "filtro_tolto",
+    "evaporatore_tolto",
+    "acceso"
+   ],
+   "quando": [
+    "Perde dentro l'abitacolo",
+    "Muffa che nessuna schiuma toglie"
+   ],
+   "serve": [
+    "Evaporatore",
+    "Valvola: già che ci sei",
+    "Anelli verdi, 40 cm³ di olio PAG 46"
+   ],
+   "sicurezza": [
+    "Il gas liquido congela: guanti e occhiali.",
+    "Prima si recupera, poi si apre. Mai il contrario.",
+    "Chi recupera e ricarica per mestiere ha l'attestato F-gas.",
+    "PERICOLO AIRBAG: per togliere la plancia, batteria staccata e dieci minuti di attesa."
+   ],
+   "extra": [
+    [
+     "inizio",
+     "prepara_clima"
+    ],
+    [
+     "evaporatore_tolto=1",
+     "confronta"
+    ],
+    [
+     "fine",
+     "cerca_perdite"
+    ]
+   ],
+   "pezzi": [
+    "evaporatore_clima",
+    "termostato_clima",
+    "vaschetta_condensa"
+   ],
+   "senza": "La plancia si toglie prima: vista Plancia. Da fare con chi l'ha già fatto."
+  },
+  {
+   "id": "clima_sensore",
+   "titolo": "Cambiare il sensore di pressione",
+   "gruppo": "Climatizzatore",
+   "livello": 2,
+   "tempo": "1 ora più la ricarica",
+   "vista": "clima",
+   "passi": [
+    "collegata",
+    "vuotato",
+    "ruota_via",
+    "sensore_tolto",
+    "acceso"
+   ],
+   "quando": [
+    "Scanner e manometro dicono due pressioni diverse"
+   ],
+   "serve": [
+    "Sensore di pressione K120",
+    "Un anello verde"
+   ],
+   "sicurezza": [
+    "Il gas liquido congela: guanti e occhiali.",
+    "Prima si recupera, poi si apre. Mai il contrario.",
+    "Chi recupera e ricarica per mestiere ha l'attestato F-gas."
+   ],
+   "extra": [
+    [
+     "inizio",
+     "prepara_clima"
+    ],
+    [
+     "sensore_tolto=1",
+     "confronta"
+    ],
+    [
+     "fine",
+     "cerca_perdite"
+    ]
+   ],
+   "pezzi": [
+    "sensore_pressione_clima"
+   ]
   }
  ],
  "extra": {
@@ -2074,6 +2432,26 @@
     "Guarda il paraolio dell'albero motore: se è bagnato si cambia adesso"
    ],
    "perche": "Costa poco, e per arrivarci bisogna rifare tutto il lavoro."
+  },
+  "prepara_clima": {
+   "titolo": "Prepara il lavoro sul clima",
+   "fai": [
+    "Motore acceso col clima dieci minuti, poi spegni",
+    "Luogo aperto, niente fiamme e niente sigarette",
+    "Guanti e occhiali",
+    "Prepara tappi, anelli verdi nuovi e olio PAG 46"
+   ],
+   "perche": "Il manuale fa girare il clima prima del recupero: così l'olio torna in giro col gas e ne esce quello giusto.",
+   "attento": "In officina chi tocca il gas ha l'attestato F-gas. A casa: fai recuperare e ricaricare da loro, il resto lo puoi fare tu."
+  },
+  "cerca_perdite": {
+   "titolo": "Cerca le perdite",
+   "fai": [
+    "Cercafughe piano SOTTO ogni raccordo toccato",
+    "Torcia UV e occhiali gialli: il tracciante luccica",
+    "Macchia di olio e polvere su un raccordo = perde di lì"
+   ],
+   "perche": "Il gas pesa più dell'aria e scende: cercarlo sopra non serve."
   }
  },
  "passi": {
@@ -4651,6 +5029,273 @@
      "Ricontrolla dopo 50 km"
     ],
     "perche": "A ruota sospesa la coppia non si dà bene. |"
+   }
+  },
+  "clima": {
+   "collegata=1": {
+    "fai": [
+     "Occhiali e guanti",
+     "Motore spento, togli i due tappi e guardaci dentro: niente sporco",
+     "Pomelli degli attacchi tutti svitati",
+     "Rosso sull'alta, blu sulla bassa: clac",
+     "Avvita i pomelli: aprono le valvoline"
+    ],
+    "perche": "Le due prese hanno misure diverse: non si possono scambiare.",
+    "attento": "PERICOLO: il gas liquido congela pelle e occhi, a meno 26 gradi. Guanti e occhiali. Mai vicino a fiamme: bruciando diventa velenoso."
+   },
+   "vuotato=1": {
+    "fai": [
+     "Leggi i due manometri a motore spento: uguali",
+     "Avvia il recupero e aspetta lo zero",
+     "Aspetta altri cinque minuti: se risale, ripeti",
+     "Scrivi quanti grammi sono usciti e quanto olio c'è nell'ampolla"
+    ],
+    "perche": "Gli stessi grammi dicono se perdeva. L'olio uscito va rimesso, pari pari.",
+    "attento": "Mai aprire un raccordo con pressione dentro. Mai lasciar andare il gas nell'aria: è vietato."
+   },
+   "cinghia_tolta=1": {
+    "fai": [
+     "Disegna il giro della cinghia, o fai una foto",
+     "Chiave sul tenditore, tira e tieni",
+     "Sfila la cinghia e lascia tornare piano il tenditore",
+     "Gira a mano tutte le pulegge: mute e senza gioco"
+    ],
+    "perche": "Con la cinghia tolta ogni cuscinetto si sente da solo: è l'occasione per provarli tutti."
+   },
+   "cinghia_tolta=0": {
+    "fai": [
+     "Pulegge pulite e asciutte",
+     "Cinghia nuova di lunghezza 1145 mm, cinque gole",
+     "Segui il disegno, il tenditore per ultimo",
+     "Controlla col dito che ogni gola sia al suo posto",
+     "Due giri del motore a mano"
+    ],
+    "attento": "Una gola fuori posto e la cinghia si sfilaccia in dieci minuti."
+   },
+   "tenditore_tolto=1": {
+    "fai": [
+     "Svita la vite centrale",
+     "Tira il tenditore dritto",
+     "Gira il rullo: deve essere muto e senza gioco"
+    ]
+   },
+   "tenditore_tolto=0": {
+    "fai": [
+     "Il dentino dietro nel suo foro",
+     "Vite a mano, poi stretta",
+     "Muovi il braccio con la chiave: torna da solo, senza scatti"
+    ]
+   },
+   "frizione_tolta=1": {
+    "fai": [
+     "Ferma il piattello con l'attrezzo a due perni, o una cinghietta",
+     "Svita la vite centrale e sfila il piattello",
+     "Raccogli gli spessori sull'albero: contali",
+     "Pinza da anelli, togli l'anello elastico",
+     "Sfila la puleggia dritta, poi l'altro fermo e la bobina",
+     "Stacca la spina L20"
+    ],
+    "perche": "La frizione sta fuori dal circuito: il gas non si tocca."
+   },
+   "frizione_tolta=0": {
+    "fai": [
+     "Bobina col dentino nella sua tacca, spina verso la sua guida",
+     "Puleggia a fondo: gira libera e non tocca la bobina",
+     "Anello elastico, lato smussato verso la puleggia",
+     "Gli spessori di prima, poi piattello e vite",
+     "Spessimetro in tre punti: tra 0,35 e 0,65 mm",
+     "Prova coi 12 volt: clac netto"
+    ],
+    "perche": "Troppo gioco: slitta e brucia. Troppo poco: striscia anche da spento."
+   },
+   "tubi_tolti=1": {
+    "fai": [
+     "Controlla ancora: manometri a zero",
+     "Pulisci attorno ai raccordi",
+     "Via la vite M6, sfila il tubo dritto",
+     "Tappa SUBITO tubo e compressore",
+     "Butta gli anelli verdi vecchi"
+    ],
+    "perche": "Aperto più di sei ore, il manuale chiede il lavaggio del circuito.",
+    "attento": "PERICOLO: il gas liquido congela pelle e occhi, a meno 26 gradi. Guanti e occhiali. Mai vicino a fiamme: bruciando diventa velenoso."
+   },
+   "tubi_tolti=0": {
+    "fai": [
+     "Anelli verdi NUOVI, bagnati con olio PAG 46",
+     "Togli i tappi all'ultimo momento",
+     "Infila il tubo dritto con le dita, fino in fondo",
+     "Solo adesso la vite"
+    ],
+    "attento": "Se tiri il tubo con la vite pizzichi l'anello: perderà piano, per anni."
+   },
+   "compressore_tolto=1": {
+    "fai": [
+     "Stacca la spina L20",
+     "Reggilo da sotto: pesa quasi cinque chili",
+     "Togli le tre viti e calalo",
+     "Vuota l'olio in un misurino e guardalo: nero o con limatura = lavaggio dei tubi"
+    ],
+    "perche": "Quanto olio esce dal vecchio dice quanto lasciarne nel nuovo."
+   },
+   "compressore_tolto=0": {
+    "fai": [
+     "Togli dal nuovo l'olio di troppo: deve averne quanto il vecchio",
+     "Infila le tre viti a mano, poi alla coppia",
+     "Riattacca la spina L20",
+     "Gira l'albero a mano dieci volte"
+    ],
+    "perche": "L'olio fermo davanti alle spirali non si schiaccia: girando a mano si sposta.",
+    "attento": "Compressore grippato: senza lavare i tubi e cambiare il filtro, il nuovo dura un mese."
+   },
+   "sensore_tolto=1": {
+    "fai": [
+     "Circuito vuoto, manometri a zero",
+     "Stacca la spina a tre fili",
+     "Chiave da 14, svita e tappa il foro"
+    ]
+   },
+   "sensore_tolto=0": {
+    "fai": [
+     "Anello nuovo con un velo d'olio",
+     "Avvita a mano, poi alla coppia",
+     "Spina fino al clac"
+    ]
+   },
+   "liquido_tolto=1": {
+    "fai": [
+     "Togli i dadi ai due capi",
+     "Libera il tubo dalle fascette, senza piegarlo",
+     "Tappa i due capi",
+     "Passa il dito lungo il tubo: una piega si sente"
+    ]
+   },
+   "liquido_tolto=0": {
+    "fai": [
+     "Anelli nuovi e oliati ai due capi",
+     "Appoggia il tubo, dadi a mano",
+     "Rimetti le fascette, poi stringi",
+     "Il tubo non deve toccare niente che vibri"
+    ]
+   },
+   "condensatore_tolto=1": {
+    "fai": [
+     "Paraurti, griglia e ripari già via",
+     "Togli la staffa del filtro",
+     "Quattro viti",
+     "Sfila il condensatore in avanti, dritto, col filtro attaccato",
+     "Copri le alette del radiatore con un cartone"
+    ],
+    "attento": "Le alette tagliano e si piegano con un dito."
+   },
+   "condensatore_tolto=0": {
+    "fai": [
+     "Olio nel condensatore nuovo: 40 cm³",
+     "Filtro disidratatore NUOVO, aperto adesso, con 15 cm³ d'olio",
+     "Infila dritto davanti al radiatore",
+     "Viti, poi la staffa del filtro"
+    ],
+    "perche": "Il filtro è pieno di granuli che bevono acqua. Aperto all'aria si riempie in poche ore."
+   },
+   "valvola_tolta=1": {
+    "fai": [
+     "Due viti lunghe da 8",
+     "Tira la valvola dritta verso il motore",
+     "Tappa i due tubi dell'evaporatore",
+     "Butta i quattro anelli"
+    ],
+    "perche": "La valvola non si ripara e non si regola: si cambia."
+   },
+   "valvola_tolta=0": {
+    "fai": [
+     "Quattro anelli nuovi e oliati",
+     "Infila la valvola sui tubi, dritta",
+     "Le due viti poco alla volta, alternandole"
+    ],
+    "attento": "Vite tirata tutta da una parte: valvola storta e perdita."
+   },
+   "filtro_tolto=1": {
+    "fai": [
+     "Chiave tolta",
+     "Trova lo sportello sotto la consolle",
+     "Sfila il filtro piano, in basso: cadono foglie",
+     "Guarda la freccia del verso dell'aria"
+    ]
+   },
+   "filtro_tolto=0": {
+    "fai": [
+     "Aspira foglie e polvere dal vano",
+     "Filtro nuovo con la freccia nel verso giusto",
+     "Spingi finché è in piano, richiudi",
+     "Ventola alla 4: senti quanta aria in più"
+    ]
+   },
+   "evaporatore_tolto=1": {
+    "fai": [
+     "Vaschetta della condensa: quattro viti",
+     "Apri i due gusci della scatola",
+     "Segna in quali alette è infilata la sonda del termostato, poi sfilala",
+     "Tira fuori l'evaporatore dritto"
+    ],
+    "perche": "Prima va tolta tutta la plancia: vista 'Plancia'. È il lavoro più lungo di questa pagina."
+   },
+   "evaporatore_tolto=0": {
+    "fai": [
+     "Olio nell'evaporatore nuovo: 40 cm³",
+     "Sonda nelle stesse alette, alla stessa profondità",
+     "Chiudi i gusci e la vaschetta",
+     "Versa un bicchiere d'acqua: deve uscire sotto l'auto"
+    ],
+    "attento": "Sonda nel posto sbagliato: l'evaporatore gela, o il clima stacca di continuo."
+   },
+   "vuotato=0": {
+    "fai": [
+     "Pompa del vuoto: almeno mezz'ora",
+     "Chiudi e aspetta dieci minuti: non deve risalire",
+     "Olio: quello uscito più quello dei pezzi nuovi",
+     "Tracciante, una dose",
+     "Carica 500 grammi, a peso, a motore spento",
+     "Aspetta cinque minuti prima di accendere"
+    ],
+    "perche": "Il vuoto toglie l'aria e fa bollire via l'acqua. Una ricarica senza vuoto è peggio di nessuna ricarica.",
+    "attento": "Dose della Panda 1.2: 500 grammi, più o meno 40 (manuale Fiat). Troppo gas raffredda MENO."
+   },
+   "acceso=1": {
+    "fai": [
+     "Motore al minimo, clima acceso, ventola alla 3, ricircolo",
+     "Aspetta dieci minuti",
+     "Bassa circa 2 bar, alta circa 12 con 25 gradi fuori",
+     "Termometro nella bocchetta: circa 6 gradi"
+    ]
+   },
+   "acceso=0": {
+    "fai": [
+     "Spegni il clima, poi il motore",
+     "Aspetta che le due lancette si avvicinino"
+    ]
+   },
+   "collegata=0": {
+    "fai": [
+     "Chiudi i pomelli e stacca gli attacchi",
+     "Tappi sulle prese, stretti a mano",
+     "Etichetta: data, grammi, olio"
+    ]
+   },
+   "ruota_via=1": {
+    "fai": [
+     "Allenta i bulloni a terra, poi cric e cavalletto",
+     "Via la ruota destra e il riparo di plastica",
+     "Stacca il meno della batteria",
+     "Scosta la stazione, se c'è"
+    ],
+    "attento": "Cavalletti sotto la scocca, sempre. Il cric alza, non regge."
+   },
+   "ruota_via=0": {
+    "fai": [
+     "Riparo con tutte le sue viti: tiene l'acqua lontana dalla cinghia",
+     "Ruota, bulloni a mano",
+     "Auto a terra, in croce alla coppia",
+     "Riattacca la batteria"
+    ]
    }
   }
  }

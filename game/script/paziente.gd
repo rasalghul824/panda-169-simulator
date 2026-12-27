@@ -438,7 +438,7 @@ func _rele() -> String:
 	metti("minimo")
 	var c := circuito
 	var out := {}
-	for k in [{"luci": 3, "clacson": 1, "motore_caldo": 1, "fendinebbia": 1}, {"motore_caldo": 2}]:
+	for k in [{"luci": 3, "clacson": 1, "motore_caldo": 1, "fendinebbia": 1, "ventola": 1, "clima": 1}, {"motore_caldo": 2}]:
 		c.comanda(k)
 		for i: String in c.e:
 			if c.e[i].tipo == "rele" and i[0] == "T" and c.chiusi[i] and c.e[i].get("r", 0.0) >= 1e9:
@@ -731,6 +731,112 @@ func _pressione_olio() -> String:
 	if not metti("minimo").acceso:
 		return NON_PARTE
 	return "%s bar al minimo, %s a 4000 giri" % [virgola(p.olio[0], 2), virgola(p.olio[1])]
+
+
+# --- Climatizzatore: fisica in clima_gas.gd ---------------------------------------------------------------------------
+## Clima acceso, ventola alla terza, motore al minimo. Vuoto se il motore non parte. perche: "va", "poco gas", "troppa pressione", "gela", "ghiaccio", "corrente".
+func clima() -> Dictionary:
+	if not metti("minimo").acceso:
+		return {}
+	var c := circuito.comanda({"ventola": 3, "clima": 1})
+	var x := {}
+	for k: String in ["gas", "aria", "acqua", "valvola", "strozza", "spirali", "flusso", "sensore"]:
+		x[k] = float(p["cl_" + k])
+	x.ventola = absf(c.ampere.N12a) > 3.0
+	x.slitta = p.cl_traferro > 0.9 or absf(c.ampere.L20) > 0.5 and absf(c.ampere.L20) < 2.6
+	var perche := ClimaGas.stato(x)
+	if perche == "poco gas":
+		c.comanda({"pressione_gas": 1})
+	var va := absf(c.ampere.L20) > 1.0
+	return {"x": x, "va": va, "spia": c.luce("H80l") > 0.3, "perche": perche if va or perche == "poco gas" else "corrente", "volt": c.v("cl6", "31A"), "r": ClimaGas.regime(x)}
+
+
+func _clima_comando() -> String:
+	var k := clima()
+	if k.is_empty():
+		return NON_PARTE
+	if not k.spia:
+		return "La spia del pulsante non si accende, nessun clac"
+	if not k.va:
+		return "Spia accesa, nessun clac: il compressore non attacca"
+	if k.x.slitta:
+		return "Clac, poi stride e puzza di bruciato"
+	return {"ghiaccio": "Clac, aria fredda. Dopo dieci minuti si scalda, poi torna fredda da sola", "gela": "Clac, poi attacca e stacca di continuo",
+		"troppa pressione": "Clac, dopo un minuto stacca, poi riattacca"}.get(k.perche, "Clac, i giri calano un attimo e tornano su")
+
+
+func _clima_bocchette() -> String:
+	var k := clima()
+	if k.is_empty():
+		return NON_PARTE
+	var t: float = k.r.bocchette if k.va else ClimaGas.FUORI
+	return "%d °C, fuori ce ne sono 25" % roundi(t) + (", ma a volte sale a 20" if k.perche == "ghiaccio" else "") + (", e ne esce poca" if k.x.flusso < 0.6 else "")
+
+
+func _clima_fermo() -> String:
+	return "%s bar su tutti e due" % virgola(ClimaGas.fermo({"gas": p.cl_gas, "aria": p.cl_aria}))
+
+
+func _clima_manometri() -> String:
+	var k := clima()
+	if k.is_empty():
+		return NON_PARTE
+	if not k.va:
+		return "Fermi tutti e due a %s bar" % virgola(ClimaGas.fermo(k.x))
+	if k.perche == "troppa pressione":
+		return "Bassa %s, alta sale fino a 28 bar e il compressore stacca" % virgola(k.r.bassa)
+	return "Bassa %s, alta %s bar" % [virgola(k.r.bassa), virgola(k.r.alta)] + (". Dopo dieci minuti la bassa crolla sotto zero, poi si riprende" if k.perche == "ghiaccio" else "")
+
+
+func _clima_tubi() -> String:
+	var k := clima()
+	if k.is_empty():
+		return NON_PARTE
+	if not k.va:
+		return "Tutti a 25 °C"
+	return "Mandata %d, liquido %d, ritorno %d °C" % [roundi(k.r.mandata), roundi(k.r.liquido), roundi(k.r.ritorno)] + (". Il tubo del liquido è freddo dopo la piega" if p.cl_strozza < 0.6 else ". Brina sulla valvola" if p.cl_valvola < 0.6 else "")
+
+
+func _clima_perdite() -> String:
+	return "Suona e luccica: " + p.cl_dove if p.cl_dove else "Nessuna traccia"
+
+
+func _clima_recupero() -> String:
+	return "%d grammi" % (roundi(p.cl_gas / 10.0) * 10) + (", e molta aria" if p.cl_aria > 0.3 else "")
+
+
+func _clima_tenuta() -> String:
+	var x := {"gas": 0.0, "aria": 0.0, "acqua": float(p.cl_acqua)}
+	var m := ClimaGas.vuoto(x, 1013.0, 15.0, p.cl_perde)
+	return "%d mbar, dopo dieci minuti %d" % [roundi(m), roundi(ClimaGas.tenuta(x, m, 10.0, p.cl_perde))]
+
+
+func _clima_sensore() -> String:
+	if not metti("mar").dialoga():
+		return "Non si può fare: lo strumento non dialoga"
+	var x := {"gas": p.cl_gas, "aria": p.cl_aria, "sensore": p.cl_sensore}
+	var v := maxf(ClimaGas.fermo(x), 0.0)
+	return "Strumento %s, manometro %s bar" % [virgola(ClimaGas.sensore(x, v)), virgola(v)]
+
+
+func _clima_traferro() -> String:
+	return virgola(p.cl_traferro) + " mm"
+
+
+func _clima_bobina() -> String:
+	metti("fermo")
+	return "interrotta" if circuito.e.L20.get("r", 0.0) >= 1e9 else "3,7 ohm"
+
+
+func _clima_volt() -> String:
+	var k := clima()
+	if k.is_empty():
+		return NON_PARTE
+	return "Più di 12 V" if k.volt > 12.0 else virgola(absf(k.volt)) + " V"
+
+
+func _clima_filtro() -> String:
+	return "Pulito, aria forte" if p.cl_flusso > 0.9 else "Intasato di foglie e polvere, aria fiacca" if p.cl_flusso < 0.6 else "Pulito, ma l'aria è un po' fiacca"
 
 
 ## Tutto quello che si puo' sapere di quest'auto.

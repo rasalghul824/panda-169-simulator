@@ -1,0 +1,31 @@
+{
+ "id": "vite_piattello_clima",
+ "nome": "Vite del piattello",
+ "gruppo": "clima",
+ "veicolo": "Fiat Panda (169) 1.2 8v, versione col climatizzatore manuale",
+ "quantita_per_auto": 1,
+ "codici": {"oem": [], "equivalenti": []},
+ "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+ "quote": {
+  "diametro_filetto": {"valore": 6.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "passo_filetto": {"valore": 1.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "lunghezza": {"valore": 16.0, "unita": "mm", "stato": "stimato", "nota": "Ricavata dallo spessore da stringere. Da misurare."},
+  "chiave": {"valore": 10.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "altezza_testa": {"valore": 6.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "diametro_flangia": {"valore": 14.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+ },
+ "varianti": {
+  "nuova": {"etichetta": "Nuova", "modello": "res://modelli/vite_piattello_clima_nuova.glb"}
+ },
+ "ispezione": {
+  "invito": "Guarda filetto e spigoli.",
+  "azione": "Ispeziona",
+  "nuova": {"esito": 0, "testo": "Blocca il piattello sull'albero del compressore"}
+ },
+ "mostra": [["Filetto", "diametro_filetto"], ["Lunghezza", "lunghezza"], ["Chiave", "chiave"]],
+ "serraggi": {
+  "piattello": {"valore": 13, "unita": "Nm", "stato": "da_confermare", "nota": "Valore usuale per questi compressori. Da confermare."}
+ },
+ "montaggio": {"origine": "sotto la testa", "asse_godot": "gambo verso -Y"},
+ "fonti": {}
+}

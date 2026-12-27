@@ -1,0 +1,34 @@
+{
+ "id": "vite_clima_m6",
+ "nome": "Vite M6 dei raccordi",
+ "gruppo": "clima",
+ "veicolo": "Fiat Panda (169) 1.2 8v, versione col climatizzatore manuale",
+ "quantita_per_auto": 6,
+ "codici": {"oem": [], "equivalenti": []},
+ "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+ "quote": {
+  "diametro_filetto": {"valore": 6.0, "unita": "mm", "stato": "catalogo", "fonte": "coppie"},
+  "passo_filetto": {"valore": 1.0, "unita": "mm", "stato": "catalogo", "fonte": "coppie"},
+  "lunghezza": {"valore": 25.0, "unita": "mm", "stato": "stimato", "nota": "Ricavata dallo spessore da stringere. Da misurare."},
+  "chiave": {"valore": 10.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "altezza_testa": {"valore": 6.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "diametro_flangia": {"valore": 14.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+ },
+ "varianti": {
+  "nuova": {"etichetta": "Nuova", "modello": "res://modelli/vite_clima_m6_nuova.glb"}
+ },
+ "ispezione": {
+  "invito": "Guarda filetto e spigoli.",
+  "azione": "Ispeziona",
+  "nuova": {"esito": 0, "testo": "Tiene i blocchetti dei tubi. Se la stringi troppo strappi il filetto nell'alluminio del compressore"}
+ },
+ "mostra": [["Filetto", "diametro_filetto"], ["Lunghezza", "lunghezza"], ["Chiave", "chiave"]],
+ "serraggi": {
+  "raccordo": {"valore": 9, "unita": "Nm", "stato": "catalogo", "fonte": "compressore_rr", "nota": "Procedura di smontaggio: raccordi sul compressore, M6, 0,9 daNm."}
+ },
+ "montaggio": {"origine": "sotto la testa", "asse_godot": "gambo verso -Y"},
+ "fonti": {
+  "compressore_rr": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752877",
+  "coppie": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2745917"
+ }
+}

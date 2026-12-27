@@ -1,0 +1,30 @@
+{
+ "id": "elettroventola_clima",
+ "nome": "Elettroventola col clima",
+ "gruppo": "clima",
+ "veicolo": "Fiat Panda (169) 1.2 8v, versione col climatizzatore manuale",
+ "quantita_per_auto": 1,
+ "codici": {"oem": [], "equivalenti": []},
+ "materiale": {"nome": "plastica", "densita_kg_m3": 1100},
+ "quote": {
+  "diametro_ventola": {"valore": 320.0, "unita": "mm", "stato": "stimato", "nota": "Più grande di quella senza clima. Da misurare."},
+  "potenza": {"valore": 235.0, "unita": "W", "stato": "stimato", "nota": "Dai ricambi: 234-235 W col clima, 85-100 senza. Da confermare."},
+  "pale": {"valore": 7, "unita": "n", "stato": "stimato", "nota": "Da misurare."},
+  "diametro_motore": {"valore": 94.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "profondita_telaio": {"valore": 52.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+ },
+ "varianti": {
+  "nuova": {"etichetta": "Buona", "modello": "res://modelli/elettroventola_clima_nuova.glb"},
+  "bruciata": {"etichetta": "Bruciata", "modello": "res://modelli/elettroventola_clima_bruciata.glb"}
+ },
+ "ispezione": {
+  "invito": "Spina staccata: girala con un dito.",
+  "azione": "Ispeziona",
+  "nuova": {"esito": 0, "testo": "Quando il clima è acceso gira anche a motore freddo: deve raffreddare il condensatore. PERICOLO: parte da sola"},
+  "bruciata": {"esito": 2, "testo": "Non gira più: da fermo la pressione alta sale finché la centralina stacca il compressore. In marcia invece il clima va"}
+ },
+ "mostra": [["Ventola", "diametro_ventola"], ["Potenza", "potenza"]],
+ "serraggi": {},
+ "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+ "fonti": {}
+}

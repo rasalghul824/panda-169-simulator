@@ -13,6 +13,7 @@ const COMPLETA := 40       ## Minuti della prova completa: si rifa' quello che h
 const CASI_DA := 6         ## Lavori consegnati prima dei casi difficili (due guasti insieme, o uno che va e viene).
 const CASI_QUANTI := 0.2   ## Quanti clienti ne portano uno. Stimato.
 const TORNA := 2           ## Giorni prima che torni chi e' ripartito col difetto.
+const GAS := 60            ## Minuti di stazione dopo aver aperto il circuito del clima: recupero, vuoto, tenuta, carica. Stimato.
 const DIRETTA := 60        ## Minuti per un pezzo che nel gioco non si smonta passo per passo. Stimato.
 const RIPOSO := 12         ## Lavori prima che lo stesso guasto possa tornare.
 const NOMI := ["Carla", "Marco", "Giulia", "Piero", "Anna", "Tommaso", "Lucia", "Renato", "Sara", "Bruno", "Elena", "Franco", "Marta", "Dario", "Rosa", "Ivano", "Paola", "Nicola", "Teresa", "Fabio"]
@@ -223,7 +224,11 @@ static var _tempi := {}
 
 
 static func riparazione(sospetto: String) -> int:
-	return int(strada(sospetto).get("minuti", DIRETTA))
+	return int(strada(sospetto).get("minuti", DIRETTA)) + gas(sospetto)
+
+
+static func gas(sospetto: String) -> int:
+	return GAS if sospetto in RicaricaClima.APRONO else 0
 
 
 static func strada(sospetto: String) -> Dictionary:
@@ -363,6 +368,8 @@ func rendi(l: Dictionary) -> void:
 ## Il pezzo nuovo e' al suo posto. Se non era lui il difetto resta, e si scopre solo al collaudo.
 func monta(l: Dictionary) -> void:
 	l.montato = l.ordine.pezzo
+	if gas(l.montato):
+		passa(GAS)
 	if l.montato in colpevoli(l):
 		_riparato(l)
 	elif not l.montato in l.sbagliati:
@@ -380,14 +387,15 @@ func _riparato(l: Dictionary) -> void:
 
 
 ## Il filo malato e' stato giuntato durante la diagnosi: niente ricambio, solo un po' di materiale. Resta il collaudo.
-func giunta(l: Dictionary, euro: float) -> void:
+## Vale anche per la carica del gas rifatta con la stazione: `pezzo` dice quale lavoro.
+func giunta(l: Dictionary, euro: float, pezzo := "") -> void:
 	var coi_fili := restano(l).filter(func(i: String) -> bool: return guasto(i).has("circuito") or i == "massa_sensori")
-	l.montato = guasto(coi_fili[0] if coi_fili else l.guasto).colpevole
+	l.montato = pezzo if pezzo else guasto(coi_fili[0] if coi_fili else l.guasto).colpevole
 	_riparato(l)
 	l.giuntato += euro
 	l.filo = l.montato
 	l.costi += euro
-	_segna("Filo, giunti e guaina, per %s" % l.nome, -euro)
+	_segna("%s, per %s" % ["Gas e olio" if pezzo else "Filo, giunti e guaina", l.nome], -euro)
 
 
 # --- fine lavoro ----------------------------------------------------------------------------------------------------
@@ -456,7 +464,7 @@ func conto(l: Dictionary) -> Array:
 	var pezzo := 0.0
 	for p: String in montati:
 		var euro: float = snappedf(l.giuntato * 2.0, 0.01) if _coi_giunti(l, p) else Listino.prezzo(Paziente.dati().sospetti[p].pezzo).euro
-		righe.append(["Filo rifatto: materiale" if _coi_giunti(l, p) else nome_pezzo(p), euro])
+		righe.append(["Gas e olio" if p == "carica_gas" else "Filo rifatto: materiale" if _coi_giunti(l, p) else nome_pezzo(p), euro])
 		pezzo += euro
 	if l.torna:
 		righe.append(["Era già stata qui: metà manodopera", -snappedf(righe[0][1] / 2.0, 0.01)])

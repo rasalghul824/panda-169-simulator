@@ -1,0 +1,31 @@
+{
+ "id": "dado_clima_m6",
+ "nome": "Dado M6 dei raccordi",
+ "gruppo": "clima",
+ "veicolo": "Fiat Panda (169) 1.2 8v, versione col climatizzatore manuale",
+ "quantita_per_auto": 3,
+ "codici": {"oem": [], "equivalenti": []},
+ "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+ "quote": {
+  "diametro_filetto": {"valore": 6.0, "unita": "mm", "stato": "catalogo", "fonte": "coppie"},
+  "passo_filetto": {"valore": 1.0, "unita": "mm", "stato": "catalogo", "fonte": "coppie"},
+  "altezza": {"valore": 6.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "chiave": {"valore": 10.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+ },
+ "varianti": {
+  "nuovo": {"etichetta": "Nuovo", "modello": "res://modelli/dado_clima_m6_nuovo.glb"}
+ },
+ "ispezione": {
+  "invito": "Guardalo da vicino.",
+  "azione": "Ispeziona",
+  "nuovo": {"esito": 0, "testo": "Sui prigionieri del condensatore e della valvola"}
+ },
+ "mostra": [["Filetto", "diametro_filetto"], ["Chiave", "chiave"]],
+ "serraggi": {
+  "raccordo": {"valore": 9, "unita": "Nm", "stato": "catalogo", "fonte": "coppie", "nota": "Tabella delle coppie: raccordi M6, da 0,7 a 1,1 daNm. Qui il valore di mezzo."}
+ },
+ "montaggio": {"origine": "faccia d'appoggio", "asse_godot": "gambo verso -Y"},
+ "fonti": {
+  "coppie": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2745917"
+ }
+}

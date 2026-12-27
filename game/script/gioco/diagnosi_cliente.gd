@@ -93,6 +93,13 @@ func filo_rifatto(c: Dictionary, malato: bool, euro: float) -> void:
 	mostra_pagina(7)
 
 
+## Se era solo la carica, l'auto e' guarita con la stazione: niente pezzo da ordinare.
+func gas_a_posto() -> void:
+	if "carica_gas" in Carriera.colpevoli(lavoro) and not lavoro.ordine and not lavoro.montato:
+		annota("Gas rifatto a peso", "500 grammi")
+		gioco.gas_rifatto(lavoro)
+
+
 ## Quello che ha detto il cliente: chi torna, o chi ha ancora mezzo guasto, dice un'altra cosa.
 func sintomo() -> String:
 	return Carriera.sintomo(lavoro)

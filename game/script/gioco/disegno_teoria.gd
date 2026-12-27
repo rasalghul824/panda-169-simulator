@@ -205,6 +205,8 @@ func avanza(d: float) -> void:
 			_giro[0] += d * (7.0 if v("gradi") >= 95.0 else 0.0)
 			fase += d
 			_corre += d * 70.0
+		"clima":
+			_corre += d * 70.0
 		"frizione":
 			var arriva := 6.0 * presa(v("pedale"))
 			_vel = move_toward(_vel, arriva if presa(v("pedale")) > 0.0 else 0.0, d * (1.5 + 9.0 * presa(v("pedale"))))
@@ -1075,3 +1077,97 @@ func _ricarica() -> void:
 	_scrivi(Vector2(875, 305), "%s A" % _num(chiede), 32, CORRENTE, true)
 	_cerchio(Vector2(830, 440), 22, ROSSO if puo <= 0.0 else Color("3a2020"), FERRO_SCURO, 3.0)
 	_scrivi(Vector2(866, 448), "Spia", 22, TENUE)
+
+
+## Il circuito del freddo: a sinistra la parte alta, a destra la bassa. Con `curva` a 1, la pressione a cui bolle l'R134a. I conti sono di ClimaGas.
+func _clima() -> void:
+	var t := v("fuori", 25.0)
+	if v("curva") > 0.5:
+		_curva_del_gas(t)
+		return
+	var x := ClimaGas.SANO.duplicate()
+	for k: String in ["gas", "aria", "valvola"]:
+		x[k] = v(k, x[k])
+	x.ventola = v("ventola", 1.0) > 0.5
+	var perche := ClimaGas.stato(x, t)
+	var va_ora := v("acceso") > 0.5 and perche != "poco gas"
+	var r := ClimaGas.regime(x, false, t)
+	var fermo := maxf(ClimaGas.fermo(x, t), 0.0)
+	var alta: float = r.alta if va_ora else fermo
+	var bassa: float = r.bassa if va_ora else fermo
+	var caldo := CALDA if va_ora else FERRO
+	var liquido := ARANCIO if va_ora else FERRO
+	var freddo := FREDDA if va_ora else FERRO
+	var mandata := [Vector2(430, 470), Vector2(180, 470), Vector2(180, 380)]
+	var tubo := [Vector2(180, 170), Vector2(180, 95), Vector2(470, 95)]
+	var dopo := [Vector2(530, 95), Vector2(820, 95), Vector2(820, 170)]
+	var ritorno := [Vector2(820, 380), Vector2(820, 470), Vector2(570, 470)]
+	for y: Array in [[mandata, caldo, 16.0], [tubo, liquido, 9.0], [dopo, freddo, 9.0], [ritorno, freddo, 20.0]]:
+		_spezzata(y[0], Color(y[1], 0.5), y[2])
+		if va_ora:
+			_pallini(y[0], _corre, y[1].lightened(0.4), 5.0 if y[2] > 10.0 else 3.5, 34.0 if y[2] > 10.0 else 14.0)
+	# condensatore ed evaporatore, a serpentina
+	for y: Array in [[Vector2(100, 170), caldo, liquido], [Vector2(740, 170), freddo, freddo]]:
+		var o: Vector2 = y[0]
+		_scatola(Rect2(o, Vector2(160, 210)), Color("22303d"), FERRO)
+		for i in 7:
+			_riga(o + Vector2(14, 22 + i * 28), o + Vector2(146, 22 + i * 28), (y[2] as Color).lerp(y[1], i / 6.0), 8.0)
+	_scrivi(Vector2(278, 215), "Condensatore", 24)
+	_scrivi(Vector2(278, 243), "cede calore fuori", 20, TENUE)
+	_scrivi(Vector2(540, 345), "Evaporatore", 24)
+	_scrivi(Vector2(540, 373), "ruba calore dentro", 20, TENUE)
+	if va_ora:
+		for i in 3:
+			var d := 14.0 * fposmod(fase * 1.5 + i * 0.3, 1.0)
+			if x.ventola:
+				_freccia(Vector2(92, 215 + i * 60), Vector2(48 - d, 215 + i * 60), CALDA, 4.0)
+			_freccia(Vector2(908, 215 + i * 60), Vector2(950 + d, 215 + i * 60), FREDDA, 4.0)
+	_scrivi(Vector2(60, 415), "Ventola %s" % ("gira" if x.ventola else "FERMA"), 20, VERDE if x.ventola else ROSSO, true)
+	# valvola
+	_pieno([Vector2(470, 65), Vector2(500, 95), Vector2(470, 125)], FERRO, TESTO)
+	_pieno([Vector2(530, 65), Vector2(500, 95), Vector2(530, 125)], FERRO, TESTO)
+	_scrivi(Vector2(500, 48), "Valvola di espansione%s" % (": quasi chiusa" if x.valvola < 0.5 else ""), 22, ARANCIO, true)
+	if x.valvola < 0.5 and va_ora:
+		for i in 9:
+			_cerchio(Vector2(500, 95) + Vector2.from_angle(TAU * i / 9.0) * 40.0, 6.0, Color(0.9, 0.96, 1.0, 0.8))
+	# compressore
+	_cerchio(Vector2(500, 470), 62, FERRO_SCURO, FERRO, 5.0)
+	for i in 3:
+		var a := (fase * 5.0 if va_ora else 0.0) + TAU * i / 3.0
+		_riga(Vector2(500, 470), Vector2(500, 470) + Vector2.from_angle(a) * 44.0, TESTO, 6.0)
+	_scrivi(Vector2(500, 565), "Compressore%s" % ("" if va_ora else ": fermo, poco gas" if v("acceso") > 0.5 else ": spento"), 22, TESTO, true)
+	# manometri
+	_lancetta(Vector2(385, 315), 62, clampf(alta / 35.0, 0.0, 1.0), "ALTA", "%s bar" % _num(alta, 1), CALDA)
+	_lancetta(Vector2(650, 200), 62, clampf((bassa + 1.0) / 11.0, 0.0, 1.0), "BASSA", "%s bar" % _num(bassa, 1), FREDDA)
+	if va_ora:
+		_scrivi(Vector2(300, 508), "%d °C" % roundi(r.mandata), 24, CALDA, true)
+		_scrivi(Vector2(300, 78), "%d °C, liquido" % roundi(r.liquido), 22, ARANCIO, true)
+		_scrivi(Vector2(700, 508), "%d °C" % roundi(r.ritorno), 24, FREDDA, true)
+	_scrivi(Vector2(912, 440), "Aria: %d °C" % roundi(r.bocchette if va_ora else t), 24, FREDDA if va_ora and r.bocchette < 10.0 else TESTO, true)
+	if perche == "troppa pressione" and v("acceso") > 0.5:
+		_scrivi(Vector2(500, 402), "OLTRE 28 BAR: STACCA", 24, ROSSO, true)
+
+
+func _curva_del_gas(t: float) -> void:
+	var o := Vector2(130, 520)
+	var px := 7.4
+	var py := 15.5
+	_riga(o, o + Vector2(780, 0), FERRO, 3.0)
+	_riga(o, o - Vector2(0, 450), FERRO, 3.0)
+	for g in range(-20, 81, 20):
+		_scrivi(o + Vector2((g + 20) * px, 32), "%d°" % g, 20, TENUE, true)
+	for b in range(0, 26, 5):
+		_riga(o - Vector2(0, b * py), o + Vector2(750, -b * py), Color(FERRO, 0.18), 1.5)
+		_scrivi(o + Vector2(-38, 7 - b * py), str(b), 20, TENUE, true)
+	_scrivi(Vector2(120, 45), "bar al manometro", 20, TENUE)
+	var c := []
+	for g in range(-20, 81, 2):
+		c.append(o + Vector2((g + 20) * px, -(ClimaGas.p_sat(g) - ClimaGas.ATMOSFERA) * py))
+	_spezzata(c, ARANCIO, 5.0)
+	var p := ClimaGas.p_sat(t) - ClimaGas.ATMOSFERA
+	var qui := o + Vector2((t + 20) * px, -p * py)
+	_riga(Vector2(qui.x, o.y), qui, FREDDA, 2.0)
+	_riga(Vector2(o.x, qui.y), qui, FREDDA, 2.0)
+	_cerchio(qui, 11, FREDDA, TESTO, 3.0)
+	_scrivi(Vector2(330, 130), "A %d °C bolle a %s bar" % [roundi(t), _num(p, 1)], 32)
+	_scrivi(Vector2(330, 170), "Sotto la curva: gas. Sopra: liquido.", 21, TENUE)

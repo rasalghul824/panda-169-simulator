@@ -14723,5 +14723,830 @@
   ],
   "passo_mm": 1.08,
   "raggio_mm": 1.08
+ },
+ "alternatore_clima_nuovo": {
+  "file": "alternatore_clima_nuovo",
+  "min_mm": [
+   -275.3286,
+   -449.896,
+   -64.476
+  ],
+  "lati_mm": [
+   150.36,
+   182.58,
+   171.84
+  ],
+  "passo_mm": 3.58,
+  "raggio_mm": 3.58
+ },
+ "bobina_clima_bruciata": {
+  "file": "bobina_clima_bruciata",
+  "min_mm": [
+   -416.41,
+   -347.41,
+   75.59
+  ],
+  "lati_mm": [
+   120.9,
+   62.0,
+   93.0
+  ],
+  "passo_mm": 1.55,
+  "raggio_mm": 1.55
+ },
+ "bobina_clima_nuova": {
+  "file": "bobina_clima_bruciata",
+  "min_mm": [
+   -416.41,
+   -347.41,
+   75.59
+  ],
+  "lati_mm": [
+   120.9,
+   62.0,
+   93.0
+  ],
+  "passo_mm": 1.55,
+  "raggio_mm": 1.55
+ },
+ "cinghia_clima_nuova": {
+  "file": "cinghia_clima_nuova",
+  "min_mm": [
+   -398.1069,
+   -304.69,
+   -246.1354
+  ],
+  "lati_mm": [
+   372.45,
+   27.3,
+   429.0
+  ],
+  "passo_mm": 1.95,
+  "raggio_mm": 1.95
+ },
+ "cinghia_clima_screpolata": {
+  "file": "cinghia_clima_screpolata",
+  "min_mm": [
+   -398.1069,
+   -304.69,
+   -246.1354
+  ],
+  "lati_mm": [
+   372.45,
+   27.3,
+   429.0
+  ],
+  "passo_mm": 1.95,
+  "raggio_mm": 1.95
+ },
+ "compressore_clima_grippato": {
+  "file": "compressore_clima_grippato",
+  "min_mm": [
+   -420.2321,
+   -474.942,
+   38.8446
+  ],
+  "lati_mm": [
+   169.67,
+   209.38,
+   173.28
+  ],
+  "passo_mm": 3.61,
+  "raggio_mm": 3.61
+ },
+ "compressore_clima_nuovo": {
+  "file": "compressore_clima_grippato",
+  "min_mm": [
+   -420.2321,
+   -474.942,
+   38.8446
+  ],
+  "lati_mm": [
+   169.67,
+   209.38,
+   173.28
+  ],
+  "passo_mm": 3.61,
+  "raggio_mm": 3.61
+ },
+ "condensatore_clima_bucato": {
+  "file": "condensatore_clima_bucato",
+  "min_mm": [
+   -337.236,
+   -1022.2361,
+   -561.136
+  ],
+  "lati_mm": [
+   354.62,
+   690.2,
+   42.84
+  ],
+  "passo_mm": 2.38,
+  "raggio_mm": 2.38
+ },
+ "condensatore_clima_nuovo": {
+  "file": "condensatore_clima_bucato",
+  "min_mm": [
+   -337.236,
+   -1022.2361,
+   -561.136
+  ],
+  "lati_mm": [
+   354.62,
+   690.2,
+   42.84
+  ],
+  "passo_mm": 2.38,
+  "raggio_mm": 2.38
+ },
+ "dado_clima_m6_nuovo": {
+  "file": "dado_clima_m6_nuovo",
+  "min_mm": [
+   -6.5435,
+   -6.77,
+   -5.77
+  ],
+  "lati_mm": [
+   13.3,
+   7.7,
+   12.25
+  ],
+  "passo_mm": 0.35,
+  "raggio_mm": 0.35
+ },
+ "elettroventola_clima_bruciata": {
+  "file": "elettroventola_clima_bruciata",
+  "min_mm": [
+   -325.7,
+   -972.7,
+   -492.65
+  ],
+  "lati_mm": [
+   353.5,
+   633.5,
+   112.0
+  ],
+  "passo_mm": 3.5,
+  "raggio_mm": 3.5
+ },
+ "elettroventola_clima_nuova": {
+  "file": "elettroventola_clima_bruciata",
+  "min_mm": [
+   -325.7,
+   -972.7,
+   -492.65
+  ],
+  "lati_mm": [
+   353.5,
+   633.5,
+   112.0
+  ],
+  "passo_mm": 3.5,
+  "raggio_mm": 3.5
+ },
+ "evaporatore_clima_nuovo": {
+  "file": "evaporatore_clima_nuovo",
+  "min_mm": [
+   -694.338,
+   -745.938,
+   279.162
+  ],
+  "lati_mm": [
+   306.99,
+   212.24,
+   159.18
+  ],
+  "passo_mm": 3.79,
+  "raggio_mm": 3.79
+ },
+ "evaporatore_clima_sporco": {
+  "file": "evaporatore_clima_nuovo",
+  "min_mm": [
+   -694.338,
+   -745.938,
+   279.162
+  ],
+  "lati_mm": [
+   306.99,
+   212.24,
+   159.18
+  ],
+  "passo_mm": 3.79,
+  "raggio_mm": 3.79
+ },
+ "filtro_disidratatore_nuovo": {
+  "file": "filtro_disidratatore_nuovo",
+  "min_mm": [
+   -232.376,
+   -1023.876,
+   -556.876
+  ],
+  "lati_mm": [
+   212.76,
+   42.12,
+   42.12
+  ],
+  "passo_mm": 1.08,
+  "raggio_mm": 1.08
+ },
+ "filtro_disidratatore_saturo": {
+  "file": "filtro_disidratatore_nuovo",
+  "min_mm": [
+   -232.376,
+   -1023.876,
+   -556.876
+  ],
+  "lati_mm": [
+   212.76,
+   42.12,
+   42.12
+  ],
+  "passo_mm": 1.08,
+  "raggio_mm": 1.08
+ },
+ "or_clima_grande_nuovo": {
+  "file": "or_clima_grande_nuovo",
+  "min_mm": [
+   -9.79,
+   -1.77,
+   -9.79
+  ],
+  "lati_mm": [
+   19.6,
+   3.85,
+   19.6
+  ],
+  "passo_mm": 0.35,
+  "raggio_mm": 0.35
+ },
+ "or_clima_grande_schiacciato": {
+  "file": "or_clima_grande_schiacciato",
+  "min_mm": [
+   -9.79,
+   -1.32,
+   -9.79
+  ],
+  "lati_mm": [
+   19.6,
+   2.8,
+   19.95
+  ],
+  "passo_mm": 0.35,
+  "raggio_mm": 0.35
+ },
+ "or_clima_medio_nuovo": {
+  "file": "or_clima_medio_nuovo",
+  "min_mm": [
+   -8.49,
+   -1.72,
+   -8.49
+  ],
+  "lati_mm": [
+   17.15,
+   3.5,
+   18.2
+  ],
+  "passo_mm": 0.35,
+  "raggio_mm": 0.35
+ },
+ "or_clima_medio_schiacciato": {
+  "file": "or_clima_medio_schiacciato",
+  "min_mm": [
+   -8.49,
+   -1.2925,
+   -8.49
+  ],
+  "lati_mm": [
+   17.15,
+   2.8,
+   17.85
+  ],
+  "passo_mm": 0.35,
+  "raggio_mm": 0.35
+ },
+ "or_clima_piccolo_nuovo": {
+  "file": "or_clima_piccolo_nuovo",
+  "min_mm": [
+   -5.89,
+   -1.67,
+   -5.89
+  ],
+  "lati_mm": [
+   11.9,
+   3.5,
+   12.6
+  ],
+  "passo_mm": 0.35,
+  "raggio_mm": 0.35
+ },
+ "or_clima_piccolo_schiacciato": {
+  "file": "or_clima_piccolo_schiacciato",
+  "min_mm": [
+   -5.89,
+   -1.265,
+   -5.89
+  ],
+  "lati_mm": [
+   11.9,
+   2.8,
+   12.6
+  ],
+  "passo_mm": 0.35,
+  "raggio_mm": 0.35
+ },
+ "piattello_clima_consumato": {
+  "file": "piattello_clima_consumato",
+  "min_mm": [
+   -390.408,
+   -281.908,
+   73.592
+  ],
+  "lati_mm": [
+   97.28,
+   11.52,
+   99.2
+  ],
+  "passo_mm": 0.64,
+  "raggio_mm": 0.64
+ },
+ "piattello_clima_nuovo": {
+  "file": "piattello_clima_consumato",
+  "min_mm": [
+   -390.408,
+   -281.908,
+   73.592
+  ],
+  "lati_mm": [
+   97.28,
+   11.52,
+   99.2
+  ],
+  "passo_mm": 0.64,
+  "raggio_mm": 0.64
+ },
+ "puleggia_clima_nuova": {
+  "file": "puleggia_clima_nuova",
+  "min_mm": [
+   -393.936,
+   -306.936,
+   70.064
+  ],
+  "lati_mm": [
+   104.72,
+   28.16,
+   105.6
+  ],
+  "passo_mm": 0.88,
+  "raggio_mm": 0.88
+ },
+ "puleggia_clima_rumorosa": {
+  "file": "puleggia_clima_rumorosa",
+  "min_mm": [
+   -393.936,
+   -306.736,
+   70.064
+  ],
+  "lati_mm": [
+   104.72,
+   28.16,
+   105.6
+  ],
+  "passo_mm": 0.88,
+  "raggio_mm": 0.88
+ },
+ "puleggia_motore_clima_nuova": {
+  "file": "puleggia_motore_clima_nuova",
+  "min_mm": [
+   -185.904,
+   -320.854,
+   -242.904
+  ],
+  "lati_mm": [
+   157.08,
+   46.2,
+   158.4
+  ],
+  "passo_mm": 1.32,
+  "raggio_mm": 1.32
+ },
+ "radiatore_clima_nuovo": {
+  "file": "radiatore_clima_nuovo",
+  "min_mm": [
+   -341.096,
+   -996.096,
+   -540.596
+  ],
+  "lati_mm": [
+   382.72,
+   684.48,
+   117.76
+  ],
+  "passo_mm": 3.68,
+  "raggio_mm": 3.68
+ },
+ "scatola_clima_buona": {
+  "file": "scatola_clima_buona",
+  "min_mm": [
+   -728.234,
+   -755.234,
+   317.766
+  ],
+  "lati_mm": [
+   394.67,
+   362.32,
+   271.74
+  ],
+  "passo_mm": 6.47,
+  "raggio_mm": 6.47
+ },
+ "seeger_clima_nuovo": {
+  "file": "seeger_clima_nuovo",
+  "min_mm": [
+   -363.77,
+   -283.67,
+   100.23
+  ],
+  "lati_mm": [
+   44.8,
+   3.15,
+   44.1
+  ],
+  "passo_mm": 0.35,
+  "raggio_mm": 0.35
+ },
+ "sensore_pressione_clima_guasto": {
+  "file": "sensore_pressione_clima_guasto",
+  "min_mm": [
+   -33.342,
+   -371.342,
+   -555.442
+  ],
+  "lati_mm": [
+   22.57,
+   59.78,
+   24.4
+  ],
+  "passo_mm": 0.61,
+  "raggio_mm": 0.61
+ },
+ "sensore_pressione_clima_nuovo": {
+  "file": "sensore_pressione_clima_guasto",
+  "min_mm": [
+   -33.342,
+   -371.342,
+   -555.442
+  ],
+  "lati_mm": [
+   22.57,
+   59.78,
+   24.4
+  ],
+  "passo_mm": 0.61,
+  "raggio_mm": 0.61
+ },
+ "staffa_clima_nuova": {
+  "file": "staffa_clima_nuova",
+  "min_mm": [
+   -420.821,
+   -445.524,
+   -84.5201
+  ],
+  "lati_mm": [
+   304.38,
+   143.64,
+   246.24
+  ],
+  "passo_mm": 3.42,
+  "raggio_mm": 3.42
+ },
+ "staffa_filtro_clima_nuova": {
+  "file": "staffa_filtro_clima_nuova",
+  "min_mm": [
+   -208.496,
+   -1024.5924,
+   -558.9459
+  ],
+  "lati_mm": [
+   25.16,
+   77.52,
+   51.0
+  ],
+  "passo_mm": 0.68,
+  "raggio_mm": 0.68
+ },
+ "supporto_motore_clima_nuovo": {
+  "file": "supporto_motore_clima_nuovo",
+  "min_mm": [
+   -364.476,
+   -455.451,
+   -122.476
+  ],
+  "lati_mm": [
+   148.52,
+   243.32,
+   63.2
+  ],
+  "passo_mm": 1.58,
+  "raggio_mm": 1.58
+ },
+ "tappo_alta_clima_nuovo": {
+  "file": "tappo_alta_clima_nuovo",
+  "min_mm": [
+   -11.922,
+   -13.122,
+   -11.922
+  ],
+  "lati_mm": [
+   23.97,
+   17.85,
+   24.48
+  ],
+  "passo_mm": 0.51,
+  "raggio_mm": 0.51
+ },
+ "tappo_bassa_clima_nuovo": {
+  "file": "tappo_bassa_clima_nuovo",
+  "min_mm": [
+   -10.422,
+   -13.122,
+   -10.422
+  ],
+  "lati_mm": [
+   20.91,
+   17.85,
+   21.42
+  ],
+  "passo_mm": 0.51,
+  "raggio_mm": 0.51
+ },
+ "tenditore_clima_nuovo": {
+  "file": "tenditore_clima_nuovo",
+  "min_mm": [
+   -357.2863,
+   -339.784,
+   -46.3973
+  ],
+  "lati_mm": [
+   79.12,
+   70.52,
+   84.28
+  ],
+  "passo_mm": 1.72,
+  "raggio_mm": 1.72
+ },
+ "tenditore_clima_rumoroso": {
+  "file": "tenditore_clima_nuovo",
+  "min_mm": [
+   -357.2863,
+   -339.784,
+   -46.3973
+  ],
+  "lati_mm": [
+   79.12,
+   70.52,
+   84.28
+  ],
+  "passo_mm": 1.72,
+  "raggio_mm": 1.72
+ },
+ "termostato_clima_guasto": {
+  "file": "termostato_clima_guasto",
+  "min_mm": [
+   -668.672,
+   -628.6514,
+   365.728
+  ],
+  "lati_mm": [
+   117.8,
+   79.8,
+   22.8
+  ],
+  "passo_mm": 0.76,
+  "raggio_mm": 0.76
+ },
+ "termostato_clima_nuovo": {
+  "file": "termostato_clima_guasto",
+  "min_mm": [
+   -668.672,
+   -628.6514,
+   365.728
+  ],
+  "lati_mm": [
+   117.8,
+   79.8,
+   22.8
+  ],
+  "passo_mm": 0.76,
+  "raggio_mm": 0.76
+ },
+ "tubo_mandata_clima_nuovo": {
+  "file": "tubo_mandata_clima_nuovo",
+  "min_mm": [
+   -482.3618,
+   -413.79,
+   -565.29
+  ],
+  "lati_mm": [
+   262.55,
+   186.9,
+   734.25
+  ],
+  "passo_mm": 4.45,
+  "raggio_mm": 4.45
+ },
+ "tubo_mandata_clima_unto": {
+  "file": "tubo_mandata_clima_nuovo",
+  "min_mm": [
+   -482.3618,
+   -413.79,
+   -565.29
+  ],
+  "lati_mm": [
+   262.55,
+   186.9,
+   734.25
+  ],
+  "passo_mm": 4.45,
+  "raggio_mm": 4.45
+ },
+ "valvola_espansione_bloccata": {
+  "file": "valvola_espansione_bloccata",
+  "min_mm": [
+   -716.3001,
+   -665.2002,
+   238.15
+  ],
+  "lati_mm": [
+   96.0,
+   60.0,
+   63.0
+  ],
+  "passo_mm": 1.5,
+  "raggio_mm": 1.5
+ },
+ "valvola_espansione_nuova": {
+  "file": "valvola_espansione_nuova",
+  "min_mm": [
+   -716.3001,
+   -662.3,
+   238.15
+  ],
+  "lati_mm": [
+   96.0,
+   57.0,
+   67.5
+  ],
+  "passo_mm": 1.5,
+  "raggio_mm": 1.5
+ },
+ "vaschetta_clima_ingiallita": {
+  "file": "vaschetta_clima_ingiallita",
+  "min_mm": [
+   -596.466,
+   -272.966,
+   75.034
+  ],
+  "lati_mm": [
+   203.85,
+   190.26,
+   221.97
+  ],
+  "passo_mm": 4.53,
+  "raggio_mm": 4.53
+ },
+ "vaschetta_clima_nuova": {
+  "file": "vaschetta_clima_ingiallita",
+  "min_mm": [
+   -596.466,
+   -272.966,
+   75.034
+  ],
+  "lati_mm": [
+   203.85,
+   190.26,
+   221.97
+  ],
+  "passo_mm": 4.53,
+  "raggio_mm": 4.53
+ },
+ "vaschetta_condensa_buona": {
+  "file": "vaschetta_condensa_buona",
+  "min_mm": [
+   -647.102,
+   -783.502,
+   348.898
+  ],
+  "lati_mm": [
+   298.92,
+   46.53,
+   101.52
+  ],
+  "passo_mm": 1.41,
+  "raggio_mm": 1.41
+ },
+ "vaschetta_condensa_intasata": {
+  "file": "vaschetta_condensa_intasata",
+  "min_mm": [
+   -647.102,
+   -783.502,
+   348.898
+  ],
+  "lati_mm": [
+   298.92,
+   46.53,
+   101.52
+  ],
+  "passo_mm": 1.41,
+  "raggio_mm": 1.41
+ },
+ "vite_clima_m10_nuova": {
+  "file": "vite_clima_m10_nuova",
+  "min_mm": [
+   -12.496,
+   -47.496,
+   -12.496
+  ],
+  "lati_mm": [
+   25.16,
+   59.16,
+   27.2
+  ],
+  "passo_mm": 0.68,
+  "raggio_mm": 0.68
+ },
+ "vite_clima_m6_nuova": {
+  "file": "vite_clima_m6_nuova",
+  "min_mm": [
+   -8.034,
+   -26.034,
+   -8.034
+  ],
+  "lati_mm": [
+   16.45,
+   33.37,
+   16.92
+  ],
+  "passo_mm": 0.47,
+  "raggio_mm": 0.47
+ },
+ "vite_condensa_clima_nuova": {
+  "file": "vite_condensa_clima_nuova",
+  "min_mm": [
+   -6.358,
+   -12.858,
+   -6.358
+  ],
+  "lati_mm": [
+   12.87,
+   18.33,
+   13.65
+  ],
+  "passo_mm": 0.39,
+  "raggio_mm": 0.39
+ },
+ "vite_piattello_clima_nuova": {
+  "file": "vite_piattello_clima_nuova",
+  "min_mm": [
+   -8.034,
+   -17.034,
+   -8.034
+  ],
+  "lati_mm": [
+   16.45,
+   24.44,
+   18.8
+  ],
+  "passo_mm": 0.47,
+  "raggio_mm": 0.47
+ },
+ "vite_staffa_clima_nuova": {
+  "file": "vite_staffa_clima_nuova",
+  "min_mm": [
+   -12.496,
+   -31.496,
+   -12.496
+  ],
+  "lati_mm": [
+   25.16,
+   43.52,
+   27.2
+  ],
+  "passo_mm": 0.68,
+  "raggio_mm": 0.68
+ },
+ "vite_valvola_clima_nuova": {
+  "file": "vite_valvola_clima_nuova",
+  "min_mm": [
+   -6.924,
+   -42.924,
+   -6.924
+  ],
+  "lati_mm": [
+   13.86,
+   49.14,
+   13.86
+  ],
+  "passo_mm": 0.42,
+  "raggio_mm": 0.42
  }
 }

@@ -1,0 +1,30 @@
+{
+ "id": "tappo_bassa_clima",
+ "nome": "Tappo della presa di bassa",
+ "gruppo": "clima",
+ "veicolo": "Fiat Panda (169) 1.2 8v, versione col climatizzatore manuale",
+ "quantita_per_auto": 1,
+ "codici": {"oem": [], "equivalenti": []},
+ "materiale": {"nome": "plastica", "densita_kg_m3": 1100},
+ "quote": {
+  "diametro": {"valore": 17.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "diametro_presa": {"valore": 13.0, "unita": "mm", "stato": "stimato", "nota": "Raccordo rapido R134a, SAE J639: 13 mm la bassa, 16 l'alta. Così non si scambiano."},
+  "diametro_filetto": {"valore": 8.0, "unita": "mm", "stato": "catalogo", "fonte": "tappi"},
+  "altezza": {"valore": 16.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+ },
+ "varianti": {
+  "nuovo": {"etichetta": "Buono", "modello": "res://modelli/tappo_bassa_clima_nuovo.glb"}
+ },
+ "ispezione": {
+  "invito": "Guardalo da vicino.",
+  "azione": "Ispeziona",
+  "nuovo": {"esito": 0, "testo": "Blu. Non è un copripolvere: è la vera tenuta della presa, la valvolina sotto trafila sempre un poco. A mano, ben stretto"}
+ },
+ "mostra": [["Presa", "diametro_presa"], ["Filetto", "diametro_filetto"]],
+ "serraggi": {},
+ "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+ "fonti": {
+  "ricarica": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752386",
+  "tappi": "https://www.ackits.com/caps-primary-seals-and-valve-cores/service-port-caps"
+ }
+}

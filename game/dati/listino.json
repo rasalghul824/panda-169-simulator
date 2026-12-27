@@ -1,7 +1,7 @@
 {
  "nota": "Prezzi per un intervento, IVA compresa. 'prezzi': trovati online, con fonte. 'stime': ordine di grandezza per i pezzi senza fonte, scelto dall'inizio del nome; se non c'e' vale il gruppo della scheda, poi 'altro'. Un pezzo nuovo ha quindi sempre un prezzo, segnato come stimato. Trovata una fonte, spostare il pezzo in 'prezzi'.",
  "tariffa": {"valore": 40.96, "stato": "catalogo", "fonte": "missionline", "nota": "euro l'ora, senza IVA"},
- "stimati": {"sconto_officina": 0.2, "spese_giorno": 45, "soldi_inizio": 1500, "interesse_giorno": 0.01, "reso": 0.6, "vite_rotta": 4},
+ "stimati": {"sconto_officina": 0.2, "spese_giorno": 45, "soldi_inizio": 1500, "interesse_giorno": 0.01, "reso": 0.6, "vite_rotta": 4, "gas_clima": 35},
  "nota_stimati": "Tutti numeri di gioco, senza fonte. sconto_officina: quanto il ricambista toglie dal listino. reso: quanto rende un pezzo mai montato. vite_rotta: euro per ogni vite spezzata o rovinata.",
  "prezzi": {
   "batteria": [77.78, "autoparti", "52 Ah"],
@@ -29,13 +29,13 @@
   "interruttore_": 15, "pressostato": 9, "centralina_": 280, "centralina_abs": 350, "body_computer": 250, "cablaggio_": 60, "cavo_": 25, "morsetto_": 8,
   "motorino_": 65, "serratura_": 70, "alzacristallo_": 60, "plafoniera_": 15, "fanale_": 40, "faro_": 75, "freccia_": 8, "fendinebbia": 35,
   "clacson": 15, "devioguida": 70, "pulsantiera": 45, "attuatore_": 35, "valvola_": 12, "valvola_vapori": 30, "rampa_iniettori": 140, "pompa_benzina": 90,
-  "pompa_olio": 60, "pompa_freni": 65, "servofreno": 130, "filtro_": 10, "fasce_pistone": 70, "cinghia_distribuzione": 25, "cinghia_servizi": 12, "tenditore": 28,
+  "pompa_olio": 60, "pompa_freni": 65, "servofreno": 130, "filtro_": 10, "fasce_pistone": 70, "cinghia_distribuzione": 25, "cinghia_servizi": 12, "cinghia_clima": 14, "tenditore_clima": 35, "compressore_clima": 220, "condensatore_clima": 75, "evaporatore_clima": 90, "valvola_espansione": 30, "filtro_disidratatore": 22, "tubo_mandata_clima": 60, "tubo_aspirazione_clima": 60, "tubo_liquido_clima": 60, "alternatore_clima": 170, "filtro_abitacolo": 10, "or_clima": 1, "stazione_clima": 35, "tenditore": 28,
   "supporto_motore": 40, "supporto_": 18, "collettore_scarico": 230, "tubo_scarico": 95, "tubo_": 15, "manicotto_": 15, "disco_freno_ant": 45, "pastiglia_": 25,
   "perno_": 10, "cilindretto_": 14, "cuscinetto_": 30, "bielletta_": 14, "braccio_ant": 45, "braccio_": 15, "boccola_": 20, "semiasse_": 85,
   "pneumatico_": 55, "piantone_": 420, "scatola_sterzo": 190, "anello_sincronizzatore": 35, "forcella_": 45, "molla_gas": 28, "molla_": 20, "scontrino_": 12,
   "maniglia_": 25, "cerniera_": 25, "luce_": 9, "paratia": 120, "pianale": 150, "ventola_": 60, "terzo_stop": 30
  },
- "stime_gruppo": {"motore": 60, "cambio": 60, "frizione": 60, "elettrico": 40, "carrozzeria": 90, "porte": 60, "interni": 70, "plancia": 60, "scarico": 40, "alimentazione": 40, "raffreddamento": 25, "aria": 30, "scocca": 80, "cellula": 200},
+ "stime_gruppo": {"motore": 60, "cambio": 60, "frizione": 60, "elettrico": 40, "carrozzeria": 90, "porte": 60, "interni": 70, "plancia": 60, "scarico": 40, "alimentazione": 40, "raffreddamento": 25, "clima": 40, "aria": 30, "scocca": 80, "cellula": 200},
  "altro": 40,
  "fonti": {
   "autoparti": ["https://www.autoparti.it/fiat-panda", "Autoparti, ricambi Fiat Panda, 25 dicembre 2026, IVA compresa"],

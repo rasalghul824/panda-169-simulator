@@ -1,0 +1,37 @@
+{
+ "id": "compressore_clima",
+ "nome": "Compressore del clima",
+ "gruppo": "clima",
+ "veicolo": "Fiat Panda (169) 1.2 8v, versione col climatizzatore manuale",
+ "quantita_per_auto": 1,
+ "codici": {"oem": ["51747318", "46782669", "5A7875200"], "equivalenti": ["Denso DCP09004", "NRF 32183", "Nissens 89405"]},
+ "materiale": {"nome": "alluminio", "densita_kg_m3": 2700},
+ "quote": {
+  "diametro_corpo": {"valore": 112.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "lunghezza_corpo": {"valore": 158.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "bocca_aspirazione": {"valore": 18.0, "unita": "mm", "stato": "catalogo", "fonte": "bocche"},
+  "bocca_mandata": {"valore": 15.4, "unita": "mm", "stato": "catalogo", "fonte": "bocche"},
+  "olio": {"valore": 80, "unita": "ml", "stato": "catalogo", "fonte": "compressore", "nota": "Olio PAG 46 in tutto l'impianto. Altri ricambi scrivono 50 o 110 ml: vale l'etichetta del pezzo."},
+  "massa": {"valore": 4.86, "unita": "kg", "stato": "catalogo", "fonte": "peso", "nota": "Lordo, con la scatola."},
+  "orbita": {"valore": 4.5, "unita": "mm", "stato": "stimato", "nota": "Raggio con cui gira la spirale mobile. Stimato."}
+ },
+ "varianti": {
+  "nuovo": {"etichetta": "Buono", "modello": "res://modelli/compressore_clima_nuovo.glb"},
+  "grippato": {"etichetta": "Grippato", "modello": "res://modelli/compressore_clima_grippato.glb"}
+ },
+ "ispezione": {
+  "invito": "Cinghia tolta, corrente staccata: gira il piattello con la mano.",
+  "azione": "Ispeziona",
+  "nuovo": {"esito": 0, "testo": "Gira a mano dal piattello, morbido e senza scatti. Denso SCSB06 a spirali: due chiocciole, una ferma e una che oscilla, schiacciano il gas verso il centro"},
+  "grippato": {"esito": 2, "testo": "Non gira, e nell'olio c'è limatura. Non basta cambiarlo: la limatura è in tutto l'impianto. Lavaggio dei tubi, filtro disidratatore e valvola nuovi, o dura una settimana"}
+ },
+ "mostra": [["Corpo", "diametro_corpo"], ["Aspirazione", "bocca_aspirazione"], ["Mandata", "bocca_mandata"], ["Olio", "olio"]],
+ "serraggi": {},
+ "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+ "fonti": {
+  "bocche": "https://www.apairltd.com/product/25151-51747318-compresseur-original-oem-denso-scsb06-12v",
+  "compressore": "https://www.espertoautoricambi.it/fiat-ricambi/panda-169/17628/10454/compressore-componenti",
+  "compressore_rr": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752877",
+  "peso": "https://www.autodoc.parts/teamec/10345306"
+ }
+}

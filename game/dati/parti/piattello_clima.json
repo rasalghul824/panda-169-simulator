@@ -1,0 +1,28 @@
+{
+ "id": "piattello_clima",
+ "nome": "Piattello della frizione",
+ "gruppo": "clima",
+ "veicolo": "Fiat Panda (169) 1.2 8v, versione col climatizzatore manuale",
+ "quantita_per_auto": 1,
+ "codici": {"oem": [], "equivalenti": []},
+ "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+ "quote": {
+  "diametro": {"valore": 94.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "spessore": {"valore": 4.5, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "spessorino": {"valore": 0.5, "unita": "mm", "stato": "stimato", "nota": "Rondella sotto il mozzo: con lei si regola il traferro. Da misurare."}
+ },
+ "varianti": {
+  "nuovo": {"etichetta": "Buono", "modello": "res://modelli/piattello_clima_nuovo.glb"},
+  "consumato": {"etichetta": "Consumato", "modello": "res://modelli/piattello_clima_consumato.glb"}
+ },
+ "ispezione": {
+  "invito": "Guarda la faccia che tocca la puleggia.",
+  "azione": "Ispeziona",
+  "nuovo": {"esito": 0, "testo": "Faccia piana. A clima spento sta fermo mentre la puleggia gira; quando attacca fa clac e gira con lei"},
+  "consumato": {"esito": 1, "testo": "Faccia blu e rigata: slittava. Il traferro è cresciuto e a caldo la bobina non ce la fa più. A volte basta togliere uno spessorino"}
+ },
+ "mostra": [["Diametro", "diametro"], ["Spessorino", "spessorino"]],
+ "serraggi": {},
+ "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+ "fonti": {}
+}

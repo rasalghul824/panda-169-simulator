@@ -1,0 +1,40 @@
+{
+ "id": "sensore_pressione_clima",
+ "nome": "Sensore di pressione del gas",
+ "gruppo": "clima",
+ "veicolo": "Fiat Panda (169) 1.2 8v, versione col climatizzatore manuale",
+ "quantita_per_auto": 1,
+ "codici": {"oem": [], "equivalenti": []},
+ "materiale": {"nome": "ottone", "densita_kg_m3": 8000},
+ "quote": {
+  "diametro_filetto": {"valore": 10.0, "unita": "mm", "stato": "catalogo", "fonte": "sensore"},
+  "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "catalogo", "fonte": "sensore"},
+  "chiave": {"valore": 14.0, "unita": "mm", "stato": "catalogo", "fonte": "sensore"},
+  "pressione_minima": {"valore": 3.018, "unita": "bar", "stato": "catalogo", "fonte": "alfa", "nota": "Da qui in su il segnale è valido. Dal manuale di un'altra auto del gruppo, stesso tipo di sensore."},
+  "pressione_massima": {"valore": 29.508, "unita": "bar", "stato": "catalogo", "fonte": "alfa", "nota": "Come sopra."},
+  "alimentazione": {"valore": 5.0, "unita": "V", "stato": "catalogo", "fonte": "sensore"}
+ },
+ "varianti": {
+  "nuovo": {"etichetta": "Buono", "modello": "res://modelli/sensore_pressione_clima_nuovo.glb"},
+  "guasto": {"etichetta": "Guasto", "modello": "res://modelli/sensore_pressione_clima_guasto.glb"}
+ },
+ "ispezione": {
+  "invito": "Misura il segnale e confrontalo col manometro.",
+  "azione": "Ispeziona",
+  "nuovo": {"esito": 0, "testo": "Tre fili: 5 volt, massa, segnale. Più pressione, più volt. Dice alla centralina se può accendere il compressore e la ventola"},
+  "guasto": {"esito": 2, "testo": "Segnale fermo: la centralina legge una pressione che non c'è e tiene spento il compressore. Ha la sua valvolina: si cambia senza scaricare il gas? Solo se c'è davvero: il manuale fa scaricare"}
+ },
+ "mostra": [["Filetto", "diametro_filetto"], ["Chiave", "chiave"], ["Alimentazione", "alimentazione"]],
+ "serraggi": {
+  "sensore": {"valore": 8, "unita": "Nm", "stato": "catalogo", "fonte": "coppia_sensore", "nota": "Dal manuale della Grande Punto, stesso sensore K120: 0,8 daNm."}
+ },
+ "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+ "fonti": {
+  "alfa": "https://aftersales.fiat.com/elearnsections/frmMainPage.aspx?nodeID=939003527",
+  "coppia_sensore": "https://4cardata.info/elearn/199/2/199000000/199000002/199000006/199000071",
+  "schema": "https://4cardata.info/elearn/169/2/2009000/2000901/2001393/2751615",
+  "sensore": "https://www.autodoc.parts/car-parts/pressure-switch-10466/fiat/500",
+  "sensore_rr": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752885",
+  "spina_k120": "https://4cardata.info/elearn/169/2/2009000/2000901/2001393/169003368"
+ }
+}

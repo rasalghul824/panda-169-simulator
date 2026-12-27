@@ -50,6 +50,7 @@ L'utente ha approvato lo stile realistico e il 25 dicembre 2026 ha chiesto di es
 - Traverse, staffe, supporto batteria e pianale: come sopra, con `blender/scocca.py` e `game/dati/scocca.json`. Dopo ogni modifica ristendere i cavi elettrici.
 - Parafanghi, cofano, griglia e paraurti: come sopra, con `blender/carrozzeria.py` e `game/dati/carrozzeria.json`. Lamiere curve con `guscio`.
 - Filtro aria e riscaldamento: come sopra, con `blender/aria.py` e `game/dati/aria.json`.
+- Climatizzatore: come sopra, con `blender/clima.py`, `clima_forme.py` e `game/dati/clima.json`. Fisica del gas in `clima_gas.gd` e `tests/clima_gas.py` (cambiarle insieme). In `lavori.json` `servono` dice a mano quali passi vengono prima. E' la versione col clima: i pezzi che sostituisce sono in `AL_POSTO_DI`.
 - Plancia, condotti e traversa: come sopra, con `blender/plancia.py` e `game/dati/plancia.json`. Il pezzo si chiama `rivestimento_plancia`.
 - Scocca dell'abitacolo, porte e interni: come sopra, con `blender/cellula.py`, `porte.py`, `interni.py` e i loro json; superfici comuni in `blender/superfici.py`. Pannelli di lamiera con `scatolato`.
 - Tergicristallo e lavavetri davanti: come sopra, con `blender/tergi.py` e `game/dati/tergi.json`. I bracci seguono il parabrezza: se cambia, rifarli.

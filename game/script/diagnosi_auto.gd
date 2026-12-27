@@ -11,8 +11,8 @@ const TENUE := Color("9fb0c0")
 const PIENO := Color("ffb340")
 const BUONO := Color("6fcf97")
 const ROSSO := Color("ff7b72")
-const PAGINE := ["Auto", "Scanner", "Prove", "Quaderno", "Sostituisci", "Multimetro", "Oscilloscopio", "Cavi", "Ascolta"]
-const IN_FILA := [0, 8, 1, 5, 6, 7, 2, 3, 4]  ## Ordine delle linguette: gli strumenti stanno insieme.
+const PAGINE := ["Auto", "Scanner", "Prove", "Quaderno", "Sostituisci", "Multimetro", "Oscilloscopio", "Cavi", "Ascolta", "Gas clima"]
+const IN_FILA := [0, 8, 1, 5, 6, 7, 9, 2, 3, 4]  ## Ordine delle linguette: gli strumenti stanno insieme.
 const TUTTI := "Tutta l'auto"
 const DIFFICILI := "Casi difficili"  ## Due guasti insieme, o uno che va e viene: dati/casi.json.
 const CASI := "res://dati/casi.json"
@@ -67,6 +67,8 @@ var multimetro: Multimetro
 var oscilloscopio: Oscilloscopio
 var banco: BancoCavi
 var ascolto: Ascolto
+var stazione: StazioneClima
+var riparato := ""            ## Ultimo colpevole cambiato: se era nel circuito del gas, va ricaricato.
 var riparati := {}           ## Fili tagliati o rifatti: id -> ohm.
 var _nuova := {}             ## Strumenti da azzerare: l'auto e' cambiata.
 var _linguette := []
@@ -270,7 +272,7 @@ func _visita() -> void:
 	quaderno = {}
 	appunti = {}
 	misurati = {}
-	_nuova = {1: true, 5: true, 6: true, 7: true, 8: true}
+	_nuova = {1: true, 5: true, 6: true, 7: true, 8: true, 9: true}
 	riparati = {}
 	collegato = false
 	cancellati = false
@@ -283,6 +285,7 @@ func _visita() -> void:
 	_codici = paziente.codici()
 	_altre = paziente.altre_centraline()
 	_spie = paziente.spie()
+	riparato = ""
 	compare = ""
 	provate = {}
 	if va_e_viene() and caso.memoria and not risolto:  # il difetto adesso non c'e', ma le centraline se lo ricordano
@@ -378,6 +381,7 @@ func accusa(sospetto: String) -> bool:
 		if Paziente.scheda_guasto(i).colpevole != sospetto:
 			continue
 		resta.erase(i)
+		riparato = sospetto
 		if resta.is_empty():
 			risolto = true
 		else:
@@ -401,10 +405,10 @@ func mostra_pagina(i: int) -> void:
 		(_linguette[k] as Button).modulate = BUONO if k == i else Color.WHITE
 	for n in _corpo.get_children():
 		_corpo.remove_child(n)
-		if not n in [scanner, multimetro, oscilloscopio, banco, ascolto]:  # gli strumenti restano com'erano
+		if not n in [scanner, multimetro, oscilloscopio, banco, ascolto, stazione]:  # gli strumenti restano com'erano
 			n.queue_free()
 	(_linguette[4] as Button).disabled = not esercizio or risolto
-	[_pagina_auto, _pagina_strumento, _pagina_prove, _pagina_quaderno, _pagina_pezzi, _pagina_multimetro, _pagina_oscilloscopio, _pagina_cavi, _pagina_ascolta][i].call()
+	[_pagina_auto, _pagina_strumento, _pagina_prove, _pagina_quaderno, _pagina_pezzi, _pagina_multimetro, _pagina_oscilloscopio, _pagina_cavi, _pagina_ascolta, _pagina_gas][i].call()
 	if a_lezione:
 		_da_telefono(i)
 	_scrivi_conto()
@@ -412,7 +416,7 @@ func mostra_pagina(i: int) -> void:
 
 ## Testi piu' grandi, e la pagina scorre: i pezzi elettrici sono cinquanta. Ogni pagina ricorda dov'era.
 func _da_telefono(i: int) -> void:
-	if i in [1, 5, 6, 7, 8]:
+	if i in [1, 5, 6, 7, 8, 9]:
 		return  # gli strumenti hanno le loro misure
 	if _corpo.get_child(0) is ScrollContainer:
 		return  # gia' fatto: cambiando pagina si passa di qui due volte
@@ -549,6 +553,8 @@ func _soluzione() -> void:
 	if not _codici.is_empty():
 		v.add_child(_testo("Strumento: " + ", ".join(_codici), 16, Color.WHITE if letti else TENUE))
 	v.add_child(_testo("Tu: %d minuti e %d pezzi cambiati per niente. Con queste sole prove: %d minuti." % [minuti, sbagliati.size(), minimi], 15, TENUE))
+	if riparato in RicaricaClima.APRONO:
+		_corpo.add_child(_bottone("Non è finita: vuoto e ricarica del gas", ricarica_dopo, 44))
 	_corpo.add_child(_bottone("Guarda il pezzo rovinato", func() -> void: guarda_pezzo.emit(s.pezzo, s.variante), 44))
 
 
@@ -608,6 +614,27 @@ func _pagina_ascolta() -> void:
 		ascolto.scrivi()
 
 
+func _pagina_gas() -> void:
+	if stazione == null:
+		stazione = StazioneClima.new(self)
+	_corpo.add_child(stazione)
+	if _nuova.get(9, false):
+		_nuova.erase(9)
+		stazione.nuovo()
+
+
+## Cambiato un pezzo del circuito, il lavoro non e' finito: vuoto, tenuta, olio, carica.
+func ricarica_dopo() -> void:
+	mostra_pagina(9)
+	stazione.dopo_riparazione(riparato)
+
+
+## La stazione dice che adesso raffredda. Se la malattia era solo la carica, l'auto e' guarita cosi'.
+func gas_a_posto() -> void:
+	if esercizio and not risolto and "carica_gas" in resta.map(func(i: String) -> String: return Paziente.scheda_guasto(i).colpevole):
+		accusa("carica_gas")
+
+
 ## Dalla prova si va ad ascoltare, con l'auto gia' messa come serve.
 func ascolta(id: String) -> void:
 	mostra_pagina(8)
@@ -632,7 +659,7 @@ func _notification(che: int) -> void:
 	if che == NOTIFICATION_PREDELETE:
 		if is_instance_valid(banco) and is_instance_valid(banco.scena) and banco.scena.get_parent() == null:
 			banco.scena.free()
-		for s: Node in [scanner, multimetro, oscilloscopio, banco, ascolto]:
+		for s: Node in [scanner, multimetro, oscilloscopio, banco, ascolto, stazione]:
 			if is_instance_valid(s) and s.get_parent() == null:
 				s.free()
 

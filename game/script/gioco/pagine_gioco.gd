@@ -648,6 +648,8 @@ func _da_riparare(l: Dictionary) -> void:
 		if lezione:
 			r.add_child(_bottone("Non l'hai mai fatto? Guarda la lezione: %s" % lezione.titolo, corso.bind(lezione.id, gioco.apri_lavoro.bind(l))))
 		r.add_child(_testo("%d passi, %d viti da togliere e rimettere, circa %d minuti (stimati).%s" % [strada.passi.size() + 1, strada.viti, strada.minuti, " Sei al passo %d." % (int(l.officina.passo) + 1) if l.officina.get("passo", 0) else ""], 20, TENUE))
+		if Carriera.gas(pezzo):
+			r.add_child(_testo("Il circuito va aperto: poi un'ora di stazione per vuoto, tenuta e ricarica.", 20, TENUE))
 		_consiglio("ripara")
 		_piede.add_child(_bottone("Riprendi" if l.officina.get("passo", 0) else "Lavora", _con_attesa(gioco.inizia_riparazione.bind(l)), true))
 	if l.ordine and not c.arrivato(l):
@@ -665,7 +667,7 @@ func _da_riparare(l: Dictionary) -> void:
 
 func _da_collaudare(l: Dictionary) -> void:
 	var r := _riquadro(_corpo, ARANCIO)
-	r.add_child(_testo("Filo rifatto" if Carriera._coi_giunti(l, l.montato) else "Tutto rimontato", 24))
+	r.add_child(_testo("Gas rifatto a peso" if l.montato == "carica_gas" else "Filo rifatto" if Carriera._coi_giunti(l, l.montato) else "Tutto rimontato", 24))
 	r.add_child(_testo("Ora si prova. Il giro corto dice se il difetto è ancora lì. La prova completa rifà tutto quello che ha descritto il cliente: a caldo, sulle buche, sotto sforzo.", CORPO, TENUE))
 	_consiglio("collaudo")
 	_piede.add_child(_bottone("Giro corto (%d min)" % Carriera.COLLAUDO, _collauda.bind(l, false), true))

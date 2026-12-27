@@ -1,0 +1,31 @@
+{
+ "id": "vaschetta_clima",
+ "nome": "Vaschetta dell'acqua col clima",
+ "gruppo": "clima",
+ "veicolo": "Fiat Panda (169) 1.2 8v, versione col climatizzatore manuale",
+ "quantita_per_auto": 1,
+ "codici": {"oem": [], "equivalenti": []},
+ "materiale": {"nome": "plastica", "densita_kg_m3": 1100},
+ "quote": {
+  "lunghezza": {"valore": 186.0, "unita": "mm", "stato": "stimato", "nota": "Dai cataloghi ricambi citati in docs/parti/raffreddamento.md."},
+  "larghezza": {"valore": 146.0, "unita": "mm", "stato": "stimato", "nota": "Come sopra."},
+  "altezza": {"valore": 135.0, "unita": "mm", "stato": "stimato", "nota": "Come sopra."},
+  "spessore": {"valore": 2.5, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+ },
+ "varianti": {
+  "nuova": {"etichetta": "Buona", "modello": "res://modelli/vaschetta_clima_nuova.glb"},
+  "ingiallita": {"etichetta": "Ingiallita", "modello": "res://modelli/vaschetta_clima_ingiallita.glb"}
+ },
+ "ispezione": {
+  "invito": "Guardalo da vicino.",
+  "azione": "Ispeziona",
+  "nuova": {"esito": 0, "testo": "Col clima è separata dal radiatore: sta vicino al duomo destro, una vite sola. Va spostata per arrivare al tubo di mandata"},
+  "ingiallita": {"esito": 1, "testo": "Il livello non si legge più"}
+ },
+ "mostra": [["Lunghezza", "lunghezza"], ["Altezza", "altezza"]],
+ "serraggi": {},
+ "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+ "fonti": {
+  "mandata_rr": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752881"
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "id": "valvola_espansione",
+ "nome": "Valvola di espansione",
+ "gruppo": "clima",
+ "veicolo": "Fiat Panda (169) 1.2 8v, versione col climatizzatore manuale",
+ "quantita_per_auto": 1,
+ "codici": {"oem": ["46722958"], "equivalenti": ["NRF 38211", "Nissens 999342"]},
+ "materiale": {"nome": "alluminio", "densita_kg_m3": 2700},
+ "quote": {
+  "altezza": {"valore": 68.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "larghezza": {"valore": 38.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "spessore": {"valore": 33.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "foro_liquido": {"valore": 10.2, "unita": "mm", "stato": "catalogo", "fonte": "valvola"},
+  "foro_gas": {"valore": 18.3, "unita": "mm", "stato": "catalogo", "fonte": "valvola"},
+  "foro_liquido_uscita": {"valore": 15.5, "unita": "mm", "stato": "catalogo", "fonte": "valvola"},
+  "massa": {"valore": 217, "unita": "g", "stato": "catalogo", "fonte": "valvola"}
+ },
+ "varianti": {
+  "nuova": {"etichetta": "Buona", "modello": "res://modelli/valvola_espansione_nuova.glb"},
+  "bloccata": {"etichetta": "Bloccata", "modello": "res://modelli/valvola_espansione_bloccata.glb"}
+ },
+ "ispezione": {
+  "invito": "Guarda i due manometri, poi toccala.",
+  "azione": "Ispeziona",
+  "nuova": {"esito": 0, "testo": "Prima liquido tiepido, dopo nebbia gelata. Il cappello in cima sente la temperatura del gas che torna e apre o chiude da solo"},
+  "bloccata": {"esito": 2, "testo": "Quasi chiusa: bassa pressione vicino a zero, alta poco sopra il normale, brina sul corpo. Se va e viene è acqua che gela: si cura col vuoto e il filtro nuovo"}
+ },
+ "mostra": [["Liquido", "foro_liquido"], ["Gas", "foro_gas"], ["Massa", "massa"]],
+ "serraggi": {},
+ "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+ "fonti": {
+  "scatola_rr": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752891",
+  "valvola": "https://www.espertoautoricambi.it/ricambi-online/valvola-espansione-climatizzatore/fiat-panda/panda-169",
+  "valvola_rr": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752886"
+ }
+}

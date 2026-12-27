@@ -1,0 +1,34 @@
+{
+ "id": "evaporatore_clima",
+ "nome": "Evaporatore",
+ "gruppo": "clima",
+ "veicolo": "Fiat Panda (169) 1.2 8v, versione col climatizzatore manuale",
+ "quantita_per_auto": 1,
+ "codici": {"oem": [], "equivalenti": ["AHE 540117"]},
+ "materiale": {"nome": "alluminio", "densita_kg_m3": 2700},
+ "quote": {
+  "altezza": {"valore": 225.0, "unita": "mm", "stato": "catalogo", "fonte": "evaporatore"},
+  "larghezza": {"valore": 195.0, "unita": "mm", "stato": "catalogo", "fonte": "evaporatore"},
+  "spessore": {"valore": 58.0, "unita": "mm", "stato": "catalogo", "fonte": "evaporatore"},
+  "passo_tubi": {"valore": 9.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "olio_ricambio": {"valore": 40, "unita": "cm3", "stato": "catalogo", "fonte": "ricarica", "nota": "Olio da aggiungere quando lo si cambia."}
+ },
+ "varianti": {
+  "nuovo": {"etichetta": "Buono", "modello": "res://modelli/evaporatore_clima_nuovo.glb"},
+  "sporco": {"etichetta": "Sporco", "modello": "res://modelli/evaporatore_clima_sporco.glb"}
+ },
+ "ispezione": {
+  "invito": "Senti l'odore appena parte la ventola.",
+  "azione": "Ispeziona",
+  "nuovo": {"esito": 0, "testo": "Qui il freddo: il gas evapora e ruba calore all'aria. L'acqua che gocciola sotto l'auto viene da lui, ed è normale"},
+  "sporco": {"esito": 2, "testo": "Feltro di polvere bagnata e muffa: puzza all'accensione e lascia passare poca aria. Schiuma battericida, e il filtro abitacolo che mancava"}
+ },
+ "mostra": [["Altezza", "altezza"], ["Larghezza", "larghezza"], ["Spessore", "spessore"]],
+ "serraggi": {},
+ "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+ "fonti": {
+  "evaporatore": "https://www.espertoautoricambi.it/ricambi-online/evaporatore-clima/fiat-panda/panda-169",
+  "ricarica": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752386",
+  "scatola_rr": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752891"
+ }
+}

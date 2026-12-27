@@ -1,0 +1,31 @@
+{
+ "id": "bobina_clima",
+ "nome": "Bobina della frizione",
+ "gruppo": "clima",
+ "veicolo": "Fiat Panda (169) 1.2 8v, versione col climatizzatore manuale",
+ "quantita_per_auto": 1,
+ "codici": {"oem": [], "equivalenti": []},
+ "materiale": {"nome": "rame", "densita_kg_m3": 6000},
+ "quote": {
+  "diametro": {"valore": 86.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "spessore": {"valore": 20.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "resistenza": {"valore": 3.7, "unita": "ohm", "stato": "stimato", "nota": "Valore usuale per una bobina da 12 V e 3 A abbondanti. Da misurare a freddo."},
+  "sezione_fili": {"valore": 0.75, "unita": "mm2", "stato": "catalogo", "fonte": "spina_l20", "nota": "Due fili: marrone-verde e nero."}
+ },
+ "varianti": {
+  "nuova": {"etichetta": "Buona", "modello": "res://modelli/bobina_clima_nuova.glb"},
+  "bruciata": {"etichetta": "Bruciata", "modello": "res://modelli/bobina_clima_bruciata.glb"}
+ },
+ "ispezione": {
+  "invito": "Misura gli ohm tra i due piedini.",
+  "azione": "Ispeziona",
+  "nuova": {"esito": 0, "testo": "Circa 3,7 ohm tra i due piedini, infinito verso massa. È un elettromagnete: attira il piattello contro la puleggia"},
+  "bruciata": {"esito": 2, "testo": "Interrotta: il compressore non attacca mai. Prima di dare la colpa a lei misura se le arrivano i 12 volt"}
+ },
+ "mostra": [["Diametro", "diametro"], ["Resistenza", "resistenza"]],
+ "serraggi": {},
+ "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+ "fonti": {
+  "spina_l20": "https://4cardata.info/elearn/169/2/2009000/2000901/2001393/169003376"
+ }
+}

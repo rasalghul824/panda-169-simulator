@@ -1,0 +1,29 @@
+{
+ "id": "vite_condensa_clima",
+ "nome": "Vite della vaschetta condensa",
+ "gruppo": "clima",
+ "veicolo": "Fiat Panda (169) 1.2 8v, versione col climatizzatore manuale",
+ "quantita_per_auto": 4,
+ "codici": {"oem": [], "equivalenti": []},
+ "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+ "quote": {
+  "diametro_filetto": {"valore": 4.8, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "passo_filetto": {"valore": 1.6, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "lunghezza": {"valore": 12.0, "unita": "mm", "stato": "stimato", "nota": "Ricavata dallo spessore da stringere. Da misurare."},
+  "chiave": {"valore": 8.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "altezza_testa": {"valore": 4.5, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "diametro_flangia": {"valore": 11.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+ },
+ "varianti": {
+  "nuova": {"etichetta": "Nuova", "modello": "res://modelli/vite_condensa_clima_nuova.glb"}
+ },
+ "ispezione": {
+  "invito": "Guarda filetto e spigoli.",
+  "azione": "Ispeziona",
+  "nuova": {"esito": 0, "testo": "Autofilettante nella plastica: a mano"}
+ },
+ "mostra": [["Filetto", "diametro_filetto"], ["Lunghezza", "lunghezza"], ["Chiave", "chiave"]],
+ "serraggi": {},
+ "montaggio": {"origine": "sotto la testa", "asse_godot": "gambo verso -Y"},
+ "fonti": {}
+}

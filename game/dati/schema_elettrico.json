@@ -16,7 +16,7 @@
   "F07": {"nome": "Fusibile F07: ventola radiatore, veloce", "tipo": "fusibile", "pezzo": "fusibile F07", "ampere": 40},
   "F08": {"nome": "Fusibile F08: ventola abitacolo", "tipo": "fusibile", "pezzo": "fusibile F08", "ampere": 30},
   "F10": {"nome": "Fusibile F10: clacson", "tipo": "fusibile", "pezzo": "fusibile F10", "ampere": 15},
-  "F11": {"nome": "Fusibile F11: lambda e vapori", "tipo": "fusibile", "pezzo": "fusibile F11", "ampere": 15},
+  "F11": {"nome": "Fusibile F11: lambda, vapori e bobina di T05", "tipo": "fusibile", "pezzo": "fusibile F11", "ampere": 15},
   "F12": {"nome": "Fusibile F12: anabbagliante destro", "tipo": "fusibile", "pezzo": "fusibile F12", "ampere": 10},
   "F13": {"nome": "Fusibile F13: anabbagliante sinistro", "tipo": "fusibile", "pezzo": "fusibile F13", "ampere": 10},
   "F14": {"nome": "Fusibile F14: abbaglianti", "tipo": "fusibile", "pezzo": "fusibile F14", "ampere": 15},
@@ -283,7 +283,20 @@
   "E50a": {"nome": "Spia avaria airbag", "tipo": "carico", "pezzo": "quadro_strumenti", "watt": 2, "lampada": true},
   "M60a": {"nome": "Centralina M60: comanda la spia avaria (A10)", "tipo": "pilotato", "pezzo": "centralina_airbag", "quando": {"chiave": [1, 2]}, "uno": [["15", "ab", 6], ["31F", "31", 6], ["ag1", "31F", 6], ["ag4", "31F", 6], ["ag5", "31F", 6], ["ag6", "31F", 6], ["ag7", "31F", 6]]},
   "E50d": {"nome": "Spia gialla: airbag passeggero disattivato", "tipo": "carico", "pezzo": "quadro_strumenti", "watt": 2, "lampada": true},
-  "M60o": {"nome": "Centralina M60: comanda la spia del passeggero (A9)", "tipo": "pilotato", "pezzo": "centralina_airbag", "quando": {"chiave": [1, 2]}, "se": [["ag7", "31F", 2], ["ab", "ag7", 6]]}
+  "M60o": {"nome": "Centralina M60: comanda la spia del passeggero (A9)", "tipo": "pilotato", "pezzo": "centralina_airbag", "quando": {"chiave": [1, 2]}, "se": [["ag7", "31F", 2], ["ab", "ag7", 6]]},
+  "H80a": {"nome": "Pulsante del clima (H80, spina B)", "tipo": "interruttore", "pezzo": "comandi_riscaldatore", "quando": {"clima": [1], "ventola": [1, 2, 3, 4]}},
+  "H80l": {"nome": "Spia del pulsante del clima", "tipo": "carico", "pezzo": "comandi_riscaldatore", "watt": 0.3, "lampada": true},
+  "N86": {"nome": "Termostato antigelo dell'evaporatore (N86)", "tipo": "pilotato", "pezzo": "termostato_clima", "se": [["cl1", "31A", 6]], "quando": {"evaporatore": [0]}, "r": 2.0},
+  "N86c": {"nome": "Termostato antigelo: la sua corrente", "tipo": "carico", "pezzo": "termostato_clima", "ohm": 1500},
+  "M10q": {"nome": "Centralina motore: richiesta del clima (B 27)", "tipo": "carico", "pezzo": "centralina_motore", "ohm": 10000},
+  "M10k": {"nome": "Centralina motore: comando di T05 (B 12)", "tipo": "pilotato", "pezzo": "centralina_motore", "se": [["m18", "31E", 6], ["cl2", "31E", 6]], "quando": {"pressione_gas": [0]}, "acceso": true},
+  "M10h": {"nome": "Centralina motore: ventola chiesta dal clima", "tipo": "pilotato", "pezzo": "centralina_motore", "se": [["m18", "31E", 6], ["cl2", "31E", 6]], "quando": {"pressione_gas": [0, 2]}, "acceso": true},
+  "T05b": {"nome": "Relè T05, bobina", "tipo": "carico", "pezzo": "rele T05", "ohm": 90},
+  "T05": {"nome": "Relè T05: compressore del clima, contatto", "tipo": "rele", "pezzo": "rele T05", "bobina": "T05b", "r": 0.003},
+  "F19": {"nome": "Fusibile F19: compressore del clima", "tipo": "fusibile", "pezzo": "fusibile F19", "ampere": 7.5},
+  "W20": {"nome": "Filo tra T05 e il compressore", "tipo": "filo", "r": 0.04},
+  "L20": {"nome": "Bobina della frizione del compressore (L20)", "tipo": "carico", "pezzo": "compressore_clima", "ohm": 3.7},
+  "W21": {"nome": "Filo di massa del compressore, verso C11", "tipo": "filo", "r": 0.03}
 },
 "tavole": [
   {"id": "avviamento", "codice": "E5010", "nome": "Avviamento e ricarica", "breve": "Avviamento", "testo": "La chiave manda corrente piccola all'elettromagnete, che chiude il contatto grande: quasi 200 ampere dalla batteria al motorino. A motore acceso la corrente fa la strada al contrario, dall'alternatore alla batteria, passando dal motorino.",
@@ -507,7 +520,17 @@
     "ra2 RAD2 ra5 D31r ra6 P36 31D",
     "ra2 RAD3 ra7 D35r ra8 P40 31D",
     "ra2 RAD4 ra9 D36r ra10 P41 31D"
-   ]}
+   ]},
+  {"id": "clima", "codice": "E6021", "nome": "Climatizzatore", "breve": "Clima", "testo": "Dal pulsante al compressore ci sono quattro permessi. La ventola deve essere almeno alla 1; il termostato dell'evaporatore N86 deve dire che non sta gelando; la centralina motore deve ricevere la richiesta, leggere una pressione giusta dal sensore K120 e avere il motore acceso. Solo allora chiude il relè T05, che manda corrente alla frizione L20 attraverso F19. La bobina di T05 prende corrente da F11, lo stesso fusibile delle sonde lambda. Dallo schema Fiat E6020 e E6021, piedini compresi.", "cablaggi": {"cablaggio_plancia": ["H80", "massa C16"], "cablaggio_anteriore": ["M10 A"]},
+   "rami": [
+    "q8 H80a cl1 N86 cl2 M10q 31E",
+    "cl1 H80l 31C",
+    "cl1 N86c 31A",
+    "k1 T05b cl3 M10k 31E",
+    "30 F19 cl4 T05 cl5 W20 cl6 L20 cl7 W21 31A",
+    "v3 M10h 31E"
+   ],
+   "richiami": ["15 M1ve q8", "30 T09 87", "87 F11 k1", "31C C16 31", "31A C11 31"]}
 ],
 "comandi": [
   {"id": "chiave", "nome": "Chiave", "valori": ["STOP", "MAR", "AVV"]},
@@ -536,7 +559,10 @@
   {"id": "tergilunotto", "nome": "Tergilunotto", "valori": ["fermo", "acceso"]},
   {"id": "accendisigari", "nome": "Accendisigari", "valori": ["fermo", "premuto"]},
   {"id": "radio", "nome": "Autoradio", "valori": ["spenta", "accesa"]},
-  {"id": "airbag_pass", "nome": "Airbag passeggero", "valori": ["attivo", "disattivato"]}
+  {"id": "airbag_pass", "nome": "Airbag passeggero", "valori": ["attivo", "disattivato"]},
+  {"id": "clima", "nome": "Pulsante del clima", "valori": ["spento", "premuto"]},
+  {"id": "pressione_gas", "nome": "Pressione del gas", "valori": ["giusta", "troppo bassa", "troppo alta"]},
+  {"id": "evaporatore", "nome": "Evaporatore", "valori": ["non gela", "sta gelando"]}
 ],
 "guasti": [
   {"id": "batteria_scarica", "colpevole": "A1", "effetto": {"volt": 11.4, "r": 0.07, "r_carica": 0.07}, "sintomo": "Giro la chiave: clic, spie fioche, il motorino non gira.", "spiegazione": "Batteria scarica: a riposo sotto i 12 volt, e in AVV crolla ancora. Ricaricala, poi cerca perché si è scaricata."},
@@ -606,6 +632,11 @@
   {"id": "radio_sveglia", "colpevole": "RAD", "effetto": {"ohm_riposo": 38}, "sintomo": "Dopo due notti ferma la batteria è a terra. Ricaricata, tutto funziona.", "spiegazione": "La radio non si addormenta: a chiave tolta la memoria deve prendere pochi milliampere, qui ne prende centinaia. Si trova con l'amperometro in serie al polo negativo, togliendo un fusibile alla volta finché la corrente crolla: F39. Su F39 c'è anche la presa di diagnosi: staccata la spina della radio, il consumo sparisce."},
   {"id": "filo_pompa", "colpevole": "W22", "effetto": {"r": 0.9}, "sintomo": "In salita si siede e strappa. Le hanno già cambiato la pompa, e non è cambiato niente.", "spiegazione": "Il filo positivo della pompa è marcio dentro, in una vecchia giunta sotto il tappeto. A circuito fermo si leggono 12 volt e sembra buono: mentre la pompa gira se ne perdono quasi 4 lungo il filo, e lei gira piano. Solo la caduta di tensione, misurata col circuito in funzione, lo dice."},
   {"id": "filo_faro", "colpevole": "W12", "effetto": {"r": 1000000000.0}, "sintomo": "Un anabbagliante spento. La lampadina nuova non si accende.", "spiegazione": "Il filo è tranciato dietro il parafango: il fusibile è buono, la tensione parte ma non arriva alla lampada. Si taglia fino al rame lucido e si giunta un pezzo nuovo."},
-  {"id": "filo_ventola", "colpevole": "W06", "effetto": {"r": 0.8}, "sintomo": "In coda d'estate la temperatura sale, anche se la ventola gira.", "spiegazione": "La ventola gira, ma piano. Il filo è ossidato e si mangia più di 3 volt. Un orecchio attento lo sente; il tester, messo ai due capi del filo mentre la ventola gira, lo dimostra."}
+  {"id": "filo_ventola", "colpevole": "W06", "effetto": {"r": 0.8}, "sintomo": "In coda d'estate la temperatura sale, anche se la ventola gira.", "spiegazione": "La ventola gira, ma piano. Il filo è ossidato e si mangia più di 3 volt. Un orecchio attento lo sente; il tester, messo ai due capi del filo mentre la ventola gira, lo dimostra."},
+  {"id": "fusibile_clima", "colpevole": "F19", "effetto": {"r": 1000000000.0}, "sintomo": "Premo il pulsante del clima, la spia si accende, ma esce aria calda.", "spiegazione": "F19 bruciato: la centralina chiude T05, ma al compressore non arriva niente. Cambialo con uno da 7,5 ampere e misura la bobina: se è in corto brucia ancora."},
+  {"id": "rele_clima", "colpevole": "T05", "effetto": {"r": 1000000000.0}, "sintomo": "Il clima un giorno va e un giorno no, da ieri mai. La spia del pulsante si accende.", "spiegazione": "T05 scatta ma il contatto è bruciato: 12 volt entrano e non escono. È uguale ad altri relè della scatola: scambiarlo con uno gemello è la prova più veloce che ci sia."},
+  {"id": "bobina_clima", "colpevole": "L20", "effetto": {"r": 1000000000.0}, "sintomo": "Niente più clac quando accendo il clima, e l'aria resta calda.", "spiegazione": "Bobina della frizione interrotta: i 12 volt arrivano alla spina e non passa corrente. Si cambia la bobina, o la frizione intera: il gas non si tocca e la cinghia sì."},
+  {"id": "termostato_clima", "colpevole": "N86", "effetto": {"r": 1000000000.0}, "sintomo": "La spia del clima si accende ma il compressore non attacca mai. La pressione del gas è giusta.", "spiegazione": "Il termostato dell'evaporatore non passa più la richiesta: 12 volt al piedino 1, zero al piedino 2. La centralina non sa nemmeno che hai premuto il pulsante."},
+  {"id": "filo_clima", "colpevole": "W20", "effetto": {"r": 2.6}, "sintomo": "Con il clima acceso, sotto sforzo, uno stridio e odore di bruciato. L'aria è poco fredda.", "spiegazione": "Il filo del compressore è ossidato nella giunta: si mangia 5 volt e la bobina tira a metà forza. Il piattello slitta e si brucia. Cambiando la frizione tornerebbe uguale: la caduta di tensione dice che è il filo."}
 ]
 }

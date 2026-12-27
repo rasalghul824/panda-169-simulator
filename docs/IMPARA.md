@@ -1,10 +1,10 @@
 # Impara: le procedure passo per passo
 
-Dal menu, **Impara**, 97 lezioni in tre parti:
+Dal menu, **Impara**, 111 lezioni in tre parti:
 
-- **Come funziona**: 14 temi di teoria, coi disegni che si muovono.
-- **Le procedure**: 44 lavori in sette gruppi, dal cambio di una ruota alla guarnizione della testata.
-- **La diagnosi**: 16 lezioni meccaniche e 23 elettroniche.
+- **Come funziona**: 15 temi di teoria, coi disegni che si muovono.
+- **Le procedure**: 52 lavori in otto gruppi, dal cambio di una ruota alla guarnizione della testata.
+- **La diagnosi**: 20 lezioni meccaniche e 24 elettroniche.
 
 ![L'elenco](img/impara_elenco.jpg)
 ![Una lezione](img/impara_corso.jpg)
@@ -12,7 +12,7 @@ Dal menu, **Impara**, 97 lezioni in tre parti:
 
 ## Come funziona
 
-Corrente, rele', quattro tempi, distribuzione, iniezione, accensione, acqua, olio, freni, ABS, frizione, cambio, sospensione, ricarica: 63 pagine.
+Corrente, rele', quattro tempi, distribuzione, iniezione, accensione, acqua, olio, freni, ABS, frizione, cambio, sospensione, ricarica, climatizzatore: 72 pagine.
 
 ![Il motore](img/teoria_motore.jpg)
 ![L'acqua](img/teoria_acqua.jpg)
@@ -35,7 +35,7 @@ Uscendo si riprende dallo stesso passo. Da un lavoro di un cliente c'e' il pulsa
 
 ## Diagnosi meccanica
 
-16 lezioni, 142 passi: l'orecchio (motore e ruote, vedi `docs/SUONI.md`), i guasti che vanno e vengono e quelli doppi (vedi `docs/CASI.md`, dove c'e' anche l'esame finale), metodo, compressione, benzina, aria falsa, acqua, olio, scarico, freni (consumo e pedale), rumori, giochi, frizione e cambio.
+20 lezioni, 186 passi: il clima (basi, manometri, perdite, stazione di ricarica: `docs/parti/clima.md`), l'orecchio (motore e ruote, vedi `docs/SUONI.md`), i guasti che vanno e vengono e quelli doppi (vedi `docs/CASI.md`, dove c'e' anche l'esame finale), metodo, compressione, benzina, aria falsa, acqua, olio, scarico, freni (consumo e pedale), rumori, giochi, frizione e cambio.
 
 ![Le prove](img/impara_prove.jpg)
 
@@ -46,7 +46,7 @@ Si usa la pagina "Prove" della Diagnosi: prima l'auto sana, poi quelle col difet
 
 ## Diagnosi elettronica
 
-L'ultimo gruppo di Impara: 23 lezioni, 195 passi, un componente alla volta, dal multimetro alla rete tra le centraline.
+L'ultimo gruppo di Impara: 24 lezioni, 211 passi, un componente alla volta, dal multimetro alla rete tra le centraline.
 
 ![Lo schema](img/impara_schema.jpg)
 ![La spina](img/impara_spina.jpg)

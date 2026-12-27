@@ -1,0 +1,30 @@
+{
+ "id": "tenditore_clima",
+ "nome": "Tenditore automatico",
+ "gruppo": "clima",
+ "veicolo": "Fiat Panda (169) 1.2 8v, versione col climatizzatore manuale",
+ "quantita_per_auto": 1,
+ "codici": {"oem": [], "equivalenti": []},
+ "materiale": {"nome": "alluminio", "densita_kg_m3": 2700},
+ "quote": {
+  "diametro": {"valore": 70.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "larghezza": {"valore": 24.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "corsa": {"valore": 20.0, "unita": "mm", "stato": "stimato", "nota": "Escursione del braccio. Stimata."}
+ },
+ "varianti": {
+  "nuovo": {"etichetta": "Buono", "modello": "res://modelli/tenditore_clima_nuovo.glb"},
+  "rumoroso": {"etichetta": "Rumoroso", "modello": "res://modelli/tenditore_clima_rumoroso.glb"}
+ },
+ "ispezione": {
+  "invito": "Cinghia tolta: gira il rullo e muovi il braccio.",
+  "azione": "Ispeziona",
+  "nuovo": {"esito": 0, "testo": "La molla tiene la cinghia tesa da sola: niente da regolare. Si gira con la chiave per togliere la cinghia"},
+  "rumoroso": {"esito": 2, "testo": "Il rullo ronza o il braccio trema a motore acceso: la molla è stanca, la cinghia slitta e fischia quando attacca il clima"}
+ },
+ "mostra": [["Diametro", "diametro"]],
+ "serraggi": {},
+ "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+ "fonti": {
+  "cinghia": "https://www.autoparti.it/fiat/panda-169/26621/10531/cinghia-poly-v"
+ }
+}

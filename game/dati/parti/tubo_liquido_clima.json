@@ -1,0 +1,31 @@
+{
+ "id": "tubo_liquido_clima",
+ "nome": "Tubo del liquido",
+ "gruppo": "clima",
+ "veicolo": "Fiat Panda (169) 1.2 8v, versione col climatizzatore manuale",
+ "quantita_per_auto": 1,
+ "codici": {"oem": [], "equivalenti": []},
+ "materiale": {"nome": "alluminio", "densita_kg_m3": 2700},
+ "quote": {
+  "diametro": {"valore": 9.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "spessore": {"valore": 1.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "olio_ricambio": {"valore": 5, "unita": "cm3/m", "stato": "catalogo", "fonte": "ricarica", "nota": "Per ogni metro di tubo cambiato."}
+ },
+ "varianti": {
+  "nuovo": {"etichetta": "Buono", "modello": "res://modelli/tubo_liquido_clima_nuovo.glb"},
+  "schiacciato": {"etichetta": "Schiacciato", "modello": "res://modelli/tubo_liquido_clima_schiacciato.glb"}
+ },
+ "ispezione": {
+  "invito": "Segui tutto il tubo con la mano: deve essere tiepido ovunque.",
+  "azione": "Ispeziona",
+  "nuovo": {"esito": 0, "testo": "Sottile e tiepido: porta gas liquido ad alta pressione fino alla valvola"},
+  "schiacciato": {"esito": 2, "testo": "Dopo la piega è freddo o brinato: lì il gas si espande prima del tempo. Una strozzatura si trova con la mano"}
+ },
+ "mostra": [["Diametro", "diametro"], ["Olio per metro", "olio_ricambio"]],
+ "serraggi": {},
+ "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+ "fonti": {
+  "liquido_rr": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752883",
+  "ricarica": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752386"
+ }
+}

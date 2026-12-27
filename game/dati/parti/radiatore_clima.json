@@ -1,0 +1,35 @@
+{
+ "id": "radiatore_clima",
+ "nome": "Radiatore, versione col clima",
+ "gruppo": "clima",
+ "veicolo": "Fiat Panda (169) 1.2 8v, versione col climatizzatore manuale",
+ "quantita_per_auto": 1,
+ "codici": {"oem": [], "equivalenti": []},
+ "materiale": {"nome": "alluminio", "densita_kg_m3": 2700},
+ "quote": {
+  "larghezza_massa": {"valore": 580.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "altezza_massa": {"valore": 322.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "spessore_massa": {"valore": 23.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "diametro_bocchettone": {"valore": 35.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "passo_tubi": {"valore": 10.7, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "spessore_tubi": {"valore": 2.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "larghezza_vaschette": {"valore": 34.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "profondita_vaschette": {"valore": 40.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "sporgenza_bocchettone": {"valore": 45.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "diametro_piolo": {"valore": 12.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+ },
+ "varianti": {
+  "nuovo": {"etichetta": "Buono", "modello": "res://modelli/radiatore_clima_nuovo.glb"}
+ },
+ "ispezione": {
+  "invito": "Guardalo da vicino.",
+  "azione": "Ispeziona",
+  "nuovo": {"esito": 0, "testo": "Largo 580 mm invece di 500: davanti ha il condensatore, che gli manda aria già calda"}
+ },
+ "mostra": [["Larghezza", "larghezza_massa"], ["Altezza", "altezza_massa"]],
+ "serraggi": {},
+ "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+ "fonti": {
+  "condensatore_rr": "https://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752879"
+ }
+}

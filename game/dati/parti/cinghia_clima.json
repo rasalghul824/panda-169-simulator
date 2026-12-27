@@ -1,0 +1,31 @@
+{
+ "id": "cinghia_clima",
+ "nome": "Cinghia dei servizi col clima",
+ "gruppo": "clima",
+ "veicolo": "Fiat Panda (169) 1.2 8v, versione col climatizzatore manuale",
+ "quantita_per_auto": 1,
+ "codici": {"oem": [], "equivalenti": ["Dayco 5PK1145", "Contitech 5PK1145"]},
+ "materiale": {"nome": "gomma", "densita_kg_m3": 1200},
+ "quote": {
+  "lunghezza": {"valore": 1145.0, "unita": "mm", "stato": "catalogo", "fonte": "cinghia"},
+  "nervature": {"valore": 5, "unita": "n", "stato": "catalogo", "fonte": "cinghia"},
+  "larghezza": {"valore": 17.8, "unita": "mm", "stato": "catalogo", "fonte": "cinghia"},
+  "spessore": {"valore": 4.45, "unita": "mm", "stato": "catalogo", "fonte": "cinghia"}
+ },
+ "varianti": {
+  "nuova": {"etichetta": "Nuova", "modello": "res://modelli/cinghia_clima_nuova.glb"},
+  "screpolata": {"etichetta": "Screpolata", "modello": "res://modelli/cinghia_clima_screpolata.glb"}
+ },
+ "ispezione": {
+  "invito": "Guarda il lato con le nervature.",
+  "azione": "Ispeziona",
+  "nuova": {"esito": 0, "testo": "5PK1145: cinque nervature. Muove alternatore e compressore. Quella senza clima è una 4PK668"},
+  "screpolata": {"esito": 2, "testo": "Crepe attraverso le nervature: fischia quando attacca il clima, che chiede più fatica. Se si rompe perdi anche la corrente"}
+ },
+ "mostra": [["Lunghezza", "lunghezza"], ["Nervature", "nervature"], ["Larghezza", "larghezza"]],
+ "serraggi": {},
+ "montaggio": {"origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata", "alto_godot": "-X", "avanti_godot": "-Z", "lato_destro": "+Y"},
+ "fonti": {
+  "cinghia": "https://www.autoparti.it/fiat/panda-169/26621/10531/cinghia-poly-v"
+ }
+}

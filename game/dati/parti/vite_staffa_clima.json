@@ -1,0 +1,33 @@
+{
+ "id": "vite_staffa_clima",
+ "nome": "Vite della staffa",
+ "gruppo": "clima",
+ "veicolo": "Fiat Panda (169) 1.2 8v, versione col climatizzatore manuale",
+ "quantita_per_auto": 4,
+ "codici": {"oem": [], "equivalenti": []},
+ "materiale": {"nome": "acciaio", "densita_kg_m3": 7850},
+ "quote": {
+  "diametro_filetto": {"valore": 10.0, "unita": "mm", "stato": "catalogo", "fonte": "coppie"},
+  "passo_filetto": {"valore": 1.25, "unita": "mm", "stato": "catalogo", "fonte": "coppie"},
+  "lunghezza": {"valore": 30.0, "unita": "mm", "stato": "stimato", "nota": "Ricavata dallo spessore da stringere. Da misurare."},
+  "chiave": {"valore": 15.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "altezza_testa": {"valore": 10.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."},
+  "diametro_flangia": {"valore": 22.0, "unita": "mm", "stato": "stimato", "nota": "Da misurare."}
+ },
+ "varianti": {
+  "nuova": {"etichetta": "Nuova", "modello": "res://modelli/vite_staffa_clima_nuova.glb"}
+ },
+ "ispezione": {
+  "invito": "Guarda filetto e spigoli.",
+  "azione": "Ispeziona",
+  "nuova": {"esito": 0, "testo": "Tiene la staffa sul basamento. Il manuale ne disegna alcune come prigionieri coi dadi"}
+ },
+ "mostra": [["Filetto", "diametro_filetto"], ["Lunghezza", "lunghezza"], ["Chiave", "chiave"]],
+ "serraggi": {
+  "staffa": {"valore": 50, "unita": "Nm", "stato": "catalogo", "fonte": "coppie", "nota": "Tabella delle coppie: supporto del compressore, viti e dadi M10x1,25, 5 daNm."}
+ },
+ "montaggio": {"origine": "sotto la testa", "asse_godot": "gambo verso -Y"},
+ "fonti": {
+  "coppie": "https://4cardata.info/elearn/169/2/2009000/2000901/2001392/2745917"
+ }
+}
