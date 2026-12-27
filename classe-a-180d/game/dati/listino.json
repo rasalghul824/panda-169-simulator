@@ -1,0 +1,42 @@
+{
+ "nota": "Prezzi per un intervento, IVA compresa. 'prezzi': trovati online, [euro, fonte, nota]. 'stime': ordine di grandezza dall'inizio del nome; se manca vale il gruppo, poi 'altro'.",
+ "tariffa": {
+  "valore": 40.96,
+  "stato": "catalogo",
+  "fonte": "missionline",
+  "nota": "Media delle officine AsConAuto 2026, non di quelle della casa."
+ },
+ "stimati": {
+  "sconto_officina": 0.2,
+  "spese_giorno": 45,
+  "soldi_inizio": 1500,
+  "interesse_giorno": 0.01,
+  "reso": 0.6,
+  "vite_rotta": 4
+ },
+ "nota_stimati": "Tutti numeri di gioco, senza fonte. sconto_officina: quanto il ricambista toglie dal listino. reso: quanto rende un pezzo mai montato. vite_rotta: euro per ogni vite spezzata o rovinata.",
+ "prezzi": {
+  "disco_freno_ant": [
+   121.52,
+   "winparts",
+   "due dischi, se 60,76 è il prezzo di uno"
+  ]
+ },
+ "stime": {
+  "vite": 1,
+  "dado": 1,
+  "bullone": 3
+ },
+ "stime_gruppo": {},
+ "altro": 60,
+ "fonti": {
+  "winparts": [
+   "https://www.winparts.eu/brake-system/brake-discs/c632/brake-disc-coated-disc-line-09-e022-11-brembo/p1475691.html",
+   "Winparts, Brembo 09.E022.11, 27 dicembre 2026"
+  ],
+  "missionline": [
+   "https://www.missionline.it/?p=148609",
+   "Tariffa oraria media delle officine affiliate AsConAuto, 2026"
+  ]
+ }
+}

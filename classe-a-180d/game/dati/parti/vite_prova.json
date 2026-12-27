@@ -1,0 +1,59 @@
+{
+  "id": "vite_prova",
+  "nome": "Vite di prova M12",
+  "gruppo": "prova",
+  "veicolo": "Attrezzatura di prova, non dell'auto",
+  "quantita_per_auto": 0,
+  "nota": "Vite commerciale. NON e' il bullone della ruota: quello si cerca nel passo 1.",
+  "codici": {
+    "oem": [],
+    "equivalenti": [
+      "ISO 4017 M12x35"
+    ]
+  },
+  "materiale": {
+    "nome": "acciaio zincato",
+    "densita_kg_m3": 7850
+  },
+  "quote": {
+    "diametro_filetto": {"valore": 12.0, "unita": "mm", "stato": "stimato"},
+    "passo_filetto": {"valore": 1.75, "unita": "mm", "stato": "stimato"},
+    "lunghezza": {"valore": 35.0, "unita": "mm", "stato": "stimato"},
+    "chiave": {"valore": 18.0, "unita": "mm", "stato": "stimato", "nota": "Misura usuale ISO per M12, scritta a memoria."},
+    "altezza_testa": {"valore": 7.5, "unita": "mm", "stato": "stimato"},
+    "diametro_flangia": {"valore": 17.0, "unita": "mm", "stato": "stimato", "nota": "Faccia d'appoggio sotto la testa."}
+  },
+  "varianti": {
+    "nuova": {
+      "etichetta": "Nuova",
+      "modello": "res://modelli/vite_prova_nuova.glb"
+    }
+  },
+  "ispezione": {
+    "azione": "Guardala",
+    "invito": "Serve a provare chiavi e dinamometrica.",
+    "nuova": {
+      "esito": 0,
+      "testo": "Buona. Sull'auto ogni vite avrà la sua coppia, con la fonte."
+    }
+  },
+  "mostra": [
+    [
+      "Filetto",
+      "diametro_filetto"
+    ],
+    [
+      "Lunghezza",
+      "lunghezza"
+    ],
+    [
+      "Chiave",
+      "chiave"
+    ]
+  ],
+  "serraggi": {
+    "supporto": {"valore": 60, "unita": "Nm", "stato": "da_confermare", "nota": "Numero di prova per il supporto: NON e' una coppia dell'auto."}
+  },
+  "montaggio": {},
+  "fonti": {}
+}

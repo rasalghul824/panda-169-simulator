@@ -1,0 +1,88 @@
+{
+ "nota": "Lezioni di Impara: come si fa ogni passo, e quali passi fanno un lavoro. Regole in docs/IMPARA.md.",
+ "gruppi": [
+  "Prova"
+ ],
+ "corsi": [
+  {
+   "id": "disco_prova",
+   "titolo": "Prova: togli e rimetti il disco",
+   "gruppo": "Prova",
+   "livello": 1,
+   "tempo": "10 min",
+   "vista": "prova",
+   "passi": [
+    "viti_tolte",
+    "disco_tolto"
+   ],
+   "quando": [
+    "Per provare attrezzi e coppie, prima di avere l'auto"
+   ],
+   "serve": [
+    "Niente: è una prova"
+   ],
+   "sicurezza": [
+    "Il disco pesa parecchio: scarpe chiuse e due mani.",
+    "Su un'auto vera questo lavoro si fa coi cavalletti, mai col solo cric."
+   ],
+   "extra": [
+    [
+     "fine",
+     "misura"
+    ]
+   ],
+   "pezzi": [
+    "disco_freno_ant"
+   ],
+   "nota": "Supporto e viti sono inventati. La lezione vera arriva col passo 1."
+  }
+ ],
+ "extra": {
+  "misura": {
+   "titolo": "Misura il disco",
+   "fai": [
+    "Micrometro a un centimetro dal bordo",
+    "Ripeti in quattro punti attorno",
+    "Confronta il più piccolo col MIN TH stampato sul disco"
+   ],
+   "perche": "Il bordo non si consuma: chi misura lì trova sempre un disco nuovo."
+  }
+ },
+ "passi": {
+  "prova": {
+   "viti_tolte=1": {
+    "fai": [
+     "Bussola da 18 sul cricchetto o sullo snodato",
+     "Sblocca le viti una opposta all'altra",
+     "Tieni il disco quando togli l'ultima"
+    ],
+    "perche": "In croce il disco non resta storto, appeso a una vite sola."
+   },
+   "disco_tolto=1": {
+    "fai": [
+     "Sfila il disco dritto, con due mani",
+     "Se non viene, mazzuolo di gomma sulla campana, girando"
+    ],
+    "perche": "La ruggine lo incolla al centraggio.",
+    "attento": "Mai il martello sulla pista."
+   },
+   "disco_tolto=0": {
+    "fai": [
+     "Spazzola la faccia d'appoggio",
+     "Infila il disco sul centraggio",
+     "Allinea i fori"
+    ],
+    "perche": "Un granello sotto il disco basta a farlo girare storto."
+   },
+   "viti_tolte=0": {
+    "fai": [
+     "Imbocca le viti con le dita",
+     "Accostale col cricchetto",
+     "Dinamometrica, in croce"
+    ],
+    "perche": "Prima si appoggia tutto in piano, poi si stringe.",
+    "attento": "La coppia è un numero di prova: non è quella dell'auto."
+   }
+  }
+ }
+}

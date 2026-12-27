@@ -1,0 +1,4 @@
+game/.godot/
+__pycache__/
+.pytest_cache/
+*.blend1

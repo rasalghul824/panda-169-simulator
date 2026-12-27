@@ -1,0 +1,13 @@
+{
+ "nota": "Punti comuni dell'auto, letti da Blender, prove e gioco. mm. x = basso, y = verso la ruota destra, z = indietro. Origine: centro della ruota anteriore destra, sul piano di mezzo della gomma, auto a terra.",
+ "stato": {
+  "passo": "catalogo (ADAC)",
+  "carreggiata_ant": "catalogo (auto-data, versioni sorelle)",
+  "carreggiata_post": "da_confermare: 1547 prima del restyling, 1558 dopo"
+ },
+ "passo": 2729.0,
+ "carreggiata_ant": 1567.0,
+ "carreggiata_post": 1558.0,
+ "mezzeria": -783.5,
+ "mezzeria_nota": "Meta' della carreggiata davanti: il piano di mezzo dell'auto."
+}

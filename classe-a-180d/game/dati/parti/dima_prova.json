@@ -1,0 +1,55 @@
+{
+  "id": "dima_prova",
+  "nome": "Supporto di prova",
+  "gruppo": "prova",
+  "veicolo": "Attrezzatura di prova, non dell'auto",
+  "quantita_per_auto": 0,
+  "nota": "Inventato per provare il gioco. Non e' il mozzo: sparisce nel passo 1.",
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "acciaio",
+    "densita_kg_m3": 7850
+  },
+  "quote": {
+    "diametro_flangia": {"valore": 130.0, "unita": "mm", "stato": "stimato"},
+    "spessore_flangia": {"valore": 20.0, "unita": "mm", "stato": "stimato"},
+    "diametro_centraggio": {"valore": 66.8, "unita": "mm", "stato": "stimato", "nota": "Entra nei 67 mm del disco."},
+    "altezza_centraggio": {"valore": 12.0, "unita": "mm", "stato": "stimato"},
+    "interasse_fori": {"valore": 112.0, "unita": "mm", "stato": "stimato", "nota": "Come il disco."},
+    "numero_fori": {"valore": 5, "unita": "n", "stato": "stimato"},
+    "diametro_filetto": {"valore": 12.0, "unita": "mm", "stato": "stimato"},
+    "passo_filetto": {"valore": 1.75, "unita": "mm", "stato": "stimato"},
+    "altezza_asse": {"valore": 230.0, "unita": "mm", "stato": "stimato"}
+  },
+  "varianti": {
+    "nuova": {
+      "etichetta": "Nuova",
+      "modello": "res://modelli/dima_prova_nuova.glb"
+    }
+  },
+  "ispezione": {
+    "azione": "Guardalo",
+    "invito": "Regge il disco mentre provi gli attrezzi.",
+    "nuova": {
+      "esito": 0,
+      "testo": "Supporto di prova: sull'auto al suo posto c'è il mozzo."
+    }
+  },
+  "mostra": [
+    [
+      "Flangia",
+      "diametro_flangia"
+    ],
+    [
+      "Interasse fori",
+      "interasse_fori"
+    ]
+  ],
+  "montaggio": {
+    "alto_godot": "-X"
+  },
+  "fonti": {}
+}

@@ -1,0 +1,266 @@
+{
+ "nota": "Strumenti elettronici: punti da misurare e misure degli apparecchi in mm. Segnali in game/script/strumenti/segnali.gd. Guida: docs/STRUMENTI.md.",
+ "colori": {},
+ "minuti": {
+  "nota": "Stimati.",
+  "oscilloscopio": 4,
+  "multimetro": 1
+ },
+ "ohm_veri": {
+  "nota": "A freddo una lampada ha circa un decimo degli ohm che ha accesa (stimato).",
+  "lampada": 0.1
+ },
+ "apparecchi": {
+  "nota": "Misure in mm dal centro del corpo, x a destra e y in alto. Le leggono blender/strumenti.py e game/script/strumenti/.",
+  "multimetro": {
+   "nodo": "multimetro",
+   "largo": 92,
+   "alto": 190,
+   "schermo": [
+    -34,
+    34,
+    38,
+    80
+   ],
+   "manopola": [
+    0,
+    -22,
+    25
+   ],
+   "giro": {
+    "V": -60,
+    "V~": -30,
+    "Hz": 0,
+    "ohm": 30,
+    "bip": 60,
+    "A": 90,
+    "OFF": -90
+   },
+   "scritte": {
+    "V": "V⎓",
+    "V~": "V~",
+    "Hz": "Hz",
+    "ohm": "Ω",
+    "bip": "•))",
+    "A": "10A",
+    "OFF": "OFF"
+   },
+   "tasti": {
+    "hold": [
+     -25,
+     24,
+     16,
+     9,
+     "HOLD"
+    ],
+    "minmax": [
+     0,
+     24,
+     18,
+     9,
+     "MIN MAX"
+    ],
+    "luce": [
+     25,
+     24,
+     16,
+     9,
+     "☼"
+    ]
+   },
+   "boccole": [
+    [
+     -27,
+     -76
+    ],
+    [
+     0,
+     -76
+    ],
+    [
+     27,
+     -76
+    ]
+   ],
+   "nomi_boccole": [
+    "10A",
+    "COM",
+    "VΩ"
+   ]
+  },
+  "oscilloscopio": {
+   "nodo": "oscilloscopio",
+   "largo": 330,
+   "alto": 206,
+   "schermo": [
+    -152,
+    92,
+    -88,
+    88
+   ],
+   "tasti": {
+    "ch1": [
+     112,
+     72,
+     22,
+     15,
+     "CH 1"
+    ],
+    "ch2": [
+     142,
+     72,
+     22,
+     15,
+     "CH 2"
+    ],
+    "v_piu": [
+     112,
+     46,
+     22,
+     15,
+     "V +"
+    ],
+    "v_meno": [
+     142,
+     46,
+     22,
+     15,
+     "V -"
+    ],
+    "t_piu": [
+     112,
+     22,
+     22,
+     15,
+     "ms +"
+    ],
+    "t_meno": [
+     142,
+     22,
+     22,
+     15,
+     "ms -"
+    ],
+    "su": [
+     112,
+     -2,
+     22,
+     15,
+     "▲"
+    ],
+    "giu": [
+     142,
+     -2,
+     22,
+     15,
+     "▼"
+    ],
+    "auto": [
+     112,
+     -28,
+     22,
+     15,
+     "AUTO"
+    ],
+    "buona": [
+     142,
+     -28,
+     22,
+     15,
+     "BUONA"
+    ],
+    "cursori": [
+     112,
+     -54,
+     22,
+     15,
+     "CURS."
+    ],
+    "foto": [
+     142,
+     -54,
+     22,
+     15,
+     "FOTO"
+    ],
+    "ferma": [
+     127,
+     -82,
+     52,
+     18,
+     "FERMA"
+    ]
+   }
+  },
+  "scanner": {
+   "nodo": "scanner",
+   "largo": 300,
+   "alto": 196,
+   "schermo": [
+    -124,
+    124,
+    -80,
+    80
+   ],
+   "tasti": {
+    "casa": [
+     137,
+     30,
+     14,
+     18,
+     "⌂"
+    ],
+    "indietro": [
+     137,
+     0,
+     14,
+     18,
+     "◀"
+    ],
+    "foto": [
+     137,
+     -30,
+     14,
+     18,
+     "●"
+    ]
+   }
+  }
+ },
+ "punti": [
+  {
+   "id": "generatore",
+   "nome": "Generatore di prova",
+   "dove": "Uscita del generatore di segnali del banco. Non è un pezzo dell'auto.",
+   "unita": "V",
+   "vdiv": 1,
+   "tdiv": 5,
+   "cerca": "Quanto dura il tratto alto rispetto a tutto il periodo. Molti comandi dell'auto lavorano così: acceso e spento, in fretta.",
+   "buono": "5 volt, 100 volte al secondo, acceso per il 30 per cento del tempo.",
+   "stato": "Segnale di prova: numeri scelti da noi.",
+   "soglia": 2.5
+  },
+  {
+   "id": "batteria",
+   "nome": "Batteria del banco",
+   "dove": "Un puntale su ogni polo.",
+   "unita": "V",
+   "vdiv": 2,
+   "tdiv": 10,
+   "cerca": "Una riga ferma.",
+   "buono": "12,6 volt, carica e a riposo.",
+   "stato": "Valore tipico di una batteria da 12 volt."
+  },
+  {
+   "id": "rele",
+   "nome": "Uscita del relè",
+   "dove": "Filo k, tra il contatto del relè e il motorino.",
+   "unita": "V",
+   "vdiv": 2,
+   "tdiv": 10,
+   "cerca": "Zero a riposo, 12 volt col relè azionato dallo schema.",
+   "buono": "Come la batteria, quando il relè è chiuso.",
+   "stato": "Banco da esercizio."
+  }
+ ]
+}

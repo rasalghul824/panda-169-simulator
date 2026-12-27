@@ -1,0 +1,100 @@
+{
+  "id": "disco_freno_ant",
+  "nome": "Disco freno anteriore",
+  "gruppo": "freni_anteriori",
+  "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+  "quantita_per_auto": 2,
+  "nota": "PEZZO DI PROVA del passo 0: serve a far girare il gioco. Va rifatto nel passo 1, con misure e foto. Ipotesi: freno di serie da 305 mm. Con l'impianto sportivo i cataloghi danno 330 o 350 mm: leggere le note della scheda in docs/parti/disco_freno_ant.md.",
+  "codici": {
+    "oem": [
+      "A 247 421 04 12"
+    ],
+    "equivalenti": [
+      "Brembo 09.E022.11",
+      "ATE 24.0128-0327.1",
+      "Textar 92323405",
+      "Pagid 56234NHC"
+    ]
+  },
+  "materiale": {
+    "nome": "ghisa grigia ad alto carbonio",
+    "densita_kg_m3": 7200
+  },
+  "quote": {
+    "diametro_esterno": {"valore": 305.0, "unita": "mm", "stato": "catalogo", "fonte": "brembo"},
+    "spessore_nuovo": {"valore": 28.0, "unita": "mm", "stato": "catalogo", "fonte": "brembo"},
+    "spessore_minimo": {"valore": 25.4, "unita": "mm", "stato": "catalogo", "fonte": "brembo", "nota": "LE FONTI NON CONCORDANO: Brembo 25,4; ATE, Textar, Pagid e Ferodo 25. Sul pezzo vale il MIN TH stampigliato."},
+    "altezza_totale": {"valore": 51.0, "unita": "mm", "stato": "catalogo", "fonte": "brembo"},
+    "diametro_centraggio": {"valore": 67.0, "unita": "mm", "stato": "catalogo", "fonte": "brembo"},
+    "numero_fori_bulloni": {"valore": 5, "unita": "n", "stato": "catalogo", "fonte": "brembo"},
+    "interasse_fori": {"valore": 112.0, "unita": "mm", "stato": "catalogo", "fonte": "autodoc_dischi", "nota": "Textar, Zimmermann, febi e Bosch 112; ATE 111,5 e Abakus 111 per lo stesso disco."},
+    "diametro_fori_bulloni": {"valore": 15.0, "unita": "mm", "stato": "stimato", "nota": "Nessuna fonte. Misurare col calibro."},
+    "numero_fori_fissaggio": {"valore": 1, "unita": "n", "stato": "da_confermare", "nota": "I cataloghi dicono 'con viti', non quante."},
+    "diametro_fori_fissaggio": {"valore": 8.5, "unita": "mm", "stato": "stimato"},
+    "angolo_fori_fissaggio": {"valore": 36.0, "unita": "gradi", "stato": "stimato", "nota": "A meta' tra due bulloni."},
+    "diametro_esterno_campana": {"valore": 152.0, "unita": "mm", "stato": "stimato"},
+    "diametro_interno_campana": {"valore": 136.0, "unita": "mm", "stato": "stimato"},
+    "spessore_flangia": {"valore": 8.0, "unita": "mm", "stato": "stimato"},
+    "diametro_interno_pista": {"valore": 176.0, "unita": "mm", "stato": "stimato"},
+    "diametro_interno_usura": {"valore": 186.0, "unita": "mm", "stato": "stimato"},
+    "diametro_esterno_pista": {"valore": 302.0, "unita": "mm", "stato": "stimato"},
+    "spessore_parete": {"valore": 9.5, "unita": "mm", "stato": "stimato", "nota": "Ognuna delle due piste. In mezzo passa l'aria."},
+    "numero_alette": {"valore": 36, "unita": "n", "stato": "stimato", "nota": "Da contare sul pezzo."},
+    "spessore_alette": {"valore": 6.0, "unita": "mm", "stato": "stimato"}
+  },
+  "varianti": {
+    "nuovo": {
+      "etichetta": "Nuovo",
+      "spessore": 28.0,
+      "modello": "res://modelli/disco_freno_ant_nuovo.glb"
+    },
+    "usurato": {
+      "etichetta": "Usurato",
+      "spessore": 24.6,
+      "modello": "res://modelli/disco_freno_ant_usurato.glb"
+    }
+  },
+  "controllo": {
+    "strumento": "micrometro",
+    "cosa": "Pista",
+    "quota_nuovo": "spessore_nuovo",
+    "quota_minimo": "spessore_minimo",
+    "invito": "Misura lo spessore della pista, non il bordo.",
+    "testi": [
+      "Disco utilizzabile",
+      "Vicino al limite: pianificare la sostituzione",
+      "Sotto il minimo: sostituire tutti e due i dischi dell'asse"
+    ]
+  },
+  "mostra": [
+    [
+      "Diametro",
+      "diametro_esterno"
+    ],
+    [
+      "Altezza",
+      "altezza_totale"
+    ],
+    [
+      "Interasse fori",
+      "interasse_fori"
+    ],
+    [
+      "Spessore nuovo",
+      "spessore_nuovo"
+    ],
+    [
+      "Spessore minimo",
+      "spessore_minimo"
+    ]
+  ],
+  "montaggio": {
+    "asse_rotazione_godot": "Y",
+    "lato_ruota": "+Y"
+  },
+  "fonti": {
+    "brembo": "https://www.bremboparts.com/europe/en/catalogue/disc/09-E022-11",
+    "autodoc_dischi": "https://www.autodoc.co.uk/car-parts/brake-disc-10132/mercedes-benz/a-class/a-class-w177/142476-a-180-d-177-010",
+    "autodoc_brembo": "https://www.auto-doc.ie/brembo/17010186"
+  }
+}

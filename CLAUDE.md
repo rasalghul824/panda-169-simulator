@@ -1,5 +1,7 @@
 # Istruzioni di progetto
 
+> **In questa repo ci sono due giochi separati.** Questo file parla della Panda. La cartella `classe-a-180d/` contiene un altro simulatore (Mercedes Classe A 180 d), completo e autonomo: se il lavoro riguarda quello valgono solo `classe-a-180d/CLAUDE.md` e `classe-a-180d/docs/STATO.md`. Lavorando sulla Panda quella cartella non si tocca, e viceversa.
+
 Simulatore didattico di una sola auto: Fiat Panda (169) 1.2 8v. L'utente impara a fare il meccanico. Rispondere in italiano.
 
 ## Che cosa conta (deciso dall'utente il 26 dicembre 2026)

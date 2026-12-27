@@ -1,0 +1,1 @@
+{"case":{"freni_anteriori":"prova","prova":"prova"},"viste":{"prova":{"firma":"3f1e18d4c19a77df7ee0612d8ce5158b","passi":[{"giro":1,"ids":["vite_prova"],"minuti":24,"nomi":["viti_tolte"],"passi":[0,3],"passo":"viti_tolte","viti":5},{"giro":2,"ids":["disco_freno_ant"],"minuti":24,"nomi":["viti_tolte","disco_tolto"],"passi":[0,1,2,3],"passo":"disco_tolto","viti":5}]}}}

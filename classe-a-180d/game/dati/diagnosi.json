@@ -1,0 +1,52 @@
+{
+ "nota": "Diagnosi su tutta l'auto. Una prova ha `sano`; un guasto dice in `esiti` che cosa si legge di diverso. Conti in game/script/paziente.gd.",
+ "attendibilita": {
+  "catalogo": "Spessori del disco: Brembo.",
+  "stimato": "Minuti delle prove, valori letti, sintomo."
+ },
+ "prove": [
+  {
+   "id": "spessore_disco",
+   "area": "Freni",
+   "nome": "Spessore del disco davanti",
+   "minuti": 15,
+   "come": "Ruota smontata. Micrometro in almeno quattro punti, a un centimetro dal bordo: il gradino del bordo non conta.",
+   "buono": "28 mm da nuovo. Minimo 25,4 (altre fonti dicono 25): vale il MIN TH stampato sul disco.",
+   "sano": "27,6 mm, uguale in tutti i punti"
+  },
+  {
+   "id": "pista_disco",
+   "area": "Freni",
+   "nome": "Guarda la pista del disco",
+   "minuti": 5,
+   "come": "Pila e unghia: solchi, crepe, colore, gradino sul bordo.",
+   "buono": "Liscia, grigia, gradino appena sensibile",
+   "sano": "Liscia, senza gradino"
+  }
+ ],
+ "sospetti": {
+  "disco_freno_ant": {
+   "area": "Freni",
+   "pezzo": "disco_freno_ant",
+   "variante": "usurato"
+  }
+ },
+ "guasti": [
+  {
+   "id": "disco_consumato",
+   "colpevole": "disco_freno_ant",
+   "chiave": [
+    "spessore_disco"
+   ],
+   "esclude": [
+    "pista_disco"
+   ],
+   "esiti": {
+    "spessore_disco": "24,6 mm",
+    "pista_disco": "Solchi e un gradino di quasi due millimetri sul bordo"
+   },
+   "sintomo": "In officina mi hanno detto che i dischi davanti sono finiti. Ma frena ancora: è vero?",
+   "spiegazione": "Il disco è sotto il minimo. Uno sottile si scalda di più, si può deformare o crepare, e il pistoncino della pinza esce troppo. Si cambiano tutti e due i dischi dell'asse, con pastiglie nuove."
+  }
+ ]
+}

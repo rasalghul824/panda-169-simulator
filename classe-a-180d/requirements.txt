@@ -1,0 +1,14 @@
+bpy==5.3.1
+numpy
+trimesh
+scipy
+networkx
+shapely
+rtree
+pytest
+manifold3d
+scikit-image
+opencv-python-headless
+requests
+pillow
+cairocffi

@@ -1,0 +1,82 @@
+{
+ "nota": "Come si lavora con gli attrezzi. Le viti di ogni passo le trova da solo Bulloneria; qui c'e' il resto. Chiavi: nome della vista (Catalogo.VISTE), poi proprieta' del passo.",
+ "nota_speciali": "Passi che chiedono un attrezzo: [smontare, rimontare], vuoto = a mano.",
+ "speciali": {
+  "prova": {
+   "disco_tolto": [
+    "mazzuolo",
+    ""
+   ]
+  }
+ },
+ "nota_non_serve": "Passo -> passi che si possono saltare per arrivarci.",
+ "non_serve": {},
+ "nota_servono": "Passi che vengono prima, detti a mano. Senza questa voce li trova Smontaggi.",
+ "servono": {},
+ "nota_allenta": "Passo -> proprieta' di cui si allentano solo le viti, senza toglierle.",
+ "allenta": {},
+ "nota_accosta": "Vista -> proprieta' le cui viti si accostano e basta: la coppia si da' dopo.",
+ "accosta": {},
+ "riprendi": {},
+ "escludi": {},
+ "nota_contrasto": "Vite -> che cosa tiene fermo l'altro capo: [\"esagono\" o \"brugola\", mm].",
+ "contrasto": {},
+ "candele": [],
+ "sonde": [],
+ "raccordi": [],
+ "ordine": {
+  "vite_prova": "croce"
+ },
+ "angoli": {},
+ "no_avvitatore": [],
+ "da_buttare": [],
+ "serraggio": {},
+ "usuali": {},
+ "usuali_diametro": [
+  [
+   4.9,
+   2
+  ],
+  [
+   5.1,
+   5
+  ],
+  [
+   6.1,
+   8
+  ],
+  [
+   7.1,
+   14
+  ],
+  [
+   8.1,
+   24
+  ],
+  [
+   9.1,
+   34
+  ],
+  [
+   10.1,
+   47
+  ],
+  [
+   12.1,
+   80
+  ],
+  [
+   14.1,
+   40
+  ],
+  [
+   18.1,
+   45
+  ],
+  [
+   99,
+   45
+  ]
+ ],
+ "nota_usuali": "Coppie quando la scheda non ne ha: ordine di grandezza per viti di quel diametro, NON di quest'auto. Il gioco lo scrive ogni volta."
+}

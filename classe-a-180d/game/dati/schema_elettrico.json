@@ -1,0 +1,156 @@
+{
+ "nota": "BANCO DA ESERCIZIO: NON e' lo schema dell'auto, che arriva al passo 19. Un ramo e' una fila: nodo, elemento, nodo, elemento... Nodi: 0 = polo negativo, 30 = positivo, 15 = dopo l'interruttore generale, 31 = massa.",
+ "attendibilita": "Tutto stimato: valori tipici di una lampada da 21 watt e di un motorino da 60 watt.",
+ "airbag": [],
+ "elementi": {
+  "BAT": {
+   "nome": "Batteria",
+   "tipo": "batteria",
+   "volt": 12.6,
+   "r": 0.01,
+   "r_carica": 0.07
+  },
+  "MN": {
+   "nome": "Cavo di massa",
+   "tipo": "filo",
+   "r": 0.001
+  },
+  "IG": {
+   "nome": "Interruttore generale",
+   "tipo": "interruttore",
+   "quando": {
+    "chiave": [
+     1
+    ]
+   }
+  },
+  "F1": {
+   "nome": "Fusibile della lampada",
+   "tipo": "fusibile",
+   "ampere": 7.5
+  },
+  "S1": {
+   "nome": "Interruttore della lampada",
+   "tipo": "interruttore",
+   "quando": {
+    "luce": [
+     1
+    ]
+   }
+  },
+  "L1": {
+   "nome": "Lampada da 21 watt",
+   "tipo": "carico",
+   "watt": 21,
+   "lampada": true
+  },
+  "F2": {
+   "nome": "Fusibile del motorino",
+   "tipo": "fusibile",
+   "ampere": 15
+  },
+  "K1": {
+   "nome": "Contatto del relè",
+   "tipo": "rele",
+   "bobina": "K1b"
+  },
+  "M1": {
+   "nome": "Motorino da 60 watt",
+   "tipo": "carico",
+   "watt": 60,
+   "motorino": true
+  },
+  "S2": {
+   "nome": "Comando del relè",
+   "tipo": "interruttore",
+   "quando": {
+    "ventola": [
+     1
+    ]
+   }
+  },
+  "K1b": {
+   "nome": "Bobina del relè",
+   "tipo": "carico",
+   "ohm": 90,
+   "bobina_di": true
+  },
+  "W1": {
+   "nome": "Filo di massa del motorino",
+   "tipo": "filo",
+   "r": 0.004
+  }
+ },
+ "tavole": [
+  {
+   "id": "banco",
+   "codice": "",
+   "nome": "Banco da esercizio",
+   "breve": "Banco",
+   "testo": "Due circuiti: una lampada col suo interruttore, e un motorino comandato da un relè. Non è lo schema dell'auto.",
+   "rami": [
+    "0 BAT 30",
+    "0 MN 31",
+    "30 IG 15",
+    "15 F1 a S1 b L1 31",
+    "15 F2 c K1 k M1 m W1 31",
+    "15 S2 d K1b 31"
+   ]
+  }
+ ],
+ "comandi": [
+  {
+   "id": "chiave",
+   "nome": "Banco",
+   "valori": [
+    "spento",
+    "acceso"
+   ]
+  },
+  {
+   "id": "luce",
+   "nome": "Lampada",
+   "valori": [
+    "spenta",
+    "accesa"
+   ]
+  },
+  {
+   "id": "ventola",
+   "nome": "Relè",
+   "valori": [
+    "riposo",
+    "azionato"
+   ]
+  }
+ ],
+ "guasti": [
+  {
+   "id": "lampada_bruciata",
+   "colpevole": "L1",
+   "effetto": {
+    "r": 1000000000.0
+   },
+   "sintomo": "La lampada non si accende. Il motorino va.",
+   "spiegazione": "Ai capi della lampada ci sono 12 volt e non passa corrente: il filamento è rotto."
+  },
+  {
+   "id": "fusibile_saltato",
+   "colpevole": "F2",
+   "effetto": {
+    "r": 1000000000.0
+   },
+   "sintomo": "Il relè scatta, ma il motorino resta fermo.",
+   "spiegazione": "Prima del fusibile 12 volt, dopo zero. Prima di metterne uno nuovo si cerca perché è saltato."
+  },
+  {
+   "id": "massa_ossidata",
+   "colpevole": "W1",
+   "effetto": {
+    "r": 4.0
+   },
+   "sintomo": "Il motorino gira piano piano.",
+   "spiegazione": "Positivo buono, ma tra il motorino e la massa si leggono volt: li mangia il filo di massa ossidato."
+  }
+ ]
+}

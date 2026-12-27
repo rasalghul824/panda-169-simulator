@@ -1,0 +1,72 @@
+{
+ "nota": "Impara, come funziona: teoria coi disegni di disegno_teoria.gd. `par` valori di partenza, `cursori` [nome, scritta, da, a, passo, unita], `vuole` dove portarli.",
+ "lezioni": [
+  {
+   "id": "fusibile",
+   "titolo": "A che cosa serve un fusibile",
+   "breve": "Tre pagine per provare la teoria coi disegni.",
+   "disegno": "corrente",
+   "ricorda": [
+    "Meno ohm, più ampere.",
+    "Il fusibile si rompe per primo, e salva il filo.",
+    "Uno più grosso non ripara il guasto: lo sposta sul filo."
+   ],
+   "numeri": "Lampada e fusibile da 10 ampere sono un esempio, non pezzi di quest'auto.",
+   "poi": [],
+   "pagine": [
+    {
+     "titolo": "La corrente fa un giro",
+     "testo": "Esce dal più, passa dal fusibile e dalla lampada, torna al meno. I pallini gialli sono la corrente.",
+     "par": {
+      "volt": 12,
+      "ohm": 6
+     },
+     "cursori": []
+    },
+    {
+     "titolo": "Troppa corrente",
+     "testo": "Abbassa gli ohm, come fa un filo pelato che tocca la lamiera. La corrente sale.",
+     "par": {
+      "volt": 12,
+      "ohm": 6
+     },
+     "cursori": [
+      [
+       "ohm",
+       "Resistenza",
+       0.5,
+       12,
+       0.1,
+       "ohm"
+      ]
+     ],
+     "fai": "Fai saltare il fusibile.",
+     "vuole": {
+      "ohm": [
+       0.5,
+       1.1
+      ]
+     },
+     "dopo": "Sotto 1,2 ohm passano più di 10 ampere: il fusibile fonde e apre il giro."
+    },
+    {
+     "titolo": "Una domanda",
+     "testo": "Il fusibile da 10 ampere salta ogni volta che lo cambi.",
+     "par": {
+      "volt": 12,
+      "ohm": 1
+     },
+     "domanda": "Che cosa fai?",
+     "risposte": [
+      "Cerco dove il filo tocca la massa",
+      "Ne metto uno da 30 ampere",
+      "Lo cambio ancora, prima o poi tiene"
+     ],
+     "giusta": 0,
+     "cursori": [],
+     "dopo": "Salta perché passa troppa corrente. Con uno più grosso a bruciare sarebbe il filo."
+    }
+   ]
+  }
+ ]
+}

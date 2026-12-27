@@ -1,0 +1,33 @@
+config_version=5
+
+[application]
+
+config/name="Officina Classe A 180 d"
+run/main_scene="res://scene/gioco.tscn"
+config/features=PackedStringArray("4.6", "Forward Plus")
+config/icon="res://icone/app.png"
+boot_splash/bg_color=Color(0.063, 0.082, 0.11, 1)
+boot_splash/show_image=false
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=4
+
+[input_devices]
+
+pointing/emulate_mouse_from_touch=true
+
+[rendering]
+
+renderer/rendering_method="forward_plus"
+renderer/rendering_method.mobile="mobile"
+renderer/rendering_method.web="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+lights_and_shadows/positional_shadow/atlas_size=8192
+environment/ssao/quality=3
+environment/ssil/quality=3
+anti_aliasing/quality/msaa_3d=2

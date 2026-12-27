@@ -1,0 +1,168 @@
+extends "res://test/prove.gd"
+## Prove di base: schede, catalogo, viste, circuito, strumenti, disegni. godot --headless --path game -s res://test/esegui_test.gd
+
+const STATI := ["misurato", "catalogo", "da_foto", "stimato", "da_confermare"]
+
+
+func _prove() -> void:
+	_schede()
+	_identita()
+	_circuito()
+	_strumenti()
+	_disegni()
+	var v: Node = await visore()
+	_catalogo(v)
+	await _viste(v)
+
+
+func _ids() -> Array:
+	return Array(DirAccess.get_files_at("res://dati/parti")).filter(func(f: String) -> bool: return f.ends_with(".json")).map(func(f: String) -> String: return f.get_basename())
+
+
+func _schede() -> void:
+	for id: String in _ids():
+		var p := Parte.carica(id)
+		var guai := []
+		for q: String in p.dati.quote:
+			var d: Dictionary = p.dati.quote[q]
+			if not d.stato in STATI:
+				guai.append("%s: stato %s" % [q, d.stato])
+			if d.stato == "catalogo" and not p.dati.fonti.has(d.get("fonte", "")):
+				guai.append("%s: catalogo senza fonte" % q)
+		for s: String in p.dati.get("serraggi", {}):
+			var d: Dictionary = p.dati.serraggi[s]
+			if not d.stato in STATI or d.stato == "catalogo" and not p.dati.fonti.has(d.get("fonte", "")):
+				guai.append("coppia %s senza fonte" % s)
+		for n: String in p.dati.varianti:
+			var m := p.modello(n)
+			if Montaggio.mesh_di(m).is_empty():
+				guai.append("%s: modello vuoto" % n)
+			for x: MeshInstance3D in Montaggio.mesh_di(m):
+				for i in x.mesh.get_surface_count():
+					if LibreriaMateriali.ricetta(id, x.mesh.surface_get_material(i).resource_name).is_empty():
+						guai.append("%s: materiale %s non vestito" % [n, x.mesh.surface_get_material(i).resource_name])
+			p.controlla(n)
+			m.free()
+		verifica(guai.is_empty(), "scheda %s%s" % [id, ": " + ", ".join(guai) if guai else ""])
+	var d := Parte.carica("disco_freno_ant")
+	verifica(d.controlla("nuovo").esito == Diagnosi.Esito.OK and d.controlla("usurato").esito == Diagnosi.Esito.SOSTITUIRE, "disco: 28,0 buono, 24,6 da sostituire")
+	verifica(Diagnosi.usura(25.4, 28.0, 25.4) == Diagnosi.Esito.ATTENZIONE and Diagnosi.usura(25.39, 28.0, 25.4) == Diagnosi.Esito.SOSTITUIRE, "disco: 25,4 ancora ammesso, 25,39 no")
+
+
+## Niente dell'altro gioco: nomi, salvataggio, identificativo.
+func _identita() -> void:
+	var guai := []
+	var vietati := ["pan" + "da", "fi" + "at"]
+	for cartella: String in ["res://script", "res://script/gioco", "res://script/strumenti", "res://dati", "res://dati/parti", "res://scene"]:
+		for f in DirAccess.get_files_at(cartella):
+			if f.get_extension() in ["gd", "json", "tscn"]:
+				var t := FileAccess.get_file_as_string(cartella + "/" + f).to_lower()
+				for x: String in vietati:
+					var r := RegEx.create_from_string("\\b%s\\b" % x)
+					if r.search(t):
+						guai.append("%s: %s" % [f, x])
+	verifica(guai.is_empty(), "nessun nome dell'altra auto %s" % [guai])
+	verifica(ProjectSettings.get_setting("application/config/name") == "Officina Classe A 180 d", "nome dell'app: anche la cartella dei salvataggi e' un'altra")
+	verifica(Salvataggio.GIOCO == "classe_a_180d", "un salvataggio dell'altro gioco non si apre")
+
+
+func _circuito() -> void:
+	var c := Circuito.new()
+	verifica(absf(c.v("30")  - 12.6) < 0.01 and absf(c.v("15", "31")) < 0.01, "banco spento: 12,6 volt sulla 30, zero sulla 15")
+	c.comanda({"chiave": 1, "luce": 1})
+	# a mano: 144/21 = 6,857 ohm, piu' 0,01 + 0,001 + 0,004 + 0,00667 + 0,004
+	verifica(absf(c.ampere.L1 - 12.6 / (144.0 / 21.0 + 0.02567)) < 0.002, "lampada: %.3f ampere, come da legge di Ohm" % c.ampere.L1)
+	verifica(absf(c.ampere.M1) < 0.001, "motorino fermo finche' il rele' e' a riposo")
+	c.comanda({"ventola": 1})
+	verifica(c.chiusi.K1 and c.ampere.M1 > 4.5 and c.ampere.K1b < 0.2, "rele': pochi milliampere ne comandano %.1f" % c.ampere.M1)
+	verifica(not c.acceso, "senza un motore nello schema non si accende niente")
+	for g: Dictionary in Circuito.dati().guasti:
+		var x := Circuito.new(g.id).comanda({"chiave": 1, "luce": 1, "ventola": 1})
+		var sano := Circuito.new().comanda({"chiave": 1, "luce": 1, "ventola": 1})
+		var quale: String = "L1" if g.id == "lampada_bruciata" else "M1"
+		verifica(x.ampere[quale] < sano.ampere[quale] * 0.7, "guasto %s: si vede dagli ampere" % g.id)
+
+
+func _strumenti() -> void:
+	var s := Segnali.new().prepara(Paziente.new(), "mar")
+	var m := s.misura("generatore")
+	verifica(absf(m[0] - 1.5) < 0.05 and absf(m[2] - 100.0) < 6.0, "generatore: media %.2f volt, %.0f hertz" % [m[0], m[2]])
+	verifica(absf(s.misura("batteria")[0] - 12.6) < 0.05, "batteria del banco: 12,6 volt")
+	var d := DiagnosiAuto.new()
+	root.add_child(d)
+	d.monta(false)
+	d.mostra_pagina(5)
+	var t := d.multimetro
+	t.gira("V")
+	t.foglio.tocca("15")
+	verifica(absf(t.valore - 12.6) < 0.05, "multimetro sulla 15: %s" % t.scritto())
+	t.gira("ohm")
+	verifica(is_nan(t.valore) and t.avviso.contains("C'è tensione"), "ohm con la tensione: il multimetro avvisa")
+	t.batteria = false
+	t.foglio.tocca("b")
+	verifica(absf(t.valore - 144.0 / 21.0 * 0.1) < 0.1, "lampada a freddo: %s" % t.scritto())
+	d.mostra_pagina(6)
+	verifica(d.oscilloscopio._agganciato and d.oscilloscopio.letture[0].contains("Hz"), "oscilloscopio: %s" % d.oscilloscopio.letture[0])
+	d.oscilloscopio.tasto("auto")
+	d.oscilloscopio.tasto("buona")
+	verifica(d.oscilloscopio.confronto[0].size() > 0, "oscilloscopio: confronto con l'auto sana")
+	for i in DiagnosiAuto.PAGINE.size():
+		d.mostra_pagina(i)
+	verifica(d.scanner != null, "tutte le pagine della diagnosi si aprono")
+	d.scegli_guasto("disco_consumato")
+	verifica(d.prova("spessore_disco") == "24,6 mm" and Paziente.new().prova("spessore_disco").begins_with("27,6"), "la prova cambia col guasto")
+	verifica(d.accusa("disco_freno_ant") and d.risolto, "trovato")
+	d.free()
+
+
+func _disegni() -> void:
+	verifica(DisegnoTeoria.frena(true, 0.3).metri < DisegnoTeoria.frena(false, 0.3).metri, "sul bagnato con l'ABS ci si ferma prima")
+	for l: Dictionary in ScuolaTeoria.dati().lezioni:
+		verifica(DisegnoTeoria.new().has_method("_" + l.disegno), "teoria %s: il disegno c'e'" % l.id)
+
+
+func _catalogo(v: Node) -> void:
+	var guai := []
+	var nei_gruppi := []
+	for g: String in Catalogo.GRUPPI:
+		nei_gruppi.append_array(Catalogo.GRUPPI[g])
+	for id: String in Catalogo.PEZZI:
+		if nei_gruppi.count(id) != 1:
+			guai.append("%s sta in %d gruppi" % [id, nei_gruppi.count(id)])
+	for id: String in _ids():
+		if not Catalogo.PEZZI.has(id):
+			guai.append(id + " non e' nel catalogo")
+	for vista: String in Catalogo.VISTE:
+		if Catalogo.classe(vista) == null or Catalogo.passi(vista).is_empty():
+			guai.append(vista + " senza classe o senza passi")
+	verifica(guai.is_empty(), "catalogo %s" % [guai])
+	for id: String in Catalogo.PEZZI:
+		v.apri(id)
+		verifica(v.vista == id and v.contenuto != null, "si apre: " + id)
+
+
+## Ogni passo muove una proprieta' che esiste, e a fine giro tutto e' tornato com'era.
+func _viste(v: Node) -> void:
+	for vista: String in Catalogo.VISTE:
+		if vista in Catalogo.FOGLI:
+			continue
+		for stato: String in ["nuovi", "usurati"]:
+			v.apri(vista)
+			v.mostra(stato)
+			var c: Node3D = v.contenuto
+			var prima := {}
+			for n: Node3D in c.pezzi.values():
+				prima[n] = [n.transform, n.visible]
+			var guai := []
+			for p: Array in v._passi():
+				if c.get(p[1]) == null:
+					guai.append(p[1] + " non esiste")
+				v._azione()
+				c.set(p[1], p[2])
+			for t in get_processed_tweens():
+				t.kill()
+			for n: Node3D in prima:
+				if not n.transform.is_equal_approx(prima[n][0]) or n.visible != prima[n][1]:
+					guai.append("%s non e' tornato al suo posto" % n.name)
+			verifica(guai.is_empty() and v.passo == 0, "vista %s, %s: %d passi %s" % [vista, stato, v._passi().size(), guai])
+	await process_frame
