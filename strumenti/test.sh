@@ -29,6 +29,8 @@ for f in tests/test_*.py; do echo "$f"; python3 -m pytest -q "$f"; done
 "$GODOT" --headless --path game -s res://test/solo_lavoro.gd
 "$GODOT" --headless --path game -s res://test/solo_teoria.gd
 "$GODOT" --headless --path game -s res://test/solo_suoni.gd
+"$GODOT" --headless --path game -s res://test/solo_casi.gd
+"$GODOT" --headless --path game -s res://test/solo_esame.gd
 "$GODOT" --headless --path game -s res://test/solo_scuola.gd
 "$GODOT" --headless --path game -s res://test/solo_elettrica.gd
 "$GODOT" --headless --path game -s res://test/prova_tocco.gd

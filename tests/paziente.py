@@ -25,10 +25,15 @@ def virgola(x, cifre=1):
 
 class Paziente:
     def __init__(self, guasto=""):
-        self.guasto = next((g for g in DATI["guasti"] if g["id"] == guasto), {})
-        self.p = {**DATI["sano"], **self.guasto.get("p", {})}
-        self.esiti = self.guasto.get("esiti", {})
-        self.circuito = Circuito(self.guasto.get("circuito"))
+        """`guasto`: un id, o due insieme uniti da +."""
+        guasti = [next(g for g in DATI["guasti"] if g["id"] == i) for i in guasto.split("+") if i]
+        self.guasto = guasti[0] if guasti else {}
+        self.p, self.esiti = dict(DATI["sano"]), {}
+        for g in guasti:
+            self.p |= g.get("p", {})
+            for k, x in g.get("esiti", {}).items():      # in strada si sentono tutti e due
+                self.esiti[k] = f"{self.esiti[k]}. {x}" if k in self.esiti else x
+        self.circuito = Circuito("+".join(g["circuito"] for g in guasti if "circuito" in g))
         self.metti("fermo")
 
     # --- stato dell'auto -------------------------------------------------------------------------------------------

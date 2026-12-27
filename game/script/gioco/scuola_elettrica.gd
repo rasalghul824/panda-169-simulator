@@ -18,6 +18,8 @@ static var _dati := {}
 
 var gioco: Gioco
 var lezione := {}
+var _esame := Callable()     ## Se c'e', questo e' un caso d'esame e il risultato va qui.
+var _lezione_esame := {}
 var da_solo := false         ## L'ultima parte: guasto a caso, nessun aiuto.
 var passo := 0
 var riga := 0                ## Nei passi che seguono il percorso: a che punto si e'.
@@ -137,7 +139,7 @@ func _ready() -> void:
 
 
 func avvia(id: String, solo := false, da := 0) -> void:
-	lezione = corso(id)
+	lezione = _lezione_esame if _esame.is_valid() else corso(id)
 	da_solo = solo
 	sbagli = 0
 	aiuti = 0
@@ -176,6 +178,12 @@ func spegni() -> void:
 
 
 func chiudi() -> void:
+	if _esame.is_valid():  # il caso resta da fare
+		_esame = Callable()
+		spegni()
+		gioco.modo = "menu"
+		gioco.pagine.esame()
+		return
 	var id: String = lezione.id
 	if not da_solo:
 		_scrivi_carta("elettrica_qui", id, passo)
@@ -229,6 +237,15 @@ func condizioni(x: Dictionary) -> Array:
 		if d.ascolto == null or d._nuova.get(8, false):
 			return out
 		_dell_ascolto(v, out)
+	elif v.has("provoca"):
+		out.append(["Tocca «%s»" % DiagnosiAuto.prova_per(v.provoca).nome, func() -> bool: return d.provate.has(v.provoca), func() -> void: d.provoca(v.provoca), []])
+	elif v.has("cambia"):
+		var riparato := func() -> bool: return not d.resta.any(func(i: String) -> bool: return Paziente.scheda_guasto(i).colpevole == v.cambia)
+		var area := DiagnosiAuto.area_di(v.cambia)
+		out.append(["Apri Sostituisci, scheda «%s»" % area, func() -> bool: return riparato.call() or int(d.pagina) == 4 and d.area_pezzi == area, func() -> void:
+			d.area_pezzi = area
+			d.mostra_pagina(4), []])
+		out.append(["Scegli «%s» e premi Cambia" % DiagnosiAuto.nome_di(v.cambia), riparato, func() -> void: d.accusa(v.cambia), []])
 	elif v.has("prova"):
 		var s := Paziente.scheda_prova(v.prova)
 		out.append(["Scheda «%s»" % s.area, func() -> bool: return d.area_prove == s.area, func() -> void:
@@ -370,6 +387,14 @@ func vai(i: int) -> void:
 		_auto = quale
 		if quale:
 			diagnosi.scegli_guasto(quale)
+			if quale.begins_with("caso:"):  # riprendendo a meta' si rifa' quello che era gia' successo
+				for k in i:
+					if _auto_di(k) == quale and lezione.passi[k].has("vuole"):
+						var v: Dictionary = lezione.passi[k].vuole
+						if v.has("provoca"):
+							diagnosi.provoca(v.provoca)
+						elif v.has("cambia"):
+							diagnosi.accusa(v.cambia)
 		else:
 			diagnosi.auto_sana()
 		diagnosi.mostra_pagina(era)
@@ -496,10 +521,27 @@ func _process(_d: float) -> void:
 		_scrivi(false)
 
 
+## Un caso d'esame: stesso «da solo», senza indizi. Alla fine si torna all'esame.
+func avvia_esame(guasto: String, quale: String, fine: Callable) -> void:
+	_esame = fine
+	_lezione_esame = {"id": "", "titolo": quale, "guasti": [guasto], "gruppo": MECCANICA, "passi": [], "breve": ""}
+	avvia("", true)
+
+
+func _esame_finito(trovato: bool) -> void:
+	var d := diagnosi
+	var x := {"trovato": trovato, "minuti": d.minuti, "sbagliati": d.sbagliati.size()}
+	var fine := _esame
+	_esame = Callable()
+	spegni()
+	gioco.modo = "menu"
+	fine.call(x)
+
+
 ## Com'e' adesso: se cambia si riscrive il pannello.
 func _com_e() -> String:
 	if da_solo:
-		return "%s %d" % [diagnosi.risolto, riga]
+		return "%s %d %d" % [diagnosi.risolto, riga, diagnosi.resta.size()]
 	var x := _p()
 	return "%d %d %s %s %s" % [passo, riga, risposto, condizioni(x).map(func(c: Array) -> bool: return c[1].call()), lettura() if x.get("vuole", {}).get("pagina", "") == "Multimetro" else ""]
 
@@ -615,19 +657,26 @@ func _evidenzia(x: Dictionary, cose: Array) -> void:
 
 
 func _scrivi_solo() -> void:
-	_testa.text = "%s\nOra da solo" % lezione.titolo
+	_testa.text = lezione.titolo if _esame.is_valid() else "%s\nOra da solo" % lezione.titolo
 	_barra.max_value = 1
 	_barra.value = 1
 	if diagnosi.risolto:
 		_titolo.text = "Trovato!"
-		_sezione("ERA", DiagnosiAuto.nome_di(diagnosi.paziente.guasto.colpevole), PagineGioco.VERDE, PagineGioco.VERDE)
+		_sezione("ERA", diagnosi.colpevoli(), PagineGioco.VERDE, PagineGioco.VERDE)
 		_sezione("PERCHÉ", diagnosi.spiegazione(), PagineGioco.VERDE)
-		_piede.add_child(_pulsante("Fine", _solo_finito, true))
+		_piede.add_child(_pulsante("Torna all'esame", _esame_finito.bind(true), true) if _esame.is_valid() else _pulsante("Fine", _solo_finito, true))
 		return
 	_titolo.text = "Trova il guasto"
 	_sezione("IL CLIENTE DICE", diagnosi.sintomo(), PagineGioco.ROSSO, PagineGioco.ROSSO)
 	_sezione("COME SI FINISCE", "%s Quando sei sicuro apri «Sostituisci», scegli il pezzo e cambialo." % ("Fai le prove che hai imparato, dalla più svelta." if lezione.gruppo == MECCANICA else "Misura con gli strumenti che hai imparato."), PagineGioco.TENUE)
-	if riga > 0:
+	if diagnosi.caso and diagnosi._messaggio and diagnosi.resta.size() < diagnosi.caso.get("guasti", []).size():
+		_sezione("NON È FINITA", diagnosi._messaggio, PagineGioco.ARANCIO, PagineGioco.ARANCIO)
+	if _esame.is_valid():
+		_piede.add_child(_pulsante("Mi arrendo", _esame_finito.bind(false)))
+		return
+	if riga > 0 and diagnosi.caso:
+		_sezione("PRIMO INDIZIO", "Va e viene: finché non lo fai comparire misuri un'auto sana." if diagnosi.va_e_viene() else "I guasti sono due.", PagineGioco.ARANCIO, PagineGioco.ARANCIO)
+	elif riga > 0:
 		var nomi: Array = lezione.guasti.map(func(g: String) -> String: return DiagnosiAuto.nome_di(Paziente.dati().guasti.filter(func(x: Dictionary) -> bool: return x.id == g)[0].colpevole))
 		var diversi := nomi.filter(func(n: String) -> bool: return nomi.count(n) == 1)
 		for n: String in nomi:
@@ -635,6 +684,6 @@ func _scrivi_solo() -> void:
 				diversi.append(n)
 		_sezione("PRIMO INDIZIO", "È uno di questi: %s." % ", ".join(diversi), PagineGioco.ARANCIO, PagineGioco.ARANCIO)
 	if riga > 1:
-		_sezione("SECONDO INDIZIO", "La misura che lo dice: %s." % " e ".join(diagnosi.paziente.guasto.chiave.map(func(i: String) -> String: return Paziente.scheda_prova(i).nome.to_lower())), PagineGioco.ARANCIO, PagineGioco.ARANCIO)
+		_sezione("SECONDO INDIZIO", "La prova che lo dice: %s." % (diagnosi.prova_per(diagnosi.caso.quando).nome.to_lower() if diagnosi.va_e_viene() and diagnosi.compare == "" else " e ".join(diagnosi.paziente.guasto.chiave.map(func(i: String) -> String: return Paziente.scheda_prova(i).nome.to_lower()))), PagineGioco.ARANCIO, PagineGioco.ARANCIO)
 	else:
 		_piede.add_child(_pulsante("Dammi un indizio", indizio))

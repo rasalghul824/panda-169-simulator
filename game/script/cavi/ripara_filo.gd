@@ -44,7 +44,7 @@ static func scheda(id: String) -> Dictionary:
 ## Che cosa ha il filo sull'auto che c'e' sul ponte.
 static func malato(id: String, paz: Paziente) -> String:
 	if id == "A54":
-		return "rotto" if paz.guasto.get("id", "") == "massa_sensori" else ""
+		return "rotto" if paz.ha("massa_sensori") else ""
 	var g := paz.circuito.guasto
 	if g.is_empty():
 		return ""

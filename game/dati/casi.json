@@ -1,0 +1,219 @@
+{
+ "nota": "Casi difficili: due guasti insieme, o uno che va e viene. I guasti sono quelli di diagnosi.json. `dopo` = che cosa si nota riparando prima quell'altro; `quando` = come farlo comparire; `quadro` = quello che la centralina ha fotografato.",
+ "prove": [
+  {
+   "id": "caldo",
+   "nome": "Scalda bene il motore",
+   "minuti": 30,
+   "come": "Mezz'ora in moto, cofano chiuso."
+  },
+  {
+   "id": "raffredda",
+   "nome": "Raffredda i sensori",
+   "minuti": 5,
+   "come": "Spray refrigerante, un sensore alla volta."
+  },
+  {
+   "id": "acqua",
+   "nome": "Bagna il vano motore",
+   "minuti": 10,
+   "come": "Spruzzino su cavi e bobine, mai getto forte, mai sulla centralina."
+  },
+  {
+   "id": "motore",
+   "nome": "Scuoti i cavi del motore",
+   "minuti": 5,
+   "come": "Motore acceso o chiave in MAR, un connettore alla volta. Lontano dalle cinghie."
+  },
+  {
+   "id": "plancia",
+   "nome": "Scuoti i cavi in plancia",
+   "minuti": 5,
+   "come": "Mano sul fascio dei cavi, un tratto alla volta. Mai sui connettori gialli dell'airbag."
+  },
+  {
+   "id": "porte",
+   "nome": "Apri e chiudi le porte",
+   "minuti": 5,
+   "come": "Piano, col comando premuto: i fili nel soffietto si piegano."
+  },
+  {
+   "id": "portellone",
+   "nome": "Muovi il portellone",
+   "minuti": 5,
+   "come": "Su e giù piano, con le luci accese."
+  },
+  {
+   "id": "buche",
+   "nome": "Strada rotta",
+   "minuti": 15,
+   "come": "Un giro sul pavé con lo scanner collegato."
+  }
+ ],
+ "casi": [
+  {
+   "id": "bobina_catalizzatore",
+   "guasti": [
+    "bobina",
+    "catalizzatore"
+   ],
+   "sintomo": "Da un mese trema e la spia lampeggia. Ho continuato a usarla, tanto andava. Adesso fa anche un rumore di barattolo.",
+   "dopo": {
+    "catalizzatore": "Ora va liscia. Ma la spia, dopo due giorni, è tornata fissa.",
+    "bobina": "Il barattolo tace. Ma trema come prima, e il pezzo nuovo si sta già scaldando troppo."
+   },
+   "spiegazione": "Causa ed effetto. La bobina lasciava due cilindri senza scintilla: la benzina non bruciata finiva nel catalizzatore, lo scaldava e lo ha rotto. Si ripara PRIMA la causa: un catalizzatore nuovo con la bobina guasta fa la stessa fine."
+  },
+  {
+   "id": "batteria_alternatore",
+   "guasti": [
+    "batteria_scarica",
+    "alternatore"
+   ],
+   "sintomo": "Stamattina solo un clic. Ieri sera i fari erano fiochi e c'era una spia rossa.",
+   "dopo": {
+    "alternatore": "Con la batteria nuova parte. Ma la spia rossa resta accesa anche in marcia.",
+    "batteria_scarica": "L'alternatore è nuovo, ma il motore non parte lo stesso."
+   },
+   "spiegazione": "La batteria era a terra PERCHÉ l'alternatore non caricava. Cambiando solo lei, l'auto torna dopo due giorni. Ogni volta che si cambia una batteria si misura la ricarica: due minuti."
+  },
+  {
+   "id": "termostato_tappo",
+   "guasti": [
+    "termostato_chiuso",
+    "tappo_vaschetta"
+   ],
+   "sintomo": "Va nel rosso e cala l'acqua. Mio cognato dice che è la testata.",
+   "dopo": {
+    "tappo_vaschetta": "La temperatura adesso è giusta. Dopo una settimana però il livello è sceso ancora.",
+    "termostato_chiuso": "Il tappo tiene, ma dopo pochi chilometri la lancetta va di nuovo nel rosso."
+   },
+   "spiegazione": "Due pezzi da poco che insieme imitano la testata bruciata. Niente bolle, compressione buona: la testata era innocente. Il termostato la faceva scaldare, il tappo lasciava uscire il vapore."
+  },
+  {
+   "id": "candele_aria",
+   "guasti": [
+    "candele",
+    "guarnizione_farfalla"
+   ],
+   "sintomo": "Sotto sforzo strappa e al minimo non è regolare.",
+   "dopo": {
+    "guarnizione_farfalla": "Non strappa più. Il minimo però è ancora un po' irregolare.",
+    "candele": "Il minimo è tornato fermo. In salita, a pieno gas, strappa ancora."
+   },
+   "spiegazione": "Due difetti piccoli e indipendenti: succede sulle auto trascurate. Quando i sintomi stanno in due situazioni diverse, minimo e sforzo, chiediti se i colpevoli sono due."
+  },
+  {
+   "id": "pompa_filtro",
+   "guasti": [
+    "pompa_debole",
+    "filtro_sporco"
+   ],
+   "sintomo": "In salita si siede e beve. Il tagliando non lo faccio da anni.",
+   "dopo": {
+    "pompa_debole": "Un po' meglio, ma in salita si siede ancora e strappa.",
+    "filtro_sporco": "Non strappa più, ma è ancora fiacca."
+   },
+   "spiegazione": "Il filtro sporco si vede in cinque minuti, e viene voglia di fermarsi lì. Ma un filtro non fa strappare: rimontato, si riprova la strada e si ascolta se TUTTO il sintomo è sparito."
+  },
+  {
+   "id": "cuscinetto_bielletta",
+   "guasti": [
+    "cuscinetto",
+    "bielletta"
+   ],
+   "sintomo": "Fa rumore davanti. Un po' sempre, un po' sulle buche.",
+   "dopo": {
+    "bielletta": "Il ronzio non c'è più. Sul pavé batte ancora.",
+    "cuscinetto": "Sul pavé tace. In autostrada ronza come prima."
+   },
+   "spiegazione": "Un rumore che segue la velocità e uno che segue le buche non possono avere lo stesso padrone. Il cliente dice \"un rumore\": tocca a te separarli."
+  },
+  {
+   "id": "pastiglie_pompa",
+   "guasti": [
+    "pastiglie_finite",
+    "pompa_freni"
+   ],
+   "sintomo": "Frenando sento ferro, e fermo al semaforo il pedale va giù.",
+   "dopo": {
+    "pompa_freni": "Il ferro non si sente più. Il pedale tenuto premuto scende ancora.",
+    "pastiglie_finite": "Il pedale adesso sta fermo. Ma quando freno raschia."
+   },
+   "spiegazione": "Il rumore si sente subito e ruba tutta l'attenzione. Il guasto pericoloso è l'altro: la pompa che trafila. Dopo ogni lavoro sui freni si tiene premuto il pedale un minuto."
+  },
+  {
+   "id": "giri_a_caldo",
+   "guasto": "sensore_giri",
+   "quando": "caldo",
+   "memoria": true,
+   "quadro": "820 giri, 96 °C, fermo, 38 minuti dall'avviamento",
+   "sintomo": "In coda, dopo mezz'ora, si spegne di colpo. Aspetto dieci minuti e riparte come niente.",
+   "compare": "Dopo mezz'ora si spegne da sola, e non riparte.",
+   "sparisce": "Uno spruzzo freddo sul sensore di giri e riparte al primo colpo.",
+   "spiegazione": "Il filo dentro il sensore di giri si apre quando si dilata col calore. In officina, freddo, misura giusto: per questo si deve far scaldare e misurare MENTRE manca. Lo spray freddo è la controprova."
+  },
+  {
+   "id": "bobina_umida",
+   "guasto": "bobina",
+   "quando": "acqua",
+   "memoria": true,
+   "quadro": "1400 giri, 34 °C, 28 km/h, tergicristalli accesi",
+   "sintomo": "Nei giorni di pioggia trema per i primi chilometri. Col sole è perfetta.",
+   "compare": "Dopo due spruzzi sulla bobina il motore va a due cilindri.",
+   "sparisce": "Asciugata con l'aria, torna regolare.",
+   "spiegazione": "Una crepa sottile nella bobina: asciutta isola, bagnata no, e la scintilla scappa verso il ferro. Col buio, spruzzando, a volte si vede."
+  },
+  {
+   "id": "rele_che_balla",
+   "guasto": "rele_iniezione",
+   "quando": "motore",
+   "memoria": false,
+   "sintomo": "Ogni tanto non parte. Apro il cofano, tocco qua e là, e riparte.",
+   "compare": "Tocchi il relè T09 e la pompa ammutolisce.",
+   "sparisce": "Lo tocchi ancora e la pompa ronza.",
+   "spiegazione": "Il cliente ti aveva già detto tutto: \"tocco qua e là e riparte\". Il contatto del relè è bruciato e passa solo in certe posizioni. Scatta lo stesso: il clic non è una prova."
+  },
+  {
+   "id": "soffietto",
+   "guasto": "filo_soffietto",
+   "quando": "porte",
+   "memoria": false,
+   "sintomo": "Il vetro mio va quando vuole lui.",
+   "compare": "Con la porta a metà il vetro si ferma.",
+   "sparisce": "Con la porta tutta aperta riparte.",
+   "spiegazione": "Un filo spezzato dentro la guaina, nel soffietto tra porta e scocca. Il rame si tocca o non si tocca secondo la piega. Si rifà il filo, non si cambia il motorino."
+  },
+  {
+   "id": "abs_sulle_buche",
+   "guasto": "abs_post",
+   "quando": "buche",
+   "memoria": true,
+   "quadro": "41 km/h, 88 °C",
+   "sintomo": "Sul pavé si accende la spia ABS. Spengo, riaccendo, e sparisce.",
+   "compare": "Sul pavé la spia si accende.",
+   "sparisce": "Su strada liscia, dopo aver spento e riacceso, resta spenta.",
+   "spiegazione": "Il filo del sensore dietro si apre quando l'assale si muove. Fermo in officina misura giusto: lo si muove a mano mentre si guardano gli ohm."
+  },
+  {
+   "id": "targa_che_salta",
+   "guasto": "filo_targa",
+   "quando": "portellone",
+   "memoria": false,
+   "sintomo": "La luce della targa a volte c'è e a volte no. Lampadine già cambiate due volte.",
+   "compare": "Con il portellone a metà la targa si spegne.",
+   "sparisce": "Abbassandolo si riaccende.",
+   "spiegazione": "I fili del portellone si piegano a ogni apertura e alla fine si rompono dentro la guaina. Due lampadine nuove non potevano servire: si spegnevano INSIEME."
+  },
+  {
+   "id": "massa_plancia_lenta",
+   "guasto": "massa_plancia",
+   "quando": "plancia",
+   "memoria": false,
+   "sintomo": "Ogni tanto muoiono insieme vetri, frecce e tergilunotto. Poi tornano da soli.",
+   "compare": "Muovi il fascio ai piedi del passeggero e muore tutto insieme.",
+   "sparisce": "Lo lasci andare e tutto torna.",
+   "spiegazione": "Tante cose che spariscono INSIEME hanno in comune una cosa sola. I fusibili sono diversi, la massa C20 è la stessa: capocorda lento."
+  }
+ ]
+}

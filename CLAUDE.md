@@ -62,6 +62,7 @@ L'utente ha approvato lo stile realistico e il 25 dicembre 2026 ha chiesto di es
 - Lezioni di diagnosi elettronica: `game/dati/scuola_elettrica.json`, prova `solo_elettrica.gd`. Cambiando un circuito o un'onda rilanciarla: i testi dicono i valori che si leggono.
 - Lezioni di Impara: `docs/IMPARA.md`. Un passo nuovo o cambiato in una vista usata da una lezione vuole il suo testo in `game/dati/scuola.json`; poi lanciare `solo_scuola.gd`. Teoria: `game/dati/teoria.json` e `disegno_teoria.gd`, prova `solo_teoria.gd`; i conti dei disegni prendono le quote dalle schede. Diagnosi meccanica: `scuola_meccanica.json`; se cambia l'esito di una prova in `diagnosi.json` rilanciare `solo_elettrica.gd`.
 - Suoni: `docs/SUONI.md`. Un guasto nuovo che fa rumore vuole la sua regola in `game/dati/suoni.json`.
+- Casi difficili ed esame: `docs/CASI.md`. Cambiato un guasto di `diagnosi.json` usato in `casi.json`, rilanciare `tests/test_casi.py` e `solo_casi.gd`.
 - `Smontaggi` e' prudente: se un passo si puo' saltare, dirlo in `non_serve` di `game/dati/lavori.json`.
 - Materiali realistici: `game/script/libreria_materiali.gd` sceglie texture e usura dal nome del materiale nel GLB. Mai mettere texture nuove nei GLB. Cambiata la forma di un pezzo gia' rifatto, rilanciare `strumenti/campi.py <id>`. Regole in `docs/GRAFICA.md`.
 - Importare `bpy` prima di `bmesh`.

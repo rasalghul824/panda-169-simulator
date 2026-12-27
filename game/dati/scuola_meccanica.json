@@ -1579,6 +1579,233 @@
      "dopo": "La velocità è rimasta uguale, i giri no: il rumore è fedele alla velocità."
     }
    ]
+  },
+  {
+   "id": "va_e_viene",
+   "gruppo": "Diagnosi meccanica",
+   "titolo": "Va e viene",
+   "breve": "Il difetto che in officina non c'è mai: farlo comparire, e misurare in quel momento.",
+   "capire": "Un contatto lento, un filo spezzato nella guaina, un avvolgimento che si apre col calore: funzionano quasi sempre. Se misuri mentre va tutto bene, misuri un'auto sana. Il cliente e la memoria della centralina ti dicono QUANDO succede: tu rifai quelle condizioni.",
+   "sicurezza": "Scuotere i cavi a motore acceso: lontano da cinghie e ventola. Acqua con lo spruzzino, mai getto forte. Lo spray freddo ustiona la pelle. Un'auto che si spegne in marcia non si prova nel traffico.",
+   "guasti": [
+    "caso:giri_a_caldo",
+    "caso:bobina_umida",
+    "caso:rele_che_balla",
+    "caso:soffietto",
+    "caso:abs_sulle_buche",
+    "caso:targa_che_salta"
+   ],
+   "passi": [
+    {
+     "titolo": "Adesso va",
+     "testo": "Il cliente: si spegne in coda, dopo mezz'ora. Tu provi a freddo.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "scintilla"
+     },
+     "dice": "Scocca su tutti",
+     "dopo": "Tutto buono. Non vuol dire che il cliente si sbaglia: vuol dire che le condizioni non sono le sue.",
+     "auto": "caso:giri_a_caldo"
+    },
+    {
+     "titolo": "La centralina ricorda",
+     "testo": "Il difetto non c'è, ma l'errore resta scritto. Aprilo e leggi il quadro del momento.",
+     "vuole": {
+      "pagina": "Scanner",
+      "errori": true
+     },
+     "dopo": "P0335, sensore di giri. Successo a motore ben caldo, fermo, dopo 38 minuti: ecco le condizioni da rifare."
+    },
+    {
+     "titolo": "Rifai le condizioni",
+     "testo": "Mezz'ora in moto, a cofano chiuso.",
+     "vuole": {
+      "pagina": "Auto",
+      "provoca": "caldo"
+     },
+     "dopo": "Eccolo. Adesso hai pochi minuti: gli strumenti devono essere già collegati.",
+     "legge": false
+    },
+    {
+     "titolo": "Misura MENTRE manca",
+     "testo": "La stessa prova di prima, adesso.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "scintilla"
+     },
+     "dice": "Assente",
+     "dopo": "Con lo stesso strumento, sullo stesso filo: prima c'era, adesso no. Questa è una prova."
+    },
+    {
+     "titolo": "La controprova",
+     "testo": "Spray freddo, solo sul sensore di giri.",
+     "vuole": {
+      "pagina": "Auto",
+      "provoca": "raffredda"
+     },
+     "dopo": "Riparte. Se raffreddando UN pezzo il difetto sparisce, il pezzo è quello.",
+     "legge": false
+    },
+    {
+     "titolo": "Cambialo",
+     "testo": "Adesso, e solo adesso, il pezzo.",
+     "vuole": {
+      "cambia": "sensore_giri"
+     },
+     "dopo": "Poi si rifà la mezz'ora in moto: se non torna, è finita davvero.",
+     "legge": false
+    },
+    {
+     "titolo": "Il vetro va quando vuole lui",
+     "testo": "Altra auto.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "giro_servizi"
+     },
+     "dice": "Tutto funziona",
+     "dopo": "In questo momento va. Nessun errore in memoria: nessuna centralina guarda quel filo.",
+     "auto": "caso:soffietto"
+    },
+    {
+     "titolo": "Che cosa si muove?",
+     "testo": "Un filo si rompe dove si piega. Per il vetro è il soffietto della porta.",
+     "vuole": {
+      "pagina": "Auto",
+      "provoca": "porte"
+     },
+     "dopo": "Con la porta a metà si ferma. Non è il motorino: è il filo.",
+     "legge": false
+    },
+    {
+     "titolo": "Non riesci a farlo comparire",
+     "domanda": "Hai provato tutto, e il difetto non si fa vedere. Che cosa dici al cliente?",
+     "risposte": [
+      "La verità: che cosa hai provato, e di segnare quando succede",
+      "Cambio il pezzo più probabile",
+      "Non ha niente"
+     ],
+     "giusta": 0,
+     "dopo": "Un pezzo cambiato a caso, su un difetto che va e viene, sembra sempre funzionare. Per qualche giorno."
+    }
+   ]
+  },
+  {
+   "id": "due_guasti",
+   "gruppo": "Diagnosi meccanica",
+   "titolo": "Due guasti insieme",
+   "breve": "Uno copre l'altro, o uno ha causato l'altro. Riparato il primo si riprova tutto.",
+   "capire": "Dopo ogni riparazione si rifà la prova del cliente. Se il sintomo è cambiato ma non sparito, il pezzo cambiato era guasto davvero, e ce n'è un altro. Chiediti sempre: che cosa ha rovinato questo pezzo?",
+   "sicurezza": "Due guasti sui freni sono più pericolosi di uno: quello rumoroso nasconde quello che non fa rumore. Prima di consegnare, pedale tenuto premuto un minuto e prova su strada chiusa.",
+   "guasti": [
+    "caso:bobina_catalizzatore",
+    "caso:batteria_alternatore",
+    "caso:termostato_tappo",
+    "caso:cuscinetto_bielletta",
+    "caso:pastiglie_pompa",
+    "caso:pompa_filtro"
+   ],
+   "passi": [
+    {
+     "titolo": "Solo un clic",
+     "testo": "Stamattina non parte. Ieri fari fiochi e spia rossa.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "batteria_riposo"
+     },
+     "dice": "V",
+     "dopo": "Batteria a terra. Verrebbe voglia di fermarsi qui.",
+     "auto": "caso:batteria_alternatore"
+    },
+    {
+     "titolo": "Perché è a terra?",
+     "domanda": "La batteria è scarica. La cambi e consegni?",
+     "risposte": [
+      "La cambio, poi misuro se si ricarica",
+      "Sì, le batterie muoiono",
+      "No, la ricarico e basta"
+     ],
+     "giusta": 0,
+     "dopo": "La spia rossa della sera prima è l'indizio: qualcosa non caricava più."
+    },
+    {
+     "titolo": "La batteria",
+     "testo": "Cambiala: senza, il motore non parte e l'alternatore non si può misurare.",
+     "vuole": {
+      "cambia": "batteria"
+     },
+     "dopo": "Parte. Ma il lavoro non è finito: guarda la spia.",
+     "legge": false
+    },
+    {
+     "titolo": "Due minuti di prova",
+     "testo": "Motore acceso, volt alla batteria.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "ricarica"
+     },
+     "dice": "V",
+     "dopo": "Meno di 13: non carica. Tra due giorni sarebbe tornata sul carro attrezzi."
+    },
+    {
+     "titolo": "L'alternatore",
+     "testo": "Il colpevole vero.",
+     "vuole": {
+      "cambia": "alternatore"
+     },
+     "dopo": "Prima la vittima, poi il colpevole: qui l'ordine è obbligato, perché serviva il motore acceso.",
+     "legge": false
+    },
+    {
+     "titolo": "Trema, e un barattolo",
+     "testo": "Altra auto. Il cliente la usa così da un mese.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "scintilla"
+     },
+     "dice": "1, 4",
+     "dopo": "Due cilindri senza scintilla, 1 e 4: la bobina.",
+     "auto": "caso:bobina_catalizzatore"
+    },
+    {
+     "titolo": "E il barattolo?",
+     "testo": "Un rumore che la bobina non spiega.",
+     "vuole": {
+      "pagina": "Prove",
+      "prova": "scarico"
+     },
+     "dice": "barattolo",
+     "dopo": "Il catalizzatore è rotto dentro. Due guasti, ma uno è figlio dell'altro."
+    },
+    {
+     "titolo": "Quale prima?",
+     "domanda": "Bobina e catalizzatore. In che ordine?",
+     "risposte": [
+      "La bobina: è lei che ha rovinato l'altro",
+      "Il catalizzatore: costa di più",
+      "È uguale"
+     ],
+     "giusta": 0,
+     "dopo": "Con la bobina guasta il catalizzatore nuovo si riempie di benzina e fonde come il primo."
+    },
+    {
+     "titolo": "La causa",
+     "testo": "Cambia la bobina.",
+     "vuole": {
+      "cambia": "bobina_accensione"
+     },
+     "dopo": "Gira liscia, ma la spia tornerà: il catalizzatore non lavora più.",
+     "legge": false
+    },
+    {
+     "titolo": "Il danno",
+     "testo": "Adesso il collettore col catalizzatore.",
+     "vuole": {
+      "cambia": "collettore_scarico"
+     },
+     "dopo": "Finita. Al cliente si spiega che un mese con la spia lampeggiante è costato più della bobina.",
+     "legge": false
+    }
+   ]
   }
  ]
 }

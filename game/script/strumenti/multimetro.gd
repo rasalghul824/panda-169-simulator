@@ -71,7 +71,7 @@ func _init(di: DiagnosiAuto) -> void:
 
 ## Un'altra auto sul ponte.
 func nuovo() -> void:
-	circuito = Circuito.new(diagnosi.paziente.guasto.get("circuito", ""))
+	circuito = Circuito.new(diagnosi.paziente.id_circuito)
 	RiparaFilo.applica(circuito, diagnosi.riparati)
 	foglio.ponte = []
 	batteria = true

@@ -21,7 +21,7 @@ var volt := {}
 var ampere := {}
 var acceso := false
 var gira := false
-var guasto := {}
+var guasto := {}         ## Il primo, se sono piu' d'uno.
 var _nodi := []
 var _indice := {}
 
@@ -42,14 +42,15 @@ func _init(id_guasto := "") -> void:
 	for c in dati().comandi:
 		comandi[c.id] = 0
 	for g in dati().guasti:
-		if g.id == id_guasto:
+		if not g.id in id_guasto.split("+"):  # due guasti insieme: "batteria_scarica+alternatore"
+			continue
+		if guasto.is_empty():
 			guasto = g
-	if not guasto.is_empty():
-		var f: Dictionary = guasto.effetto
+		var f: Dictionary = g.effetto
 		if f.has("corto"):
 			e["corto"] = {"nome": "Filo a massa", "tipo": "filo", "r": 0.02}
 			rami.append(["corto", f.corto[0], f.corto[1]])
-		for i in f.get("cambia", [guasto.colpevole]):
+		for i in f.get("cambia", [g.colpevole]):
 			for k in f:
 				if not k in ["corto", "cambia"]:
 					e[i][k] = f[k]

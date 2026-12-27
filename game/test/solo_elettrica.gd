@@ -32,7 +32,7 @@ func _esegui() -> void:
 
 
 func _dati() -> void:
-	var guasti: Array = Paziente.dati().guasti.map(func(x: Dictionary) -> String: return x.id)
+	var guasti: Array = Paziente.dati().guasti.map(func(x: Dictionary) -> String: return x.id) + DiagnosiAuto.casi().casi.map(func(x: Dictionary) -> String: return "caso:" + x.id)
 	var ids: Array = ScuolaElettrica.dati().lezioni.map(func(c: Dictionary) -> String: return c.id)
 	verifica(ids.all(func(i: String) -> bool: return ids.count(i) == 1), "elettrica: %d lezioni" % ids.size())
 	for c: Dictionary in ScuolaElettrica.dati().lezioni:
@@ -76,7 +76,7 @@ func _lezione(c: Dictionary) -> void:
 		else:
 			e.fallo_per_me()
 			var manca := e.condizioni(x).filter(func(q: Array) -> bool: return not q[1].call()).map(func(q: Array) -> String: return q[0])
-			verifica(manca.is_empty() and int(e.diagnosi.pagina) == DiagnosiAuto.PAGINE.find(x.vuole.pagina), "%s, «Fallo per me» %s" % [dove, manca])
+			verifica(manca.is_empty() and int(e.diagnosi.pagina) == DiagnosiAuto.PAGINE.find(x.vuole.get("pagina", "Auto")), "%s, «Fallo per me» %s" % [dove, manca])
 			if x.get("sente"):
 				var ora := SuoniAuto.livelli(e.diagnosi.paziente, e.diagnosi.ascolto.suoni.stato)
 				var chi: String = x.sente.trim_prefix("!")
@@ -126,12 +126,14 @@ func _misura(x: Dictionary, dove: String) -> void:
 
 func _da_solo(c: Dictionary) -> void:
 	e.avvia(c.id, true)
-	verifica(e.diagnosi.esercizio and e.diagnosi.paziente.guasto.id in c.guasti, "elettrica: %s da solo" % c.id)
+	verifica(e.diagnosi.esercizio and ("caso:" + e.diagnosi.caso.id if e.diagnosi.caso else e.diagnosi.paziente.guasto.id) in c.guasti, "elettrica: %s da solo" % c.id)
 	e.indizio()
 	e.indizio()
 	e._scrivi()
-	e.diagnosi.accusa(e.diagnosi.paziente.guasto.colpevole)
-	e._process(0.0)
+	for i: String in e.diagnosi.resta.duplicate():
+		verifica(e._titolo.text != "Trovato!", "elettrica: %s, non ancora" % c.id)
+		e.diagnosi.accusa(Paziente.scheda_guasto(i).colpevole)
+		e._process(0.0)
 	verifica(e._titolo.text == "Trovato!", "elettrica: %s, trovato" % c.id)
 	e._solo_finito()
 	verifica(e.fatto(c.id, "solo") == 1 and e.fatto(c.id) == 2 and g.pagine.pagina == "fine_elettrica", "elettrica: %s fatta in due modi" % c.id)
@@ -149,6 +151,11 @@ func _pannello() -> void:
 	verifica(g.pagine.pagina == "corso_elettrico" and e.segnalibro("pompa") == 3 and not e.visible and e.diagnosi == null, "elettrica: uscita col segnalibro")
 	e.avvia("pompa", false, 9)
 	verifica(e.diagnosi.paziente.guasto.id == "fusibile_pompa", "elettrica: riprendendo c'e' l'auto giusta sul ponte")
+	e.avvia("va_e_viene", false, 3)
+	verifica(e.diagnosi.compare == "caldo" and e.diagnosi.paziente.guasto.get("id", "") == "sensore_giri", "elettrica: riprendendo, il difetto e' gia' comparso")
+	e.avvia("due_guasti", false, 3)
+	verifica(e.diagnosi.resta == ["alternatore"], "elettrica: riprendendo, la batteria e' gia' cambiata")
+	e.avvia("pompa", false, 9)
 	e.indietro()
 	e.indietro()
 	verifica(e.diagnosi.paziente.guasto.id == "inerziale", "elettrica: tornando indietro torna l'auto di prima")

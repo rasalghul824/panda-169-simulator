@@ -14,6 +14,8 @@ const ROSSO := Color("ff7b72")
 const PAGINE := ["Auto", "Scanner", "Prove", "Quaderno", "Sostituisci", "Multimetro", "Oscilloscopio", "Cavi", "Ascolta"]
 const IN_FILA := [0, 8, 1, 5, 6, 7, 2, 3, 4]  ## Ordine delle linguette: gli strumenti stanno insieme.
 const TUTTI := "Tutta l'auto"
+const DIFFICILI := "Casi difficili"  ## Due guasti insieme, o uno che va e viene: dati/casi.json.
+const CASI := "res://dati/casi.json"
 const COLLEGA := 5         ## Minuti per collegare lo strumento.
 const SPIE := {"batteria": ROSSO, "motore": PIENO, "olio": ROSSO, "temperatura": ROSSO, "chiave": PIENO, "ABS": PIENO, "servosterzo": ROSSO, "avaria luci": PIENO, "airbag": ROSSO, "freni": ROSSO}
 const PASSI := [
@@ -31,7 +33,13 @@ const PASSI := [
 ]
 const SGUARDI := {}
 
+static var _casi := {}
+
 var centro := Vector3.ZERO
+var caso := {}               ## Il caso difficile sul ponte, se c'e'.
+var resta := []              ## Guasti ancora da riparare.
+var compare := ""            ## Che cosa sta facendo comparire il guasto che va e viene.
+var provate := {}            ## Tentativi di farlo comparire: id -> che cosa e' successo.
 var paziente: Paziente
 var passi := PASSI
 var esercizio := false
@@ -94,7 +102,8 @@ var soluzione := 0.0:
 	set(v):
 		soluzione = v
 		if v >= 1.0 and not risolto:
-			accusa(paziente.guasto.colpevole)
+			for i in resta.duplicate():
+				accusa(Paziente.scheda_guasto(i).colpevole)
 var nuovo_guasto := 0.0:
 	set(v):
 		nuovo_guasto = v
@@ -139,10 +148,17 @@ func monta(guasto: bool) -> void:
 
 ## Un guasto preciso, o uno a caso diverso dall'ultimo, nel gruppo scelto.
 func scegli_guasto(id := "") -> void:
+	if id == "" and dove == DIFFICILI:
+		id = "caso:" + casi().casi.filter(func(c: Dictionary) -> bool: return c.id != caso.get("id", "")).pick_random().id
+	if id.begins_with("caso:"):
+		_scegli_caso(id.trim_prefix("caso:"))
+		return
+	caso = {}
 	if id == "":
 		var tutti: Array = Paziente.dati().guasti.filter(func(g: Dictionary) -> bool: return g.id != paziente.guasto.get("id", "") and (dove == TUTTI or area_di(g.colpevole) == dove))
 		id = tutti.pick_random().id
 	paziente = Paziente.new(id)
+	resta = [id]
 	esercizio = true
 	risolto = false
 	soluzione = 0.0
@@ -157,8 +173,88 @@ func scegli_guasto(id := "") -> void:
 	mostra_pagina(0)
 
 
+static func casi() -> Dictionary:
+	if _casi.is_empty():
+		_casi = JSON.parse_string(FileAccess.get_file_as_string(CASI))
+	return _casi
+
+
+static func scheda_caso(id: String) -> Dictionary:
+	for c: Dictionary in casi().casi:
+		if c.id == id:
+			return c
+	return {}
+
+
+func va_e_viene() -> bool:
+	return caso.has("guasto")
+
+
+func _scegli_caso(id: String) -> void:
+	caso = scheda_caso(id)
+	resta = [caso.guasto] if va_e_viene() else caso.guasti.duplicate()
+	esercizio = true
+	risolto = false
+	soluzione = 0.0
+	paziente = Paziente.new("" if va_e_viene() else "+".join(resta))
+	_visita()
+	passi = [
+		["Dammi un indizio", "indizio", 1.0, "IL CLIENTE DICE: %s\n\nCaso difficile: possono essere due guasti insieme, o uno che adesso non c'è e va fatto comparire." % sintomo()],
+		["Dimmi la soluzione", "soluzione", 1.0, "Va e viene: prova con «%s»." % prova_per(caso.quando).nome.to_lower() if va_e_viene() else "Sono due guasti, non uno. Riparato il primo, riprova tutto."],
+		["Un altro caso", "nuovo_guasto", 1.0, spiegazione()],
+	]
+	mostra_pagina(0)
+
+
+static func prova_per(id: String) -> Dictionary:
+	for x: Dictionary in casi().prove:
+		if x.id == id:
+			return x
+	return {}
+
+
+## L'auto sul ponte e' cambiata, ma il conto dei minuti va avanti: le misure di prima passano nel quaderno come ricordo.
+func _cambia_auto(p: Paziente, quando: String) -> void:
+	var tempo := minuti
+	var male := sbagliati
+	var vecchi := appunti
+	for i: String in quaderno:
+		vecchi["%s: %s" % [quando, Paziente.scheda_prova(i).nome]] = quaderno[i]
+	var tentativi := provate
+	paziente = p
+	_visita()
+	minuti = tempo
+	sbagliati = male
+	appunti = vecchi
+	provate = tentativi
+
+
+## Si prova a far comparire un guasto che va e viene. Con lo spray freddo, o rifacendo la stessa mossa, sparisce di nuovo.
+func provoca(id: String) -> String:
+	minuti += int(prova_per(id).minuti)
+	var t := "Niente: tutto come prima."
+	if va_e_viene() and not risolto:
+		var freddo_ora: bool = id == "raffredda" and compare == "caldo"
+		if compare == "" and id == caso.quando:
+			_cambia_auto(Paziente.new(caso.guasto), "Difetto assente")
+			compare = id
+			t = caso.compare
+		elif compare and (id == compare or freddo_ora):
+			_cambia_auto(Paziente.new(), "Difetto presente")
+			compare = ""
+			t = caso.sparisce
+		elif compare:
+			t = "Il difetto c'è ancora, uguale."
+	provate.erase(id)
+	provate[id] = t  # in fondo: e' l'ultima
+	mostra_pagina(0)
+	return t
+
+
 ## Un'auto senza difetti, per confronto.
 func auto_sana() -> void:
+	caso = {}
+	resta = []
 	paziente = Paziente.new()
 	esercizio = false
 	risolto = false
@@ -185,6 +281,12 @@ func _visita() -> void:
 	_codici = paziente.codici()
 	_altre = paziente.altre_centraline()
 	_spie = paziente.spie()
+	compare = ""
+	provate = {}
+	if va_e_viene() and caso.memoria and not risolto:  # il difetto adesso non c'e', ma le centraline se lo ricordano
+		var malata := Paziente.new(caso.guasto)
+		_codici = malata.codici()
+		_altre = malata.altre_centraline().filter(func(t: String) -> bool: return not "nessuna risposta" in t)
 
 
 func _elettrico() -> Dictionary:
@@ -194,11 +296,21 @@ func _elettrico() -> Dictionary:
 	return {}
 
 
+## I nomi di quello che era guasto.
+func colpevoli() -> String:
+	var ids: Array = [paziente.guasto.id] if caso.is_empty() else [caso.guasto] if va_e_viene() else caso.guasti
+	return " e ".join(ids.map(func(i: String) -> String: return nome_di(Paziente.scheda_guasto(i).colpevole)))
+
+
 func sintomo() -> String:
+	if caso:
+		return caso.sintomo
 	return paziente.guasto.get("sintomo", _elettrico().get("sintomo", ""))
 
 
 func spiegazione() -> String:
+	if caso:
+		return caso.spiegazione
 	return paziente.guasto.get("spiegazione", _elettrico().get("spiegazione", ""))
 
 
@@ -260,8 +372,15 @@ func accendi(stato: String, a_caldo: bool) -> void:
 func accusa(sospetto: String) -> bool:
 	if not esercizio or risolto or sospetto == "":
 		return false
-	if sospetto == paziente.guasto.colpevole:
-		risolto = true
+	for i: String in resta:
+		if Paziente.scheda_guasto(i).colpevole != sospetto:
+			continue
+		resta.erase(i)
+		if resta.is_empty():
+			risolto = true
+		else:
+			_cambia_auto(Paziente.new("+".join(resta)), "Prima di cambiare %s" % nome_di(sospetto).to_lower())
+			_messaggio = "Pezzo cambiato: %s. %s" % [nome_di(sospetto), caso.dopo[resta[0]]]
 		mostra_pagina(0)
 		return true
 	if not sospetto in sbagliati:
@@ -338,6 +457,10 @@ func _pagina_auto() -> void:
 	var r := _riquadro()
 	r.add_child(_testo("Il cliente dice" if esercizio else "Auto senza difetti", 14, TENUE))
 	r.add_child(_testo(sintomo() if esercizio else "Prova tutto: questi sono i valori buoni da ricordare.", 22))
+	if caso and _messaggio:
+		var m := _riquadro()
+		m.add_child(_testo("Dopo la riparazione", 14, TENUE))
+		m.add_child(_testo(_messaggio, 19, PIENO))
 	var q := _riquadro()
 	q.add_child(_testo("Quadro, dopo aver girato la chiave", 14, TENUE))
 	if "motore spenta anche in MAR" in _spie:
@@ -354,12 +477,14 @@ func _pagina_auto() -> void:
 			c.add_theme_stylebox_override("panel", _stile(Color(SPIE.get(s.split(",")[0], PIENO), 0.16), 8, 6))
 			c.add_child(spia)
 			riga.add_child(c)
+	if caso:
+		_riquadro_provoca()
 	if esercizio and not a_lezione:
 		var g := _riquadro()
 		g.add_child(_testo("Allenati su", 14, TENUE))
 		var f := HFlowContainer.new()
 		g.add_child(f)
-		for a in [TUTTI] + _aree(Paziente.dati().sospetti.values()):
+		for a in [TUTTI, DIFFICILI] + _aree(Paziente.dati().sospetti.values()):
 			var b := _bottone(a, func() -> void:
 				dove = a
 				scegli_guasto())
@@ -370,7 +495,43 @@ func _pagina_auto() -> void:
 	ordine.add_child(_testo("1. Ascolta e riproduci il difetto.   2. Guarda e tocca: è gratis.   3. Strumento: errori e valori.   4. Una prova che divide il problema a metà.   5. Solo adesso il pezzo.", 15))
 
 
+## I modi di far comparire un difetto. Ci sono in ogni caso difficile: anche quando i guasti sono due, e non servono.
+func _riquadro_provoca() -> void:
+	var r := _riquadro()
+	r.add_child(_testo("Adesso non lo fa? Fallo comparire" if compare == "" else "IL DIFETTO C'È, ADESSO: misura subito", 14, TENUE if compare == "" else ROSSO))
+	var f := HFlowContainer.new()
+	f.add_theme_constant_override("h_separation", 6)
+	r.add_child(f)
+	for x: Dictionary in casi().prove:
+		var b := _bottone("%s   %d'" % [x.nome, x.minuti], provoca.bind(x.id), 40)
+		b.modulate = BUONO if compare == x.id else TENUE if provate.has(x.id) else Color.WHITE
+		f.add_child(b)
+	if provate:
+		var ultima: String = provate.keys()[-1]
+		r.add_child(_testo("%s %s" % [prova_per(ultima).come, provate[ultima]], 17, PIENO))
+
+
+func _soluzione_caso() -> void:
+	var r := _riquadro()
+	r.add_child(_testo("TROVATO" if va_e_viene() else "TROVATI TUTTI E DUE", 14, BUONO))
+	var ids: Array = [caso.guasto] if va_e_viene() else caso.guasti
+	r.add_child(_testo(colpevoli(), 23))
+	r.add_child(_testo(caso.spiegazione, 17))
+	var v := _riquadro()
+	v.add_child(_testo("Le prove che lo dicono", 14, TENUE))
+	if va_e_viene():
+		v.add_child(_testo("%s: %s" % [prova_per(caso.quando).nome, caso.compare], 16))
+	for i: String in ids:
+		var malata := Paziente.new(i)
+		for k: String in malata.guasto.chiave:
+			v.add_child(_testo("%s: %s" % [Paziente.scheda_prova(k).nome, malata.prova(k)], 16))
+	v.add_child(_testo("Tu: %d minuti e %d pezzi cambiati per niente.%s" % [minuti, sbagliati.size(), " Hai indovinato senza vederlo guasto: su un'auto vera non basta." if va_e_viene() and not provate.has(caso.quando) else ""], 15, TENUE))
+
+
 func _soluzione() -> void:
+	if caso:
+		_soluzione_caso()
+		return
 	var s: Dictionary = Paziente.dati().sospetti[paziente.guasto.colpevole]
 	var r := _riquadro()
 	r.add_child(_testo("TROVATO", 14, BUONO))
@@ -455,7 +616,7 @@ func ascolta(id: String) -> void:
 func filo_rifatto(c: Dictionary, malato: bool, _euro: float) -> void:
 	annota("Filo rifatto: " + c.nome, "giunta buona")
 	if malato and esercizio and not risolto:
-		accusa(paziente.guasto.colpevole)
+		accusa(paziente.guasti.filter(func(g: Dictionary) -> bool: return g.has("circuito") or g.id == "massa_sensori")[0].colpevole)
 		return
 	if esercizio and not risolto and not malato:
 		_messaggio = "%s: la giunta è buona, ma il difetto resta uguale. Quel filo era sano: quale misura diceva che era lui?" % c.nome
@@ -469,7 +630,7 @@ func _notification(che: int) -> void:
 	if che == NOTIFICATION_PREDELETE:
 		if is_instance_valid(banco) and is_instance_valid(banco.scena) and banco.scena.get_parent() == null:
 			banco.scena.free()
-		for s: Node in [scanner, multimetro, oscilloscopio, banco]:
+		for s: Node in [scanner, multimetro, oscilloscopio, banco, ascolto]:
 			if is_instance_valid(s) and s.get_parent() == null:
 				s.free()
 

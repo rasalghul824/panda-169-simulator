@@ -35,14 +35,18 @@ func _ready() -> void:
 
 
 func _ascolta(sana := false) -> void:
-	var x: Dictionary = domande[qui]
-	suoni.nuovo(Paziente.new("" if sana else x.guasto))
+	prepara(suoni, domande[qui], sana)
+
+
+## Mette sul ponte l'auto della domanda, gia' nella situazione giusta.
+static func prepara(s: SuoniAuto, x: Dictionary, sana := false) -> void:
+	s.nuovo(Paziente.new("" if sana else x.guasto))
 	for k: String in x.stato:
 		if not k in ["motore", "giri"]:
-			suoni.stato[k] = float(x.stato[k]) if k == "kmh" else x.stato[k]
+			s.stato[k] = float(x.stato[k]) if k == "kmh" else x.stato[k]
 	if x.stato.has("motore"):
-		suoni.stato.giri = float(x.stato.get("giri", 0))
-		suoni.accendi()
+		s.stato.giri = float(x.stato.get("giri", 0))
+		s.accendi()
 
 
 func _pulisci() -> void:
@@ -87,7 +91,10 @@ func _scrivi() -> void:
 
 ## La giusta e due dello stesso tipo: un rumore di ruote non si confonde con uno di motore.
 func risposte() -> Array:
-	var x: Dictionary = domande[qui]
+	return tre_risposte(domande[qui])
+
+
+static func tre_risposte(x: Dictionary) -> Array:
 	var altre: Array = SuoniAuto.dati().quiz.filter(func(y: Dictionary) -> bool: return y.tipo == x.tipo and y.giusta != x.giusta).map(func(y: Dictionary) -> String: return y.giusta)
 	altre.shuffle()
 	var out := [x.giusta, altre[0], altre[1]]

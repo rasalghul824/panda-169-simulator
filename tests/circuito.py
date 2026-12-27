@@ -29,13 +29,14 @@ class Circuito:
         self.rami = rami()
         self.comandi = {c["id"]: 0 for c in DATI["comandi"]}
         self.bruciati, self.chiusi, self.acceso, self.gira = set(), {}, False, False
-        self.guasto = next((g for g in DATI["guasti"] if g["id"] == guasto), None)
-        if self.guasto:
-            f = self.guasto["effetto"]
+        guasti = [g for g in DATI["guasti"] if g["id"] in (guasto or "").split("+")]      # anche due insieme
+        self.guasto = guasti[0] if guasti else None
+        for g in guasti:
+            f = g["effetto"]
             if "corto" in f:
                 self.e["corto"] = {"nome": "Filo a massa", "tipo": "filo", "r": 0.02}
                 self.rami.append(("corto", *f["corto"]))
-            for i in f.get("cambia", [self.guasto["colpevole"]]):
+            for i in f.get("cambia", [g["colpevole"]]):
                 self.e[i] |= {k: v for k, v in f.items() if k not in ("corto", "cambia")}
         self.nodi = sorted({n for _, a, b in self.rami for n in (a, b)} - {"0"})
         self.indice = {n: i for i, n in enumerate(self.nodi)}

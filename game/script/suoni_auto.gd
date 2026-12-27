@@ -102,9 +102,8 @@ static func livelli(p: Paziente, s: Dictionary, t := 0.0) -> Dictionary:
 			out["vento"] = [0.9 * pow((kmh - 50.0) / 60.0, 1.3), 0.9 + kmh / 700.0]
 		if s.buche and kmh > 4.0:
 			out["strada_rotta"] = [0.7, clampf(0.75 + kmh / 120.0, 0.8, 1.3)]
-	var id: String = p.guasto.get("id", "")
 	for r: Dictionary in dati().regole:
-		if not id in r.guasti:
+		if not r.guasti.any(p.ha):
 			continue
 		var ora := {"giri": giri, "kmh": kmh, "freddo": s.freddo, "frizione": s.frizione, "freno": s.freno, "sterzo": s.sterzo, "buche": s.buche}
 		var c: Dictionary = r.get("con", {})
@@ -136,7 +135,11 @@ static func avviamento(p: Paziente) -> Array:
 
 ## Le marce che grattano con questo guasto.
 static func grattano(p: Paziente) -> Array:
-	return dati().marce.get(p.guasto.get("id", ""), []).map(func(x: float) -> int: return int(x))
+	var out := []
+	for k: String in dati().marce:
+		if p.ha(k):
+			out.append_array(dati().marce[k].map(func(x: float) -> int: return int(x)))
+	return out
 
 
 # --- suonare --------------------------------------------------------------------------------------------------------

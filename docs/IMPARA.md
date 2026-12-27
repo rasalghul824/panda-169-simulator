@@ -1,10 +1,10 @@
 # Impara: le procedure passo per passo
 
-Dal menu, **Impara**, 95 lezioni in tre parti:
+Dal menu, **Impara**, 97 lezioni in tre parti:
 
 - **Come funziona**: 14 temi di teoria, coi disegni che si muovono.
 - **Le procedure**: 44 lavori in sette gruppi, dal cambio di una ruota alla guarnizione della testata.
-- **La diagnosi**: 14 lezioni meccaniche e 23 elettroniche.
+- **La diagnosi**: 16 lezioni meccaniche e 23 elettroniche.
 
 ![L'elenco](img/impara_elenco.jpg)
 ![Una lezione](img/impara_corso.jpg)
@@ -35,7 +35,7 @@ Uscendo si riprende dallo stesso passo. Da un lavoro di un cliente c'e' il pulsa
 
 ## Diagnosi meccanica
 
-14 lezioni, 123 passi: l'orecchio (motore e ruote, vedi `docs/SUONI.md`), metodo, compressione, benzina, aria falsa, acqua, olio, scarico, freni (consumo e pedale), rumori, giochi, frizione e cambio.
+16 lezioni, 142 passi: l'orecchio (motore e ruote, vedi `docs/SUONI.md`), i guasti che vanno e vengono e quelli doppi (vedi `docs/CASI.md`, dove c'e' anche l'esame finale), metodo, compressione, benzina, aria falsa, acqua, olio, scarico, freni (consumo e pedale), rumori, giochi, frizione e cambio.
 
 ![Le prove](img/impara_prove.jpg)
 

@@ -193,6 +193,8 @@ func _errori() -> void:
 	elif codici.is_empty():
 		_riga("Nessuna risposta dalla centralina motore." if scansione()[0][1] == "non risponde" else "Nessun errore in memoria. Non vuol dire che l'auto è sana: un difetto meccanico spesso non lascia codici.")
 	else:
+		if diagnosi.va_e_viene() and diagnosi.compare == "":
+			_riga("Memorizzati: adesso il difetto non c'è. Il quadro del momento dice in che condizioni è successo.", 16, DiagnosiAuto.PIENO)
 		_riga("Toccane uno: quando è successo e da dove cominciare.", 15, DiagnosiAuto.TENUE)
 		_bottone(_dentro, "Cancella gli errori", diagnosi.cancella_errori)
 
@@ -210,7 +212,11 @@ func _errore() -> void:
 	_riga(scelto, 26, DiagnosiAuto.PIENO)
 	_riga(Paziente.dati().codici[scelto], 19)
 	var x := momento()
-	if x:
+	if diagnosi.va_e_viene():
+		_riga("PRESENTE ADESSO" if diagnosi.compare else "MEMORIZZATO: adesso non c'è", 18, DiagnosiAuto.ROSSO if diagnosi.compare else DiagnosiAuto.PIENO)
+		_riga("Quadro del momento", 14, DiagnosiAuto.TENUE)
+		_riga(diagnosi.caso.quadro, 17)
+	elif x:
 		_riga("Quadro del momento", 14, DiagnosiAuto.TENUE)
 		_riga("%s, acqua %s °C, collettore %s mbar, batteria %s V, correzione %s" % [x.giri + " giri" if x.giri.is_valid_int() else x.giri.replace(",", " giri,"), x.acqua, x.collettore, x.batteria, x.correzione + (" %" if x.correzione.is_valid_int() else "")], 17)
 	_riga("Da dove cominciare", 14, DiagnosiAuto.TENUE)

@@ -267,8 +267,13 @@ func impara() -> void:
 		var b := _bottone(g, func() -> void:
 			_gruppo = g
 			impara(), g == _gruppo)
-		b.custom_minimum_size.y = 50  # dieci gruppi devono starci tutti
+		_basso(b)
 		due[0].add_child(b)
+	var fatto: bool = Esame.risultato().get("promosso", false)
+	var e := _bottone("Esame finale" + (": riprendi" if Esame.a_meta() else ": superato" if fatto else ""), esame)
+	_basso(e)
+	e.add_theme_color_override("font_color", VERDE if fatto else ARANCIO)
+	due[0].add_child(e)
 	for c: Dictionary in tutte.filter(func(x: Dictionary) -> bool: return x.gruppo == _gruppo):
 		var fatte: int = gioco.scuola.fatto(c.id, "")
 		var b := _bottone("%s\n%s, %s%s" % [c.titolo, _stelle(c.livello), c.tempo, ["", ". Fatta in 1 modo su 3", ". Fatta in 2 modi su 3", ". Finita in tutti e 3 i modi"][fatte]], corso.bind(c.id))
@@ -334,6 +339,29 @@ func fine_elettrica(id: String, solo: bool, testo: String) -> void:
 	if i < tutte.size() - 1:
 		_piede.add_child(_bottone("Prossima: %s" % tutte[i + 1].titolo, corso_elettrico.bind(tutte[i + 1].id), solo))
 	_piede.add_child(_bottone("Un altro guasto" if solo else "Ora da solo", _con_attesa(gioco.elettrica.avvia.bind(id, true)), not solo))
+
+
+## Pulsante basso: dieci gruppi e l'esame devono starci tutti senza scorrere.
+static func _basso(b: Button) -> void:
+	b.custom_minimum_size.y = 46
+	for n in ["normal", "hover", "pressed", "focus"]:
+		var s := b.get_theme_stylebox(n).duplicate() as StyleBox
+		s.content_margin_top = 4
+		s.content_margin_bottom = 4
+		b.add_theme_stylebox_override(n, s)
+
+
+## L'esame finale, da capo o da dove si era.
+func esame() -> Esame:
+	_apri("esame", "Esame finale", impara)
+	var e := Esame.new(self)
+	_corpo.add_child(e)
+	return e
+
+
+func apri_gruppo(g: String) -> void:
+	_gruppo = g
+	impara()
 
 
 ## Dieci rumori da riconoscere.

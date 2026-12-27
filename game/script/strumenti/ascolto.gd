@@ -96,7 +96,7 @@ func fai(che: String) -> void:
 		"parti":
 			if suoni.parte:
 				suoni.spegni()
-				suoni.colpo("parti_supporto" if d.paziente.guasto.get("id", "") == "supporto_motore" else "parti")
+				suoni.colpo("parti_supporto" if d.paziente.ha("supporto_motore") else "parti")
 		"marce":
 			suoni.spegni()
 			suoni.stato.kmh = 0.0

@@ -126,7 +126,7 @@ func _registra() -> void:
 
 
 func caduta() -> float:
-	return r.caduta(diagnosi.paziente.guasto.get("circuito", ""), diagnosi.riparati)
+	return r.caduta(diagnosi.paziente.id_circuito, diagnosi.riparati)
 
 
 func buono() -> bool:

@@ -1,0 +1,402 @@
+{
+ "nota": "Esame finale. Le domande di teoria e diagnosi vengono dalle lezioni; `fuori` = quelle che senza la lezione non si capiscono. `casi` = gruppi da cui si pesca: uno meccanico, uno elettrico, uno difficile.",
+ "promosso": 0.7,
+ "quante": {
+  "teoria": 4,
+  "meccanica": 4,
+  "elettronica": 4,
+  "sicurezza": 4,
+  "procedure": 4,
+  "orecchio": 3
+ },
+ "aree": [
+  [
+   "teoria",
+   "Come funziona",
+   "Come funziona"
+  ],
+  [
+   "meccanica",
+   "Ragionare sulla meccanica",
+   "Diagnosi meccanica"
+  ],
+  [
+   "elettronica",
+   "Ragionare sull'elettronica",
+   "Diagnosi elettronica"
+  ],
+  [
+   "sicurezza",
+   "Sicurezza",
+   "Freni e ruote"
+  ],
+  [
+   "procedure",
+   "Procedure",
+   "Motore"
+  ],
+  [
+   "orecchio",
+   "Orecchio",
+   "Diagnosi meccanica"
+  ],
+  [
+   "casi",
+   "Trovare il guasto",
+   "Diagnosi meccanica"
+  ]
+ ],
+ "casi": [
+  [
+   "valvola_bruciata",
+   "fasce",
+   "pompa_debole",
+   "aria_servofreno",
+   "attuatore",
+   "termostato_chiuso",
+   "valvola_olio",
+   "scarico_tappato",
+   "perno_grippato",
+   "pompa_freni",
+   "cuscinetto",
+   "braccio",
+   "cavo_frizione",
+   "reggispinta"
+  ],
+  [
+   "alternatore",
+   "massa_motore",
+   "fusibile_pompa",
+   "rele_iniezione",
+   "sensore_giri",
+   "massa_fanale",
+   "corto_clacson",
+   "ventola_radiatore",
+   "sensore_acqua",
+   "bobina",
+   "termofusibile",
+   "massa_ventola"
+  ],
+  [
+   "caso:bobina_catalizzatore",
+   "caso:batteria_alternatore",
+   "caso:termostato_tappo",
+   "caso:cuscinetto_bielletta",
+   "caso:giri_a_caldo",
+   "caso:rele_che_balla",
+   "caso:soffietto",
+   "caso:abs_sulle_buche",
+   "caso:targa_che_salta"
+  ]
+ ],
+ "fuori": [
+  "comune|Che cosa ripari?",
+  "comune|E se fossero solo fase e pressione?",
+  "giri|Che cosa fai per prima?",
+  "fase|Che cosa vuol dire?",
+  "iniettori|Come ne sei certo senza spendere?",
+  "pressione|Perché provarlo a motore spento?",
+  "ventola|Se non avessi trovato volt?",
+  "valvole|Che cosa vuol dire?",
+  "abs|Scatto mancante o segnale sparito?",
+  "finale|Quale prova adesso?",
+  "benzina|Cambi subito la pompa?",
+  "freni_consumo|Metti pastiglie nuove?",
+  "olio|Che cosa vuol dire?",
+  "alimentazione|Dov'è il guasto?",
+  "farfalla|Perché il tester non lo vede?",
+  "bobine|Alto o basso?",
+  "rete|Quale prova viene prima di tutte?",
+  "detonazione|Prima di comprarlo?"
+ ],
+ "sicurezza": [
+  {
+   "titolo": "Sotto l'auto",
+   "domanda": "Devi lavorare sotto. Come la tieni su?",
+   "risposte": [
+    "Su cavalletti, in piano, e la scuoto prima di entrare",
+    "Sul cric, se il lavoro è breve",
+    "Sul cric, con una ruota sotto la soglia"
+   ],
+   "giusta": 0,
+   "dopo": "Il cric serve ad alzare, non a reggere. Può scendere in qualsiasi momento."
+  },
+  {
+   "titolo": "Il tappo dell'acqua",
+   "domanda": "Motore caldo, l'acqua è bassa. Apri il tappo?",
+   "risposte": [
+    "No: aspetto che sia freddo",
+    "Sì, piano, con uno straccio",
+    "Sì, se la ventola è ferma"
+   ],
+   "giusta": 0,
+   "dopo": "L'acqua in pressione è oltre i 100 gradi: aperto il tappo bolle di colpo e ustiona."
+  },
+  {
+   "titolo": "Prima dell'elettrico",
+   "domanda": "Devi staccare la batteria. Quale morsetto per primo?",
+   "risposte": [
+    "Il negativo",
+    "Il positivo",
+    "È uguale"
+   ],
+   "giusta": 0,
+   "dopo": "Tolto il negativo, se la chiave tocca la lamiera non succede niente. A rimontare, il negativo per ultimo."
+  },
+  {
+   "titolo": "Il tubo della benzina",
+   "domanda": "Che cosa fai prima di aprirlo?",
+   "risposte": [
+    "Scarico la pressione, estintore vicino, niente fiamme",
+    "Apro in fretta e metto uno straccio",
+    "Stacco solo la chiave"
+   ],
+   "giusta": 0,
+   "dopo": "Dentro ci sono 3,5 bar anche a motore spento. Uno spruzzo su un pezzo caldo prende fuoco."
+  },
+  {
+   "titolo": "Connettore giallo",
+   "domanda": "Smontando il volante trovi un connettore giallo. Che fai?",
+   "risposte": [
+    "Batteria staccata, attendo il tempo del manuale, e niente tester lì sopra",
+    "Misuro gli ohm per vedere se è buono",
+    "Lo stacco subito con la chiave in MAR"
+   ],
+   "giusta": 0,
+   "dopo": "Giallo vuol dire airbag. La corrente del tester può bastare a farlo scoppiare."
+  },
+  {
+   "titolo": "La polvere dei freni",
+   "domanda": "Disco e pinza pieni di polvere. Come pulisci?",
+   "risposte": [
+    "Pulitore freni o panno umido, con la mascherina",
+    "Aria compressa, all'aperto",
+    "Soffio e spazzola asciutta"
+   ],
+   "giusta": 0,
+   "dopo": "L'aria la mette nei polmoni. Con le guarnizioni vecchie il rischio è peggiore."
+  },
+  {
+   "titolo": "Prima di partire",
+   "domanda": "Hai montato pastiglie nuove. Prima di muovere l'auto?",
+   "risposte": [
+    "Pompo il pedale finché è duro",
+    "Provo a frenare al primo incrocio",
+    "Faccio lo spurgo comunque"
+   ],
+   "giusta": 0,
+   "dopo": "I pistoncini sono rientrati: la prima pedalata va a vuoto. Se la dai in strada, non freni."
+  },
+  {
+   "titolo": "Le viti della ruota",
+   "domanda": "Quando le stringi alla coppia giusta?",
+   "risposte": [
+    "A terra, a croce, con la dinamometrica",
+    "Sospesa, più forte che posso",
+    "Sospesa, in giro, una dopo l'altra"
+   ],
+   "giusta": 0,
+   "dopo": "A croce la ruota si appoggia piatta. A terra non gira. Si ricontrollano dopo qualche chilometro."
+  },
+  {
+   "titolo": "La molla dell'ammortizzatore",
+   "domanda": "Vuoi svitare il dado in cima allo stelo. Prima?",
+   "risposte": [
+    "Comprimo la molla con l'attrezzo adatto",
+    "Allento piano tenendo la mano sopra",
+    "Metto un peso sul duomo"
+   ],
+   "giusta": 0,
+   "dopo": "La molla è carica. Senza attrezzo il pezzo parte come un proiettile."
+  },
+  {
+   "titolo": "Gas di scarico",
+   "domanda": "Devi tenere acceso il motore in garage.",
+   "risposte": [
+    "Portone aperto e aspiratore, o fuori",
+    "Bastano cinque minuti a portone chiuso",
+    "Basta una finestra"
+   ],
+   "giusta": 0,
+   "dopo": "Il monossido non ha odore. In un box chiuso bastano pochi minuti."
+  },
+  {
+   "titolo": "Mani e cinghie",
+   "domanda": "Motore acceso, vuoi vedere da dove viene un fischio.",
+   "risposte": [
+    "Maniche strette, niente guanti larghi, e ascolto con un bastone",
+    "Tocco la cinghia mentre gira",
+    "Appoggio lo straccio sul tenditore"
+   ],
+   "giusta": 0,
+   "dopo": "Una cinghia trascina un guanto in un attimo. Anche la ventola parte da sola."
+  },
+  {
+   "titolo": "Il ponte del fusibile",
+   "domanda": "Un fusibile salta sempre. Il cliente ha fretta.",
+   "risposte": [
+    "Non parte finché non trovo il corto",
+    "Ne metto uno più grosso",
+    "Faccio un ponte col filo di rame"
+   ],
+   "giusta": 0,
+   "dopo": "Il filo si scalda al posto del fusibile, dentro la plancia. Così cominciano gli incendi."
+  }
+ ],
+ "procedure": [
+  {
+   "titolo": "Freni davanti",
+   "domanda": "La pinza è libera dal supporto. Che ne fai?",
+   "risposte": [
+    "La appendo alla molla con un filo",
+    "La lascio pendere dal tubo",
+    "Stacco il tubo e la metto sul banco"
+   ],
+   "giusta": 0,
+   "dopo": "Il tubo non deve reggere peso, e se lo stacchi entra aria."
+  },
+  {
+   "titolo": "Dischi nuovi",
+   "domanda": "Prima di montare un disco nuovo?",
+   "risposte": [
+    "Tolgo l'olio protettivo e pulisco il mozzo",
+    "Lo ingrasso perché non arrugginisca",
+    "Lo monto com'è"
+   ],
+   "giusta": 0,
+   "dopo": "L'olio finisce sulle pastiglie. La ruggine sul mozzo fa oscillare il disco."
+  },
+  {
+   "titolo": "Cambio olio",
+   "domanda": "Il filtro nuovo: come lo monti?",
+   "risposte": [
+    "Un velo d'olio sulla guarnizione, poi a mano",
+    "Guarnizione asciutta e chiave ben tirata",
+    "Guarnizione col sigillante"
+   ],
+   "giusta": 0,
+   "dopo": "Asciutta si pizzica, troppo stretta non viene più via."
+  },
+  {
+   "titolo": "Olio nuovo",
+   "domanda": "Hai riempito e avviato. E poi?",
+   "risposte": [
+    "Spengo, aspetto, ricontrollo il livello e guardo sotto",
+    "Basta la spia spenta",
+    "Aggiungo mezzo litro per sicurezza"
+   ],
+   "giusta": 0,
+   "dopo": "Il filtro si riempie e il livello scende. Troppo olio fa danni come poco."
+  },
+  {
+   "titolo": "Distribuzione",
+   "domanda": "Cinghia nuova montata. Prima di mettere in moto?",
+   "risposte": [
+    "Due giri a mano, e ricontrollo le tacche",
+    "Un colpo di motorino, e ascolto",
+    "Niente, se le tacche erano giuste"
+   ],
+   "giusta": 0,
+   "dopo": "Se è sbagliata di un dente, a mano senti l'intoppo. Col motorino pieghi le valvole."
+  },
+  {
+   "titolo": "Candele",
+   "domanda": "Come avviti una candela nuova?",
+   "risposte": [
+    "A mano per tutti i primi giri, poi la dinamometrica",
+    "Col cricchetto dall'inizio, così entra dritta",
+    "A mano, poi più stretta che posso"
+   ],
+   "giusta": 0,
+   "dopo": "La testata è di alluminio: una candela storta rovina il filetto in due giri."
+  },
+  {
+   "titolo": "Testata",
+   "domanda": "Le viti della testata si stringono...",
+   "risposte": [
+    "Dal centro verso fuori, a passaggi",
+    "Da un lato all'altro, una volta sola",
+    "Prima i quattro angoli"
+   ],
+   "giusta": 0,
+   "dopo": "Dal centro la guarnizione si stende. Dagli angoli resta una bolla in mezzo."
+  },
+  {
+   "titolo": "Spurgo",
+   "domanda": "Mentre spurghi i freni, che cosa controlli sempre?",
+   "risposte": [
+    "Che la vaschetta non resti vuota",
+    "Che il motore sia acceso",
+    "Che il liquido sia caldo"
+   ],
+   "giusta": 0,
+   "dopo": "Se si svuota entra aria dalla pompa e si ricomincia da capo."
+  },
+  {
+   "titolo": "Frizione",
+   "domanda": "Prima di stringere lo spingidisco?",
+   "risposte": [
+    "Centro il disco con l'attrezzo",
+    "Ingrasso le superfici del disco",
+    "Stringo subito la prima vite a fondo"
+   ],
+   "giusta": 0,
+   "dopo": "Se il disco non è centrato il cambio non entra. E il disco non vuole mai grasso."
+  },
+  {
+   "titolo": "Liquido refrigerante",
+   "domanda": "Impianto riempito. Come togli l'aria?",
+   "risposte": [
+    "Apro gli spurghi, motore al minimo, riscaldamento al caldo",
+    "Giro in autostrada",
+    "Chiudo subito il tappo e accelero"
+   ],
+   "giusta": 0,
+   "dopo": "Una bolla vicino al termostato lo fa sbagliare, e il motore scalda."
+  },
+  {
+   "titolo": "Boccole dell'assale",
+   "domanda": "Quando stringi le viti di una boccola di gomma?",
+   "risposte": [
+    "Con l'auto a terra, sul suo peso",
+    "Con le ruote appese",
+    "Prima di montarla"
+   ],
+   "giusta": 0,
+   "dopo": "Stretta appesa, a terra resta torta: si strappa in pochi mesi."
+  },
+  {
+   "titolo": "Dopo la testina",
+   "domanda": "Hai cambiato una testina dello sterzo. Manca qualcosa?",
+   "risposte": [
+    "La convergenza",
+    "Lo spurgo dei freni",
+    "L'equilibratura"
+   ],
+   "giusta": 0,
+   "dopo": "La lunghezza è cambiata, anche contando i giri. Senza convergenza mangia le gomme."
+  },
+  {
+   "titolo": "Filo rotto",
+   "domanda": "Il filo si è spezzato nel soffietto della porta.",
+   "risposte": [
+    "Tolgo il pezzo stanco e giunto fuori dalla piega",
+    "Attorciglio e nastro dove si è rotto",
+    "Saldo a stagno dentro la piega"
+   ],
+   "giusta": 0,
+   "dopo": "Dentro la piega si romperebbe di nuovo. Lo stagno indurisce il rame."
+  },
+  {
+   "titolo": "Auto finita",
+   "domanda": "Il pezzo è montato e il motore gira. È finita?",
+   "risposte": [
+    "No: riprovo il difetto come l'ha descritto il cliente",
+    "Sì, se le spie sono spente",
+    "Sì, cancello gli errori e consegno"
+   ],
+   "giusta": 0,
+   "dopo": "Finché non rifai la SUA prova, hai solo cambiato un pezzo. E i guasti potevano essere due."
+  }
+ ]
+}

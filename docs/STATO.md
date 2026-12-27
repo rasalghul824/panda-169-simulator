@@ -10,7 +10,11 @@ Corretto il 26 dicembre: l'albero dello sterzo attraversava il servofreno. Il gi
 
 ## Impara: come funziona, e diagnosi meccanica
 
-Fatto il 26 dicembre: 14 temi di teoria con disegni che si muovono (`solo_teoria.gd`) e 12 lezioni di diagnosi meccanica (`solo_elettrica.gd`). Guida: `docs/IMPARA.md`. Mancano ancora: guasti doppi e intermittenti, un esame finale, clima e convergenza.
+Fatto il 26 dicembre: 14 temi di teoria con disegni che si muovono (`solo_teoria.gd`) e 12 lezioni di diagnosi meccanica (`solo_elettrica.gd`). Guida: `docs/IMPARA.md`. Mancano ancora: clima e convergenza.
+
+## Casi difficili ed esame finale
+
+Fatto il 27 dicembre: 7 coppie di guasti insieme, 7 guasti che vanno e vengono, due lezioni, esame finale con competenze. Guida: `docs/CASI.md`. Prove: `solo_casi.gd`, `solo_esame.gd`, `tests/test_casi.py`. Nella carriera i clienti hanno ancora un guasto solo.
 
 ## Suoni dell'auto
 

@@ -23,7 +23,9 @@ const CON_MOTORE := ["strada", "fumo", "bolle", "manicotto", "pedale_tenuto", "p
 static var _dati := {}
 static var _sane := {}     ## Stati gia' calcolati del circuito sano: risolverlo da capo costa.
 
-var guasto := {}
+var guasto := {}           ## Il primo, se sono piu' d'uno.
+var guasti := []
+var id_circuito := ""
 var p := {}
 var esiti := {}
 var circuito: Circuito
@@ -44,15 +46,32 @@ static func virgola(x: float, cifre := 1) -> String:
 	return (("%." + str(cifre) + "f") % x).replace(".", ",")
 
 
-func _init(id_guasto := "") -> void:
+static func scheda_guasto(i: String) -> Dictionary:
 	for g in dati().guasti:
-		if g.id == id_guasto:
-			guasto = g
+		if g.id == i:
+			return g
+	return {}
+
+
+## `id_guasto`: uno, o due insieme uniti da +.
+func _init(id_guasto := "") -> void:
+	for i in id_guasto.split("+", false):
+		var g := scheda_guasto(i)
+		if g:
+			guasti.append(g)
+	guasto = guasti[0] if guasti else {}
 	p = dati().sano.duplicate(true)
-	p.merge(guasto.get("p", {}), true)
-	esiti = guasto.get("esiti", {})
-	circuito = Circuito.new(guasto.get("circuito", ""))
+	for g: Dictionary in guasti:
+		p.merge(g.get("p", {}), true)
+		for k: String in g.get("esiti", {}):  # in strada si sentono tutti e due
+			esiti[k] = "%s. %s" % [esiti[k], g.esiti[k]] if esiti.has(k) else g.esiti[k]
+	id_circuito = "+".join(guasti.filter(func(g: Dictionary) -> bool: return g.has("circuito")).map(func(g: Dictionary) -> String: return g.circuito))
+	circuito = Circuito.new(id_circuito)
 	metti("fermo")
+
+
+func ha(i: String) -> bool:
+	return guasti.any(func(g: Dictionary) -> bool: return g.id == i)
 
 
 # --- Stato dell'auto --------------------------------------------------------------------------------------------------
