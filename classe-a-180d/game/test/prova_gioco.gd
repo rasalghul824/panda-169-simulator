@@ -54,7 +54,7 @@ func _prove() -> void:
 		_prova(g, c)
 		_fallo(g, c)
 		await process_frame
-	verifica(Scuola.per_pezzo("disco_freno_ant").id == "disco_prova", "dal pezzo del cliente si arriva alla lezione")
+	verifica(Scuola.per_pezzo("disco_freno_ant").id == "dischi_ant", "dal pezzo del cliente si arriva alla lezione")
 	for l: Dictionary in ScuolaTeoria.dati().lezioni:
 		_teoria(g, l)
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(g.scuola.ricordo))

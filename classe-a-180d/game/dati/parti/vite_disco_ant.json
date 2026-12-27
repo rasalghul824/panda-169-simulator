@@ -1,0 +1,92 @@
+{
+ "id": "vite_disco_ant",
+ "nome": "Vite del disco",
+ "gruppo": "freni_anteriori",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 2,
+ "codici": {
+  "oem": [],
+  "equivalenti": []
+ },
+ "materiale": {
+  "nome": "acciaio zincato",
+  "densita_kg_m3": 7850
+ },
+ "quote": {
+  "diametro_filetto": {
+   "valore": 8.0,
+   "unita": "mm",
+   "stato": "da_confermare"
+  },
+  "passo_filetto": {
+   "valore": 1.25,
+   "unita": "mm",
+   "stato": "da_confermare"
+  },
+  "lunghezza": {
+   "valore": 19.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "impronta": {
+   "valore": 30,
+   "unita": "T",
+   "stato": "da_confermare",
+   "nota": "Torx T30 da un forum sulla W176, il modello prima."
+  },
+  "diametro_testa": {
+   "valore": 16.0,
+   "unita": "mm",
+   "stato": "stimato"
+  }
+ },
+ "varianti": {
+  "nuova": {
+   "etichetta": "Nuova",
+   "modello": "res://modelli/vite_disco_ant_nuova.glb"
+  },
+  "usata": {
+   "etichetta": "Usata",
+   "modello": "res://modelli/vite_disco_ant_usata.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Guarda filetto e testa.",
+  "nuova": {
+   "esito": 0,
+   "testo": "Buona. Filetto pulito."
+  },
+  "usata": {
+   "esito": 0,
+   "testo": "Impronta sporca: puliscila prima di infilare il Torx, o si rovina."
+  }
+ },
+ "mostra": [
+  [
+   "Filetto",
+   "diametro_filetto"
+  ],
+  [
+   "Lunghezza",
+   "lunghezza"
+  ],
+  [
+   "Impronta Torx",
+   "impronta"
+  ]
+ ],
+ "serraggi": {
+  "mozzo": {
+   "valore": 10,
+   "unita": "Nm",
+   "stato": "da_confermare",
+   "nota": "Forum aclassclub: 10 Nm per la W177 e per la W176. Letto solo nell'estratto. Controllare sul manuale ufficiale."
+  }
+ },
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {}
+}

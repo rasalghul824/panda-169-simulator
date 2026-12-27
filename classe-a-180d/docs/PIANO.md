@@ -5,7 +5,9 @@ Un passo per chat, il primo non finito. Troppo grande: dividerlo in a, b, c. La 
 | N. | Passo | Stato |
 |---|---|---|
 | 0 | Le basi | **Fatto** il 27 dicembre 2026 |
-| 1 | Ruota e freno anteriore | **Prossimo** |
+| 1a | Freno anteriore: disco, pastiglie, pinza, supporto, mozzo | **Fatto** il 27 dicembre 2026 |
+| 1b | Ruota anteriore: cerchio, gomma, bulloni, valvola | **Prossimo** |
+| 1c | Tubo del freno, sensore giri, parapolvere, spia pastiglie, spaccato del cuscinetto |  |
 | 2 | Sospensione anteriore e semiassi |  |
 | 3 | Ruota e freno posteriore, freno di stazionamento |  |
 | 4 | Sospensione posteriore |  |
@@ -36,8 +38,10 @@ Un passo per chat, il primo non finito. Troppo grande: dividerlo in a, b, c. La 
 
 Cose lasciate indietro nel passo 0 ("gioco vicino" = quello nella cartella `game/` della repo).
 
-- **1**: Rifa' `disco_freno_ant` e toglie `prova.gd`, `dima_prova`, `vite_prova` (cambiando `Catalogo.PRIMA`, `lavori.json`, `scuola.json`, le prove). Da portare dal gioco vicino: niente.
-- **2**: Portare `soffietto.gd` se serve per le cuffie. `tubo_flessibile.gd` c'e' gia'.
+- **1b**: Vista `freno_anteriore.gd`: aggiungere la ruota in testa ai passi. Origine gia' a meta' gomma; il disco sporge fino a z 51, ET 44. La pinza arriva a 179 mm dall'asse: controllare che stia nel cerchio da 16. Bulloni: `"ordine": {"bullone_ruota": "croce"}` in `lavori.json`, e rimettere in `prova_lavoro.gd` la prova dell'ordine in croce. Dati gia' trovati in `FONTI.md`.
+- **1c**: Il foro del tubo nella pinza e' chiuso da un tappo arancione: toglierlo. Tubo: 550 o 575 mm, da chiarire.
+- **2**: Rifare `montante_ant` (provvisorio) e togliere `cavalletto_freno`; il gancio della pinza va sulla molla. Il mozzo si smonta qui.
+  Portare `soffietto.gd` se serve per le cuffie. `tubo_flessibile.gd` c'e' gia'.
 - **4**: Prima leggere "Sospensioni" in `AUTO.md`: ponte torcente, salvo codice U55.
 - **18**: Portare il banco dei cavi (`script/cavi/`) e `strumenti/percorsi_elettrici.py`.
 - **19**: Il banco da esercizio di `schema_elettrico.json` diventa lo schema vero.

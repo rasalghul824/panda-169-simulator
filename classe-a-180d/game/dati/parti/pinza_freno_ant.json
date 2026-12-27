@@ -1,0 +1,179 @@
+{
+ "id": "pinza_freno_ant",
+ "nome": "Pinza freno anteriore",
+ "gruppo": "freni_anteriori",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 2,
+ "nota": "Forma stimata: nessun disegno quotato trovato. Marca dell'impianto: le fonti non concordano, vedi docs/parti/freno_ant.md. Il foro del tubo e' chiuso da un tappo finche' non arriva il tubo (passo 1c).",
+ "codici": {
+  "oem": [],
+  "equivalenti": [
+   "TRW BHS1808E",
+   "Budweg 345611",
+   "FTE 9296459"
+  ]
+ },
+ "materiale": {
+  "nome": "ghisa",
+  "densita_kg_m3": 7200
+ },
+ "lato": "destro (il sinistro e' speculare)",
+ "codici_sinistro": {
+  "oem": [],
+  "equivalenti": [
+   "TRW BHS1807E",
+   "Budweg 345610",
+   "FTE 9296458",
+   "Brembo F 50 398"
+  ]
+ },
+ "massa_catalogo_kg": 4.25,
+ "massa_catalogo_nota": "FTE: non dice se col supporto.",
+ "massa_catalogo_fonte": [
+  "autodoc_pinze"
+ ],
+ "quote": {
+  "diametro_cilindro": {
+   "valore": 60.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_pinze",
+   "nota": "TRW, Brembo, Budweg, FTE, NTY: tutti 60, un pistoncino."
+  },
+  "disco_diametro": {
+   "valore": 305.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_pinze"
+  },
+  "disco_spessore": {
+   "valore": 28.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_pinze",
+   "nota": "NTY elenca anche una pinza per disco da 24: non e' questa."
+  },
+  "apertura_gola": {
+   "valore": 70.0,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Disco e due pastiglie nuove fanno 66 mm; il resto e' il pistoncino che sporge."
+  },
+  "profondita_cilindro": {
+   "valore": 52.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "lunghezza_corpo": {
+   "valore": 60.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_corpo": {
+   "valore": 78.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_bocca": {
+   "valore": 82.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "raggio_interno_ponte": {
+   "valore": 155.5,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "3 mm sopra il disco."
+  },
+  "spessore_ponte": {
+   "valore": 14.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "mezza_larghezza_ponte": {
+   "valore": 54.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "spessore_dita": {
+   "valore": 17.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "spessore_orecchie": {
+   "valore": 12.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "arretramento_orecchie": {
+   "valore": 19.0,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Dalla bocca del cilindro."
+  },
+  "raggio_asse_pistoncino": {
+   "valore": 122.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_filetto_tubo": {
+   "valore": 10.0,
+   "unita": "mm",
+   "stato": "da_confermare",
+   "nota": "M10x1 come nei tubi venduti per la W177. Attacco del tubo: passo 1c."
+  },
+  "passo_filetto_tubo": {
+   "valore": 1.0,
+   "unita": "mm",
+   "stato": "da_confermare"
+  }
+ },
+ "varianti": {
+  "nuova": {
+   "etichetta": "Nuova",
+   "modello": "res://modelli/pinza_freno_ant_nuova.glb"
+  },
+  "usata": {
+   "etichetta": "Usata",
+   "modello": "res://modelli/pinza_freno_ant_usata.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Guarda cuffia, spurgo e perdite.",
+  "nuova": {
+   "esito": 0,
+   "testo": "Cuffia integra, spurgo chiuso col cappuccio: pinza a posto."
+  },
+  "usata": {
+   "esito": 0,
+   "testo": "Ruggine solo in superficie: normale. Contano la cuffia, le perdite e lo scorrimento."
+  }
+ },
+ "mostra": [
+  [
+   "Pistoncino",
+   "diametro_cilindro"
+  ],
+  [
+   "Per disco",
+   "disco_diametro"
+  ],
+  [
+   "Spessore disco",
+   "disco_spessore"
+  ],
+  [
+   "Apertura",
+   "apertura_gola"
+  ]
+ ],
+ "serraggi": {},
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {
+  "autodoc_pinze": "https://www.autodoc.de/autoteile/bremssattel-10907/mercedes-benz/a-klasse/a-class-w177/142476-a-180-d-177-010"
+ }
+}

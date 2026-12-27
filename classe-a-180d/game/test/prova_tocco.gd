@@ -50,7 +50,7 @@ func _vai() -> void:
 	root.size = Vector2i(1280, 720)
 	root.add_child(v)
 	await process_frame
-	v.apri("prova")
+	v.apri("freno_anteriore")
 	await process_frame
 	var l: Lavoro = v.lavoro
 	await _premi(v.attrezzi)
@@ -63,10 +63,11 @@ func _vai() -> void:
 	await _premi(l._attacchi.get_child(2))
 	await process_frame
 	for b in l._griglia.get_children():
-		if b.get_meta("attrezzo") == "bussola_12_18":
+		if b.get_meta("attrezzo") == "bussola_12_13":
 			await _premi(b)
-	_ok(l.presa.bussola == "bussola_12_18" and l.presa.leva == "cricchetto_12", "bussola presa col dito")
+	_ok(l.presa.bussola == "bussola_12_13" and l.presa.leva == "cricchetto_12", "bussola presa col dito")
 	l.prendi("snodato_12")
+	l.presa.altra = "chiave_15"
 	await _premi(l._in_mano)
 	await _clic(l._schermo(l.viti[0]))
 	_ok(l.viti[0].fatta, "un tocco sulla vite la svita: " + l.messaggio)
@@ -75,10 +76,12 @@ func _vai() -> void:
 	_ok(l.agganciata(), "a mano: " + l.messaggio)
 	var ferma: Vector2 = v.rotazione
 	var c := l._schermo(l.viti[1])
-	for q in 40:
+	for q in 80:  # poco spazio: un quarto avanti, un quarto indietro a vuoto, come col cricchetto vero
 		if l.agganciata():
-			await _trascina(c + Vector2.from_angle(-PI / 2.0 * q) * 90.0, c + Vector2.from_angle(-PI / 2.0 * (q + 1)) * 90.0)
-	_ok(l.viti[1].fatta and v.rotazione == ferma, "trascinando in tondo la svita, e la camera sta ferma")
+			var a := c + Vector2.from_angle(0.0) * 90.0
+			var b := c + Vector2.from_angle(-PI / 2.0) * 90.0
+			await _trascina(a if q % 2 == 0 else b, b if q % 2 == 0 else a)
+	_ok(l.viti[1].fatta and v.rotazione == ferma, "trascinando in tondo la svita, e la camera sta ferma: " + l.messaggio)
 	await _trascina(Vector2(700, 120), Vector2(800, 120))
 	_ok(v.rotazione != ferma, "senza chiave agganciata il dito gira la camera")
 	quit(1 if errori else 0)

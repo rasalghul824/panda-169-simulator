@@ -1,0 +1,26 @@
+{
+ "nota": "Dove stanno i pezzi del freno anteriore destro e come escono: li leggono Blender, prove e gioco. mm. x = basso, y = in avanti (verso la pinza), z = verso la ruota; z=0 = faccia interna del disco nuovo. Tutto stimato, salvo dove detto.",
+ "asse_disco": -7.0,
+ "asse_disco_nota": "Dove sta z=0 rispetto al piano di mezzo gomma: altezza del disco 51 (catalogo) meno ET 44 (cerchio da 16, catalogo).",
+ "mozzo": 43.0,
+ "pistone": [122.0, -23.0],
+ "perni": [92.0, 139.4],
+ "perno_z": -42.0,
+ "viti_supporto": [66.0, 74.0],
+ "vite_supporto_z": -37.0,
+ "vite_mozzo_z": -14.0,
+ "torre_z": -21.0,
+ "collare_perno": 8.7,
+ "incasso_vite_disco": 0.55,
+ "gancio": [-195.0, 330.0, -62.0],
+ "lato_pinza": "davanti all'asse: catalogo pkwteile.de, 'vor der Achse' (solo estratto). L'angolo preciso e' stimato.",
+ "percorsi_nota": "Strade di uscita, spostamenti dalla sede. Provate in tests/test_freno_ant.py: nessuno passa attraverso i vicini.",
+ "percorsi": {
+  "pinza": [[0, 0, 0], [0, 125, 0], [0, 190.6, 42], [-91.5, 190.6, 42], [-91.5, 190.6, 2]],
+  "perno": [[0, 0, 0], [0, 0, -75]],
+  "interna": [[0, 0, 0], [0, 0, -34], [0, 110, -34]],
+  "esterna": [[0, 0, 0], [0, 0, 40], [0, 110, 40]],
+  "supporto": [[0, 0, 0], [0, 110, 0]],
+  "disco": [[0, 0, 0], [0, 0, 300]]
+ }
+}

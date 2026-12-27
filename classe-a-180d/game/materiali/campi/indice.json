@@ -2474,34 +2474,424 @@
   "passo_mm": 1.6,
   "raggio_mm": 1.4
  },
- "dima_prova_nuova": {
-  "file": "dima_prova_nuova",
+ "pastiglia_int_ant_nuova": {
+  "file": "pastiglia_int_ant_nuova",
   "min_mm": [
-   -75.648,
-   -170.648,
-   -100.648
+   -68.782,
+   -1.782,
+   -31.2819
   ],
   "lati_mm": [
-   319.44,
-   212.96,
-   203.28
+   137.7,
+   22.68,
+   77.76
   ],
-  "passo_mm": 4.84,
-  "raggio_mm": 4.84
+  "passo_mm": 0.81,
+  "raggio_mm": 0.81
  },
- "vite_prova_nuova": {
-  "file": "vite_prova_nuova",
+ "pastiglia_int_ant_usurata": {
+  "file": "pastiglia_int_ant_usurata",
   "min_mm": [
-   -11.6683,
-   -36.326,
-   -10.276
+   -68.782,
+   -1.782,
+   -31.2819
   ],
   "lati_mm": [
-   23.78,
-   45.24,
-   20.88
+   137.7,
+   12.96,
+   77.76
   ],
-  "passo_mm": 0.58,
-  "raggio_mm": 0.58
+  "passo_mm": 0.81,
+  "raggio_mm": 0.81
+ },
+ "pastiglia_est_ant_nuova": {
+  "file": "pastiglia_est_ant_nuova",
+  "min_mm": [
+   -68.716,
+   -1.716,
+   -31.2159
+  ],
+  "lati_mm": [
+   138.06,
+   22.62,
+   68.64
+  ],
+  "passo_mm": 0.78,
+  "raggio_mm": 0.78
+ },
+ "pastiglia_est_ant_usurata": {
+  "file": "pastiglia_est_ant_usurata",
+  "min_mm": [
+   -68.716,
+   -1.716,
+   -31.2159
+  ],
+  "lati_mm": [
+   138.06,
+   12.48,
+   67.86
+  ],
+  "passo_mm": 0.78,
+  "raggio_mm": 0.78
+ },
+ "pinza_freno_ant_nuova": {
+  "file": "pinza_freno_ant_nuova",
+  "min_mm": [
+   -104.935,
+   -77.2279,
+   -49.9074
+  ],
+  "lati_mm": [
+   210.1,
+   167.2,
+   99.0
+  ],
+  "passo_mm": 1.1,
+  "raggio_mm": 1.2
+ },
+ "pinza_freno_ant_usata": {
+  "file": "pinza_freno_ant_nuova",
+  "min_mm": [
+   -104.935,
+   -77.2279,
+   -49.9074
+  ],
+  "lati_mm": [
+   210.1,
+   167.2,
+   99.0
+  ],
+  "passo_mm": 1.1,
+  "raggio_mm": 1.2
+ },
+ "pistoncino_freno_ant_corroso": {
+  "file": "pistoncino_freno_ant_corroso",
+  "min_mm": [
+   -33.074,
+   -53.124,
+   -33.074
+  ],
+  "lati_mm": [
+   66.74,
+   56.8,
+   69.58
+  ],
+  "passo_mm": 1.42,
+  "raggio_mm": 1.42
+ },
+ "pistoncino_freno_ant_nuovo": {
+  "file": "pistoncino_freno_ant_corroso",
+  "min_mm": [
+   -33.074,
+   -53.124,
+   -33.074
+  ],
+  "lati_mm": [
+   66.74,
+   56.8,
+   69.58
+  ],
+  "passo_mm": 1.42,
+  "raggio_mm": 1.42
+ },
+ "supporto_pinza_ant_arrugginito": {
+  "file": "supporto_pinza_ant_arrugginito",
+  "min_mm": [
+   -105.35,
+   -23.42,
+   -164.4502
+  ],
+  "lati_mm": [
+   211.2,
+   74.8,
+   112.2
+  ],
+  "passo_mm": 1.1,
+  "raggio_mm": 1.2
+ },
+ "supporto_pinza_ant_nuovo": {
+  "file": "supporto_pinza_ant_arrugginito",
+  "min_mm": [
+   -105.35,
+   -23.42,
+   -164.4502
+  ],
+  "lati_mm": [
+   211.2,
+   74.8,
+   112.2
+  ],
+  "passo_mm": 1.1,
+  "raggio_mm": 1.2
+ },
+ "perno_guida_ant_grippato": {
+  "file": "perno_guida_ant_grippato",
+  "min_mm": [
+   -9.8703,
+   -1.21,
+   -9.61
+  ],
+  "lati_mm": [
+   19.8,
+   66.55,
+   24.2
+  ],
+  "passo_mm": 0.55,
+  "raggio_mm": 0.55
+ },
+ "perno_guida_ant_nuovo": {
+  "file": "perno_guida_ant_grippato",
+  "min_mm": [
+   -9.8703,
+   -1.21,
+   -9.61
+  ],
+  "lati_mm": [
+   19.8,
+   66.55,
+   24.2
+  ],
+  "passo_mm": 0.55,
+  "raggio_mm": 0.55
+ },
+ "cuffia_perno_ant_nuova": {
+  "file": "cuffia_perno_ant_nuova",
+  "min_mm": [
+   -10.946,
+   -13.146,
+   -10.946
+  ],
+  "lati_mm": [
+   21.93,
+   14.19,
+   23.22
+  ],
+  "passo_mm": 0.43,
+  "raggio_mm": 0.43
+ },
+ "cuffia_perno_ant_rotta": {
+  "file": "cuffia_perno_ant_rotta",
+  "min_mm": [
+   -10.946,
+   -13.146,
+   -10.946
+  ],
+  "lati_mm": [
+   21.93,
+   14.19,
+   23.22
+  ],
+  "passo_mm": 0.43,
+  "raggio_mm": 0.43
+ },
+ "mozzo_ant_arrugginito": {
+  "file": "mozzo_ant_arrugginito",
+  "min_mm": [
+   -76.42,
+   -60.42,
+   -76.42
+  ],
+  "lati_mm": [
+   152.9,
+   79.2,
+   158.4
+  ],
+  "passo_mm": 1.1,
+  "raggio_mm": 1.2
+ },
+ "mozzo_ant_nuovo": {
+  "file": "mozzo_ant_arrugginito",
+  "min_mm": [
+   -76.42,
+   -60.42,
+   -76.42
+  ],
+  "lati_mm": [
+   152.9,
+   79.2,
+   158.4
+  ],
+  "passo_mm": 1.1,
+  "raggio_mm": 1.2
+ },
+ "montante_ant_nuovo": {
+  "file": "montante_ant_nuovo",
+  "min_mm": [
+   -195.0619,
+   -119.0618,
+   -95.4678
+  ],
+  "lati_mm": [
+   324.21,
+   134.82,
+   250.38
+  ],
+  "passo_mm": 3.21,
+  "raggio_mm": 3.21
+ },
+ "montante_ant_usato": {
+  "file": "montante_ant_nuovo",
+  "min_mm": [
+   -195.0619,
+   -119.0618,
+   -95.4678
+  ],
+  "lati_mm": [
+   324.21,
+   134.82,
+   250.38
+  ],
+  "passo_mm": 3.21,
+  "raggio_mm": 3.21
+ },
+ "cavalletto_freno_nuova": {
+  "file": "cavalletto_freno_nuova",
+  "min_mm": [
+   -288.004,
+   -411.004,
+   -358.6037
+  ],
+  "lati_mm": [
+   650.1,
+   508.26,
+   661.92
+  ],
+  "passo_mm": 11.82,
+  "raggio_mm": 11.82
+ },
+ "vite_pinza_ant_nuova": {
+  "file": "vite_pinza_ant_nuova",
+  "min_mm": [
+   -9.71,
+   -31.21,
+   -9.71
+  ],
+  "lati_mm": [
+   19.8,
+   39.05,
+   19.8
+  ],
+  "passo_mm": 0.55,
+  "raggio_mm": 0.55
+ },
+ "vite_pinza_ant_usata": {
+  "file": "vite_pinza_ant_nuova",
+  "min_mm": [
+   -9.71,
+   -31.21,
+   -9.71
+  ],
+  "lati_mm": [
+   19.8,
+   39.05,
+   19.8
+  ],
+  "passo_mm": 0.55,
+  "raggio_mm": 0.55
+ },
+ "vite_supporto_ant_nuova": {
+  "file": "vite_supporto_ant_nuova",
+  "min_mm": [
+   -13.628,
+   -34.628,
+   -13.628
+  ],
+  "lati_mm": [
+   27.38,
+   45.88,
+   29.6
+  ],
+  "passo_mm": 0.74,
+  "raggio_mm": 0.74
+ },
+ "vite_supporto_ant_usata": {
+  "file": "vite_supporto_ant_nuova",
+  "min_mm": [
+   -13.628,
+   -34.628,
+   -13.628
+  ],
+  "lati_mm": [
+   27.38,
+   45.88,
+   29.6
+  ],
+  "passo_mm": 0.74,
+  "raggio_mm": 0.74
+ },
+ "vite_mozzo_ant_nuova": {
+  "file": "vite_mozzo_ant_nuova",
+  "min_mm": [
+   -11.7783,
+   -31.886,
+   -11.386
+  ],
+  "lati_mm": [
+   23.94,
+   41.58,
+   28.35
+  ],
+  "passo_mm": 0.63,
+  "raggio_mm": 0.63
+ },
+ "vite_mozzo_ant_usata": {
+  "file": "vite_mozzo_ant_nuova",
+  "min_mm": [
+   -11.7783,
+   -31.886,
+   -11.386
+  ],
+  "lati_mm": [
+   23.94,
+   41.58,
+   28.35
+  ],
+  "passo_mm": 0.63,
+  "raggio_mm": 0.63
+ },
+ "vite_disco_ant_nuova": {
+  "file": "vite_disco_ant_nuova",
+  "min_mm": [
+   -9.166,
+   -20.166,
+   -9.166
+  ],
+  "lati_mm": [
+   18.55,
+   21.73,
+   18.55
+  ],
+  "passo_mm": 0.53,
+  "raggio_mm": 0.53
+ },
+ "vite_disco_ant_usata": {
+  "file": "vite_disco_ant_nuova",
+  "min_mm": [
+   -9.166,
+   -20.166,
+   -9.166
+  ],
+  "lati_mm": [
+   18.55,
+   21.73,
+   18.55
+  ],
+  "passo_mm": 0.53,
+  "raggio_mm": 0.53
+ },
+ "attrezzo_arretratore": {
+  "file": "attrezzo_arretratore",
+  "min_mm": [
+   -6.094,
+   -0.094,
+   -60.094
+  ],
+  "lati_mm": [
+   177.28,
+   80.33,
+   124.65
+  ],
+  "passo_mm": 2.77,
+  "raggio_mm": 2.77
  }
 }

@@ -1,0 +1,112 @@
+{
+ "id": "supporto_pinza_ant",
+ "nome": "Supporto della pinza",
+ "gruppo": "freni_anteriori",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 2,
+ "nota": "Forma nata dallo spazio libero attorno a disco, pastiglie e pinza: da rifare con foto o misure vere. Le quattro mollette d'acciaio sono comprese.",
+ "codici": {
+  "oem": [],
+  "equivalenti": []
+ },
+ "materiale": {
+  "nome": "ghisa",
+  "densita_kg_m3": 7200
+ },
+ "quote": {
+  "interasse_viti": {
+   "valore": 132.0,
+   "unita": "mm",
+   "stato": "da_confermare",
+   "nota": "Nessuna misura trovata per il davanti."
+  },
+  "raggio_viti_y": {
+   "valore": 74.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_filetto": {
+   "valore": 12.0,
+   "unita": "mm",
+   "stato": "da_confermare",
+   "nota": "Un forum per la W177 da' M12 oppure M14."
+  },
+  "passo_filetto": {
+   "valore": 1.5,
+   "unita": "mm",
+   "stato": "da_confermare"
+  },
+  "interasse_perni": {
+   "valore": 184.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "raggio_perni_y": {
+   "valore": 139.4,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_sede_perno": {
+   "valore": 12.3,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "faccia_attacco": {
+   "valore": -21.0,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "z della faccia che tocca il montante."
+  },
+  "faccia_fuori": {
+   "valore": 48.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "gioco_disco": {
+   "valore": 1.6,
+   "unita": "mm",
+   "stato": "stimato"
+  }
+ },
+ "varianti": {
+  "nuovo": {
+   "etichetta": "Nuovo",
+   "modello": "res://modelli/supporto_pinza_ant_nuovo.glb"
+  },
+  "arrugginito": {
+   "etichetta": "Arrugginito",
+   "modello": "res://modelli/supporto_pinza_ant_arrugginito.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Guarda le guide delle pastiglie e i fori dei perni.",
+  "nuovo": {
+   "esito": 0,
+   "testo": "Guide pulite: le pastiglie scorrono."
+  },
+  "arrugginito": {
+   "esito": 1,
+   "testo": "Ruggine sotto le mollette: stringe le ali e la pastiglia resta piantata. Togli le mollette, spazzola, mollette nuove."
+  }
+ },
+ "mostra": [
+  [
+   "Interasse viti",
+   "interasse_viti"
+  ],
+  [
+   "Interasse perni",
+   "interasse_perni"
+  ],
+  [
+   "Sede dei perni",
+   "diametro_sede_perno"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {}
+}

@@ -2,7 +2,11 @@
  "nota": "Come si lavora con gli attrezzi. Le viti di ogni passo le trova da solo Bulloneria; qui c'e' il resto. Chiavi: nome della vista (Catalogo.VISTE), poi proprieta' del passo.",
  "nota_speciali": "Passi che chiedono un attrezzo: [smontare, rimontare], vuoto = a mano.",
  "speciali": {
-  "prova": {
+  "freno_anteriore": {
+   "pistoncino_dentro": [
+    "arretratore",
+    ""
+   ],
    "disco_tolto": [
     "mazzuolo",
     ""
@@ -10,9 +14,21 @@
   }
  },
  "nota_non_serve": "Passo -> passi che si possono saltare per arrivarci.",
- "non_serve": {},
+ "non_serve": {
+  "freno_anteriore": {
+   "viti_supporto_tolte": ["perni_tolti"],
+   "supporto_tolto": ["perni_tolti"],
+   "vite_disco_tolta": ["perni_tolti"],
+   "disco_tolto": ["perni_tolti"]
+  }
+ },
  "nota_servono": "Passi che vengono prima, detti a mano. Senza questa voce li trova Smontaggi.",
- "servono": {},
+ "servono": {
+  "freno_anteriore": {
+   "pastiglie_tolte": ["viti_pinza_tolte", "pinza_tolta", "pistoncino_dentro"],
+   "disco_tolto": ["viti_pinza_tolte", "pinza_tolta", "pistoncino_dentro", "pastiglie_tolte", "viti_supporto_tolte", "supporto_tolto", "vite_disco_tolta"]
+  }
+ },
  "nota_allenta": "Passo -> proprieta' di cui si allentano solo le viti, senza toglierle.",
  "allenta": {},
  "nota_accosta": "Vista -> proprieta' le cui viti si accostano e basta: la coppia si da' dopo.",
@@ -20,16 +36,21 @@
  "riprendi": {},
  "escludi": {},
  "nota_contrasto": "Vite -> che cosa tiene fermo l'altro capo: [\"esagono\" o \"brugola\", mm].",
- "contrasto": {},
+ "contrasto": {
+  "vite_pinza_ant": [
+   "esagono",
+   15
+  ]
+ },
  "candele": [],
  "sonde": [],
  "raccordi": [],
- "ordine": {
-  "vite_prova": "croce"
- },
+ "ordine": {},
  "angoli": {},
  "no_avvitatore": [],
- "da_buttare": [],
+ "da_buttare": [
+  "vite_pinza_ant"
+ ],
  "serraggio": {},
  "usuali": {},
  "usuali_diametro": [

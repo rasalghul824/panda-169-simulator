@@ -24,38 +24,41 @@ func _presa(leva: String, bussola := "", prolunghe := [], altra := "", nm := 20.
 
 func _regole() -> void:
 	var S := Serraggio
-	verifica(S.coppia("vite_prova") == [60.0, "da confermare"], "coppia senza fonte: il gioco dice che e' da confermare")
-	var v := S.vite("vite_prova")
+	verifica(S.coppia("vite_supporto_ant") == [120.0, "da confermare"], "coppia senza fonte: il gioco dice che e' da confermare")
+	var v := S.vite("vite_supporto_ant")
 	verifica(S.svita(v, _presa("cricchetto_12")).testo.contains("Manca la bussola") and S.svita(v, _presa("cricchetto_12", "bussola_12_17")).testo.contains("Non entra") and v.danno == 0.0, "senza bussola, o piu' piccola: non succede niente")
 	verifica(S.svita(v, _presa("cricchetto_12", "bussola_12_19")).errore and v.danno == 0.4, "un millimetro di troppo rovina gli spigoli")
 	S.svita(v, _presa("cricchetto_12", "bussola_12_19"))
 	S.svita(v, _presa("cricchetto_12", "bussola_12_19"))
 	verifica(not S.svita(v, _presa("snodato_12", "bussola_12_18")).ok and S.svita(v, _presa("estrattore_viti")).ok, "testa arrotondata: solo l'estrattore")
-	verifica(S.svita(S.vite("vite_prova"), _presa("dinamo_100", "bussola_12_18")).errore, "la dinamometrica non svita")
-	v = S.vite("vite_prova", "", true)
-	verifica(is_equal_approx(S.sblocco(v), 60.0 * 1.25 * 1.5), "ruggine: serve di piu'")
+	verifica(S.svita(S.vite("vite_supporto_ant"), _presa("dinamo_100", "bussola_12_18")).errore, "la dinamometrica non svita")
+	v = S.vite("vite_supporto_ant", "", true)
+	verifica(is_equal_approx(S.sblocco(v), 120.0 * 1.25 * 1.5), "ruggine: serve di piu'")
 	v.spruzzata = true
-	verifica(is_equal_approx(S.sblocco(v), 60.0 * 1.25), "lo sbloccante la toglie")
-	v = S.vite("vite_prova")
+	verifica(is_equal_approx(S.sblocco(v), 120.0 * 1.25), "lo sbloccante la toglie")
+	v = S.vite("vite_supporto_ant")
 	v.stato = S.FUORI
 	verifica(S.avvita(v, _presa("cricchetto_12", "bussola_12_18")).errore and S.avvita(v, _presa("mani")).ok and v.stato == S.IMBOCCATA, "prima le dita")
 	verifica(S.avvita(v, _presa("cricchetto_12", "bussola_12_18")).ok and v.stato == S.ACCOSTATA and not S.giusta(v), "poi il cricchetto: accostata, non stretta")
-	verifica(S.avvita(v, _presa("dinamo_100", "bussola_12_18", [], "", 60.0)).testo.begins_with("CLIC") and S.giusta(v), "infine la dinamometrica")
-	v = S.vite("vite_prova")
+	verifica(S.avvita(v, _presa("dinamo_200", "bussola_12_18", [], "", 120.0)).testo.begins_with("CLIC") and S.giusta(v), "infine la dinamometrica")
+	v = S.vite("vite_supporto_ant")
 	v.stato = S.ACCOSTATA
-	v.coppia = 18.0
-	verifica(S.avvita(v, _presa("dinamo_200", "bussola_12_18", [], "", 130.0)).errore and v.spezzata and S.giudizio(v) == "spezzata", "piu' del doppio: spezzata")
+	v.coppia = 36.0
+	verifica(S.avvita(v, _presa("dinamo_340", "bussola_12_18", [], "", 260.0)).errore and v.spezzata and S.giudizio(v) == "spezzata", "piu' del doppio: spezzata")
 
 
-## Leva tirata col dito, e ordine in croce.
+## Leva tirata col dito, viti nuove e contrasto sul perno. (L'ordine in croce torna coi bulloni della ruota.)
 func _a_mano(visore: Node) -> void:
 	var l: Lavoro = visore.lavoro
-	visore.apri("prova")
+	visore.apri("freno_anteriore")
 	visore.attrezzi.button_pressed = true
 	visore.mostra("nuovi")
-	verifica(l.fase == "svita" and l.viti.size() == 5, "cinque viti da svitare")
-	verifica(not l.premi() and l.messaggio.contains("Mancano 5"), "il passo aspetta le viti")
-	l.presa = _presa("snodato_12", "bussola_12_18")
+	verifica(l.fase == "svita" and l.viti.size() == 2, "due viti della pinza da svitare")
+	verifica(not l.premi() and l.messaggio.contains("Mancano 2"), "il passo aspetta le viti")
+	l.presa = _presa("cricchetto_38", "bussola_38_13")
+	l.lavora(0)
+	verifica(not l.viti[0].fatta and l.messaggio.contains("Gira tutto insieme"), "senza tenere il perno gira tutto")
+	l.presa = _presa("snodato_12", "bussola_12_13", [], "chiave_15")
 	l.a_mano = true
 	l._aggancia(0)
 	var giri := 0
@@ -66,18 +69,6 @@ func _a_mano(visore: Node) -> void:
 		giri += 1
 	verifica(l.viti[0].fatta and giri < 60, "svitata tirando la leva, %d colpi" % giri)
 	l.a_mano = false
-	l.fase = "avvita"
-	for f: Dictionary in l.viti:
-		f.vite.stato = Serraggio.ACCOSTATA
-		f.vite.coppia = f.vite.nm * Serraggio.APPENA
-		f.fatta = false
-	l.presa = _presa("dinamo_100", "bussola_12_18", [], "", 60.0)
-	var prima: int = l.errori
-	l.lavora(0)
-	l.lavora(1)
-	verifica(l.errori == prima + 1 and l.messaggio.contains("OPPOSTA"), "stringere quella accanto e' un errore")
-	l.ripeti()
-	verifica(l.viti.all(func(f: Dictionary) -> bool: return f.fatta) and l.errori == prima + 1, "ripetendo va in croce da solo")
 	visore.attrezzi.button_pressed = false
 	verifica(not l.attivo and l.viti.is_empty(), "spento: tornano i pulsanti di prima")
 

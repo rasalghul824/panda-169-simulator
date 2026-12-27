@@ -1,0 +1,54 @@
+{
+ "id": "cavalletto_freno",
+ "nome": "Cavalletto da officina",
+ "gruppo": "attrezzatura",
+ "veicolo": "Attrezzatura, non dell'auto",
+ "quantita_per_auto": 0,
+ "nota": "Sparisce al passo 2, quando arrivano sospensione e auto.",
+ "codici": {
+  "oem": [],
+  "equivalenti": []
+ },
+ "materiale": {
+  "nome": "acciaio verniciato",
+  "densita_kg_m3": 7850
+ },
+ "quote": {
+  "altezza_asse": {
+   "valore": 326.0,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Raggio della ruota 205/60 R16 scarica, calcolato dalla sigla."
+  },
+  "diametro_canna": {
+   "valore": 51.0,
+   "unita": "mm",
+   "stato": "stimato"
+  }
+ },
+ "varianti": {
+  "nuova": {
+   "etichetta": "Nuova",
+   "modello": "res://modelli/cavalletto_freno_nuova.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Guardalo",
+  "invito": "Regge il montante finche' non c'e' la sospensione.",
+  "nuova": {
+   "esito": 0,
+   "testo": "Non e' un pezzo dell'auto. Il gancio serve ad appendere la pinza."
+  }
+ },
+ "mostra": [
+  [
+   "Altezza dell'asse",
+   "altezza_asse"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {}
+}

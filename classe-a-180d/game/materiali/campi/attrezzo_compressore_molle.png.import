@@ -2,7 +2,7 @@
 
 importer="3d_texture"
 type="CompressedTexture3D"
-uid="uid://8hms3tf6ltru"
+uid="uid://luk5kp3140xd"
 path="res://.godot/imported/attrezzo_compressore_molle.png-58d1f4ed2df77ceb59657d86c1608f20.ctex3d"
 metadata={
 "vram_texture": false
@@ -25,4 +25,4 @@ compress/channel_pack=1
 mipmaps/generate=false
 mipmaps/limit=-1
 slices/horizontal=4
-slices/vertical=16
+slices/vertical=15

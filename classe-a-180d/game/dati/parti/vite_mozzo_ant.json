@@ -1,0 +1,89 @@
+{
+ "id": "vite_mozzo_ant",
+ "nome": "Vite del mozzo",
+ "gruppo": "freni_anteriori",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 8,
+ "nota": "Quattro per mozzo (SKF le fornisce col mozzo nuovo). Si svitano al passo 2, con la semiasse. Coppia: nessuna fonte.",
+ "codici": {
+  "oem": [],
+  "equivalenti": []
+ },
+ "materiale": {
+  "nome": "acciaio zincato",
+  "densita_kg_m3": 7850
+ },
+ "quote": {
+  "diametro_filetto": {
+   "valore": 12.0,
+   "unita": "mm",
+   "stato": "da_confermare"
+  },
+  "passo_filetto": {
+   "valore": 1.5,
+   "unita": "mm",
+   "stato": "da_confermare"
+  },
+  "lunghezza": {
+   "valore": 30.5,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "chiave": {
+   "valore": 18.0,
+   "unita": "mm",
+   "stato": "da_confermare"
+  },
+  "altezza_testa": {
+   "valore": 8.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_flangia": {
+   "valore": 20.0,
+   "unita": "mm",
+   "stato": "stimato"
+  }
+ },
+ "varianti": {
+  "nuova": {
+   "etichetta": "Nuova",
+   "modello": "res://modelli/vite_mozzo_ant_nuova.glb"
+  },
+  "usata": {
+   "etichetta": "Usata",
+   "modello": "res://modelli/vite_mozzo_ant_usata.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Guarda filetto e testa.",
+  "nuova": {
+   "esito": 0,
+   "testo": "Buona. Filetto pulito."
+  },
+  "usata": {
+   "esito": 0,
+   "testo": "Ruggine sul filetto: pulirlo, o la coppia letta e' sbagliata."
+  }
+ },
+ "mostra": [
+  [
+   "Filetto",
+   "diametro_filetto"
+  ],
+  [
+   "Lunghezza",
+   "lunghezza"
+  ],
+  [
+   "Chiave",
+   "chiave"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {}
+}

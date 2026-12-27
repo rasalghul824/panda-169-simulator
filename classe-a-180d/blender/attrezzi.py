@@ -227,6 +227,7 @@ SPECIALI = {
     "gru": G.gru,
     "cric_cambio": G.cric_cambio,
     "estrattore_testine": G.estrattore_testine,
+    "arretratore": G.arretratore,
     "compressore_molle": G.compressore_molle,
     "compressore_valvole": G.compressore_valvole,
     "estrattore": G.estrattore,

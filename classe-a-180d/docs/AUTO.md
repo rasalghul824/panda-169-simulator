@@ -56,6 +56,9 @@ Blocco d'alluminio, pistoni d'acciaio, canne rivestite: detto dell'OM 654 in gen
 | Davanti, di serie | disco autoventilato 305 x 28 mm | catalogo | brembo, autodoc_dischi |
 | Minimo davanti | 25,4 mm (Brembo) oppure 25 (ATE, Textar, Pagid, Ferodo) | da_confermare | vale il numero stampato sul disco |
 | Davanti, altri impianti | 330 x 30 (AMG Line in un catalogo), 350 x 30 (freno sportivo, codice U29) | catalogo | autodoc_dischi |
+| Pastiglie davanti | WVA 22988/22989, 134 x 72 e 63 x 19 mm | catalogo | autodoc_pastiglie |
+| Pinza davanti | un pistoncino da 60 mm, flottante, ghisa | catalogo | autodoc_pinze |
+| Mozzo davanti | flangia 148, corpo 95, larghezza 74, cinque fori M14x1,5 su 112 | catalogo | autodoc_mozzi |
 | Dietro, di serie | disco pieno 276 x 11, minimo 9 mm | catalogo | autodoc_dischi |
 | Dietro, freno sportivo | 320 x 12, minimo 10 mm | catalogo | autodoc_dischi |
 | Attacco ruota | 5 fori su 112 mm, centraggio 67 mm | catalogo | autodoc_dischi, brembo |

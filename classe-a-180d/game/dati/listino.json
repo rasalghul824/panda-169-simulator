@@ -25,7 +25,13 @@
  "stime": {
   "vite": 1,
   "dado": 1,
-  "bullone": 3
+  "bullone": 3,
+  "pastiglia": 60,
+  "perno": 15,
+  "cuffia": 8,
+  "pinza": 180,
+  "mozzo": 120,
+  "supporto": 60
  },
  "stime_gruppo": {},
  "altro": 60,

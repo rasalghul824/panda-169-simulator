@@ -1,18 +1,19 @@
 # Stato
 
-Aggiornato: 27 dicembre 2026. **Fatto il passo 0. Prossimo: passo 1, ruota e freno anteriore** (`PIANO.md`).
+Aggiornato: 27 dicembre 2026. **Fatti i passi 0 e 1a. Prossimo: passo 1b, ruota anteriore** (`PIANO.md`).
 
 ## Che cosa c'e'
 
 - Il gioco parte da solo da questa cartella: menu, officina coi clienti, officina libera, Impara, diagnosi, cassetta degli attrezzi.
-- **Un pezzo solo dell'auto: il disco freno anteriore**, provvisorio (`parti/disco_freno_ant.md`). Sta su un supporto inventato, con cinque viti commerciali.
-- Un guasto solo (disco consumato): basta per fare un lavoro intero, dal cliente al conto.
-- Una lezione pratica e una di teoria, scritte da capo, per provare le pagine.
-- Un banco elettrico da esercizio (batteria, rele', lampada, motorino, tre guasti). **Non e' lo schema dell'auto.**
+- **Freno anteriore completo**, 14 pezzi, da nuovo e da usato: si smonta e si rimonta in 18 passi, a destra e a sinistra (`parti/freno_ant.md`). Sta su un cavalletto da officina, con un montante provvisorio.
+- Tre guasti: disco consumato, pastiglie finite, perno della pinza piantato. Cinque prove per trovarli.
+- Tre lezioni pratiche (pastiglie, dischi, perni) e una di teoria (il fusibile).
+- Attrezzo nuovo: l'arretratore per pistoncini.
+- Un banco elettrico da esercizio. **Non e' lo schema dell'auto.**
 - Identita' dell'auto e fonti: `AUTO.md`, `FONTI.md`.
 
-![Il disco usato](img/disco_usato.jpg)
-![Il supporto di prova](img/prova_usata.jpg)
+![Freno nuovo](img/freno_nuovo.jpg)
+![Freno usato](img/freno_usato.jpg)
 ![Il menu](img/menu.jpg)
 
 ## Copiato dal gioco vicino
@@ -33,10 +34,11 @@ Banco dei cavi (18), scanner vero (19 e 22), stazione del clima (21), suoni (22)
 
 ## Stimato o mancante
 
-- Del disco, 13 quote su 20 non hanno fonte. Il minimo non concorda: 25,4 o 25 mm.
+- Freno: forme di pinza, supporto, perni e pastiglie stimate; misure delle viti e **tutte le coppie da confermare** (forum). Del disco il minimo non concorda: 25,4 o 25 mm.
+- Freno, mancano: tubo, sensore giri, parapolvere, spia delle pastiglie (1c).
+- L'ordine in croce c'e' nel codice ma nessuna vista lo usa finche' non arrivano i bulloni (1b).
 - Sospensione dietro: quasi di sicuro ponte torcente, da confermare (`AUTO.md`).
 - Carreggiate, olio, gas del clima: da confermare.
-- La coppia delle viti di prova (60 Nm) e' un numero inventato apposta, e il gioco lo dice.
 - Tempi, prezzi stimati e reputazione: numeri di gioco. Anni e chilometri dei clienti pure.
 - Versioni Android e Windows: script copiati, **mai lanciati**. Fluidita' su un dispositivo vero: mai misurata.
 
@@ -47,11 +49,14 @@ Banco dei cavi (18), scanner vero (19 e 22), stazione del clima (21), suoni (22)
 | Codice U54 o U55, o una foto da sotto dietro | occhi, telefono |
 | Diametro del disco davanti e dietro | metro |
 | Spessore dei dischi, e MIN TH stampato | calibro o micrometro, pila |
-| Viti che fissano il disco: quante, dove | occhi, a ruota smontata |
+| Pinza: quante viti, che testa (esagono o Torx), davanti o dietro l'asse | occhi, telefono, a ruota smontata |
+| Viti della pinza e del supporto: diametro del filetto (M8 o M10, M12 o M14) | calibro, a vite tolta |
+| Vite del disco: dove sta, che impronta | occhi, inserto Torx |
+| Quale pastiglia e' la piu' alta: interna o esterna | occhi |
 | Alette del disco: quante | conta |
 
 A ruota smontata: cavalletti, mai solo il cric.
 
 ## Prove
 
-12 in `tests/`, 38 in `esegui_test`, 19 in `prova_lavoro`, 32 in `prova_gioco`, 8 in `prova_tocco`: tutte passate il 27 dicembre.
+52 in `tests/` (solidi chiusi, misure, pesi, contatti da nuovo e da consumato, strade di uscita), 62 in `esegui_test`, 18 in `prova_lavoro`, 46 in `prova_gioco`, 8 in `prova_tocco`: tutte passate il 27 dicembre, anche in una copia della sola cartella.

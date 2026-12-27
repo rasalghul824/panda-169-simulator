@@ -22,6 +22,10 @@ DEST = GAME / "materiali" / "campi"
 # id: (passo mm, raggio piccolo mm, raggio grande mm)
 PEZZI = {
     "disco_freno_ant": (1.6, 1.4, 5.0),
+    # piu' fitti del solito: col passo automatico gli spigoli dei getti sembrano ondulati
+    "pinza_freno_ant": (1.1, 1.2, 4.5),
+    "supporto_pinza_ant": (1.1, 1.2, 4.5),
+    "mozzo_ant": (1.1, 1.2, 4.5),
 }
 # Lamiere sottili e grandi: il volume pieno non le vede. Il campo tiene invece il verso in cui la lamiera si piega. id: (passo mm, raggio mm)
 GUSCI = {}

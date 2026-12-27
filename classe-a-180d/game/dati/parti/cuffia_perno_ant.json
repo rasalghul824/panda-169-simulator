@@ -1,0 +1,70 @@
+{
+ "id": "cuffia_perno_ant",
+ "nome": "Cuffia del perno di guida",
+ "gruppo": "freni_anteriori",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 4,
+ "codici": {
+  "oem": [],
+  "equivalenti": []
+ },
+ "materiale": {
+  "nome": "gomma",
+  "densita_kg_m3": 1150
+ },
+ "quote": {
+  "diametro_esterno": {
+   "valore": 20.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_interno": {
+   "valore": 12.2,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "lunghezza": {
+   "valore": 12.3,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "A pastiglie nuove. Si allunga quando si consumano."
+  }
+ },
+ "varianti": {
+  "nuova": {
+   "etichetta": "Nuova",
+   "modello": "res://modelli/cuffia_perno_ant_nuova.glb"
+  },
+  "rotta": {
+   "etichetta": "Rotta",
+   "modello": "res://modelli/cuffia_perno_ant_rotta.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Cerca tagli tra le pieghe.",
+  "nuova": {
+   "esito": 0,
+   "testo": "Integra: acqua e polvere restano fuori."
+  },
+  "rotta": {
+   "esito": 2,
+   "testo": "Strappata: entra acqua, il perno arrugginisce e si pianta. Cambiarla subito."
+  }
+ },
+ "mostra": [
+  [
+   "Lunghezza",
+   "lunghezza"
+  ],
+  [
+   "Diametro",
+   "diametro_esterno"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {}
+}

@@ -1,0 +1,87 @@
+{
+ "id": "montante_ant",
+ "nome": "Montante (provvisorio)",
+ "gruppo": "freni_anteriori",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 2,
+ "nota": "PROVVISORIO e inventato nella forma: serve a reggere mozzo e pinza. Si rifa' al passo 2.",
+ "codici": {
+  "oem": [],
+  "equivalenti": []
+ },
+ "materiale": {
+  "nome": "alluminio, da confermare",
+  "densita_kg_m3": 2700
+ },
+ "quote": {
+  "diametro_sede": {
+   "valore": 95.2,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Sede del mozzo: 95 di catalogo piu' il gioco."
+  },
+  "faccia_mozzo": {
+   "valore": 6.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "dietro_mozzo": {
+   "valore": -14.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "faccia_supporto": {
+   "valore": -21.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "spessore_orecchie": {
+   "valore": 16.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_morsetto": {
+   "valore": 52.0,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Dove entra l'ammortizzatore."
+  }
+ },
+ "varianti": {
+  "nuovo": {
+   "etichetta": "Nuovo",
+   "modello": "res://modelli/montante_ant_nuovo.glb"
+  },
+  "usato": {
+   "etichetta": "Usato",
+   "modello": "res://modelli/montante_ant_usato.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Guarda la sede del mozzo e i fori.",
+  "nuovo": {
+   "esito": 0,
+   "testo": "Provvisorio: la forma vera arriva con la sospensione."
+  },
+  "usato": {
+   "esito": 0,
+   "testo": "Sporco e ossidato, senza crepe."
+  }
+ },
+ "mostra": [
+  [
+   "Sede del mozzo",
+   "diametro_sede"
+  ],
+  [
+   "Morsetto",
+   "diametro_morsetto"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {}
+}

@@ -29,6 +29,21 @@
 | eurol | Carica del clima, A 180 a benzina | Solo estratto | https://www.eurol.com/de/shop/produktberatung/pkw/mercedes-benz-eu/a-klasse-w177-v177-2018/a-180-2020-2022 |
 | kroon | Carica del clima, A 180 e A 250 a benzina | Solo estratto | https://www.kroon-oil.com/de/produktberatung/pkw/mercedes-benz-eu/a-klasse-w177-v177/a-180-177-084-184/82532/ |
 | sprinter_rv | PDF di presentazione dell'OM 654 longitudinale. Provenienza non chiara: usarlo solo per capire, non copiarne niente | Solo estratto | https://www.sprinter-rv.com/wp-content/uploads/2010/09/Introduction-of-the-Mercedes-OM654-Engine.pdf |
+| autodoc_pastiglie | Pastiglie davanti per la 177.010: misure, WVA, set con quattro viti | Aperta | https://www.autodoc.co.uk/car-parts/brake-pad-set-10130/mercedes-benz/a-class/a-class-w177/142476-a-180-d-177-010 |
+| autodoc_pinze | Pinze per la 177.010: pistoncino, disco, marca dell'impianto | Aperta, prima pagina di risultati | https://www.autodoc.de/autoteile/bremssattel-10907/mercedes-benz/a-klasse/a-class-w177/142476-a-180-d-177-010 |
+| autodoc_mozzi | Mozzi con cuscinetto per la 177.010 | Aperta | https://www.autodoc.de/autoteile/radlager-10679/mercedes-benz/a-klasse/a-class-w177/142476-a-180-d-177-010 |
+| mozzo_autoteileprofi | Centraggio del mozzo, 67 mm (W177) | Solo estratto | https://www.autoteileprofi.de/ersatzteile-online/radlager/mercedes-benz-a-klasse/a-class-stufenheck-w177 |
+| ws_dischi | Peso del disco, un foro di fissaggio | Solo estratto (la pagina non si apre) | https://www.ws-autoteile.com/de/t142476-c113/mercedes-benz-a-klasse-w177-a-180-d-177-010-bremsscheiben |
+| rexbo_dischi | Fori dei bulloni nel disco, 15,3 mm | Solo estratto | https://www.rexbo.de/autoteile/bremsen/bremsscheibe/mercedes-benz-a-class-w177 |
+| pkwteile_pinze | Pinza davanti all'asse ("vor der Achse") | Solo estratto | https://www.pkwteile.de/ersatzteil/bremssattel/mercedes-benz/a-class-w177 |
+| ebay_mozzo | Codice della casa del mozzo, scritto in due modi: A2473340000 e A247330000 | Solo estratto | https://www.ebay.com/itm/405129202175 |
+| aclassclub | Forum W177. Coppie del freno: vite disco 10; supporto M12 120 oppure M14 80 + 45 gradi; perni M8 30 oppure M10 65 | Solo estratto (la pagina non si apre) | https://www.aclassclub.co.uk/threads/w177-brake-disc-caliper-and-pads-queries.26214/ |
+| aclassclub_w176 | Forum, W176 (il modello PRIMA): vite disco T30, 10 Nm | Solo estratto | https://www.aclassclub.co.uk/threads/brake-caliper-torque-settings.12351/ |
+| autodoc_bulloni | Bulloni ruota: M14x1,5, chiave 17, sede sferica, 27 mm sotto testa. Pagine di altre W177 (A 220 d, A 200 4MATIC). Per il passo 1b | Solo estratto | https://www.autodoc.co.uk/car-parts/wheel-bolt-and-wheel-nuts-10313/mercedes-benz/a-class/a-class-w177/134049-a-220-d-177-014 |
+| goparts_ruota | Bulloni ruota 130 Nm, in due tempi, a stella. Non ufficiale. Per il passo 1b | Solo estratto | https://www.go-parts.com/garage/wheel-cap-mercedes-benz-cla-class-mercedes-benz-glb-class-mercedes-benz-a-class-2019-2026 |
+| onyx_cerchi | 16 pollici: 6.5J ET44, 205/60 R16. Per il passo 1b | Solo estratto | https://onyxforgedwheels.com/en/forged-wheels-mercedes-classe-a-w177 |
+| euspares_tubi | Tubo freno TRW PHD2258, 575 mm, codice A2474200048: non dice se davanti. Per il passo 1c | Solo estratto | https://www.euspares.co.uk/parts-catalog/pipes-and-hoses/mercedes-benz/a-class/a-class-w177 |
+| motordoctor_tubi | Tubo freno davanti, 550 mm, M10x1 (berlina). Per il passo 1c | Solo estratto | https://www.motor-doctor.co.uk/brake-hose/mercedes-benz/a-class/a-class-saloon-w177 |
 
-Le pagine Autodoc si aprono con WebFetch e danno anche i pezzi di altri gruppi: stesso indirizzo, cambia il nome del pezzo.
+Le pagine Autodoc si aprono con WebFetch e danno anche i pezzi di altri gruppi: cambia nome E numero del pezzo (pinze 10907, mozzi 10679, pastiglie 10130, dischi 10132): col numero sbagliato si apre un altro pezzo.
 Non provato: catalogo ricambi ufficiale (serve il numero di telaio), manuale d'uso in linea della casa.

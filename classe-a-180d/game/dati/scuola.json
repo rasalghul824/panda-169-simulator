@@ -1,40 +1,135 @@
 {
  "nota": "Lezioni di Impara: come si fa ogni passo, e quali passi fanno un lavoro. Regole in docs/IMPARA.md.",
  "gruppi": [
-  "Prova"
+  "Freni"
  ],
  "corsi": [
   {
-   "id": "disco_prova",
-   "titolo": "Prova: togli e rimetti il disco",
-   "gruppo": "Prova",
+   "id": "pastiglie_ant",
+   "titolo": "Cambiare le pastiglie davanti",
+   "gruppo": "Freni",
    "livello": 1,
-   "tempo": "10 min",
-   "vista": "prova",
+   "tempo": "1 ora per ruota",
+   "vista": "freno_anteriore",
    "passi": [
-    "viti_tolte",
-    "disco_tolto"
+    "viti_pinza_tolte",
+    "pinza_tolta",
+    "pistoncino_dentro",
+    "pastiglie_tolte"
    ],
    "quando": [
-    "Per provare attrezzi e coppie, prima di avere l'auto"
+    "Fischio frenando piano",
+    "Attrito quasi finito",
+    "Spia di usura, se l'auto ha il sensore"
    ],
    "serve": [
-    "Niente: è una prova"
+    "Pastiglie per le DUE ruote davanti",
+    "Viti nuove per la pinza",
+    "Pulitore freni, spazzola, grasso per freni"
    ],
    "sicurezza": [
-    "Il disco pesa parecchio: scarpe chiuse e due mani.",
-    "Su un'auto vera questo lavoro si fa coi cavalletti, mai col solo cric."
+    "Cavalletti sotto l'auto e ruote dietro ferme: il cric alza, non regge.",
+    "I freni sono sicurezza: le coppie qui sono da confermare sul manuale ufficiale prima di toccare un'auto vera."
    ],
    "extra": [
     [
+     "pastiglie_tolte=1",
+     "misura_pastiglie"
+    ],
+    [
      "fine",
+     "rodaggio"
+    ]
+   ],
+   "pezzi": [
+    "pastiglia_int_ant",
+    "pastiglia_est_ant"
+   ],
+   "nota": "La ruota è già tolta: arriva col passo dopo."
+  },
+  {
+   "id": "dischi_ant",
+   "titolo": "Cambiare i dischi davanti",
+   "gruppo": "Freni",
+   "livello": 2,
+   "tempo": "1 ora e mezza per ruota",
+   "vista": "freno_anteriore",
+   "passi": [
+    "viti_pinza_tolte",
+    "pinza_tolta",
+    "pistoncino_dentro",
+    "pastiglie_tolte",
+    "viti_supporto_tolte",
+    "supporto_tolto",
+    "vite_disco_tolta",
+    "disco_tolto"
+   ],
+   "quando": [
+    "Disco sotto lo spessore minimo",
+    "Solchi profondi o crepe",
+    "Pedale che vibra frenando"
+   ],
+   "serve": [
+    "Due dischi e pastiglie NUOVE",
+    "Pulitore freni, spazzola, sbloccante",
+    "Due mani: il disco pesa otto chili"
+   ],
+   "sicurezza": [
+    "Cavalletti sotto l'auto e ruote dietro ferme: il cric alza, non regge.",
+    "I freni sono sicurezza: le coppie qui sono da confermare sul manuale ufficiale prima di toccare un'auto vera."
+   ],
+   "extra": [
+    [
+     "disco_tolto=1",
      "misura"
+    ],
+    [
+     "fine",
+     "rodaggio"
     ]
    ],
    "pezzi": [
     "disco_freno_ant"
    ],
-   "nota": "Supporto e viti sono inventati. La lezione vera arriva col passo 1."
+   "nota": "Pastiglie vecchie su dischi nuovi no: appoggiano solo sui bordi."
+  },
+  {
+   "id": "perni_ant",
+   "titolo": "Pinza che non scorre: i perni",
+   "gruppo": "Freni",
+   "livello": 1,
+   "tempo": "45 min per ruota",
+   "vista": "freno_anteriore",
+   "passi": [
+    "viti_pinza_tolte",
+    "pinza_tolta",
+    "pistoncino_dentro",
+    "pastiglie_tolte",
+    "perni_tolti"
+   ],
+   "quando": [
+    "Una pastiglia molto più consumata dell'altra",
+    "Una ruota più calda"
+   ],
+   "serve": [
+    "Perni e cuffie",
+    "Grasso per freni, non grasso comune: gonfia la gomma"
+   ],
+   "sicurezza": [
+    "Cavalletti sotto l'auto e ruote dietro ferme: il cric alza, non regge.",
+    "I freni sono sicurezza: le coppie qui sono da confermare sul manuale ufficiale prima di toccare un'auto vera."
+   ],
+   "extra": [
+    [
+     "perni_tolti=1",
+     "pulisci_sedi"
+    ]
+   ],
+   "pezzi": [
+    "perno_guida_ant",
+    "cuffia_perno_ant"
+   ],
+   "nota": ""
   }
  ],
  "extra": {
@@ -46,42 +141,179 @@
     "Confronta il più piccolo col MIN TH stampato sul disco"
    ],
    "perche": "Il bordo non si consuma: chi misura lì trova sempre un disco nuovo."
+  },
+  "misura_pastiglie": {
+   "titolo": "Confronta le due pastiglie",
+   "fai": [
+    "Calibro sull'attrito, senza la piastra",
+    "Interna e esterna della stessa ruota",
+    "Poi l'altra ruota"
+   ],
+   "perche": "Se una è molto più sottile, la pinza non scorre: pastiglie nuove non bastano."
+  },
+  "rodaggio": {
+   "titolo": "Prima di partire",
+   "fai": [
+    "Pedale premuto finché è duro",
+    "Livello del liquido tra MIN e MAX",
+    "Una decina di frenate dolci, senza fermarti di colpo"
+   ],
+   "perche": "Pastiglie e disco devono prendere la stessa forma. Le frenate dure subito li cuociono."
+  },
+  "pulisci_sedi": {
+   "titolo": "Pulisci le sedi dei perni",
+   "fai": [
+    "Straccio e pulitore freni dentro i fori",
+    "Prova il perno a secco: deve scorrere",
+    "Un velo di grasso per freni"
+   ],
+   "perche": "Il perno nuovo in una sede sporca si pianta come quello vecchio."
   }
  },
  "passi": {
-  "prova": {
-   "viti_tolte=1": {
+  "freno_anteriore": {
+   "viti_pinza_tolte=1": {
     "fai": [
-     "Bussola da 18 sul cricchetto o sullo snodato",
-     "Sblocca le viti una opposta all'altra",
-     "Tieni il disco quando togli l'ultima"
+     "Chiave sull'esagono del perno, per tenerlo fermo",
+     "Svita la vite dietro, prima una poi l'altra"
     ],
-    "perche": "In croce il disco non resta storto, appeso a una vite sola."
+    "perche": "Se il perno gira con la vite, la cuffia si attorciglia e si strappa."
+   },
+   "pinza_tolta=1": {
+    "fai": [
+     "Muovi la pinza avanti e indietro per scostare le pastiglie",
+     "Sfilala in avanti",
+     "Appendila al gancio"
+    ],
+    "perche": "Il tubo di gomma porta il liquido, non il peso.",
+    "attento": "Non premere più il pedale: il pistoncino può uscire."
+   },
+   "pistoncino_dentro=1": {
+    "fai": [
+     "Guarda la vaschetta: se è al MAX togli un po' di liquido",
+     "Arretratore appoggiato alle dita e al pistoncino",
+     "Gira piano, fino in fondo"
+    ],
+    "perche": "Le pastiglie nuove sono più spesse: serve posto.",
+    "attento": "Se è duro o perde, la pinza va revisionata."
+   },
+   "pastiglie_tolte=1": {
+    "fai": [
+     "Spingi l'interna verso l'auto e sfilala",
+     "Tira l'esterna verso di te",
+     "Segna quale stava dove"
+    ],
+    "perche": "Come si sono consumate racconta come lavora la pinza."
+   },
+   "perni_tolti=1": {
+    "fai": [
+     "Gira e tira ogni perno con le dita",
+     "Guarda ruggine e grasso secco"
+    ],
+    "perche": "Devono scorrere col dito: la pinza si centra grazie a loro."
+   },
+   "viti_supporto_tolte=1": {
+    "fai": [
+     "Spazzola il filetto che sporge",
+     "Leva lunga, due viti dal lato interno",
+     "Tieni il supporto prima di togliere l'ultima"
+    ],
+    "perche": "Sono le viti che reggono tutta la frenata: sono strette forte."
+   },
+   "supporto_tolto=1": {
+    "fai": [
+     "Sfilalo in avanti",
+     "Togli le mollette e guarda sotto"
+    ],
+    "perche": "La ruggine sotto le mollette stringe le pastiglie e le blocca."
+   },
+   "vite_disco_tolta=1": {
+    "fai": [
+     "Pulisci l'impronta",
+     "Inserto Torx ben a fondo",
+     "Un colpo secco, poi svita"
+    ],
+    "perche": "Un'impronta sporca si arrotonda subito, e poi serve il trapano."
    },
    "disco_tolto=1": {
     "fai": [
-     "Sfila il disco dritto, con due mani",
-     "Se non viene, mazzuolo di gomma sulla campana, girando"
+     "Due mani, tira dritto",
+     "Se non viene: sbloccante attorno al centraggio e mazzuolo di gomma sulla campana, girando"
     ],
-    "perche": "La ruggine lo incolla al centraggio.",
-    "attento": "Mai il martello sulla pista."
+    "perche": "La ruggine lo incolla al mozzo.",
+    "attento": "Mai il martello sulla pista, se il disco si riusa."
    },
    "disco_tolto=0": {
     "fai": [
-     "Spazzola la faccia d'appoggio",
-     "Infila il disco sul centraggio",
-     "Allinea i fori"
+     "Spazzola la faccia del mozzo fino al metallo",
+     "Disco nuovo sgrassato col pulitore freni",
+     "Allinea il foro della vite"
     ],
-    "perche": "Un granello sotto il disco basta a farlo girare storto."
+    "perche": "Un granello lì sotto e il disco gira storto: il pedale vibra."
    },
-   "viti_tolte=0": {
+   "vite_disco_tolta=0": {
     "fai": [
-     "Imbocca le viti con le dita",
-     "Accostale col cricchetto",
-     "Dinamometrica, in croce"
+     "Imboccala con le dita",
+     "Dinamometrica, coppia piccola"
     ],
-    "perche": "Prima si appoggia tutto in piano, poi si stringe.",
-    "attento": "La coppia è un numero di prova: non è quella dell'auto."
+    "perche": "Tiene fermo il disco solo finché monti la ruota."
+   },
+   "supporto_tolto=0": {
+    "fai": [
+     "Sedi spazzolate, mollette a posto",
+     "Infilalo attorno al disco"
+    ],
+    "perche": "Le pastiglie devono scorrere libere."
+   },
+   "viti_supporto_tolte=0": {
+    "fai": [
+     "Filetti puliti",
+     "Tutte e due a mano",
+     "Poi dinamometrica"
+    ],
+    "perche": "Se si allentano si perde il freno.",
+    "attento": "La coppia viene da un forum: controllala sul manuale ufficiale."
+   },
+   "perni_tolti=0": {
+    "fai": [
+     "Velo di grasso per freni sul gambo",
+     "Infila il perno e metti la cuffia nella gola"
+    ],
+    "perche": "La cuffia tiene fuori l'acqua: se resta storta, tra un anno il perno è piantato."
+   },
+   "pastiglie_tolte=0": {
+    "fai": [
+     "Attrito verso il disco: sembra ovvio, succede",
+     "Ali dentro le mollette",
+     "Provale col dito: scorrono"
+    ],
+    "perche": "Una pastiglia che forza resta appoggiata e scalda."
+   },
+   "pinza_tolta=0": {
+    "fai": [
+     "Togli la pinza dal gancio",
+     "Controlla che il tubo non sia girato",
+     "Infilala sulle pastiglie"
+    ],
+    "perche": "Se non entra, il pistoncino non è tutto indietro."
+   },
+   "viti_pinza_tolte=0": {
+    "fai": [
+     "Viti nuove, imboccate a mano",
+     "Tieni fermo il perno",
+     "Dinamometrica"
+    ],
+    "perche": "Con le pastiglie arrivano viti nuove: quelle vecchie si buttano.",
+    "attento": "La coppia viene da un forum: controllala sul manuale ufficiale."
+   },
+   "pistoncino_dentro=0": {
+    "fai": [
+     "Premi il pedale piano, più volte",
+     "Fermati quando è duro",
+     "Ricontrolla il livello"
+    ],
+    "perche": "Finché il pistoncino non tocca la pastiglia, il freno non c'è.",
+    "attento": "Farlo PRIMA di muovere l'auto."
    }
   }
  }

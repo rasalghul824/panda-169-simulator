@@ -1,0 +1,144 @@
+{
+ "id": "pastiglia_est_ant",
+ "nome": "Pastiglia esterna anteriore",
+ "gruppo": "freni_anteriori",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 2,
+ "nota": "Impianto di serie, disco da 305. Il freno sportivo ha pastiglie da 163 mm. I cataloghi danno due altezze per la coppia, 72 e 63: quale delle due sia interna e' da confermare. Le ali e il contorno sono stimati.",
+ "codici": {
+  "oem": [
+   "A 000 420 72 00"
+  ],
+  "equivalenti": [
+   "Brembo P 50 146",
+   "Ferodo FDB5180",
+   "Jurid 573883J"
+  ]
+ },
+ "materiale": {
+  "nome": "acciaio e materiale d'attrito",
+  "densita_kg_m3": {
+   "piastra": 7850,
+   "attrito": 2700,
+   "lamierino": 7850
+  }
+ },
+ "wva": "22988 / 22989",
+ "massa_catalogo_kg": 2.1,
+ "massa_catalogo_nota": "Il set di 4, Ferodo, con quattro viti.",
+ "massa_catalogo_fonte": [
+  "autodoc_pastiglie"
+ ],
+ "codice_nota": "Il codice della casa e' nell'elenco generale della pagina, non accanto al pezzo: da confermare.",
+ "quote": {
+  "larghezza": {
+   "valore": 134.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_pastiglie",
+   "nota": "Brembo 134; Ridex e Bosch 134,1; Ferodo 133,8."
+  },
+  "altezza": {
+   "valore": 63.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_pastiglie",
+   "nota": "La piu' bassa delle due. Ridex e Bosch 62,7."
+  },
+  "spessore_totale": {
+   "valore": 19.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_pastiglie",
+   "nota": "Brembo, Ridex e Bosch 19; Ferodo 18,8."
+  },
+  "spessore_lamierino": {
+   "valore": 0.6,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Lamierino antifischio incollato dietro."
+  },
+  "spessore_piastra": {
+   "valore": 5.9,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "spessore_attrito": {
+   "valore": 12.5,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Il totale meno piastra e lamierino."
+  },
+  "attrito_minimo": {
+   "valore": 3.0,
+   "unita": "mm",
+   "stato": "da_confermare",
+   "nota": "Nessuna fonte per quest'auto. Numero di gioco."
+  },
+  "raggio_esterno": {
+   "valore": 151.5,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Bordo alto dall'asse ruota: 1 mm dentro il bordo del disco."
+  },
+  "raggio_montaggio": {
+   "valore": 122.0,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Asse del pistoncino: origine del modello."
+  }
+ },
+ "varianti": {
+  "nuova": {
+   "etichetta": "Nuova",
+   "spessore": 12.5,
+   "modello": "res://modelli/pastiglia_est_ant_nuova.glb"
+  },
+  "usurata": {
+   "etichetta": "Usurata",
+   "spessore": 2.5,
+   "modello": "res://modelli/pastiglia_est_ant_usurata.glb"
+  }
+ },
+ "controllo": {
+  "strumento": "calibro",
+  "cosa": "Attrito",
+  "quota_nuovo": "spessore_attrito",
+  "quota_minimo": "attrito_minimo",
+  "invito": "Misura solo il materiale d'attrito, senza la piastra d'acciaio.",
+  "testi": [
+   "Pastiglia utilizzabile",
+   "Quasi finita: pianificare la sostituzione",
+   "Sotto il minimo: sostituire tutte e 4 le pastiglie dell'asse"
+  ]
+ },
+ "mostra": [
+  [
+   "Larghezza",
+   "larghezza"
+  ],
+  [
+   "Altezza",
+   "altezza"
+  ],
+  [
+   "Spessore totale",
+   "spessore_totale"
+  ],
+  [
+   "Attrito nuovo",
+   "spessore_attrito"
+  ],
+  [
+   "Attrito minimo",
+   "attrito_minimo"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {
+  "autodoc_pastiglie": "https://www.autodoc.co.uk/car-parts/brake-pad-set-10130/mercedes-benz/a-class/a-class-w177/142476-a-180-d-177-010"
+ }
+}

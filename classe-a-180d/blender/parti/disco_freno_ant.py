@@ -1,4 +1,4 @@
-"""Disco freno anteriore autoventilato 305x28, classe A 180 d (177.010). Pezzo di prova del passo 0.
+"""Disco freno anteriore autoventilato 305x28, classe A 180 d (177.010).
 
 Z = asse di rotazione, +Z = lato ruota, z=0 = faccia frenante interna.
 """
@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from comune import (arco, carica, chiudi, esporta, estruso, fresa, materiale, normale_tornitura, rifinisci,  # noqa: E402
+from comune import (arco, carica, chiudi, esporta, estruso, fresa, materiale, normale_tornitura, posa, rifinisci,  # noqa: E402
                     scena_vuota, sottrai, tornito, unisci)
 
 ID = "disco_freno_ant"
@@ -26,10 +26,10 @@ def profilo(q, spessore):
     return [
         (rc, zf + 0.5), (rc, h - 1.0), (rc + 1.0, h),
         *arco(ro - 3, h - 3, 3, 90, 0),
-        (ro, t + 2), *arco(ro + 3, t + 1, 3, 180, 250)[1:], (pi - 5, t - 1.5), (pi - 1, t - 1),
+        (ro, t + 2), *arco(ro + 2, t + 2, 2, 180, 270)[1:],
         *sopra, (re - 0.8, t), (re, t - 0.8), (re, 0.8), (re - 0.8, 0),
         *sotto, (pi - 1, 0), (pi - 2, 1.0), (pi - 2, zs), (ri + 1.5, zs), (ri, zs + 1.5),
-        *arco(ri - 3, zf - 3, 3, 0, 90), (rc + 0.5, zf),
+        *arco(ri - 1.2, zf - 1.2, 1.2, 0, 90, 3), (rc + 0.5, zf),
     ]
 
 
@@ -78,6 +78,10 @@ def crea(variante="nuovo"):
         f = fresa(d, zf, h, sm)
         f.location = (ip * 0.001 * math.cos(math.radians(ang)), ip * 0.001 * math.sin(math.radians(ang)), 0)
         sottrai(ogg, f)
+    v, sv = q["diametro_fori_fissaggio"] / 2, q["diametro_svasatura"] / 2
+    for i in range(nf):  # svasatura della testa
+        a = math.radians(q["angolo_fori_fissaggio"] + 360 / nf * i)
+        sottrai(ogg, posa(tornito("svasatura", [(0, h - (sv - v) - 0.9), (v + 0.01, h - (sv - v) - 0.9), (sv, h - 0.9), (sv, h + 2), (0, h + 2)], 48), (ip * math.cos(a), ip * math.sin(a), 0)))
     chiudi(ogg)
     rifinisci(ogg)
     return ogg

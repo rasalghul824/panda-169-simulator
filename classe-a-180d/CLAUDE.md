@@ -41,7 +41,7 @@ La convergenza non interessa: non farla e non proporla.
 
 ## Una vista nuova
 
-Una classe in `game/script/` che eredita da `Montaggio` (o da `GruppoAuto` per tutta l'auto) e si registra in `Catalogo.VISTE` e `Catalogo.classe`. Esempio piccolo: `prova.gd`.
+Una classe in `game/script/` che eredita da `Montaggio` (o da `GruppoAuto` per tutta l'auto) e si registra in `Catalogo.VISTE` e `Catalogo.classe`. Esempio: `freno_anteriore.gd`, coi posti in `dati/freno_ant.json`.
 
 - `const PASSI`: `[pulsante, proprieta', valore, spiegazione]`. Ogni proprieta' va da 0 a 1 e alla fine del giro torna a 0.
 - `const SGUARDI`: dove guarda la camera, `{proprieta': [punto, distanza, giro]}`.
@@ -55,9 +55,10 @@ Una classe in `game/script/` che eredita da `Montaggio` (o da `GruppoAuto` per t
 - Si modella il lato destro; il sinistro lo specchia il gioco. Ricambio sinistro diverso: `modello_sx` e `codici_sinistro`.
 - Nomi in italiano. Viti e dadi con `blender/minuteria.py`. Lavorazioni con `sottrai`, poi `chiudi`, poi `rifinisci`; mai utensili con facce sullo stesso piano.
 - Un guasto: `game/dati/diagnosi.json` (`sospetti`, `prove` con `sano`, `guasti` con `esiti`). Diventa da solo un lavoro per i clienti.
+- Un getto con la sede prima e i tagli dopo: lasciare sempre un po' di sovrametallo, o la booleana lascia buchi. `freno_ant.py` (posti e sagome) lo leggono anche le prove: una quota si cambia in un posto solo.
 
 ## Comandi
 
 - Tutto: `GODOT=/percorso/godot strumenti/test.sh` (coi nomi rigenera solo quei pezzi). Serve Godot 4.6.3, Python 3.13 e `requirements.txt`.
 - Prove del gioco: `godot --headless --path game -s res://test/<nome>.gd` con `esegui_test`, `prova_lavoro`, `prova_gioco`, `prova_tocco`. `prova_gioco` rifa' `smontaggi.json` e `scuola_viti.json`: metterli nel commit.
-- Foto: `strumenti/foto.sh nome --vista=prova --variante=usurati`. Piu' foto in un lancio con `--scatta=/percorso.png`; `--fotogrammi=6` fa prima. Senza scheda grafica serve un Vulkan software (`mesa-vulkan-drivers`, o `VK_ICD_FILENAMES` verso un lavapipe). Pagine: `test/foto_gioco.gd`.
+- Foto: `strumenti/foto.sh nome --vista=freno_anteriore --variante=usurati`. Piu' foto in un lancio con `--scatta=/percorso.png`; `--fotogrammi=6` fa prima. Senza scheda grafica serve un Vulkan software (`mesa-vulkan-drivers`, o `VK_ICD_FILENAMES` verso un lavapipe). Pagine: `test/foto_gioco.gd`.

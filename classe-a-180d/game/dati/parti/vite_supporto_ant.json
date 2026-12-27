@@ -1,0 +1,98 @@
+{
+ "id": "vite_supporto_ant",
+ "nome": "Vite del supporto pinza",
+ "gruppo": "freni_anteriori",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 4,
+ "codici": {
+  "oem": [],
+  "equivalenti": []
+ },
+ "materiale": {
+  "nome": "acciaio zincato",
+  "densita_kg_m3": 7850
+ },
+ "quote": {
+  "diametro_filetto": {
+   "valore": 12.0,
+   "unita": "mm",
+   "stato": "da_confermare",
+   "nota": "Un forum per la W177: M12 oppure M14."
+  },
+  "passo_filetto": {
+   "valore": 1.5,
+   "unita": "mm",
+   "stato": "da_confermare"
+  },
+  "lunghezza": {
+   "valore": 33.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "chiave": {
+   "valore": 18.0,
+   "unita": "mm",
+   "stato": "da_confermare",
+   "nota": "Usuale per M12. Potrebbe essere Torx esterno."
+  },
+  "altezza_testa": {
+   "valore": 9.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_flangia": {
+   "valore": 24.0,
+   "unita": "mm",
+   "stato": "stimato"
+  }
+ },
+ "varianti": {
+  "nuova": {
+   "etichetta": "Nuova",
+   "modello": "res://modelli/vite_supporto_ant_nuova.glb"
+  },
+  "usata": {
+   "etichetta": "Usata",
+   "modello": "res://modelli/vite_supporto_ant_usata.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Guarda filetto e testa.",
+  "nuova": {
+   "esito": 0,
+   "testo": "Buona. Filetto pulito."
+  },
+  "usata": {
+   "esito": 0,
+   "testo": "Ruggine sul filetto: pulirlo, o la coppia letta e' sbagliata."
+  }
+ },
+ "mostra": [
+  [
+   "Filetto",
+   "diametro_filetto"
+  ],
+  [
+   "Lunghezza",
+   "lunghezza"
+  ],
+  [
+   "Chiave",
+   "chiave"
+  ]
+ ],
+ "serraggi": {
+  "montante": {
+   "valore": 120,
+   "unita": "Nm",
+   "stato": "da_confermare",
+   "nota": "Forum aclassclub per la W177: M12 120 Nm, oppure M14 80 Nm piu' 45 gradi. Letto solo nell'estratto. Controllare sul manuale ufficiale."
+  }
+ },
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {}
+}

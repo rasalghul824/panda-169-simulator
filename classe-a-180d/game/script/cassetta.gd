@@ -20,7 +20,7 @@ const DENTRO := [
 	["chiave_8", "chiave_1", "chiave_2", "chiave_3", "chiave_raccordi"],
 	["cacciavite_", "pinza_", "brugola_4", "brugola_5", "brugola_6", "brugola_7", "brugola_8", "leva_plastica", "pinzetta_fusibili", "cacciaspine", "raschietto", "dime", "centradisco", "estrattore_viti"],
 ]
-const APPESI := ["dinamo_340", "snodato_12", "leva", "dinamo_200", "dinamo_100", "dinamo_50", "dinamo_25", "compressore_molle", "compressore_valvole", "mazzuolo", "martello", "estrattore", "estrattore_testine", "chiave_ghiera", "crimpatrice", "avvitatore", "oscilloscopio", "scanner", "pistola_calda"]
+const APPESI := ["dinamo_340", "snodato_12", "leva", "dinamo_200", "dinamo_100", "dinamo_50", "dinamo_25", "compressore_molle", "compressore_valvole", "mazzuolo", "martello", "estrattore", "estrattore_testine", "arretratore", "chiave_ghiera", "crimpatrice", "avvitatore", "oscilloscopio", "scanner", "pistola_calda"]
 const SOPRA := [["sbloccante", "spurgo", "imbuto", "fascia_segmenti"], ["pasta", "ventosa", "giunti", "pinza_amperometrica"], ["tester"]]
 const TERRA := {"cric": Vector3(-1.05, 0, 0.35), "cavalletti": Vector3(0.85, 0, 0.45), "gru": Vector3(1.65, 0, -0.55), "cric_cambio": Vector3(-1.25, 0, -0.45), "vaschetta": Vector3(-0.62, 0, 0.62)}
 const SGUARDI := {

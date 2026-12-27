@@ -334,6 +334,13 @@ def estrattore_testine():
             filetto((66, 0, 16), (66, 0, 96), 7, 2), dado((66, 0, 94), (66, 0, 108), 17), girato([(7, 0), (12, 0), (13, 1), (13, 4), (12, 5), (7, 5)], "acciaio", 32, (66, 0, 72))]
 
 
+def arretratore():
+    """Due piastre: una si appoggia alle dita della pinza, l'altra la spinge la vite con la manovella."""
+    return [piastra([(0, 6), (6, 6), (6, 74), (0, 74)], -32, 32, "acciaio", 1.2), piastra([(52, 6), (58, 6), (58, 74), (52, 74)], -32, 32, "acciaio", 1.2),
+            *[cil((3, y, 40), (52, y, 40), 5, "acciaio") for y in (-22, 22)], filetto((6, 0, 40), (150, 0, 40), 8, 3), dado((58, 0, 40), (74, 0, 40), 24),
+            lungo((146, 0, 40), (164, 0, 40), [(0, 0), (12, 0), (12, 18), (0, 18)], "nero"), cil((155, -48, 40), (155, 48, 40), 4.5, "acciaio"), *[cil((155, s * 46, 40), (155, s * 54, 40), 7.5, "nero") for s in (-1, 1)]]
+
+
 def compressore_molle():
     """Due tiranti filettati, ognuno con una ganascia fissa e una mobile a doppio gancio, spine di sicurezza e testa esagonale."""
     out = []

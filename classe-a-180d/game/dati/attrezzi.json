@@ -130,6 +130,7 @@
   "gru": {"nome": "Gru per motori", "famiglia": "speciali", "testo": "Il motore col cambio pesa oltre un quintale. Catene corte, carico basso, mai piedi sotto.", "quote": {}},
   "cric_cambio": {"nome": "Cric da cambi", "famiglia": "speciali", "testo": "Piatto largo con cinghia: regge cambio, serbatoio e assale mentre togli le viti.", "quote": {}},
   "estrattore_testine": {"nome": "Estrattore per testine", "famiglia": "speciali", "testo": "Spinge fuori il cono senza battere sul filetto.", "quote": {}},
+  "arretratore": {"nome": "Arretratore per pistoncini", "famiglia": "speciali", "testo": "Spinge dritto il pistoncino nella pinza. Una pinza da idraulico lo storce e taglia la cuffia.", "quote": {}},
   "compressore_molle": {"nome": "Compressore per molle", "famiglia": "speciali", "testo": "PERICOLO: la molla ammortizzatore spinge centinaia di chili. Due ganasce opposte, un poco per volta, mai davanti.", "quote": {}},
   "compressore_valvole": {"nome": "Compressore per valvole", "famiglia": "speciali", "testo": "Schiaccia la molla per togliere i due semiconi.", "quote": {}},
   "estrattore": {"nome": "Estrattore a tre bracci", "famiglia": "speciali", "testo": "Tira mozzi e pulegge dritti, senza martello.", "quote": {}},

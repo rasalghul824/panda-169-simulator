@@ -276,11 +276,21 @@ def _volume(ogg):
 
 
 def sottrai(ogg, utensile, operazione="DIFFERENCE"):
-    """Booleana. Il risolutore EXACT ogni tanto restituisce un solido sbagliato: se il volume non torna si rifa' con MANIFOLD."""
-    prima, (v0, _), (vu, _) = ogg.data.copy(), _volume(ogg), _volume(utensile)
+    """Booleana. Il risolutore EXACT ogni tanto restituisce un solido sbagliato: se il volume non torna, o due solidi chiusi ne danno uno aperto, si rifa' con MANIFOLD."""
+    prima, (v0, c0), (vu, cu) = ogg.data.copy(), _volume(ogg), _volume(utensile)
     minimo, massimo = {"DIFFERENCE": (v0 - vu, v0), "UNION": (max(v0, vu), v0 + vu), "INTERSECT": (0, min(v0, vu))}[operazione]
     margine = 1e-3 * max(v0, vu) + 1e-10
     for solutore in ("EXACT", "MANIFOLD"):
+        if solutore == "MANIFOLD" and utensile.data.materials and ogg.data.materials:  # non sa trasferire i materiali: si accodano prima
+            n = len(ogg.data.materials)
+            for m in utensile.data.materials:
+                ogg.data.materials.append(m)
+            indici = [p.material_index + n for p in utensile.data.polygons]
+            for m in list(ogg.data.materials)[:n]:
+                utensile.data.materials.append(m)
+            while len(utensile.data.materials) < len(ogg.data.materials):
+                utensile.data.materials.append(None)
+            utensile.data.polygons.foreach_set("material_index", indici)
         mod = ogg.modifiers.new("foro", "BOOLEAN")
         mod.operation, mod.solver, mod.object = operazione, solutore, utensile
         if solutore == "EXACT" and utensile.data.materials and ogg.data.materials:
@@ -288,8 +298,8 @@ def sottrai(ogg, utensile, operazione="DIFFERENCE"):
         bpy.context.view_layer.objects.active = ogg
         bpy.ops.object.modifier_apply(modifier=mod.name)
         ogg.modifiers.clear()  # se il risolutore rifiuta gli ingressi il modificatore resta appeso
-        v, _ = _volume(ogg)
-        if minimo - margine <= v <= massimo + margine:
+        v, chiuso = _volume(ogg)
+        if minimo - margine <= v <= massimo + margine and (chiuso or not (c0 and cu)):
             break
         if solutore == "EXACT":
             esatto, ogg.data = ogg.data, prima.copy()

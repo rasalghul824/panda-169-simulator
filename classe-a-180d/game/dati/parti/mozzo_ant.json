@@ -1,0 +1,208 @@
+{
+ "id": "mozzo_ant",
+ "nome": "Mozzo con cuscinetto",
+ "gruppo": "freni_anteriori",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 2,
+ "nota": "Mozzo e cuscinetto sono un pezzo solo, avvitato al montante: si cambia intero. Dentro non si vedono le sfere: lo spaccato arriva con la ruota.",
+ "codici": {
+  "oem": [
+   "A 247 334 00 00"
+  ],
+  "equivalenti": [
+   "FAG 713 6683 60",
+   "SKF VKBA 7201",
+   "ContiTech WBE1221",
+   "A.B.S. 201251"
+  ]
+ },
+ "materiale": {
+  "nome": "acciaio",
+  "densita_kg_m3": 7850
+ },
+ "massa_catalogo_kg": 3.532,
+ "massa_catalogo_nota": "ContiTech, forse con le viti.",
+ "massa_catalogo_fonte": [
+  "autodoc_mozzi"
+ ],
+ "codice_nota": "Codice della casa da un annuncio di ricambio originale: nella pagina compare scritto in due modi. Da confermare.",
+ "quote": {
+  "diametro_flangia": {
+   "valore": 148.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_mozzi",
+   "nota": "FAG, ContiTech, NTY, GSP, A.B.S.: tutti 148."
+  },
+  "diametro_corpo": {
+   "valore": 95.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_mozzi",
+   "nota": "Dove entra nel montante. NTY dice 92."
+  },
+  "larghezza": {
+   "valore": 74.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_mozzi",
+   "nota": "A.B.S., 'Breite 1'. Che cosa misura non e' detto: qui e' l'ingombro totale."
+  },
+  "interasse_fori": {
+   "valore": 112.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_mozzi"
+  },
+  "numero_fori_ruota": {
+   "valore": 5,
+   "unita": "n",
+   "stato": "catalogo",
+   "fonte": "autodoc_mozzi"
+  },
+  "diametro_filetto_ruota": {
+   "valore": 14.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_mozzi",
+   "nota": "GSP: M14x1,5."
+  },
+  "passo_filetto_ruota": {
+   "valore": 1.5,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_mozzi"
+  },
+  "numero_viti": {
+   "valore": 4,
+   "unita": "n",
+   "stato": "catalogo",
+   "fonte": "autodoc_mozzi"
+  },
+  "denti_abs": {
+   "valore": 96,
+   "unita": "n",
+   "stato": "catalogo",
+   "fonte": "autodoc_mozzi",
+   "nota": "GSP: 96 sull'anello del sensore giri."
+  },
+  "diametro_scanalato_min": {
+   "valore": 32.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_mozzi",
+   "nota": "Diametro interno 2, A.B.S."
+  },
+  "diametro_scanalato_max": {
+   "valore": 34.5,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "denti_scanalato": {
+   "valore": 33,
+   "unita": "n",
+   "stato": "stimato",
+   "nota": "Da contare."
+  },
+  "diametro_centraggio": {
+   "valore": 67.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "mozzo_autoteileprofi",
+   "nota": "Letto solo nell'estratto."
+  },
+  "altezza_centraggio": {
+   "valore": 16.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "spessore_flangia": {
+   "valore": 12.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "raggio_viti": {
+   "valore": 60.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "angolo_viti": {
+   "valore": 25.0,
+   "unita": "gradi",
+   "stato": "stimato"
+  },
+  "diametro_filetto_viti": {
+   "valore": 12.0,
+   "unita": "mm",
+   "stato": "da_confermare"
+  },
+  "passo_filetto_viti": {
+   "valore": 1.5,
+   "unita": "mm",
+   "stato": "da_confermare"
+  },
+  "diametro_filetto_disco": {
+   "valore": 8.0,
+   "unita": "mm",
+   "stato": "da_confermare"
+  },
+  "passo_filetto_disco": {
+   "valore": 1.25,
+   "unita": "mm",
+   "stato": "da_confermare"
+  },
+  "angolo_vite_disco": {
+   "valore": 36.0,
+   "unita": "gradi",
+   "stato": "stimato"
+  }
+ },
+ "varianti": {
+  "nuovo": {
+   "etichetta": "Nuovo",
+   "modello": "res://modelli/mozzo_ant_nuovo.glb"
+  },
+  "arrugginito": {
+   "etichetta": "Arrugginito",
+   "modello": "res://modelli/mozzo_ant_arrugginito.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Guarda la faccia dove appoggia il disco. Poi fallo girare a mano.",
+  "nuovo": {
+   "esito": 0,
+   "testo": "Faccia pulita, gira liscio e senza gioco."
+  },
+  "arrugginito": {
+   "esito": 1,
+   "testo": "Ruggine sulla faccia: il disco appoggia storto e il pedale vibra. Spazzola fino al metallo, senza scavare."
+  }
+ },
+ "mostra": [
+  [
+   "Flangia",
+   "diametro_flangia"
+  ],
+  [
+   "Corpo",
+   "diametro_corpo"
+  ],
+  [
+   "Larghezza",
+   "larghezza"
+  ],
+  [
+   "Interasse fori",
+   "interasse_fori"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {
+  "autodoc_mozzi": "https://www.autodoc.de/autoteile/radlager-10679/mercedes-benz/a-klasse/a-class-w177/142476-a-180-d-177-010",
+  "mozzo_autoteileprofi": "https://www.autoteileprofi.de/ersatzteile-online/radlager/mercedes-benz-a-klasse/a-class-stufenheck-w177"
+ }
+}

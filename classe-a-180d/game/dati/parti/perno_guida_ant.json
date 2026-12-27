@@ -1,0 +1,95 @@
+{
+ "id": "perno_guida_ant",
+ "nome": "Perno di guida della pinza",
+ "gruppo": "freni_anteriori",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 4,
+ "codici": {
+  "oem": [],
+  "equivalenti": []
+ },
+ "materiale": {
+  "nome": "acciaio zincato",
+  "densita_kg_m3": 7850
+ },
+ "quote": {
+  "diametro_gambo": {
+   "valore": 12.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "lunghezza": {
+   "valore": 64.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "esagono": {
+   "valore": 15.0,
+   "unita": "mm",
+   "stato": "da_confermare",
+   "nota": "Si tiene fermo con la chiave mentre si svita."
+  },
+  "altezza_esagono": {
+   "valore": 7.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_filetto": {
+   "valore": 8.0,
+   "unita": "mm",
+   "stato": "da_confermare",
+   "nota": "Un forum per la W177 da' M8 oppure M10."
+  },
+  "passo_filetto": {
+   "valore": 1.25,
+   "unita": "mm",
+   "stato": "da_confermare"
+  },
+  "profondita_foro": {
+   "valore": 22.0,
+   "unita": "mm",
+   "stato": "stimato"
+  }
+ },
+ "varianti": {
+  "nuovo": {
+   "etichetta": "Nuovo",
+   "modello": "res://modelli/perno_guida_ant_nuovo.glb"
+  },
+  "grippato": {
+   "etichetta": "Grippato",
+   "modello": "res://modelli/perno_guida_ant_grippato.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Muovilo nella sua sede: deve scorrere col dito.",
+  "nuovo": {
+   "esito": 0,
+   "testo": "Liscio e ingrassato: la pinza scorre."
+  },
+  "grippato": {
+   "esito": 2,
+   "testo": "Ruggine e grasso secco: la pinza non scorre e consuma una pastiglia sola. Perno e cuffia nuovi."
+  }
+ },
+ "mostra": [
+  [
+   "Gambo",
+   "diametro_gambo"
+  ],
+  [
+   "Lunghezza",
+   "lunghezza"
+  ],
+  [
+   "Esagono",
+   "esagono"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {}
+}

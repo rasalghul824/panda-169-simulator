@@ -1,8 +1,8 @@
 {
  "nota": "Diagnosi su tutta l'auto. Una prova ha `sano`; un guasto dice in `esiti` che cosa si legge di diverso. Conti in game/script/paziente.gd.",
  "attendibilita": {
-  "catalogo": "Spessori del disco: Brembo.",
-  "stimato": "Minuti delle prove, valori letti, sintomo."
+  "catalogo": "Spessori del disco: Brembo. Spessore delle pastiglie nuove: cataloghi.",
+  "stimato": "Minuti delle prove, valori letti, sintomi. Minimo dell'attrito: da confermare."
  },
  "prove": [
   {
@@ -22,6 +22,33 @@
    "come": "Pila e unghia: solchi, crepe, colore, gradino sul bordo.",
    "buono": "Liscia, grigia, gradino appena sensibile",
    "sano": "Liscia, senza gradino"
+  },
+  {
+   "id": "spessore_pastiglie",
+   "area": "Freni",
+   "nome": "Spessore delle pastiglie davanti",
+   "minuti": 15,
+   "come": "Ruota smontata, calibro. Misura solo l'attrito, senza la piastra, su TUTTE E DUE le pastiglie della pinza.",
+   "buono": "Circa 12,5 mm da nuove, più di 3, e quasi uguali tra loro. Il minimo di 3 è da confermare.",
+   "sano": "Interna 8,5 mm, esterna 9 mm"
+  },
+  {
+   "id": "scorrimento_pinza",
+   "area": "Freni",
+   "nome": "Fai scorrere la pinza",
+   "minuti": 10,
+   "come": "Ruota smontata. Spingi la pinza avanti e indietro con due mani: scivola sui perni.",
+   "buono": "Scorre piano, senza scatti",
+   "sano": "Scorre bene"
+  },
+  {
+   "id": "livello_freni",
+   "area": "Freni",
+   "nome": "Livello del liquido freni",
+   "minuti": 2,
+   "come": "Cofano aperto, auto in piano. Non rabboccare: prima capisci perché è sceso.",
+   "buono": "Tra MIN e MAX",
+   "sano": "Poco sotto il MAX"
   }
  ],
  "sospetti": {
@@ -29,6 +56,16 @@
    "area": "Freni",
    "pezzo": "disco_freno_ant",
    "variante": "usurato"
+  },
+  "pastiglie_ant": {
+   "area": "Freni",
+   "pezzo": "pastiglia_int_ant",
+   "variante": "usurata"
+  },
+  "perno_guida_ant": {
+   "area": "Freni",
+   "pezzo": "perno_guida_ant",
+   "variante": "grippato"
   }
  },
  "guasti": [
@@ -47,6 +84,38 @@
    },
    "sintomo": "In officina mi hanno detto che i dischi davanti sono finiti. Ma frena ancora: è vero?",
    "spiegazione": "Il disco è sotto il minimo. Uno sottile si scalda di più, si può deformare o crepare, e il pistoncino della pinza esce troppo. Si cambiano tutti e due i dischi dell'asse, con pastiglie nuove."
+  },
+  {
+   "id": "pastiglie_finite",
+   "colpevole": "pastiglie_ant",
+   "chiave": [
+    "spessore_pastiglie"
+   ],
+   "esclude": [
+    "scorrimento_pinza"
+   ],
+   "esiti": {
+    "spessore_pastiglie": "Interna 2,5 mm, esterna 2,5 mm",
+    "livello_freni": "Vicino al MIN, nessuna perdita"
+   },
+   "sintomo": "Quando freno piano sento un fischio davanti, da una settimana. La macchina frena ancora bene.",
+   "spiegazione": "L'attrito è finito, in modo uguale dai due lati: la pinza lavora bene. Il livello è sceso perché i pistoncini sono usciti di più, non perché perde. Si cambiano tutte e quattro le pastiglie dell'asse."
+  },
+  {
+   "id": "perno_grippato",
+   "colpevole": "perno_guida_ant",
+   "chiave": [
+    "scorrimento_pinza"
+   ],
+   "esclude": [
+    "pista_disco"
+   ],
+   "esiti": {
+    "spessore_pastiglie": "Interna 3,5 mm, esterna 8 mm",
+    "scorrimento_pinza": "Non si muove: un perno è piantato"
+   },
+   "sintomo": "Dopo un viaggio una ruota davanti è molto più calda dell'altra, e il cerchio è sempre nero di polvere.",
+   "spiegazione": "Il perno arrugginito non lascia scorrere la pinza: spinge solo il pistoncino e lavora la pastiglia interna. Mettere pastiglie nuove non basta, si consumano storte di nuovo. Perni e cuffie nuovi, sedi pulite, grasso per freni."
   }
  ]
 }

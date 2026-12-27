@@ -180,6 +180,9 @@ const ATTREZZI_DIVERSI := {
 	 "vaschetta nero": ["plastica", {"smusso": 0.0, "ruvido_min": 0.35, "ruvido_max": 0.65}, {"smusso": 0.0, "ruvido_min": 0.30, "ruvido_max": 0.70, "grasso": 0.42, "polvere": 0.20}], "goniometro nero": NERA, "dinamo nero": NERA, "cacciaspine nero": BRUNITO,
 }
 
+const V_FRENO := {"tinta": Color(0.44, 0.42, 0.40), "ruggine": 0.44, "ruggine_viva": 0.22, "polvere": 0.82, "sporco_angoli": 0.85}  ## Anni di strada, non decenni: ruggine a chiazze sotto la polvere.
+const SATINATA_BLU := {"tinta": Color(0.03, 0.12, 0.34), "ruvido_min": 0.30, "ruvido_max": 0.60}
+const PASTIGLIA := {"piastra": ["vernice", SATINATA, V_VERNICE], "attrito": ["attrito", {}, {"tinta": Color(0.80, 0.76, 0.72), "ruvido_min": 0.42, "ruvido_max": 0.8, "polvere": 0.4}], "lamierino": ["fosfatato", {}, {"polvere": 0.7, "sporco_angoli": 0.8, "ruggine": 0.3, "ruggine_viva": 0.3}]}
 ## id -> materiale del GLB -> [base, ritocchi da nuovo, ritocchi da usato, {variante: altri ritocchi}]
 const PEZZI := {
 	"disco_freno_ant": {
@@ -188,15 +191,27 @@ const PEZZI := {
 		"ghisa_ossidata": ["ghisa", {}, {"ruggine": 0.80, "ruggine_viva": 0.24, "polvere": 0.86, "sporco_angoli": 0.70, "smusso": 0.0}],
 		"pista_frenante": ["tornito", {"tinta": Color(1.0, 0.985, 0.96), "tornitura": 0.45, "solchi": 0.05, "fasce": 0.06, "anisotropia": 0.6, "ruvido_min": 0.48, "ruvido_max": 0.58},
 			{"tinta": Color(1.0, 0.975, 0.94), "tornitura": 0.35, "solchi": 0.42, "fasce": 0.60, "anisotropia": 0.75, "ruvido_min": 0.30, "ruvido_max": 0.42, "polvere": 0.06}]},
-	"dima_prova": {"vernice": ["vernice", SATINATA, V_VERNICE], "acciaio": ["tornito", {}, {"polvere": 0.2, "sporco_angoli": 0.4}]},
-	"vite_prova": ZINCO,
+	"pastiglia_int_ant": PASTIGLIA,
+	"pastiglia_est_ant": PASTIGLIA,
+	"pinza_freno_ant": {"fusione": ["ghisa_zincata", {}, V_FRENO], "lavorato": ["lavorato", {}, {"tinta": Color(0.62, 0.58, 0.54), "ruggine": 0.42, "ruggine_viva": 0.4, "polvere": 0.55, "sporco_angoli": 0.7}], "gomma": ["gomma", {}, V_GOMMA], "zinco": ["zincato", {}, V_ZINCO], "tappo": ["plastica", {"tinta": Color(0.80, 0.42, 0.02)}, {"tinta": Color(0.62, 0.36, 0.05), "polvere": 0.5}]},
+	"pistoncino_freno_ant": {"cromo": ["cromo", {}, {"ruvido_min": 0.10, "ruvido_max": 0.5, "ruggine": 0.42, "ruggine_viva": 0.5, "polvere": 0.25, "sporco_angoli": 0.5}]},
+	"supporto_pinza_ant": {"fusione": ["ghisa", {}, V_FRENO], "lavorato": ["lavorato", {}, {"tinta": Color(0.62, 0.58, 0.54), "ruggine": 0.42, "ruggine_viva": 0.4, "polvere": 0.55, "sporco_angoli": 0.7}], "inox": ["acciaio", {}, {"ruggine": 0.24, "ruggine_viva": 0.35, "polvere": 0.6, "sporco_angoli": 0.7}]},
+	"perno_guida_ant": {"zinco": ["zincato", {}, {"ruggine": 0.72, "ruggine_viva": 0.5, "polvere": 0.4, "sporco_angoli": 0.7, "grasso": 0.3}]},
+	"cuffia_perno_ant": {"gomma": ["gomma", {}, V_GOMMA]},
+	"mozzo_ant": {"tornito": ["tornito", {}, {"ruggine": 0.46, "ruggine_viva": 0.35, "polvere": 0.45, "sporco_angoli": 0.6}], "lavorato": ["lavorato", {}, {"tinta": Color(0.62, 0.58, 0.54), "ruggine": 0.42, "ruggine_viva": 0.4, "polvere": 0.55, "sporco_angoli": 0.7}], "forgiato": ["forgiato", {}, {"ruggine": 0.48, "ruggine_viva": 0.3, "polvere": 0.6, "sporco_angoli": 0.8}], "gomma": ["gomma", {}, V_GOMMA]},
+	"montante_ant": {"fusione": ["alluminio", {}, V_GETTO], "lavorato": ["lavorato", {}, {"tinta": Color(0.70, 0.70, 0.69), "polvere": 0.5, "sporco_angoli": 0.7}]},
+	"cavalletto_freno": {"vernice": ["vernice", SATINATA_BLU, SATINATA_BLU], "acciaio": ["zincato", {}, {}]},
+	"vite_pinza_ant": ZINCO,
+	"vite_supporto_ant": ZINCO,
+	"vite_mozzo_ant": ZINCO,
+	"vite_disco_ant": ZINCO,
 }
 ## Chi ha uno di questi valori usa lo shader della carrozzeria: vernice metallizzata, mastice, antirombo, fango, targa.
 const CARROZZERIA := ["lacca", "antirombo", "sigillante", "schizzi", "uniforme", "ha_figura"]
 ## Inizio delle varianti che NON contano come pezzo vecchio. Il cerchio storto ha solo un difetto di forma.
 const FRESCHE := ["nuov", "pront", "buon", "san", "storto", "destro", "sinistro", "carica", "attrezzo", "tappo", "sensore"]
 ## Viste con piu' pezzi rifatte per intero: usano l'officina. "usurati" li' invecchia tutto.
-const VISTE := ["prova", "cassetta"]
+const VISTE := ["freno_anteriore", "cassetta"]
 
 ## Mesh che portano con se' punto e normale di partenza: vedi a_riposo.
 const FORMATO_RIPOSO := (Mesh.ARRAY_CUSTOM_RGB_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT) | (Mesh.ARRAY_CUSTOM_RGB_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM1_SHIFT)

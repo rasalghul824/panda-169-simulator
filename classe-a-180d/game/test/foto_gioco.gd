@@ -61,7 +61,7 @@ func _vai() -> void:
 	c.aspetta(l)
 	g.pagine.lavoro(l)
 	await _scatta("lavoro")
-	g.scuola.avvia("disco_prova", "guarda")
+	g.scuola.avvia("dischi_ant", "guarda")
 	await _scatta("lezione", 1.5)
 	g.scuola.spegni()
 	g.teoria.avvia("fusibile", 1)
