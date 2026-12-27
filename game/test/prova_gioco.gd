@@ -97,7 +97,7 @@ func regole() -> void:
 	_ok(c.consegna(l).is_empty(), "non si consegna un'auto non riparata")
 	c.monta(l)
 	c.rimontata(l, [])
-	_ok(c.collauda(l) and l.collaudato, "pezzo giusto: difetto sparito")
+	_ok(c.collauda(l) == "sparito" and l.collaudato, "pezzo giusto: difetto sparito")
 	var bene := c.conto(l)
 	var fine := c.consegna(l)
 	_ok(fine.utile > 0.0 and fine.reputazione == 6 and c.lavori.is_empty() and c.fatti == 1, "lavoro giusto: %s di utile, reputazione +%d" % [Listino.euro(fine.utile), fine.reputazione])
@@ -108,7 +108,7 @@ func regole() -> void:
 	c.aspetta(l)
 	c.monta(l)
 	c.rimontata(l, [["Vite", "lenta"], ["Vite", "troppo stretta"]], 1)
-	_ok(not c.collauda(l) and l.montato == "" and l.sbagliati == ["batteria"], "pezzo sbagliato: si scopre al collaudo, si torna alla diagnosi")
+	_ok(c.collauda(l) == "resta" and l.montato == "" and l.sbagliati == ["batteria"], "pezzo sbagliato: si scopre al collaudo, si torna alla diagnosi")
 	c.ordina(l, colpevole)
 	c.aspetta(l)
 	c.monta(l)
@@ -143,6 +143,174 @@ func _con(guasto: String) -> Carriera:
 	c.clienti[0].standard = Carriera.tempario(g)
 	c.accetta(c.clienti[0].id)
 	return c
+
+
+## Due guasti insieme, difetti che vanno e vengono, clienti che tornano.
+func difficili() -> void:
+	var c := Carriera.nuova(5)
+	var visti := {}
+	var quanti := 0
+	var doppioni := 0
+	for i in 1500:
+		c.fatti = 40 if i >= 100 else i % Carriera.CASI_DA
+		c.clienti.clear()
+		c.riempi()
+		var suoi := []
+		for l in c.clienti:
+			suoi.append_array(Carriera.restano(l))
+			if l.caso:
+				quanti += 1
+				visti[l.caso] = visti.get(l.caso, 0) + 1
+				if i < 100:
+					_ok(false, "caso difficile troppo presto")
+		for s in suoi:
+			doppioni += int(suoi.count(s) > 1)
+	_ok(visti.size() == DiagnosiAuto.casi().casi.size() and quanti > 500 and quanti < 1200, "arrivano tutti i casi difficili, uno su cinque: %d su 4200" % quanti)
+	_ok(doppioni == 0, "mai lo stesso guasto su due auto alla porta")
+	for x: Dictionary in DiagnosiAuto.casi().casi:
+		if x.has("guasti"):
+			for primo in 2:
+				_doppio(x, primo, true)
+				_doppio(x, primo, false)
+		else:
+			_va_e_viene(x)
+	# il cliente tornato e mandato via, e il salvataggio
+	c = _col_caso(DiagnosiAuto.casi().casi[0].id)
+	var l := c.lavori[0]
+	_monta_e_basta(c, l, Carriera.colpevoli(l)[0])
+	c.collauda(l)
+	c.consegna(l)
+	var d := Carriera.da_dati(JSON.parse_string(JSON.stringify(c.in_dati())))
+	_ok(d.ritorni.size() == 1 and JSON.stringify(d.ritorni) == JSON.stringify(c.ritorni), "chi deve tornare resta nel salvataggio")
+	d.domani()
+	d.domani()
+	var suo: Dictionary = d.clienti[0]
+	var prima := d.reputazione
+	d.rifiuta(suo.id)
+	_ok(suo.torna and d.reputazione == prima - 6 and d.ritorni.is_empty(), "mandare via chi e' tornato costa reputazione")
+	var vecchio: Dictionary = JSON.parse_string(JSON.stringify(_con("alternatore_fermo").in_dati()))
+	vecchio.erase("ritorni")
+	for v: Dictionary in vecchio.lavori + vecchio.clienti:
+		for k in ["caso", "riparati", "pezzi", "torna", "rimborso", "compare", "provate", "completo", "filo", "appunti", "misurati"]:
+			v.erase(k)
+	d = Carriera.da_dati(vecchio)
+	_monta_e_basta(d, d.lavori[0], Carriera.colpevoli(d.lavori[0])[0])
+	_ok(d.scartati == 0 and d.collauda(d.lavori[0]) == "sparito" and d.consegna(d.lavori[0]).utile > 0.0, "un salvataggio di prima si finisce come sempre")
+	vecchio.lavori[0].caso = "caso_tolto"
+	d = Carriera.da_dati(vecchio)
+	_ok(d.lavori[0].caso == "" and Carriera.sintomo(d.lavori[0]) != "", "un caso che non c'e' piu' diventa un lavoro semplice")
+
+
+func _col_caso(id: String) -> Carriera:
+	var x := DiagnosiAuto.scheda_caso(id)
+	var c := _con(x.guasti[0] if x.has("guasti") else x.guasto)
+	c.lavori[0].caso = id
+	c.lavori[0].standard = Carriera.tempario_di(c.lavori[0])
+	return c
+
+
+func _monta_e_basta(c: Carriera, l: Dictionary, pezzo: String) -> void:
+	c.ordina(l, pezzo)
+	c.aspetta(l)
+	c.monta(l)
+	c.rimontata(l, [])
+
+
+func _doppio(x: Dictionary, primo: int, completo: bool) -> void:
+	var c := _col_caso(x.id)
+	var l := c.lavori[0]
+	var nome := "%s, prima %s" % [x.id, x.guasti[primo]]
+	var pezzi: Array = x.guasti.map(func(i: String) -> String: return Carriera.guasto(i).colpevole)
+	l.prove = ["avviamento"]
+	_monta_e_basta(c, l, pezzi[primo])
+	_ok(Carriera.sintomo(l) == x.sintomo, nome + ": prima del collaudo niente svela l'altro guasto")
+	var esito := c.collauda(l, completo)
+	if completo:
+		_ok(esito == "meta" and not l.collaudato and l.montato == "" and l.sbagliati.is_empty() and l.prove.is_empty() and l.appunti.size() == 1, nome + ": la prova completa trova l'altro guasto")
+		_ok(Carriera.sintomo(l) == x.dopo[x.guasti[1 - primo]], nome + ": il sintomo cambia")
+		_monta_e_basta(c, l, pezzi[1 - primo])
+		_ok(c.collauda(l, true) == "sparito", nome + ": riparati tutti e due")
+		var conto := c.conto(l)
+		var fine := c.consegna(l)
+		_ok(conto.size() >= 3 and fine.utile > 0.0 and fine.reputazione > 0 and c.ritorni.is_empty(), nome + ": due pezzi sul conto, il cliente non torna")
+		return
+	_ok(esito == "sparito" and l.collaudato and not l.guarito, nome + ": il giro corto non se ne accorge")
+	var fine := c.consegna(l)
+	_ok(fine.incasso > 0.0 and c.lavori.is_empty() and c.ritorni.size() == 1, nome + ": se ne va e tornera'")
+	var prima := c.reputazione
+	c.domani()
+	_ok(c.ritorni.size() == 1, nome + ": non subito")
+	c.domani()
+	var t2: Dictionary = c.clienti[0]
+	_ok(t2.torna and t2.nome == l.nome and t2.auto == l.auto and Carriera.restano(t2) == [x.guasti[1 - primo]] and c.reputazione == prima - 8, nome + ": torna con l'altro guasto")
+	c.accetta(t2.id)
+	_monta_e_basta(c, t2, pezzi[1 - primo])
+	_ok(c.collauda(t2) == "sparito" and t2.guarito and c.conto(t2)[2][1] < 0.0, nome + ": meta' manodopera la paga l'officina")
+	c.consegna(t2)
+	_ok(c.ritorni.is_empty(), nome + ": finita")
+
+
+func _va_e_viene(x: Dictionary) -> void:
+	var c := _col_caso(x.id)
+	var l := c.lavori[0]
+	var buono: String = Carriera.guasto(x.guasto).colpevole
+	var altro := "clacson" if buono != "clacson" else "batteria"
+	_monta_e_basta(c, l, altro)
+	_ok(c.collauda(l) == "sparito" and not l.guarito and Carriera.per_niente(l).is_empty(), x.id + ": col pezzo sbagliato il giro corto inganna, e niente lo svela")
+	_ok(c.collauda(l, true) == "resta" and l.montato == "" and Carriera.per_niente(l) == [altro], x.id + ": la prova completa no")
+	_monta_e_basta(c, l, buono)
+	_ok(c.collauda(l, true) == "sparito" and l.guarito, x.id + ": riparato")
+	c = _col_caso(x.id)
+	l = c.lavori[0]
+	_monta_e_basta(c, l, altro)
+	c.collauda(l)
+	c.consegna(l)
+	c.domani()
+	c.domani()
+	l = c.clienti[0]
+	c.accetta(l.id)
+	_monta_e_basta(c, l, buono)
+	c.collauda(l)
+	_ok(l.torna and l.rimborso == altro and c.conto(l).any(func(r: Array) -> bool: return "Rimborso" in r[0] and r[1] < 0.0), x.id + ": torna, e il pezzo inutile si rimborsa")
+
+
+## Un cliente coi casi difficili, servito dalle pagine vere.
+func servi_caso(g: Gioco, id: String) -> Array:
+	var guai := []
+	var x := DiagnosiAuto.scheda_caso(id)
+	g.carriera = _col_caso(id)
+	var c := g.carriera
+	var l := c.lavori[0]
+	for giro in 2 if x.has("guasti") else 1:
+		g.apri_lavoro(l)
+		g.inizia_diagnosi(l)
+		var d: DiagnosiCliente = g.visore.contenuto
+		if d.paziente.guasti.size() != (0 if x.has("quando") else 2 - giro):
+			guai.append("%s: auto coi guasti sbagliati, %d" % [id, d.paziente.guasti.size()])
+		if d.sintomo() != Carriera.sintomo(l):
+			guai.append(id + ": sintomo")
+		if x.has("quando"):
+			var spesi: int = l.minuti
+			d.provoca(x.quando)
+			if l.compare != x.quando or l.minuti != spesi + int(DiagnosiAuto.prova_per(x.quando).minuti):
+				guai.append(id + ": il difetto comparso non e' nel lavoro")
+			g.inizia_diagnosi(l)
+			d = g.visore.contenuto
+			if d.paziente.guasti.size() != 1 or d.compare != x.quando or d.collegato != l.collegato:
+				guai.append(id + ": rientrando il difetto si e' perso")
+		for i in 9:
+			d.mostra_pagina(i)
+		var pezzo: String = Carriera.colpevoli(l)[0]
+		for p in Paziente.scheda_guasto(Carriera.restano(l)[0]).chiave:
+			d.prova(p)
+		d.accusa(pezzo)
+		c.aspetta(l)
+		g.ripara_diretta(l)
+		g.pagine._collauda(l, true)
+	if not l.collaudato or not l.guarito:
+		return guai + [id + ": non finito"]
+	g.pagine.consegnata(l, c.consegna(l))
+	return guai
 
 
 func _dal_disco() -> void:
@@ -209,6 +377,7 @@ func servi(g: Gioco, guasto: String, a_meta := false, sbaglia := "") -> Array:
 	c.lavori.clear()
 	if c.clienti.is_empty():
 		c.riempi()
+	c.clienti[0].caso = ""
 	c.clienti[0].guasto = guasto
 	c.clienti[0].standard = Carriera.tempario(Carriera.guasto(guasto))
 	c.clienti[0].auto.km = 210000 if a_meta else 80000
@@ -266,7 +435,7 @@ func servi(g: Gioco, guasto: String, a_meta := false, sbaglia := "") -> Array:
 			return guai + ["%s: smontaggio non finito, modo %s, montato %s" % [guasto, g.modo, l.montato]]
 		if l.viti_male:
 			guai.append("%s: viti %s" % [guasto, l.viti_male])
-		if c.collauda(l) != (pezzo != sbaglia):
+		if c.collauda(l) != ("resta" if pezzo == sbaglia else "sparito"):
 			guai.append("%s: collaudo sbagliato con %s" % [guasto, pezzo])
 		if pezzo == sbaglia:
 			g.inizia_diagnosi(l)

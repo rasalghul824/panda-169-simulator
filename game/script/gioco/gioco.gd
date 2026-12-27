@@ -261,7 +261,7 @@ func inizia_riparazione(l: Dictionary) -> void:
 
 ## Il pezzo tolto e' rovinato solo se la diagnosi era giusta.
 func _stato_vecchio(l: Dictionary) -> String:
-	return Paziente.dati().sospetti[l.ordine.pezzo].variante if l.ordine.pezzo == Carriera.guasto(l.guasto).colpevole else "nessuna"
+	return Paziente.dati().sospetti[l.ordine.pezzo].variante if l.ordine.pezzo in Carriera.colpevoli(l) else "nessuna"
 
 
 ## Apre la vista in modalita' Lavora, rifa' in un colpo i passi gia' fatti e rimette le viti com'erano.

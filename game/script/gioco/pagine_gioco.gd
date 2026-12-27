@@ -532,6 +532,8 @@ func officina() -> void:
 	for l in c.clienti:
 		var r := _riquadro(due[1])
 		r.add_child(_testo("%s, Panda %s del %d" % [l.nome, l.auto.colore, l.auto.anno], 20, TENUE))
+		if l.torna:
+			r.add_child(_testo("Torna indietro: il lavoro non era finito. Reputazione -8.", 20, ROSSO))
 		r.add_child(_testo("\"%s\"" % Carriera.sintomo(l)))
 		var riga := HBoxContainer.new()
 		r.add_child(riga)
@@ -603,8 +605,10 @@ func lavoro(l: Dictionary) -> void:
 	var su := _riquadro(_corpo)
 	su.add_child(_testo("\"%s\"" % Carriera.sintomo(l), 24))
 	su.add_child(_testo("%s. %s" % ["%s, %d, %s km" % [String(l.auto.colore).capitalize(), l.auto.anno, Gioco._migliaia(l.auto.km)], _scadenza(l)], 20, ROSSO if c.ritardo(l) else TENUE))
-	if l.sbagliati:
-		su.add_child(_testo("Cambiati per niente: " + ", ".join(l.sbagliati.map(Carriera.nome_pezzo)), 20, ROSSO))
+	if l.torna:
+		su.add_child(_testo("È già stata qui: metà manodopera la paghi tu." + (" E gli rendi i soldi di %s." % Carriera.nome_pezzo(l.rimborso) if l.rimborso else ""), 20, ROSSO))
+	if Carriera.per_niente(l):
+		su.add_child(_testo("Cambiati per niente: " + ", ".join(Carriera.per_niente(l).map(Carriera.nome_pezzo)), 20, ROSSO))
 	if l.collaudato:
 		_da_consegnare(l)
 	elif l.montato and l.officina.is_empty():
@@ -661,19 +665,31 @@ func _da_riparare(l: Dictionary) -> void:
 
 func _da_collaudare(l: Dictionary) -> void:
 	var r := _riquadro(_corpo, ARANCIO)
-	r.add_child(_testo("Filo rifatto" if l.giuntato else "Tutto rimontato", 24))
-	r.add_child(_testo("Ora un giro di prova: il difetto è sparito davvero? Le viti tengono?", CORPO, TENUE))
-	_piede.add_child(_bottone("Collaudo (%d min)" % Carriera.COLLAUDO, func() -> void:
-		if not gioco.carriera.collauda(l):
-			gioco.avviso = "Il difetto c'è ancora. %s era buono: l'hai pagato tu. Torna alle prove: quale diceva che era lui?" % Carriera.nome_pezzo(l.sbagliati[-1])
-		gioco.salva()
-		lavoro(l), true))
+	r.add_child(_testo("Filo rifatto" if Carriera._coi_giunti(l, l.montato) else "Tutto rimontato", 24))
+	r.add_child(_testo("Ora si prova. Il giro corto dice se il difetto è ancora lì. La prova completa rifà tutto quello che ha descritto il cliente: a caldo, sulle buche, sotto sforzo.", CORPO, TENUE))
+	_consiglio("collaudo")
+	_piede.add_child(_bottone("Giro corto (%d min)" % Carriera.COLLAUDO, _collauda.bind(l, false), true))
+	_piede.add_child(_bottone("Prova completa (%d min)" % Carriera.COMPLETA, _collauda.bind(l, true)))
+
+
+func _collauda(l: Dictionary, completo: bool) -> void:
+	var montato: String = l.montato
+	match gioco.carriera.collauda(l, completo):
+		"resta":
+			gioco.avviso = "Il difetto c'è ancora. %s era buono: l'hai pagato tu. Torna alle prove: quale diceva che era lui?" % Carriera.nome_pezzo(montato)
+		"meta":
+			gioco.avviso = "%s: andava cambiato davvero, ma il guasto non era solo lì. %s" % [Carriera.nome_pezzo(montato), Carriera.sintomo(l)]
+	gioco.salva()
+	lavoro(l)
 
 
 func _da_consegnare(l: Dictionary) -> void:
 	var c := gioco.carriera
 	var r := _riquadro(_corpo, VERDE)
-	r.add_child(_testo("Il difetto è sparito", 24, VERDE))
+	r.add_child(_testo("Il difetto è sparito" if l.completo else "Nel giro corto non si sente più", 24, VERDE))
+	if not l.completo:
+		r.add_child(_testo("Un difetto che va e viene, o un secondo guasto, in un giro corto può nascondersi. Se resta, il cliente torna.", 20, TENUE))
+		_piede.add_child(_bottone("Prova completa (altri %d min)" % (Carriera.COMPLETA - Carriera.COLLAUDO), _collauda.bind(l, true)))
 	if l.viti_male:
 		var conto := {}
 		for v: Array in l.viti_male:
@@ -707,18 +723,27 @@ func _conto(righe: Array, costi: float) -> void:
 
 
 func consegnata(l: Dictionary, fine: Dictionary) -> void:
-	var p := Paziente.new(l.guasto)
-	_apri("consegnata", "%s riparte contento" % l.nome if fine.reputazione > 0 else "%s riparte" % l.nome, gioco.apri_officina)
+	_apri("consegnata", "%s se ne va col sorriso" % l.nome if fine.reputazione > 0 else "%s riparte" % l.nome, gioco.apri_officina)
 	_soldi()
 	_corpo.add_child(_testo("Incassati %s, ti restano %s. Reputazione %+d." % [Listino.euro(fine.incasso), Listino.euro(fine.utile), fine.reputazione], 24, VERDE if fine.utile > 0.0 else ROSSO))
+	var caso := DiagnosiAuto.scheda_caso(l.caso) if l.caso else {}
 	var r := _riquadro(_corpo)
-	r.add_child(_testo("Che cos'era: " + Carriera.nome_pezzo(p.guasto.colpevole), 24))
-	r.add_child(_testo(_spiegazione(p.guasto)))
-	var v := _riquadro(_corpo)
-	v.add_child(_testo("Le prove che lo dicono", CORPO, TENUE))
-	for i in p.guasto.chiave:
-		v.add_child(_testo("%s: %s" % [Paziente.scheda_prova(i).nome, p.prova(i)], 20, TESTO if i in l.prove else TENUE))
-	v.add_child(_testo("La tua diagnosi: %d minuti." % l.minuti, 20, TENUE))
+	if not l.guarito:  # non e' finita, ma qui ancora non si sa
+		r.add_child(_testo("Hai cambiato: " + ", ".join((l.pezzi if l.pezzi else [l.montato]).map(Carriera.nome_pezzo)), 24))
+		r.add_child(_testo("Consegnata dopo il solo giro corto.", CORPO, TENUE))
+	else:
+		var guasti: Array = caso.get("guasti", [l.guasto])
+		r.add_child(_testo("Che cos'era: " + " e ".join(guasti.map(func(i: String) -> String: return Carriera.nome_pezzo(Carriera.guasto(i).colpevole))), 24))
+		r.add_child(_testo(caso.spiegazione if caso else _spiegazione(Carriera.guasto(l.guasto))))
+		var v := _riquadro(_corpo)
+		v.add_child(_testo("Le prove che lo dicono", CORPO, TENUE))
+		if caso.has("quando"):
+			v.add_child(_testo("%s: %s" % [DiagnosiAuto.prova_per(caso.quando).nome, caso.compare], 20, TESTO if l.provate.has(caso.quando) else TENUE))
+		for g: String in guasti:
+			var p := Paziente.new(g)
+			for i in p.guasto.chiave:
+				v.add_child(_testo("%s: %s" % [Paziente.scheda_prova(i).nome, p.prova(i)], 20, TESTO if i in l.prove else TENUE))
+		v.add_child(_testo("La tua diagnosi: %d minuti." % l.minuti, 20, TENUE))
 	_piede.add_child(_bottone("Torna in officina", gioco.apri_officina, true))
 
 

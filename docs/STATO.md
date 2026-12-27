@@ -14,7 +14,7 @@ Fatto il 26 dicembre: 14 temi di teoria con disegni che si muovono (`solo_teoria
 
 ## Casi difficili ed esame finale
 
-Fatto il 27 dicembre: 7 coppie di guasti insieme, 7 guasti che vanno e vengono, due lezioni, esame finale con competenze. Guida: `docs/CASI.md`. Prove: `solo_casi.gd`, `solo_esame.gd`, `tests/test_casi.py`. Nella carriera i clienti hanno ancora un guasto solo.
+Fatto il 27 dicembre: 7 coppie di guasti insieme, 7 guasti che vanno e vengono, due lezioni, esame finale con competenze. Guida: `docs/CASI.md`. Prove: `solo_casi.gd`, `solo_esame.gd`, `tests/test_casi.py`. Dal 27 dicembre arrivano anche coi clienti della carriera, che tornano se si e' riparato solo meta': `docs/GIOCO.md`, prove in `solo_gioco.gd`.
 
 ## Suoni dell'auto
 

@@ -23,6 +23,6 @@ In Impara, in fondo a sinistra. 23 domande a sorte (teoria, meccanica, elettroni
 - Dati: `game/dati/esame.json` (sicurezza, procedure, auto, domande `fuori` perche' senza la lezione non si capiscono). Codice: `game/script/gioco/esame.gd`. Prova: `solo_esame.gd`.
 - E' un esame del gioco, non un titolo.
 
-## Mancano
+## Nella carriera
 
-I casi difficili non arrivano ancora coi clienti della carriera: li' ogni auto ha un guasto solo.
+Arrivano coi clienti, dopo i primi sei lavori: regole in `docs/GIOCO.md`. Un caso nuovo in `casi.json` ci entra da solo; le prove sono in `solo_gioco.gd`.

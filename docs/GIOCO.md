@@ -14,13 +14,23 @@ Arriva un cliente con un sintomo. Si fa la diagnosi, si ordina il pezzo, si smon
 2. **Diagnosi**: le stesse prove di sempre, ma sull'auto del cliente. Il tempo passa davvero.
 3. **Ordina**: il pezzo si paga subito e arriva dopo un'ora e mezza, quattro ore o il giorno dopo. Mai montato, si rende al 60%.
 4. **Lavora**: solo i passi che servono a quel pezzo. A meta' strada, "Monta il pezzo nuovo". Le auto oltre 150.000 km hanno le viti arrugginite.
-5. **Collaudo**: dice se il difetto e' sparito e quali viti non sono a posto. Pezzo sbagliato: si torna alla diagnosi e lo si e' pagato.
+5. **Collaudo**: giro corto (15 minuti) o prova completa (40). Dice se il difetto e' sparito e quali viti non sono a posto. Pezzo sbagliato: si torna alla diagnosi e lo si e' pagato.
 6. **Consegna**: conto, reputazione, spiegazione del guasto.
 
 **Impara** insegna le procedure passo per passo: `docs/IMPARA.md`.
 
 **Officina libera** e' il gioco di prima, senza soldi. Anche li' un lavoro cominciato con "Lavora" si riprende dal menu.
 Si salva da solo a ogni passo.
+
+## Casi difficili
+
+Dopo sei lavori consegnati, un cliente su cinque porta due guasti insieme o un difetto che va e viene (`game/dati/casi.json`, vedi `docs/CASI.md`). Niente lo dice prima.
+
+- **Far comparire il difetto**: in Diagnosi, pagina Auto, c'e' per tutti un pulsante che apre le prove (scaldare, bagnare, scuotere...). Se comparisse solo nei casi difficili li svelerebbe.
+- **Giro corto**: non vede un secondo guasto rimasto, ne' un difetto che va e viene. **Prova completa**: li trova sempre.
+- **Riparata meta'**: con la prova completa il cliente racconta che cosa resta, e il quaderno di prima passa negli appunti. Il pezzo cambiato era giusto: non conta come sbagliato.
+- **Consegnata lo stesso**: il cliente paga quello che si e' fatto e torna dopo due giorni con quello che resta. Sul nuovo conto l'officina ci mette meta' manodopera, e rimborsa il pezzo se era inutile.
+- Finche' non torna, il gioco non dice che il guasto c'e' ancora: scrive solo "Consegnata dopo il solo giro corto".
 
 ## Le regole
 
@@ -34,6 +44,8 @@ Si salva da solo a ogni passo.
 | Vite non a posto | 15 € l'una (massimo 90), reputazione -2 | stimato |
 | Ritardo | -10% al giorno (massimo 30), reputazione -2 al giorno | stimato |
 | Lavoro perfetto | reputazione +6 | |
+| Cliente che torna | reputazione -8, meta' manodopera, rimborso del pezzo inutile; mandarlo via -6 | stimato |
+| Casi difficili | dal settimo lavoro, uno su cinque | stimato |
 
 Il cliente paga il lavoro giusto, non le ore perse: andare piano o sbagliare consuma la giornata.
 
@@ -77,5 +89,4 @@ La chiave di firma nasce in `~/.officina_panda`, fuori dalla repo. Con la stessa
 
 - **Tre pezzi si riparano ancora a tempo** (un pulsante e 60 minuti stimati): boccola dell'assale, che vuole la pressa; pianale, che e' saldato; cursori dei sincronizzatori, perche' la strada dura piu' di due ore. L'elenco aggiornato lo stampa `solo_gioco.gd`.
 - Si lavora sempre sul lato destro, anche quando il guasto e' a sinistra.
-- Un guasto per auto, come nella diagnosi.
 - Niente suoni nei menu, niente attrezzi da comprare.

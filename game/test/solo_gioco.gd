@@ -16,6 +16,7 @@ func _esegui() -> void:
 		print("       smontaggi.json rifatto: aggiungilo al commit")
 	p.salvataggio()
 	p.regole()
+	p.difficili()
 	p.prestazioni()
 	var g := Gioco.new()
 	g.visore = v
@@ -55,6 +56,10 @@ func _esegui() -> void:
 		verifica(guai.is_empty(), "gioco: %s servito%s, %s (%.0f s, %d MB)" % [id, ", chiudendo a meta'" if n % 2 == 1 else "", Carriera.strada(Carriera.guasto(id).colpevole).get("vista", "a tempo"), (Time.get_ticks_msec() - ms) / 1000.0, OS.get_static_memory_usage() >> 20])
 		n += 1
 		await process_frame  # butta via le viste chiuse: senza, la memoria cresce
+	for x: Dictionary in DiagnosiAuto.casi().casi:
+		var guai: Array = p.servi_caso(g, x.id)
+		verifica(guai.is_empty(), "gioco: caso difficile %s servito %s" % [x.id, guai])
+		await process_frame
 	# officina libera: si lascia a meta' e si riprende
 	g.officina_libera()
 	v.apri("posteriore")

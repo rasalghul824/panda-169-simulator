@@ -221,18 +221,20 @@ func _cambia_auto(p: Paziente, quando: String) -> void:
 	for i: String in quaderno:
 		vecchi["%s: %s" % [quando, Paziente.scheda_prova(i).nome]] = quaderno[i]
 	var tentativi := provate
+	var spina := collegato
 	paziente = p
 	_visita()
 	minuti = tempo
 	sbagliati = male
 	appunti = vecchi
 	provate = tentativi
+	collegato = spina  # lo scanner resta attaccato
 
 
 ## Si prova a far comparire un guasto che va e viene. Con lo spray freddo, o rifacendo la stessa mossa, sparisce di nuovo.
 func provoca(id: String) -> String:
 	minuti += int(prova_per(id).minuti)
-	var t := "Niente: tutto come prima."
+	var t := "Niente: tutto come prima." if va_e_viene() else "Niente di nuovo: quello che faceva prima lo fa ancora."
 	if va_e_viene() and not risolto:
 		var freddo_ora: bool = id == "raffredda" and compare == "caldo"
 		if compare == "" and id == caso.quando:

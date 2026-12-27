@@ -179,5 +179,5 @@ func _carriera() -> void:
 	l.nome = "Prova"
 	c.lavori.append(l)
 	c.giunta(l, 4.0)
-	verifica(c.collauda(l) and c.conto(l)[1][0].begins_with("Filo rifatto") and c.conto(l)[1][1] < 20.0, "carriera: filo rifatto, sul conto c'e' solo il materiale")
+	verifica(c.collauda(l) == "sparito" and c.conto(l)[1][0].begins_with("Filo rifatto") and c.conto(l)[1][1] < 20.0, "carriera: filo rifatto, sul conto c'e' solo il materiale")
 	verifica(Carriera._lavoro(JSON.parse_string(JSON.stringify(l))).giuntato == 4.0, "carriera: si salva")
