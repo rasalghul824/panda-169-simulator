@@ -18,7 +18,7 @@ Stato: tutti i gruppi fatti il 26 dicembre 2026. I pezzi nuovi si vestono subito
 | 10 | Carrozzeria, porte e vetri | 68 | Carrozz., Porte, Portell. | vernice metallizzata, vetro, specchio | **Fatto**; colore da confermare con le foto |
 | 11 | Plancia e interni | 30 | Plancia, Interni | plastica goffrata, tessuto, feltro | **Fatto** |
 | 12 | Attrezzi e cassetta (`attrezzi.glb`) | 145 | Attrezzi, Lavora | cromo-vanadio, acciaio brunito, impugnature. Non sono in `dati/parti`: ricette in `ATTREZZI`, per colore | **Fatto** |
-| 13 | Climatizzatore | 40 | Clima | alluminio, gomma, anelli verdi, vernice della stazione | **Fatto** |
+| 13 | Climatizzatore | 42 | Clima | alluminio, gomma, anelli verdi, vernice della stazione | **Fatto** |
 
 Alla fine: giro di controllo su tutte le viste e prova di fluidita' sul dispositivo dell'utente. `Schema` e `Diagnosi` sono fogli, non hanno pezzi 3D.
 Elenco dei pezzi che mancano: `python3 strumenti/grafica_mancante.py 2`.

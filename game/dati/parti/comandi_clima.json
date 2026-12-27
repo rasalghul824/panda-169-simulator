@@ -1,0 +1,83 @@
+{
+  "id": "comandi_clima",
+  "nome": "Comandi col pulsante del clima",
+  "gruppo": "clima",
+  "veicolo": "Fiat Panda (169) 1.2 8v, versione col climatizzatore manuale",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "polipropilene",
+    "densita_kg_m3": 910
+  },
+  "quote": {
+    "diametro_manopola": {
+      "valore": 40.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Da misurare."
+    },
+    "velocita": {
+      "valore": 4.0,
+      "unita": "n",
+      "stato": "catalogo",
+      "fonte": "elearn_manopole",
+      "nota": "Dal disegno: da 0 a 4."
+    },
+    "pulsante": {
+      "valore": 21.6,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Forma e posto del pulsante da guardare sull'auto. Lo schema Fiat E6021 dice solo che è in H80, spina B."
+    }
+  },
+  "varianti": {
+    "buoni": {
+      "etichetta": "Buoni",
+      "modello": "res://modelli/comandi_clima_buoni.glb"
+    },
+    "consumati": {
+      "etichetta": "Manopola a vuoto",
+      "modello": "res://modelli/comandi_clima_consumati.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Girale tutte e tre.",
+    "azione": "Ispeziona",
+    "buoni": {
+      "esito": 0,
+      "testo": "Come i comandi senza clima, più il pulsante col fiocco di neve. Funziona solo con la ventola almeno alla 1: è lei che gli dà la corrente"
+    },
+    "consumati": {
+      "esito": 1,
+      "testo": "La manopola della ventola gira a vuoto: la ventola resta a zero e il pulsante del clima non fa niente. Prima la manopola, poi il gas"
+    }
+  },
+  "mostra": [
+    [
+      "Manopola",
+      "diametro_manopola"
+    ],
+    [
+      "Velocità",
+      "velocita"
+    ],
+    [
+      "Pulsante",
+      "pulsante"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "elearn_manopole": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752873",
+    "elearn_schema": "http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2751615"
+  }
+}

@@ -3,7 +3,7 @@ import math
 
 import clima as C
 from auto import finito as _finito
-from clima import (A, ACCIAIO_SCURO, ALLUMINIO, ALT, ASPIRA, AV, BLOCCHETTO, BOCCA_GAS, BOCCA_LIQ, CH, CK, CL, CND, COMP, CS, DADO_VALV, DX, ENTRA_C, ESCE_C, EVA, FILTRO, FASE, GETTO, GIOCO, GIU, GOMMA, GREZZO, IND, MANDATA, MM, NERO,
+from clima import (A, ACCIAIO_SCURO, ALLUMINIO, ALT, ASPIRA, AV, BLOCCHETTO, BOCCA_GAS, BOCCA_LIQ, CH, CK, CL, CND, COMP, CS, DADO_VALV, DX, FORO_N86, ENTRA_C, ESCE_C, EVA, FILTRO, FASE, GETTO, GIOCO, GIU, GOMMA, GREZZO, IND, MANDATA, MM, NERO,
                    ORECCHI_A, ORECCHI_C, ORECCHIO, OSSIDATO, OTTONE, PIASTRA, PLASTICA, PRESA_HP, PRESA_LP, QC, QD, QE, QF, QP, QV, R_COLL, R_CORPO, SENSORE, SPINA_C, SP_FL, STAZIONE, SU, SU_ATTACCHI, SX, TEND, TERMOSTATO, TERRA, VALV,
                    VERDE_OR, VITE_ASPIRA, VITE_MANDATA, VITI_COND, VITI_CONDENSA, VITI_FILTRO, VITI_STAFFA, VITI_VALV, VX, VY, VZ, Y_COLL, Y_DIETRO, Y_FACCIA, Y_FONDO, Y_MEZZO, Y_NASO, YB, Z_BLOCCO, Z_PIEDE, LineString, Point, Vector, asta, b, blocco,
                    box, cil, dipingi, femmina, fondi, giro, gole, lunghezza, meno, morbida, piastra, posa, quote, rubinetto, scatola, somma, sottrai, strada, su_asse, tornito, tubo, tubo_clima, unary_union)
@@ -662,7 +662,7 @@ def scatola_clima(variante="buona"):
     zv = VALV.z + VZ + 10.1
     # Finestra della valvola davanti, apertura della vaschetta condensa a sinistra
     apri = [scatola(628.0, 687.5, -668.0, -612.0, 335.0, 352.0, 0)]
-    meno(dx, [scatola(628.0, 687.5, -668.0, -612.0, 335.0, 352.0, 0)])
+    meno(dx, [scatola(628.0, 687.5, -668.0, -612.0, 335.0, 352.0, 0), scatola(*FORO_N86, 1.5)])      # la spina del termostato passa dal fianco
     meno(sx, apri + [scatola(392.0, 626.0, -760.0, -735.0, 351.5, 447.0, 0)] + [filettata("vite_condensa_clima", v, SX) for v in VITI_CONDENSA])
     del zv
     return finito("scatola_clima", [(dx, "guscio_dx", ((0.16, 0.17, 0.18), 0.0, 0.6)), (sx, "guscio_sx", ((0.16, 0.17, 0.18), 0.0, 0.6))])

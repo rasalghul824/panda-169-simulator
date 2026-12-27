@@ -25,6 +25,10 @@ const PASSI := [
 	["Guarda dentro", "spaccato", 1.0, "Il giro: compressore, condensatore davanti al radiatore, filtro, tubo sottile, valvola sulla paratia, evaporatore dentro l'abitacolo, tubo grosso, di nuovo compressore."],
 	["Accendi il clima", "acceso", 1.0, "La bobina attira il piattello: clac, l'albero gira con la puleggia. Rosso: gas caldo a circa 12 bar. Arancio: liquido. Azzurro: gas freddo a circa 2 bar. Il freddo nasce DOPO la valvola, dove il liquido può finalmente bollire."],
 	["Spegni", "acceso", 0.0, "Il piattello si stacca, la puleggia gira a vuoto. Dopo un po' le due pressioni diventano uguali: 5,6 bar a 25 gradi. Quel numero dice la temperatura, NON quanto gas c'è."],
+	["Segui il filo della frizione", "fili", 1.0, "Verde: relè T05, fusibile F19, un filo solo fino alla spina L20, poi la massa C11 davanti a destra. Se la frizione slitta si misura qui, ai due capi del filo, col clima acceso."],
+	["Segui il sensore di pressione", "fili", 2.0, "Giallo: tre fili tra la centralina motore e K120, sul tubo del liquido. Massa, 5 volt e segnale. È lui che dà il permesso al compressore."],
+	["Segui la richiesta", "fili", 3.0, "Celeste: dal pulsante H80 al termostato N86, sulla scatola dell'aria, poi attraverso la paratia fino alla centralina motore. Le masse vanno a C11 e C16. Se l'evaporatore gela, il termostato interrompe la richiesta."],
+	["Rimetti a posto i colori", "fili", 0.0, "Sull'auto questi fili sono nastrati dentro i fasci grandi, tutti neri. Qui li vedi da soli per poterli seguire."],
 	["Attacca la stazione", "collegata", 1.0, "Occhiali e guanti: il gas liquido congela la pelle a meno 26 gradi. Rosso sull'alta, blu sulla bassa: le prese sono di misura diversa, non si scambiano. Chi lo fa di mestiere ha l'attestato F-gas."],
 	["Recupera il gas", "vuotato", 1.0, "Mai all'aria: è vietato e scalda il pianeta 1400 volte più dell'anidride carbonica. La stazione lo pesa: 500 grammi sono giusti. Segna anche quanto olio è uscito."],
 	["Richiudi", "spaccato", 0.0, "Circuito a zero: adesso si può aprire. Stacca la batteria. Da qui in poi, appena apri un tubo lo tappi: l'olio beve l'umidità dell'aria."],
@@ -65,6 +69,7 @@ const SGUARDI := {
 	"spaccato": [Vector3(-0.38, -0.5, -0.15), 1.75, Vector2(0.75, 0.42)],
 	"acceso": [Vector3(-0.38, -0.5, -0.12), 1.7, Vector2(0.6, 0.4)],
 	"collegata": [Vector3(-0.3, -0.05, -0.4), 2.7, Vector2(2.2, 0.35)],
+	"fili": [Vector3(-0.34, -0.42, 0.0), 1.95, Vector2(0.95, 0.6)],
 	"vuotato": [Vector3(-0.53, 0.09, -0.76), 0.95, Vector2(2.95, 0.3)],
 	"ruota_via": [Vector3(-0.3, -0.35, -0.05), 1.5, Vector2(0.6, 0.2)],
 	"cinghia_tolta": [Vector3(-0.22, -0.28, -0.03), 0.95, Vector2(0.55, 0.12)],
@@ -81,6 +86,14 @@ const SGUARDI := {
 	"filtro_tolto": [Vector3(-0.45, -0.6, 0.38), 0.95, Vector2(-0.65, 0.12)],
 	"evaporatore_tolto": [Vector3(-0.5, -0.62, 0.42), 1.15, Vector2(-0.65, 0.15)],
 }
+## Quali strade del cablaggio colora ogni valore di `fili`: [da, a], sui nomi di dati/percorsi_clima.json, e la tinta.
+const STRADE_FILI := {
+	1: [[["B1 Y", "L20"], ["L20", "massa C11"]], Color(0.25, 0.95, 0.45)],
+	2: [[["M10 B", "K120"]], Color(1.0, 0.85, 0.15)],
+	3: [[["H80 B", "N86"], ["N86", "M10 B"], ["N86", "massa C11"], ["H80 B", "massa C16"]], Color(0.25, 0.8, 1.0)],
+}
+const ATTORNO := {"elettrico": ["centralina_motore", "centralina_vano_motore", "fusibile", "rele"]}
+const SCOPERTI := ["fusibile F19", "rele T05"]    ## Della scatola dei fusibili si montano solo quelli del clima.
 const VELATI := ["alternatore_clima", "staffa_clima", "tenditore_clima", "compressore_clima cassa", "condensatore_clima", "filtro_disidratatore alluminio", "tubo_mandata_clima", "tubo_aspirazione_clima", "tubo_liquido_clima", "valvola_espansione alluminio", "evaporatore_clima", "scatola_clima", "vaschetta_condensa", "radiatore_clima", "elettroventola_clima telaio", "filtro_abitacolo", "vaschetta_clima"]
 ## Lo stato del gas in ogni tratto: colore e grandezza della pallina (mm). Il liquido e' piccolo e fitto, il gas largo.
 const GAS := {
@@ -103,6 +116,8 @@ var _strada := PackedVector3Array()
 var _ascissa := PackedFloat32Array()
 var _tratto := []
 var _tinte := {}
+var _fuori := []
+var _cavi := {}            ## dati/percorsi_clima.json: tratti e strade del cablaggio.
 
 var spaccato := 0.0:
 	set(v):
@@ -119,6 +134,11 @@ var collegata := 0.0:
 		collegata = v
 		_posa()
 		_lancette()
+## 0 = fili come sull'auto; 1 frizione, 2 sensore, 3 richiesta: quel ramo si accende e il resto si guarda attraverso.
+var fili := 0.0:
+	set(v):
+		fili = v
+		_velature()
 ## 1 = ruota destra tolta, avantreno fuori dal disegno, stazione scostata.
 var ruota_via := 0.0:
 	set(v):
@@ -133,6 +153,18 @@ var vuotato := 0.0:
 
 func file() -> String:
 	return "clima"
+
+
+func attorno() -> Dictionary:
+	return ATTORNO
+
+
+func esclusi() -> Array:
+	if _fuori.is_empty():
+		for v: Dictionary in _dati("elettrico").sedi:
+			if (v.id == "fusibile" or v.id == "rele") and not v.nome in SCOPERTI:
+				_fuori.append(v.nome)
+	return _fuori
 
 
 func mosse() -> Dictionary:
@@ -284,6 +316,40 @@ func _bolle() -> void:
 
 func _velature() -> void:
 	vela(VELATI, spaccato)
+	vela(["centralina_vano_motore", "centralina_motore cassa", "comandi_clima pannello", "scatola_clima"], maxf(spaccato, 1.0 if fili > 0.0 else 0.0))
+	var quale := int(roundf(fili))
+	var accesi := tratti_di(quale)
+	for v in voci:
+		if v.id == "cablaggio_clima":
+			v.nodo.material_override = _tinta_filo(quale) if v.materiale in accesi else null
+
+
+## Tratti del cablaggio che fanno la strada `quale`: tra due spine, quelli che non hanno in comune andando alla sorgente.
+func tratti_di(quale: int) -> Array:
+	if not STRADE_FILI.has(quale):
+		return []
+	if _cavi.is_empty():
+		_cavi = _dati("percorsi_clima").cablaggi.cablaggio_clima
+	var out := []
+	for coppia: Array in STRADE_FILI[quale][0]:
+		var a: Array = _cavi.strade.get(coppia[0], [])
+		var b: Array = _cavi.strade.get(coppia[1], [])
+		for k in a + b:
+			var nome := "tratto_%d" % int(k)
+			if (k in a) != (k in b) and not nome in out:
+				out.append(nome)
+	return out
+
+
+func _tinta_filo(quale: int) -> StandardMaterial3D:
+	var nome := "filo %d" % quale
+	if not _tinte.has(nome):
+		var m := StandardMaterial3D.new()
+		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		m.albedo_color = STRADE_FILI[quale][1]
+		m.no_depth_test = true            # si segue anche dietro i pezzi
+		_tinte[nome] = m
+	return _tinte[nome]
 
 
 ## Dopo LibreriaMateriali.vesti: il motore ha la sua trasparenza da rimettere.

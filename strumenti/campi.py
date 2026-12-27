@@ -59,7 +59,7 @@ SENZA = {"tubo_lavalunotto", "tubo_lavacristallo", "spazzola_tergicristallo_guid
          "parabrezza", "lunotto", "mensola_bagagli", "cintura_ant", "cintura_post", "vetro_porta_ant", "vetro_porta_post", "vetro_laterale", "guarnizione_portellone", "cavo_cofano", "targa_ant", "targa_post",
          "tubo_aspirazione_clima", "tubo_liquido_clima", "filtro_abitacolo", "stazione_clima",
          "tubi_freno", "cavo_freno_mano", "cavo_frizione", "cavo_innesto", "cavo_selezione", "cavi_riscaldatore",
-         "cablaggio_motore", "cablaggio_anteriore", "cablaggio_plancia", "cablaggio_posteriore", "cablaggio_fendinebbia", "cablaggio_porte", "cablaggio_frecce", "cavo_antenna", "antenna", "cablaggio_airbag", "cablaggio_porta_ant", "cablaggio_porta_post", "cablaggio_portellone", "cavo_positivo", "cavo_alternatore", "cavo_massa"}
+         "cablaggio_motore", "cablaggio_anteriore", "cablaggio_plancia", "cablaggio_posteriore", "cablaggio_fendinebbia", "cablaggio_clima", "cablaggio_porte", "cablaggio_frecce", "cavo_antenna", "antenna", "cablaggio_airbag", "cablaggio_porta_ant", "cablaggio_porta_post", "cablaggio_portellone", "cavo_positivo", "cavo_alternatore", "cavo_massa"}
 
 IMPORT = """[remap]
 

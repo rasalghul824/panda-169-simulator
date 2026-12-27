@@ -9,6 +9,7 @@ python3 blender/comandi.py | grep creato
 python3 blender/elettrico.py | grep creato
 python3 blender/raffreddamento.py | grep creato
 python3 blender/clima.py | grep creato
+python3 blender/clima_fili.py | grep creato
 python3 blender/alimentazione.py | grep creato
 python3 blender/scarico.py | grep creato
 python3 blender/scocca.py | grep creato

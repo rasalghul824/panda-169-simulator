@@ -108,6 +108,13 @@ func _vista() -> void:
 	var disco: Node3D = e.pezzi["piattello_clima disco"]
 	var asse := Vector3(-e.moti.asse_compressore[0], 0, e.moti.asse_compressore[1]) / 1000.0
 	verifica(absf((disco.transform * asse).y + e.moti.traferro / 1000.0) < 1e-6, "clima: il piattello si e' attaccato alla puleggia")
+	for q in [1, 2, 3]:
+		e.fili = float(q)
+		var accesi := e.voci.filter(func(v: Dictionary) -> bool: return v.id == "cablaggio_clima" and v.nodo.material_override == e._tinta_filo(q))
+		verifica(accesi.size() >= 3 and accesi.size() < 12, "clima: il giro %d accende %d tratti" % [q, accesi.size()])
+	e.fili = 0.0
+	verifica(e.voci.all(func(v: Dictionary) -> bool: return v.id != "cablaggio_clima" or v.nodo.material_override == null), "clima: fili di nuovo neri")
+	verifica(e.pezzi.has("rele T05 base") and not e.pezzi.keys().any(func(n: String) -> bool: return n.begins_with("fusibile F12")), "clima: della scatola solo F19 e T05")
 	e.collegata = 1.0
 	verifica(e.quadro.visible and absf(e.quadro.valori.alta - 12.1) < 0.2, "clima: la stazione legge 12 bar")
 	e.acceso = 0.0

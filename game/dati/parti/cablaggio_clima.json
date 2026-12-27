@@ -1,0 +1,72 @@
+{
+  "id": "cablaggio_clima",
+  "nome": "Fili del climatizzatore",
+  "gruppo": "clima",
+  "veicolo": "Fiat Panda (169) 1.2 8v, versione col climatizzatore manuale",
+  "quantita_per_auto": 1,
+  "codici": {
+    "oem": [],
+    "equivalenti": []
+  },
+  "materiale": {
+    "nome": "rame e plastica",
+    "densita_kg_m3": 2500
+  },
+  "quote": {
+    "diametro_filo": {
+      "valore": 2.0,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Medio, con l'isolante."
+    },
+    "raggio_curva": {
+      "valore": 20,
+      "unita": "mm",
+      "stato": "stimato",
+      "nota": "Minimo tenuto nel modello."
+    }
+  },
+  "varianti": {
+    "nuovo": {
+      "etichetta": "Buono",
+      "modello": "res://modelli/cablaggio_clima_nuovo.glb"
+    },
+    "rovinato": {
+      "etichetta": "Rovinato",
+      "modello": "res://modelli/cablaggio_clima_rovinato.glb"
+    }
+  },
+  "ispezione": {
+    "invito": "Segui il fascio con le dita, a batteria staccata.",
+    "azione": "Ispeziona",
+    "nuovo": {
+      "esito": 0,
+      "testo": "Quattro rami: frizione del compressore L20, sensore di pressione K120, termostato N86 e pulsante H80. Partono dalla centralina motore e dalla scatola dei fusibili. Sull'auto stanno dentro i fasci grandi"
+    },
+    "rovinato": {
+      "esito": 2,
+      "testo": "Il ramo del compressore è consumato: passa vicino a cinghia e ruota. Mangia volt e la frizione slitta. Si misura col clima acceso, ai due capi del filo"
+    }
+  },
+  "mostra": [
+    [
+      "Filo medio",
+      "diametro_filo"
+    ],
+    [
+      "Curva minima",
+      "raggio_curva"
+    ]
+  ],
+  "serraggi": {},
+  "montaggio": {
+    "origine": "asse ruota anteriore destra, faccia interna del disco; auto sollevata",
+    "alto_godot": "-X",
+    "avanti_godot": "-Z",
+    "lato_destro": "+Y"
+  },
+  "fonti": {
+    "elearn_schema": "http://4cardata.info/elearn/169/2/2009000/2000901/2001393/2751615",
+    "elearn_compressore": "http://4cardata.info/elearn/169/2/2009000/2000901/2001394/2752877"
+  }
+}

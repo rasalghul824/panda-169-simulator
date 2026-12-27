@@ -123,6 +123,7 @@ BOCCA_GAS, BOCCA_LIQ = A(676.0, -640.0, VALV.z), A(644.0, -640.0, VALV.z)
 DADO_VALV = A(676.0, -640.0 + 25.0, VALV.z - VZ - 12.0)
 VITI_VALV = [A(657.0, -640.0 + v * 12.5, VALV.z - VZ) for v in (-1, 1)]
 TERMOSTATO = A(652.0, -591.0, 376.0)
+FORO_N86 = (637.5, 666.5, -546.0, -536.0, 367.0, 386.5)      # finestra nel fianco della scatola per la spina del termostato: su, y, z
 
 # === Tubi ==============================================================================================================
 R_GAS, R_CALDO, R_LIQ = 8.0, 6.5, 4.5                # raggi fuori dei tubi rigidi
@@ -185,7 +186,7 @@ def flangia(centro, lato, lungo, largo, alto, r_foro, vite, r_vite):
 # === Posizioni =========================================================================================================
 INTERI = ("compressore_clima", "bobina_clima", "puleggia_clima", "seeger_clima", "piattello_clima", "staffa_clima", "tenditore_clima", "cinghia_clima", "puleggia_motore_clima", "alternatore_clima", "supporto_motore_clima",
           "radiatore_clima", "elettroventola_clima", "vaschetta_clima", "condensatore_clima", "filtro_disidratatore", "staffa_filtro_clima", "sensore_pressione_clima",
-          "tubo_mandata_clima", "tubo_aspirazione_clima", "tubo_liquido_clima", "valvola_espansione", "evaporatore_clima", "termostato_clima", "filtro_abitacolo", "scatola_clima", "vaschetta_condensa", "stazione_clima")
+          "tubo_mandata_clima", "tubo_aspirazione_clima", "tubo_liquido_clima", "valvola_espansione", "evaporatore_clima", "termostato_clima", "filtro_abitacolo", "scatola_clima", "vaschetta_condensa", "comandi_clima", "cablaggio_clima", "stazione_clima")
 VITI_FILTRO = [A(196.0 + v * 7.0, Y_COLL[0] + 3.0, CND.z - R_COLL - 3.0) for v in (-1, 1)]
 VITI_CONDENSA = [A(su, -748.0, z) for su, z in ((384.0, 362.0), (384.0, 436.0), (634.0, 362.0), (634.0, 436.0))]
 

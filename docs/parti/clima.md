@@ -1,6 +1,6 @@
 # Climatizzatore
 
-La versione **col clima** della Panda 1.2 8v: 41 pezzi, 61 posizioni. Vista "Clima" (Insieme), scheda **Gas clima** nella Diagnosi, gruppo "Climatizzatore" in Impara.
+La versione **col clima** della Panda 1.2 8v: 43 pezzi, 63 posizioni. Vista "Clima" (Insieme), scheda **Gas clima** nella Diagnosi, gruppo "Climatizzatore" in Impara.
 
 ![Il gas nel circuito](../img/clima_circuito.jpg)
 ![La stazione di ricarica](../img/clima_stazione.jpg)
@@ -13,6 +13,14 @@ La versione **col clima** della Panda 1.2 8v: 41 pezzi, 61 posizioni. Vista "Cli
 - **Stazione**: manometri, bilancia, pompa del vuoto, ampolle, tubi rosso e blu. Senza marca.
 
 Nella vista: trasparenza, frizione che attacca, spirale che orbita, gas colorato per stato, lancette vere. Poi 14 smontaggi e il rimontaggio. In "Clima" ruota e sospensione spariscono dal disegno mentre si lavora: sull'auto si toglie solo la ruota.
+
+## I fili
+
+`cablaggio_clima`: 3,4 metri, 13 tratti, dalle spine M10 B (centralina motore) e B1 Y (fusibili) a frizione L20, sensore K120, termostato N86, pulsante H80 e masse C11 e C16. Nella vista, tre passi accendono un ramo alla volta. Collegamenti e masse dallo schema Fiat E6021; percorso, spessori e forma delle spine stimati.
+
+Sull'auto questi fili stanno dentro i fasci grandi: qui sono un cablaggio a parte. `comandi_clima` e' il pannello del riscaldamento col pulsante in piu', posto e forma da guardare. `blender/clima_fili.py` scrive le spine, `strumenti/percorsi_clima.py` trova la strada. L'elettroventola resta collegata al cablaggio anteriore.
+
+![I fili della frizione](../img/clima_fili.jpg)
 
 ## La stazione
 
@@ -43,7 +51,7 @@ Coppie dal manuale: compressore e staffa 50 Nm, raccordi sul compressore 9, altr
 
 Posizioni di compressore, staffa e tenditore, percorsi dei tubi, forma di staffa e scatola, spirali, ventola, gioco della frizione 0,35-0,65 mm, 3,7 ohm della bobina. Lunghezza della cinghia, misure di condensatore, evaporatore, filtri, puleggia e bocche sono di catalogo.
 
-Non rifatti per il clima, quindi in contrasto nel modello: fori della staffa nel basamento, traversa e staffe del radiatore, scatola del riscaldamento della versione senza clima (al suo posto c'e' `scatola_clima`; il radiatore del riscaldamento dentro non e' disegnato). La vista "Clima" non mostra i manicotti dell'acqua. I tubi e i fili del clima non sono nel cablaggio 3D: sono nello schema.
+Non rifatti per il clima, quindi in contrasto nel modello: fori della staffa nel basamento, traversa e staffe del radiatore, scatola del riscaldamento della versione senza clima (al suo posto c'e' `scatola_clima`; il radiatore del riscaldamento dentro non e' disegnato). La vista "Clima" non mostra i manicotti dell'acqua.
 
 ## Da misurare sull'auto (se ha il clima)
 

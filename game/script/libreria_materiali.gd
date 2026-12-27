@@ -411,6 +411,15 @@ const PEZZI := {
 	"guarnizione_paratia": {"spugna": ["schiuma", {"tinta": Color(0.30, 0.30, 0.31), "passo_mm": 16.0}, {"tinta": Color(0.50, 0.47, 0.42), "passo_mm": 16.0, "polvere": 0.5, "sporco_angoli": 0.6}]},
 	"ventola_abitacolo": {"girante": ["plastica", {}, {"polvere": 0.72, "polvere_colore": POLVERE_CASA, "sporco_angoli": 0.9}], "corpo": ["plastica", GOFFRATA, V_GOFFRATA_DENTRO], "motore": ["zincato", {}, V_DENTRO, {"bruciata": {"calore": 0.60}}]},
 	"resistenza_ventola": {"plastica": ["plastica", {"tinta": Color(0.34, 0.30, 0.21), "ruvido_min": 0.4, "ruvido_max": 0.7}, {"tinta": Color(0.30, 0.26, 0.18), "ruvido_min": 0.4, "ruvido_max": 0.8, "carbone": 0.58, "polvere": 0.3}]},
+	"comandi_clima": {
+		"pannello": ["plastica", GOFFRATA, V_GOFFRATA_DENTRO],
+		"manopola_temperatura": ["plastica", GOFFRATA, {"ruvido_min": 0.16, "ruvido_max": 0.40, "rilievo": 0.3, "sporco_angoli": 0.45, "polvere_colore": POLVERE_CASA}],
+		"manopola_ventola": ["plastica", GOFFRATA, {"ruvido_min": 0.16, "ruvido_max": 0.40, "rilievo": 0.3, "sporco_angoli": 0.45, "polvere_colore": POLVERE_CASA}],
+		"manopola_aria": ["plastica", GOFFRATA, {"ruvido_min": 0.16, "ruvido_max": 0.40, "rilievo": 0.3, "sporco_angoli": 0.45, "polvere_colore": POLVERE_CASA}],
+		"cursore": ["plastica", GOFFRATA, {"ruvido_min": 0.16, "ruvido_max": 0.40, "rilievo": 0.3, "sporco_angoli": 0.45, "polvere_colore": POLVERE_CASA}],
+		"tasto_clima": ["plastica", GOFFRATA, V_GOFFRATA_DENTRO],
+		"fiocco": ["plastica", {"tinta": Color(0.82, 0.86, 0.92), "uniforme": 0.85}, {"tinta": Color(0.7, 0.72, 0.74), "uniforme": 0.7}],
+		"spia": ["plastica", {"tinta": Color(0.75, 0.40, 0.03), "uniforme": 0.85}, {"tinta": Color(0.55, 0.32, 0.05), "uniforme": 0.7}]},
 	"comandi_riscaldatore": {  # le manopole usate sono lucide
 		"pannello": ["plastica", GOFFRATA, V_GOFFRATA_DENTRO],
 		"manopola_temperatura": ["plastica", GOFFRATA, {"ruvido_min": 0.16, "ruvido_max": 0.40, "rilievo": 0.3, "sporco_angoli": 0.45, "polvere_colore": POLVERE_CASA}],
@@ -432,6 +441,7 @@ const PEZZI := {
 	"cablaggio_anteriore": {"tratto": NASTRO, "spine": ["plastica", {"tinta": Color(0.085, 0.085, 0.09)}, V_VANO_PLASTICA], "occhielli": OCCHIELLO},
 	"cablaggio_plancia": {"tratto": NASTRO, "spine": ["plastica", {"tinta": Color(0.085, 0.085, 0.09)}, V_VANO_PLASTICA], "occhielli": OCCHIELLO},
 	"cablaggio_posteriore": {"tratto": NASTRO, "spine": ["plastica", {"tinta": Color(0.085, 0.085, 0.09)}, V_VANO_PLASTICA], "occhielli": OCCHIELLO},
+	"cablaggio_clima": {"tratto": NASTRO, "spine": ["plastica", {"tinta": Color(0.085, 0.085, 0.09)}, V_VANO_PLASTICA], "occhielli": OCCHIELLO},
 	"cablaggio_fendinebbia": {"tratto": NASTRO, "spine": ["plastica", {"tinta": Color(0.085, 0.085, 0.09)}, V_VANO_PLASTICA], "occhielli": OCCHIELLO},
 	"cablaggio_porte": {"tratto": NASTRO, "spine": ["plastica", {"tinta": Color(0.085, 0.085, 0.09)}, V_VANO_PLASTICA], "occhielli": OCCHIELLO},
 	"cablaggio_airbag": {"tratto": NASTRO, "spine": SPINA_GIALLA, "occhielli": OCCHIELLO},

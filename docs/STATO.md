@@ -4,7 +4,7 @@ Aggiornato: 27 dicembre 2026
 
 ## Climatizzatore
 
-Fatto il 27 dicembre: 41 pezzi, vista "Clima", stazione di ricarica usabile (Diagnosi, scheda "Gas clima"), 21 guasti e 16 prove, tavola dello schema, 14 lezioni. Guida: `docs/parti/clima.md`. Prove: `solo_clima.gd`, `tests/test_clima.py`, `tests/test_clima_gas.py`. E' la versione col clima: il resto del gioco resta quella senza. La convergenza non si fa: l'utente non la vuole.
+Fatto il 27 dicembre: 43 pezzi, compresi i fili in 3D, vista "Clima", stazione di ricarica usabile (Diagnosi, scheda "Gas clima"), 21 guasti e 16 prove, tavola dello schema, 14 lezioni. Guida: `docs/parti/clima.md`. Prove: `solo_clima.gd`, `tests/test_clima.py`, `tests/test_clima_gas.py`. E' la versione col clima: il resto del gioco resta quella senza. La convergenza non si fa: l'utente non la vuole.
 
 ## Impara: le procedure passo per passo
 

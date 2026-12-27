@@ -15548,5 +15548,35 @@
   ],
   "passo_mm": 0.42,
   "raggio_mm": 0.42
+ },
+ "comandi_clima_buoni": {
+  "file": "comandi_clima_buoni",
+  "min_mm": [
+   -591.234,
+   -771.234,
+   703.766
+  ],
+  "lati_mm": [
+   83.79,
+   186.69,
+   58.8
+  ],
+  "passo_mm": 1.47,
+  "raggio_mm": 1.47
+ },
+ "comandi_clima_consumati": {
+  "file": "comandi_clima_consumati",
+  "min_mm": [
+   -591.234,
+   -771.234,
+   703.766
+  ],
+  "lati_mm": [
+   83.79,
+   186.69,
+   58.8
+  ],
+  "passo_mm": 1.47,
+  "raggio_mm": 1.47
  }
 }

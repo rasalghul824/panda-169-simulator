@@ -29,6 +29,8 @@
   {"nome": "filtro_abitacolo", "id": "filtro_abitacolo", "p": [0.0, 0.0, 0.0]},
   {"nome": "scatola_clima", "id": "scatola_clima", "p": [0.0, 0.0, 0.0]},
   {"nome": "vaschetta_condensa", "id": "vaschetta_condensa", "p": [0.0, 0.0, 0.0]},
+  {"nome": "comandi_clima", "id": "comandi_clima", "p": [0.0, 0.0, 0.0]},
+  {"nome": "cablaggio_clima", "id": "cablaggio_clima", "p": [0.0, 0.0, 0.0]},
   {"nome": "stazione_clima", "id": "stazione_clima", "p": [0.0, 0.0, 0.0]},
   {"nome": "vite_clima_m10 compressore 0", "id": "vite_clima_m10", "p": [-400.3004, -360.05, 78.0675], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
   {"nome": "vite_clima_m10 compressore 1", "id": "vite_clima_m10", "p": [-305.5, -360.05, 58.7801], "base": [[-1.0, 0.0, 0.0], [-0.0, -1.0, -0.0], [0.0, -0.0, 1.0]]},
