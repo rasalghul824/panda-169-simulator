@@ -3,8 +3,8 @@
  "nome": "Vite del sensore giri",
  "gruppo": "freni_anteriori",
  "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
- "quantita_per_auto": 2,
- "nota": "Misure stimate. La coppia della casa non e' stata trovata: quella del gioco e' un ordine di grandezza.",
+ "quantita_per_auto": 4,
+ "nota": "Misure stimate: la stessa davanti e dietro, da confermare. La coppia della casa non e' stata trovata: quella del gioco e' un ordine di grandezza.",
  "codici": {
   "oem": [],
   "equivalenti": []
@@ -33,7 +33,7 @@
    "valore": 10.0,
    "unita": "mm",
    "stato": "da_confermare",
-   "nota": "Potrebbe essere Torx."
+   "nota": "Potrebbe essere Torx: per il dietro un articolo di un negozio (goparts_giri_post) dice stella esterna E10."
   },
   "altezza_testa": {
    "valore": 5.5,

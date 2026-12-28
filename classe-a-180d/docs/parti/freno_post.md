@@ -10,7 +10,7 @@ Passo 3a. Vista `freno_posteriore`, 26 passi, due lati. Posti: `game/dati/freno_
 - **Pastiglie** WVA 22986, 106,2 x 48,8 x 17,3, uguali dentro e fuori, senza spia.
 - **Pinza**: un pistoncino da 38, ghisa, **dietro l'asse**, per freno di stazionamento **elettrico**. Destra A 247 423 20 00, sinistra A 247 423 19 00.
 - **Tubo** A 247 420 36 00: TRW 315 mm, femmina M10x1, occhiello per vite M12x1.
-- **Mozzo** per codice U54, A 247 356 02 00: flangia 148,9, larghezza 64,5, quattro viti.
+- **Mozzo**, parapolvere e sensore giri: passo 3c, `mozzo_post.md`.
 - Cerchio, gomma, valvola e bulloni: quelli davanti.
 
 ## Freno di stazionamento elettrico: confermato, con un limite
@@ -52,7 +52,7 @@ Due dita e finestra della pinza, telaio chiuso del supporto coi tubi lunghi, mot
 
 ## Stimato
 
-Tutte le misure di pinza, supporto, motorino e posti dei pezzi. L'angolo della pinza: qui e' orizzontale. Perni, cuffie, vite del disco, vite forata, rondelle, raccordo e viti del mozzo sono **i pezzi davanti riusati**. Dentro la pinza (vite e madrevite) e' un disegno nostro, dal principio; che il pistoncino si spinga senza girare e' da confermare.
+Tutte le misure di pinza, supporto, motorino e posti dei pezzi. L'angolo della pinza: qui e' orizzontale. Perni, cuffie, vite del disco, vite forata, rondelle e raccordo sono **i pezzi davanti riusati**. Dentro la pinza (vite e madrevite) e' un disegno nostro, dal principio; che il pistoncino si spinga senza girare e' da confermare.
 
 **Coppie: nessuna trovata.** Il gioco usa 28 Nm per la pinza e 115 per il supporto, ordini di grandezza da altre Mercedes (2006-2015: 25 e 115) e dal forum per il davanti, e lo dice.
 
@@ -75,7 +75,7 @@ Al ritorno: prima il pedale, poi si chiude il modo officina.
 
 ## Manca
 
-Smontaggio del mozzo e del parapolvere, sensore giri dietro (3c); spurgo con gli attrezzi (6); cavo e spina del motorino (18); strumento di diagnosi e taratura (22).
+Spurgo con gli attrezzi (6); cavo e spina del motorino (18); strumento di diagnosi e taratura (22).
 
 ## Guasti
 

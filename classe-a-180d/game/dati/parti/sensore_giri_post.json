@@ -1,0 +1,132 @@
+{
+ "id": "sensore_giri_post",
+ "nome": "Sensore giri ruota posteriore",
+ "gruppo": "freni_posteriori",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 2,
+ "nota": "Quello per il ponte torcente (codice U54). Attivo, a effetto Hall, senza cavo: la spina dell'impianto si infila sul sensore. Entra nel coperchio del mozzo e legge l'anello magnetico li' dentro. Col multilink (U55) e' un altro, A 247 905 01 00. Spina e cavo lato auto arrivano al passo 18.",
+ "codici": {
+  "oem": [
+   "A 247 905 86 00"
+  ],
+  "equivalenti": [
+   "Hella 6PU 358 217-061",
+   "TRW GBS2805",
+   "A.B.S. 32284",
+   "febi 193635",
+   "Topran 410 865"
+  ]
+ },
+ "materiale": {
+  "nome": "plastica",
+  "densita_kg_m3": 1400
+ },
+ "quote": {
+  "lunghezza_totale": {
+   "valore": 46.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_abs",
+   "nota": "Hella, TRW, Textar, Wagner, A.B.S., Bogap: tutti 46."
+  },
+  "sonda": {
+   "valore": 18.5,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "triscan_giri_post",
+   "nota": "Triscan 8180 23216, 'profondita' di montaggio'. La foto di Hella da' lo stesso."
+  },
+  "larghezza": {
+   "valore": 34.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_abs",
+   "nota": "Bogap C7117178: ingombro della flangia."
+  },
+  "altezza": {
+   "valore": 20.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_abs",
+   "nota": "Bogap C7117178. Che cosa misura non e' detto: qui e' la flangia per l'altro verso."
+  },
+  "diametro_sonda": {
+   "valore": 9.8,
+   "unita": "mm",
+   "stato": "da_foto"
+  },
+  "spessore_flangia": {
+   "valore": 5.0,
+   "unita": "mm",
+   "stato": "da_foto"
+  },
+  "distanza_vite": {
+   "valore": 18.0,
+   "unita": "mm",
+   "stato": "da_foto"
+  },
+  "contatti": {
+   "valore": 2,
+   "unita": "n",
+   "stato": "catalogo",
+   "fonte": "autodoc_abs"
+  },
+  "aria": {
+   "valore": 1.0,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Tra punta e anello magnetico. Non si regola: la da' la flangia."
+  }
+ },
+ "varianti": {
+  "nuovo": {
+   "etichetta": "Nuovo",
+   "modello": "res://modelli/sensore_giri_post_nuovo.glb"
+  },
+  "ossidato": {
+   "etichetta": "Ossidato",
+   "modello": "res://modelli/sensore_giri_post_ossidato.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Guarda dentro la spina, poi l'anello di tenuta e la punta.",
+  "nuovo": {
+   "esito": 0,
+   "testo": "Contatti lucidi, anello arancio intero, punta pulita."
+  },
+  "ossidato": {
+   "esito": 2,
+   "testo": "Verde dentro la spina: è entrata acqua, i contatti sono mangiati. Si cambia il sensore e si guarda anche la spina dell'auto."
+  }
+ },
+ "mostra": [
+  [
+   "Lunghezza",
+   "lunghezza_totale"
+  ],
+  [
+   "Dentro il mozzo",
+   "sonda"
+  ],
+  [
+   "Contatti",
+   "contatti"
+  ],
+  [
+   "Aria",
+   "aria"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {
+  "autodoc_abs": "https://www.autodoc.co.uk/car-parts/abs-sensor-10138/mercedes-benz/a-class/a-class-w177/142476-a-180-d-177-010",
+  "autodoc_giri_post": "https://www.autodoc.co.uk/car-parts/oem/a2479058600",
+  "hella_giri_post": "https://www.autodoc.co.uk/hella/21881206",
+  "triscan_giri_post": "https://www.autodoc.co.uk/triscan/20297811"
+ },
+ "codice_nota": "Un articolo di un negozio (go-parts) da' altri codici per la stessa auto e avvisa lui stesso che non concordano. Qui vale quello di Hella e di altre venti marche, che dicono U54."
+}

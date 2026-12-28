@@ -16,6 +16,12 @@ def esagono(chiave, z0, z1):
     return tornito("esagono", [(0, z0), (e - 1, z0), (e, z0 + 0.7), (e, z1 - 0.7), (e - 1, z1), (0, z1)], 6)
 
 
+def stella(diametro, z0, z1, smusso=0.0):
+    """Testa a stella di fuori (Torx esterno): sei lobi tondi, diametro da punta a punta."""
+    p = [(diametro / 2 * (0.86 + 0.14 * math.cos(math.radians(6 * a))) * f(math.radians(a))) for a in range(0, 360, 5) for f in (math.cos, math.sin)]
+    return estruso("stella", list(zip(p[::2], p[1::2])), z0, z1, smusso)
+
+
 def filetto(raggio, passo, z0, z1, cresta):
     """Punti (r, z) di un filetto maschio tra z0 e z1, con le creste alle quote cresta + k * passo."""
     z = cresta + passo * math.ceil((z0 + passo / 2 - cresta) / passo)

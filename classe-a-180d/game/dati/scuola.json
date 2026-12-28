@@ -526,6 +526,49 @@
    "nota": "Il cavo e la spina lato auto non ci sono ancora: arrivano con l'impianto elettrico."
   },
   {
+   "id": "sensore_giri_post",
+   "titolo": "Cambiare il sensore giri dietro",
+   "gruppo": "Freni",
+   "livello": 1,
+   "tempo": "30 min per ruota",
+   "vista": "mozzo_posteriore",
+   "passi": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "vite_sensore_tolta",
+    "sensore_tolto"
+   ],
+   "quando": [
+    "Spie di antibloccaggio e stabilità accese insieme",
+    "Una ruota dietro segna zero con lo strumento di diagnosi",
+    "Verde nella spina"
+   ],
+   "serve": [
+    "Sensore per ponte torcente (codice U54), con l'anello di tenuta",
+    "Bussola da 10 e bussola a stella E10: la testa è da confermare",
+    "Pulitore per contatti, straccio"
+   ],
+   "sicurezza": [
+    "Cavalletti sotto l'auto, cunei alle ruote DAVANTI e cambio in P: il cric alza, non regge.",
+    "Quadro spento prima di staccare la spina."
+   ],
+   "extra": [
+    [
+     "sensore_tolto=1",
+     "guarda_spina_post"
+    ],
+    [
+     "fine",
+     "prova_sensore"
+    ]
+   ],
+   "pezzi": [
+    "sensore_giri_post"
+   ],
+   "nota": "Il freno non si tocca. Cavo e spina lato auto arrivano con l'impianto elettrico. In che punto guardi il sensore è stimato."
+  },
+  {
    "id": "parapolvere_ant",
    "titolo": "Cambiare il parapolvere",
    "gruppo": "Freni",
@@ -571,6 +614,63 @@
     "parapolvere_ant"
    ],
    "nota": ""
+  },
+  {
+   "id": "parapolvere_post",
+   "titolo": "Cambiare il parapolvere dietro",
+   "gruppo": "Freni",
+   "livello": 2,
+   "tempo": "2 ore per ruota",
+   "vista": "mozzo_posteriore",
+   "passi": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "vite_sensore_tolta",
+    "sensore_tolto",
+    "modo_officina",
+    "viti_pinza_tolte",
+    "pinza_tolta",
+    "pistoncino_dentro",
+    "pastiglie_tolte",
+    "viti_supporto_tolte",
+    "supporto_tolto",
+    "vite_disco_tolta",
+    "disco_tolto",
+    "viti_mozzo_tolte",
+    "mozzo_tolto",
+    "parapolvere_tolto"
+   ],
+   "quando": [
+    "Raschio di latta a ogni giro che non passa raddrizzandolo",
+    "Lamiera bucata dalla ruggine"
+   ],
+   "serve": [
+    "Parapolvere del lato giusto",
+    "Quattro viti del mozzo NUOVE e viti della pinza nuove",
+    "Strumento di diagnosi col modo officina",
+    "Bussola a stella E14 (da confermare), leva lunga, dinamometrica"
+   ],
+   "sicurezza": [
+    "Cavalletti sotto l'auto, cunei alle ruote DAVANTI e cambio in P: qui il freno di stazionamento va aperto.",
+    "Il motorino può partire da solo e schiaccia le dita: modo officina PRIMA di mettere le mani, quadro spento prima di staccare la spina, e nessuno tocchi il tasto.",
+    "Le coppie qui NON sono quelle della casa: le viti del mozzo tengono la ruota. Cercale sul manuale ufficiale prima di toccare un'auto vera.",
+    "Bordi taglienti: guanti."
+   ],
+   "extra": [
+    [
+     "parapolvere_tolto=1",
+     "guarda_mozzo_post"
+    ],
+    [
+     "fine",
+     "gira_libero_post"
+    ]
+   ],
+   "pezzi": [
+    "parapolvere_post"
+   ],
+   "nota": "Davanti il parapolvere ha le sue viti. Dietro è stretto dal mozzo: per una lamiera si smonta tutto. Prima di farlo prova a raddrizzarla."
   },
   {
    "id": "togliere_gamba_ant",
@@ -878,6 +978,63 @@
     "vite_mozzo_ant"
    ],
    "nota": "Il cuscinetto non si pressa: su quest'auto arriva già dentro il mozzo."
+  },
+  {
+   "id": "mozzo_post",
+   "titolo": "Cambiare il cuscinetto dietro",
+   "gruppo": "Ruote",
+   "livello": 2,
+   "tempo": "1 ora e tre quarti per lato",
+   "vista": "mozzo_posteriore",
+   "passi": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "vite_sensore_tolta",
+    "sensore_tolto",
+    "modo_officina",
+    "viti_pinza_tolte",
+    "pinza_tolta",
+    "pistoncino_dentro",
+    "pastiglie_tolte",
+    "viti_supporto_tolte",
+    "supporto_tolto",
+    "vite_disco_tolta",
+    "disco_tolto",
+    "viti_mozzo_tolte",
+    "mozzo_tolto"
+   ],
+   "quando": [
+    "Rombo da dietro che cresce con la velocità e cambia in curva",
+    "Ruota dietro che gira ruvida o balla"
+   ],
+   "serve": [
+    "Mozzo per ponte torcente (codice U54) con le sue quattro viti",
+    "Viti della pinza nuove",
+    "Strumento di diagnosi col modo officina",
+    "Bussola a stella E14 (da confermare), leva lunga, mazzuolo, dinamometrica"
+   ],
+   "sicurezza": [
+    "Cavalletti sotto l'auto, cunei alle ruote DAVANTI e cambio in P: qui il freno di stazionamento va aperto.",
+    "Il motorino può partire da solo e schiaccia le dita: modo officina PRIMA di mettere le mani, quadro spento prima di staccare la spina, e nessuno tocchi il tasto.",
+    "Le coppie qui NON sono quelle della casa: le viti del mozzo tengono la ruota. Senza quelle vere non si fa.",
+    "L'anello del sensore giri è una calamita sottile, sotto il coperchio: via utensili magnetici, e niente colpi lì."
+   ],
+   "extra": [
+    [
+     "mozzo_tolto=1",
+     "guarda_mozzo_post"
+    ],
+    [
+     "fine",
+     "dopo_il_mozzo"
+    ]
+   ],
+   "pezzi": [
+    "mozzo_post",
+    "vite_mozzo_post"
+   ],
+   "nota": "Dietro non c'è la semiasse: niente estrattore, niente sfera da staccare. Le stesse quattro viti stringono anche il parapolvere, che può restare al suo posto."
   }
  ],
  "extra": {
@@ -1154,6 +1311,33 @@
    ],
    "perche": "L'aria si schiaccia, il liquido no: con una bolla dentro l'auto non frena.",
    "attento": "Nel gioco per ora si legge: gli attrezzi dello spurgo arrivano al passo 6."
+  },
+  "guarda_mozzo_post": {
+   "titolo": "Confronta vecchio e nuovo",
+   "fai": [
+    "Stessi fori, stessa altezza, stesso coperchio",
+    "Gira il mozzo nuovo a mano: liscio e senza gioco",
+    "Guarda il parapolvere e la faccia dell'asse, finché li vedi"
+   ],
+   "perche": "Per quest'auto esistono due mozzi dietro diversi, secondo il tipo di asse (codice U54 o U55): se è quello sbagliato si vede adesso."
+  },
+  "guarda_spina_post": {
+   "titolo": "Guarda la spina dell'auto",
+   "fai": [
+    "Dentro: niente verde, niente acqua",
+    "Contatti dritti e gomma della tenuta al suo posto",
+    "Se è rovinata si ripara prima di montare il sensore nuovo"
+   ],
+   "perche": "Il sensore nuovo in una spina bagnata dura un inverno."
+  },
+  "gira_libero_post": {
+   "titolo": "Prima della ruota",
+   "fai": [
+    "Gira il disco a mano: non deve raschiare",
+    "Se tocca, piega appena la lamiera con le dita",
+    "Freno di stazionamento tirato e aperto due o tre volte"
+   ],
+   "perche": "Con la ruota montata al parapolvere non ci arrivi più."
   }
  },
  "passi": {
@@ -2938,6 +3122,297 @@
     ],
     "perche": "In due giri e in diagonale il cerchio appoggia piano su tutta la faccia.",
     "attento": "Se la coppia non è sicura, l'auto non si muove."
+   }
+  },
+  "mozzo_posteriore": {
+   "alzata=1": {
+    "fai": [
+     "Cunei davanti e dietro le ruote DAVANTI, cambio in P",
+     "Leva lunga: mezzo giro per bullone, col freno di stazionamento ancora tirato",
+     "Alza dietro, metti i cavalletti, prova a scuotere, poi apri il freno di stazionamento"
+    ],
+    "perche": "Il freno di stazionamento sta proprio sulle ruote che smonti: aperto quello, l'auto la tengono i cunei e la P.",
+    "attento": "Il cric alza, il cavalletto regge."
+   },
+   "bulloni_ruota_tolti=1": {
+    "fai": [
+     "Togli i bulloni, per ultimo uno di quelli in alto",
+     "Tieni la ruota con una mano",
+     "Mettili su un panno pulito"
+    ],
+    "perche": "Con l'ultimo in alto la ruota resta appesa e non cade sui piedi."
+   },
+   "ruota_tolta=1": {
+    "fai": [
+     "Tira dritto, a due mani",
+     "Non toccare il disco con la ruota",
+     "Appoggiala sdraiata, faccia bella in alto"
+    ],
+    "perche": "Il cerchio in lega si riga e il disco non vuole colpi."
+   },
+   "modo_officina=1": {
+    "fai": [
+     "Collega lo strumento di diagnosi, quadro acceso, batteria carica",
+     "Freno di stazionamento, modo officina (il nome cambia da strumento a strumento)",
+     "Aspetta che il motorino finisca e che lo strumento dica fatto"
+    ],
+    "perche": "Il motorino gira la vite e tira indietro la madrevite: solo così il pistoncino ha posto per rientrare.",
+    "attento": "Mani lontane finché si muove. Senza strumento NON si fa: niente pila sulla spina, niente forza sul pistoncino."
+   },
+   "viti_pinza_tolte=1": {
+    "fai": [
+     "Quadro spento, poi stacca la spina del motorino",
+     "Chiave sull'esagono del perno, per tenerlo fermo",
+     "Svita la vite dietro, prima una poi l'altra"
+    ],
+    "perche": "Con la spina staccata il motorino non può partire mentre lavori.",
+    "attento": "Il cavo qui non c'è ancora: nel gioco questo passo manca."
+   },
+   "pinza_tolta=1": {
+    "fai": [
+     "Muovi la pinza avanti e indietro per scostare le pastiglie",
+     "Sfilala all'indietro",
+     "Appendila al gancio"
+    ],
+    "perche": "Dietro pesa di più: c'è il motorino. Tubo e cavo non la devono reggere.",
+    "attento": "Non premere più il pedale e non toccare il tasto del freno di stazionamento: il pistoncino può uscire."
+   },
+   "pistoncino_dentro=1": {
+    "fai": [
+     "Guarda la vaschetta: se è al MAX togli un po' di liquido",
+     "Arretratore dritto sul pistoncino",
+     "Spingi piano, fino in fondo. Non si gira: si spinge"
+    ],
+    "perche": "In modo officina la madrevite è già indietro e non fa resistenza.",
+    "attento": "Se è duro, fermati: o il modo officina non è finito, o la pinza è da cambiare. Che si spinga senza girare è come fanno di solito le pinze col motorino: da confermare per questa."
+   },
+   "pastiglie_tolte=1": {
+    "fai": [
+     "Spingi l'interna verso l'auto e sfilala",
+     "Tira l'esterna verso di te",
+     "Prova se le ali scorrevano libere"
+    ],
+    "perche": "Se ci vuole la leva per toglierle, la ruggine le teneva contro il disco."
+   },
+   "viti_supporto_tolte=1": {
+    "fai": [
+     "Spazzola il filetto che sporge",
+     "Leva lunga, due viti dal lato interno",
+     "Tieni il supporto prima di togliere l'ultima"
+    ],
+    "perche": "Sono le viti che reggono tutta la frenata: sono strette forte."
+   },
+   "supporto_tolto=1": {
+    "fai": [
+     "Sfilalo all'indietro",
+     "Togli le quattro mollette",
+     "Spazzola le sedi fino al metallo e guarda se sono mangiate"
+    ],
+    "perche": "Dietro prende tutta l'acqua che alzano le ruote davanti: qui la ruggine lavora più in fretta."
+   },
+   "vite_disco_tolta=1": {
+    "fai": [
+     "Pulisci l'impronta",
+     "Inserto Torx ben a fondo",
+     "Un colpo secco, poi svita"
+    ],
+    "perche": "Un'impronta sporca si arrotonda subito, e poi serve il trapano."
+   },
+   "disco_tolto=1": {
+    "fai": [
+     "Due mani, tira dritto",
+     "Se non viene: sbloccante attorno al centraggio e mazzuolo di gomma sulla campana, girando"
+    ],
+    "perche": "La ruggine lo incolla al mozzo.",
+    "attento": "Il mozzo ha il cuscinetto e l'anello magnetico attaccati: se lo riusi, niente martellate."
+   },
+   "disco_tolto=0": {
+    "fai": [
+     "Spazzola la faccia del mozzo fino al metallo",
+     "Disco nuovo sgrassato col pulitore freni",
+     "Allinea il foro della vite"
+    ],
+    "perche": "Un granello lì sotto e il disco gira storto: il pedale vibra."
+   },
+   "vite_disco_tolta=0": {
+    "fai": [
+     "Imboccala con le dita",
+     "Dinamometrica, coppia piccola"
+    ],
+    "perche": "Tiene fermo il disco solo finché monti la ruota."
+   },
+   "supporto_tolto=0": {
+    "fai": [
+     "Sedi spazzolate, mollette a posto",
+     "Infilalo attorno al disco"
+    ],
+    "perche": "Le pastiglie devono scorrere libere."
+   },
+   "viti_supporto_tolte=0": {
+    "fai": [
+     "Filetti puliti",
+     "Tutte e due a mano",
+     "Poi dinamometrica"
+    ],
+    "perche": "Se si allentano si perde il freno, e anche quello di stazionamento.",
+    "attento": "Coppia della casa non trovata: quella del gioco è un ordine di grandezza."
+   },
+   "pastiglie_tolte=0": {
+    "fai": [
+     "Attrito verso il disco: sembra ovvio, succede",
+     "Ali dentro le mollette",
+     "Provale col dito: scorrono"
+    ],
+    "perche": "Una pastiglia che forza resta appoggiata e scalda."
+   },
+   "pinza_tolta=0": {
+    "fai": [
+     "Togli la pinza dal gancio",
+     "Controlla che tubo e cavo non siano girati",
+     "Infilala sulle pastiglie"
+    ],
+    "perche": "Se non entra, il pistoncino non è tutto indietro."
+   },
+   "viti_pinza_tolte=0": {
+    "fai": [
+     "Viti nuove, imboccate a mano",
+     "Tieni fermo il perno",
+     "Dinamometrica, poi riattacca la spina"
+    ],
+    "perche": "Con le pastiglie arrivano viti nuove: quelle vecchie si buttano.",
+    "attento": "Coppia della casa non trovata: quella del gioco è un ordine di grandezza."
+   },
+   "pistoncino_dentro=0": {
+    "fai": [
+     "Premi il pedale piano, più volte",
+     "Fermati quando è duro",
+     "Ricontrolla il livello"
+    ],
+    "perche": "Il liquido porta il pistoncino contro la pastiglia: al motorino resta da fare solo l'ultimo pezzetto.",
+    "attento": "PRIMA il pedale, poi il motorino."
+   },
+   "modo_officina=0": {
+    "fai": [
+     "Mani fuori, tutti lontani dalla ruota",
+     "Dallo strumento: chiudi il modo officina",
+     "Tira e rilascia il freno di stazionamento due o tre volte",
+     "Guarda che la spia si spenga"
+    ],
+    "perche": "La madrevite torna contro il pistoncino, e da lì il freno di stazionamento riparte con la corsa giusta.",
+    "attento": "Se resta una spia accesa o una ruota frenata, l'auto non esce."
+   },
+   "ruota_tolta=0": {
+    "fai": [
+     "Spazzola la faccia del disco e quella del cerchio",
+     "Valvola in linea coi segni che avevi fatto",
+     "Un perno di centraggio in un foro alto aiuta a infilarla"
+    ],
+    "perche": "Un granello tra cerchio e disco fa allentare i bulloni."
+   },
+   "bulloni_ruota_tolti=0": {
+    "fai": [
+     "Tutti e cinque con le dita, filetti asciutti",
+     "Accostali in diagonale con la chiave",
+     "Non dare ancora la coppia"
+    ],
+    "perche": "La sfera centra la ruota: se ne stringi uno solo resta storta.",
+    "attento": "Niente olio, niente grasso, niente avvitatore per stringere."
+   },
+   "alzata=0": {
+    "fai": [
+     "Abbassa finché la gomma tocca e non gira",
+     "Dinamometrica a 80, in diagonale",
+     "Poi a 130, stesso ordine"
+    ],
+    "perche": "In due giri e in diagonale il cerchio appoggia piano su tutta la faccia.",
+    "attento": "Se la coppia non è sicura, l'auto non si muove."
+   },
+   "vite_sensore_tolta=1": {
+    "fai": [
+     "Quadro spento, poi stacca la spina",
+     "Guarda dentro la spina: verde vuol dire acqua",
+     "Pulisci attorno e togli la vite"
+    ],
+    "perche": "Lo sporco attorno al foro cadrebbe nel coperchio, sull'anello magnetico.",
+    "attento": "La testa della vite è da confermare: esagono da 10 o stella esterna E10. Prova prima di forzare."
+   },
+   "sensore_tolto=1": {
+    "fai": [
+     "Giralo a destra e a sinistra con le dita",
+     "Sfilalo dritto",
+     "Tappa il foro con uno straccio pulito"
+    ],
+    "perche": "Dietro quel foro ci sono l'anello magnetico e il cuscinetto: l'acqua lì dentro lo rovina.",
+    "attento": "Coperchio e sensore sono di plastica: niente leva."
+   },
+   "viti_mozzo_tolte=1": {
+    "fai": [
+     "Spazzola le teste, sbloccante, dieci minuti",
+     "Bussola a stella E14 ben a fondo, leva lunga",
+     "Un quarto di giro per una, in croce"
+    ],
+    "perche": "La stella sta fuori, sulla testa: un esagono da 13 sembra entrare e mangia le punte.",
+    "attento": "Dal mozzo nuovo arrivano col frenafiletti già sopra: per questo le vecchie partono dure."
+   },
+   "mozzo_tolto=1": {
+    "fai": [
+     "Una mano sul parapolvere, che adesso è libero",
+     "Colpi di mazzuolo sulla flangia, girando",
+     "Tiralo dritto, a due mani"
+    ],
+    "perche": "La ruggine lo incolla nel foro dell'asse: facendo leva pieghi il parapolvere.",
+    "attento": "Pesa più di tre chili e mezzo: non sui piedi."
+   },
+   "parapolvere_tolto=1": {
+    "fai": [
+     "Tiralo dritto verso di te",
+     "Segna da che parte guarda l'apertura",
+     "Prova una riga sulla lamiera: se è storta tocca il disco"
+    ],
+    "perche": "Destro e sinistro sono speculari: scambiarli è facile.",
+    "attento": "Bordi taglienti: guanti."
+   },
+   "parapolvere_tolto=0": {
+    "fai": [
+     "Spazzola la faccia dell'asse fino al metallo",
+     "Apertura verso la pinza",
+     "Quattro fori in linea coi quattro dell'asse"
+    ],
+    "perche": "Sta stretto tra mozzo e asse: quello che resta lì sotto mette storta la ruota."
+   },
+   "mozzo_tolto=0": {
+    "fai": [
+     "Foro dell'asse pulito e asciutto",
+     "Torretta del sensore dove stava prima",
+     "Spingilo dritto finché le orecchie appoggiano"
+    ],
+    "perche": "Se la torretta guarda altrove, sensore e cavo non arrivano al loro posto.",
+    "attento": "Niente calamite vicino al coperchio: sotto c'è l'anello magnetico."
+   },
+   "viti_mozzo_tolte=0": {
+    "fai": [
+     "Viti nuove, tutte e quattro a mano",
+     "Accostale in croce, tenendo in linea il parapolvere",
+     "Dinamometrica, sempre in croce"
+    ],
+    "perche": "In croce la flangia appoggia piatta. E stringi due pezzi insieme: mozzo e parapolvere.",
+    "attento": "Coppia della casa non trovata: queste viti tengono la ruota. Cercala prima di farlo davvero."
+   },
+   "sensore_tolto=0": {
+    "fai": [
+     "Foro pulito, anello di tenuta nuovo e umido di grasso per freni",
+     "Infilalo dritto",
+     "Spingi finché la flangia appoggia"
+    ],
+    "perche": "La distanza dall'anello magnetico la dà la flangia: se non appoggia, il segnale è debole."
+   },
+   "vite_sensore_tolta=0": {
+    "fai": [
+     "Imboccala a mano",
+     "Dinamometrica piccola",
+     "Spina asciutta, attaccata finché scatta"
+    ],
+    "perche": "Sotto c'è solo un inserto di metallo nella plastica: con troppa forza gira tutto."
    }
   }
  }

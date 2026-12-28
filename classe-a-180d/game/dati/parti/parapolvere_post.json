@@ -4,7 +4,7 @@
  "gruppo": "freni_posteriori",
  "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
  "quantita_per_auto": 2,
- "nota": "Ce ne sono due. A 247 423 02 20 e' in elenco per auto a trazione integrale, quindi multilink. A 247 423 10 00, venduto per W177 e W247, ha i fori chiusi: che sia quello del ponte torcente e' dedotto, DA CONFERMARE. E' stretto tra mozzo e asse: per toglierlo si toglie il mozzo (passo 3c).",
+ "nota": "Ce ne sono due. A 247 423 02 20 e' in elenco per auto a trazione integrale, quindi multilink. A 247 423 10 00, venduto per W177 e W247, ha i fori chiusi: che sia quello del ponte torcente e' dedotto, DA CONFERMARE. E' stretto tra mozzo e asse: per toglierlo si toglie prima il mozzo.",
  "codici": {
   "oem": [
    "A 247 423 10 00"

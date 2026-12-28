@@ -1,6 +1,6 @@
 class_name Retrotreno
 extends Montaggio
-## Ruota e freno dietro, coi loro movimenti. I passi li hanno le viste che ne nascono: FrenoPosteriore.
+## Ruota e freno dietro, coi loro movimenti. I passi li hanno le viste che ne nascono: FrenoPosteriore, MozzoPosteriore.
 ## Posti e strade di uscita in dati/freno_post.json, gli stessi delle prove in tests/test_freno_post.py. Da questa parte x = ALTO e y = INDIETRO:
 ## i pezzi stanno sotto un nodo, "lato", girato di mezzo giro rispetto al davanti. Cosi' la pinza finisce dietro l'asse.
 ## L'asse vero arriva al passo 4: "attacco" e' un segnaposto. Qui la sospensione non lavora: per alzare la ruota scende il pavimento.
@@ -132,6 +132,34 @@ var disco_tolto := 0.0:
 		disco_tolto = v
 		_via("disco", v)
 		_nascondi("disco", v)
+var vite_sensore_tolta := 0.0:
+	set(v):
+		vite_sensore_tolta = v
+		_svita("vite sensore", 30.0 * v, 11.0, 1.0)
+		_nascondi("vite sensore", v)
+## Esce dalla torretta del coperchio, verso il centro dell'auto.
+var sensore_tolto := 0.0:
+	set(v):
+		sensore_tolto = v
+		_via("sensore", v)
+		_nascondi("sensore", v)
+## Quattro viti da dietro l'asse: tengono insieme mozzo e parapolvere.
+var viti_mozzo_tolte := 0.0:
+	set(v):
+		viti_mozzo_tolte = v
+		for k in 4:
+			_svita("vite mozzo %d" % k, 60.0 * v, 18.0, 1.5)
+			_nascondi("vite mozzo %d" % k, v)
+var mozzo_tolto := 0.0:
+	set(v):
+		mozzo_tolto = v
+		_via("mozzo", v)
+		_nascondi("mozzo", v)
+var parapolvere_tolto := 0.0:
+	set(v):
+		parapolvere_tolto = v
+		_via("parapolvere", v)
+		_nascondi("parapolvere", v)
 
 
 ## Perni e cuffie escono da soli, oppure restano nel supporto e se ne vanno con lui.
@@ -223,7 +251,16 @@ func monta(usato: bool, sinistra := false) -> void:
 	r = m.quota("raggio_viti")
 	for k in 4:
 		a = deg_to_rad(m.quota("angolo_viti") + 90.0 * k)
-		_aggiungi("vite mozzo %d" % k, "vite_mozzo_ant", usato, Transform3D(girata, qui(r * cos(a), r * sin(a), p.vite_mozzo_z)), lato)
+		_aggiungi("vite mozzo %d" % k, "vite_mozzo_post", usato, Transform3D(girata, qui(r * cos(a), r * sin(a), p.vite_mozzo_z)), lato)
+	# Sensore giri: la flangia appoggia in cima alla torretta del coperchio, l'orecchia guarda il centro del mozzo.
+	a = deg_to_rad(p.sensore_angolo)
+	r = m.quota("raggio_sensore")
+	var verso := Vector2(cos(a), sin(a))
+	var z_sensore: float = p.mozzo + m.quota("altezza_centraggio") - m.quota("altezza_totale")
+	var dietro := Basis(Vector3.UP, a) * Basis(Vector3.BACK, PI)
+	_aggiungi("sensore", "sensore_giri_post", usato, Transform3D(dietro, qui(r * verso.x, r * verso.y, z_sensore)), lato)
+	r -= m.quota("distanza_vite_sensore")
+	_aggiungi("vite sensore", "vite_sensore_ant", usato, Transform3D(dietro, qui(r * verso.x, r * verso.y, z_sensore - Parte.carica("sensore_giri_post").quota("spessore_flangia"))), lato)
 	var tira: float = (p.torre_z - (p.perno_z + scorre) - p.collare_perno) / Parte.carica("cuffia_perno_ant").quota("lunghezza")
 	for s: float in [-1.0, 1.0]:
 		var alto := s > 0.0

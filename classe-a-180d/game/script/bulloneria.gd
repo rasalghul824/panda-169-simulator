@@ -67,7 +67,7 @@ static func _in(radice: Node3D, n: Node3D) -> Transform3D:
 static var _impronte := {}
 
 
-## Che attrezzo vuole: ["esagono", mm], ["brugola", mm] o ["torx", T]. Vuoto se non e' una vite.
+## Che attrezzo vuole: ["esagono", mm], ["brugola", mm], ["torx", T] o ["torx_esterno", E]. Vuoto se non e' una vite.
 static func impronta(id: String) -> Array:
 	if _impronte.has(id):
 		return _impronte[id]
@@ -75,7 +75,9 @@ static func impronta(id: String) -> Array:
 	var p := Parte.carica(id)
 	if p and not id in A_MANO and _vite(id):
 		var q: Dictionary = p.dati.quote
-		if q.has("impronta"):
+		if q.has("torx_esterno"):
+			r = ["torx_esterno", int(q.torx_esterno.valore)]
+		elif q.has("impronta"):
 			r = ["torx", int(q.impronta.valore)]
 		elif q.has("chiave_esagonale") and not q.has("chiave"):
 			r = ["brugola", int(q.chiave_esagonale.valore)]

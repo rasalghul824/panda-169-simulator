@@ -2,7 +2,7 @@
  "nota": "Diagnosi su tutta l'auto. Una prova ha `sano`; un guasto dice in `esiti` che cosa si legge di diverso. Conti in game/script/paziente.gd.",
  "attendibilita": {
   "catalogo": "Spessori del disco: Brembo. Spessore delle pastiglie nuove: cataloghi. Dietro: disco 11 e minimo 9, tre marche. Che cosa dicono le spie del freno di stazionamento: manuale d'uso ufficiale W177, agosto 2022.",
-  "stimato": "Minuti delle prove, valori letti, sintomi. Minimo dell'attrito: da confermare. Limite di 1,6 mm del battistrada: da confermare. Sospensioni e trasmissione: tutti gli esiti e i sintomi sono casi tipici, non misure su quest'auto. Prova sulla spina del motorino: dal principio di un motorino a due fili, non da un dato della casa."
+  "stimato": "Minuti delle prove, valori letti, sintomi. Minimo dell'attrito: da confermare. Limite di 1,6 mm del battistrada: da confermare. Sospensioni e trasmissione: tutti gli esiti e i sintomi sono casi tipici, non misure su quest'auto. Prova sulla spina del motorino: dal principio di un motorino a due fili, non da un dato della casa. Mozzo e sensore giri dietro: anche qui casi tipici."
  },
  "prove": [
   {
@@ -204,6 +204,15 @@
    "sano": "Pulito, asciutto, contatti buoni"
   },
   {
+   "id": "sensore_giri_post",
+   "area": "Freni",
+   "nome": "Smonta e guarda il sensore giri dietro",
+   "minuti": 20,
+   "come": "Ruota dietro smontata, quadro spento. Il sensore entra da dietro, nel coperchio del mozzo. Stacca la spina e guardaci dentro, poi togli una vite e sfila il sensore.",
+   "buono": "Contatti lucidi e asciutti, punta intera, anello di tenuta morbido",
+   "sano": "Asciutto, contatti lucidi"
+  },
+  {
    "id": "fili_spia",
    "area": "Freni",
    "nome": "Segui i fili della spia pastiglie",
@@ -330,6 +339,15 @@
    "sano": "Nessun gioco, col freno e senza"
   },
   {
+   "id": "ascolta_mozzi_post",
+   "area": "Ruote",
+   "nome": "Ascolta i mozzi dietro",
+   "minuti": 15,
+   "come": "Cunei davanti, cambio in P, auto sui cavalletti, freno di stazionamento APERTO. Un aiutante gira la ruota a mano, tu appoggi lo stetoscopio da meccanico sull'asse, vicino al mozzo: mai su quello che gira. Poi scuoti la ruota in alto e in basso. Confronta i due lati.",
+   "buono": "Un fruscio sottile, uguale nei due lati, e nessun gioco",
+   "sano": "Fruscio sottile e uguale, nessun gioco"
+  },
+  {
    "id": "cuffie_semiasse",
    "area": "Trasmissione",
    "nome": "Guarda le cuffie delle semiassi",
@@ -414,6 +432,11 @@
    "pezzo": "sensore_giri_ant",
    "variante": "sporco"
   },
+  "sensore_giri_post": {
+   "area": "Freni",
+   "pezzo": "sensore_giri_post",
+   "variante": "ossidato"
+  },
   "spia_pastiglie_ant": {
    "area": "Freni",
    "pezzo": "spia_pastiglie_ant",
@@ -462,6 +485,11 @@
   "mozzo_ant": {
    "area": "Trasmissione",
    "pezzo": "mozzo_ant",
+   "variante": "rumoroso"
+  },
+  "mozzo_post": {
+   "area": "Ruote",
+   "pezzo": "mozzo_post",
    "variante": "rumoroso"
   },
   "cuffia_semiasse_ant": {
@@ -689,6 +717,23 @@
    "spiegazione": "Il sensore legge i poli dell'anello magnetico nel mozzo. Con la punta sporca e scheggiata il segnale è debole e ai giri bassi sparisce. Solo sporco: si pulisce. Scheggiato: si cambia. Pulisci anche il foro e guarda l'anello."
   },
   {
+   "id": "sensore_giri_post_ossidato",
+   "colpevole": "sensore_giri_post",
+   "chiave": [
+    "sensore_giri_post"
+   ],
+   "esclude": [
+    "sensore_giri_ant",
+    "ascolta_mozzi_post"
+   ],
+   "esiti": {
+    "velocita_ruote": "Dietro a destra resta a zero, anche girandola svelta. Le altre tre vanno bene",
+    "sensore_giri_post": "A destra la spina è piena di verde e un contatto è mangiato. A sinistra asciutto"
+   },
+   "sintomo": "Dopo l'inverno si sono accese insieme la spia dell'antibloccaggio e quella della stabilità. Con la pioggia succede sempre, all'asciutto a volte si spengono.",
+   "spiegazione": "Dietro la punta del sensore sta al riparo, dentro il coperchio del mozzo: qui non arriva limatura. È la spina che sta fuori, sotto gli schizzi. L'acqua ha mangiato un contatto e il segnale non passa. Si cambia il sensore, con una vite e senza smontare il freno, e si guarda anche la spina dalla parte dell'auto: se è verde pure lei, il sensore nuovo dura poco."
+  },
+  {
    "id": "spia_filo_rotto",
    "colpevole": "spia_pastiglie_ant",
    "chiave": [
@@ -844,6 +889,23 @@
    },
    "sintomo": "Sopra i 50 sento un ronzio, come un aereo. Più vado forte e più è forte, e in curva cambia.",
    "spiegazione": "In curva l'auto pesa sulla ruota esterna: girando a sinistra si carica la destra, ed è lì il cuscinetto rovinato. Le gomme fanno un rumore simile, ma non cambiano così tra le due curve. Si cambia il mozzo intero, con quattro viti nuove e la vite della semiasse nuova. Dopo si guarda che la spia dell'antibloccaggio resti spenta: l'anello del sensore sta nel cuscinetto."
+  },
+  {
+   "id": "cuscinetto_post_rumoroso",
+   "colpevole": "mozzo_post",
+   "chiave": [
+    "ascolta_mozzi_post"
+   ],
+   "esclude": [
+    "mano_mozzo"
+   ],
+   "esiti": {
+    "rumore_in_strada": "Un ronzio che sale con la velocità e sembra venire da dietro. Girando a sinistra aumenta, a destra cala",
+    "ascolta_mozzi_post": "A destra un rullio ruvido, forte nello stetoscopio, e la ruota balla appena. A sinistra liscio",
+    "ruote_dietro_libere": "Libere tutte e due, ma a destra si sente un rullio sotto il fruscio"
+   },
+   "sintomo": "Sull'autostrada c'è un rombo dietro, come una gomma rovinata. Ho cambiato le gomme e non è passato.",
+   "spiegazione": "Il rumore cambia in curva: girando a sinistra si carica la destra, ed è lì. Davanti la mano sulla molla non sente niente, quindi si va dietro, e lo stetoscopio dice quale lato. Dietro è più facile che davanti: niente semiasse, il mozzo tiene con quattro viti. Si cambia intero, con le viti nuove. Il sensore giri si passa sul mozzo nuovo, se è buono."
   },
   {
    "id": "cuffia_semiasse_strappata",

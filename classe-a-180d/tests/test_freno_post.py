@@ -12,11 +12,11 @@ from tubo_post import TuboPost
 
 P = json.loads((M.GAME / "dati/freno_post.json").read_text(encoding="utf-8"))
 NUOVI = ["disco_freno_post", "pastiglia_freno_post", "pinza_freno_post", "pistoncino_freno_post", "madrevite_freno_post", "motorino_freno_post", "supporto_pinza_post",
-         "mozzo_post", "parapolvere_post", "attacco_post", "tubo_freno_post", "vite_pinza_post", "vite_supporto_post", "gancio_pinza_post", "vite_motorino_post", "alberino_freno_post"]
-IDS = NUOVI + ["perno_guida_ant", "cuffia_perno_ant", "vite_mozzo_ant", "vite_disco_ant", "vite_tubo_ant", "rondella_tubo_ant", "raccordo_tubo_ant", "cerchio_ant", "pneumatico_ant", "bullone_ruota", "valvola_ruota"]
+         "mozzo_post", "parapolvere_post", "attacco_post", "tubo_freno_post", "vite_pinza_post", "vite_supporto_post", "gancio_pinza_post", "vite_motorino_post", "alberino_freno_post", "sensore_giri_post", "vite_mozzo_post"]
+IDS = NUOVI + ["perno_guida_ant", "cuffia_perno_ant", "vite_sensore_ant", "vite_disco_ant", "vite_tubo_ant", "rondella_tubo_ant", "raccordo_tubo_ant", "cerchio_ant", "pneumatico_ant", "bullone_ruota", "valvola_ruota"]
 S = {i: M.scheda(i) for i in IDS}
 Q = {i: {k: v["valore"] for k, v in S[i]["quote"].items()} for i in IDS}
-PICCOLI = {"motorino_freno_post": 5, "pinza_freno_post": 5}  # i due contatti della spina; la ruggine sotto la cuffia
+PICCOLI = {"motorino_freno_post": 5, "sensore_giri_post": 1.5, "pinza_freno_post": 5}  # i due contatti della spina; la ruggine sotto la cuffia
 
 
 def tutto(i, v):
@@ -68,9 +68,50 @@ def test_pastiglia():
 
 def test_mozzo():
     s = M.solidi(S["mozzo_post"], "nuovo")
-    ferro = al_disco(M.insieme(s, *[n for n in s if n != "plastica"]))
-    assert ferro.extents == pytest.approx([148.9, 148.9, 64.5], abs=0.15)
-    assert 2 * np.hypot(*ferro.vertices[ferro.vertices[:, 2] > 3][:, :2].T).max() == pytest.approx(66.9, abs=0.1)
+    q = Q["mozzo_post"]
+    intero = al_disco(M.insieme(s, *s))
+    assert intero.extents == pytest.approx([148.9, 148.9, q["altezza_totale"]], abs=0.1)
+    assert intero.bounds[1][2] == pytest.approx(q["altezza_centraggio"], abs=0.01)
+    ferro = al_disco(M.insieme(s, "tornito", "lavorato", "forgiato"))
+    r = np.hypot(*ferro.vertices[:, :2].T)
+    assert 2 * r[ferro.vertices[:, 2] > 3].max() == pytest.approx(66.9, abs=0.1)
+    # dalla faccia del disco alla faccia delle orecchie, come nel disegno di FAG
+    assert ferro.vertices[r > 60][:, 2].min() == pytest.approx(-q["larghezza"], abs=0.01) and ferro.vertices[(r > 70)][:, 2].max() == pytest.approx(0, abs=0.01)
+    nera = al_disco(s["plastica"])
+    piatto = nera.vertices[(np.hypot(*nera.vertices[:, :2].T) > 37.5) & (np.arctan2(nera.vertices[:, 1], nera.vertices[:, 0]) > 1)]
+    assert piatto[:, 2].min() == pytest.approx(-q["larghezza_coperchio"], abs=0.01)
+    sfere = 2 * q["sfere_per_fila"] * np.pi / 6 * q["diametro_sfere"] ** 3  # nel pezzo intero non sono disegnate
+    kg = (ferro.volume + sfere) * 7.85e-6
+    print("mozzo", kg)
+    assert kg == pytest.approx(S["mozzo_post"]["massa_catalogo_kg"], rel=0.05)
+
+
+def test_cuscinetto():
+    """Spaccato: le due file di sfere stanno nelle gole senza entrare ne' nell'anello che gira ne' in quello fermo."""
+    s, q = M.solidi(S["mozzo_post"], "spaccato"), Q["mozzo_post"]
+    sfere = [al_disco(c) for c in corpi(s["sfere"])]
+    assert 18 <= len(sfere) < 2 * q["sfere_per_fila"]
+    for c in sfere:
+        assert np.hypot(*c.bounds.mean(0)[:2]) == pytest.approx(q["raggio_sfere"], abs=0.05) and c.extents == pytest.approx([q["diametro_sfere"]] * 3, abs=0.12)
+    ferro = [al_disco(c) for c in corpi(M.insieme(s, "tornito", "lavorato", "taglio", "forgiato", "gomma", "gabbia", "plastica", "zinco"))]
+    for c in sfere:
+        assert sum(M.compenetrazione(c, f) for f in ferro if vicini(c, f)) < 0.3
+
+
+def test_sensore():
+    """Lungo 46, entra per 18,5; montato, la punta sta a un millimetro dall'anello magnetico e dentro la sua corona."""
+    q, h = Q["sensore_giri_post"], Q["mozzo_post"]
+    s = M.solidi(S["sensore_giri_post"], "nuovo")
+    m = al_disco(M.insieme(s, *s))
+    assert m.extents == pytest.approx([q["larghezza"], q["altezza"], q["lunghezza_totale"]], abs=0.05)
+    assert m.bounds[0][2] == pytest.approx(-q["sonda"], abs=0.01)
+    assert len(corpi(al_disco(s["contatti"]))) == q["contatti"]
+    anello = al_disco(M.solidi(S["mozzo_post"], "nuovo")["gomma"])
+    punta = h["altezza_centraggio"] - h["altezza_totale"] + q["sonda"]
+    assert anello.bounds[0][2] - punta == pytest.approx(q["aria"], abs=0.05)
+    r = np.hypot(*anello.vertices[:, :2].T)
+    assert r.min() < h["raggio_sensore"] - 2 and r.max() > h["raggio_sensore"] + 2
+    assert q["distanza_vite"] == h["distanza_vite_sensore"] and h["diametro_foro_sensore"] > q["diametro_sonda"]
 
 
 def test_pinza():
@@ -141,7 +182,13 @@ def montato(g, usato, ruota=True):
     for k in range(4):
         a = np.radians(45 + 90 * k)
         r = Q["mozzo_post"]["raggio_viti"]
-        metti(f"vite mozzo {k}", "vite_mozzo_ant", (r * np.cos(a), r * np.sin(a), P["vite_mozzo_z"]), "x")
+        metti(f"vite mozzo {k}", "vite_mozzo_post", (r * np.cos(a), r * np.sin(a), P["vite_mozzo_z"]), "x")
+    h = Q["mozzo_post"]
+    zs = P["mozzo"] + h["altezza_centraggio"] - h["altezza_totale"]
+    giro = trimesh.transformations.rotation_matrix(np.radians(P["sensore_angolo"]), [0, 0, 1]) @ trimesh.transformations.rotation_matrix(np.pi, [0, 1, 0])
+    for nome, i, r, z in (("sensore", "sensore_giri_post", h["raggio_sensore"], zs), ("vite sensore", "vite_sensore_ant", h["raggio_sensore"] - h["distanza_vite_sensore"], zs - Q["sensore_giri_post"]["spessore_flangia"])):
+        a = np.radians(P["sensore_angolo"])
+        out[nome] = g[i].copy().apply_transform(giro).apply_translation((r * np.cos(a), r * np.sin(a), z))
     oc, ro, so = occhiello(scorre=scorre), Q["rondella_tubo_ant"]["spessore"], Q["tubo_freno_post"]["spessore_occhiello"]
     y = [0, 1, 0]
     out["rondella 0"] = lungo_asse(g["rondella_tubo_ant"], oc - [0, so / 2 + ro, 0], y)
@@ -190,7 +237,7 @@ def test_ruota_e_disco_girano_liberi(pezzi, usato):
     m = montato(pezzi[usato], usato)
     disco = m["disco_freno_post"].bounds
     giro = trimesh.creation.annulus(r_min=89, r_max=disco[1][0] + 0.8, height=10.6, sections=128).apply_translation([0, 0, 5.5])
-    fermi = [n for n in m if n.startswith(("supporto", "pinza", "motorino", "attacco", "parapolvere", "perno", "cuffia", "vite pinza", "vite supporto", "vite mozzo", "vite tubo", "tubo"))]
+    fermi = [n for n in m if n.startswith(("supporto", "pinza", "motorino", "attacco", "parapolvere", "perno", "cuffia", "vite pinza", "vite supporto", "vite mozzo", "vite tubo", "tubo", "sensore", "vite sensore"))]
     for n in fermi:
         assert M.compenetrazione(m[n], giro) < 0.5, n
     aria = 1e9
@@ -218,7 +265,8 @@ def test_strade_di_uscita(pezzi, usato):
     scorre = consumo(usato)[2]
     m.pop("tubo")  # segue la pinza: test_tubo
     ordine = [(["cerchio", "gomma", "valvola"], "ruota", ("bullone",)), (list(PINZA), "pinza", ("vite pinza",)), (["interna"], "interna", ()), (["esterna"], "esterna", ()),
-              (["perno -1", "cuffia -1"], "perno", ()), (["perno 1", "cuffia 1"], "perno", ()), (["supporto_pinza_post"], "supporto", ("vite supporto",)), (["disco_freno_post"], "disco", ("vite disco",))]
+              (["perno -1", "cuffia -1"], "perno", ()), (["perno 1", "cuffia 1"], "perno", ()), (["supporto_pinza_post"], "supporto", ("vite supporto",)), (["disco_freno_post"], "disco", ("vite disco",)),
+              (["sensore"], "sensore", ("vite sensore",)), (["mozzo"], "mozzo", ("vite mozzo",)), (["parapolvere_post"], "parapolvere", ())]
     guai = []
     for mossi, strada, via in ordine:
         for n in [n for n in m if n.startswith(via or "-")]:
@@ -316,6 +364,30 @@ def test_pinza_e_tubo_escono(pezzi, usato):
     m.pop("raccordo")
     guai += urti({"tubo": g}, m, P["percorsi"]["tubo"])  # senza pinza
     guai += urti({"tubo": g}, {**m, **gruppo}, P["percorsi"]["tubo"])  # con la pinza: il lavoro del solo tubo
+    assert not guai, guai[:20]
+
+
+@pytest.mark.parametrize("usato", [False, True])
+def test_sensore_esce(pezzi, usato):
+    """Col freno e la ruota ancora al loro posto: la vite esce, poi il sensore, verso il centro dell'auto."""
+    m = montato(pezzi[usato], usato)
+    guai = urti({"vite": m.pop("vite sensore")}, m, [[0, 0, 0], [0, 0, -30]], 11)
+    guai += urti({"sensore": m.pop("sensore")}, m, P["percorsi"]["sensore"])
+    assert not guai, guai[:20]
+
+
+@pytest.mark.parametrize("usato", [False, True])
+def test_viti_del_mozzo(pezzi, usato):
+    """Escono dritte da dietro, col supporto della pinza gia' tolto, e dietro c'e' posto per bussola E14 e cricchetto."""
+    m = montato(pezzi[usato], usato, ruota=False)
+    fermi = {n: x for n, x in m.items() if n in ("attacco_post", "parapolvere_post", "raccordo")}
+    viti = {n: x for n, x in m.items() if n.startswith("vite mozzo")}
+    guai = urti(viti, fermi, [[0, 0, 0], [0, 0, -60]], 13)
+    b = json.loads((M.GAME / "dati/attrezzi.json").read_text(encoding="utf-8"))["attrezzi"]["bussola_12_e14"]["quote"]
+    for n, v in viti.items():
+        x, y = v.bounds.mean(0)[:2]
+        c = trimesh.creation.cylinder(radius=b["coda"]["valore"] / 2, height=b["lunghezza"]["valore"] + 30).apply_translation([x, y, P["vite_mozzo_z"] - 4 - (b["lunghezza"]["valore"] + 30) / 2])
+        guai += [f"bussola su {n} contro {k}" for k, f in fermi.items() if M.compenetrazione(c, f) > 0.5]
     assert not guai, guai[:20]
 
 

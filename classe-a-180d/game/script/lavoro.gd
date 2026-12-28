@@ -723,7 +723,7 @@ func _senza_posto(a: Accesso, punta: Vector3, f: Dictionary, testo: String) -> S
 			if f.vite.nm >= c[0] and f.vite.nm <= c[1] and (d == "dinamo_50" or not f.id in Serraggio.lavori().candele):
 				lungo = Serraggio.lunghezza(d) * 0.0009
 	for alto: float in [0.03, 0.105, 0.165, 0.29]:
-		if a.asse_libero(punta, f.asse, -0.001, alto + 0.02, 0.0072 * i[1] / 10.0 if i[0] == "esagono" else 0.007) and a.giro_libero(punta, f.asse, alto + 0.003, alto + 0.022, lungo, 0.010)[0] >= 20.0:
+		if a.asse_libero(punta, f.asse, -0.001, alto + 0.02, 0.0072 * i[1] / 10.0 if i[0] in ["esagono", "torx_esterno"] else 0.007) and a.giro_libero(punta, f.asse, alto + 0.003, alto + 0.022, lungo, 0.010)[0] >= 20.0:
 			return testo
 	return ""
 

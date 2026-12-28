@@ -13,6 +13,7 @@ func _prove() -> void:
 	var v: Node = await visore()
 	_tubo_freno()
 	_freno_dietro()
+	_mozzo_dietro()
 	_gamba()
 	_braccio()
 	_semiasse()
@@ -191,6 +192,24 @@ func _freno_dietro() -> void:
 			verifica(a_mano.is_equal_approx(f.pezzi["madrevite"].position), "%s: a mano o col motorino la madrevite arretra uguale" % nome)
 			verifica(teso < 0.96 and stretto > 34.0 and lungo.min() > 308.0 and lungo.max() < 316.0, "tubo dietro, %s: teso al massimo %.2f, raggio %.0f mm, lungo %.0f" % [nome, teso, stretto, lungo.max()])
 			f.free()
+
+
+## Dietro: la punta del sensore giri sta dentro il mozzo, sopra l'anello magnetico; mozzo e parapolvere escono uno dopo l'altro. Le distanze vere le prova tests/test_freno_post.py.
+func _mozzo_dietro() -> void:
+	for sinistra: bool in [false, true]:
+		var m := MozzoPosteriore.new()
+		root.add_child(m)
+		m.monta(false, sinistra)
+		var nome := "sinistra" if sinistra else "destra"
+		var h := Parte.carica("mozzo_post")
+		var s := Parte.carica("sensore_giri_post")
+		var punta: Vector3 = (m.pezzi["mozzo"].global_transform.affine_inverse() * m.pezzi["sensore"].global_transform * Vector3(0, -s.quota("sonda") / 1000.0, 0)) * 1000.0
+		verifica(absf(punta.y - (h.quota("altezza_centraggio") - h.quota("altezza_totale") + s.quota("sonda"))) < 0.01 and absf(Vector2(punta.x, punta.z).length() - h.quota("raggio_sensore")) < 0.01, "sensore giri dietro, %s: la punta sta a %.1f mm dalla faccia del disco" % [nome, punta.y])
+		var vite: Vector3 = m.pezzi["sensore"].global_transform.affine_inverse() * m.pezzi["vite sensore"].global_position * 1000.0
+		verifica(vite.is_equal_approx(Vector3(s.quota("distanza_vite"), s.quota("spessore_flangia"), 0)), "%s: la vite entra nell'orecchia del sensore" % nome)
+		m.mozzo_tolto = 1.0
+		verifica(not m.pezzi["mozzo"].visible and m.pezzi["parapolvere"].visible, "%s: tolto il mozzo il parapolvere e' ancora li'" % nome)
+		m.free()
 
 
 ## La molla spinge quanto deve, la scocca scende a terra, e il tubo regge anche col montante abbassato.

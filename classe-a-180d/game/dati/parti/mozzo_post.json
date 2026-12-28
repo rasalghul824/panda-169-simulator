@@ -4,7 +4,7 @@
  "gruppo": "freni_posteriori",
  "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
  "quantita_per_auto": 2,
- "nota": "Quello per il ponte torcente (codice U54). Col multilink (U55) il ricambio e' un altro: SKF VKBA 7202, FAG 713 6683 70. Qui sta fermo al suo posto: smontaggio, sensore giri e cuscinetto al passo 3c.",
+ "nota": "Mozzo e cuscinetto sono un pezzo solo, avvitato all'asse con quattro viti da dietro: si cambia intero. E' quello per il ponte torcente (codice U54). Col multilink (U55) il ricambio e' un altro: SKF VKBA 7202, FAG 713 6683 70. Dietro e' chiuso da un coperchio di plastica: li' entra il sensore giri. La variante Spaccato mostra che cosa c'e' dentro.",
  "codici": {
   "oem": [
    "A 247 356 02 00"
@@ -13,7 +13,9 @@
    "FAG 713 6684 00",
    "Optimal 402302",
    "Meyle 014 752 0013",
-   "Topran 411 299"
+   "Topran 411 299",
+   "GSP 9400639",
+   "BGA WHB6127K"
   ]
  },
  "materiale": {
@@ -33,7 +35,21 @@
    "unita": "mm",
    "stato": "catalogo",
    "fonte": "autodoc_mozzi",
-   "nota": "FAG e Optimal. Che cosa misura non e' detto: qui e' l'ingombro senza il coperchio."
+   "nota": "FAG, Optimal, BGA. Il disegno di FAG la misura dalla faccia del disco alla faccia che appoggia sull'asse. Prima qui era presa per l'ingombro: sbagliato."
+  },
+  "larghezza_coperchio": {
+   "valore": 81.6,
+   "unita": "mm",
+   "stato": "da_confermare",
+   "fonte": "autodoc_mozzo_post",
+   "nota": "First Line e Borg & Beck la chiamano 'larghezza 2', Autokit scrive 83. Che cosa misura non lo dicono: qui e' dalla faccia del disco al fondo del coperchio."
+  },
+  "altezza_totale": {
+   "valore": 110.0,
+   "unita": "mm",
+   "stato": "da_confermare",
+   "fonte": "autodoc_mozzo_post",
+   "nota": "Bogap, 'altezza'. Torna se conta dal centraggio alla cima della torretta: 14 + 81,6 + 14,4."
   },
   "diametro_centraggio": {
    "valore": 67.0,
@@ -100,7 +116,8 @@
   "raggio_viti": {
    "valore": 58.0,
    "unita": "mm",
-   "stato": "stimato"
+   "stato": "da_foto",
+   "nota": "Le foto danno circa 60."
   },
   "angolo_viti": {
    "valore": 45.0,
@@ -110,6 +127,52 @@
   "angolo_vite_disco": {
    "valore": 36.0,
    "unita": "gradi",
+   "stato": "stimato"
+  },
+  "diametro_filetto_viti": {
+   "valore": 12.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_mozzo_post",
+   "nota": "BGA: M12x1,5 e M14x1,5. Il secondo e' quello dei bulloni ruota."
+  },
+  "passo_filetto_viti": {
+   "valore": 1.5,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_mozzo_post"
+  },
+  "raggio_sensore": {
+   "valore": 31.0,
+   "unita": "mm",
+   "stato": "da_foto",
+   "nota": "Foro del sensore giri, dal centro. Dalle proporzioni di tre foto."
+  },
+  "distanza_vite_sensore": {
+   "valore": 18.0,
+   "unita": "mm",
+   "stato": "da_foto",
+   "nota": "Tra il foro del sensore e l'inserto della sua vite: la stessa dell'orecchia del sensore."
+  },
+  "diametro_foro_sensore": {
+   "valore": 10.85,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_sfere": {
+   "valore": 12.0,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Due file a contatto obliquo: lo schema e' nel disegno di FAG, i numeri sono nostri."
+  },
+  "sfere_per_fila": {
+   "valore": 14,
+   "unita": "n",
+   "stato": "stimato"
+  },
+  "raggio_sfere": {
+   "valore": 31.5,
+   "unita": "mm",
    "stato": "stimato"
   }
  },
@@ -121,6 +184,14 @@
   "arrugginito": {
    "etichetta": "Arrugginito",
    "modello": "res://modelli/mozzo_post_arrugginito.glb"
+  },
+  "spaccato": {
+   "etichetta": "Spaccato",
+   "modello": "res://modelli/mozzo_post_spaccato.glb"
+  },
+  "rumoroso": {
+   "etichetta": "Cuscinetto rumoroso",
+   "modello": "res://modelli/mozzo_post_rumoroso.glb"
   }
  },
  "ispezione": {
@@ -133,6 +204,14 @@
   "arrugginito": {
    "esito": 1,
    "testo": "Ruggine sulla faccia: il disco appoggia storto. Spazzola fino al metallo, senza scavare."
+  },
+  "spaccato": {
+   "esito": 0,
+   "testo": "Rosso = tagliato apposta per vedere. Il perno pieno gira col disco, su due file di sfere. Dietro, sotto il coperchio, gira l'anello magnetico: il sensore giri lo legge a circa un millimetro."
+  },
+  "rumoroso": {
+   "esito": 2,
+   "testo": "Gira ruvido e balla: dalla tenuta cola grasso rosso di ruggine. Non si registra e non si ingrassa: si cambia tutto il mozzo, con quattro viti nuove."
   }
  },
  "mostra": [
@@ -141,8 +220,12 @@
    "diametro_flangia"
   ],
   [
-   "Larghezza",
+   "Dal disco all'asse",
    "larghezza"
+  ],
+  [
+   "Col coperchio",
+   "larghezza_coperchio"
   ],
   [
    "Interasse fori",
@@ -159,6 +242,12 @@
  },
  "fonti": {
   "autodoc_mozzi": "https://www.autodoc.de/autoteile/radlager-10679/mercedes-benz/a-klasse/a-class-w177/142476-a-180-d-177-010",
-  "foto_mozzo_post": "https://www.autodoc.de/fag/27245080"
- }
+  "foto_mozzo_post": "https://www.autodoc.de/fag/27245080",
+  "autodoc_mozzo_post": "https://www.autodoc.co.uk/car-parts/oem/a2473560200"
+ },
+ "massa_catalogo_kg": 3.64,
+ "massa_catalogo_nota": "Bogap C3334253, stesso codice della casa. Una marca sola: non dice se comprende viti o imballo.",
+ "massa_catalogo_fonte": [
+  "autodoc_mozzo_post"
+ ]
 }

@@ -8,9 +8,10 @@ from pathlib import Path
 from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
 import freno_post as R  # noqa: E402
 import minuteria as M  # noqa: E402
+from parapolvere_post import sagoma  # noqa: E402
 from comune import chiudi, cilindro, come_fusione, estruso, fondi, materiale, normale_grana, posa, rettangolo, rifinisci, sottrai, tornito, unisci, uv_cubica, vesti  # noqa: E402
 from mathutils import Matrix, Vector  # noqa: E402
 
@@ -41,7 +42,9 @@ def crea(variante="nuovo"):
         sottrai(corpo, u)
 
     taglia(cilindro((0, 0, -130), (0, 0, 40), rf, 96, 0.1))
-    taglia(estruso("faccia", [(-120, -120), (120, -120), (120, 120), (-120, 120)], zm, zm + 20))
+    # faccia piana per parapolvere e mozzo: sotto l'asse tutta, sopra solo una tasca, perche' le orecchie del supporto pinza stanno piu' avanti
+    tasca = unary_union([sagoma(M.quote("parapolvere_post")).buffer(2), Point(0, 0).buffer(58), *[Point(*v).buffer(14.8, 32) for v in viti], box(-200, -200, 200, 26)])
+    taglia(estruso("faccia", list(Polygon(tasca.exterior).simplify(0.05).exterior.coords)[:-1], zm, zm + 60))
     taglia(estruso("piano", [(-120, 52.0), (120, 52.0), (120, 120), (-120, 120)], zs, zs + 30))
     taglia(estruso("fine", rettangolo(-60, 60, -260, -150), -140, 20), rosso)
     for x, y in viti:
@@ -66,7 +69,7 @@ def crea(variante="nuovo"):
     moncone = tornito("moncone", [(0, 0), (20, 0), (22, 2), (22, 178), (0, 178)], 64)
     moncone.data.transform(Matrix.Translation((x0 * 0.001, y * 0.001, z * 0.001)) @ Matrix(((0, 0, 1, 0), (0, 1, 0, 0), (-1, 0, 0, 0), (0, 0, 0, 1))))
     fondi(moncone, cilindro((44, y - 17, z), (44, y + 17, z), 17, 48, 1))
-    fondi(moncone, M.tubo3d("barra", [(16, -96, -70), (20, -92, -92), (30, -60, -120), (42, -10, -139), (44, y - 5, z)], 9.0, 20))
+    fondi(moncone, M.tubo3d("barra", [(16, -96, -70), (40, -102, -96), (84, -84, -124), (96, -40, -140), (88, y - 5, z)], 9.0, 20))  # gira al largo: dietro alle viti del mozzo ci passa la bussola
     vesti(moncone, materiale("vernice", (0.03, 0.03, 0.032) if not usato else (0.10, 0.07, 0.05), 0.1, 0.5))
     fine = cilindro((x0 + 178.05, y, z), (x0 + 179, y, z), 21.5, 64, 0.1)
     vesti(fine, rosso)

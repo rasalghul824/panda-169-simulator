@@ -11,6 +11,7 @@ from comune import MODELLI, RADICE, chiudi, cilindro, estruso, fondi, materiale,
 import bpy  # noqa: E402
 import attrezzi_cavi as V  # noqa: E402
 import attrezzi_grandi as G  # noqa: E402
+import minuteria as M  # noqa: E402
 import strumenti as S  # noqa: E402
 from mathutils import Euler  # noqa: E402
 
@@ -66,11 +67,11 @@ def bussola(v):
     tipo, mis = v["impronta"]
     lato, L, rc = QUADRO[v["attacco"]], q["lunghezza"], q["coda"] / 2
     colore = "nero" if v.get("impatto") else "cromo"
-    if tipo == "esagono":
+    if tipo in ("esagono", "torx_esterno"):
         rb = q["bocca"] / 2
         meta = max(q["profondita"] + 2, L * 0.45) if not v.get("lunga") else L * 0.8
         o = tornito("b", [(0, 0), (rb - 0.6, 0), (rb, 0.6), (rb, meta), (rc, min(meta + abs(rb - rc) + 1, L - 6)), (rc, L - 0.8), (rc - 0.8, L), (0, L)], 48)
-        sottrai(o, poligono(6, mis + 0.15, -1, q["profondita"]) if v.get("impatto") or v.get("lunga") else dodici(mis + 0.15, -1, q["profondita"]))
+        sottrai(o, M.stella(q["stella"] + 0.15, -1, q["profondita"]) if tipo == "torx_esterno" else poligono(6, mis + 0.15, -1, q["profondita"]) if v.get("impatto") or v.get("lunga") else dodici(mis + 0.15, -1, q["profondita"]))
         if v.get("cava"):
             sottrai(o, estruso("taglio", rettangolo(3, rb + 5, -5, 5), -2, L * 0.72))
     else:

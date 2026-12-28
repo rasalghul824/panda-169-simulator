@@ -19,7 +19,9 @@
   68.0
  ],
  "vite_supporto_z": -36.0,
- "vite_mozzo_z": -22.0,
+ "vite_mozzo_z": -52.0,
+ "sensore_nota": "Quanti gradi attorno all'asse sta il foro del sensore giri, da x verso y: 0 = in alto. In foto e' a meta' tra due viti del mozzo; quale meta' stia in alto sull'auto non si sa: stimato.",
+ "sensore_angolo": 0.0,
  "torre_z": -28.0,
  "collare_perno": 8.7,
  "incasso_vite_disco": 0.55,
@@ -240,6 +242,47 @@
     0,
     160,
     -10
+   ]
+  ],
+  "sensore": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    -32
+   ],
+   [
+    90,
+    0,
+    -32
+   ]
+  ],
+  "mozzo": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    300
+   ]
+  ],
+  "parapolvere": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    300
    ]
   ]
  },

@@ -15,10 +15,10 @@
  },
  "quote": {
   "faccia_mozzo": {
-   "valore": -8.0,
+   "valore": -28.0,
    "unita": "mm",
    "stato": "stimato",
-   "nota": "z della faccia dove si stringono parapolvere e mozzo."
+   "nota": "z della faccia dove si stringono parapolvere e mozzo. Viene dalla larghezza di catalogo del mozzo, 64,5, piu' il parapolvere."
   },
   "faccia_supporto": {
    "valore": -20.0,
@@ -26,9 +26,10 @@
    "stato": "stimato"
   },
   "spessore_piastra": {
-   "valore": 14.0,
+   "valore": 24.0,
    "unita": "mm",
-   "stato": "stimato"
+   "stato": "stimato",
+   "nota": "Scelto per la lunghezza delle viti in foto."
   },
   "spessore_orecchie": {
    "valore": 16.0,

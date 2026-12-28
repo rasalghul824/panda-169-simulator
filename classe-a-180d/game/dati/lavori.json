@@ -93,6 +93,20 @@
     "cricchetto_38",
     ""
    ]
+  },
+  "mozzo_posteriore": {
+   "pistoncino_dentro": [
+    "arretratore",
+    ""
+   ],
+   "disco_tolto": [
+    "mazzuolo",
+    ""
+   ],
+   "mozzo_tolto": [
+    "mazzuolo",
+    ""
+   ]
   }
  },
  "nota_non_serve": "Passo -> passi che si possono saltare per arrivarci.",
@@ -647,6 +661,151 @@
     "tubo_scostato",
     "raccordo_tubo_svitato"
    ]
+  },
+  "mozzo_posteriore": {
+   "vite_sensore_tolta": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta"
+   ],
+   "sensore_tolto": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "vite_sensore_tolta"
+   ],
+   "modo_officina": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta"
+   ],
+   "viti_pinza_tolte": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "modo_officina"
+   ],
+   "pinza_tolta": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "modo_officina",
+    "viti_pinza_tolte"
+   ],
+   "pistoncino_dentro": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "modo_officina",
+    "viti_pinza_tolte",
+    "pinza_tolta"
+   ],
+   "pastiglie_tolte": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "modo_officina",
+    "viti_pinza_tolte",
+    "pinza_tolta",
+    "pistoncino_dentro"
+   ],
+   "viti_supporto_tolte": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "modo_officina",
+    "viti_pinza_tolte",
+    "pinza_tolta",
+    "pistoncino_dentro",
+    "pastiglie_tolte"
+   ],
+   "supporto_tolto": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "modo_officina",
+    "viti_pinza_tolte",
+    "pinza_tolta",
+    "pistoncino_dentro",
+    "pastiglie_tolte",
+    "viti_supporto_tolte"
+   ],
+   "vite_disco_tolta": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "modo_officina",
+    "viti_pinza_tolte",
+    "pinza_tolta",
+    "pistoncino_dentro",
+    "pastiglie_tolte",
+    "viti_supporto_tolte",
+    "supporto_tolto"
+   ],
+   "disco_tolto": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "modo_officina",
+    "viti_pinza_tolte",
+    "pinza_tolta",
+    "pistoncino_dentro",
+    "pastiglie_tolte",
+    "viti_supporto_tolte",
+    "supporto_tolto",
+    "vite_disco_tolta"
+   ],
+   "viti_mozzo_tolte": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "vite_sensore_tolta",
+    "sensore_tolto",
+    "modo_officina",
+    "viti_pinza_tolte",
+    "pinza_tolta",
+    "pistoncino_dentro",
+    "pastiglie_tolte",
+    "viti_supporto_tolte",
+    "supporto_tolto",
+    "vite_disco_tolta",
+    "disco_tolto"
+   ],
+   "mozzo_tolto": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "vite_sensore_tolta",
+    "sensore_tolto",
+    "modo_officina",
+    "viti_pinza_tolte",
+    "pinza_tolta",
+    "pistoncino_dentro",
+    "pastiglie_tolte",
+    "viti_supporto_tolte",
+    "supporto_tolto",
+    "vite_disco_tolta",
+    "disco_tolto",
+    "viti_mozzo_tolte"
+   ],
+   "parapolvere_tolto": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "vite_sensore_tolta",
+    "sensore_tolto",
+    "modo_officina",
+    "viti_pinza_tolte",
+    "pinza_tolta",
+    "pistoncino_dentro",
+    "pastiglie_tolte",
+    "viti_supporto_tolte",
+    "supporto_tolto",
+    "vite_disco_tolta",
+    "disco_tolto",
+    "viti_mozzo_tolte",
+    "mozzo_tolto"
+   ]
   }
  },
  "nota_allenta": "Passo -> proprieta' di cui si allentano solo le viti, senza toglierle.",
@@ -690,6 +849,11 @@
    "alzata": [
     "bulloni_ruota_tolti"
    ]
+  },
+  "mozzo_posteriore": {
+   "alzata": [
+    "bulloni_ruota_tolti"
+   ]
   }
  },
  "nota_accosta": "Vista -> proprieta' le cui viti si accostano e basta: la coppia si da' dopo.",
@@ -717,6 +881,9 @@
    "bulloni_ruota_tolti"
   ],
   "pinza_posteriore": [
+   "bulloni_ruota_tolti"
+  ],
+  "mozzo_posteriore": [
    "bulloni_ruota_tolti"
   ]
  },
@@ -762,6 +929,11 @@
    "alzata": [
     "bulloni_ruota_tolti"
    ]
+  },
+  "mozzo_posteriore": {
+   "alzata": [
+    "bulloni_ruota_tolti"
+   ]
   }
  },
  "escludi": {},
@@ -795,7 +967,8 @@
  ],
  "ordine": {
   "bullone_ruota": "croce",
-  "vite_mozzo_ant": "croce"
+  "vite_mozzo_ant": "croce",
+  "vite_mozzo_post": "croce"
  },
  "nota_primo_giro": "Vite -> Nm del primo giro, quando la casa vuole la coppia in due volte. Bulloni ruota: manuale d'uso ufficiale (docs/FONTI.md, manuale_uso).",
  "primo_giro": {
@@ -814,7 +987,8 @@
   "vite_staffa_braccio_ant",
   "vite_semiasse_ant",
   "vite_mozzo_ant",
-  "vite_motorino_post"
+  "vite_motorino_post",
+  "vite_mozzo_post"
  ],
  "da_buttare": [
   "vite_pinza_ant",
@@ -826,7 +1000,8 @@
   "vite_braccio_ant",
   "vite_staffa_braccio_ant",
   "vite_semiasse_ant",
-  "vite_mozzo_ant"
+  "vite_mozzo_ant",
+  "vite_mozzo_post"
  ],
  "serraggio": {},
  "usuali": {
@@ -844,6 +1019,7 @@
   "vite_barra_ant": 40,
   "vite_semiasse_ant": 115,
   "vite_mozzo_ant": 80,
+  "vite_mozzo_post": 80,
   "vite_pinza_post": 28,
   "vite_supporto_post": 115,
   "vite_motorino_post": 8
@@ -894,7 +1070,7 @@
    45
   ]
  ],
- "nota_usuali": "Coppie quando la scheda non ne ha: ordine di grandezza per viti di quel diametro, NON di quest'auto. Il gioco lo scrive ogni volta. Vite forata: da 18 a 40 Nm su altre auto trovate in rete, quella della casa per questa non c'e'. Dado dello stelo, viti del duomo e del morsetto: 50-80, 20-30 e 95-110 Nm su altre Mercedes (docs/FONTI.md, coppie_altre_mercedes). Sfera: 50 + 60 gradi, 55, 50 Nm. Viti del braccio: 80 + 120 gradi, 120, 105 Nm. Bielletta: 55-100 Nm. Tutte su altre Mercedes (docs/FONTI.md, coppie_bracci_altre). La casa di solito stringe queste viti a coppia piu' angolo: qui l'angolo non c'e'. Vite della semiasse: per una M14 la guida SKF dice 115 Nm piu' 180 gradi, su altre marche (docs/FONTI.md, skf_coppie). Viti del mozzo: valore comune per una M12. Freno dietro: viti della pinza 25 Nm e del supporto 115 Nm su altre Mercedes dal 2006 al 2015, 30 e 120 davanti secondo un forum (docs/FONTI.md, youcanic_dietro e aclassclub). Viti del motorino: nessun numero trovato, 8 Nm e' quello di una vite M6 qualunque.",
+ "nota_usuali": "Coppie quando la scheda non ne ha: ordine di grandezza per viti di quel diametro, NON di quest'auto. Il gioco lo scrive ogni volta. Vite forata: da 18 a 40 Nm su altre auto trovate in rete, quella della casa per questa non c'e'. Dado dello stelo, viti del duomo e del morsetto: 50-80, 20-30 e 95-110 Nm su altre Mercedes (docs/FONTI.md, coppie_altre_mercedes). Sfera: 50 + 60 gradi, 55, 50 Nm. Viti del braccio: 80 + 120 gradi, 120, 105 Nm. Bielletta: 55-100 Nm. Tutte su altre Mercedes (docs/FONTI.md, coppie_bracci_altre). La casa di solito stringe queste viti a coppia piu' angolo: qui l'angolo non c'e'. Vite della semiasse: per una M14 la guida SKF dice 115 Nm piu' 180 gradi, su altre marche (docs/FONTI.md, skf_coppie). Viti del mozzo: valore comune per una M12. Freno dietro: viti della pinza 25 Nm e del supporto 115 Nm su altre Mercedes dal 2006 al 2015, 30 e 120 davanti secondo un forum (docs/FONTI.md, youcanic_dietro e aclassclub). Viti del motorino: nessun numero trovato, 8 Nm e' quello di una vite M6 qualunque. Viti del mozzo dietro: 80, come davanti; in rete, su ALTRE Mercedes, 71 e 80 (W211) e 100 (W176, il modello prima, da un forum).",
  "nota_prima": "Viste al banco: [vista, passo] che portano li' il gruppo. Nei lavori dei clienti il loro tempo si conta, i passi non si rifanno.",
  "prima": {
   "gamba_ant": [

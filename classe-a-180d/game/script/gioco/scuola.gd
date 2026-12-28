@@ -108,7 +108,7 @@ static func attrezzi(c: Dictionary) -> Array:
 			if s:
 				altri[Serraggio.attrezzo(s).nome] = true
 	var out := []
-	for t: Array in [["esagono da ", "Chiavi e bussole: "], ["esagono incassato da ", "Esagoni incassati: "], ["Torx ", "Torx: "]]:
+	for t: Array in [["esagono da ", "Chiavi e bussole: "], ["esagono incassato da ", "Esagoni incassati: "], ["Torx T", "Torx: T"], ["Torx esterno ", "Torx esterni: "]]:
 		var n: Array = misure.keys().filter(func(m: String) -> bool: return m.begins_with(t[0])).map(func(m: String) -> String: return m.trim_prefix(t[0]))
 		n.sort_custom(func(a: String, b: String) -> bool: return a.naturalnocasecmp_to(b) < 0)
 		if n:

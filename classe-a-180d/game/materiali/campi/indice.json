@@ -4237,32 +4237,32 @@
  "attacco_post_nuovo": {
   "file": "attacco_post_nuovo",
   "min_mm": [
-   -81.106,
-   -173.262,
-   -92.188
+   -80.4458,
+   -172.602,
+   -91.528
   ],
   "lati_mm": [
-   328.38,
-   176.82,
-   252.6
+   328.44,
+   164.22,
+   258.06
   ],
-  "passo_mm": 4.21,
-  "raggio_mm": 4.21
+  "passo_mm": 3.91,
+  "raggio_mm": 3.91
  },
  "attacco_post_usato": {
   "file": "attacco_post_nuovo",
   "min_mm": [
-   -81.106,
-   -173.262,
-   -92.188
+   -80.4458,
+   -172.602,
+   -91.528
   ],
   "lati_mm": [
-   328.38,
-   176.82,
-   252.6
+   328.44,
+   164.22,
+   258.06
   ],
-  "passo_mm": 4.21,
-  "raggio_mm": 4.21
+  "passo_mm": 3.91,
+  "raggio_mm": 3.91
  },
  "disco_freno_post_nuovo": {
   "file": "disco_freno_post_nuovo",
@@ -4373,13 +4373,13 @@
   "file": "mozzo_post_arrugginito",
   "min_mm": [
    -76.87,
-   -66.92,
+   -98.42,
    -76.87
   ],
   "lati_mm": [
    154.0,
-   83.6,
-   158.4
+   115.5,
+   157.3
   ],
   "passo_mm": 1.1,
   "raggio_mm": 1.2
@@ -4388,13 +4388,13 @@
   "file": "mozzo_post_arrugginito",
   "min_mm": [
    -76.87,
-   -66.92,
+   -98.42,
    -76.87
   ],
   "lati_mm": [
    154.0,
-   83.6,
-   158.4
+   115.5,
+   157.3
   ],
   "passo_mm": 1.1,
   "raggio_mm": 1.2
@@ -4403,12 +4403,12 @@
   "file": "parapolvere_post_arrugginito",
   "min_mm": [
    -151.4987,
-   -14.1,
+   -33.5,
    -85.7807
   ],
   "lati_mm": [
    305.0,
-   17.5,
+   35.0,
    240.0
   ],
   "passo_mm": 2.5,
@@ -4419,12 +4419,12 @@
   "file": "parapolvere_post_arrugginito",
   "min_mm": [
    -151.4987,
-   -14.1,
+   -33.5,
    -85.7807
   ],
   "lati_mm": [
    305.0,
-   17.5,
+   35.0,
    240.0
   ],
   "passo_mm": 2.5,
@@ -4730,5 +4730,110 @@
   ],
   "passo_mm": 1.97,
   "raggio_mm": 1.97
+ },
+ "mozzo_post_rumoroso": {
+  "file": "mozzo_post_rumoroso",
+  "min_mm": [
+   -76.87,
+   -98.42,
+   -76.87
+  ],
+  "lati_mm": [
+   154.0,
+   115.5,
+   157.3
+  ],
+  "passo_mm": 1.1,
+  "raggio_mm": 1.2
+ },
+ "mozzo_post_spaccato": {
+  "file": "mozzo_post_spaccato",
+  "min_mm": [
+   -76.87,
+   -98.42,
+   -76.87
+  ],
+  "lati_mm": [
+   154.0,
+   115.5,
+   157.3
+  ],
+  "passo_mm": 1.1,
+  "raggio_mm": 1.2
+ },
+ "sensore_giri_post_nuovo": {
+  "file": "sensore_giri_post_nuovo",
+  "min_mm": [
+   -10.186,
+   -19.886,
+   -11.386
+  ],
+  "lati_mm": [
+   37.17,
+   49.14,
+   26.46
+  ],
+  "passo_mm": 0.63,
+  "raggio_mm": 0.63
+ },
+ "sensore_giri_post_ossidato": {
+  "file": "sensore_giri_post_ossidato",
+  "min_mm": [
+   -10.186,
+   -19.886,
+   -11.386
+  ],
+  "lati_mm": [
+   37.17,
+   49.14,
+   26.46
+  ],
+  "passo_mm": 0.63,
+  "raggio_mm": 0.63
+ },
+ "vite_mozzo_post_nuova": {
+  "file": "vite_mozzo_post_nuova",
+  "min_mm": [
+   -13.628,
+   -43.628,
+   -13.628
+  ],
+  "lati_mm": [
+   27.38,
+   56.98,
+   33.3
+  ],
+  "passo_mm": 0.74,
+  "raggio_mm": 0.74
+ },
+ "vite_mozzo_post_usata": {
+  "file": "vite_mozzo_post_nuova",
+  "min_mm": [
+   -13.628,
+   -43.628,
+   -13.628
+  ],
+  "lati_mm": [
+   27.38,
+   56.98,
+   33.3
+  ],
+  "passo_mm": 0.74,
+  "raggio_mm": 0.74
+ },
+ "attrezzo_bussola_12_e14": {
+  "file": "attrezzo_bussola_12_e14",
+  "min_mm": [
+   -13.028,
+   -2.178,
+   -13.028
+  ],
+  "lati_mm": [
+   26.73,
+   42.57,
+   27.72
+  ],
+  "passo_mm": 0.99,
+  "raggio_mm": 0.99
  }
 }

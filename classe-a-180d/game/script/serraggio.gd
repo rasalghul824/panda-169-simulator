@@ -66,7 +66,7 @@ static func presa_vuota() -> Dictionary:
 
 static func vuole(id: String) -> String:
 	var i := Bulloneria.impronta(id)
-	return {"esagono": "esagono da %s", "brugola": "esagono incassato da %s", "torx": "Torx T%s"}[i[0]] % i[1]
+	return {"esagono": "esagono da %s", "brugola": "esagono incassato da %s", "torx": "Torx T%s", "torx_esterno": "Torx esterno E%s"}[i[0]] % i[1]
 
 
 ## Perche' l'attrezzo non va bene per questa vite; "" se va. `danno` si somma alla vite, `errore` si conta.
@@ -95,12 +95,13 @@ static func adatta(v: Dictionary, p: Dictionary) -> Dictionary:
 	if ha[0] != i[0]:
 		return no.call("Testa sbagliata: qui c'è un %s." % vuole(id))
 	var piu: float = ha[1] - i[1]
-	if i[0] != "esagono":  # impronta incassata: l'attrezzo piccolo entra ma balla
+	var fuori: bool = i[0] in ["esagono", "torx_esterno"]
+	if not fuori:  # impronta incassata: l'attrezzo piccolo entra ma balla
 		piu = -piu / (5.0 if i[0] == "torx" else 1.0)
 	if piu < 0.0:
-		return no.call("Non entra: la misura è troppo %s." % ("piccola" if i[0] == "esagono" else "grande"))
+		return no.call("Non entra: la misura è troppo %s." % ("piccola" if fuori else "grande"))
 	if piu > 1.1:
-		return no.call("Gira a vuoto: la misura è troppo %s." % ("grande" if i[0] == "esagono" else "piccola"))
+		return no.call("Gira a vuoto: la misura è troppo %s." % ("grande" if fuori else "piccola"))
 	if piu > 0.1:
 		return no.call("Balla di un millimetro e mangia gli spigoli. FERMATI: cerca la misura giusta.", 0.4, true)
 	if l.get("impulsi", false):

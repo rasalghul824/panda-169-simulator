@@ -2,7 +2,7 @@
 
 importer="3d_texture"
 type="CompressedTexture3D"
-uid="uid://87l12qsh4mhg"
+uid="uid://dtkkdcgkgbc8x"
 path="res://.godot/imported/parapolvere_post_arrugginito.png-2bca14a665d61dba554cf3eb02eeeb66.ctex3d"
 metadata={
 "vram_texture": false
@@ -24,5 +24,5 @@ compress/hdr_compression=1
 compress/channel_pack=1
 mipmaps/generate=false
 mipmaps/limit=-1
-slices/horizontal=3
-slices/vertical=32
+slices/horizontal=4
+slices/vertical=24

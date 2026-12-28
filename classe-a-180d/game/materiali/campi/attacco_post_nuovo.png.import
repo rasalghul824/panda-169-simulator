@@ -2,7 +2,7 @@
 
 importer="3d_texture"
 type="CompressedTexture3D"
-uid="uid://dbph8v7l8hqqv"
+uid="uid://dwmjx2mv32rb0"
 path="res://.godot/imported/attacco_post_nuovo.png-9231463212bdf9d6ded6ae4f0da59403.ctex3d"
 metadata={
 "vram_texture": false
@@ -25,4 +25,4 @@ compress/channel_pack=1
 mipmaps/generate=false
 mipmaps/limit=-1
 slices/horizontal=6
-slices/vertical=10
+slices/vertical=11

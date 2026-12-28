@@ -13,8 +13,8 @@ Un passo per chat, il primo non finito. Troppo grande: dividerlo in a, b, c. La 
 | 2c | Semiassi, smontaggio del mozzo, cuscinetto rumoroso | **Fatto** il 28 dicembre 2026 |
 | 3a | Ruota e freno posteriore: disco, pastiglie, pinza col motorino, supporto, parapolvere, tubo | **Fatto** il 28 dicembre 2026 |
 | 3b | Freno di stazionamento: motorino che si cambia, alberino a mano, pinza e tubo dietro, due guasti, tre lezioni, teoria | **Fatto** il 28 dicembre 2026 |
-| 3c | Mozzo dietro col cuscinetto (rumoroso, spaccato), sensore giri dietro, smontaggio del parapolvere dietro | **Prossimo** |
-| 4 | Sospensione posteriore |  |
+| 3c | Mozzo dietro col cuscinetto (rumoroso, spaccato), sensore giri dietro, smontaggio del parapolvere dietro | **Fatto** il 29 dicembre 2026 |
+| 4 | Sospensione posteriore | **Prossimo** |
 | 5 | Sterzo |  |
 | 6 | Impianto freni, servofreno, ABS/ESP |  |
 | 7 | Motore: basamento, albero, pistoni, lubrificazione |  |
@@ -42,13 +42,12 @@ Un passo per chat, il primo non finito. Troppo grande: dividerlo in a, b, c. La 
 
 Cose lasciate indietro nel passo 0 ("gioco vicino" = quello nella cartella `game/` della repo).
 
-- **3c**: Mozzo (`mozzo_post`) e parapolvere sono gia' al loro posto: mancano i movimenti in `retrotreno.gd` e le strade di uscita. Il parapolvere e' stretto dalle quattro viti del mozzo: esce dopo di lui. Alle viti del mozzo si arriva da dietro: controllare con `prova_lavoro.gd`. Oggi le viti sono `vite_mozzo_ant` riusate, gia' montate anche dietro: manca `_svita`. Il sensore giri U54 (Hella 6PU 358 217-061, 46 mm) va nella torretta del coperchio del mozzo. Guasti: cuscinetto dietro, sensore giri dietro.
-- **4**: `attacco_post` e' un segnaposto inventato: toglierlo, e con lui la staffa del tubo e l'appiglio del gancio. Posti in `freno_post.json` (`tubo.capo`, `moncone`). Prima leggere "Sospensioni" in `AUTO.md`: ponte torcente, salvo codice U55.
+- **4**: `attacco_post` e' un segnaposto inventato: toglierlo, e con lui la staffa del tubo e l'appiglio del gancio. Posti in `freno_post.json` (`tubo.capo`, `moncone`). Prima leggere "Sospensioni" in `AUTO.md`: ponte torcente, salvo codice U55. La faccia del mozzo sta a z = -28 (`faccia_mozzo` in `attacco_post.json`): viene dalla larghezza di catalogo, va tenuta. Riprovare `test_viti_del_mozzo` e la strada del sensore con l'asse vero; la lama del tubo oggi passa davanti al sensore.
 - **5**: Il montante ha un braccio per la testina (`testina` in `sospensione_ant.json`, stimato). La scatola va sul telaietto (forma da foto, altezze stimate); con lo sterzo la bielletta deve seguire l'ammortizzatore. Sterzata massima: 36 gradi stimati. La semiasse e' provata solo a ruote dritte: con lo sterzo il giunto della ruota si piega fino a circa 40 gradi e le cuffie vanno riprovate. La testina va staccata anche nelle viste Semiasse, Mozzo e Sospensione: aggiungere il passo.
 - **6**: Il tubo rigido davanti e' uno spezzone (`raccordo_tubo_ant`). Lo spurgo oggi si legge soltanto: davanti, e dietro nelle lezioni `pinza_post` e `tubo_freno_post`. Aggiungere il passo in `pinza_posteriore.gd` prima di chiudere il modo officina.
 - **14**: Il giunto interno finisce nel vuoto: `semiasse.interno` in `sospensione_ant.json` e' stimato. Rifarlo con l'uscita vera del cambio, l'albero intermedio a destra, paraolio e anelli di fermo. La sinistra (543 mm) e' `da_confermare`.
 - **15**: `duomo_ant` e `longherone_ant` sono tratti di scocca inventati: rifarli col passaruota vero, e con lui l'attacco del tubo freno.
-- **18**: Mancano cavo e spina di sensore giri e spia pastiglie. Portare il banco dei cavi (`script/cavi/`) e `strumenti/percorsi_elettrici.py`.
+- **18**: Mancano cavo e spina dei sensori giri (davanti e dietro) e della spia pastiglie. Portare il banco dei cavi (`script/cavi/`) e `strumenti/percorsi_elettrici.py`.
 - **19**: Il banco da esercizio di `schema_elettrico.json` diventa lo schema vero.
 - **21**: Portare stazione di ricarica e fisica del gas: vanno rifatte per R-1234yf, se e' lui.
 - **22**: Il modo officina e la taratura del motorino nuovo si fanno con lo strumento: oggi si vedono soltanto. Portare `ascolto.gd`, `suoni_auto.gd`, `strumenti/suoni.py`. Scanner vero al posto di quello vuoto.

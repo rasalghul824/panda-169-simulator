@@ -50,7 +50,7 @@ def quota(q, x, y, bordo):
     """z della faccia verso l'auto. bordo = distanza dal contorno di fuori."""
     r, a = np.hypot(x, y), np.degrees(np.arctan2(y, x))
     z0, z1 = M.quote("attacco_post")["faccia_mozzo"], -q["distanza_disco"] - q["spessore"] - 2.6
-    z = z0 + (z1 - z0) * liscio((r - 76) / 8)
+    z = z0 + (z1 - z0) * liscio((r - 76) / 14)
     for g0, g1 in RIALZI:
         z = z + 2.6 * liscio((a - g0) / 5) * liscio((g1 - a) / 5) * liscio((r - 90) / 5) * liscio((130 - r) / 5)
     lontano = liscio((r - 84) / 10)
