@@ -1,0 +1,164 @@
+{
+ "id": "mozzo_post",
+ "nome": "Mozzo posteriore con cuscinetto",
+ "gruppo": "freni_posteriori",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 2,
+ "nota": "Quello per il ponte torcente (codice U54). Col multilink (U55) il ricambio e' un altro: SKF VKBA 7202, FAG 713 6683 70. Qui sta fermo al suo posto: smontaggio, sensore giri e cuscinetto al passo 3b.",
+ "codici": {
+  "oem": [
+   "A 247 356 02 00"
+  ],
+  "equivalenti": [
+   "FAG 713 6684 00",
+   "Optimal 402302",
+   "Meyle 014 752 0013",
+   "Topran 411 299"
+  ]
+ },
+ "materiale": {
+  "nome": "acciaio",
+  "densita_kg_m3": 7850
+ },
+ "quote": {
+  "diametro_flangia": {
+   "valore": 148.9,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_mozzi",
+   "nota": "FAG 148,88; Optimal 148,83; Meyle, Metzger e Topran scrivono 148."
+  },
+  "larghezza": {
+   "valore": 64.5,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_mozzi",
+   "nota": "FAG e Optimal. Che cosa misura non e' detto: qui e' l'ingombro senza il coperchio."
+  },
+  "diametro_centraggio": {
+   "valore": 67.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_mozzi",
+   "nota": "FAG lo chiama 'diametro esterno'."
+  },
+  "interasse_fori": {
+   "valore": 112.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_mozzi"
+  },
+  "numero_fori_ruota": {
+   "valore": 5,
+   "unita": "n",
+   "stato": "catalogo",
+   "fonte": "autodoc_mozzi"
+  },
+  "diametro_filetto_ruota": {
+   "valore": 14.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_mozzi",
+   "nota": "Optimal: M14x1,5."
+  },
+  "passo_filetto_ruota": {
+   "valore": 1.5,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_mozzi"
+  },
+  "numero_viti": {
+   "valore": 4,
+   "unita": "n",
+   "stato": "catalogo",
+   "fonte": "autodoc_mozzi",
+   "nota": "Metzger: quattro fori di fissaggio."
+  },
+  "denti_abs": {
+   "valore": 96,
+   "unita": "n",
+   "stato": "catalogo",
+   "fonte": "autodoc_mozzi",
+   "nota": "Meyle."
+  },
+  "altezza_centraggio": {
+   "valore": 14.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "spessore_flangia": {
+   "valore": 10.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_corpo": {
+   "valore": 88.0,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Dove entra nel foro dell'asse."
+  },
+  "raggio_viti": {
+   "valore": 58.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "angolo_viti": {
+   "valore": 45.0,
+   "unita": "gradi",
+   "stato": "da_foto"
+  },
+  "angolo_vite_disco": {
+   "valore": 36.0,
+   "unita": "gradi",
+   "stato": "stimato"
+  }
+ },
+ "varianti": {
+  "nuovo": {
+   "etichetta": "Nuovo",
+   "modello": "res://modelli/mozzo_post_nuovo.glb"
+  },
+  "arrugginito": {
+   "etichetta": "Arrugginito",
+   "modello": "res://modelli/mozzo_post_arrugginito.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Guarda la faccia dove appoggia il disco. Poi fallo girare a mano.",
+  "nuovo": {
+   "esito": 0,
+   "testo": "Faccia pulita, gira liscio e senza gioco."
+  },
+  "arrugginito": {
+   "esito": 1,
+   "testo": "Ruggine sulla faccia: il disco appoggia storto. Spazzola fino al metallo, senza scavare."
+  }
+ },
+ "mostra": [
+  [
+   "Flangia",
+   "diametro_flangia"
+  ],
+  [
+   "Larghezza",
+   "larghezza"
+  ],
+  [
+   "Interasse fori",
+   "interasse_fori"
+  ],
+  [
+   "Centraggio",
+   "diametro_centraggio"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {
+  "autodoc_mozzi": "https://www.autodoc.de/autoteile/radlager-10679/mercedes-benz/a-klasse/a-class-w177/142476-a-180-d-177-010",
+  "foto_mozzo_post": "https://www.autodoc.de/fag/27245080"
+ }
+}

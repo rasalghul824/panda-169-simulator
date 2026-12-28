@@ -60,7 +60,10 @@
   "bielletta": 22,
   "telaietto": 400,
   "longherone": 400,
-  "semiasse": 130
+  "semiasse": 130,
+  "motorino": 90,
+  "madrevite": 20,
+  "attacco": 300
  },
  "stime_gruppo": {},
  "altro": 60,

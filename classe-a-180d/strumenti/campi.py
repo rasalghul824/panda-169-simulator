@@ -26,12 +26,16 @@ PEZZI = {
     # piu' fitti del solito: col passo automatico gli spigoli dei getti sembrano ondulati
     "pinza_freno_ant": (1.1, 1.2, 4.5),
     "supporto_pinza_ant": (1.1, 1.2, 4.5),
+    "pinza_freno_post": (1.1, 1.2, 4.5),
+    "supporto_pinza_post": (1.1, 1.2, 4.5),
+    "disco_freno_post": (1.6, 1.4, 5.0),
+    "mozzo_post": (1.1, 1.2, 4.5),
     "mozzo_ant": (1.1, 1.2, 4.5),
     "braccio_ant": (2.2, 2.0, 6.5),
     "semiasse_ant": (1.6, 1.5, 5.0),
 }
 # Lamiere sottili e grandi: il volume pieno non le vede. Il campo tiene invece il verso in cui la lamiera si piega. id: (passo mm, raggio mm)
-GUSCI = {"parapolvere_ant": (2.5, 5.0), "duomo_ant": (4.0, 8.0)}
+GUSCI = {"parapolvere_ant": (2.5, 5.0), "parapolvere_post": (2.5, 5.0), "duomo_ant": (4.0, 8.0)}
 CELLE = 0.45e6    # tetto per volume: oltre, il passo cresce
 
 

@@ -4233,5 +4233,412 @@
   ],
   "passo_mm": 1.26,
   "raggio_mm": 1.26
+ },
+ "attacco_post_nuovo": {
+  "file": "attacco_post_nuovo",
+  "min_mm": [
+   -81.106,
+   -173.262,
+   -92.188
+  ],
+  "lati_mm": [
+   328.38,
+   176.82,
+   252.6
+  ],
+  "passo_mm": 4.21,
+  "raggio_mm": 4.21
+ },
+ "attacco_post_usato": {
+  "file": "attacco_post_nuovo",
+  "min_mm": [
+   -81.106,
+   -173.262,
+   -92.188
+  ],
+  "lati_mm": [
+   328.38,
+   176.82,
+   252.6
+  ],
+  "passo_mm": 4.21,
+  "raggio_mm": 4.21
+ },
+ "disco_freno_post_nuovo": {
+  "file": "disco_freno_post_nuovo",
+  "min_mm": [
+   -141.52,
+   -3.52,
+   -141.52
+  ],
+  "lati_mm": [
+   283.2,
+   51.2,
+   288.0
+  ],
+  "passo_mm": 1.6,
+  "raggio_mm": 1.4
+ },
+ "disco_freno_post_usurato": {
+  "file": "disco_freno_post_usurato",
+  "min_mm": [
+   -141.52,
+   -3.52,
+   -141.52
+  ],
+  "lati_mm": [
+   283.2,
+   51.2,
+   288.0
+  ],
+  "passo_mm": 1.6,
+  "raggio_mm": 1.4
+ },
+ "gancio_pinza_post_nuovo": {
+  "file": "gancio_pinza_post_nuovo",
+  "min_mm": [
+   79.969,
+   -172.6877,
+   -225.7245
+  ],
+  "lati_mm": [
+   156.8,
+   80.36,
+   219.52
+  ],
+  "passo_mm": 1.96,
+  "raggio_mm": 1.96
+ },
+ "madrevite_freno_post_consumata": {
+  "file": "madrevite_freno_post_consumata",
+  "min_mm": [
+   -10.276,
+   -23.276,
+   -11.276
+  ],
+  "lati_mm": [
+   20.88,
+   24.94,
+   24.36
+  ],
+  "passo_mm": 0.58,
+  "raggio_mm": 0.58
+ },
+ "madrevite_freno_post_nuova": {
+  "file": "madrevite_freno_post_consumata",
+  "min_mm": [
+   -10.276,
+   -23.276,
+   -11.276
+  ],
+  "lati_mm": [
+   20.88,
+   24.94,
+   24.36
+  ],
+  "passo_mm": 0.58,
+  "raggio_mm": 0.58
+ },
+ "motorino_freno_post_nuovo": {
+  "file": "motorino_freno_post_nuovo",
+  "min_mm": [
+   -36.3256,
+   -96.634,
+   -35.3337
+  ],
+  "lati_mm": [
+   122.14,
+   80.77,
+   82.74
+  ],
+  "passo_mm": 1.97,
+  "raggio_mm": 1.97
+ },
+ "motorino_freno_post_usato": {
+  "file": "motorino_freno_post_nuovo",
+  "min_mm": [
+   -36.3256,
+   -96.634,
+   -35.3337
+  ],
+  "lati_mm": [
+   122.14,
+   80.77,
+   82.74
+  ],
+  "passo_mm": 1.97,
+  "raggio_mm": 1.97
+ },
+ "mozzo_post_arrugginito": {
+  "file": "mozzo_post_arrugginito",
+  "min_mm": [
+   -76.87,
+   -66.92,
+   -76.87
+  ],
+  "lati_mm": [
+   154.0,
+   83.6,
+   158.4
+  ],
+  "passo_mm": 1.1,
+  "raggio_mm": 1.2
+ },
+ "mozzo_post_nuovo": {
+  "file": "mozzo_post_arrugginito",
+  "min_mm": [
+   -76.87,
+   -66.92,
+   -76.87
+  ],
+  "lati_mm": [
+   154.0,
+   83.6,
+   158.4
+  ],
+  "passo_mm": 1.1,
+  "raggio_mm": 1.2
+ },
+ "parapolvere_post_arrugginito": {
+  "file": "parapolvere_post_arrugginito",
+  "min_mm": [
+   -151.4987,
+   -14.1,
+   -85.7807
+  ],
+  "lati_mm": [
+   305.0,
+   17.5,
+   240.0
+  ],
+  "passo_mm": 2.5,
+  "raggio_mm": 5.0,
+  "guscio": true
+ },
+ "parapolvere_post_nuovo": {
+  "file": "parapolvere_post_arrugginito",
+  "min_mm": [
+   -151.4987,
+   -14.1,
+   -85.7807
+  ],
+  "lati_mm": [
+   305.0,
+   17.5,
+   240.0
+  ],
+  "passo_mm": 2.5,
+  "raggio_mm": 5.0,
+  "guscio": true
+ },
+ "pastiglia_freno_post_nuova": {
+  "file": "pastiglia_freno_post_nuova",
+  "min_mm": [
+   -54.53,
+   -1.43,
+   -25.4299
+  ],
+  "lati_mm": [
+   109.2,
+   20.8,
+   52.0
+  ],
+  "passo_mm": 0.65,
+  "raggio_mm": 0.65
+ },
+ "pastiglia_freno_post_usurata": {
+  "file": "pastiglia_freno_post_usurata",
+  "min_mm": [
+   -54.53,
+   -1.43,
+   -25.4299
+  ],
+  "lati_mm": [
+   109.2,
+   11.7,
+   52.65
+  ],
+  "passo_mm": 0.65,
+  "raggio_mm": 0.65
+ },
+ "pinza_freno_post_nuova": {
+  "file": "pinza_freno_post_nuova",
+  "min_mm": [
+   -78.9422,
+   -50.42,
+   -52.4263
+  ],
+  "lati_mm": [
+   158.4,
+   116.6,
+   88.0
+  ],
+  "passo_mm": 1.1,
+  "raggio_mm": 1.2
+ },
+ "pinza_freno_post_usata": {
+  "file": "pinza_freno_post_nuova",
+  "min_mm": [
+   -78.9422,
+   -50.42,
+   -52.4263
+  ],
+  "lati_mm": [
+   158.4,
+   116.6,
+   88.0
+  ],
+  "passo_mm": 1.1,
+  "raggio_mm": 1.2
+ },
+ "pistoncino_freno_post_corroso": {
+  "file": "pistoncino_freno_post_corroso",
+  "min_mm": [
+   -21.37,
+   -40.42,
+   -21.37
+  ],
+  "lati_mm": [
+   42.9,
+   42.9,
+   46.2
+  ],
+  "passo_mm": 1.1,
+  "raggio_mm": 1.1
+ },
+ "pistoncino_freno_post_nuovo": {
+  "file": "pistoncino_freno_post_corroso",
+  "min_mm": [
+   -21.37,
+   -40.42,
+   -21.37
+  ],
+  "lati_mm": [
+   42.9,
+   42.9,
+   46.2
+  ],
+  "passo_mm": 1.1,
+  "raggio_mm": 1.1
+ },
+ "supporto_pinza_post_arrugginito": {
+  "file": "supporto_pinza_post_arrugginito",
+  "min_mm": [
+   -78.7649,
+   -30.42,
+   -149.7813
+  ],
+  "lati_mm": [
+   158.4,
+   75.9,
+   100.1
+  ],
+  "passo_mm": 1.1,
+  "raggio_mm": 1.2
+ },
+ "supporto_pinza_post_nuovo": {
+  "file": "supporto_pinza_post_arrugginito",
+  "min_mm": [
+   -78.7649,
+   -30.42,
+   -149.7813
+  ],
+  "lati_mm": [
+   158.4,
+   75.9,
+   100.1
+  ],
+  "passo_mm": 1.1,
+  "raggio_mm": 1.2
+ },
+ "tubo_freno_post_nuovo": {
+  "file": "tubo_freno_post_nuovo",
+  "min_mm": [
+   -10.2223,
+   -11.062,
+   -11.062
+  ],
+  "lati_mm": [
+   20.59,
+   328.02,
+   32.66
+  ],
+  "passo_mm": 0.71,
+  "raggio_mm": 0.71
+ },
+ "tubo_freno_post_screpolato": {
+  "file": "tubo_freno_post_nuovo",
+  "min_mm": [
+   -10.2223,
+   -11.062,
+   -11.062
+  ],
+  "lati_mm": [
+   20.59,
+   328.02,
+   32.66
+  ],
+  "passo_mm": 0.71,
+  "raggio_mm": 0.71
+ },
+ "vite_pinza_post_nuova": {
+  "file": "vite_pinza_post_nuova",
+  "min_mm": [
+   -9.71,
+   -31.21,
+   -9.71
+  ],
+  "lati_mm": [
+   19.8,
+   39.05,
+   19.8
+  ],
+  "passo_mm": 0.55,
+  "raggio_mm": 0.55
+ },
+ "vite_pinza_post_usata": {
+  "file": "vite_pinza_post_nuova",
+  "min_mm": [
+   -9.71,
+   -31.21,
+   -9.71
+  ],
+  "lati_mm": [
+   19.8,
+   39.05,
+   19.8
+  ],
+  "passo_mm": 0.55,
+  "raggio_mm": 0.55
+ },
+ "vite_supporto_post_nuova": {
+  "file": "vite_supporto_post_nuova",
+  "min_mm": [
+   -13.628,
+   -34.628,
+   -13.628
+  ],
+  "lati_mm": [
+   27.38,
+   45.88,
+   29.6
+  ],
+  "passo_mm": 0.74,
+  "raggio_mm": 0.74
+ },
+ "vite_supporto_post_usata": {
+  "file": "vite_supporto_post_nuova",
+  "min_mm": [
+   -13.628,
+   -34.628,
+   -13.628
+  ],
+  "lati_mm": [
+   27.38,
+   45.88,
+   29.6
+  ],
+  "passo_mm": 0.74,
+  "raggio_mm": 0.74
  }
 }

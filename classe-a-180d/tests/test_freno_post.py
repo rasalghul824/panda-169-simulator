@@ -1,0 +1,274 @@
+"""Ruota e freno posteriore: solidi chiusi, quote e pesi di catalogo, nessun contatto coi vicini da nuovo e da consumato, strade di uscita, tubo."""
+import itertools
+import json
+
+import numpy as np
+import pytest
+import trimesh
+
+import misure as M
+from test_freno_ant import al_disco, corpi, lungo, lungo_asse
+from tubo_post import TuboPost
+
+P = json.loads((M.GAME / "dati/freno_post.json").read_text(encoding="utf-8"))
+NUOVI = ["disco_freno_post", "pastiglia_freno_post", "pinza_freno_post", "pistoncino_freno_post", "madrevite_freno_post", "motorino_freno_post", "supporto_pinza_post",
+         "mozzo_post", "parapolvere_post", "attacco_post", "tubo_freno_post", "vite_pinza_post", "vite_supporto_post", "gancio_pinza_post"]
+IDS = NUOVI + ["perno_guida_ant", "cuffia_perno_ant", "vite_mozzo_ant", "vite_disco_ant", "vite_tubo_ant", "rondella_tubo_ant", "raccordo_tubo_ant", "cerchio_ant", "pneumatico_ant", "bullone_ruota", "valvola_ruota"]
+S = {i: M.scheda(i) for i in IDS}
+Q = {i: {k: v["valore"] for k, v in S[i]["quote"].items()} for i in IDS}
+PICCOLI = {"motorino_freno_post": 5}  # i due contatti della spina
+
+
+def tutto(i, v):
+    s = M.solidi(S[i], v)
+    return al_disco(M.insieme(s, *s))
+
+
+def variante(i, usato):
+    v = list(S[i]["varianti"])
+    return v[1 if usato and len(v) > 1 else 0]
+
+
+@pytest.fixture(scope="module")
+def pezzi():
+    return {u: {i: tutto(i, variante(i, u)) for i in IDS} for u in (False, True)}
+
+
+@pytest.mark.parametrize("i,v", [(i, v) for i in NUOVI for v in S[i]["varianti"]])
+def test_chiuso(i, v):
+    m = tutto(i, v)
+    assert m.is_watertight and m.is_winding_consistent and m.volume > 0
+    assert min(c.volume for c in corpi(m)) > PICCOLI.get(i, 20)
+
+
+def peso(i, v, densita):
+    return tutto(i, v).volume * 1e-9 * densita
+
+
+def test_disco():
+    q, m = Q["disco_freno_post"], tutto("disco_freno_post", "nuovo")
+    assert m.extents == pytest.approx([276, 276, 43], abs=0.1)
+    kg = peso("disco_freno_post", "nuovo", 7200)
+    print("disco", kg)
+    assert kg == pytest.approx(S["disco_freno_post"]["massa_catalogo_kg"], rel=0.03)
+    sez = m.section([0, 0, 1], [0, 0, q["altezza_totale"] - 3])
+    fori = [c[:-1][:, :2] for c in sez.discrete if 45 < np.hypot(*c[:-1][:, :2].mean(0)) < 65]
+    assert len(fori) == 6
+    v = tutto("disco_freno_post", "usurato")
+    r = np.hypot(v.vertices[:, 0], v.vertices[:, 1])
+    pista = v.vertices[(r > 92.9) & (r < 136.9)][:, 2]
+    assert pista.max() - pista.min() == pytest.approx(S["disco_freno_post"]["varianti"]["usurato"]["spessore"], abs=0.02)
+
+
+def test_pastiglia():
+    q = Q["pastiglia_freno_post"]
+    assert tutto("pastiglia_freno_post", "nuova").extents == pytest.approx([q["larghezza"], q["altezza"], q["spessore_totale"]], abs=0.2)
+    assert M.solidi(S["pastiglia_freno_post"], "usurata")["attrito"].extents[1] == pytest.approx(2.5, abs=0.02)
+
+
+def test_mozzo():
+    s = M.solidi(S["mozzo_post"], "nuovo")
+    ferro = al_disco(M.insieme(s, *[n for n in s if n != "plastica"]))
+    assert ferro.extents == pytest.approx([148.9, 148.9, 64.5], abs=0.15)
+    assert 2 * np.hypot(*ferro.vertices[ferro.vertices[:, 2] > 3][:, :2].T).max() == pytest.approx(66.9, abs=0.1)
+
+
+def test_pinza():
+    """Il cilindro e' da 38. Tutto sta dentro un cerchio da 16."""
+    s = M.solidi(S["pinza_freno_post"], "nuova")
+    ferro = al_disco(M.insieme(s, "fusione", "lavorato"))
+    r = [np.hypot(*c[:-1][:, :2].T).max() for c in ferro.section([0, 0, 1], [0, 0, -31]).discrete]
+    assert min(abs(x - 19.0) for x in r) < 0.03
+    kg = ferro.volume * 7.2e-6
+    print("pinza", kg, "supporto", peso("supporto_pinza_post", "nuovo", 7200), "motorino", peso("motorino_freno_post", "nuovo", 1900))
+    assert 0.65 * S["pinza_freno_post"]["massa_catalogo_kg"] < kg < S["pinza_freno_post"]["massa_catalogo_kg"]  # NON torna col catalogo: scritto in docs/parti/freno_post.md
+
+
+def occhiello(pinza=(0.0, 0.0, 0.0), scorre=0.0):
+    x, y, z = P["tubo"]["attacco"]
+    return np.array([x, y + P["pistone"][0] + Q["rondella_tubo_ant"]["spessore"] + Q["tubo_freno_post"]["spessore_occhiello"] / 2, z + P["pistone"][1] + scorre]) + pinza
+
+
+def consumo(usato):
+    """[z del dorso interno, z del dorso esterno, quanto e' scivolata la pinza]"""
+    v = [S[i]["varianti"][variante(i, usato)]["spessore"] for i in ("disco_freno_post", "pastiglia_freno_post")]
+    t, q = Q["disco_freno_post"]["spessore_nuovo"], Q["pastiglia_freno_post"]
+    logoro, alta = (t - v[0]) / 2, q["spessore_lamierino"] + q["spessore_piastra"] + v[1] + 0.05
+    fuori = t - logoro + alta
+    return logoro - alta, fuori, fuori + 0.02 - (P["pistone"][1] + Q["pinza_freno_post"]["apertura_gola"])
+
+
+PINZA = ("pinza", "motorino", "pistoncino", "madrevite", "rondella 0", "rondella 1", "vite tubo")
+
+
+def montato(g, usato, ruota=True):
+    """Tutti i pezzi al loro posto, come in game/script/retrotreno.gd."""
+    dentro, fuori, scorre = consumo(usato)
+    rp, zp = P["pistone"]
+    out = {}
+
+    def metti(nome, i, dove, gira=None, scala=1.0):
+        m = g[i].copy()
+        m.vertices[:, 2] *= scala
+        if gira:
+            m.vertices[:, [0, 2] if gira == "y" else [1, 2]] *= -1
+        out[nome] = m.apply_translation(dove)
+
+    for i in ("attacco_post", "parapolvere_post", "supporto_pinza_post", "disco_freno_post"):
+        metti(i, i, (0, 0, 0))
+    metti("mozzo", "mozzo_post", (0, 0, P["mozzo"]))
+    metti("interna", "pastiglia_freno_post", (0, rp, dentro))
+    metti("esterna", "pastiglia_freno_post", (0, rp, fuori), "y")
+    metti("pinza", "pinza_freno_post", (0, rp, zp + scorre))
+    metti("motorino", "motorino_freno_post", (0, rp, zp + scorre))
+    metti("pistoncino", "pistoncino_freno_post", (0, rp, dentro - 0.02))
+    metti("madrevite", "madrevite_freno_post", (0, rp, dentro - 0.04 - Q["pistoncino_freno_post"]["spessore_fronte"]))
+    a = np.radians(Q["mozzo_post"]["angolo_vite_disco"])
+    metti("vite disco", "vite_disco_ant", (56 * np.cos(a), 56 * np.sin(a), Q["disco_freno_post"]["altezza_totale"] - P["incasso_vite_disco"]))
+    for s in (-1, 1):
+        x, y = P["perni"]
+        z = P["perno_z"] + scorre
+        metti(f"perno {s}", "perno_guida_ant", (s * x, y, z))
+        metti(f"cuffia {s}", "cuffia_perno_ant", (s * x, y, P["torre_z"] - 0.02), scala=(P["torre_z"] - z - P["collare_perno"]) / Q["cuffia_perno_ant"]["lunghezza"])
+        metti(f"vite pinza {s}", "vite_pinza_post", (s * x, y, z - Q["pinza_freno_post"]["spessore_orecchie"]), "x")
+        metti(f"vite supporto {s}", "vite_supporto_post", (s * P["viti_supporto"][0], P["viti_supporto"][1], P["vite_supporto_z"]), "x")
+    for k in range(4):
+        a = np.radians(45 + 90 * k)
+        r = Q["mozzo_post"]["raggio_viti"]
+        metti(f"vite mozzo {k}", "vite_mozzo_ant", (r * np.cos(a), r * np.sin(a), P["vite_mozzo_z"]), "x")
+    oc, ro, so = occhiello(scorre=scorre), Q["rondella_tubo_ant"]["spessore"], Q["tubo_freno_post"]["spessore_occhiello"]
+    y = [0, 1, 0]
+    out["rondella 0"] = lungo_asse(g["rondella_tubo_ant"], oc - [0, so / 2 + ro, 0], y)
+    out["rondella 1"] = lungo_asse(g["rondella_tubo_ant"], oc + [0, so / 2, 0], y)
+    out["vite tubo"] = lungo_asse(g["vite_tubo_ant"], oc + [0, so / 2 + ro, 0], y)
+    out["tubo"] = TuboPost(Q["tubo_freno_post"], P, oc).piega(g["tubo_freno_post"])
+    db = np.array(P["tubo"]["verso_capo"])
+    out["raccordo"] = lungo_asse(g["raccordo_tubo_ant"], np.array(P["tubo"]["capo"]) - db * Q["tubo_freno_post"]["lunghezza_filetto_femmina"], db)
+    if ruota:
+        metti("cerchio", "cerchio_ant", (0, 0, P["ruota"]))
+        metti("gomma", "pneumatico_ant", (0, 0, P["ruota"]))
+        r, z, gr = P["valvola"]
+        m = g["valvola_ruota"].copy().apply_transform(trimesh.transformations.rotation_matrix(-np.radians(gr), [0, 1, 0]))
+        out["valvola"] = m.apply_translation([r, 0, z + P["ruota"]])
+        for k in range(5):
+            a = np.radians(72 * k)
+            metti(f"bullone {k}", "bullone_ruota", (56 * np.cos(a), 56 * np.sin(a), P["ruota"] + P["sede_bullone"]))
+    return out
+
+
+def vicini(a, b):
+    return (a.bounds[0] < b.bounds[1]).all() and (b.bounds[0] < a.bounds[1]).all()
+
+
+RUOTA = ("cerchio", "gomma", "valvola")
+
+
+@pytest.mark.parametrize("usato", [False, True])
+def test_nessun_contatto(pezzi, usato):
+    m = montato(pezzi[usato], usato)
+    guai = []
+    for a, b in itertools.combinations(m, 2):
+        if a in RUOTA and b in RUOTA:
+            continue  # tra loro li prova test_ruota_ant
+        if vicini(m[a], m[b]):
+            v = M.compenetrazione(m[a], m[b])
+            if v > 0.5:
+                r = trimesh.boolean.intersection([m[a], m[b]], engine="manifold").bounds.round(1).tolist()
+                guai.append((a, b, round(v, 1), r))
+    assert not guai, "\n".join(map(str, guai))
+
+
+@pytest.mark.parametrize("usato", [False, True])
+def test_ruota_e_disco_girano_liberi(pezzi, usato):
+    """Mezzo giro tra due razze basta: il cerchio si ripete ogni 72 gradi."""
+    m = montato(pezzi[usato], usato)
+    disco = m["disco_freno_post"].bounds
+    giro = trimesh.creation.annulus(r_min=89, r_max=disco[1][0] + 0.8, height=10.6, sections=128).apply_translation([0, 0, 5.5])
+    fermi = [n for n in m if n.startswith(("supporto", "pinza", "motorino", "attacco", "parapolvere", "perno", "cuffia", "vite pinza", "vite supporto", "vite mozzo", "vite tubo", "tubo"))]
+    for n in fermi:
+        assert M.compenetrazione(m[n], giro) < 0.5, n
+    aria = 1e9
+    ruota = trimesh.util.concatenate([m["cerchio"], m["valvola"]])
+    for g in range(0, 72, 9):
+        t = trimesh.transformations.rotation_matrix(np.radians(g), [0, 0, 1])
+        for k in RUOTA:
+            x = m[k].copy().apply_transform(t)
+            for n in fermi:
+                if vicini(x, m[n]):
+                    assert M.compenetrazione(x, m[n]) < 0.5, (k, n, g)
+    from scipy.spatial import cKDTree
+    albero = cKDTree(trimesh.sample.sample_surface(ruota, 200000, seed=1)[0])
+    for n in fermi:
+        d, i = albero.query(m[n].vertices[::3])
+        if d.min() < aria:
+            aria, chi = d.min(), (n, m[n].vertices[::3][d.argmin()].round())
+    print(f"usato={usato}: aria piu' piccola tra ruota ferma e freno {aria:.1f} mm, {chi}")
+
+
+@pytest.mark.parametrize("usato", [False, True])
+def test_strade_di_uscita(pezzi, usato):
+    """Si smonta nell'ordine del gioco: nessun pezzo ne attraversa un altro."""
+    m = montato(pezzi[usato], usato)
+    scorre = consumo(usato)[2]
+    m.pop("tubo")  # segue la pinza: test_tubo
+    ordine = [(["cerchio", "gomma", "valvola"], "ruota", ("bullone",)), (list(PINZA), "pinza", ("vite pinza",)), (["interna"], "interna", ()), (["esterna"], "esterna", ()),
+              (["perno -1", "cuffia -1"], "perno", ()), (["perno 1", "cuffia 1"], "perno", ()), (["supporto_pinza_post"], "supporto", ("vite supporto",)), (["disco_freno_post"], "disco", ("vite disco",))]
+    guai = []
+    for mossi, strada, via in ordine:
+        for n in [n for n in m if n.startswith(via or "-")]:
+            m.pop(n)
+        gruppo = {n: m.pop(n) for n in mossi}
+        for k, d in enumerate(lungo(P["percorsi"][strada], 41)):
+            if strada == "pinza":
+                d = d - [0, 0, scorre * max(0.0, k / 40 * 5 - 4)]
+            for nome, g in gruppo.items():
+                h = g.copy().apply_translation(d)
+                for n, x in m.items():
+                    if vicini(h, x):
+                        v = M.compenetrazione(h, x)
+                        if v > 1.0:
+                            guai.append(f"{strada} ({nome}) contro {n} a {d.round(1)}: {v:.0f} mm3")
+        if strada == "pinza":  # resta appesa al gancio: chi esce dopo non la deve toccare
+            for n, g in gruppo.items():
+                m[n] = g.apply_translation(d)
+            gancio = pezzi[usato]["gancio_pinza_post"]
+            for n, x in m.items():
+                if vicini(gancio, x) and M.compenetrazione(gancio, x) > 0.5:
+                    guai.append(f"gancio contro {n}")
+            m["gancio"] = gancio
+    assert not guai, "\n".join(guai[:25])
+
+
+@pytest.mark.parametrize("usato", [False, True])
+def test_tubo(pezzi, usato):
+    """Il tubo segue la pinza fino al gancio: non tira, non si strozza, non tocca niente. Montato, resta lontano dalla ruota."""
+    m = montato(pezzi[usato], usato)
+    disteso, scorre = pezzi[usato]["tubo_freno_post"], consumo(usato)[2]
+    teso, stretto, guai = 0.0, 1e9, []
+    fermi = {n: x for n, x in m.items() if n not in ("tubo", "raccordo", *PINZA) and not n.startswith(("vite pinza", "bullone"))}
+    for k, d in zip(np.linspace(0, 1, 31), lungo(P["percorsi"]["pinza"], 31)):
+        d = d + [0, 0, scorre * (1 - max(0.0, k * 5 - 4))]
+        t = TuboPost(Q["tubo_freno_post"], P, occhiello(d))
+        teso, stretto = max(teso, t.tensione), min(stretto, t.raggio_minimo())
+        g = t.piega(disteso)
+        for n, x in fermi.items():
+            if (k == 0 or n not in RUOTA) and vicini(g, x) and M.compenetrazione(g, x) > 1.0:
+                guai.append((n, round(k, 2)))
+        for n in ("pinza", "motorino"):
+            x = m[n].copy().apply_translation(d - [0, 0, scorre])
+            if M.compenetrazione(g, x) > 1.0:
+                guai.append((n, round(k, 2)))
+    print(f"usato={usato}: tensione massima {teso:.2f}, raggio piu' stretto {stretto:.0f} mm")
+    assert not guai, guai
+    assert teso < 0.96 and stretto > 3.3 * Q["tubo_freno_post"]["diametro_esterno"]
+
+
+def test_modo_officina():
+    """La madrevite arretra abbastanza da lasciar rientrare tutto il pistoncino, e nel cilindro c'e' posto."""
+    f, n, prof = Q["pistoncino_freno_post"]["spessore_fronte"], Q["madrevite_freno_post"]["lunghezza"], Q["pinza_freno_post"]["profondita_cilindro"]
+    assert Q["pistoncino_freno_post"]["lunghezza"] < prof
+    assert f + n < prof - 1.5
+    for u in (False, True):
+        dentro, _, scorre = consumo(u)
+        sporge = dentro - (P["pistone"][1] + scorre)
+        assert 0 < sporge < 26 and Q["pistoncino_freno_post"]["lunghezza"] - sporge > 13.5 + 1, "la guarnizione resta sul pistoncino"

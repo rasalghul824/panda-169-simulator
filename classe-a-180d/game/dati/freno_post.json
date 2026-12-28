@@ -1,0 +1,179 @@
+{
+ "nota": "Dove stanno i pezzi del freno posteriore destro e come escono: li leggono Blender, prove e gioco. mm. ATTENZIONE, assi diversi dal davanti: x = ALTO, y = INDIETRO (verso la pinza), z = verso la ruota; z=0 = faccia interna del disco nuovo. Tutto stimato, salvo dove detto.",
+ "altezza_asse": 326.2,
+ "altezza_asse_nota": "Come davanti: raggio di una 205/60 R16 scarica.",
+ "asse_disco": 1.0,
+ "asse_disco_nota": "Dove sta z=0 rispetto al piano di mezzo gomma: ET 44 del cerchio (catalogo) meno altezza del disco 43 (catalogo).",
+ "mozzo": 37.5,
+ "pistone": [
+  113.0,
+  -21.0
+ ],
+ "perni": [
+  66.0,
+  137.0
+ ],
+ "perno_z": -49.0,
+ "viti_supporto": [
+  55.0,
+  68.0
+ ],
+ "vite_supporto_z": -36.0,
+ "vite_mozzo_z": -22.0,
+ "torre_z": -28.0,
+ "collare_perno": 8.7,
+ "incasso_vite_disco": 0.55,
+ "ruota": 43.0,
+ "sede_bullone": 6.675,
+ "valvola": [
+  191.1,
+  11.7,
+  25.0
+ ],
+ "motorino_nota": "Assi delle due ruote grandi della scatola: quello della vite di manovra (sul pistoncino) e quello del motore, piu' in alto. Da foto.",
+ "motorino": [
+  41.0,
+  93.0
+ ],
+ "tubo_nota": "attacco: centro dell'appoggio dell'occhiello, nel sistema della pinza; la vite forata entra dall'esterno verso l'asse ruota. verso: dove punta il collo. capo e verso_capo: fine del tubo sull'asse, nel sistema del disco.",
+ "tubo": {
+  "attacco": [
+   -14.0,
+   33.0,
+   -25.0
+  ],
+  "verso": [
+   -0.5736,
+   0.0,
+   -0.8192
+  ],
+  "capo": [
+   0.0,
+   30.0,
+   -145.0
+  ],
+  "verso_capo": [
+   0.0,
+   -0.6428,
+   0.766
+  ]
+ },
+ "gancio_nota": "Di quanto si sposta la pinza quando e' appesa.",
+ "gancio": [
+  20.0,
+  82.0,
+  -78.0
+ ],
+ "moncone": [
+  50.0,
+  -142.0
+ ],
+ "lato_pinza": "dietro l'asse: catalogo pkwteile.de, 'hinter der Achse' per Budweg 345449. L'angolo preciso e' stimato: qui e' orizzontale.",
+ "percorsi_nota": "Strade di uscita, spostamenti dalla sede. Provate in tests/test_freno_post.py.",
+ "percorsi": {
+  "ruota": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    420
+   ]
+  ],
+  "pinza": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    58,
+    0
+   ],
+   [
+    0,
+    58,
+    -60
+   ],
+   [
+    20,
+    82,
+    -78
+   ]
+  ],
+  "perno": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    -75
+   ]
+  ],
+  "interna": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    -30
+   ],
+   [
+    0,
+    35,
+    -30
+   ]
+  ],
+  "esterna": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    33
+   ],
+   [
+    0,
+    110,
+    33
+   ]
+  ],
+  "supporto": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    110,
+    0
+   ]
+  ],
+  "disco": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    300
+   ]
+  ]
+ }
+}

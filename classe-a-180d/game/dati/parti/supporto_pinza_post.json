@@ -1,0 +1,118 @@
+{
+ "id": "supporto_pinza_post",
+ "nome": "Supporto della pinza posteriore",
+ "gruppo": "freni_posteriori",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 2,
+ "nota": "Dalla foto: due tubi lunghi per i perni e una traversa che chiude il telaio sotto le dita della pinza. Misure stimate. Le quattro mollette sono comprese.",
+ "codici": {
+  "oem": [],
+  "equivalenti": []
+ },
+ "materiale": {
+  "nome": "ghisa",
+  "densita_kg_m3": 7200
+ },
+ "lato": "destro (il sinistro e' speculare)",
+ "codici_sinistro": {
+  "oem": [],
+  "equivalenti": []
+ },
+ "quote": {
+  "interasse_viti": {
+   "valore": 110.0,
+   "unita": "mm",
+   "stato": "da_confermare",
+   "nota": "Nessuna misura trovata."
+  },
+  "raggio_viti_y": {
+   "valore": 68.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_filetto": {
+   "valore": 12.0,
+   "unita": "mm",
+   "stato": "da_confermare"
+  },
+  "passo_filetto": {
+   "valore": 1.5,
+   "unita": "mm",
+   "stato": "da_confermare"
+  },
+  "interasse_perni": {
+   "valore": 132.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "raggio_perni_y": {
+   "valore": 137.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_sede_perno": {
+   "valore": 12.3,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "faccia_attacco": {
+   "valore": -20.0,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "z della faccia che tocca l'asse."
+  },
+  "faccia_fuori": {
+   "valore": 42.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "gioco_disco": {
+   "valore": 1.6,
+   "unita": "mm",
+   "stato": "stimato"
+  }
+ },
+ "varianti": {
+  "nuovo": {
+   "etichetta": "Nuovo",
+   "modello": "res://modelli/supporto_pinza_post_nuovo.glb"
+  },
+  "arrugginito": {
+   "etichetta": "Arrugginito",
+   "modello": "res://modelli/supporto_pinza_post_arrugginito.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Guarda le guide delle pastiglie e i fori dei perni.",
+  "nuovo": {
+   "esito": 0,
+   "testo": "Guide pulite: le pastiglie scorrono."
+  },
+  "arrugginito": {
+   "esito": 2,
+   "testo": "Ruggine sotto le mollette: stringe le ali e la pastiglia resta appoggiata al disco. Se la sede e' mangiata si cambia; se e' solo sporca si spazzola e si mettono mollette nuove."
+  }
+ },
+ "mostra": [
+  [
+   "Interasse viti",
+   "interasse_viti"
+  ],
+  [
+   "Interasse perni",
+   "interasse_perni"
+  ],
+  [
+   "Sede dei perni",
+   "diametro_sede_perno"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {
+  "foto_pinza_post": "https://globalparts.co.uk/calipers-brackets/A2474231900/mercedes-w177-rear-brake-caliper-left-n-s-carrier-unit-38l-electric-park-brake"
+ }
+}

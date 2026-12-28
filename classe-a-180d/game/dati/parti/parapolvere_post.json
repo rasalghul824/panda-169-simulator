@@ -1,0 +1,104 @@
+{
+ "id": "parapolvere_post",
+ "nome": "Parapolvere del disco posteriore",
+ "gruppo": "freni_posteriori",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 2,
+ "nota": "Ce ne sono due. A 247 423 02 20 e' in elenco per auto a trazione integrale, quindi multilink. A 247 423 10 00, venduto per W177 e W247, ha i fori chiusi: che sia quello del ponte torcente e' dedotto, DA CONFERMARE. E' stretto tra mozzo e asse: per toglierlo si toglie il mozzo (passo 3b).",
+ "codici": {
+  "oem": [
+   "A 247 423 10 00"
+  ],
+  "equivalenti": []
+ },
+ "materiale": {
+  "nome": "lamiera d'acciaio verniciata",
+  "densita_kg_m3": 7850
+ },
+ "lato": "destro (il sinistro e' speculare)",
+ "codici_sinistro": {
+  "oem": [
+   "A 247 423 09 00"
+  ],
+  "equivalenti": []
+ },
+ "quote": {
+  "raggio_interno": {
+   "valore": 45.0,
+   "unita": "mm",
+   "stato": "da_foto",
+   "nota": "Dalle proporzioni: interno diviso esterno fa circa 0,31."
+  },
+  "raggio_esterno": {
+   "valore": 146.0,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Scelto per coprire il disco da 276."
+  },
+  "spessore": {
+   "valore": 1.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "apertura": {
+   "valore": 108.0,
+   "unita": "gradi",
+   "stato": "da_foto",
+   "nota": "Verso la pinza. In foto sembra poco meno: qui e' larga quanto serve al supporto, che e' stimato."
+  },
+  "numero_viti": {
+   "valore": 4,
+   "unita": "n",
+   "stato": "da_foto",
+   "nota": "Non ha viti sue: lo stringono le quattro del mozzo."
+  },
+  "distanza_disco": {
+   "valore": 5.0,
+   "unita": "mm",
+   "stato": "stimato"
+  }
+ },
+ "varianti": {
+  "nuovo": {
+   "etichetta": "Nuovo",
+   "modello": "res://modelli/parapolvere_post_nuovo.glb"
+  },
+  "arrugginito": {
+   "etichetta": "Arrugginito",
+   "modello": "res://modelli/parapolvere_post_arrugginito.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Fai girare il disco a mano e ascolta.",
+  "nuovo": {
+   "esito": 0,
+   "testo": "Dritto, non tocca il disco."
+  },
+  "arrugginito": {
+   "esito": 1,
+   "testo": "Ruggine sul bordo: tiene ancora. Se si buca o balla, si cambia."
+  }
+ },
+ "mostra": [
+  [
+   "Esterno",
+   "raggio_esterno"
+  ],
+  [
+   "Interno",
+   "raggio_interno"
+  ],
+  [
+   "Spessore",
+   "spessore"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {
+  "foto_parapolvere_post": "https://globalparts.co.uk/brake-disc-rotors/A2474231000/brake-disc-plate-mercedes-w177-w247-rear-right-o-s-protection-shield-a2474231000"
+ }
+}

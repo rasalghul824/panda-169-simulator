@@ -1,0 +1,82 @@
+{
+ "id": "pistoncino_freno_post",
+ "nome": "Pistoncino della pinza posteriore",
+ "gruppo": "freni_posteriori",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 2,
+ "nota": "Chiuso davanti e aperto dietro: dentro ci lavora la madrevite del freno di stazionamento.",
+ "codici": {
+  "oem": [],
+  "equivalenti": []
+ },
+ "materiale": {
+  "nome": "acciaio cromato",
+  "densita_kg_m3": 7850
+ },
+ "quote": {
+  "diametro": {
+   "valore": 37.9,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Il cilindro e' 38 di catalogo, meno il gioco."
+  },
+  "lunghezza": {
+   "valore": 38.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_cavita": {
+   "valore": 26.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "spessore_fronte": {
+   "valore": 8.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "larghezza_intagli": {
+   "valore": 8.0,
+   "unita": "mm",
+   "stato": "da_foto",
+   "nota": "Due intagli sulla faccia: ci entra il dente dell'attrezzo o della pastiglia."
+  }
+ },
+ "varianti": {
+  "nuovo": {
+   "etichetta": "Nuovo",
+   "modello": "res://modelli/pistoncino_freno_post_nuovo.glb"
+  },
+  "corroso": {
+   "etichetta": "Corroso",
+   "modello": "res://modelli/pistoncino_freno_post_corroso.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Passa l'unghia sul cromo.",
+  "nuovo": {
+   "esito": 0,
+   "testo": "Cromo liscio: la guarnizione tiene."
+  },
+  "corroso": {
+   "esito": 2,
+   "testo": "Cromo mangiato dove lavora la guarnizione: perde e si pianta. Pinza nuova."
+  }
+ },
+ "mostra": [
+  [
+   "Diametro",
+   "diametro"
+  ],
+  [
+   "Lunghezza",
+   "lunghezza"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {}
+}

@@ -1,0 +1,140 @@
+{
+ "id": "pastiglia_freno_post",
+ "nome": "Pastiglia posteriore",
+ "gruppo": "freni_posteriori",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 4,
+ "nota": "Interna ed esterna uguali: i cataloghi danno una misura e un WVA solo. Niente spia di usura dietro. Ali e contorno sono stimati.",
+ "codici": {
+  "oem": [
+   "A 000 420 99 05"
+  ],
+  "equivalenti": [
+   "Brembo P 50 151",
+   "Bosch 0 986 424 889",
+   "Ferodo FDB5183",
+   "febi 171399"
+  ]
+ },
+ "materiale": {
+  "nome": "acciaio e materiale d'attrito",
+  "densita_kg_m3": {
+   "piastra": 7850,
+   "attrito": 2700,
+   "lamierino": 7850
+  }
+ },
+ "wva": "22986",
+ "codice_nota": "Codice della casa scritto da Bosch accanto al suo pezzo.",
+ "quote": {
+  "larghezza": {
+   "valore": 106.2,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_pastiglie",
+   "nota": "Ridex 106,2; Brembo, Bosch e febi 106."
+  },
+  "altezza": {
+   "valore": 48.8,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_pastiglie",
+   "nota": "Ridex 48,8; Bosch 48,6; Ferodo 48,7; Brembo 49."
+  },
+  "spessore_totale": {
+   "valore": 17.3,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_pastiglie",
+   "nota": "Ridex 17,3; Bosch 17,2; Brembo, febi e Ferodo 17."
+  },
+  "spessore_lamierino": {
+   "valore": 0.6,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Lamierino antifischio: Brembo lo elenca nel set."
+  },
+  "spessore_piastra": {
+   "valore": 5.5,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "spessore_attrito": {
+   "valore": 11.2,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Il totale meno piastra e lamierino."
+  },
+  "attrito_minimo": {
+   "valore": 3.0,
+   "unita": "mm",
+   "stato": "da_confermare",
+   "nota": "Nessuna fonte per quest'auto. Numero di gioco."
+  },
+  "raggio_esterno": {
+   "valore": 137.0,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Bordo alto dall'asse ruota: 1 mm dentro il bordo del disco."
+  },
+  "raggio_montaggio": {
+   "valore": 113.0,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Asse del pistoncino: origine del modello."
+  }
+ },
+ "varianti": {
+  "nuova": {
+   "etichetta": "Nuova",
+   "spessore": 11.2,
+   "modello": "res://modelli/pastiglia_freno_post_nuova.glb"
+  },
+  "usurata": {
+   "etichetta": "Usurata",
+   "spessore": 2.5,
+   "modello": "res://modelli/pastiglia_freno_post_usurata.glb"
+  }
+ },
+ "controllo": {
+  "strumento": "calibro",
+  "cosa": "Attrito",
+  "quota_nuovo": "spessore_attrito",
+  "quota_minimo": "attrito_minimo",
+  "invito": "Misura solo il materiale d'attrito, senza la piastra d'acciaio.",
+  "testi": [
+   "Pastiglia utilizzabile",
+   "Quasi finita: pianificare la sostituzione",
+   "Sotto il minimo: sostituire tutte e 4 le pastiglie dell'asse"
+  ]
+ },
+ "mostra": [
+  [
+   "Larghezza",
+   "larghezza"
+  ],
+  [
+   "Altezza",
+   "altezza"
+  ],
+  [
+   "Spessore totale",
+   "spessore_totale"
+  ],
+  [
+   "Attrito nuovo",
+   "spessore_attrito"
+  ],
+  [
+   "Attrito minimo",
+   "attrito_minimo"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {
+  "autodoc_pastiglie": "https://www.autodoc.co.uk/car-parts/brake-pad-set-10130/mercedes-benz/a-class/a-class-w177/142476-a-180-d-177-010"
+ }
+}

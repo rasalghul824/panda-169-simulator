@@ -1,7 +1,7 @@
 {
  "nota": "Diagnosi su tutta l'auto. Una prova ha `sano`; un guasto dice in `esiti` che cosa si legge di diverso. Conti in game/script/paziente.gd.",
  "attendibilita": {
-  "catalogo": "Spessori del disco: Brembo. Spessore delle pastiglie nuove: cataloghi.",
+  "catalogo": "Spessori del disco: Brembo. Spessore delle pastiglie nuove: cataloghi. Dietro: disco 11 e minimo 9, tre marche.",
   "stimato": "Minuti delle prove, valori letti, sintomi. Minimo dell'attrito: da confermare. Limite di 1,6 mm del battistrada: da confermare. Sospensioni e trasmissione: tutti gli esiti e i sintomi sono casi tipici, non misure su quest'auto."
  },
  "prove": [
@@ -40,6 +40,51 @@
    "come": "Ruota smontata. Spingi la pinza avanti e indietro con due mani: scivola sui perni.",
    "buono": "Scorre piano, senza scatti",
    "sano": "Scorre bene"
+  },
+  {
+   "id": "spessore_pastiglie_post",
+   "area": "Freni",
+   "nome": "Spessore delle pastiglie dietro",
+   "minuti": 15,
+   "come": "Ruota dietro smontata, calibro. Solo l'attrito, su TUTTE E DUE le pastiglie. Dietro non c'è la spia di usura: se non si guarda, nessuno avvisa.",
+   "buono": "Circa 11 mm da nuove, più di 3, e quasi uguali. Il minimo di 3 è da confermare.",
+   "sano": "Interna 7,5 mm, esterna 8 mm"
+  },
+  {
+   "id": "spessore_disco_post",
+   "area": "Freni",
+   "nome": "Spessore del disco dietro",
+   "minuti": 15,
+   "come": "Ruota dietro smontata. Micrometro in almeno quattro punti, a un centimetro dal bordo: il gradino non conta.",
+   "buono": "11 mm da nuovo, minimo 9. Vale il MIN TH stampato sul disco.",
+   "sano": "10,7 mm, uguale in tutti i punti"
+  },
+  {
+   "id": "ruote_dietro_libere",
+   "area": "Freni",
+   "nome": "Gira a mano le ruote dietro",
+   "minuti": 10,
+   "come": "Cunei davanti, cambio in P, auto sui cavalletti, freno di stazionamento APERTO. Gira le due ruote dietro e confronta.",
+   "buono": "Girano libere tutte e due, con un fruscio leggero",
+   "sano": "Libere e uguali"
+  },
+  {
+   "id": "calore_ruote",
+   "area": "Freni",
+   "nome": "Senti il calore delle quattro ruote",
+   "minuti": 15,
+   "come": "Dieci minuti di strada frenando poco. Fermati e avvicina la mano a ogni cerchio, SENZA toccare il disco: scotta. Meglio un termometro a infrarossi.",
+   "buono": "Le due ruote dello stesso asse tiepide uguali",
+   "sano": "Tiepide, uguali a destra e a sinistra"
+  },
+  {
+   "id": "scorrono_pastiglie_post",
+   "area": "Freni",
+   "nome": "Fai scorrere le pastiglie dietro",
+   "minuti": 25,
+   "come": "Modo officina con lo strumento di diagnosi, dita lontane dal motorino. Pinza appesa al gancio. Spingi ogni pastiglia col dito nelle sue guide.",
+   "buono": "Scorrono col dito",
+   "sano": "Scorrono libere tutte e due"
   },
   {
    "id": "livello_freni",
@@ -283,6 +328,21 @@
    "pezzo": "perno_guida_ant",
    "variante": "grippato"
   },
+  "pastiglie_post": {
+   "area": "Freni",
+   "pezzo": "pastiglia_freno_post",
+   "variante": "usurata"
+  },
+  "supporto_pinza_post": {
+   "area": "Freni",
+   "pezzo": "supporto_pinza_post",
+   "variante": "arrugginito"
+  },
+  "disco_freno_post": {
+   "area": "Freni",
+   "pezzo": "disco_freno_post",
+   "variante": "usurato"
+  },
   "pneumatico_ant": {
    "area": "Ruote",
    "pezzo": "pneumatico_ant",
@@ -417,6 +477,55 @@
    },
    "sintomo": "Dopo un viaggio una ruota davanti è molto più calda dell'altra, e il cerchio è sempre nero di polvere.",
    "spiegazione": "Il perno arrugginito non lascia scorrere la pinza: spinge solo il pistoncino e lavora la pastiglia interna. Mettere pastiglie nuove non basta, si consumano storte di nuovo. Perni e cuffie nuovi, sedi pulite, grasso per freni."
+  },
+  {
+   "id": "pastiglie_post_finite",
+   "colpevole": "pastiglie_post",
+   "chiave": [
+    "spessore_pastiglie_post"
+   ],
+   "esclude": [
+    "ruote_dietro_libere"
+   ],
+   "esiti": {
+    "spessore_pastiglie_post": "Interna 2,5 mm, esterna 2,5 mm",
+    "livello_freni": "Vicino al MIN, nessuna perdita"
+   },
+   "sintomo": "Quando freno sento grattare dietro. Sul cruscotto non c'è nessun avviso per le pastiglie.",
+   "spiegazione": "Le pastiglie dietro sono finite. La spia di usura sta solo davanti: dietro bisogna guardare. Consumate uguali dai due lati, quindi la pinza lavora bene. Si cambiano tutte e quattro. Il pistoncino si arretra solo in modo officina: a forza si rompe la vite del freno di stazionamento."
+  },
+  {
+   "id": "freno_post_frenato",
+   "colpevole": "supporto_pinza_post",
+   "chiave": [
+    "scorrono_pastiglie_post"
+   ],
+   "esclude": [
+    "spessore_disco_post"
+   ],
+   "esiti": {
+    "calore_ruote": "Dietro a destra scotta, l'altra è tiepida",
+    "ruote_dietro_libere": "A destra fa fatica anche col freno di stazionamento aperto",
+    "scorrono_pastiglie_post": "A destra non si muovono: le ali sono piantate nella ruggine del supporto",
+    "spessore_pastiglie_post": "A destra 4 mm, a sinistra 7,5"
+   },
+   "sintomo": "Dopo mezz'ora di strada una ruota dietro puzza di bruciato, e il cerchio è molto più caldo dell'altro.",
+   "spiegazione": "La pinza apre, ma la ruggine sotto le mollette stringe le ali: le pastiglie restano contro il disco. Se la sede è sana si spazzola e si mettono mollette nuove; qui è mangiata, e si cambia il supporto. Prima di dare la colpa al motorino del freno di stazionamento si guarda questo: basta un dito, e il pezzo costa meno."
+  },
+  {
+   "id": "disco_post_consumato",
+   "colpevole": "disco_freno_post",
+   "chiave": [
+    "spessore_disco_post"
+   ],
+   "esclude": [
+    "scorrono_pastiglie_post"
+   ],
+   "esiti": {
+    "spessore_disco_post": "8,7 mm, con un gradino di un millimetro sul bordo"
+   },
+   "sintomo": "Il gommista ha visto un gradino sul bordo dei dischi dietro. Io non sento niente: vanno cambiati?",
+   "spiegazione": "Sotto i 9 mm: è finito. Dietro il disco è pieno e si consuma piano, ma si consuma anche per la ruggine di quando l'auto sta ferma. Due dischi e quattro pastiglie nuove."
   },
   {
    "id": "gomma_bordi",

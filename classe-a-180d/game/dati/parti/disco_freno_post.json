@@ -1,0 +1,189 @@
+{
+ "id": "disco_freno_post",
+ "nome": "Disco freno posteriore",
+ "gruppo": "freni_posteriori",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 2,
+ "nota": "Freno di serie, disco pieno. Col freno sportivo (codice U29) e' 320 x 12: misurare il disco sull'auto.",
+ "codici": {
+  "oem": [
+   "A 247 423 01 12"
+  ],
+  "equivalenti": [
+   "Brembo 08.D758.11",
+   "Bosch 0 986 479 H60",
+   "Textar 92316803"
+  ]
+ },
+ "materiale": {
+  "nome": "ghisa grigia",
+  "densita_kg_m3": 7200
+ },
+ "massa_catalogo_kg": 4.2,
+ "massa_catalogo_nota": "Textar.",
+ "massa_catalogo_fonte": [
+  "autodoc_dischi"
+ ],
+ "quote": {
+  "diametro_esterno": {
+   "valore": 276.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_dischi",
+   "nota": "Brembo, Bosch, Textar, JP Group."
+  },
+  "spessore_nuovo": {
+   "valore": 11.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_dischi"
+  },
+  "spessore_minimo": {
+   "valore": 9.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_dischi",
+   "nota": "Brembo, Bosch e Textar concordano. Sul pezzo vale il MIN TH stampigliato."
+  },
+  "altezza_totale": {
+   "valore": 43.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_dischi"
+  },
+  "diametro_centraggio": {
+   "valore": 67.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_dischi"
+  },
+  "numero_fori_bulloni": {
+   "valore": 5,
+   "unita": "n",
+   "stato": "catalogo",
+   "fonte": "autodoc_dischi"
+  },
+  "interasse_fori": {
+   "valore": 112.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_dischi",
+   "nota": "Textar 112; Bosch scrive 110 per lo stesso disco. Vale 112: e' quello del cerchio."
+  },
+  "diametro_fori_bulloni": {
+   "valore": 15.2,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_dischi"
+  },
+  "diametro_interno_campana": {
+   "valore": 153.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_dischi",
+   "nota": "Textar. Ci deve passare la flangia del mozzo, 149."
+  },
+  "numero_fori_fissaggio": {
+   "valore": 1,
+   "unita": "n",
+   "stato": "da_confermare",
+   "nota": "Textar scrive '05/06' fori: cinque piu' uno."
+  },
+  "diametro_fori_fissaggio": {
+   "valore": 8.6,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Come davanti."
+  },
+  "angolo_fori_fissaggio": {
+   "valore": 36.0,
+   "unita": "gradi",
+   "stato": "stimato"
+  },
+  "diametro_svasatura": {
+   "valore": 16.6,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_esterno_campana": {
+   "valore": 161.0,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Scelto perche' il peso torni."
+  },
+  "spessore_flangia": {
+   "valore": 5.5,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_interno_pista": {
+   "valore": 178.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_interno_usura": {
+   "valore": 186.0,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Dove arriva la pastiglia."
+  },
+  "diametro_esterno_pista": {
+   "valore": 273.6,
+   "unita": "mm",
+   "stato": "stimato"
+  }
+ },
+ "varianti": {
+  "nuovo": {
+   "etichetta": "Nuovo",
+   "spessore": 11.0,
+   "modello": "res://modelli/disco_freno_post_nuovo.glb"
+  },
+  "usurato": {
+   "etichetta": "Usurato",
+   "spessore": 8.7,
+   "modello": "res://modelli/disco_freno_post_usurato.glb"
+  }
+ },
+ "controllo": {
+  "strumento": "micrometro",
+  "cosa": "Pista",
+  "quota_nuovo": "spessore_nuovo",
+  "quota_minimo": "spessore_minimo",
+  "invito": "Misura lo spessore della pista, non il bordo.",
+  "testi": [
+   "Disco utilizzabile",
+   "Vicino al limite: pianificare la sostituzione",
+   "Sotto il minimo: sostituire tutti e due i dischi dell'asse"
+  ]
+ },
+ "mostra": [
+  [
+   "Diametro",
+   "diametro_esterno"
+  ],
+  [
+   "Altezza",
+   "altezza_totale"
+  ],
+  [
+   "Interasse fori",
+   "interasse_fori"
+  ],
+  [
+   "Spessore nuovo",
+   "spessore_nuovo"
+  ],
+  [
+   "Spessore minimo",
+   "spessore_minimo"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {
+  "autodoc_dischi": "https://www.autodoc.co.uk/car-parts/brake-disc-10132/mercedes-benz/a-class/a-class-w177/142476-a-180-d-177-010"
+ }
+}

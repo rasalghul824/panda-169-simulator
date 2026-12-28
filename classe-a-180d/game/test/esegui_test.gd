@@ -12,6 +12,7 @@ func _prove() -> void:
 	_disegni()
 	var v: Node = await visore()
 	_tubo_freno()
+	_freno_dietro()
 	_gamba()
 	_braccio()
 	_semiasse()
@@ -147,6 +148,32 @@ func _tubo_freno() -> void:
 	sinistra.spia_tolta = 1.0
 	verifica(not sinistra.pezzi.has("spia") and sinistra.pezzi.has("sensore"), "a sinistra niente spia, e il passo non si rompe")
 	sinistra.free()
+
+
+## Dietro: pinza dietro l'asse e spurgo in alto, tubo che segue fino al gancio, madrevite che lascia posto al pistoncino. Gli stessi numeri in tests/test_freno_post.py.
+func _freno_dietro() -> void:
+	for sinistra: bool in [false, true]:
+		for usato: bool in [false, true]:
+			var f := FrenoPosteriore.new()
+			root.add_child(f)
+			f.monta(usato, sinistra)
+			var pinza: Vector3 = f.pezzi["pinza"].global_position * 1000.0
+			var spina: Vector3 = f.pezzi["motorino"].global_transform * Vector3(0.07, 0, 0) * 1000.0
+			verifica(absf(pinza.z - 113.0) < 0.1 and absf(pinza.x) < 0.1 and spina.x < -60.0, "la pinza sta dietro l'asse, la spina del motorino in alto")
+			var nome := "%s, %s" % ["sinistra" if sinistra else "destra", "usato" if usato else "nuovo"]
+			var fronte := Parte.carica("pistoncino_freno_post").quota("spessore_fronte")
+			var resta: float = f.sporgenza - fronte - f.corsa_madrevite()
+			verifica(f.corsa_madrevite() > f.sporgenza and resta + 0.01 < -fronte, "%s: il pistoncino sporge %.1f mm, la madrevite arretra %.1f e gli lascia posto" % [nome, f.sporgenza, f.corsa_madrevite()])
+			var teso := 0.0
+			var stretto := INF
+			var lungo := []
+			for k in 21:
+				f.pinza_tolta = k / 20.0
+				teso = maxf(teso, f._tubo.tensione)
+				stretto = minf(stretto, f._tubo.raggio_minimo())
+				lungo.append(f._tubo.lunghezza())
+			verifica(teso < 0.96 and stretto > 34.0 and lungo.min() > 308.0 and lungo.max() < 316.0, "tubo dietro, %s: teso al massimo %.2f, raggio %.0f mm, lungo %.0f" % [nome, teso, stretto, lungo.max()])
+			f.free()
 
 
 ## La molla spinge quanto deve, la scocca scende a terra, e il tubo regge anche col montante abbassato.

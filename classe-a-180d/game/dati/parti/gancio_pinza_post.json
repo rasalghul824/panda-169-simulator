@@ -1,0 +1,48 @@
+{
+ "id": "gancio_pinza_post",
+ "nome": "Gancio per la pinza posteriore",
+ "gruppo": "asse_posteriore",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 0,
+ "nota": "Non e' un pezzo dell'auto: un filo piegato che regge la pinza, cosi' non pende dal tubo ne' dal cavo del motorino.",
+ "codici": {
+  "oem": [],
+  "equivalenti": []
+ },
+ "materiale": {
+  "nome": "filo d'acciaio",
+  "densita_kg_m3": 7850
+ },
+ "quote": {
+  "diametro_filo": {
+   "valore": 4.0,
+   "unita": "mm",
+   "stato": "stimato"
+  }
+ },
+ "varianti": {
+  "nuovo": {
+   "etichetta": "Attrezzo",
+   "modello": "res://modelli/gancio_pinza_post_nuovo.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "E' solo un filo piegato.",
+  "nuovo": {
+   "esito": 0,
+   "testo": "Regge la pinza al posto del tubo."
+  }
+ },
+ "mostra": [
+  [
+   "Filo",
+   "diametro_filo"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {}
+}

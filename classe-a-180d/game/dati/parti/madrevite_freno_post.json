@@ -1,0 +1,80 @@
+{
+ "id": "madrevite_freno_post",
+ "nome": "Madrevite del freno di stazionamento",
+ "gruppo": "freni_posteriori",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 2,
+ "nota": "Disegno nostro, dal principio delle pinze col motorino: la vite gira, la madrevite no e quindi avanza. Com'e' fatta davvero dentro questa pinza non lo sappiamo.",
+ "codici": {
+  "oem": [],
+  "equivalenti": []
+ },
+ "materiale": {
+  "nome": "acciaio",
+  "densita_kg_m3": 7850
+ },
+ "quote": {
+  "diametro_esterno": {
+   "valore": 20.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "lunghezza": {
+   "valore": 22.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_vite": {
+   "valore": 10.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "passo_vite": {
+   "valore": 1.5,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "lunghezza_vite": {
+   "valore": 26.0,
+   "unita": "mm",
+   "stato": "stimato"
+  }
+ },
+ "varianti": {
+  "nuova": {
+   "etichetta": "Nuova",
+   "modello": "res://modelli/madrevite_freno_post_nuova.glb"
+  },
+  "consumata": {
+   "etichetta": "Consumata",
+   "modello": "res://modelli/madrevite_freno_post_consumata.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Deve scorrere senza scatti.",
+  "nuova": {
+   "esito": 0,
+   "testo": "Filetto pulito e ingrassato."
+  },
+  "consumata": {
+   "esito": 1,
+   "testo": "Filetto secco e segnato: il freno di stazionamento fatica. Non si vende da sola: si cambia la pinza."
+  }
+ },
+ "mostra": [
+  [
+   "Lunghezza",
+   "lunghezza"
+  ],
+  [
+   "Vite",
+   "diametro_vite"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {}
+}

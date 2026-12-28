@@ -1,0 +1,81 @@
+{
+ "id": "attacco_post",
+ "nome": "Attacco provvisorio dell'asse posteriore",
+ "gruppo": "asse_posteriore",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 2,
+ "nota": "NON e' il pezzo vero. E' un tratto inventato di braccio, con un moncone di ammortizzatore, che serve solo a reggere mozzo, freno e tubo. L'asse vero arriva al passo 4.",
+ "codici": {
+  "oem": [],
+  "equivalenti": []
+ },
+ "materiale": {
+  "nome": "acciaio",
+  "densita_kg_m3": 7850
+ },
+ "quote": {
+  "faccia_mozzo": {
+   "valore": -8.0,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "z della faccia dove si stringono parapolvere e mozzo."
+  },
+  "faccia_supporto": {
+   "valore": -20.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "spessore_piastra": {
+   "valore": 14.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "spessore_orecchie": {
+   "valore": 16.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_foro": {
+   "valore": 92.0,
+   "unita": "mm",
+   "stato": "stimato"
+  }
+ },
+ "varianti": {
+  "nuovo": {
+   "etichetta": "Provvisorio",
+   "modello": "res://modelli/attacco_post_nuovo.glb"
+  },
+  "usato": {
+   "etichetta": "Provvisorio, usato",
+   "modello": "res://modelli/attacco_post_usato.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Non c'e' niente da controllare: e' un segnaposto.",
+  "nuovo": {
+   "esito": 0,
+   "testo": "Segnaposto: l'asse vero arriva al passo 4."
+  },
+  "usato": {
+   "esito": 0,
+   "testo": "Segnaposto: l'asse vero arriva al passo 4."
+  }
+ },
+ "mostra": [
+  [
+   "Foro del mozzo",
+   "diametro_foro"
+  ],
+  [
+   "Piastra",
+   "spessore_piastra"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {}
+}

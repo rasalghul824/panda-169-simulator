@@ -83,7 +83,7 @@ func piega(a: Vector3, da: Vector3, g: Vector3, dg: Vector3, b: Vector3, db: Vec
 
 
 ## Come piega, ma per un tubo senza gommino: una curva sola tra i due raccordi.
-func piega_libera(a: Vector3, da: Vector3, b: Vector3, db: Vector3) -> void:
+func piega_libera(a: Vector3, da: Vector3, b: Vector3, db: Vector3, verso_x := Vector3.ZERO) -> void:
 	var p := a + da * _s0
 	var q := b - db * (_lunghezza - _s1)
 	tensione = p.distance_to(q) / (_s1 - _s0)
@@ -92,7 +92,7 @@ func piega_libera(a: Vector3, da: Vector3, b: Vector3, db: Vector3) -> void:
 	for i in _scheletro.get_bone_count():
 		var s := i * PASSO
 		punti.append(a + da * s if s <= _s0 else c.sample_baked(s - _s0) if s < _s1 else b - db * (_lunghezza - s))
-	_posa(Vector3.ZERO)
+	_posa(verso_x)
 
 
 ## Curva dolce tra due estremi con la lunghezza richiesta: si allargano le tangenti finche' non torna.

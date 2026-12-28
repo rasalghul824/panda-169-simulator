@@ -41,7 +41,7 @@ La convergenza non interessa: non farla e non proporla.
 
 ## Una vista nuova
 
-Una classe in `game/script/` che eredita da `Montaggio` (o da `GruppoAuto` per tutta l'auto) e si registra in `Catalogo.VISTE` e `Catalogo.classe`. Esempio: `freno_anteriore.gd`, coi posti in `dati/freno_ant.json`. Tutto cio' che sta davanti (ruota, freno, gamba, braccio, barra, semiasse, mozzo) si monta e si muove in `avantreno.gd`: le viste che ne ereditano hanno solo passi e sguardi. Conti della gamba: `gamba_molleggiata.gd` e `tests/gamba.py`; di braccio, barra e bielletta: `avantreno.gd` e `tests/braccio.py`; della semiasse: `semiasse.gd` e `tests/semiasse.py`. Da cambiare insieme.
+Una classe in `game/script/` che eredita da `Montaggio` (o da `GruppoAuto` per tutta l'auto) e si registra in `Catalogo.VISTE` e `Catalogo.classe`. Esempio: `freno_anteriore.gd`, coi posti in `dati/freno_ant.json`. Tutto cio' che sta davanti (ruota, freno, gamba, braccio, barra, semiasse, mozzo) si monta e si muove in `avantreno.gd`: le viste che ne ereditano hanno solo passi e sguardi. Dietro lo stesso lo fa `retrotreno.gd` (`dati/freno_post.json`, `blender/freno_post.py`), con **assi diversi: x = alto, y = indietro**. Conti della gamba: `gamba_molleggiata.gd` e `tests/gamba.py`; di braccio, barra e bielletta: `avantreno.gd` e `tests/braccio.py`; della semiasse: `semiasse.gd` e `tests/semiasse.py`. Da cambiare insieme.
 
 - `const PASSI`: `[pulsante, proprieta', valore, spiegazione]`. Ogni proprieta' va da 0 a 1 e alla fine del giro torna a 0.
 - `const SGUARDI`: dove guarda la camera, `{proprieta': [punto, distanza, giro]}`.
@@ -61,4 +61,4 @@ Una classe in `game/script/` che eredita da `Montaggio` (o da `GruppoAuto` per t
 
 - Tutto: `GODOT=/percorso/godot strumenti/test.sh` (coi nomi rigenera solo quei pezzi). Serve Godot 4.6.3, Python 3.13 e `requirements.txt`.
 - Prove del gioco: `godot --headless --path game -s res://test/<nome>.gd` con `esegui_test`, `prova_lavoro`, `prova_gioco`, `prova_tocco`. `prova_gioco` rifa' `smontaggi.json` e `scuola_viti.json`: metterli nel commit.
-- Foto: `strumenti/foto.sh nome --vista=freno_anteriore --variante=usurati`. Piu' foto in un lancio con `--scatta=/percorso.png`; `--fotogrammi=6` fa prima. Senza scheda grafica serve un Vulkan software (`mesa-vulkan-drivers`, o `VK_ICD_FILENAMES` verso un lavapipe). Pagine: `test/foto_gioco.gd`.
+- Foto: `strumenti/foto.sh nome --vista=freno_anteriore --variante=usurati`. Piu' foto in un lancio con `--scatta=/percorso.png`; `--fotogrammi=6` fa prima. Senza scheda grafica serve un Vulkan software (`mesa-vulkan-drivers`, o `VK_ICD_FILENAMES` verso un lavapipe). `--valore=proprieta,0.5` ferma un movimento a meta'. Pagine: `test/foto_gioco.gd`.

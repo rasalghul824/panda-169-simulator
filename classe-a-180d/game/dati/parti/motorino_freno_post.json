@@ -1,0 +1,85 @@
+{
+ "id": "motorino_freno_post",
+ "nome": "Motorino del freno di stazionamento",
+ "gruppo": "freni_posteriori",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 2,
+ "nota": "Che la pinza dietro di questa versione sia per freno di stazionamento elettrico e' da catalogo (sei marche nell'elenco della 177.010). Forma e proporzioni da foto. Codice del solo motorino non trovato. Smontarlo e provarlo: passo 3b.",
+ "codici": {
+  "oem": [],
+  "equivalenti": []
+ },
+ "materiale": {
+  "nome": "plastica, con motore e ingranaggi",
+  "densita_kg_m3": 1900
+ },
+ "quote": {
+  "spessore_scatola": {
+   "valore": 43.0,
+   "unita": "mm",
+   "stato": "da_foto"
+  },
+  "raggio_grande": {
+   "valore": 31.0,
+   "unita": "mm",
+   "stato": "da_foto"
+  },
+  "raggio_piccolo": {
+   "valore": 23.0,
+   "unita": "mm",
+   "stato": "da_foto"
+  },
+  "diametro_motore": {
+   "valore": 30.0,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "In foto si vede solo in parte."
+  },
+  "lunghezza_motore": {
+   "valore": 27.0,
+   "unita": "mm",
+   "stato": "da_foto",
+   "nota": "Quanto sporge verso la ruota, accanto al cilindro."
+  }
+ },
+ "varianti": {
+  "nuovo": {
+   "etichetta": "Nuovo",
+   "modello": "res://modelli/motorino_freno_post_nuovo.glb"
+  },
+  "usato": {
+   "etichetta": "Usato",
+   "modello": "res://modelli/motorino_freno_post_usato.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Guarda la spina e la scatola. Non dargli corrente a pinza smontata.",
+  "nuovo": {
+   "esito": 0,
+   "testo": "Scatola intera, spina pulita."
+  },
+  "usato": {
+   "esito": 0,
+   "testo": "Sporco ma intero. Se il freno di stazionamento non va, prima si prova la spina."
+  }
+ },
+ "mostra": [
+  [
+   "Spessore",
+   "spessore_scatola"
+  ],
+  [
+   "Motore",
+   "diametro_motore"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {
+  "autodoc_pinze": "https://www.autodoc.de/autoteile/bremssattel-10907/mercedes-benz/a-klasse/a-class-w177/142476-a-180-d-177-010",
+  "foto_pinza_post": "https://globalparts.co.uk/calipers-brackets/A2474231900/mercedes-w177-rear-brake-caliper-left-n-s-carrier-unit-38l-electric-park-brake"
+ }
+}

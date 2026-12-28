@@ -1,0 +1,129 @@
+{
+ "id": "tubo_freno_post",
+ "nome": "Tubo flessibile del freno posteriore",
+ "gruppo": "freni_posteriori",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 2,
+ "nota": "Il codice della casa lo da' Borg & Beck. Smontarlo: passo 3b.",
+ "codici": {
+  "oem": [
+   "A 247 420 36 00"
+  ],
+  "equivalenti": [
+   "TRW PHD2259",
+   "A.B.S. SL 1331",
+   "Metzger 4112362",
+   "Borg & Beck BBH8865"
+  ]
+ },
+ "materiale": {
+  "nome": "gomma e tela, raccordi d'acciaio",
+  "densita_kg_m3": 1600
+ },
+ "quote": {
+  "lunghezza_totale": {
+   "valore": 315.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_tubi",
+   "nota": "TRW PHD2259. Gli altri: A.B.S. 316, Metzger, Bosch e Samko 337, Delphi 345. Che cosa misura ognuno non e' detto: qui dal centro dell'occhiello alla bocca della femmina."
+  },
+  "diametro_foro_occhiello": {
+   "valore": 12.2,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_occhiello": {
+   "valore": 19.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "spessore_occhiello": {
+   "valore": 11.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_filetto": {
+   "valore": 10.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_tubi",
+   "nota": "Femmina M10x1: TRW, A.B.S., Metzger, Bosch, Delphi."
+  },
+  "passo_filetto": {
+   "valore": 1.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_tubi"
+  },
+  "lunghezza_filetto_femmina": {
+   "valore": 12.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "chiave_femmina": {
+   "valore": 15.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_esterno": {
+   "valore": 10.4,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "fine_occhiello": {
+   "valore": 45.0,
+   "unita": "mm",
+   "stato": "da_foto",
+   "nota": "Occhiello, collo sottile, bussola schiacciata: come davanti, e torna con la foto della pinza."
+  },
+  "fine_guaina": {
+   "valore": 280.0,
+   "unita": "mm",
+   "stato": "stimato"
+  }
+ },
+ "varianti": {
+  "nuovo": {
+   "etichetta": "Nuovo",
+   "modello": "res://modelli/tubo_freno_post_nuovo.glb"
+  },
+  "screpolato": {
+   "etichetta": "Screpolato",
+   "modello": "res://modelli/tubo_freno_post_screpolato.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Piegalo forte con le dita e guarda la gomma.",
+  "nuovo": {
+   "esito": 0,
+   "testo": "Gomma liscia, raccordi puliti, asciutto."
+  },
+  "screpolato": {
+   "esito": 2,
+   "testo": "Crepe che si aprono piegandolo: e' da cambiare prima che si veda la tela. Tutti e due i lati."
+  }
+ },
+ "mostra": [
+  [
+   "Lunghezza",
+   "lunghezza_totale"
+  ],
+  [
+   "Filetto",
+   "diametro_filetto"
+  ],
+  [
+   "Diametro",
+   "diametro_esterno"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {
+  "autodoc_tubi": "https://www.autodoc.co.uk/car-parts/brake-hoses-10135/mercedes-benz/a-class/a-class-w177/142476-a-180-d-177-010"
+ }
+}

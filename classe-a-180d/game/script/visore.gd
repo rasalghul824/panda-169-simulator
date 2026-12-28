@@ -614,6 +614,9 @@ func _foto_da_riga_di_comando() -> void:
 			_azione()
 			if _passi():
 				await get_tree().create_timer(1.1).timeout
+		elif a.begins_with("--valore="):  # ferma un movimento a meta': proprieta,valore
+			var c := a.trim_prefix("--valore=").split(",")
+			contenuto.set(c[0], float(c[1]))
 		elif a.begins_with("--guasto=") and (contenuto is SchemaElettrico or contenuto is DiagnosiAuto):
 			contenuto.scegli_guasto(a.trim_prefix("--guasto="))
 			passo = 0

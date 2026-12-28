@@ -65,6 +65,10 @@ Blocco d'alluminio, pistoni d'acciaio, canne rivestite: detto dell'OM 654 in gen
 | Spia, lato | destra | da_confermare | aclassclub_spia, autodoc_spia_003 |
 | Dietro, di serie | disco pieno 276 x 11, minimo 9 mm | catalogo | autodoc_dischi |
 | Dietro, freno sportivo | 320 x 12, minimo 10 mm | catalogo | autodoc_dischi |
+| Pastiglie dietro | WVA 22986, 106,2 x 48,8 x 17,3 mm, senza spia | catalogo | autodoc_pastiglie |
+| Pinza dietro | un pistoncino da 38, flottante, ghisa, dietro l'asse | catalogo | autodoc_pinze, pkwteile_pinze |
+| Freno di stazionamento | elettrico, un motorino per pinza | catalogo | autodoc_pinze, manuale_uso_2022 |
+| Tubo dietro | 315 mm (TRW), M10x1 e occhiello M12; altri 316-345 | catalogo | autodoc_tubi |
 | Attacco ruota | 5 fori su 112 mm, centraggio 67 mm | catalogo | autodoc_dischi, brembo |
 
 I cataloghi non concordano su quale allestimento abbia quale disco: **si misura sull'auto**. Il gioco parte dal 305.
@@ -84,6 +88,7 @@ Perche' le fonti si contraddicono: la W177 esiste con tutti e due.
 | A 180 d: ponte torcente | gebrauchtwagenberater |
 | Alla nascita: la A 180 d ha SEMPRE il ponte torcente, il multilink non si poteva avere | autocar, completecar |
 | Restyling, A 200 d a trazione anteriore: molle e ponte torcente | thecarspec |
+| SKF, FAG e gli altri vendono per la 177.010 due mozzi dietro e due sensori giri: U54 e U55 | autodoc_mozzi, autodoc_abs |
 | Dietro il multilink e' obbligato con la trazione integrale | autozine |
 
 Le prove inglesi del 2018 parlano della A 180 d col vecchio 1.5, non di questa. Nessuna fonte trovata nomina l'asse di QUESTA versione del 2025. Quindi: **stato `da_confermare`**. Se l'utente non risponde, al passo 4 si modella il ponte torcente e lo si scrive.

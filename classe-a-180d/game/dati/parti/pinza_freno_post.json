@@ -1,0 +1,194 @@
+{
+ "id": "pinza_freno_post",
+ "nome": "Pinza freno posteriore",
+ "gruppo": "freni_posteriori",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 2,
+ "nota": "Sta dietro l'asse: lo dice pkwteile, e torna con la foto (lo spurgo finisce in alto). Forma dalle foto, misure stimate. Il codice sinistro viene da un ricambio usato della W177. Nessuna delle pagine lette lega i due codici alla 177.010 riga per riga: le pinze sono pero' nel suo elenco.",
+ "codici": {
+  "oem": [
+   "A 247 423 20 00"
+  ],
+  "equivalenti": [
+   "Budweg 345449",
+   "ESEN SKV 56SKV674",
+   "Ridex Reman 78B3480R"
+  ]
+ },
+ "materiale": {
+  "nome": "ghisa",
+  "densita_kg_m3": 7200
+ },
+ "lato": "destro (il sinistro e' speculare)",
+ "codici_sinistro": {
+  "oem": [
+   "A 247 423 19 00"
+  ],
+  "equivalenti": [
+   "Budweg 345448",
+   "ESEN SKV 56SKV673"
+  ]
+ },
+ "massa_catalogo_kg": 2.43,
+ "massa_catalogo_nota": "ESEN SKV, senza motorino; nella foto non c'e' nemmeno il supporto. Il modello pesa meno: forse il catalogo conta l'imballo, forse nel modello manca ghisa.",
+ "massa_catalogo_fonte": [
+  "skv_pinza_post"
+ ],
+ "quote": {
+  "diametro_cilindro": {
+   "valore": 38.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_pinze",
+   "nota": "Ridex, Abakus, SKV, A.B.S.: tutti 38, un pistoncino."
+  },
+  "disco_diametro": {
+   "valore": 276.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_pinze"
+  },
+  "disco_spessore": {
+   "valore": 11.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_pinze",
+   "nota": "Budweg elenca la stessa pinza anche per dischi da 12 e da 295."
+  },
+  "apertura_gola": {
+   "valore": 49.35,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Disco e due pastiglie nuove fanno 45,6 mm; il resto e' il pistoncino che sporge."
+  },
+  "profondita_cilindro": {
+   "valore": 42.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "lunghezza_corpo": {
+   "valore": 48.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_corpo": {
+   "valore": 57.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_bocca": {
+   "valore": 59.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "raggio_interno_ponte": {
+   "valore": 141.0,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "3 mm sopra il disco."
+  },
+  "spessore_ponte": {
+   "valore": 17.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "mezza_larghezza_ponte": {
+   "valore": 45.0,
+   "unita": "mm",
+   "stato": "da_foto",
+   "nota": "Dalle proporzioni della foto, sul pistoncino da 38."
+  },
+  "mezza_finestra": {
+   "valore": 15.0,
+   "unita": "mm",
+   "stato": "da_foto",
+   "nota": "Lo spazio tra le due dita."
+  },
+  "spessore_dita": {
+   "valore": 14.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "spessore_orecchie": {
+   "valore": 12.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "arretramento_orecchie": {
+   "valore": 28.0,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Dalla bocca del cilindro."
+  },
+  "raggio_asse_pistoncino": {
+   "valore": 113.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_filetto_tubo": {
+   "valore": 12.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_tubi",
+   "nota": "M12x1: vite forata Borg & Beck del tubo dietro."
+  },
+  "passo_filetto_tubo": {
+   "valore": 1.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_tubi"
+  }
+ },
+ "varianti": {
+  "nuova": {
+   "etichetta": "Nuova",
+   "modello": "res://modelli/pinza_freno_post_nuova.glb"
+  },
+  "usata": {
+   "etichetta": "Usata",
+   "modello": "res://modelli/pinza_freno_post_usata.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Guarda cuffia, spurgo e perdite.",
+  "nuova": {
+   "esito": 0,
+   "testo": "Cuffia integra, spurgo chiuso col cappuccio: pinza a posto."
+  },
+  "usata": {
+   "esito": 0,
+   "testo": "Ruggine solo in superficie: normale. Contano la cuffia, le perdite e lo scorrimento."
+  }
+ },
+ "mostra": [
+  [
+   "Pistoncino",
+   "diametro_cilindro"
+  ],
+  [
+   "Per disco",
+   "disco_diametro"
+  ],
+  [
+   "Spessore disco",
+   "disco_spessore"
+  ],
+  [
+   "Apertura",
+   "apertura_gola"
+  ]
+ ],
+ "serraggi": {},
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {
+  "autodoc_pinze": "https://www.autodoc.de/autoteile/bremssattel-10907/mercedes-benz/a-klasse/a-class-w177/142476-a-180-d-177-010",
+  "autodoc_tubi": "https://www.autodoc.co.uk/car-parts/brake-hoses-10135/mercedes-benz/a-class/a-class-w177/142476-a-180-d-177-010",
+  "foto_pinza_post": "https://globalparts.co.uk/calipers-brackets/A2474231900/mercedes-w177-rear-brake-caliper-left-n-s-carrier-unit-38l-electric-park-brake",
+  "budweg_pinza_post": "https://www.autodoc.de/budweg-caliper/16429525",
+  "skv_pinza_post": "https://www.autodoc.de/esen-skv/22056706"
+ }
+}
