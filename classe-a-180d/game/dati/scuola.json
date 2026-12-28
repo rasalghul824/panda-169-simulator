@@ -292,6 +292,149 @@
    "nota": "Il disco è pieno, non ventilato: dietro si frena meno e scalda meno."
   },
   {
+   "id": "motorino_post",
+   "titolo": "Cambiare il motorino del freno di stazionamento",
+   "gruppo": "Freni",
+   "livello": 2,
+   "tempo": "40 min per ruota",
+   "vista": "motorino_posteriore",
+   "passi": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "viti_motorino_tolte",
+    "motorino_tolto",
+    "alberino_girato"
+   ],
+   "quando": [
+    "Spia gialla del freno di stazionamento accesa",
+    "Da una ruota dietro non si sente il ronzio",
+    "Il freno non si apre più e il modo officina non parte"
+   ],
+   "serve": [
+    "Motorino col codice del tuo lato, con la sua tenuta",
+    "Inserti da 5 e Torx: l'impronta è da confermare",
+    "Dinamometrica piccola",
+    "Batteria carica"
+   ],
+   "sicurezza": [
+    "Cavalletti sotto l'auto, cunei alle ruote DAVANTI e cambio in P: senza motorino il freno di stazionamento non c'è.",
+    "Il motorino schiaccia le dita: quadro spento e spina staccata prima di mettere le mani.",
+    "Le coppie del freno dietro qui NON sono quelle della casa: non le abbiamo trovate. Cercale sul manuale ufficiale prima di toccare un'auto vera."
+   ],
+   "extra": [
+    [
+     "ruota_tolta=1",
+     "prova_motorino"
+    ],
+    [
+     "fine",
+     "spie_stazionamento"
+    ]
+   ],
+   "pezzi": [
+    "motorino_freno_post"
+   ],
+   "nota": "Girare l'alberino a mano è un metodo comune sui freni elettrici: per questa pinza non abbiamo una fonte. La taratura con lo strumento arriva al passo 22."
+  },
+  {
+   "id": "pinza_post",
+   "titolo": "Cambiare la pinza dietro",
+   "gruppo": "Freni",
+   "livello": 3,
+   "tempo": "1 ora e mezza per ruota, più lo spurgo",
+   "vista": "pinza_posteriore",
+   "passi": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "modo_officina",
+    "vite_tubo_tolta",
+    "tubo_scostato",
+    "viti_pinza_tolte",
+    "pinza_staccata"
+   ],
+   "quando": [
+    "Pistoncino che non rientra neanche in modo officina",
+    "Cuffia strappata o liquido attorno al pistoncino"
+   ],
+   "serve": [
+    "Pinza del lato giusto, meglio se col motorino",
+    "Due rondelle nuove e viti nuove",
+    "Liquido freni nuovo, del tipo scritto sul tappo della vaschetta",
+    "Strumento di diagnosi, attrezzo per lo spurgo, tappi"
+   ],
+   "sicurezza": [
+    "Cavalletti sotto l'auto, cunei alle ruote DAVANTI e cambio in P: qui il freno di stazionamento va aperto.",
+    "Il motorino può partire da solo e schiaccia le dita: modo officina PRIMA di mettere le mani, quadro spento prima di staccare la spina, e nessuno tocchi il tasto.",
+    "Il liquido dei freni rovina occhi, pelle e vernice: occhiali, guanti, acqua a portata di mano.",
+    "Dopo, l'auto non si muove finché il pedale non è alto e duro e non perde niente.",
+    "Le coppie qui sono ordini di grandezza, non quelle della casa: cercale sul manuale ufficiale."
+   ],
+   "extra": [
+    [
+     "pinza_staccata=1",
+     "guarda_pinza_post"
+    ],
+    [
+     "fine",
+     "spurgo_post"
+    ]
+   ],
+   "pezzi": [
+    "pinza_freno_post"
+   ],
+   "nota": "Lo spurgo con gli attrezzi arriva al passo 6. Su quest'auto può volere lo strumento di diagnosi: da confermare."
+  },
+  {
+   "id": "tubo_freno_post",
+   "titolo": "Cambiare il tubo del freno dietro",
+   "gruppo": "Freni",
+   "livello": 3,
+   "tempo": "1 ora per ruota, più lo spurgo",
+   "vista": "pinza_posteriore",
+   "passi": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "vite_tubo_tolta",
+    "tubo_scostato",
+    "raccordo_tubo_svitato",
+    "tubo_tolto"
+   ],
+   "quando": [
+    "Crepe che si aprono piegandolo",
+    "Una bolla quando si preme il pedale",
+    "Un freno che resta tirato e si libera solo aprendo lo spurgo"
+   ],
+   "serve": [
+    "Tubi per le DUE ruote dietro",
+    "Quattro rondelle nuove",
+    "Liquido freni nuovo, del tipo scritto sul tappo della vaschetta",
+    "Chiave per raccordi, tappi, attrezzo per lo spurgo"
+   ],
+   "sicurezza": [
+    "Cavalletti sotto l'auto, cunei alle ruote DAVANTI e cambio in P: qui il freno di stazionamento va aperto.",
+    "Il liquido dei freni rovina occhi, pelle e vernice: occhiali, guanti, acqua a portata di mano.",
+    "Dopo, l'auto non si muove finché il pedale non è alto e duro e non perde niente.",
+    "Le coppie qui sono ordini di grandezza, non quelle della casa: cercale sul manuale ufficiale."
+   ],
+   "extra": [
+    [
+     "tubo_tolto=1",
+     "guarda_tubo_post"
+    ],
+    [
+     "fine",
+     "spurgo_post"
+    ]
+   ],
+   "pezzi": [
+    "tubo_freno_post"
+   ],
+   "nota": "Le marche danno lunghezze diverse, da 315 a 345 mm: confronta col tubo che togli. Dove si attacca all'asse, nel gioco, è stimato."
+  },
+  {
    "id": "tubo_freno_ant",
    "titolo": "Cambiare il tubo del freno",
    "gruppo": "Freni",
@@ -963,6 +1106,54 @@
    ],
    "perche": "È lo stesso freno: se le pastiglie non scorrono o il motorino non chiude, lo scopri qui e non in discesa.",
    "attento": "Prima di muovere l'auto premi il pedale: deve essere duro."
+  },
+  "prova_motorino": {
+   "titolo": "Prima prova, poi smonta",
+   "fai": [
+    "Un aiutante muove la levetta: ascolta se ronza",
+    "Non ronza: misura i volt alla spina, dalla parte del cavo",
+    "Volt sì e ronzio no: è il motorino. Volt no: cavo, fusibile o centralina"
+   ],
+   "perche": "Il motorino costa, un filo rotto no. Cinque minuti di multimetro decidono."
+  },
+  "spie_stazionamento": {
+   "titolo": "Leggi le due spie",
+   "fai": [
+    "Tirato: rossa fissa. Aperto: rossa spenta",
+    "Rossa che lampeggia con la gialla: non si è chiuso o aperto. Non si parte",
+    "Spegni l'auto col cambio in P: deve tirarsi da solo",
+    "In salita leggera: tiene"
+   ],
+   "perche": "Dal manuale d'uso ufficiale, agosto 2022. In marcia, tenendo premuta la levetta, fa la frenata di emergenza: la rossa lampeggia e a ruote ferme si tira.",
+   "attento": "Autolavaggio o traino: se resta il quadro acceso non si tira da solo."
+  },
+  "guarda_pinza_post": {
+   "titolo": "Confronta vecchia e nuova",
+   "fai": [
+    "Stesso lato, stesso codice, spurgo in alto",
+    "Col motorino o senza?",
+    "Pastiglie e mollette: guardale adesso"
+   ],
+   "perche": "Una pinza montata dal lato sbagliato si avvita lo stesso, ma non si spurga mai."
+  },
+  "guarda_tubo_post": {
+   "titolo": "Confronta vecchio e nuovo",
+   "fai": [
+    "Distesi, uno accanto all'altro: stessa lunghezza",
+    "Stesso occhiello, stesso filetto"
+   ],
+   "perche": "Più corto tira quando la ruota scende, più lungo tocca il cerchio."
+  },
+  "spurgo_post": {
+   "titolo": "Spurga e prova",
+   "fai": [
+    "Vaschetta sempre piena mentre lavori",
+    "Tubicino sullo spurgo, in alto sulla pinza, dentro un vaso",
+    "Uno preme e tiene, l'altro apre e chiude: finché non escono più bolle",
+    "Pedale duro, poi guarda ogni attacco sotto pressione"
+   ],
+   "perche": "L'aria si schiaccia, il liquido no: con una bolla dentro l'auto non frena.",
+   "attento": "Nel gioco per ora si legge: gli attrezzi dello spurgo arrivano al passo 6."
   }
  },
  "passi": {
@@ -2468,6 +2659,285 @@
     ],
     "perche": "In croce la flangia appoggia piatta.",
     "attento": "Coppia della casa non trovata: cercala prima di farlo davvero."
+   }
+  },
+  "motorino_posteriore": {
+   "alzata=1": {
+    "fai": [
+     "Cunei davanti e dietro le ruote DAVANTI, cambio in P",
+     "Leva lunga: mezzo giro per bullone, col freno di stazionamento ancora tirato",
+     "Alza dietro, metti i cavalletti, prova a scuotere, poi apri il freno di stazionamento"
+    ],
+    "perche": "Il freno di stazionamento sta proprio sulle ruote che smonti: aperto quello, l'auto la tengono i cunei e la P.",
+    "attento": "Il cric alza, il cavalletto regge."
+   },
+   "bulloni_ruota_tolti=1": {
+    "fai": [
+     "Togli i bulloni, per ultimo uno di quelli in alto",
+     "Tieni la ruota con una mano",
+     "Mettili su un panno pulito"
+    ],
+    "perche": "Con l'ultimo in alto la ruota resta appesa e non cade sui piedi."
+   },
+   "ruota_tolta=1": {
+    "fai": [
+     "Tira dritto, a due mani",
+     "Non toccare il disco con la ruota",
+     "Appoggiala sdraiata, faccia bella in alto"
+    ],
+    "perche": "Il cerchio in lega si riga e il disco non vuole colpi."
+   },
+   "viti_motorino_tolte=1": {
+    "fai": [
+     "Quadro spento, chiave lontana, poi stacca la spina",
+     "Svuota le impronte dal fango con una punta",
+     "Svita le due viti da dietro"
+    ],
+    "perche": "Con la spina staccata nessuno può farlo partire mentre hai le mani lì.",
+    "attento": "L'impronta è da confermare: esagono da 5 o Torx. Prova l'inserto prima di forzare."
+   },
+   "motorino_tolto=1": {
+    "fai": [
+     "Muovilo appena, poi tira dritto all'indietro",
+     "Guarda la spina: ossido verde vuol dire acqua",
+     "Guarda il codolo e la tenuta di gomma"
+    ],
+    "perche": "La pinza resta chiusa: qui il liquido dei freni non c'entra.",
+    "attento": "Da adesso su questa ruota il freno di stazionamento non c'è: l'auto la tengono i cunei e la P."
+   },
+   "alberino_girato=1": {
+    "fai": [
+     "Bussola giusta sul codolo, cricchetto piccolo",
+     "Gira piano finché la madrevite è indietro",
+     "Prova il disco a mano: deve girare"
+    ],
+    "perche": "È lo stesso lavoro che fa il modo officina, ma con la tua mano.",
+    "attento": "Se è duro anche senza motorino, fermati: è la pinza. Il verso giusto è da confermare: se stringe, è l'altro."
+   },
+   "motorino_tolto=0": {
+    "fai": [
+     "Tenuta nuova, sede pulita e asciutta",
+     "Infila il mozzetto sul codolo",
+     "Se non appoggia, gira appena l'alberino e riprova"
+    ],
+    "perche": "Tirato giù storto con le viti, il mozzetto si crepa."
+   },
+   "viti_motorino_tolte=0": {
+    "fai": [
+     "Tutte e due con le dita",
+     "Dinamometrica piccola",
+     "Riattacca la spina finché scatta"
+    ],
+    "perche": "Viti piccole nella ghisa e scatola di plastica: basta poco per rovinarle.",
+    "attento": "Coppia della casa non trovata: quella del gioco è quella di una vite qualunque da 6."
+   },
+   "alberino_girato=0": {
+    "fai": [
+     "Mani fuori, tutti lontani dalla ruota",
+     "Quadro acceso: tira il freno, aspetta, rilascialo",
+     "Ripeti due o tre volte e ascolta i due lati"
+    ],
+    "perche": "Il motorino nuovo cerca da solo il punto dove la madrevite tocca il pistoncino.",
+    "attento": "Se resta una spia, la centralina vuole la taratura con lo strumento di diagnosi (passo 22)."
+   },
+   "ruota_tolta=0": {
+    "fai": [
+     "Spazzola la faccia del disco e quella del cerchio",
+     "Valvola in linea coi segni che avevi fatto",
+     "Un perno di centraggio in un foro alto aiuta a infilarla"
+    ],
+    "perche": "Un granello tra cerchio e disco fa allentare i bulloni."
+   },
+   "bulloni_ruota_tolti=0": {
+    "fai": [
+     "Tutti e cinque con le dita, filetti asciutti",
+     "Accostali in diagonale con la chiave",
+     "Non dare ancora la coppia"
+    ],
+    "perche": "La sfera centra la ruota: se ne stringi uno solo resta storta.",
+    "attento": "Niente olio, niente grasso, niente avvitatore per stringere."
+   },
+   "alzata=0": {
+    "fai": [
+     "Abbassa finché la gomma tocca e non gira",
+     "Dinamometrica a 80, in diagonale",
+     "Poi a 130, stesso ordine"
+    ],
+    "perche": "In due giri e in diagonale il cerchio appoggia piano su tutta la faccia.",
+    "attento": "Se la coppia non è sicura, l'auto non si muove."
+   }
+  },
+  "pinza_posteriore": {
+   "alzata=1": {
+    "fai": [
+     "Cunei davanti e dietro le ruote DAVANTI, cambio in P",
+     "Leva lunga: mezzo giro per bullone, col freno di stazionamento ancora tirato",
+     "Alza dietro, metti i cavalletti, prova a scuotere, poi apri il freno di stazionamento"
+    ],
+    "perche": "Il freno di stazionamento sta proprio sulle ruote che smonti: aperto quello, l'auto la tengono i cunei e la P.",
+    "attento": "Il cric alza, il cavalletto regge."
+   },
+   "bulloni_ruota_tolti=1": {
+    "fai": [
+     "Togli i bulloni, per ultimo uno di quelli in alto",
+     "Tieni la ruota con una mano",
+     "Mettili su un panno pulito"
+    ],
+    "perche": "Con l'ultimo in alto la ruota resta appesa e non cade sui piedi."
+   },
+   "ruota_tolta=1": {
+    "fai": [
+     "Tira dritto, a due mani",
+     "Non toccare il disco con la ruota",
+     "Appoggiala sdraiata, faccia bella in alto"
+    ],
+    "perche": "Il cerchio in lega si riga e il disco non vuole colpi."
+   },
+   "modo_officina=1": {
+    "fai": [
+     "Collega lo strumento di diagnosi, quadro acceso, batteria carica",
+     "Freno di stazionamento, modo officina (il nome cambia da strumento a strumento)",
+     "Aspetta che il motorino finisca e che lo strumento dica fatto"
+    ],
+    "perche": "Il motorino gira la vite e tira indietro la madrevite: solo così il pistoncino ha posto per rientrare.",
+    "attento": "Mani lontane finché si muove. Senza strumento NON si fa: niente pila sulla spina, niente forza sul pistoncino."
+   },
+   "vite_tubo_tolta=1": {
+    "fai": [
+     "Pulisci tutto attorno, poi vaschetta sotto",
+     "Svita con la pinza ancora ferma al suo posto",
+     "Conta due rondelle di rame"
+    ],
+    "perche": "Una rondella vecchia spesso resta incollata: con tre, il tubo perde.",
+    "attento": "Il liquido rovina occhi, pelle e vernice."
+   },
+   "tubo_scostato=1": {
+    "fai": [
+     "Tappo sull'occhiello",
+     "Portalo in alto e fermalo, senza pieghe strette",
+     "Guarda la vaschetta: non deve svuotarsi"
+    ],
+    "perche": "In alto il liquido non scende da solo e l'aria non entra fino al gruppo dell'antibloccaggio."
+   },
+   "viti_pinza_tolte=1": {
+    "fai": [
+     "Quadro spento, poi stacca la spina del motorino",
+     "Chiave sull'esagono del perno, per tenerlo fermo",
+     "Svita la vite dietro, prima una poi l'altra"
+    ],
+    "perche": "Con la spina staccata il motorino non può partire mentre lavori.",
+    "attento": "Il cavo qui non c'è ancora: nel gioco questo passo manca."
+   },
+   "pinza_staccata=1": {
+    "fai": [
+     "Muovila avanti e indietro, poi sfilala all'indietro",
+     "Tappa il foro e appoggiala dritta",
+     "Confronta il codice con quella nuova"
+    ],
+    "perche": "Destra e sinistra sono diverse: lo dice il codice, e lo spurgo deve stare in alto.",
+    "attento": "Se la pinza nuova arriva senza motorino, passa il tuo: due viti."
+   },
+   "raccordo_tubo_svitato=1": {
+    "fai": [
+     "Pulisci tutto prima di aprire",
+     "Chiave per raccordi sul dado, l'altra tiene fermo il flessibile",
+     "Tappo sul tubo rigido appena si stacca"
+    ],
+    "perche": "Se il dado trascina il tubo rigido, lo strappa: e allora si cambia anche quello.",
+    "attento": "Il liquido rovina occhi, pelle e vernice."
+   },
+   "tubo_tolto=1": {
+    "fai": [
+     "Sfilalo dalla staffa",
+     "Tappi sul tubo rigido e sulla pinza"
+    ],
+    "perche": "Il liquido dei freni beve l'acqua dell'aria."
+   },
+   "tubo_tolto=0": {
+    "fai": [
+     "Confronta la lunghezza da distesi",
+     "Infila il capo nella staffa",
+     "Guarda che non sia girato su se stesso"
+    ],
+    "perche": "Un tubo attorcigliato si consuma da solo e tocca la ruota."
+   },
+   "raccordo_tubo_svitato=0": {
+    "fai": [
+     "Tre giri con le dita",
+     "Chiave per raccordi",
+     "Pulisci e asciuga: così vedi se perde"
+    ],
+    "perche": "Se parte storto rovini il filetto del tubo nuovo.",
+    "attento": "Adesso c'è aria dentro: va spurgato."
+   },
+   "pinza_staccata=0": {
+    "fai": [
+     "Guarda che lo spurgo sia in alto",
+     "Infilala sulle pastiglie",
+     "Tappo ancora al suo posto"
+    ],
+    "perche": "L'aria sale: con lo spurgo in basso resta dentro per sempre."
+   },
+   "viti_pinza_tolte=0": {
+    "fai": [
+     "Viti nuove, imboccate a mano",
+     "Tieni fermo il perno",
+     "Dinamometrica, poi riattacca la spina"
+    ],
+    "perche": "Con le pastiglie arrivano viti nuove: quelle vecchie si buttano.",
+    "attento": "Coppia della casa non trovata: quella del gioco è un ordine di grandezza."
+   },
+   "tubo_scostato=0": {
+    "fai": [
+     "Pulisci le due facce",
+     "Togli i tappi e avvicina l'occhiello"
+    ],
+    "perche": "Meno tempo resta aperto, meno aria c'è da spurgare."
+   },
+   "vite_tubo_tolta=0": {
+    "fai": [
+     "Una rondella nuova sotto la testa, una sotto l'occhiello",
+     "Imboccala a mano",
+     "Dinamometrica, tenendo l'occhiello nel suo verso"
+    ],
+    "perche": "Il rame si schiaccia una volta sola: è così che tiene.",
+    "attento": "Coppia della casa non trovata: cercala prima di farlo davvero."
+   },
+   "modo_officina=0": {
+    "fai": [
+     "Prima spurga, finché il pedale è alto e duro",
+     "Riattacca la spina, mani lontane",
+     "Dallo strumento: chiudi il modo officina",
+     "Tira e rilascia due o tre volte, guarda la spia"
+    ],
+    "perche": "Se il motorino parte col pistoncino tutto indietro deve fare tutta la strada da solo.",
+    "attento": "PRIMA il pedale, poi il motorino."
+   },
+   "ruota_tolta=0": {
+    "fai": [
+     "Spazzola la faccia del disco e quella del cerchio",
+     "Valvola in linea coi segni che avevi fatto",
+     "Un perno di centraggio in un foro alto aiuta a infilarla"
+    ],
+    "perche": "Un granello tra cerchio e disco fa allentare i bulloni."
+   },
+   "bulloni_ruota_tolti=0": {
+    "fai": [
+     "Tutti e cinque con le dita, filetti asciutti",
+     "Accostali in diagonale con la chiave",
+     "Non dare ancora la coppia"
+    ],
+    "perche": "La sfera centra la ruota: se ne stringi uno solo resta storta.",
+    "attento": "Niente olio, niente grasso, niente avvitatore per stringere."
+   },
+   "alzata=0": {
+    "fai": [
+     "Abbassa finché la gomma tocca e non gira",
+     "Dinamometrica a 80, in diagonale",
+     "Poi a 130, stesso ordine"
+    ],
+    "perche": "In due giri e in diagonale il cerchio appoggia piano su tutta la faccia.",
+    "attento": "Se la coppia non è sicura, l'auto non si muove."
    }
   }
  }

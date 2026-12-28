@@ -3,7 +3,7 @@ extends Control
 ## I disegni che si muovono di «Come funziona»: uno per tipo, in un foglio di 1000 x 600 che si adatta allo schermo.
 ## Sono schemi, non modelli: contano i conti, che stanno in funzioni a parte e hanno le loro prove (test/esegui_test.gd).
 ## Quote e rapporti dalle schede dei pezzi con `q`; quelli stimati li dice la pagina.
-## Per ora: corrente, rele, sospensione, antibloccaggio. Motore diesel, cambio e il resto si disegnano al passo 24.
+## Per ora: corrente, rele, sospensione, antibloccaggio, stazionamento. Motore diesel, cambio e il resto si disegnano al passo 24.
 
 const FOGLIO := Vector2(1000, 600)
 const FERRO := Color("8fa3b5")
@@ -349,6 +349,59 @@ func _sospensione() -> void:
 		draw_polyline(d, ARIA, 4.0, true)
 	var dice := "Scarico: rimbalza a lungo" if smorza < 0.12 else "Buono: un colpo e si ferma" if smorza < 0.6 else "Troppo duro: ogni buca arriva in cabina"
 	_scrivi(Vector2(500, 530), dice, 25, ROSSO if smorza < 0.12 else VERDE if smorza < 0.6 else ARANCIO)
+
+
+## Il freno di stazionamento: quanto e' avanzata la madrevite (mm) e quanto spinge (0-1). Corsa a vuoto e rigidezza sono di esempio.
+const A_VUOTO := 4.5  ## mm
+static func stringe(giri: float, passo: float) -> Dictionary:
+	var corsa := giri * passo
+	var spinge := clampf((corsa - A_VUOTO) / 3.0, 0.0, 1.0)
+	return {"corsa": minf(corsa, A_VUOTO), "spinge": spinge}
+
+
+func _stazionamento() -> void:
+	var giri := v("giri")
+	var s := stringe(giri, q("alberino_freno_post", "passo_vite"))
+	var k := 6.4  # punti per mm
+	var asse := 300.0
+	var avanza: float = s.corsa * k
+	var spinge: float = s.spinge
+	var ghisa := Color("3a4550")
+	var c := 4.0 * clampf(spinge * 10.0, 0.0, 1.0)  # le pastiglie toccano il disco
+	# pinza: dorso, cilindro, ponte e dita
+	_pieno([Vector2(270, 175), Vector2(560, 175), Vector2(560, 120), Vector2(850, 120), Vector2(850, 440), Vector2(790 - c, 440), Vector2(790 - c, 170), Vector2(600, 170), Vector2(600, 215), Vector2(330, 215), Vector2(330, 385), Vector2(600, 385), Vector2(600, 425), Vector2(270, 425)], ghisa, FERRO)
+	draw_rect(Rect2(330, 217, 270, 166), Color(OLIO, 0.16))
+	# disco e pastiglie
+	draw_rect(Rect2(690, 185, 46, 385), FERRO)
+	_scrivi(Vector2(713, 594), "Disco", 21, TENUE, true)
+	for x: float in [650.0 + c, 740.0 - c]:
+		draw_rect(Rect2(x, 205, 36, 190), Color("a8743a"))
+	draw_rect(Rect2(640 + c, 200, 11, 200), FERRO_SCURO)
+	draw_rect(Rect2(776 - c, 200, 11, 200), FERRO_SCURO)
+	# pistoncino, a tazza
+	_pieno([Vector2(400, 220), Vector2(638 + c, 220), Vector2(638 + c, 380), Vector2(400, 380), Vector2(400, 358), Vector2(584, 358), Vector2(584, 242), Vector2(400, 242)], Color("9fb0bf"), TESTO)
+	# alberino e madrevite
+	draw_rect(Rect2(215, asse - 13, 355, 26), Color("c9d3dc"))
+	for i in 32:
+		var x := 345.0 + i * 7.0
+		_riga(Vector2(x, asse - 13), Vector2(x + 4 * cos(giri * TAU), asse + 13), FERRO_SCURO, 2.0)
+	var m := 414.0 + avanza
+	_scatola(Rect2(m, asse - 44, 140, 31), ARANCIO, FONDO)
+	_scatola(Rect2(m, asse + 13, 140, 31), ARANCIO, FONDO)
+	# motorino con la sua ruota
+	_scatola(Rect2(70, 170, 150, 260), Color("1c242c"), FERRO)
+	_ruota_dentata(Vector2(145, asse), 56, 14, giri * TAU, ARANCIO if giri > 0.0 else FERRO)
+	_scrivi(Vector2(145, 462), "Motorino", 22, TESTO, true)
+	_scrivi(Vector2(145, 488), "%s giri" % _num(giri, 1), 21, ARANCIO, true)
+	_scrivi(Vector2(455, 462), "Madrevite", 22, ARANCIO, true)
+	_scrivi(Vector2(455, 488), "tocca il pistoncino" if s.corsa >= A_VUOTO else "avanti di %s mm" % _num(s.corsa, 1), 21, TESTO, true)
+	_scrivi(Vector2(470, 100), "Pistoncino", 22, TENUE, true)
+	_riga(Vector2(470, 108), Vector2(470, 222), Color(TENUE, 0.6), 2.0)
+	if spinge > 0.0:
+		_freccia(Vector2(596, asse), Vector2(630 + 14 * spinge, asse), ROSSO, 5.0 + 9.0 * spinge)
+		_freccia(Vector2(846, asse), Vector2(806 - 14 * spinge, asse), ROSSO, 5.0 + 9.0 * spinge)
+	_lancetta(Vector2(925, 230), 58, spinge, "Spinta", "forte" if spinge > 0.75 else "poca" if spinge > 0.0 else "zero", ROSSO if spinge > 0.75 else ARANCIO)
+	_scrivi(Vector2(925, 400), "TIRATO" if spinge > 0.75 else "APERTO" if spinge == 0.0 else "STRINGE", 24, ROSSO if spinge > 0.75 else VERDE if spinge == 0.0 else ARANCIO, true)
 
 
 # --- corrente -------------------------------------------------------------------------------------------------------

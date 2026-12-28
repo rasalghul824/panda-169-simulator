@@ -1,0 +1,98 @@
+{
+ "id": "alberino_freno_post",
+ "nome": "Alberino del freno di stazionamento",
+ "gruppo": "freni_posteriori",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 2,
+ "nota": "Disegno nostro, dal principio: il motorino lo gira dal codolo, la madrevite avanza. Che si possa girare a mano, tolto il motorino, lo dicono guide generiche sui freni di stazionamento elettrici, non una fonte per questa pinza. Non si vende da solo.",
+ "codici": {
+  "oem": [],
+  "equivalenti": []
+ },
+ "materiale": {
+  "nome": "acciaio",
+  "densita_kg_m3": 7850
+ },
+ "quote": {
+  "diametro_vite": {
+   "valore": 10.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "passo_vite": {
+   "valore": 1.5,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "punta": {
+   "valore": 9.5,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Quanto resta dietro la bocca del cilindro."
+  },
+  "diametro_collare": {
+   "valore": 24.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "spessore_collare": {
+   "valore": 1.2,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_codolo": {
+   "valore": 9.0,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Forma e misura del codolo vere: da guardare a motorino tolto."
+  },
+  "lunghezza_codolo": {
+   "valore": 9.0,
+   "unita": "mm",
+   "stato": "stimato"
+  }
+ },
+ "varianti": {
+  "nuovo": {
+   "etichetta": "Nuovo",
+   "modello": "res://modelli/alberino_freno_post_nuovo.glb"
+  },
+  "consumato": {
+   "etichetta": "Consumato",
+   "modello": "res://modelli/alberino_freno_post_consumato.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Deve girare liscio, senza punti duri.",
+  "nuovo": {
+   "esito": 0,
+   "testo": "Gira liscio e il codolo ha i lobi interi."
+  },
+  "consumato": {
+   "esito": 1,
+   "testo": "Filetto secco. Se indurisce anche a motorino tolto, il guasto è nella pinza, non nel motorino."
+  }
+ },
+ "mostra": [
+  [
+   "Vite",
+   "diametro_vite"
+  ],
+  [
+   "Passo",
+   "passo_vite"
+  ],
+  [
+   "Codolo",
+   "diametro_codolo"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {
+  "guida_epb": "https://www.toolsource.com/blog/rear-epb-caliper-overextended-how-to-retract-reseat-or-replace-without-guesswork/"
+ }
+}

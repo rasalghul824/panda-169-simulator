@@ -1,0 +1,99 @@
+{
+ "id": "vite_motorino_post",
+ "nome": "Vite del motorino",
+ "gruppo": "freni_posteriori",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 4,
+ "nota": "Testa cilindrica con impronta incassata: si vede nella foto della pinza usata. Esagono da 5 o Torx: dalla foto non si capisce. Le guide generiche per i freni di stazionamento elettrici danno Torx T25-T30 o esagono 5. Provare sull'auto prima di forzare.",
+ "codici": {
+  "oem": [],
+  "equivalenti": []
+ },
+ "materiale": {
+  "nome": "acciaio",
+  "densita_kg_m3": 7850
+ },
+ "quote": {
+  "diametro_filetto": {
+   "valore": 6.0,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Dalle proporzioni della testa in foto."
+  },
+  "passo_filetto": {
+   "valore": 1.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "lunghezza": {
+   "valore": 18.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "chiave_esagonale": {
+   "valore": 5.0,
+   "unita": "mm",
+   "stato": "da_confermare",
+   "nota": "Potrebbe essere Torx: T30."
+  },
+  "altezza_testa": {
+   "valore": 6.0,
+   "unita": "mm",
+   "stato": "da_foto"
+  },
+  "diametro_testa": {
+   "valore": 10.0,
+   "unita": "mm",
+   "stato": "da_foto"
+  },
+  "profondita_impronta": {
+   "valore": 3.2,
+   "unita": "mm",
+   "stato": "stimato"
+  }
+ },
+ "varianti": {
+  "nuova": {
+   "etichetta": "Nuova",
+   "modello": "res://modelli/vite_motorino_post_nuova.glb"
+  },
+  "usata": {
+   "etichetta": "Usata",
+   "modello": "res://modelli/vite_motorino_post_usata.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Guarda l'impronta.",
+  "nuova": {
+   "esito": 0,
+   "testo": "Buona. Impronta netta."
+  },
+  "usata": {
+   "esito": 0,
+   "testo": "Impronta piena di fango: svuotala con una punta, o l'inserto non entra a fondo e la rovina."
+  }
+ },
+ "mostra": [
+  [
+   "Filetto",
+   "diametro_filetto"
+  ],
+  [
+   "Lunghezza",
+   "lunghezza"
+  ],
+  [
+   "Esagono",
+   "chiave_esagonale"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {
+  "foto_pinza_post": "https://globalparts.co.uk/calipers-brackets/A2474231900/mercedes-w177-rear-brake-caliper-left-n-s-carrier-unit-38l-electric-park-brake",
+  "guida_epb": "https://www.toolsource.com/blog/rear-epb-caliper-overextended-how-to-retract-reseat-or-replace-without-guesswork/"
+ }
+}

@@ -67,6 +67,80 @@
      "dopo": "Salta perché passa troppa corrente. Con uno più grosso a bruciare sarebbe il filo."
     }
    ]
+  },
+  {
+   "id": "stazionamento",
+   "titolo": "Il freno di stazionamento elettrico",
+   "breve": "Un motorino, una vite e lo stesso pistoncino del pedale.",
+   "disegno": "stazionamento",
+   "ricorda": [
+    "La vite trasforma tanti giri leggeri in una spinta forte.",
+    "A corrente spenta resta tirato: la vite non torna indietro da sola.",
+    "Per cambiare le pastiglie la madrevite va prima mandata indietro."
+   ],
+   "numeri": "Passo della vite, corsa e spinta sono numeri di esempio: come è fatta dentro questa pinza non lo sappiamo. Che cosa fa da solo e che cosa dicono le spie viene dal manuale d'uso ufficiale W177, agosto 2022; l'edizione 2025 non è stata letta.",
+   "poi": [
+    "motorino_post"
+   ],
+   "pagine": [
+    {
+     "titolo": "Aperto",
+     "testo": "La madrevite sta indietro e non tocca il pistoncino. La ruota gira libera. Col pedale il liquido spinge il pistoncino, e la madrevite non c'entra.",
+     "par": {
+      "giri": 0
+     },
+     "cursori": []
+    },
+    {
+     "titolo": "Il motorino gira",
+     "testo": "Gira l'alberino. La madrevite non può girare, quindi avanza: a ogni giro un passo. Prima fa la strada a vuoto, poi tocca, poi stringe.",
+     "par": {
+      "giri": 0
+     },
+     "cursori": [
+      [
+       "giri",
+       "Giri dell'alberino",
+       0,
+       6,
+       0.1,
+       "giri"
+      ]
+     ],
+     "fai": "Porta la spinta in alto.",
+     "vuole": {
+      "giri": [
+       4.6,
+       5.6
+      ]
+     },
+     "dopo": "Quando la vite indurisce il motorino assorbe più corrente. È così che di solito la centralina capisce che ha stretto abbastanza, e lo ferma."
+    },
+    {
+     "titolo": "Le due spie",
+     "testo": "Rossa fissa: è tirato. Gialla: c'è un guasto. Rossa che lampeggia con la gialla accesa: non si è chiuso o aperto, e non si parte.\n\nSpegni l'auto col cambio in P e si tira da solo. In marcia, tenendo premuta la levetta, fa la frenata di emergenza.",
+     "par": {
+      "giri": 5
+     },
+     "cursori": []
+    },
+    {
+     "titolo": "Una domanda",
+     "testo": "Devi cambiare le pastiglie dietro. Il pistoncino non rientra.",
+     "par": {
+      "giri": 5
+     },
+     "domanda": "Che cosa fai?",
+     "risposte": [
+      "Mando indietro la madrevite in modo officina",
+      "Spingo più forte con l'arretratore",
+      "Do corrente al motorino con una batteria"
+     ],
+     "giusta": 0,
+     "cursori": [],
+     "dopo": "Dietro al pistoncino c'è la madrevite, e spingendo la vite non gira: si rompe. E una pila sulla spina non sa quando fermarsi."
+    }
+   ]
   }
  ]
 }

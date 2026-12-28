@@ -2,7 +2,7 @@
 
 importer="3d_texture"
 type="CompressedTexture3D"
-uid="uid://blfexs8qyi3yt"
+uid="uid://cqtn7w11xd3h8"
 path="res://.godot/imported/motorino_freno_post_nuovo.png-74e95fdee4e38e03825722c05b41c876.ctex3d"
 metadata={
 "vram_texture": false
@@ -25,4 +25,4 @@ compress/channel_pack=1
 mipmaps/generate=false
 mipmaps/limit=-1
 slices/horizontal=6
-slices/vertical=7
+slices/vertical=8

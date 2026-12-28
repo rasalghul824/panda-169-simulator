@@ -1,8 +1,8 @@
 {
  "nota": "Diagnosi su tutta l'auto. Una prova ha `sano`; un guasto dice in `esiti` che cosa si legge di diverso. Conti in game/script/paziente.gd.",
  "attendibilita": {
-  "catalogo": "Spessori del disco: Brembo. Spessore delle pastiglie nuove: cataloghi. Dietro: disco 11 e minimo 9, tre marche.",
-  "stimato": "Minuti delle prove, valori letti, sintomi. Minimo dell'attrito: da confermare. Limite di 1,6 mm del battistrada: da confermare. Sospensioni e trasmissione: tutti gli esiti e i sintomi sono casi tipici, non misure su quest'auto."
+  "catalogo": "Spessori del disco: Brembo. Spessore delle pastiglie nuove: cataloghi. Dietro: disco 11 e minimo 9, tre marche. Che cosa dicono le spie del freno di stazionamento: manuale d'uso ufficiale W177, agosto 2022.",
+  "stimato": "Minuti delle prove, valori letti, sintomi. Minimo dell'attrito: da confermare. Limite di 1,6 mm del battistrada: da confermare. Sospensioni e trasmissione: tutti gli esiti e i sintomi sono casi tipici, non misure su quest'auto. Prova sulla spina del motorino: dal principio di un motorino a due fili, non da un dato della casa."
  },
  "prove": [
   {
@@ -85,6 +85,42 @@
    "come": "Modo officina con lo strumento di diagnosi, dita lontane dal motorino. Pinza appesa al gancio. Spingi ogni pastiglia col dito nelle sue guide.",
    "buono": "Scorrono col dito",
    "sano": "Scorrono libere tutte e due"
+  },
+  {
+   "id": "spie_stazionamento",
+   "area": "Freni",
+   "nome": "Tira il freno di stazionamento e guarda le spie",
+   "minuti": 3,
+   "come": "Auto in piano, cunei, quadro acceso. Spingi la levetta, aspetta, poi tirala. Guarda le due spie: la rossa e la gialla.",
+   "buono": "Tirato: rossa fissa. Aperto: rossa spenta. La gialla resta sempre spenta",
+   "sano": "Rossa fissa da tirato, spenta da aperto. Gialla spenta"
+  },
+  {
+   "id": "ascolta_motorini",
+   "area": "Freni",
+   "nome": "Ascolta i due motorini dietro",
+   "minuti": 5,
+   "come": "Uno muove la levetta, l'altro ascolta vicino a ogni ruota dietro. Mani lontane dalle pinze.",
+   "buono": "Un ronzio breve da tutte e due le parti, uguale",
+   "sano": "Ronzano uguali a destra e a sinistra"
+  },
+  {
+   "id": "spina_motorino",
+   "area": "Freni",
+   "nome": "Misura la spina del motorino",
+   "minuti": 15,
+   "come": "Quadro spento, stacca la spina. Multimetro in volt sui due contatti dalla parte del CAVO, poi quadro acceso e un aiutante muove la levetta. Dopo può restare un errore in memoria: si cancella con lo strumento di diagnosi, che nel gioco arriva al passo 22.",
+   "buono": "Per un momento circa i volt della batteria, col segno che si gira tra tirare e aprire",
+   "sano": "Circa 12 V per un momento, poi il segno si gira"
+  },
+  {
+   "id": "pistoncino_post",
+   "area": "Freni",
+   "nome": "Spingi il pistoncino dietro",
+   "minuti": 30,
+   "come": "Modo officina, pinza appesa al gancio. Guarda la cuffia, poi arretratore: piano, senza forzare. Se è duro, apri lo spurgo un momento e riprova: se ora va, il tappo è nel tubo.",
+   "buono": "Rientra piano, senza scatti. Cuffia intera",
+   "sano": "Rientra piano tutte e due le parti, cuffie intere"
   },
   {
    "id": "livello_freni",
@@ -343,6 +379,16 @@
    "pezzo": "disco_freno_post",
    "variante": "usurato"
   },
+  "motorino_freno_post": {
+   "area": "Freni",
+   "pezzo": "motorino_freno_post",
+   "variante": "bloccato"
+  },
+  "pinza_post_staccata": {
+   "area": "Freni",
+   "pezzo": "pinza_freno_post",
+   "variante": "bloccata"
+  },
   "pneumatico_ant": {
    "area": "Ruote",
    "pezzo": "pneumatico_ant",
@@ -526,6 +572,42 @@
    },
    "sintomo": "Il gommista ha visto un gradino sul bordo dei dischi dietro. Io non sento niente: vanno cambiati?",
    "spiegazione": "Sotto i 9 mm: è finito. Dietro il disco è pieno e si consuma piano, ma si consuma anche per la ruggine di quando l'auto sta ferma. Due dischi e quattro pastiglie nuove."
+  },
+  {
+   "id": "motorino_bloccato",
+   "colpevole": "motorino_freno_post",
+   "chiave": [
+    "ascolta_motorini",
+    "spina_motorino"
+   ],
+   "esclude": [
+    "pistoncino_post"
+   ],
+   "esiti": {
+    "spie_stazionamento": "La gialla è accesa. La rossa lampeggia e non smette",
+    "ascolta_motorini": "A sinistra ronza, a destra silenzio",
+    "spina_motorino": "A destra arrivano 12 V e il segno si gira, ma il motorino non si muove"
+   },
+   "sintomo": "In salita, col freno di stazionamento tirato, l'auto si muove di un palmo. Sul cruscotto c'è una spia gialla, e quella rossa lampeggia.",
+   "spiegazione": "La corrente alla spina arriva, quindi cavo e comando sono buoni: è il motorino che non gira. Si cambia da solo, con due viti, senza aprire l'impianto. Il modo officina con lui bloccato non parte: tolto il motorino si gira l'alberino a mano. Finché non è riparato l'auto si ferma in piano, col cambio in P e i cunei."
+  },
+  {
+   "id": "pinza_post_bloccata",
+   "colpevole": "pinza_post_staccata",
+   "chiave": [
+    "pistoncino_post"
+   ],
+   "esclude": [
+    "scorrono_pastiglie_post"
+   ],
+   "esiti": {
+    "calore_ruote": "Dietro a destra scotta, l'altra è tiepida",
+    "ruote_dietro_libere": "A destra fa fatica anche col freno di stazionamento aperto",
+    "pistoncino_post": "A destra la cuffia è strappata e il pistoncino non si muove, nemmeno con lo spurgo aperto",
+    "spessore_pastiglie_post": "A destra interna 3,5 mm, esterna 5; a sinistra 7,5"
+   },
+   "sintomo": "Dopo un viaggio una ruota dietro scotta e l'auto sembra frenata. Le pastiglie le ho cambiate da poco.",
+   "spiegazione": "La cuffia si è strappata, è entrata l'acqua e la ruggine tiene fermo il pistoncino. Le pastiglie nel supporto scorrono, il motorino lavora: resta la pinza. Con lo spurgo aperto non cambia, quindi non è il tubo tappato. Pinza nuova, due rondelle nuove, e poi si spurga."
   },
   {
    "id": "gomma_bordi",

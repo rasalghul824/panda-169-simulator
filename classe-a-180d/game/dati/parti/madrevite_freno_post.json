@@ -20,24 +20,10 @@
    "stato": "stimato"
   },
   "lunghezza": {
-   "valore": 22.0,
+   "valore": 30.0,
    "unita": "mm",
-   "stato": "stimato"
-  },
-  "diametro_vite": {
-   "valore": 10.0,
-   "unita": "mm",
-   "stato": "stimato"
-  },
-  "passo_vite": {
-   "valore": 1.5,
-   "unita": "mm",
-   "stato": "stimato"
-  },
-  "lunghezza_vite": {
-   "valore": 26.0,
-   "unita": "mm",
-   "stato": "stimato"
+   "stato": "stimato",
+   "nota": "Quanto la cavita' del pistoncino: cosi' la vite resta in presa anche con le pastiglie finite."
   }
  },
  "varianti": {
@@ -68,8 +54,8 @@
    "lunghezza"
   ],
   [
-   "Vite",
-   "diametro_vite"
+   "Diametro",
+   "diametro_esterno"
   ]
  ],
  "montaggio": {

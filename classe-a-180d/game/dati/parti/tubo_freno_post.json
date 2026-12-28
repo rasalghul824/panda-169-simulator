@@ -4,7 +4,7 @@
  "gruppo": "freni_posteriori",
  "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
  "quantita_per_auto": 2,
- "nota": "Il codice della casa lo da' Borg & Beck. Smontarlo: passo 3b.",
+ "nota": "Il codice della casa lo da' Borg & Beck. Si cambia nella vista 'Pinza e tubo post.'.",
  "codici": {
   "oem": [
    "A 247 420 36 00"

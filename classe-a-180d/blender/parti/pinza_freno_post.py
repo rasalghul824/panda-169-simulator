@@ -19,7 +19,7 @@ from mathutils import Matrix, Vector  # noqa: E402  (dopo bpy)
 ID = "pinza_freno_post"
 TUBO = R.POSTI["tubo"]["attacco"]                    # centro dell'appoggio dell'occhiello, sul dorso: la vite forata entra verso l'asse ruota
 SPURGO = ((19.0, 12.0, -20.0), (25.0, 34.0, -20.0))  # in alto: l'aria sale li'
-VITI_MOTORINO = [(29.0, 17.0), (-25.0, -17.0)]       # x, y
+VITI_MOTORINO = [tuple(v) for v in R.POSTI["viti_motorino"]]  # x, y, nel sistema della pinza
 
 
 def orecchia(s, x, y):
@@ -47,7 +47,7 @@ def getto(q):
         fondi(corpo, R.solido(orecchia(s, x, y), z0 - 0.7, z1 + 0.7, raccordo=2.0))
     for x, y in VITI_MOTORINO:
         fondi(corpo, cilindro((x, y, -lc), (x, y, -lc + 15), 7.0, 40, 1.0))
-        fondi(corpo, estruso("costola", [(0, 0), (y * 0.25 + x, y - x * 0.25), (x - y * 0.25, y + x * 0.25)], -lc + 1, -lc + 13))
+        fondi(corpo, estruso("costola", [(0, 0), (x + y * 0.17, y - x * 0.17), (x - y * 0.17, y + x * 0.17)], -lc + 1, -lc + 13))
     x, y, z = TUBO
     fondi(corpo, cilindro((x, 8, z), (x, y + 0.7, z), 10.5, 48, 1.0))
     a, b = SPURGO
@@ -68,7 +68,7 @@ def lavora(corpo, q, lucido):
     taglia(estruso("scasso", [(mf * math.cos(math.radians(g)), 9 + 10 * math.sin(math.radians(g))) for g in range(0, 181, 10)] + [(-mf, -60), (mf, -60)], gola - 1, gola + 40))
     p = q["profondita_cilindro"]
     taglia(tornito("alesaggio", [(0, -p), (ra - 1, -p), (ra, -p + 1), (ra, -13.5), (ra + 2.6, -13.5), (ra + 2.6, -9.5), (ra, -9.5), (ra, -4.5), (ra + 4, -4.5), (ra + 4, 2), (0, 2)], 128))
-    taglia(cilindro((0, 0, -lc - 5), (0, 0, -p + 3), M.quote("madrevite_freno_post")["diametro_vite"] / 2 + 0.3, 48, 0.1))  # da qui entra la vite del motorino
+    taglia(cilindro((0, 0, -lc - 5), (0, 0, -p + 3), M.quote("alberino_freno_post")["diametro_vite"] / 2 + 0.3, 48, 0.1))  # da qui entra la vite del motorino
     taglia(estruso("dorso", [(-90, -60), (90, -60), (90, 60), (-90, 60)], -lc - 20, -lc))
     x, y = R.POSTI["perni"][0], R.POSTI["perni"][1] - rp
     z1 = -q["arretramento_orecchie"]
@@ -78,7 +78,7 @@ def lavora(corpo, q, lucido):
         taglia(cilindro((s * x, y, z0 - 6), (s * x, y, z0), 12, 48, 0.1))
         taglia(cilindro((s * x, y, z0 - 3), (s * x, y, z1 + 3), 4.4, 32, 0.1))
     for x, y in VITI_MOTORINO:
-        taglia(cilindro((x, y, -lc - 3), (x, y, -lc + 11), 2.6, 32, 0.1))
+        taglia(cilindro((x, y, -lc - 3), (x, y, -lc + 13.3), 3.05, 32, 0.1))
     x, y, z = TUBO
     taglia(cilindro((x, y, z), (x, y + 12, z), 13, 48, 0.1))
     v = M.quote("vite_tubo_ant")
@@ -95,7 +95,7 @@ def lavora(corpo, q, lucido):
 
 def crea(variante="nuova"):
     q = M.quote(ID)
-    usata = variante == "usata"
+    usata = variante != "nuova"
     corpo = getto(q)
     vesti(corpo, materiale("fusione", (0.13, 0.075, 0.05) if usata else (0.60, 0.60, 0.58), 0.25 if usata else 0.9, 0.88 if usata else 0.48, normale_grana("n_fusione", 0.10, 5)))
     lavora(corpo, q, materiale("lavorato", (0.30, 0.27, 0.25) if usata else (0.66, 0.66, 0.67), 1.0, 0.5 if usata else 0.3))
@@ -108,7 +108,14 @@ def crea(variante="nuova"):
     for prof in ([(ra + 0.05, -4.4), (ra + 3.9, -4.4), (ra + 3.9, 0.0), (ra + 3.0, 0.8), (ra + 2.1, 0.0), (ra + 1.3, 0.8), (ra + 0.05, 0.2)],
                  [(ra + 0.05, -13.4), (ra + 2.5, -13.4), (ra + 2.5, -9.6), (ra + 0.05, -9.6)]):
         o = tornito("tenuta", prof, 96)
+        if variante == "bloccata" and prof[0][1] == -4.4:  # cuffia strappata: manca un pezzo, e la ruggine e' entrata
+            sottrai(o, estruso("strappo", [(8, 12), (3, 30), (17, 30), (20, 9)], -6, 3))
         vesti(o, gomma)
+        pezzi.append(o)
+    if variante == "bloccata":
+        o = tornito("ruggine", [(ra - 0.02, -4.3), (ra + 0.9, -4.3), (ra + 0.02, -2.6)], 48)
+        sottrai(o, estruso("resto", [(-40, -40), (40, -40), (40, 4), (-40, 17)], -8, 3))
+        vesti(o, materiale("ruggine", (0.30, 0.12, 0.05), 0.0, 0.95))
         pezzi.append(o)
     a, b = SPURGO
     gira = (Vector(b) - Vector(a)).normalized().to_track_quat("Z", "Y")

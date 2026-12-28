@@ -2,7 +2,7 @@
 
 importer="3d_texture"
 type="CompressedTexture3D"
-uid="uid://bk1mnlqhp4bfg"
+uid="uid://cqj87bkl05oaw"
 path="res://.godot/imported/madrevite_freno_post_consumata.png-1561477b92f29a70cc0b46d502350cb1.ctex3d"
 metadata={
 "vram_texture": false
@@ -24,5 +24,5 @@ compress/hdr_compression=1
 compress/channel_pack=1
 mipmaps/generate=false
 mipmaps/limit=-1
-slices/horizontal=7
-slices/vertical=6
+slices/horizontal=8
+slices/vertical=5

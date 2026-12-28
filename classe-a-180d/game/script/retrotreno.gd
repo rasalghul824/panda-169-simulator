@@ -38,8 +38,7 @@ var modo_officina := 0.0:
 	set(v):
 		modo_officina = v
 		_madrevite()
-		if _da_velare:
-			_vela_mesh(_da_velare, 0.8 * clampf(minf(v, 1.0 - v) * 8.0, 0.0, 1.0))
+		_vela_pinza(v)
 var viti_pinza_tolte := 0.0:
 	set(v):
 		viti_pinza_tolte = v
@@ -52,6 +51,51 @@ var pinza_tolta := 0.0:
 		_via("pinza", v, Vector3(0, -scorre, 0) * clampf(v * 5.0 - 4.0, 0.0, 1.0))
 		_segui()
 		_nascondi("gancio", 0.0 if v > 0.9 else 1.0)
+## La pinza si porta via, col tubo gia' staccato. Il motorino, se c'e' ancora, va con lei.
+var pinza_staccata := 0.0:
+	set(v):
+		pinza_staccata = v
+		_via("pinza", v, Vector3.ZERO, "pinza_via")
+		_nascondi("pinza", v)
+## Le due viti dietro la pinza: tengono solo il motorino, il freno non si apre.
+var viti_motorino_tolte := 0.0:
+	set(v):
+		viti_motorino_tolte = v
+		for i in posti().viti_motorino.size():
+			_svita("vite motorino %d" % i, 40.0 * v, 12.0, 1.0)
+			_nascondi("vite motorino %d" % i, v)
+var motorino_tolto := 0.0:
+	set(v):
+		motorino_tolto = v
+		_via("motorino", v)
+		_nascondi("motorino", v)
+## L'alberino girato a mano, senza motorino: la madrevite torna indietro come in modo officina. Al ritorno lo gira il motorino.
+var alberino_girato := 0.0:
+	set(v):
+		alberino_girato = v
+		_madrevite()
+		_vela_pinza(v)
+## Il tubo rigido si tira indietro ma resta li': e' dell'auto.
+var raccordo_tubo_svitato := 0.0:
+	set(v):
+		raccordo_tubo_svitato = v
+		_svita("raccordo", 24.0 * v, 11.0, 1.0)
+var vite_tubo_tolta := 0.0:
+	set(v):
+		vite_tubo_tolta = v
+		_svita("vite tubo", 50.0 * v, 9.0, 1.0)
+		for n in ["vite tubo", "rondella 0", "rondella 1"]:
+			_nascondi(n, v)
+## L'occhiello staccato dalla pinza e tenuto in alto.
+var tubo_scostato := 0.0:
+	set(v):
+		tubo_scostato = v
+		_segui()
+var tubo_tolto := 0.0:
+	set(v):
+		tubo_tolto = v
+		_via("tubo", v)
+		_nascondi("tubo", v)
 var pistoncino_dentro := 0.0:
 	set(v):
 		pistoncino_dentro = v
@@ -104,8 +148,17 @@ func corsa_madrevite() -> float:
 	return sporgenza - fronte - Parte.carica("madrevite_freno_post").quota("lunghezza") + Parte.carica("pinza_freno_post").quota("profondita_cilindro") - DORSO
 
 
+## La madrevite arretra dello stesso tanto, chiunque giri l'alberino. Lui gira sul posto.
 func _madrevite() -> void:
-	_sposta("madrevite", Vector3(0, -corsa_madrevite() * modo_officina / 1000.0, 0))
+	var quanto := corsa_madrevite() * maxf(modo_officina, alberino_girato)
+	_sposta("madrevite", Vector3(0, -quanto / 1000.0, 0))
+	if pezzi.has("alberino"):
+		pezzi["alberino"].transform = _sede[pezzi["alberino"]] * Transform3D(Basis(Vector3.UP, mano * TAU * quanto / Parte.carica("alberino_freno_post").quota("passo_vite")), Vector3.ZERO)
+
+
+func _vela_pinza(v: float) -> void:
+	if _da_velare:
+		_vela_mesh(_da_velare, 0.8 * clampf(minf(v, 1.0 - v) * 8.0, 0.0, 1.0))
 
 
 static func posti() -> Dictionary:
@@ -157,6 +210,10 @@ func monta(usato: bool, sinistra := false) -> void:
 	_metti("pinza", Node3D.new(), Transform3D(fermo, qui(0, rp, bocca)), lato)
 	_aggiungi("corpo pinza", "pinza_freno_post", usato, Transform3D(), pezzi["pinza"])
 	_aggiungi("motorino", "motorino_freno_post", usato, Transform3D(), pezzi["pinza"])
+	_aggiungi("alberino", "alberino_freno_post", usato, Transform3D(), pezzi["pinza"])
+	var testa := pinza.quota("lunghezza_corpo") + Parte.carica("motorino_freno_post").quota("gioco_appoggio") + Parte.carica("motorino_freno_post").quota("spessore_orecchie")
+	for i in p.viti_motorino.size():
+		_aggiungi("vite motorino %d" % i, "vite_motorino_post", usato, Transform3D(girata, _g([p.viti_motorino[i][0], p.viti_motorino[i][1], -testa])), pezzi["pinza"])
 	_aggiungi("pistoncino", "pistoncino_freno_post", usato, Transform3D(fermo, Vector3(0, sporgenza, 0)), pezzi["pinza"])
 	_aggiungi("madrevite", "madrevite_freno_post", usato, Transform3D(fermo, Vector3(0, sporgenza - Parte.carica("pistoncino_freno_post").quota("spessore_fronte") - 0.02, 0)), pezzi["pinza"])
 	var m := Parte.carica("mozzo_post")
@@ -226,7 +283,12 @@ func _segui() -> void:
 		return
 	var t: Dictionary = posti().tubo
 	var sopra := Parte.carica("rondella_tubo_ant").quota("spessore") + Parte.carica("tubo_freno_post").quota("spessore_occhiello") / 2.0
-	_tubo.piega_libera(pezzi["pinza"].position * 1000.0 + _g(t.attacco) + Vector3.FORWARD * sopra, _g(t.verso).normalized(),
+	var occhiello := _g(t.attacco) + Vector3.FORWARD * sopra
+	var sulla_pinza: Vector3 = pezzi["pinza"].position * 1000.0 + occhiello
+	if tubo_scostato > 0.0:  # la pinza puo' andarsene: il tubo resta dov'e'. Il parcheggio non dipende dal consumo
+		sulla_pinza = _sede[pezzi["pinza"]].origin * 1000.0 + occhiello - Vector3(0, scorre * tubo_scostato, 0)
+		sulla_pinza += Avantreno._punto_lungo(posti().tubo_scostato, tubo_scostato)
+	_tubo.piega_libera(sulla_pinza, _g(t.verso).normalized(),
 			qui(t.capo[0], t.capo[1], t.capo[2]), _g(t.verso_capo).normalized(), Vector3.FORWARD)
 
 

@@ -4,9 +4,11 @@
  "gruppo": "freni_posteriori",
  "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
  "quantita_per_auto": 2,
- "nota": "Che la pinza dietro di questa versione sia per freno di stazionamento elettrico e' da catalogo (sei marche nell'elenco della 177.010). Forma e proporzioni da foto. Codice del solo motorino non trovato. Smontarlo e provarlo: passo 3b.",
+ "nota": "Che la pinza dietro di questa versione sia per freno di stazionamento elettrico e' da catalogo (sei marche nell'elenco della 177.010). Forma, orecchie delle viti e spina da foto. Codice: sull'etichetta del motorino SINISTRO, nella foto della pinza A 247 423 19 00, si legge A 247 423 02 98; un annuncio da' lo stesso codice al sinistro e A 247 423 04 98 al destro. La Classe A dell'annuncio non dice quale motore: da confermare sul pezzo.",
  "codici": {
-  "oem": [],
+  "oem": [
+   "A 247 423 04 98 (da confermare)"
+  ],
   "equivalenti": []
  },
  "materiale": {
@@ -40,6 +42,18 @@
    "unita": "mm",
    "stato": "da_foto",
    "nota": "Quanto sporge verso la ruota, accanto al cilindro."
+  },
+  "spessore_orecchie": {
+   "valore": 6.0,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Sotto la testa delle due viti."
+  },
+  "gioco_appoggio": {
+   "valore": 0.3,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Tra scatola e pinza: lo chiude la tenuta di gomma."
   }
  },
  "varianti": {
@@ -50,6 +64,10 @@
   "usato": {
    "etichetta": "Usato",
    "modello": "res://modelli/motorino_freno_post_usato.glb"
+  },
+  "bloccato": {
+   "etichetta": "Bloccato",
+   "modello": "res://modelli/motorino_freno_post_bloccato.glb"
   }
  },
  "ispezione": {
@@ -62,6 +80,10 @@
   "usato": {
    "esito": 0,
    "testo": "Sporco ma intero. Se il freno di stazionamento non va, prima si prova la spina."
+  },
+  "bloccato": {
+   "esito": 2,
+   "testo": "Ossido verde nella spina: è entrata l'acqua e il motore non gira più. Motorino nuovo."
   }
  },
  "mostra": [
@@ -80,6 +102,14 @@
  },
  "fonti": {
   "autodoc_pinze": "https://www.autodoc.de/autoteile/bremssattel-10907/mercedes-benz/a-klasse/a-class-w177/142476-a-180-d-177-010",
-  "foto_pinza_post": "https://globalparts.co.uk/calipers-brackets/A2474231900/mercedes-w177-rear-brake-caliper-left-n-s-carrier-unit-38l-electric-park-brake"
- }
+  "foto_pinza_post": "https://globalparts.co.uk/calipers-brackets/A2474231900/mercedes-w177-rear-brake-caliper-left-n-s-carrier-unit-38l-electric-park-brake",
+  "ebay_motorino": "https://www.ebay.de/itm/145201409188"
+ },
+ "codici_sinistro": {
+  "oem": [
+   "A 247 423 02 98 (da confermare)"
+  ],
+  "equivalenti": []
+ },
+ "lato": "destro (il sinistro e' speculare)"
 }

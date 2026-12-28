@@ -35,6 +35,17 @@
   41.0,
   93.0
  ],
+ "viti_motorino_nota": "x, y nel sistema della pinza. Da foto: una vite dalla parte del supporto, di fianco alla ruota grande, fuori dalla scatola. L'altra e' stimata, di fronte.",
+ "viti_motorino": [
+  [
+   16.3,
+   33.2
+  ],
+  [
+   -16.3,
+   -33.2
+  ]
+ ],
  "tubo_nota": "attacco: centro dell'appoggio dell'occhiello, nel sistema della pinza; la vite forata entra dall'esterno verso l'asse ruota. verso: dove punta il collo. capo e verso_capo: fine del tubo sull'asse, nel sistema del disco.",
  "tubo": {
   "attacco": [
@@ -174,6 +185,85 @@
     0,
     300
    ]
+  ],
+  "motorino": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    -50
+   ],
+   [
+    0,
+    60,
+    -60
+   ],
+   [
+    0,
+    130,
+    -60
+   ]
+  ],
+  "pinza_via": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    58,
+    0
+   ],
+   [
+    0,
+    260,
+    0
+   ]
+  ],
+  "tubo": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    19,
+    16
+   ],
+   [
+    0,
+    160,
+    -10
+   ]
   ]
- }
+ },
+ "tubo_scostato_nota": "Strada dell'occhiello staccato dalla pinza: prima in fuori, poi in alto, dove resta appoggiato col tappo e non gocciola. Il posto e' scelto da noi: non deve tirare il tubo ne' stare sulla strada della pinza.",
+ "tubo_scostato": [
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   16,
+   0
+  ],
+  [
+   60,
+   60,
+   -20
+  ],
+  [
+   120,
+   60,
+   -80
+  ]
+ ]
 }

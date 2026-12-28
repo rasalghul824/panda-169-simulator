@@ -147,6 +147,10 @@
   "usata": {
    "etichetta": "Usata",
    "modello": "res://modelli/pinza_freno_post_usata.glb"
+  },
+  "bloccata": {
+   "etichetta": "Bloccata",
+   "modello": "res://modelli/pinza_freno_post_bloccata.glb"
   }
  },
  "ispezione": {
@@ -159,6 +163,10 @@
   "usata": {
    "esito": 0,
    "testo": "Ruggine solo in superficie: normale. Contano la cuffia, le perdite e lo scorrimento."
+  },
+  "bloccata": {
+   "esito": 2,
+   "testo": "Cuffia strappata: acqua e sale sono entrati e il pistoncino è saldato dalla ruggine. Pinza nuova."
   }
  },
  "mostra": [

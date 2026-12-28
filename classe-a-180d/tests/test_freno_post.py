@@ -12,11 +12,11 @@ from tubo_post import TuboPost
 
 P = json.loads((M.GAME / "dati/freno_post.json").read_text(encoding="utf-8"))
 NUOVI = ["disco_freno_post", "pastiglia_freno_post", "pinza_freno_post", "pistoncino_freno_post", "madrevite_freno_post", "motorino_freno_post", "supporto_pinza_post",
-         "mozzo_post", "parapolvere_post", "attacco_post", "tubo_freno_post", "vite_pinza_post", "vite_supporto_post", "gancio_pinza_post"]
+         "mozzo_post", "parapolvere_post", "attacco_post", "tubo_freno_post", "vite_pinza_post", "vite_supporto_post", "gancio_pinza_post", "vite_motorino_post", "alberino_freno_post"]
 IDS = NUOVI + ["perno_guida_ant", "cuffia_perno_ant", "vite_mozzo_ant", "vite_disco_ant", "vite_tubo_ant", "rondella_tubo_ant", "raccordo_tubo_ant", "cerchio_ant", "pneumatico_ant", "bullone_ruota", "valvola_ruota"]
 S = {i: M.scheda(i) for i in IDS}
 Q = {i: {k: v["valore"] for k, v in S[i]["quote"].items()} for i in IDS}
-PICCOLI = {"motorino_freno_post": 5}  # i due contatti della spina
+PICCOLI = {"motorino_freno_post": 5, "pinza_freno_post": 5}  # i due contatti della spina; la ruggine sotto la cuffia
 
 
 def tutto(i, v):
@@ -98,7 +98,10 @@ def consumo(usato):
     return logoro - alta, fuori, fuori + 0.02 - (P["pistone"][1] + Q["pinza_freno_post"]["apertura_gola"])
 
 
-PINZA = ("pinza", "motorino", "pistoncino", "madrevite", "rondella 0", "rondella 1", "vite tubo")
+PINZA = ("pinza", "motorino", "vite motorino 0", "vite motorino 1", "pistoncino", "madrevite", "alberino", "rondella 0", "rondella 1", "vite tubo")
+
+
+TESTA = Q["pinza_freno_post"]["lunghezza_corpo"] + Q["motorino_freno_post"]["gioco_appoggio"] + Q["motorino_freno_post"]["spessore_orecchie"]  # quanto sta dietro la bocca il sotto-testa delle viti del motorino
 
 
 def montato(g, usato, ruota=True):
@@ -123,6 +126,9 @@ def montato(g, usato, ruota=True):
     metti("motorino", "motorino_freno_post", (0, rp, zp + scorre))
     metti("pistoncino", "pistoncino_freno_post", (0, rp, dentro - 0.02))
     metti("madrevite", "madrevite_freno_post", (0, rp, dentro - 0.04 - Q["pistoncino_freno_post"]["spessore_fronte"]))
+    metti("alberino", "alberino_freno_post", (0, rp, zp + scorre))
+    for k, (x, y) in enumerate(P["viti_motorino"]):
+        metti(f"vite motorino {k}", "vite_motorino_post", (x, rp + y, zp + scorre - TESTA), "x")
     a = np.radians(Q["mozzo_post"]["angolo_vite_disco"])
     metti("vite disco", "vite_disco_ant", (56 * np.cos(a), 56 * np.sin(a), Q["disco_freno_post"]["altezza_totale"] - P["incasso_vite_disco"]))
     for s in (-1, 1):
@@ -261,6 +267,73 @@ def test_tubo(pezzi, usato):
     print(f"usato={usato}: tensione massima {teso:.2f}, raggio piu' stretto {stretto:.0f} mm")
     assert not guai, guai
     assert teso < 0.96 and stretto > 3.3 * Q["tubo_freno_post"]["diametro_esterno"]
+
+
+def urti(gruppo, fermi, strada, passi=41):
+    """Che cosa toccano i pezzi di un gruppo mentre percorrono una strada."""
+    guai = set()
+    for d in lungo(strada, passi):
+        for nome, g in gruppo.items():
+            h = g.copy().apply_translation(d)
+            for n, x in fermi.items():
+                if vicini(h, x) and M.compenetrazione(h, x) > 1.0:
+                    guai.add(f"{nome} contro {n} a {d.round(1)}")
+    return sorted(guai)
+
+
+@pytest.mark.parametrize("usato", [False, True])
+def test_motorino_esce(pezzi, usato):
+    """Con la pinza e il tubo al loro posto: le due viti escono, il motorino si sfila dal codolo e se ne va."""
+    m = montato(pezzi[usato], usato, ruota=False)
+    viti = {n: m.pop(n) for n in list(m) if n.startswith("vite motorino")}
+    guai = urti(viti, {n: x for n, x in m.items()}, [[0, 0, 0], [0, 0, -40]], 11)
+    guai += urti({"motorino": m.pop("motorino")}, m, P["percorsi"]["motorino"])
+    assert not guai, guai[:20]
+
+
+@pytest.mark.parametrize("usato", [False, True])
+def test_pinza_e_tubo_escono(pezzi, usato):
+    """L'occhiello si scosta, la pinza se ne va senza toccarlo, poi esce il tubo. Le pastiglie restano nel supporto."""
+    m = montato(pezzi[usato], usato, ruota=False)
+    disteso, scorre = pezzi[usato]["tubo_freno_post"], consumo(usato)[2]
+    m.pop("tubo")
+    for n in ("vite tubo", "rondella 0", "rondella 1"):
+        m.pop(n)
+    fermi = {n: x for n, x in m.items() if n != "raccordo"}
+    teso, stretto, guai = 0.0, 1e9, []
+    for k, d in zip(np.linspace(0, 1, 31), lungo(P["tubo_scostato"], 31)):
+        t = TuboPost(Q["tubo_freno_post"], P, occhiello(d, scorre * (1 - k)))
+        teso, stretto = max(teso, t.tensione), min(stretto, t.raggio_minimo())
+        g = t.piega(disteso)
+        guai += [(n, round(k, 2)) for n, x in fermi.items() if vicini(g, x) and M.compenetrazione(g, x) > 1.0]
+    print(f"usato={usato}: tubo scostato, tensione {teso:.2f}, raggio {stretto:.0f} mm")
+    assert not guai, guai[:20]
+    assert teso < 0.96 and stretto > 3.3 * Q["tubo_freno_post"]["diametro_esterno"]
+    for n in [n for n in m if n.startswith("vite pinza")]:
+        m.pop(n)
+    gruppo = {n: m.pop(n) for n in PINZA if n in m}
+    guai = urti(gruppo, {**m, "tubo": g}, P["percorsi"]["pinza_via"])
+    m.pop("raccordo")
+    guai += urti({"tubo": g}, m, P["percorsi"]["tubo"])  # senza pinza
+    guai += urti({"tubo": g}, {**m, **gruppo}, P["percorsi"]["tubo"])  # con la pinza: il lavoro del solo tubo
+    assert not guai, guai[:20]
+
+
+def test_alberino():
+    """La vite resta in presa anche con le pastiglie finite, non tocca il fondo del pistoncino, e il motorino prende il codolo."""
+    a, prof = Q["alberino_freno_post"], Q["pinza_freno_post"]["profondita_cilindro"]
+    n, fronte = Q["madrevite_freno_post"]["lunghezza"], Q["pistoncino_freno_post"]["spessore_fronte"]
+    for u in (False, True):
+        dentro, _, scorre = consumo(u)
+        sporge = dentro - (P["pistone"][1] + scorre)
+        presa = -a["punta"] - (sporge - fronte - n)
+        print(f"usato={u}: la vite e' in presa per {presa:.1f} mm")
+        assert presa > 3 * a["passo_vite"]
+    assert a["punta"] > fronte + 1, "col pistoncino tutto indietro la punta non lo tocca"
+    assert a["spessore_collare"] < 1.5 and n + 1.5 < prof, "tutta indietro, la madrevite non tocca il collare"  # 1,5 = DORSO in retrotreno.gd
+    s = tutto("alberino_freno_post", "nuovo")
+    assert s.bounds[0][2] == pytest.approx(-Q["pinza_freno_post"]["lunghezza_corpo"] - a["lunghezza_codolo"], abs=0.05)
+    assert s.bounds[1][2] == pytest.approx(-a["punta"], abs=0.05)
 
 
 def test_modo_officina():

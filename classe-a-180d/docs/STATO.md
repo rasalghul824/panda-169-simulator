@@ -1,6 +1,6 @@
 # Stato
 
-Aggiornato: 28 dicembre 2026. **Fatti i passi 0, 1a, 1b, 1c, 2a, 2b, 2c e 3a. Prossimo: passo 3b, freno di stazionamento, mozzo e sensore giri dietro** (`PIANO.md`).
+Aggiornato: 28 dicembre 2026. **Fatti i passi 0, 1a, 1b, 1c, 2a, 2b, 2c, 3a e 3b. Prossimo: passo 3c, mozzo dietro, sensore giri e parapolvere dietro** (`PIANO.md`).
 
 ## Che cosa c'e'
 
@@ -8,18 +8,23 @@ Aggiornato: 28 dicembre 2026. **Fatti i passi 0, 1a, 1b, 1c, 2a, 2b, 2c e 3a. Pr
 - **Ruota anteriore**: cerchio in lega da 16, gomma 205/60 R16, cinque bulloni, valvola col sensore (`parti/ruota_ant.md`). Si allenta a terra, si alza, si toglie; al ritorno 80 e poi 130 Nm, in diagonale.
 - **Freno anteriore completo**, 23 pezzi, da nuovo e da usato: con la ruota si smonta e si rimonta in 40 passi, a destra e a sinistra (`parti/freno_ant.md`). Il montante e' rifatto dalla foto di quello vero.
 - **Ruota e freno posteriore** (`parti/freno_post.md`): disco pieno, pastiglie, pinza col motorino del freno di stazionamento, supporto, tubo, parapolvere, mozzo. Vista nuova da 26 passi, due lati. Nel modo officina si vede dentro la pinza. Il pezzo che li regge e' un segnaposto.
+- **Freno di stazionamento, pinza e tubo dietro** (`parti/freno_post.md`): il motorino si cambia da dietro con due viti (12 passi) e l'alberino si gira a mano; la pinza e il tubo si cambiano aprendo l'impianto (20 passi). Spie e automatismi dal manuale d'uso ufficiale.
 - **Gamba molleggiata**: ammortizzatore, molla, supporto, cuscinetto, tampone, cuffia (`parti/sospensione_ant.md`). Si toglie dall'auto in 28 passi e si apre al banco in 14. Abbassando l'auto la molla si carica davvero.
 - **Braccio e barra** (`parti/braccio_ant.md`): braccio con sfera e silent block, bielletta, barra stabilizzatrice, telaietto. Vista nuova da 18 passi, viti del braccio strette a terra. Scendendo e salendo, braccio, barra e bielletta seguono l'auto. La colonnina finta non c'e' piu'.
 - **Semiasse e mozzo** (`parti/mozzo_semiasse_ant.md`): semiasse coi due giunti che si piegano, quello interno che scorre, le cuffie che li seguono; destra e sinistra di lunghezza diversa. Due viste nuove: Semiasse (18 passi) e Mozzo (38 passi). Per togliere la gamba ora si sfila anche la semiasse.
 - **Tubo del freno** che si piega e segue la pinza fino al gancio, **sensore giri**, **parapolvere**, **spia delle pastiglie** (solo a destra), **cuscinetto spaccato** con le sfere (pezzo Mozzo, variante Spaccato).
-- Ventitre guasti: pastiglie dietro finite, freno dietro che resta tirato, disco dietro consumato, cuscinetto rumoroso, cuffia della semiasse strappata, giunto che scatta, sfera col gioco, silent block crepato, bielletta che batte, ammortizzatore che perde, molla spezzata, cuscinetto del duomo, supporto ceduto, disco, pastiglie, perno della pinza, tubo gonfio, sensore giri, filo della spia, parapolvere piegato, gomma consumata ai bordi, cerchio piegato, valvola che perde. Trentaquattro prove per trovarli.
-- Quindici lezioni pratiche (pastiglie dietro, dischi dietro, semiasse, mozzo, braccio, bielletta, togliere la gamba, aprirla al banco, ruota, pastiglie, dischi, perni, tubo, sensore giri, parapolvere) e una di teoria (il fusibile).
+- Venticinque guasti: motorino del freno di stazionamento bloccato, pinza dietro bloccata, pastiglie dietro finite, freno dietro che resta tirato, disco dietro consumato, cuscinetto rumoroso, cuffia della semiasse strappata, giunto che scatta, sfera col gioco, silent block crepato, bielletta che batte, ammortizzatore che perde, molla spezzata, cuscinetto del duomo, supporto ceduto, disco, pastiglie, perno della pinza, tubo gonfio, sensore giri, filo della spia, parapolvere piegato, gomma consumata ai bordi, cerchio piegato, valvola che perde. Trentotto prove per trovarli.
+- Diciotto lezioni pratiche (motorino, pinza e tubo dietro, pastiglie dietro, dischi dietro, semiasse, mozzo, braccio, bielletta, togliere la gamba, aprirla al banco, ruota, pastiglie, dischi, perni, tubo, sensore giri, parapolvere) e due di teoria (il fusibile, il freno di stazionamento elettrico).
 - Attrezzi nuovi: l'arretratore per pistoncini, la chiave combinata da 21.
 - Un banco elettrico da esercizio. **Non e' lo schema dell'auto.**
 - Identita' dell'auto e fonti: `AUTO.md`, `FONTI.md`.
 
 ![Freno dietro](img/freno_post_nuovo.jpg)
 ![Modo officina](img/freno_post_officina.jpg)
+![Viti del motorino](img/motorino_viti.jpg)
+![Alberino girato a mano](img/motorino_alberino.jpg)
+![Pinza che se ne va](img/pinza_post_staccata.jpg)
+![Teoria del freno di stazionamento](img/teoria_stazionamento.jpg)
 ![Semiasse](img/semiasse_nuova.jpg)
 ![Mozzo tolto](img/mozzo_tolto.jpg)
 ![Braccio e barra](img/braccio_nuovo.jpg)
@@ -59,7 +64,8 @@ Banco dei cavi (18), scanner vero (19 e 22), stazione del clima (21), suoni (22)
 - Semiasse: codice destro, 505 mm, denti e filetto da catalogo; **sinistra (543 mm) e suo codice da confermare**. Dove finisce il giunto interno e' stimato: cambio e albero intermedio non ci sono. Forma da foto, dentro dei giunti semplificato. **Coppie della vite della semiasse e delle viti del mozzo non trovate.** Che si sfili per togliere la gamba viene dai conti del modello.
 - Braccio e barra: lunghezze, filetti e pesi da catalogo; altezze, posti e viti stimati. Telaietto da foto, codice da confermare col telaio. Longherone inventato. **Coppie di sfera, bielletta, braccio e barra non trovate.** Che la sfera vada staccata per togliere la gamba viene dai conti del modello.
 - Freno: forme di pinza, supporto, perni e pastiglie stimate; misure delle viti e **tutte le coppie da confermare** (forum). Del disco il minimo non concorda: 25,4 o 25 mm.
-- Freno dietro: misure principali e codici da catalogo, forma da foto, posti stimati. **Nessuna coppia trovata.** La pinza pesa meno del catalogo (1,72 contro 2,43 kg). Codice del parapolvere e asse U54 da confermare. Dentro la pinza: disegno nostro. Modo officina solo da guardare: lo strumento arriva al 22. `attacco_post` inventato. Mozzo, parapolvere, tubo e motorino dietro non si smontano ancora (3b).
+- Freno dietro: misure principali e codici da catalogo, forma da foto, posti stimati. **Nessuna coppia trovata.** La pinza pesa meno del catalogo (1,74 contro 2,43 kg). Codice del parapolvere e asse U54 da confermare. Dentro la pinza: disegno nostro. Modo officina solo da guardare: lo strumento arriva al 22. `attacco_post` inventato. Mozzo e parapolvere dietro non si smontano ancora (3c).
+- Freno di stazionamento: codici del motorino (A 247 423 02 98 sinistro, 04 98 destro), impronta delle due viti, codolo e verso dell'alberino **da confermare**. Dentro la pinza: disegno nostro. Coppia delle viti del motorino non trovata. Taratura e modo officina arrivano al 22, spurgo al 6. Dell'edizione 2025 del manuale d'uso non si sa.
 - Tubo: 575 mm da catalogo (altri 595-615); strada e attacchi stimati, provato con sterzo e molleggio. Sensore: ingombro da catalogo, posto stimato. Parapolvere: forma da foto, misure stimate. Spia: che ci sia e' da catalogo, **ruota e pastiglia da confermare**. Sfere del cuscinetto stimate.
 - **Coppie non trovate** per vite forata, raccordo del tubo, viti di sensore e parapolvere: il gioco usa un ordine di grandezza e lo dice.
 - Mancano i cavi di sensore e spia (18) e lo spurgo fatto con gli attrezzi (6).
@@ -103,7 +109,9 @@ Banco dei cavi (18), scanner vero (19 e 22), stazione del clima (21), suoni (22)
 | Codice U54 o U55, o una foto da sotto dietro | occhi, telefono |
 | Diametro del disco davanti e dietro | metro |
 | Pinza dietro: dietro l'asse? orizzontale o inclinata, e di quanto | telefono, livella del telefono, a ruota smontata |
-| Motorino: da che parte sta la spina, quante viti lo tengono e che testa | occhi, telefono |
+| Motorino: da che parte sta la spina, e codice sull'etichetta (02 98 a sinistra, 04 98 a destra?) | pila, specchietto, telefono |
+| Viti del motorino: quante, esagono incassato da 5 o Torx | inserti da 5, T25, T30 in prova, senza forzare |
+| Tirando e aprendo il freno: ronzano tutti e due i lati, e per quanti secondi | orecchie, orologio, un aiutante |
 | Viti di pinza e supporto dietro: testa, filetto (M8? M12?), interasse delle due del supporto (110?) | calibro, metro |
 | Numero fuso sulla pinza dietro (38?) e codice | pila, telefono |
 | Parapolvere dietro: codice, e quattro fori chiusi o aperti | pila, telefono |
@@ -125,4 +133,4 @@ A ruota smontata: cavalletti, mai solo il cric.
 
 ## Prove
 
-276 in `tests/` (solidi chiusi, misure, pesi, contatti da nuovo e da usato, a ruota alzata e a terra, spinta della molla, banco, strade di uscita, tubo e ruota con sterzo e molleggio, freno dietro, braccio, barra e semiasse che seguono l'auto), 240 in `esegui_test`, 42 in `prova_lavoro`, 154 in `prova_gioco`, 8 in `prova_tocco`: tutte passate il 28 dicembre.
+287 in `tests/` (solidi chiusi, misure, pesi, contatti da nuovo e da usato, a ruota alzata e a terra, spinta della molla, banco, strade di uscita, tubo e ruota con sterzo e molleggio, freno dietro col motorino e il tubo che escono, braccio, barra e semiasse che seguono l'auto), 260 in `esegui_test`, 46 in `prova_lavoro`, 173 in `prova_gioco`, 8 in `prova_tocco`: tutte passate il 28 dicembre.

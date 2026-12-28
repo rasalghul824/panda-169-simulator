@@ -121,6 +121,8 @@ func _strumenti() -> void:
 
 
 func _disegni() -> void:
+	var chiuso := DisegnoTeoria.stringe(5.0, 1.5)
+	verifica(DisegnoTeoria.stringe(2.0, 1.5) == {"corsa": 3.0, "spinge": 0.0} and chiuso.corsa == DisegnoTeoria.A_VUOTO and chiuso.spinge == 1.0, "freno di stazionamento: prima la strada a vuoto, poi la spinta")
 	verifica(DisegnoTeoria.frena(true, 0.3).metri < DisegnoTeoria.frena(false, 0.3).metri, "sul bagnato con l'ABS ci si ferma prima")
 	for l: Dictionary in ScuolaTeoria.dati().lezioni:
 		verifica(DisegnoTeoria.new().has_method("_" + l.disegno), "teoria %s: il disegno c'e'" % l.id)
@@ -172,6 +174,21 @@ func _freno_dietro() -> void:
 				teso = maxf(teso, f._tubo.tensione)
 				stretto = minf(stretto, f._tubo.raggio_minimo())
 				lungo.append(f._tubo.lunghezza())
+			f.pinza_tolta = 0.0
+			var via := Vector3.ZERO
+			for k in 21:
+				f.tubo_scostato = k / 20.0
+				teso = maxf(teso, f._tubo.tensione)
+				stretto = minf(stretto, f._tubo.raggio_minimo())
+				via = f._tubo.punti[0]
+			f.pinza_staccata = 0.9
+			verifica(f._tubo.punti[0].is_equal_approx(via) and via.x > 100.0, "%s: la pinza se ne va, il tubo resta fermo in alto" % nome)
+			f.pinza_staccata = 0.0
+			f.alberino_girato = 1.0
+			var a_mano: Vector3 = f.pezzi["madrevite"].position
+			f.alberino_girato = 0.0
+			f.modo_officina = 1.0
+			verifica(a_mano.is_equal_approx(f.pezzi["madrevite"].position), "%s: a mano o col motorino la madrevite arretra uguale" % nome)
 			verifica(teso < 0.96 and stretto > 34.0 and lungo.min() > 308.0 and lungo.max() < 316.0, "tubo dietro, %s: teso al massimo %.2f, raggio %.0f mm, lungo %.0f" % [nome, teso, stretto, lungo.max()])
 			f.free()
 

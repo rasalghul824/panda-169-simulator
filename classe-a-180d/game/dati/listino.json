@@ -63,7 +63,8 @@
   "semiasse": 130,
   "motorino": 90,
   "madrevite": 20,
-  "attacco": 300
+  "attacco": 300,
+  "alberino": 20
  },
  "stime_gruppo": {},
  "altro": 60,
