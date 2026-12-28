@@ -25,11 +25,17 @@ def _curva(p, dp, q, dq, lungo):
 
 
 class Tubo:
-    def __init__(self, q, posti, attacco):
-        """attacco = centro dell'occhiello, in mm."""
+    def __init__(self, q, posti, attacco, capo=None, verso_capo=None, sganciato=0.0):
+        """attacco = centro dell'occhiello, in mm. capo e verso_capo: dove e' finito l'attacco della scocca, se si e' mossa.
+        sganciato: 1 = il gommino e' fuori dalla sua staffa e il tubo fa una curva sola."""
         t = posti["tubo"]
-        a, da, g, dg, b, db = np.array(attacco, float), _u(t["verso"]), np.array(t["gommino"]), _u(t["verso_gommino"]), np.array(t["capo"]), _u(t["verso_capo"])
+        a, da, g, dg, b, db = np.array(attacco, float), _u(t["verso"]), np.array(t["gommino"]), _u(t["verso_gommino"]), np.array(t["capo"] if capo is None else capo, float), _u(t["verso_capo"] if verso_capo is None else verso_capo)
         s0, sg, s1, n = q["fine_occhiello"], q["posizione_gommino"], q["fine_guaina"], q["lunghezza_totale"]
+        if sganciato:
+            p, q_ = a + da * s0, b - db * (n - s1)
+            c = _curva(p, da, q_, db, s1 - s0)
+            g = g + (c(sg - s0) - g) * sganciato
+            dg = _u(dg + (_u(c(sg - s0 + 2) - c(sg - s0 - 2)) - dg) * sganciato)
         l1, l2 = sg - MEZZO_GOMMINO - s0, s1 - sg - MEZZO_GOMMINO
         p1, q1, p2, q2 = a + da * s0, g - dg * MEZZO_GOMMINO, g + dg * MEZZO_GOMMINO, b - db * (n - s1)
         self.tensione = max(np.linalg.norm(q1 - p1) / l1, np.linalg.norm(q2 - p2) / l2)

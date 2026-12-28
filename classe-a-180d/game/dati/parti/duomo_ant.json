@@ -1,0 +1,72 @@
+{
+ "id": "duomo_ant",
+ "nome": "Duomo (tratto di scocca)",
+ "gruppo": "scocca",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 2,
+ "nota": "Inventato nella forma: un tratto del duomo e una lama che porta l'attacco del tubo freno. La scocca vera arriva al passo 15.",
+ "codici": {
+  "oem": [],
+  "equivalenti": []
+ },
+ "materiale": {
+  "nome": "lamiera d'acciaio",
+  "densita_kg_m3": 7850
+ },
+ "quote": {
+  "spessore": {
+   "valore": 3.0,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Lamiera del duomo e rinforzo insieme."
+  },
+  "diametro_foro": {
+   "valore": 116.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_tratto": {
+   "valore": 214.0,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Solo il pezzo di scocca attorno agli attacchi."
+  }
+ },
+ "varianti": {
+  "nuovo": {
+   "etichetta": "Nuovo",
+   "modello": "res://modelli/duomo_ant_nuovo.glb"
+  },
+  "usato": {
+   "etichetta": "Usato",
+   "modello": "res://modelli/duomo_ant_usato.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Guarda attorno ai tre fori.",
+  "nuovo": {
+   "esito": 0,
+   "testo": "Lamiera sana. Qui sopra si vede dal vano motore."
+  },
+  "usato": {
+   "esito": 0,
+   "testo": "Sporco, senza ruggine passante attorno ai fori."
+  }
+ },
+ "mostra": [
+  [
+   "Lamiera",
+   "spessore"
+  ],
+  [
+   "Foro",
+   "diametro_foro"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {}
+}

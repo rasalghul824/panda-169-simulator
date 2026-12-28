@@ -2,7 +2,8 @@
  "nota": "Lezioni di Impara: come si fa ogni passo, e quali passi fanno un lavoro. Regole in docs/IMPARA.md.",
  "gruppi": [
   "Ruote",
-  "Freni"
+  "Freni",
+  "Sospensioni"
  ],
  "corsi": [
   {
@@ -327,6 +328,107 @@
     "parapolvere_ant"
    ],
    "nota": ""
+  },
+  {
+   "id": "togliere_gamba_ant",
+   "titolo": "Togliere la gamba dell'ammortizzatore",
+   "gruppo": "Sospensioni",
+   "livello": 2,
+   "tempo": "2 ore per lato",
+   "vista": "sospensione_anteriore",
+   "passi": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "tubo_sganciato",
+    "vite_morsetto_tolta",
+    "montante_abbassato",
+    "viti_duomo_tolte",
+    "gamba_tolta"
+   ],
+   "quando": [
+    "Ammortizzatore che perde",
+    "Molla spezzata",
+    "Supporto o cuscinetto del duomo rumorosi"
+   ],
+   "serve": [
+    "Bussole da 17 per la ruota, chiavi per il morsetto e il duomo",
+    "Cric, cavalletti, un secondo cric sotto il montante",
+    "Un aiutante che regge la gamba",
+    "Vite del morsetto nuova"
+   ],
+   "sicurezza": [
+    "Cavalletti sotto la scocca e ruote dietro ferme: il cric alza, non regge.",
+    "Non toccare il dado al centro del duomo con la gamba sull'auto: trattiene la molla.",
+    "Le coppie della sospensione qui non sono quelle della casa: cercale sul manuale ufficiale prima di toccare un'auto vera."
+   ],
+   "extra": [
+    [
+     "gamba_tolta=1",
+     "guarda_gamba"
+    ],
+    [
+     "fine",
+     "dopo_la_gamba"
+    ]
+   ],
+   "pezzi": [
+    "duomo_ant",
+    "staffa_tubo_ant"
+   ],
+   "nota": "Nel modello mancano ancora braccio, sfera, bielletta, semiasse e il cavo del sensore: sull'auto vera alcuni vanno staccati. Il montante è retto da una colonnina finta."
+  },
+  {
+   "id": "aprire_gamba_ant",
+   "titolo": "Aprire la gamba al banco",
+   "gruppo": "Sospensioni",
+   "livello": 3,
+   "tempo": "1 ora per lato",
+   "vista": "gamba_ant",
+   "passi": [
+    "compressa",
+    "dado_tolto",
+    "testa_tolta",
+    "rilasciata",
+    "molla_tolta",
+    "tampone_tolto",
+    "ammortizzatore_tolto"
+   ],
+   "quando": [
+    "Si cambia l'ammortizzatore, la molla, il supporto, il cuscinetto o il tampone"
+   ],
+   "serve": [
+    "Compressore per molle, meglio quello da banco",
+    "Chiave per il dado e brugola per tenere fermo lo stelo",
+    "Dado dello stelo nuovo",
+    "Tampone e cuffia nuovi"
+   ],
+   "sicurezza": [
+    "La molla compressa spinge più di 300 chili: se scappa uccide. Compressore sano, ganasce intere, mai la faccia o le mani sulla linea dello stelo.",
+    "Mai l'avvitatore sul compressore a vite né sul dado dello stelo.",
+    "Occhiali e guanti.",
+    "Le coppie della sospensione qui non sono quelle della casa: cercale sul manuale ufficiale prima di toccare un'auto vera."
+   ],
+   "extra": [
+    [
+     "ammortizzatore_tolto=1",
+     "prova_ammortizzatore"
+    ],
+    [
+     "fine",
+     "controlla_gamba"
+    ]
+   ],
+   "pezzi": [
+    "ammortizzatore_ant",
+    "molla_ant",
+    "supporto_ammortizzatore_ant",
+    "cuscinetto_ammortizzatore_ant",
+    "tampone_ant",
+    "cuffia_ammortizzatore_ant",
+    "dado_stelo_ant"
+   ],
+   "nota": "Il compressore qui non è disegnato: vedi solo la molla che si accorcia. La gamba arriva già tolta dall'auto."
   }
  ],
  "extra": {
@@ -426,6 +528,43 @@
     "Si smonta tutto solo se è crepato o bucato"
    ],
    "perche": "Due ore di lavoro contro due minuti: guarda sempre prima."
+  },
+  "guarda_gamba": {
+   "titolo": "Guarda la gamba intera",
+   "fai": [
+    "Olio sul corpo: ammortizzatore finito",
+    "Punte della molla: è lì che si spezza",
+    "Gira il supporto con la mano: deve girare liscio"
+   ],
+   "perche": "Adesso decidi che cosa cambiare: rifare il lavoro costa altre due ore."
+  },
+  "dopo_la_gamba": {
+   "titolo": "Prima di partire",
+   "fai": [
+    "Sterza tutto a destra e a sinistra: il tubo non tira e non tocca",
+    "Pedale del freno alto e duro",
+    "Fai controllare l'assetto delle ruote"
+   ],
+   "perche": "Il montante è stato aperto e mosso: l'inclinazione della ruota può essere cambiata.",
+   "attento": "Telecamera e radar possono volere la calibrazione dopo l'assetto: da confermare sul manuale ufficiale."
+  },
+  "prova_ammortizzatore": {
+   "titolo": "Confronta vecchio e nuovo",
+   "fai": [
+    "In piedi, spingi lo stelo a fondo e lascialo",
+    "Confronta diametro del corpo e altezza del piattello",
+    "Controlla lato e codice: destro e sinistro sono diversi"
+   ],
+   "perche": "Su quest'auto ci sono assetti diversi: un ammortizzatore di un altro assetto entra lo stesso, ma lavora male."
+  },
+  "controlla_gamba": {
+   "titolo": "Prima di togliere il compressore",
+   "fai": [
+    "Punta bassa della molla contro il fermo",
+    "Spira alta dentro la sua sede",
+    "Dado dello stelo alla coppia"
+   ],
+   "perche": "Se la molla è fuori posto, sotto il peso dell'auto scatta e si sposta."
   }
  },
  "passi": {
@@ -747,6 +886,257 @@
     ],
     "perche": "Se parte storto rovini il filetto del tubo nuovo.",
     "attento": "Adesso c'è aria dentro: va spurgato."
+   }
+  },
+  "sospensione_anteriore": {
+   "alzata=1": {
+    "fai": [
+     "Freno di stazionamento e cunei alle ruote che restano a terra",
+     "Leva lunga: mezzo giro per bullone",
+     "Alza, metti il cavalletto, prova a scuotere l'auto"
+    ],
+    "perche": "A terra la gomma tiene ferma la ruota. In aria girerebbe con la chiave.",
+    "attento": "Il cric alza, il cavalletto regge."
+   },
+   "bulloni_ruota_tolti=1": {
+    "fai": [
+     "Togli i bulloni, per ultimo uno di quelli in alto",
+     "Tieni la ruota con una mano",
+     "Mettili su un panno pulito"
+    ],
+    "perche": "Con l'ultimo in alto la ruota resta appesa e non cade sui piedi."
+   },
+   "ruota_tolta=1": {
+    "fai": [
+     "Tira dritto, a due mani",
+     "Non toccare il disco con la ruota",
+     "Appoggiala sdraiata, faccia bella in alto"
+    ],
+    "perche": "Il cerchio in lega si riga e il disco non vuole colpi."
+   },
+   "ruota_tolta=0": {
+    "fai": [
+     "Spazzola la faccia del disco e quella del cerchio",
+     "Valvola in linea coi segni che avevi fatto",
+     "Un perno di centraggio in un foro alto aiuta a infilarla"
+    ],
+    "perche": "Un granello tra cerchio e disco fa allentare i bulloni."
+   },
+   "bulloni_ruota_tolti=0": {
+    "fai": [
+     "Tutti e cinque con le dita, filetti asciutti",
+     "Accostali in diagonale con la chiave",
+     "Non dare ancora la coppia"
+    ],
+    "perche": "La sfera centra la ruota: se ne stringi uno solo resta storta.",
+    "attento": "Niente olio, niente grasso, niente avvitatore per stringere."
+   },
+   "alzata=0": {
+    "fai": [
+     "Abbassa finché la gomma tocca e non gira",
+     "Dinamometrica a 80, in diagonale",
+     "Poi a 130, stesso ordine"
+    ],
+    "perche": "In due giri e in diagonale il cerchio appoggia piano su tutta la faccia.",
+    "attento": "Se la coppia non è sicura, l'auto non si muove."
+   },
+   "tubo_sganciato=1": {
+    "fai": [
+     "Pulisci attorno al gommino",
+     "Spingilo di lato fuori dalla staffa, con le dita",
+     "Lascialo libero, senza piegarlo stretto"
+    ],
+    "perche": "Il montante sta per scendere: il tubo agganciato si strapperebbe."
+   },
+   "vite_morsetto_tolta=1": {
+    "fai": [
+     "Segna con la vernice dov'è l'ammortizzatore nel morsetto",
+     "Spazzola il filetto che sporge, poi sbloccante",
+     "Cric leggero sotto il montante, poi togli la vite"
+    ],
+    "perche": "È la vite che tiene insieme montante e gamba: senza appoggio il montante cade.",
+    "attento": "Il morsetto è di alluminio: niente colpi."
+   },
+   "montante_abbassato=1": {
+    "fai": [
+     "Allarga appena il taglio con la leva",
+     "Abbassa il cric piano, guidando il montante con le mani",
+     "Guarda tubo e cavi mentre scende"
+    ],
+    "perche": "L'ammortizzatore esce dritto dal suo foro solo se il montante scende lungo lo stelo.",
+    "attento": "Se è incollato, sbloccante e pazienza: allargare troppo crepa il montante."
+   },
+   "viti_duomo_tolte=1": {
+    "fai": [
+     "Cofano aperto, segna come sta il supporto",
+     "Un aiutante regge la gamba da sotto",
+     "Togli le tre viti attorno, per ultima quella più comoda"
+    ],
+    "perche": "Tolta l'ultima vite, otto chili restano in mano a chi sta sotto.",
+    "attento": "Mai il dado al centro: trattiene la molla."
+   },
+   "gamba_tolta=1": {
+    "fai": [
+     "Abbassala finché il supporto è fuori dal duomo",
+     "Portala verso di te passando sopra il disco",
+     "Appoggiala sul banco"
+    ],
+    "perche": "Molla e ammortizzatore si cambiano a coppie: dopo tocca all'altro lato."
+   },
+   "gamba_tolta=0": {
+    "fai": [
+     "Controlla il lato: destra e sinistra sono diverse",
+     "Infilala dall'esterno e portala su nel duomo",
+     "Allinea le tre orecchie ai fori"
+    ],
+    "perche": "Montata girata, il supporto non combacia e la vite rovina il filetto."
+   },
+   "viti_duomo_tolte=0": {
+    "fai": [
+     "Tutte e tre a mano",
+     "Accostale",
+     "Poi dinamometrica"
+    ],
+    "perche": "Filetti corti nell'alluminio: si strappano facilmente."
+   },
+   "montante_abbassato=0": {
+    "fai": [
+     "Pulisci il foro del morsetto e il corpo dell'ammortizzatore",
+     "Alza il montante col cric, piano",
+     "Fermati quando il gradino appoggia"
+    ],
+    "perche": "Se non arriva in fondo, la ruota resta storta e la vite non stringe dove deve."
+   },
+   "vite_morsetto_tolta=0": {
+    "fai": [
+     "Vite nuova, imboccata a mano",
+     "Dinamometrica",
+     "Segno di vernice: stretta"
+    ],
+    "perche": "È sicurezza: se si allenta, il montante scivola giù.",
+    "attento": "Coppia della casa non trovata: cercala prima di farlo davvero."
+   },
+   "tubo_sganciato=0": {
+    "fai": [
+     "Gommino a fondo nella staffa",
+     "Guarda che il tubo non sia girato su se stesso",
+     "Sterza tutto da una parte e dall'altra"
+    ],
+    "perche": "Un tubo storto tocca la ruota solo a sterzo girato: da dritto sembra a posto."
+   }
+  },
+  "gamba_ant": {
+   "compressa=1": {
+    "fai": [
+     "Gamba ferma nella morsa o nel compressore da banco",
+     "Ganasce su spire opposte, più spire possibile",
+     "Stringi un poco per parte, finché la molla si stacca dal piattello"
+    ],
+    "perche": "Solo il compressore può tenere questa molla: il dado sullo stelo adesso è l'unico altro fermo.",
+    "attento": "Se una ganascia scivola, fermati e ricomincia."
+   },
+   "dado_tolto=1": {
+    "fai": [
+     "Prova la molla con la mano: deve muoversi",
+     "Brugola nello stelo, chiave sul dado",
+     "Svita e butta il dado"
+    ],
+    "perche": "Se la molla preme ancora, tolto il dado il supporto parte come un proiettile.",
+    "attento": "Molla ancora ferma sul piattello? Non svitare."
+   },
+   "testa_tolta=1": {
+    "fai": [
+     "Sfila il supporto dallo stelo",
+     "Togli il cuscinetto e giralo tra le dita",
+     "Cerca crepe nella gomma"
+    ],
+    "perche": "Costano poco e sono qui: se hanno anche solo un dubbio si cambiano."
+   },
+   "rilasciata=1": {
+    "fai": [
+     "Allenta un poco per parte",
+     "Continua finché la molla è alla sua lunghezza"
+    ],
+    "perche": "Una molla compressa sul banco è una trappola: basta un colpo."
+   },
+   "molla_tolta=1": {
+    "fai": [
+     "Sfila la molla verso l'alto",
+     "Guarda le due punte e la vernice",
+     "Leggi colori e codice"
+    ],
+    "perche": "Le molle cambiano con motore e allestimento: il codice dice quale serve."
+   },
+   "tampone_tolto=1": {
+    "fai": [
+     "Sfila il tampone, poi la cuffia",
+     "Guarda lo stelo sotto: cromo liscio, senza ruggine"
+    ],
+    "perche": "La cuffia rotta fa entrare la sabbia, e la sabbia riga lo stelo."
+   },
+   "ammortizzatore_tolto=1": {
+    "fai": [
+     "Toglilo dalla morsa",
+     "Spingi e tira lo stelo: resistenza uguale in tutta la corsa"
+    ],
+    "perche": "Un punto vuoto vuol dire olio perso o valvola rotta.",
+    "attento": "Contiene gas in pressione: non si buca, non si taglia, non si scalda."
+   },
+   "ammortizzatore_tolto=0": {
+    "fai": [
+     "Tienilo in piedi",
+     "Tre corse piene dello stelo, piano",
+     "Stringilo in morsa solo sul fondo, mai sullo stelo"
+    ],
+    "perche": "Dopo il trasporto coricato può avere aria nella camera sbagliata."
+   },
+   "tampone_tolto=0": {
+    "fai": [
+     "Cuffia dal lato stretto in alto",
+     "Tampone sullo stelo, tutto tirato fuori"
+    ],
+    "perche": "Senza tampone un solo dosso preso forte rovina l'ammortizzatore."
+   },
+   "molla_tolta=0": {
+    "fai": [
+     "Spira stretta in alto",
+     "Punta bassa contro il fermo del piattello"
+    ],
+    "perche": "Fuori dal fermo la molla gira, fa rumore e consuma la vernice."
+   },
+   "rilasciata=0": {
+    "fai": [
+     "Ganasce su spire opposte",
+     "Stringi un poco per parte",
+     "Fermati quando lo stelo sporge abbastanza"
+    ],
+    "perche": "Comprimere più del necessario aggiunge solo pericolo.",
+    "attento": "Mai la faccia sopra lo stelo."
+   },
+   "testa_tolta=0": {
+    "fai": [
+     "Cuscinetto sulla spira alta, nel verso giusto",
+     "Supporto sul cono dello stelo",
+     "Tampone dentro la sua tazza"
+    ],
+    "perche": "Cuscinetto al contrario: dopo un mese scatta a ogni sterzata."
+   },
+   "dado_tolto=0": {
+    "fai": [
+     "Dado nuovo, imboccato a mano",
+     "Brugola ferma nello stelo",
+     "Dinamometrica"
+    ],
+    "perche": "L'avvitatore fa girare lo stelo e rovina la guarnizione.",
+    "attento": "Coppia della casa non trovata: cercala sul manuale ufficiale."
+   },
+   "compressa=0": {
+    "fai": [
+     "Allenta un poco per parte",
+     "Guarda la molla che si siede sopra e sotto",
+     "Togli il compressore quando è scarico"
+    ],
+    "perche": "Se la punta si sposta dal fermo, si ricomprime e si corregge adesso."
    }
   }
  }

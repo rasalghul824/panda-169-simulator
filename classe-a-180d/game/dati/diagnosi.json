@@ -2,7 +2,7 @@
  "nota": "Diagnosi su tutta l'auto. Una prova ha `sano`; un guasto dice in `esiti` che cosa si legge di diverso. Conti in game/script/paziente.gd.",
  "attendibilita": {
   "catalogo": "Spessori del disco: Brembo. Spessore delle pastiglie nuove: cataloghi.",
-  "stimato": "Minuti delle prove, valori letti, sintomi. Minimo dell'attrito: da confermare. Limite di 1,6 mm del battistrada: da confermare."
+  "stimato": "Minuti delle prove, valori letti, sintomi. Minimo dell'attrito: da confermare. Limite di 1,6 mm del battistrada: da confermare. Sospensioni: tutti gli esiti e i sintomi sono casi tipici, non misure su quest'auto."
  },
  "prove": [
   {
@@ -139,6 +139,60 @@
    "come": "Auto sui cavalletti, cambio in folle, ruota smontata. Un giro intero, piano, con l'orecchio vicino.",
    "buono": "Solo un fruscio leggero delle pastiglie, uguale in tutto il giro",
    "sano": "Fruscio leggero, sempre uguale"
+  },
+  {
+   "id": "guarda_ammortizzatore",
+   "area": "Sospensioni",
+   "nome": "Guarda gli ammortizzatori davanti",
+   "minuti": 10,
+   "come": "Auto alzata, ruota smontata, pila. Cerca olio sul corpo sotto la cuffia. Un velo opaco vicino allo stelo può esserci; gocce e sporco bagnato no.",
+   "buono": "Asciutto, o un velo sottile solo in alto",
+   "sano": "Asciutti tutti e due"
+  },
+  {
+   "id": "rimbalzo",
+   "area": "Sospensioni",
+   "nome": "Spingi giù il muso e lascia",
+   "minuti": 3,
+   "come": "Auto in piano. Premi forte sopra una ruota davanti, due o tre volte, e lascia. Prova grossolana: trova solo un ammortizzatore finito. Quella vera si fa sul banco prova.",
+   "buono": "Torna su e si ferma subito, uguale a destra e a sinistra",
+   "sano": "Torna su e si ferma"
+  },
+  {
+   "id": "altezza_muso",
+   "area": "Sospensioni",
+   "nome": "Misura l'altezza del muso",
+   "minuti": 5,
+   "come": "Auto in piano, gomme gonfie uguali, niente carico. Metro dal centro della ruota al bordo del parafango, a destra e a sinistra.",
+   "buono": "Uguale ai due lati, o quasi. La misura della casa non l'abbiamo: conta il confronto",
+   "sano": "Uguale ai due lati"
+  },
+  {
+   "id": "guarda_molle",
+   "area": "Sospensioni",
+   "nome": "Guarda le punte delle molle",
+   "minuti": 10,
+   "come": "Auto alzata, pila, specchietto. Segui il filo fino all'ultima spira in basso e in alto. Non mettere le dita tra le spire.",
+   "buono": "Filo intero, vernice sana, punta contro il suo fermo",
+   "sano": "Intere tutte e due"
+  },
+  {
+   "id": "mano_sulla_molla",
+   "area": "Sospensioni",
+   "nome": "Mano sulla molla, sterza",
+   "minuti": 5,
+   "come": "Auto a terra, motore acceso, freno tirato. Uno gira il volante piano, tu appoggi il palmo di lato sulla molla. Mai le dita tra le spire.",
+   "buono": "La molla gira liscia insieme alla ruota",
+   "sano": "Gira liscia, nessuno scatto"
+  },
+  {
+   "id": "gioco_duomo",
+   "area": "Sospensioni",
+   "nome": "Guarda il duomo mentre l'auto scende",
+   "minuti": 10,
+   "come": "Cofano aperto. Guarda il centro del supporto quando l'auto passa da alzata a terra, e quando un altro spinge il muso.",
+   "buono": "Il centro si muove appena, gomma senza crepe",
+   "sano": "Si muove appena, gomma sana"
   }
  ],
  "sospetti": {
@@ -191,6 +245,26 @@
    "area": "Freni",
    "pezzo": "parapolvere_ant",
    "variante": "piegato"
+  },
+  "ammortizzatore_ant": {
+   "area": "Sospensioni",
+   "pezzo": "ammortizzatore_ant",
+   "variante": "trasudante"
+  },
+  "molla_ant": {
+   "area": "Sospensioni",
+   "pezzo": "molla_ant",
+   "variante": "spezzata"
+  },
+  "cuscinetto_ammortizzatore_ant": {
+   "area": "Sospensioni",
+   "pezzo": "cuscinetto_ammortizzatore_ant",
+   "variante": "consumato"
+  },
+  "supporto_ammortizzatore_ant": {
+   "area": "Sospensioni",
+   "pezzo": "supporto_ammortizzatore_ant",
+   "variante": "ceduto"
   }
  },
  "guasti": [
@@ -350,6 +424,69 @@
    },
    "sintomo": "Da quando sono andato su uno sterrato sento un raschio di latta davanti, più veloce se accelero. Frenando non cambia.",
    "spiegazione": "Un sasso ha piegato il parapolvere, che sfiora il disco. Di solito si raddrizza a mano in due minuti. Qui è anche crepato attorno a una vite, e si cambia."
+  },
+  {
+   "id": "ammortizzatore_perde",
+   "colpevole": "ammortizzatore_ant",
+   "chiave": [
+    "guarda_ammortizzatore"
+   ],
+   "esclude": [
+    "guarda_molle"
+   ],
+   "esiti": {
+    "guarda_ammortizzatore": "Uno è bagnato d'olio per metà, con la polvere incollata sopra",
+    "rimbalzo": "Da una parte fa quasi due giri prima di fermarsi",
+    "battistrada": "Una gomma davanti è consumata a chiazze, come morsi"
+   },
+   "sintomo": "Sui dossi il muso continua a dondolare, e sulle strade rovinate una ruota davanti sembra saltellare.",
+   "spiegazione": "La guarnizione dello stelo perde: senza olio l'ammortizzatore non frena più la molla. La ruota saltella, l'auto si ferma in più metri e la gomma si mangia a chiazze. Si cambiano tutti e due quelli davanti, con tampone e cuffia nuovi. Poi si controlla l'assetto."
+  },
+  {
+   "id": "molla_spezzata",
+   "colpevole": "molla_ant",
+   "chiave": [
+    "guarda_molle"
+   ],
+   "esclude": [
+    "guarda_ammortizzatore"
+   ],
+   "esiti": {
+    "guarda_molle": "A una manca l'ultimo pezzo in basso: rottura arrugginita",
+    "altezza_muso": "Un lato è più basso di circa un centimetro"
+   },
+   "sintomo": "Una mattina ho sentito un botto secco. Da allora davanti fa un tintinnio sulle buche.",
+   "spiegazione": "La vernice si scheggia, il sale entra e il filo si spezza vicino alla punta. Il pezzo rotto può tagliare la gomma: l'auto non si usa. Si cambiano le molle a coppia, dello stesso codice, lette sull'etichetta o sul telaio dell'auto."
+  },
+  {
+   "id": "cuscinetto_duomo_scatta",
+   "colpevole": "cuscinetto_ammortizzatore_ant",
+   "chiave": [
+    "mano_sulla_molla"
+   ],
+   "esclude": [
+    "guarda_molle"
+   ],
+   "esiti": {
+    "mano_sulla_molla": "La molla si carica, poi scatta di colpo: si sente nella mano"
+   },
+   "sintomo": "Quando sterzo da fermo, in parcheggio, sento degli scatti davanti, come una molla che salta.",
+   "spiegazione": "Il cuscinetto in alto è secco e sporco: non gira più con lo sterzo. La molla si torce e poi si libera di scatto. Il pezzo costa poco, ma la gamba va tolta e aperta al banco. Conviene cambiare insieme supporto e cuscinetto, sui due lati."
+  },
+  {
+   "id": "supporto_duomo_ceduto",
+   "colpevole": "supporto_ammortizzatore_ant",
+   "chiave": [
+    "gioco_duomo"
+   ],
+   "esclude": [
+    "mano_sulla_molla"
+   ],
+   "esiti": {
+    "gioco_duomo": "Il centro salta su e giù di quasi un centimetro, la gomma è staccata"
+   },
+   "sintomo": "Sulle buche piccole sento un colpo sordo davanti, come un pugno sotto il parabrezza. Sterzando da fermo non fa niente.",
+   "spiegazione": "La gomma del supporto si è staccata dal metallo: lo stelo batte dentro la sua sede. L'ammortizzatore è ancora buono, ma si guarda adesso che è fuori. Supporti a coppia, dado dello stelo nuovo."
   }
  ]
 }

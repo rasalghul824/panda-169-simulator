@@ -1,4 +1,7 @@
-"""Montante PROVVISORIO: regge mozzo e supporto finche' non c'e' la sospensione (passo 2). Sistema del disco: -X = alto, +Y = avanti."""
+"""Montante anteriore destro: porta mozzo, pinza, sensore giri e parapolvere. In alto stringe l'ammortizzatore, dietro prende lo sterzo, in basso la sfera.
+
+Sistema del disco: -X = alto, +Y = avanti, +Z = ruota. Forma dalle foto del pezzo gemello (docs/parti/sospensione_ant.md), misure stimate.
+"""
 import sys
 from pathlib import Path
 
@@ -9,13 +12,20 @@ sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).
 import freno_ant as F  # noqa: E402
 import minuteria as M  # noqa: E402
 import mozzo_ant  # noqa: E402
+import sospensione_ant as SO  # noqa: E402
 from comune import (chiudi, cilindro, come_fusione, estruso, fondi, materiale, normale_grana, posa, rettangolo, rifinisci, sottrai,  # noqa: E402
                     tornito, uv_cubica, vesti)
+from mathutils import Matrix  # noqa: E402
 
 ID = "montante_ant"
-MORSETTO = (-62.0, -152.0, -106.0)  # z dell'asse dell'ammortizzatore, da x a x: sta dentro il cerchio
-SFERA = (106.0, -34.0)              # x, z della sfera in basso
-TESTINA = (30.0, -128.0, -48.0)     # x, y, z dell'attacco dello sterzo
+SFERA = SO.POSTI["sfera"]      # x, z della sfera in basso
+TESTINA = SO.POSTI["testina"]  # x, y, z dell'attacco dello sterzo
+P = SO.punto
+
+
+def piano(*punti):
+    """Sagoma nel piano (x, z) da punti della gamba (lungo, verso la ruota) o, con tre numeri, gia' nel sistema del disco."""
+    return Polygon([(p[0], p[1]) if len(p) == 3 else P(*p)[::2] for p in punti])
 
 
 def crea(variante="nuovo"):
@@ -31,26 +41,36 @@ def crea(variante="nuovo"):
     ali = unary_union([Point(s * xv, yv).buffer(14.5, 32) for s in (-1, 1)] + [Polygon([(-40, 44), (40, 44), (78, 66), (70, 88), (50, 86), (40, 66), (-40, 66), (-50, 86), (-70, 88), (-78, 66)])])
     fondi(corpo, F.solido(ali, dietro - 0.6, za + 0.6, raccordo=3))
     fondi(corpo, estruso("attacco", rettangolo(-34, 34, 49, 57), dietro, z1 - 6))
-    # morsetto dell'ammortizzatore, in alto
-    zm, xa, xb = MORSETTO
-    rm = q["diametro_morsetto"] / 2
-    fondi(corpo, cilindro((xa, 0, zm), (xb, 0, zm), rm + 8, 64, 2))
-    fondi(corpo, M.fascia(Polygon([(-150, zm), (-124, zm - 20), (-44, z0 - 8), (-44, z1 - 1), (-60, z1 - 1), (-112, zm + 32), (-150, zm + 26)]), "y", -17, 17, 2))
-    fondi(corpo, M.fascia(Polygon([(xa + 3, zm - rm - 24), (xb - 3, zm - rm - 24), (xb - 3, zm - rm + 2), (xa + 3, zm - rm + 2)]), "y", -11, 11, 1))
+    # collare che stringe l'ammortizzatore, con le due orecchie della vite dalla parte dell'auto
+    m0, m1 = SO.POSTI["morsetto"]
+    rm, rc = q["diametro_morsetto"] / 2, q["raggio_morsetto"]
+    vs, vf, vy = SO.POSTI["vite_morsetto"]
+    fondi(corpo, cilindro(P(m0 + 0.5), P(m1), rc, 64, 1.5))
+    fondi(corpo, M.fascia(piano((vs - 20, -22), (vs - 17, vf - 9), (vs - 10, vf - 13), (vs + 10, vf - 13), (vs + 17, vf - 9), (vs + 26, -22)), "y", vy, -vy + 4, 2))
+    # colonna dal mozzo al collare: due nervature con una finestra in mezzo
+    colonna = piano((-42, -24, 0), (-42, 1, 0), (-57, 1, 0), (-62, -14.5, 0), (-84, -18, 0), (m1 - 12, rc - 4), (m1 - 8, 4), (m0 + 6, 4), (m0 + 2, rc - 12), (-66, -46, 0))
+    fondi(corpo, M.fascia(colonna, "y", -33, 33, 3))
+    sottrai(corpo, M.fascia(Polygon([(-68, 30), (-100, 30), (-100, -73), (-68, -73)]), "y", -15, 15, 4))
+    # bugna della staffa del tubo freno, davanti
+    a0, a1, ay = SO.POSTI["attacco_staffa"]
+    fondi(corpo, cilindro(P(a0, a1, 20), P(a0, a1, ay + 0.6), 10, 40, 1))
     # sfera del braccio, in basso
     xs, zs = SFERA
     fondi(corpo, cilindro((xs - 17, 0, zs), (xs + 14, 0, zs), 17, 48, 2))
     fondi(corpo, M.fascia(Polygon([(44, z1 - 2), (44, z0 - 6), (xs - 12, zs - 13), (xs + 8, zs - 13), (xs + 8, zs + 14), (76, -15), (60, z1 - 2)]), "y", -15, 15, 2))
     # braccio dello sterzo, dietro
     xt, yt, zt = TESTINA
-    fondi(corpo, cilindro((xt - 11, yt, zt), (xt + 11, yt, zt), 14, 48, 1.5))
-    fondi(corpo, estruso("sterzo", [(xt - 9, yt + 4), (xt + 9, yt + 4), (22, -48), (-22, -48)], zt - 9, zt + 9, 2))
-    fondi(corpo, estruso("gomito", rettangolo(-24, 26, -62, -46), zt - 8, z0 + 8, 2))
+    fondi(corpo, cilindro((xt - 12, yt, zt), (xt + 12, yt, zt), 15, 48, 1.5))
+    fondi(corpo, estruso("sterzo", [(xt - 10, yt + 4), (xt + 10, yt + 4), (16, -90), (24, -48), (-22, -48), (-20, -90)], zt - 10, zt + 10, 3))
+    fondi(corpo, estruso("nervatura", rettangolo(xt - 4, xt + 4, -132, -48), zt - 4, z0 - 4, 2))
+    fondi(corpo, estruso("gomito", rettangolo(-24, 26, -64, -46), zt - 9, z0 + 8, 3))
     # tre colonnine per il parapolvere: due accanto alla pinza, una sul braccio dello sterzo
     zp = F.POSTI["parapolvere_z"]
-    for (x, y), giu in zip(F.POSTI["viti_parapolvere"], (-34, -34, -50)):
+    for (x, y), giu in zip(F.POSTI["viti_parapolvere"], (-34, -34, -54)):
         fondi(corpo, cilindro((x, y, giu), (x, y, zp + 0.7), 7.5, 40, 1))
-        if giu == -34:
+        if giu == -54:
+            fondi(corpo, estruso("mensola", [(x - 7, y - 5), (x + 26, y - 8), (x + 26, y + 10), (x - 7, y + 7)], -58, -44, 2))
+        else:
             s = 1 if x > 0 else -1
             fondi(corpo, F.solido(Polygon([(s * 56, 46), (s * 72, 72), (s * 97, 48), (s * 90, 36.5), (s * 60, 40)]), -36, -23, raccordo=2))
     # bugna del sensore giri
@@ -78,11 +98,18 @@ def crea(variante="nuovo"):
     for s in (-1, 1):
         taglia(cilindro((s * xv, yv, dietro - 20), (s * xv, yv, dietro), 13.2, 48, 0.1))
         taglia(cilindro((s * xv, yv, dietro - 5), (s * xv, yv, za + 5), 6.6, 32, 0.1))
-    taglia(cilindro((xa - 10, 0, zm), (xb + 6, 0, zm), rm, 64, 0.1))
-    taglia(M.fascia(Polygon([(xa - 5, zm - 90), (xb + 5, zm - 90), (xb + 5, zm - 10), (xa - 5, zm - 10)]), "y", -2, 2))
-    xm = (xa + xb) / 2
-    for dx in (-12, 12):
-        taglia(cilindro((xm + dx, -30, zm - rm - 14), (xm + dx, 30, zm - rm - 14), 5.2, 32, 0.1))
+    taglia(cilindro(P(m0 - 12), P(m1 + 12), rm + 0.03, 96, 0.1))
+    taglia(cilindro(P(m1), P(m1 + 30), rc + 12, 64, 0.1))  # faccia dove si ferma il gradino
+    t = q["taglio_morsetto"] / 2
+    taglia(M.fascia(piano((m0 - 8, -10), (m0 - 8, vf - 40), (m1 + 8, vf - 40), (m1 + 8, -10)), "y", -t, t))
+    w = M.quote("vite_morsetto_ant")
+    taglia(cilindro(P(vs, vf, vy - 15), P(vs, vf, vy), 13.5, 48, 0.1))
+    taglia(cilindro(P(vs, vf, vy - 5), P(vs, vf, 0), 6.5, 32, 0.1))
+    dado = M.femmina(w["diametro_filetto"] / 2 + 0.1, w["passo_filetto"], -60, -18, -w["lunghezza"] + M.FASE)  # lungo la vite, che va in avanti
+    dado.data.transform(Matrix([(SO.RUOTA[0], SO.SU[0], 0, 0), (0, 0, -1, 0), (SO.RUOTA[2], SO.SU[2], 0, 0), (0, 0, 0, 1)]))
+    taglia(posa(dado, P(vs, vf, vy)))
+    taglia(cilindro(P(a0, a1, ay), P(a0, a1, ay + 12), 14, 48, 0.1))
+    taglia(cilindro(P(a0, a1, ay - 14), P(a0, a1, ay + 5), 4.1, 32, 0.1))
     taglia(cilindro((xs - 30, 0, zs), (xs + 30, 0, zs), 10.1, 40, 0.1))
     taglia(cilindro((xt - 30, yt, zt), (xt + 30, yt, zt), 6.2, 40, 0.1))
     v = M.quote("vite_parapolvere_ant")

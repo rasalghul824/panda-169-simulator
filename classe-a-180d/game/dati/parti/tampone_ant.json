@@ -1,0 +1,79 @@
+{
+ "id": "tampone_ant",
+ "nome": "Tampone di fine corsa",
+ "gruppo": "sospensione_anteriore",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 2,
+ "codici": {
+  "oem": [],
+  "equivalenti": [
+   "febi 177818"
+  ]
+ },
+ "materiale": {
+  "nome": "poliuretano espanso",
+  "densita_kg_m3": 450
+ },
+ "massa_catalogo_kg": 0.065,
+ "massa_nota": "febi 177818.",
+ "quote": {
+  "lunghezza": {
+   "valore": 85.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_tamponi",
+   "nota": "febi 177818: per assetti 'non standard'. Il gemello 177822 e' 70 x 60."
+  },
+  "diametro_esterno": {
+   "valore": 62.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_tamponi"
+  },
+  "diametro_interno": {
+   "valore": 23.0,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Stelo da 22 piu' il gioco."
+  }
+ },
+ "varianti": {
+  "nuovo": {
+   "etichetta": "Nuovo",
+   "modello": "res://modelli/tampone_ant_nuovo.glb"
+  },
+  "sbriciolato": {
+   "etichetta": "Sbriciolato",
+   "modello": "res://modelli/tampone_ant_sbriciolato.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Schiaccialo con le dita.",
+  "nuovo": {
+   "esito": 0,
+   "testo": "Morbido, torna subito in forma. Ferma la corsa prima che lo stelo batta."
+  },
+  "sbriciolato": {
+   "esito": 2,
+   "testo": "Si sfarina tra le dita: sulle buche grosse lo stelo batte a secco. Si cambia ogni volta che si apre la gamba."
+  }
+ },
+ "mostra": [
+  [
+   "Lunghezza",
+   "lunghezza"
+  ],
+  [
+   "Esterno",
+   "diametro_esterno"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+X"
+ },
+ "fonti": {
+  "autodoc_tamponi": "https://www.autodoc.de/autoteile/stossdampfer-staubschutzsatz-und-anschlagpuffer-10472/mercedes-benz/a-klasse/a-class-w177/142476-a-180-d-177-010"
+ }
+}

@@ -2,7 +2,7 @@
 
 importer="3d_texture"
 type="CompressedTexture3D"
-uid="uid://d0cvp4ffoeqkm"
+uid="uid://cd4b4ewf4g5xd"
 path="res://.godot/imported/montante_ant_nuovo.png-09b37e44be88eaf13c896d967fd3c24a.ctex3d"
 metadata={
 "vram_texture": false
@@ -25,4 +25,4 @@ compress/channel_pack=1
 mipmaps/generate=false
 mipmaps/limit=-1
 slices/horizontal=6
-slices/vertical=13
+slices/vertical=10

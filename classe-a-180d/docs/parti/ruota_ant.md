@@ -34,8 +34,8 @@ Vista `freno_anteriore`: sei passi in piu', tre in testa e tre in coda. Posti in
 
 - Gomma sempre tonda: a terra non si schiaccia.
 - Gomma, cerchio e valvola non si separano: servono smontagomme ed equilibratrice, che mancano. Mancano anche i contrappesi e l'antifurto.
-- Per abbassare la ruota si alza il pavimento col basamento del cavalletto.
-- `montante_ant` e `cavalletto_freno` cambiati per lasciare posto alla ruota: restano provvisori.
+- Per abbassare la ruota si alza il pavimento col basamento della colonnina, poi la scocca scende e carica la molla.
+- Il montante e' stato rifatto al passo 2a (`sospensione_ant.md`).
 
 ## Guasti
 

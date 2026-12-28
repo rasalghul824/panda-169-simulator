@@ -1,0 +1,21 @@
+{
+ "nota": "Dove sta la gamba molleggiata destra e come esce: lo leggono Blender, prove e gioco. mm, gradi. Sistema del disco, come freno_ant.json: x = basso, y = in avanti, z = verso la ruota.",
+ "gamba": [-118.0, -113.3, 12.0],
+ "gamba_nota": "x e z dell'estremita' bassa dell'ammortizzatore, e di quanto e' coricato verso l'interno dell'auto andando in alto. Stimato: e' lo spazio che lasciano gomma e cerchio. L'inclinazione all'indietro (incidenza) non e' modellata.",
+ "morsetto": [0.0, 77.0],
+ "morsetto_nota": "Da dove a dove il montante stringe l'ammortizzatore, lungo il suo asse. Il gradino a 77 mm fa da fermo: da foto.",
+ "vite_morsetto": [42.0, -46.0, -20.0],
+ "vite_morsetto_nota": "Lungo l'asse, distanza dall'asse verso l'interno dell'auto, y sotto la testa. Che la vite stia dalla parte dell'auto e' stimato.",
+ "sfera": [106.0, -34.0],
+ "sfera_nota": "x e z della sfera del braccio: stimato, si rifa' al passo 2b.",
+ "testina": [-6.0, -148.0, -50.0],
+ "testina_nota": "Attacco dello sterzo: dietro, circa all'altezza dell'asse (da foto). Si rifa' al passo 5.",
+ "attacco_staffa": [40.0, 6.0, 41.0],
+ "attacco_staffa_nota": "Staffa del tubo freno sul montante: lungo l'asse, verso la ruota, y della faccia. Una bugna forata si vede in foto; che regga proprio il tubo e' da confermare.",
+ "corsa_a_terra": 75.0,
+ "corsa_a_terra_nota": "Quanto rientra lo stelo con l'auto sulle ruote. Calcolato dalla molla: vedi tests/test_sospensione_ant.py.",
+ "abbassa": 130.0,
+ "abbassa_nota": "Quanto deve scendere il montante per lasciar uscire la gamba: 77 di morsetto piu' quello che sporge sopra il duomo. Da confermare: forse sull'auto si stacca anche la sfera.",
+ "percorsi_nota": "Strada della gamba dopo che il montante e' sceso, nel sistema della gamba: verso la ruota, in avanti, lungo l'asse. Provata in tests/test_sospensione_ant.py.",
+ "percorsi": {"gamba": [[0, 0, 0], [0, 0, -50.0], [420, 0, -50.0]]}
+}

@@ -1,0 +1,153 @@
+{
+ "id": "supporto_ammortizzatore_ant",
+ "nome": "Supporto dell'ammortizzatore",
+ "gruppo": "sospensione_anteriore",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 2,
+ "nota": "febi 193564: 'va sulla 177.010' (Autodoc). Lo stesso a destra e a sinistra.",
+ "codici": {
+  "oem": [
+   "A 247 323 00 20"
+  ],
+  "equivalenti": [
+   "Sachs 803 430",
+   "Lemförder 44394 01",
+   "febi 193564"
+  ]
+ },
+ "materiale": {
+  "nome": "alluminio e gomma",
+  "densita_kg_m3": {
+   "alluminio": 2700,
+   "gomma": 1200,
+   "acciaio": 7850
+  }
+ },
+ "massa_catalogo_kg": 0.75,
+ "massa_nota": "Birth 53875 e Vema 370570.",
+ "quote": {
+  "altezza": {
+   "valore": 56.5,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_duomo",
+   "nota": "Goom SM-0267. Birth dice 58, First Line 56."
+  },
+  "lunghezza": {
+   "valore": 166.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_duomo"
+  },
+  "larghezza": {
+   "valore": 145.5,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_duomo"
+  },
+  "diametro_foro": {
+   "valore": 15.2,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_duomo",
+   "nota": "Herth+Buss 15,2; Birth 15; Goom 15,5."
+  },
+  "diametro_tazza": {
+   "valore": 63.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_duomo",
+   "nota": "Goom, 'diametro interno 2': la tazza dove entra il tampone."
+  },
+  "interasse_fori_corto": {
+   "valore": 105.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_duomo"
+  },
+  "interasse_fori_lungo": {
+   "valore": 138.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_duomo",
+   "nota": "First Line e Borg & Beck: 137."
+  },
+  "diametro_filetto": {
+   "valore": 10.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_duomo",
+   "nota": "Tre inserti M10 x 1,5."
+  },
+  "passo_filetto": {
+   "valore": 1.5,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_duomo"
+  },
+  "diametro_bussola": {
+   "valore": 27.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "altezza_bussola": {
+   "valore": 12.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "esterno_tazza": {
+   "valore": 70.0,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Deve entrare nel cuscinetto da 71,5."
+  }
+ },
+ "varianti": {
+  "nuovo": {
+   "etichetta": "Nuovo",
+   "modello": "res://modelli/supporto_ammortizzatore_ant_nuovo.glb"
+  },
+  "ceduto": {
+   "etichetta": "Ceduto",
+   "modello": "res://modelli/supporto_ammortizzatore_ant_ceduto.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Guarda la gomma attorno alla bussola centrale.",
+  "nuovo": {
+   "esito": 0,
+   "testo": "Getto d'alluminio pulito, gomma intera, bussola al centro."
+  },
+  "ceduto": {
+   "esito": 2,
+   "testo": "Gomma crepata e abbassata: la bussola non sta più al centro. Colpi sordi sulle buche. Si cambia col cuscinetto, sui due lati."
+  }
+ },
+ "mostra": [
+  [
+   "Altezza",
+   "altezza"
+  ],
+  [
+   "Lunghezza",
+   "lunghezza"
+  ],
+  [
+   "Foro",
+   "diametro_foro"
+  ],
+  [
+   "Tazza",
+   "diametro_tazza"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+X"
+ },
+ "fonti": {
+  "foto_duomo": "https://www.autodoc.co.uk/febi-bilstein/22793446",
+  "autodoc_duomo": "https://www.autodoc.de/autoteile/oem/a2473230020"
+ }
+}

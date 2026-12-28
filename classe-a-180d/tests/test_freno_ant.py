@@ -7,11 +7,12 @@ import numpy as np
 import pytest
 import trimesh
 
+import gamba as G
 import misure as M
 from tubo import Tubo
 
 P = json.loads((M.GAME / "dati/freno_ant.json").read_text(encoding="utf-8"))
-IDS = ["cavalletto_freno", "montante_ant", "mozzo_ant", "disco_freno_ant", "supporto_pinza_ant", "pastiglia_int_ant", "pastiglia_est_ant", "pinza_freno_ant",
+IDS = ["colonna_montante", "montante_ant", "mozzo_ant", "disco_freno_ant", "supporto_pinza_ant", "pastiglia_int_ant", "pastiglia_est_ant", "pinza_freno_ant",
        "pistoncino_freno_ant", "perno_guida_ant", "cuffia_perno_ant", "vite_pinza_ant", "vite_supporto_ant", "vite_mozzo_ant", "vite_disco_ant",
        "tubo_freno_ant", "vite_tubo_ant", "rondella_tubo_ant", "raccordo_tubo_ant", "sensore_giri_ant", "vite_sensore_ant", "parapolvere_ant", "vite_parapolvere_ant", "spia_pastiglie_ant"]
 PICCOLI = {"sensore_giri_ant": 0.5, "spia_pastiglie_ant": 0.2}  # contatti e rame: corpi veri sotto i 20 mm3
@@ -139,7 +140,7 @@ def montato(usato):
         m.apply_translation(dove)
         out[nome] = m
 
-    for i in ("cavalletto_freno", "montante_ant", "supporto_pinza_ant", "disco_freno_ant"):
+    for i in ("colonna_montante", "montante_ant", "supporto_pinza_ant", "disco_freno_ant"):
         metti(i, i, (0, 0, 0))
     metti("mozzo", "mozzo_ant", (0, 0, P["mozzo"]))
     metti("interna", "pastiglia_int_ant", (0, rp, dentro))
@@ -173,6 +174,7 @@ def montato(usato):
     for k, (x, y) in enumerate(P["viti_parapolvere"]):
         metti(f"vite parapolvere {k}", "vite_parapolvere_ant", (x, y, P["parapolvere_z"] + Q["parapolvere_ant"]["spessore"]))
     metti("spia", "spia_pastiglie_ant", (0, rp, dentro))
+    out |= G.montata(usato)  # ruota sollevata: stelo tutto fuori
     return out
 
 
@@ -197,7 +199,7 @@ def test_il_disco_gira_libero(usato):
     giro = trimesh.creation.annulus(r_min=88, r_max=disco[1][0] + 0.8, height=26, sections=128)
     giro.apply_translation([0, 0, 14])
     for n in m:
-        if n.startswith(("supporto", "pinza", "montante", "cavalletto", "vite", "perno", "parapolvere", "sensore", "tubo")) and not n.startswith("vite disco"):
+        if n.startswith(("supporto", "pinza", "montante", "colonna", "vite", "perno", "parapolvere", "sensore", "tubo", "gamba", "staffa", "duomo")) and not n.startswith("vite disco"):
             assert M.compenetrazione(m[n], giro) < 0.5, n
 
 
@@ -249,7 +251,7 @@ def test_strade_di_uscita(usato):
 
 def test_posizioni_uguali_nel_gioco():
     """Il gioco legge gli stessi numeri: niente copie a mano."""
-    t = (M.GAME / "script/freno_anteriore.gd").read_text(encoding="utf-8")
+    t = (M.GAME / "script/avantreno.gd").read_text(encoding="utf-8")
     assert "freno_ant.json" in t and not re.search(r"139[.]4|\b122[.]0", t)
 
 
@@ -301,9 +303,15 @@ def test_tubo(usato):
 def test_tubo_esce():
     """Tolte la vite forata e il raccordo, il tubo si sfila dalle due staffe e dalla pinza."""
     m = montato(False)
-    tubo = m.pop("tubo")
+    m.pop("tubo")
+    disteso = al_disco(tutto("tubo_freno_ant", "nuovo"))
     fermi = {n: x for n, x in m.items() if n not in ("vite tubo", "raccordo", "rondella 0", "rondella 1")}
-    for d in lungo(P["percorsi"]["tubo"], 40):
+    strada = lungo(P["percorsi"]["tubo"], 40)
+    for k in np.linspace(0, 1, 6):  # prima l'occhiello si scosta dalla pinza, poi tutto il tubo si sfila
+        tubo = Tubo(Q["tubo_freno_ant"], P, occhiello(np.array(P["tubo_stacco"]) * k)).piega(disteso)
+        for n, x in fermi.items():
+            assert M.compenetrazione(tubo, x) < 1.5, (n, k)
+    for d in strada:
         h = tubo.copy().apply_translation(d)
         for n, x in fermi.items():
             assert M.compenetrazione(h, x) < 1.5, (n, d.round(1))

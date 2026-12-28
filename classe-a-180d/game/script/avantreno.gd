@@ -1,0 +1,406 @@
+class_name Avantreno
+extends Montaggio
+## Ruota, freno, montante, gamba molleggiata e tratto di scocca davanti, con tutti i loro movimenti. I passi li hanno le viste che ne nascono: FrenoAnteriore e SospensioneAnteriore.
+## Origine: asse ruota, piano di mezzo della gomma. Posti e strade di uscita in dati/freno_ant.json e dati/sospensione_ant.json, gli stessi delle prove in tests/.
+## Il montante e la ruota stanno fermi davanti alla camera: si muovono pavimento e scocca.
+## Il tubo freno resta attaccato alla pinza e si piega con lei. La spia di usura c'e' solo a destra.
+## La pinza segue la pastiglia esterna, il pistoncino quella interna: coi pezzi consumati si spostano da soli.
+
+const BULLONI := 5
+const ALZATA := 60.0  ## mm: di quanto la ruota si stacca da terra.
+const APPESA := 0.55  ## A questo punto dell'alzata la molla e' tutta distesa e la ruota lascia terra.
+const DOVE := "res://dati/freno_ant.json"
+const DOVE_GAMBA := "res://dati/sospensione_ant.json"
+
+static var _posti := {}
+static var _gamba_posti := {}
+
+var _tubo: TuboFlessibile
+var _gamba: GambaMolleggiata
+var _spia := "spia"     ## Quale strada fa la spia: col disco consumato c'e' l'orlo, prima si scosta.
+
+var centro := Vector3(-0.02, -0.02, -0.03)
+var sporgenza := 0.0    ## Quanto esce il pistoncino, mm.
+var scorre := 0.0       ## Quanto e' scivolata la pinza verso l'auto, mm.
+## 0 = auto sulle ruote, 1 = alzata. Prima la scocca sale e la molla si distende, poi la ruota lascia terra.
+var alzata := 0.0:
+	set(v):
+		alzata = v
+		_sposta("colonna base", Vector3(_staccata() / 1000.0, 0, 0))
+		_sospendi()
+var tubo_sganciato := 0.0:
+	set(v):
+		tubo_sganciato = v
+		_segui()
+var vite_morsetto_tolta := 0.0:
+	set(v):
+		vite_morsetto_tolta = v
+		_svita("vite morsetto", 80.0 * v, 28.0, 1.5)
+		_nascondi("vite morsetto", v)
+## Il montante scende e l'ammortizzatore esce dal suo morsetto: qui sale la scocca, con la gamba appesa.
+var montante_abbassato := 0.0:
+	set(v):
+		montante_abbassato = v
+		_sospendi()
+var viti_duomo_tolte := 0.0:
+	set(v):
+		viti_duomo_tolte = v
+		for i in 3:
+			_svita("vite duomo %d" % i, 60.0 * v, 18.0, 1.5)
+			_nascondi("vite duomo %d" % i, v)
+var gamba_tolta := 0.0:
+	set(v):
+		gamba_tolta = v
+		_sospendi()
+		_nascondi("gamba", v)
+var bulloni_ruota_tolti := 0.0:
+	set(v):
+		bulloni_ruota_tolti = v
+		for i in BULLONI:
+			_svita("bullone ruota %d" % i, 70.0 * v, 13.0, 1.5)
+			_nascondi("bullone ruota %d" % i, v)
+var ruota_tolta := 0.0:
+	set(v):
+		ruota_tolta = v
+		_via("ruota", v)
+		_nascondi("ruota", v)
+var spia_tolta := 0.0:
+	set(v):
+		spia_tolta = v
+		_via("spia", v, Vector3.ZERO, _spia)
+		_nascondi("spia", v)
+var viti_parapolvere_tolte := 0.0:
+	set(v):
+		viti_parapolvere_tolte = v
+		for i in posti().viti_parapolvere.size():
+			_svita("vite parapolvere %d" % i, 40.0 * v, 10.0, 1.0)
+			_nascondi("vite parapolvere %d" % i, v)
+var parapolvere_tolto := 0.0:
+	set(v):
+		parapolvere_tolto = v
+		_via("parapolvere", v)
+		_nascondi("parapolvere", v)
+var vite_sensore_tolta := 0.0:
+	set(v):
+		vite_sensore_tolta = v
+		_svita("vite sensore", 40.0 * v, 10.0, 1.0)
+		_nascondi("vite sensore", v)
+var sensore_tolto := 0.0:
+	set(v):
+		sensore_tolto = v
+		_via("sensore", v)
+		_nascondi("sensore", v)
+## Il tubo rigido si tira indietro ma resta li': e' della scocca.
+var raccordo_tubo_svitato := 0.0:
+	set(v):
+		raccordo_tubo_svitato = v
+		_svita("raccordo", 24.0 * v, 11.0, 1.0)
+var vite_tubo_tolta := 0.0:
+	set(v):
+		vite_tubo_tolta = v
+		_svita("vite tubo", 50.0 * v, 9.0, 1.0)
+		for n in ["vite tubo", "rondella 0", "rondella 1"]:
+			_nascondi(n, v)
+var tubo_tolto := 0.0:
+	set(v):
+		tubo_tolto = v
+		_segui()
+		_via("tubo", clampf(v * 1.25 - 0.25, 0.0, 1.0))
+		_nascondi("tubo", v)
+var viti_pinza_tolte := 0.0:
+	set(v):
+		viti_pinza_tolte = v
+		for l in ["alta", "bassa"]:
+			_svita("vite pinza " + l, 45.0 * v, 18.0, 1.25)
+			_nascondi("vite pinza " + l, v)
+var pinza_tolta := 0.0:
+	set(v):
+		pinza_tolta = v
+		_via("pinza", v, Vector3(0, -scorre, 0) * clampf(v * 5.0 - 4.0, 0.0, 1.0))
+		_segui()
+		_nascondi("gancio", 0.0 if v > 0.9 else 1.0)
+var pistoncino_dentro := 0.0:
+	set(v):
+		pistoncino_dentro = v
+		_sposta("pistoncino", Vector3(0, -sporgenza * v / 1000.0, 0))
+var pastiglie_tolte := 0.0:
+	set(v):
+		pastiglie_tolte = v
+		for p in ["interna", "esterna"]:
+			_via(p, v)
+			_nascondi(p, v)
+var perni_tolti := 0.0:
+	set(v):
+		perni_tolti = v
+		_perni()
+var viti_supporto_tolte := 0.0:
+	set(v):
+		viti_supporto_tolte = v
+		for l in ["alta", "bassa"]:
+			_svita("vite supporto " + l, 60.0 * v, 18.0, 1.5)
+			_nascondi("vite supporto " + l, v)
+var supporto_tolto := 0.0:
+	set(v):
+		supporto_tolto = v
+		_via("supporto", v)
+		_nascondi("supporto", v)
+		_perni()
+var vite_disco_tolta := 0.0:
+	set(v):
+		vite_disco_tolta = v
+		_svita("vite disco", 60.0 * v, 11.0, 1.25)
+		_nascondi("vite disco", v)
+var disco_tolto := 0.0:
+	set(v):
+		disco_tolto = v
+		_via("disco", v)
+		_nascondi("disco", v)
+
+
+## Perni e cuffie escono da soli, oppure restano nel supporto e se ne vanno con lui.
+func _perni() -> void:
+	var col_supporto := _lungo("supporto", supporto_tolto)
+	for n in ["perno alto", "perno basso", "cuffia alta", "cuffia bassa"]:
+		_via(n, perni_tolti, col_supporto, "perno")
+		_nascondi(n, maxf(perni_tolti, supporto_tolto))
+
+
+static func posti() -> Dictionary:
+	if _posti.is_empty():
+		_posti = JSON.parse_string(FileAccess.get_file_as_string(DOVE))
+	return _posti
+
+
+static func posti_gamba() -> Dictionary:
+	if _gamba_posti.is_empty():
+		_gamba_posti = JSON.parse_string(FileAccess.get_file_as_string(DOVE_GAMBA))
+	return _gamba_posti
+
+
+## Dal sistema del disco (x basso, y avanti, z ruota) a quello della vista. mm.
+static func qui(x: float, y: float, z: float) -> Vector3:
+	return Vector3(x, z + posti().asse_disco, -y)
+
+
+func monta(usato: bool, sinistra := false) -> void:
+	mano = -1.0 if sinistra else 1.0
+	var p := posti()
+	var d := Parte.carica("disco_freno_ant")
+	var past := Parte.carica("pastiglia_int_ant")
+	var pinza := Parte.carica("pinza_freno_ant")
+	var spesso: float = d.dati.varianti[_stato("disco_freno_ant", usato)].spessore
+	var logoro := (d.quota("spessore_nuovo") - spesso) / 2.0
+	var alta: float = past.quota("spessore_lamierino") + past.quota("spessore_piastra") + past.dati.varianti[_stato("pastiglia_int_ant", usato)].spessore + 0.05
+	var interna := logoro - alta
+	var esterna := d.quota("spessore_nuovo") - logoro + alta
+	var rp: float = p.pistone[0]
+	scorre = esterna - (p.pistone[1] + pinza.quota("apertura_gola"))
+	var bocca: float = p.pistone[1] + scorre
+	sporgenza = interna - bocca
+	var fermo := Basis()
+	var girata := Basis(Vector3.RIGHT, PI)  ## Viti con la testa verso l'auto.
+	_parti("colonna", "colonna_montante", "nuova", self, Transform3D(fermo, qui(0, 0, 0)))
+	_sospensione(usato, sinistra)
+	_ruota(usato)
+	_aggiungi("montante", "montante_ant", usato, Transform3D(fermo, qui(0, 0, 0)))
+	_aggiungi("mozzo", "mozzo_ant", usato, Transform3D(fermo, qui(0, 0, p.mozzo)))
+	_aggiungi("disco", "disco_freno_ant", usato, Transform3D(fermo, qui(0, 0, 0)))
+	_aggiungi("supporto", "supporto_pinza_ant", usato, Transform3D(fermo, qui(0, 0, 0)))
+	_aggiungi("interna", "pastiglia_int_ant", usato, Transform3D(fermo, qui(0, rp, interna)))
+	_aggiungi("esterna", "pastiglia_est_ant", usato, Transform3D(Basis(Vector3.BACK, PI), qui(0, rp, esterna)))
+	_metti("pinza", Node3D.new(), Transform3D(fermo, qui(0, rp, bocca)))
+	_aggiungi("corpo pinza", "pinza_freno_ant", usato, Transform3D(), pezzi["pinza"])
+	_aggiungi("pistoncino", "pistoncino_freno_ant", usato, Transform3D(fermo, Vector3(0, sporgenza, 0)), pezzi["pinza"])
+	var m := Parte.carica("mozzo_ant")
+	var a := deg_to_rad(m.quota("angolo_vite_disco"))
+	var r := m.quota("interasse_fori") / 2.0
+	_aggiungi("vite disco", "vite_disco_ant", usato, Transform3D(fermo, qui(r * cos(a), r * sin(a), d.quota("altezza_totale") - p.incasso_vite_disco)))
+	var g := m.quota("angolo_viti")
+	for k: float in [g, 180.0 - g, 180.0 + g, -g]:
+		var q := deg_to_rad(k)
+		_aggiungi("vite mozzo %d" % k, "vite_mozzo_ant", usato, Transform3D(girata, qui(m.quota("raggio_viti") * cos(q), m.quota("raggio_viti") * sin(q), p.vite_mozzo_z)))
+	var tira: float = (p.torre_z - (p.perno_z + scorre) - p.collare_perno) / Parte.carica("cuffia_perno_ant").quota("lunghezza")
+	for s: float in [-1.0, 1.0]:
+		var alto := s < 0.0
+		var x: float = s * p.perni[0]
+		var y: float = p.perni[1]
+		var z: float = p.perno_z + scorre
+		_aggiungi("perno " + ("alto" if alto else "basso"), "perno_guida_ant", usato, Transform3D(fermo, qui(x, y, z)))
+		_aggiungi("cuffia " + ("alta" if alto else "bassa"), "cuffia_perno_ant", usato, Transform3D(Basis.from_scale(Vector3(1, tira, 1)), qui(x, y, p.torre_z - 0.02)))
+		_aggiungi("vite pinza " + ("alta" if alto else "bassa"), "vite_pinza_ant", usato, Transform3D(girata, qui(x, y, z - pinza.quota("spessore_orecchie"))))
+		_aggiungi("vite supporto " + ("alta" if alto else "bassa"), "vite_supporto_ant", usato, Transform3D(girata, qui(s * p.viti_supporto[0], p.viti_supporto[1], p.vite_supporto_z)))
+	_impianti(usato, sinistra, interna)
+	alzata = alzata
+	pinza_tolta = pinza_tolta
+
+
+## Gamba molleggiata, tratto di scocca e le loro viti. Tutto quello che sta sulla scocca e' figlio di "scocca", e si muove con lei.
+func _sospensione(usato: bool, sinistra: bool) -> void:
+	var g := posti_gamba()
+	var s := Parte.carica("supporto_ammortizzatore_ant")
+	var inclina := Basis(Vector3.BACK, deg_to_rad(g.gamba[2]))
+	_gamba = GambaMolleggiata.new()
+	_gamba.monta(usato, sinistra)
+	_metti("gamba", _gamba, Transform3D(inclina, qui(g.gamba[0], 0, g.gamba[1])))
+	_metti("scocca", Node3D.new(), Transform3D(Basis(), qui(0, 0, 0)))
+	_aggiungi("duomo", "duomo_ant", usato, Transform3D(), pezzi["scocca"])
+	var a: float = s.quota("interasse_fori_corto")
+	var b: float = s.quota("interasse_fori_lungo")
+	var r := b * b / (2.0 * sqrt(b * b - a * a / 4.0))
+	var dritta := inclina * Basis(Vector3(0, 1, 0), Vector3(-1, 0, 0), Vector3(0, 0, 1))
+	var alto: float = _gamba.spallamento + Parte.carica("duomo_ant").quota("spessore")
+	for i in 3:
+		var t: float = [0.0, PI - asin(a / 2.0 / r), asin(a / 2.0 / r) - PI][i]
+		var qua := qui(g.gamba[0], 0, g.gamba[1]) + dritta * Vector3(-r * cos(t), alto, -r * sin(t))
+		_aggiungi("vite duomo %d" % i, "vite_duomo_ant", usato, Transform3D(dritta, qua - qui(0, 0, 0)), pezzi["scocca"])
+	var v: Array = g.vite_morsetto
+	var dove := qui(g.gamba[0], 0, g.gamba[1]) + dritta * Vector3(v[1], v[0], -v[2])
+	_aggiungi("vite morsetto", "vite_morsetto_ant", usato, Transform3D(dritta * Basis(Vector3.RIGHT, PI / 2.0), dove))
+	_aggiungi("staffa", "staffa_tubo_ant", usato, Transform3D(Basis(), qui(0, 0, 0)))
+	_aggiungi("gancio", "gancio_pinza", false, Transform3D(Basis(), qui(0, 0, 0)))
+
+
+## Quanto la ruota e' staccata da terra, mm.
+func _staccata() -> float:
+	return ALZATA * clampf((alzata - APPESA) / (1.0 - APPESA), 0.0, 1.0)
+
+
+## Di quanto si e' spostata la scocca rispetto al montante, lungo lo stelo verso l'alto. mm.
+func _scocca() -> float:
+	return posti_gamba().abbassa * montante_abbassato - _gamba.corsa
+
+
+## Verso dello stelo, all'insu', negli assi della vista.
+static func _stelo() -> Vector3:
+	var a := deg_to_rad(posti_gamba().gamba[2])
+	return Vector3(-cos(a), -sin(a), 0)
+
+
+func _sospendi() -> void:
+	if _gamba == null:
+		return
+	var g := posti_gamba()
+	_gamba.corsa = g.corsa_a_terra * (1.0 - clampf(alzata / APPESA, 0.0, 1.0))
+	_sposta("scocca", _stelo() * _scocca() / 1000.0)
+	var via := Vector3.ZERO  # strada della gamba, nel suo sistema: verso la ruota, avanti, lungo lo stelo
+	var punti: Array = g.percorsi.gamba
+	var lungo := 0.0
+	for i in punti.size() - 1:
+		lungo += _v3(punti[i]).distance_to(_v3(punti[i + 1]))
+	var resta := lungo * gamba_tolta
+	for i in punti.size() - 1:
+		var tratto := _v3(punti[i]).distance_to(_v3(punti[i + 1]))
+		via = _v3(punti[i]).lerp(_v3(punti[i + 1]), minf(1.0, resta / tratto))
+		if resta <= tratto:
+			break
+		resta -= tratto
+	var fuori := Vector3(_stelo().y, -_stelo().x, 0)
+	_sposta("gamba", (_stelo() * (g.abbassa * montante_abbassato + via.z) + fuori * via.x + Vector3(0, 0, -via.y)) / 1000.0)
+	_segui()
+
+
+static func _v3(a: Array) -> Vector3:
+	return Vector3(a[0], a[1], a[2])
+
+
+## Cerchio, gomma e valvola escono insieme; i bulloni prima, da soli.
+func _ruota(usato: bool) -> void:
+	var p := posti()
+	var c := Parte.carica("cerchio_ant")
+	var r := c.quota("interasse_fori") / 2.0
+	_metti("ruota", Node3D.new(), Transform3D(Basis(), qui(0, 0, p.ruota)))
+	_aggiungi("cerchio", "cerchio_ant", usato, Transform3D(), pezzi["ruota"])
+	_aggiungi("gomma", "pneumatico_ant", usato, Transform3D(Basis.from_scale(Vector3(1, 1, mano)), Vector3.ZERO), pezzi["ruota"])  # a sinistra le scritte non si specchiano
+	_aggiungi("valvola", "valvola_ruota", usato, Transform3D(Basis(Vector3.BACK, deg_to_rad(p.valvola[2])), Vector3(p.valvola[0], p.valvola[1], 0)), pezzi["ruota"])
+	for i in BULLONI:
+		var a := TAU * i / BULLONI
+		_aggiungi("bullone ruota %d" % i, "bullone_ruota", usato, Transform3D(Basis(), qui(r * cos(a), r * sin(a), p.ruota + p.sede_bullone)))
+
+
+func _impianti(usato: bool, sinistra: bool, interna: float) -> void:
+	var p := posti()
+	var t: Dictionary = p.tubo
+	var tubo := Parte.carica("tubo_freno_ant")
+	var ro := Parte.carica("rondella_tubo_ant").quota("spessore")
+	var so := tubo.quota("spessore_occhiello")
+	var girata := Basis(Vector3.RIGHT, PI)
+	var sulla_pinza := _g(t.attacco)
+	_aggiungi("rondella 0", "rondella_tubo_ant", usato, Transform3D(Basis(), sulla_pinza - Vector3(0, ro, 0)), pezzi["pinza"])
+	_aggiungi("rondella 1", "rondella_tubo_ant", usato, Transform3D(Basis(), sulla_pinza - Vector3(0, ro * 2.0 + so, 0)), pezzi["pinza"])
+	_aggiungi("vite tubo", "vite_tubo_ant", usato, Transform3D(girata, sulla_pinza - Vector3(0, ro * 2.0 + so, 0)), pezzi["pinza"])
+	_tubo = TuboFlessibile.new()
+	_tubo.prepara(tubo, _stato("tubo_freno_ant", usato), tubo.quota("fine_occhiello"))
+	_metti("tubo", _tubo, Transform3D())
+	var verso := _g(t.verso_capo).normalized()
+	_aggiungi("raccordo", "raccordo_tubo_ant", usato, Transform3D(_asse(verso), qui(t.capo[0], t.capo[1], t.capo[2]) - verso * tubo.quota("lunghezza_filetto_femmina") - qui(0, 0, 0)), pezzi["scocca"])
+	_segui()
+	# sensore giri: Y = lungo la sonda verso fuori, X = verso la sua vite
+	var a := deg_to_rad(p.sensore[1])
+	var lungo := _g([cos(a), sin(a), 0])
+	var orecchia := _g([sin(a), -cos(a), 0])
+	var sede := Transform3D(Basis(orecchia, lungo, orecchia.cross(lungo)), qui(p.sensore[0] * cos(a), p.sensore[0] * sin(a), p.sensore[2]))
+	var sensore := Parte.carica("sensore_giri_ant")
+	_aggiungi("sensore", "sensore_giri_ant", usato, sede)
+	_aggiungi("vite sensore", "vite_sensore_ant", usato, sede * Transform3D(Basis(), Vector3(sensore.quota("distanza_vite"), sensore.quota("spessore_flangia"), 0)))
+	_aggiungi("parapolvere", "parapolvere_ant", usato, Transform3D(Basis(), qui(0, 0, 0)))
+	for i in p.viti_parapolvere.size():
+		var q: Array = p.viti_parapolvere[i]
+		_aggiungi("vite parapolvere %d" % i, "vite_parapolvere_ant", usato, Transform3D(Basis(), qui(q[0], q[1], p.parapolvere_z + Parte.carica("parapolvere_ant").quota("spessore"))))
+	_spia = "spia_finita" if usato else "spia"
+	if not sinistra:
+		_aggiungi("spia", "spia_pastiglie_ant", usato, Transform3D(Basis(), qui(0, p.pistone[0], interna)))
+
+
+## Un verso dal sistema del disco a quello della vista.
+static func _g(v: Array) -> Vector3:
+	return Vector3(v[0], v[2], -v[1])
+
+
+## Base con Y lungo `verso`.
+static func _asse(verso: Vector3) -> Basis:
+	return Basis(Quaternion(Vector3.UP, verso))
+
+
+## Il tubo va dall'occhiello sulla pinza alla staffa del montante e poi alla scocca, dovunque siano. Gli stessi conti in tests/tubo.py.
+func _segui() -> void:
+	if _tubo == null or not pezzi.has("raccordo"):
+		return
+	var t: Dictionary = posti().tubo
+	var sotto := Parte.carica("rondella_tubo_ant").quota("spessore") + Parte.carica("tubo_freno_ant").quota("spessore_occhiello") / 2.0
+	var occhiello: Vector3 = pezzi["pinza"].position * 1000.0 + _g(t.attacco) - Vector3(0, sotto, 0)
+	occhiello += _g(posti().tubo_stacco) * minf(1.0, tubo_tolto * 5.0)  # prima si scosta dalla pinza, poi si sfila dalle staffe
+	_tubo.piega(occhiello, _g(t.verso).normalized(), qui(t.gommino[0], t.gommino[1], t.gommino[2]), _g(t.verso_gommino).normalized(),
+			qui(t.capo[0], t.capo[1], t.capo[2]) + _stelo() * _scocca(), _g(t.verso_capo).normalized(), Vector3.UP, tubo_sganciato)
+
+
+func _via(nome: String, v: float, in_piu := Vector3.ZERO, strada := "") -> void:
+	_sposta(nome, (_lungo(strada if strada else nome, v) + in_piu) / 1000.0)
+
+
+## Punto della strada di uscita, a velocita' costante. mm, assi della vista.
+static func _lungo(strada: String, v: float) -> Vector3:
+	var punti: Array = posti().percorsi[strada].map(func(q: Array) -> Vector3: return Vector3(q[0], q[2], -q[1]))
+	var lungo := 0.0
+	for i in punti.size() - 1:
+		lungo += punti[i].distance_to(punti[i + 1])
+	var resta := lungo * v
+	for i in punti.size() - 1:
+		var tratto: float = punti[i].distance_to(punti[i + 1])
+		if resta <= tratto:
+			return punti[i].lerp(punti[i + 1], resta / tratto)
+		resta -= tratto
+	return punti[-1]
+
+
+func valori(proprieta: String) -> String:
+	return ("%.1f" % sporgenza).replace(".", ",") if proprieta == "pistoncino_dentro" else ""
+
+
+## Altezza del pavimento: -X e' l'alto.
+func suolo() -> float:
+	return (Parte.carica("colonna_montante").quota("altezza_asse") + _staccata()) / 1000.0
+
+
+## Ombra sotto la gomma: c'e' solo quando poggia.
+func impronta() -> Array:
+	return [Vector3(suolo(), 0, 0), 1.0 - _staccata() / ALZATA] if ruota_tolta == 0.0 else []

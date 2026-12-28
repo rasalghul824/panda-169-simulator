@@ -1,0 +1,94 @@
+{
+ "id": "vite_duomo_ant",
+ "nome": "Vite del duomo",
+ "gruppo": "sospensione_anteriore",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 6,
+ "nota": "Tre per lato: febi e Metzger ne danno tre col supporto. Coppia della casa NON trovata. Il gioco usa un ordine di grandezza preso da altre Mercedes: 20-30 Nm. Cercarla sul manuale ufficiale.",
+ "codici": {
+  "oem": [],
+  "equivalenti": []
+ },
+ "materiale": {
+  "nome": "acciaio zincato",
+  "densita_kg_m3": 7850
+ },
+ "quote": {
+  "diametro_filetto": {
+   "valore": 10.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_duomo",
+   "nota": "Gli inserti del supporto sono M10 x 1,5."
+  },
+  "passo_filetto": {
+   "valore": 1.5,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_duomo"
+  },
+  "lunghezza": {
+   "valore": 22.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "chiave": {
+   "valore": 13.0,
+   "unita": "mm",
+   "stato": "da_confermare"
+  },
+  "altezza_testa": {
+   "valore": 8.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_flangia": {
+   "valore": 20.0,
+   "unita": "mm",
+   "stato": "stimato"
+  }
+ },
+ "varianti": {
+  "nuova": {
+   "etichetta": "Nuova",
+   "modello": "res://modelli/vite_duomo_ant_nuova.glb"
+  },
+  "usata": {
+   "etichetta": "Usata",
+   "modello": "res://modelli/vite_duomo_ant_usata.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Guarda filetto e testa.",
+  "nuova": {
+   "esito": 0,
+   "testo": "Buona. Filetto pulito."
+  },
+  "usata": {
+   "esito": 0,
+   "testo": "Ruggine sul filetto: pulirlo, o la coppia letta è sbagliata."
+  }
+ },
+ "mostra": [
+  [
+   "Filetto",
+   "diametro_filetto"
+  ],
+  [
+   "Lunghezza",
+   "lunghezza"
+  ],
+  [
+   "Chiave",
+   "chiave"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+X"
+ },
+ "fonti": {
+  "autodoc_duomo": "https://www.autodoc.de/autoteile/oem/a2473230020"
+ }
+}

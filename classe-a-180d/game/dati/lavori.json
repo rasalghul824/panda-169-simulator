@@ -11,6 +11,22 @@
     "mazzuolo",
     ""
    ]
+  },
+  "sospensione_anteriore": {
+   "montante_abbassato": [
+    "leva",
+    "cric"
+   ]
+  },
+  "gamba_ant": {
+   "compressa": [
+    "compressore_molle",
+    "compressore_molle"
+   ],
+   "rilasciata": [
+    "compressore_molle",
+    "compressore_molle"
+   ]
   }
  },
  "nota_non_serve": "Passo -> passi che si possono saltare per arrivarci.",
@@ -118,11 +134,88 @@
     "bulloni_ruota_tolti",
     "ruota_tolta"
    ]
+  },
+  "sospensione_anteriore": {
+   "tubo_sganciato": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta"
+   ],
+   "vite_morsetto_tolta": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "tubo_sganciato"
+   ],
+   "montante_abbassato": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "tubo_sganciato",
+    "vite_morsetto_tolta"
+   ],
+   "viti_duomo_tolte": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "tubo_sganciato",
+    "vite_morsetto_tolta",
+    "montante_abbassato"
+   ],
+   "gamba_tolta": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "tubo_sganciato",
+    "vite_morsetto_tolta",
+    "montante_abbassato",
+    "viti_duomo_tolte"
+   ]
+  },
+  "gamba_ant": {
+   "dado_tolto": [
+    "compressa"
+   ],
+   "testa_tolta": [
+    "compressa",
+    "dado_tolto"
+   ],
+   "rilasciata": [
+    "compressa",
+    "dado_tolto",
+    "testa_tolta"
+   ],
+   "molla_tolta": [
+    "compressa",
+    "dado_tolto",
+    "testa_tolta",
+    "rilasciata"
+   ],
+   "tampone_tolto": [
+    "compressa",
+    "dado_tolto",
+    "testa_tolta",
+    "rilasciata",
+    "molla_tolta"
+   ],
+   "ammortizzatore_tolto": [
+    "compressa",
+    "dado_tolto",
+    "testa_tolta",
+    "rilasciata",
+    "molla_tolta",
+    "tampone_tolto"
+   ]
   }
  },
  "nota_allenta": "Passo -> proprieta' di cui si allentano solo le viti, senza toglierle.",
  "allenta": {
   "freno_anteriore": {
+   "alzata": [
+    "bulloni_ruota_tolti"
+   ]
+  },
+  "sospensione_anteriore": {
    "alzata": [
     "bulloni_ruota_tolti"
    ]
@@ -132,11 +225,19 @@
  "accosta": {
   "freno_anteriore": [
    "bulloni_ruota_tolti"
+  ],
+  "sospensione_anteriore": [
+   "bulloni_ruota_tolti"
   ]
  },
  "nota_riprendi": "Passo -> proprieta' di cui si danno adesso le coppie rimaste in sospeso.",
  "riprendi": {
   "freno_anteriore": {
+   "alzata": [
+    "bulloni_ruota_tolti"
+   ]
+  },
+  "sospensione_anteriore": {
    "alzata": [
     "bulloni_ruota_tolti"
    ]
@@ -148,6 +249,10 @@
   "vite_pinza_ant": [
    "esagono",
    15
+  ],
+  "dado_stelo_ant": [
+   "brugola",
+   7
   ]
  },
  "candele": [],
@@ -166,17 +271,24 @@
  "no_avvitatore": [
   "vite_tubo_ant",
   "vite_sensore_ant",
-  "vite_parapolvere_ant"
+  "vite_parapolvere_ant",
+  "dado_stelo_ant",
+  "vite_morsetto_ant"
  ],
  "da_buttare": [
-  "vite_pinza_ant"
+  "vite_pinza_ant",
+  "dado_stelo_ant",
+  "vite_morsetto_ant"
  ],
  "serraggio": {},
  "usuali": {
   "vite_tubo_ant": 30,
   "raccordo_tubo_ant": 14,
   "vite_sensore_ant": 8,
-  "vite_parapolvere_ant": 8
+  "vite_parapolvere_ant": 8,
+  "dado_stelo_ant": 60,
+  "vite_duomo_ant": 25,
+  "vite_morsetto_ant": 100
  },
  "usuali_diametro": [
   [
@@ -224,5 +336,12 @@
    45
   ]
  ],
- "nota_usuali": "Coppie quando la scheda non ne ha: ordine di grandezza per viti di quel diametro, NON di quest'auto. Il gioco lo scrive ogni volta. Vite forata: da 18 a 40 Nm su altre auto trovate in rete, quella della casa per questa non c'e'."
+ "nota_usuali": "Coppie quando la scheda non ne ha: ordine di grandezza per viti di quel diametro, NON di quest'auto. Il gioco lo scrive ogni volta. Vite forata: da 18 a 40 Nm su altre auto trovate in rete, quella della casa per questa non c'e'. Dado dello stelo, viti del duomo e del morsetto: 50-80, 20-30 e 95-110 Nm su altre Mercedes (docs/FONTI.md, coppie_altre_mercedes).",
+ "nota_prima": "Viste al banco: [vista, passo] che portano li' il gruppo. Nei lavori dei clienti il loro tempo si conta, i passi non si rifanno.",
+ "prima": {
+  "gamba_ant": [
+   "sospensione_anteriore",
+   "gamba_tolta"
+  ]
+ }
 }

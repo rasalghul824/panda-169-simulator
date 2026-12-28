@@ -44,7 +44,16 @@
   "raccordo": 3,
   "sensore": 45,
   "parapolvere": 25,
-  "spia": 10
+  "spia": 10,
+  "ammortizzatore": 95,
+  "molla": 71,
+  "tampone": 20,
+  "cuffia_ammortizzatore": 20,
+  "cuscinetto_ammortizzatore": 15,
+  "supporto_ammortizzatore": 35,
+  "staffa": 15,
+  "gancio": 2,
+  "duomo": 400
  },
  "stime_gruppo": {},
  "altro": 60,

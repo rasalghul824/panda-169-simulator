@@ -235,13 +235,14 @@ func inizia_riparazione(l: Dictionary) -> void:
 	var firma := Smontaggi.firma(_passi)
 	if l.officina.get("firma", "") != firma or l.officina.get("pezzo", "") != pezzo_in_mano(l):
 		l.officina = {"firma": firma, "pezzo": pezzo_in_mano(l), "passo": 0, "viti": {}, "secondi": 0, "errori": 0, "aiuti": 0, "rotte": []}
+		carriera.passa(_strada.prima)
 	modo = "ripara"
 	_apri_al_passo(_strada.vista, "usurati" if Carriera.vecchia(l) else "nuovi", false, l.officina)
 	if not l.montato:
 		metti_variante(l.ordine.pezzo, _stato_vecchio(l))
 	elif Carriera.vecchia(l):
 		metti_variante(l.montato, "")
-	_pannello(Carriera.nome_pezzo(pezzo_in_mano(l)), "%s, l'auto di %s." % ["Lato destro" if visore.AUTO[_strada.vista][3] else "In officina", l.nome])
+	_pannello(Carriera.nome_pezzo(pezzo_in_mano(l)), "%s, l'auto di %s.%s" % ["Lato destro" if visore.AUTO[_strada.vista][3] else "In officina", l.nome, " Al banco: smontarlo dall'auto e rimetterlo costa %d minuti, già contati." % _strada.prima if _strada.prima else ""])
 
 
 ## Il pezzo tolto e' rovinato solo se la diagnosi era giusta.

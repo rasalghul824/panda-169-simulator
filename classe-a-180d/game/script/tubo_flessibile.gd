@@ -7,7 +7,7 @@ const PASSO := 5.0  ## mm
 const MEZZO_GOMMINO := 12.5
 
 var punti := PackedVector3Array()    ## Linea d'asse in mm, un punto per osso.
-var tensione := 0.0                  ## Distanza tra raccordo e gommino divisa per il tubo disponibile. 1 = teso.
+var tensione := 0.0                  ## Distanza tra gli attacchi divisa per il tubo disponibile, nel tratto che tira di piu. 1 = teso.
 var _s0: float  ## Fine del raccordo maschio, rigido.
 var _g: float
 var _s1: float  ## Inizio del raccordo femmina.
@@ -50,15 +50,20 @@ func prepara(parte: Parte, variante: String, rigido := 40.0) -> void:
 	_mesh.skeleton = NodePath("..")
 
 
-## Tutto in mm. a, da = punta del maschio e verso d'uscita; g, dg = centro del gommino; b, db = punta della femmina.
-func piega(a: Vector3, da: Vector3, g: Vector3, dg: Vector3, b: Vector3, db: Vector3, verso_x := Vector3.ZERO) -> void:
+## Tutto in mm. sganciato: 1 = il gommino e' fuori dalla staffa e il tubo fa una curva sola. a, da = punta del maschio e verso d'uscita; g, dg = centro del gommino; b, db = punta della femmina.
+func piega(a: Vector3, da: Vector3, g: Vector3, dg: Vector3, b: Vector3, db: Vector3, verso_x := Vector3.ZERO, sganciato := 0.0) -> void:
+	if sganciato > 0.0:
+		var c := _curva(a + da * _s0, da, b - db * (_lunghezza - _s1), db, _s1 - _s0)
+		var qui := _g - _s0
+		g = g.lerp(c.sample_baked(qui), sganciato)
+		dg = dg.lerp((c.sample_baked(qui + 2.0) - c.sample_baked(qui - 2.0)).normalized(), sganciato).normalized()
 	var l1 := _g - MEZZO_GOMMINO - _s0
 	var l2 := _s1 - _g - MEZZO_GOMMINO
 	var p1 := a + da * _s0
 	var q1 := g - dg * MEZZO_GOMMINO
 	var p2 := g + dg * MEZZO_GOMMINO
 	var q2 := b - db * (_lunghezza - _s1)
-	tensione = p1.distance_to(q1) / l1
+	tensione = maxf(p1.distance_to(q1) / l1, p2.distance_to(q2) / l2)
 	var c1 := _curva(p1, da, q1, dg, l1)
 	var c2 := _curva(p2, dg, q2, db, l2)
 	punti.clear()

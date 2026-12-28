@@ -144,9 +144,10 @@ func _a_mano(visore: Node) -> void:
 	var giri := 0
 	while l.agganciata() and giri < 200:
 		l.tira(30.0)
-		if absf(l._angolo) >= 100.0:
+		if absf(l._angolo) >= minf(l.viti[0].arco, 200.0) * 0.5 - 0.1:  # in fondo alla corsa che i vicini lasciano
 			l.tira(-200.0)
 		giri += 1
+	print("DBG arco ", l.viti[0].arco, " ", l.messaggio)
 	verifica(l.viti[0].fatta and giri < 60, "svitata tirando la leva, %d colpi" % giri)
 	l.a_mano = false
 	visore.attrezzi.button_pressed = false

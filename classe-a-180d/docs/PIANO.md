@@ -8,7 +8,9 @@ Un passo per chat, il primo non finito. Troppo grande: dividerlo in a, b, c. La 
 | 1a | Freno anteriore: disco, pastiglie, pinza, supporto, mozzo | **Fatto** il 27 dicembre 2026 |
 | 1b | Ruota anteriore: cerchio, gomma, bulloni, valvola | **Fatto** il 27 dicembre 2026 |
 | 1c | Tubo del freno, sensore giri, parapolvere, spia pastiglie, spaccato del cuscinetto | **Fatto** il 28 dicembre 2026 |
-| 2 | Sospensione anteriore e semiassi | **Prossimo** |
+| 2a | Montante vero, ammortizzatore, molla, supporto; gamba tolta e aperta al banco | **Fatto** il 28 dicembre 2026 |
+| 2b | Braccio, sfera, barra stabilizzatrice, biellette, telaietto davanti quanto basta | **Prossimo** |
+| 2c | Semiassi, smontaggio del mozzo, cuscinetto rumoroso |  |
 | 3 | Ruota e freno posteriore, freno di stazionamento |  |
 | 4 | Sospensione posteriore |  |
 | 5 | Sterzo |  |
@@ -38,14 +40,15 @@ Un passo per chat, il primo non finito. Troppo grande: dividerlo in a, b, c. La 
 
 Cose lasciate indietro nel passo 0 ("gioco vicino" = quello nella cartella `game/` della repo).
 
-- **2**: L'ammortizzatore deve passare tra gomma e montante: la gomma arriva a z -102 nel sistema del disco. `alzata` oggi muove il pavimento: con l'auto intera va rifatta.
-  Rifare `montante_ant` (provvisorio) e togliere `cavalletto_freno`; il gancio della pinza va sulla molla. Il mozzo si smonta qui: lo spaccato c'e' gia' (variante `spaccato`), si puo' aggiungere il guasto del cuscinetto rumoroso.
-  Sul montante nuovo servono: bugna del sensore giri (`sensore` in `freno_ant.json`, terna in `freno_ant.py`) e tre attacchi del parapolvere. Il tubo freno va portato dalle staffe del cavalletto a quelle vere, su ammortizzatore e scocca (`tubo`), poi riprovato con sterzo e molleggio.
-  Il collo dell'occhiello punta verso l'asse ruota: controllare che non tocchi la semiasse.
-  Portare `soffietto.gd` se serve per le cuffie. `tubo_flessibile.gd` c'e' gia'.
+- **2b**: Togliere `colonna_montante`: il montante lo reggono braccio e sfera. La sfera e' prevista in `sospensione_ant.json` (`sfera`, [106, -34], stimata) e il montante ha gia' la sede. La bielletta si attacca all'aletta sull'ammortizzatore (`attacco_staffa`).
+  Lo smontaggio della gamba va completato: staccare la bielletta, e la sfera se serve, prima di abbassare il montante. Cercare le coppie vere, anche quelle della gamba.
+  Riprovare i percorsi: gamba, pinza, tubo con sterzo (`tests/test_sospensione_ant.py`). Portare `soffietto.gd` se serve per la cuffia della sfera.
+- **2c**: Lo spaccato del mozzo c'e' gia' (variante `spaccato`): aggiungere il guasto del cuscinetto rumoroso. Scanalato 32 mm da catalogo, 33 denti stimati: cercare la semiasse della 177.010. Il collo dell'occhiello del tubo non deve toccarla. Forse il sensore giri entra dalla finestra in basso del montante: guardare.
 - **3**: Cerchio, gomma, bulloni e valvola sono gia' pronti: riusarli.
 - **4**: Prima leggere "Sospensioni" in `AUTO.md`: ponte torcente, salvo codice U55.
+- **5**: Il montante ha un braccio per la testina (`testina` in `sospensione_ant.json`, stimato). Sterzata massima: 36 gradi stimati.
 - **6**: Il tubo rigido davanti e' uno spezzone (`raccordo_tubo_ant`). Lo spurgo oggi si legge soltanto.
+- **15**: `duomo_ant` e' un tratto di scocca inventato: rifarlo col passaruota vero, e con lui l'attacco del tubo freno.
 - **18**: Mancano cavo e spina di sensore giri e spia pastiglie. Portare il banco dei cavi (`script/cavi/`) e `strumenti/percorsi_elettrici.py`.
 - **19**: Il banco da esercizio di `schema_elettrico.json` diventa lo schema vero.
 - **21**: Portare stazione di ricarica e fisica del gas: vanno rifatte per R-1234yf, se e' lui.

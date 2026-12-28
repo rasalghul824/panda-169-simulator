@@ -2717,47 +2717,32 @@
  "montante_ant_nuovo": {
   "file": "montante_ant_nuovo",
   "min_mm": [
-   -159.0619,
-   -119.0618,
-   -95.4678
+   -211.078,
+   -192.6389,
+   -99.5039
   ],
   "lati_mm": [
-   288.9,
-   134.82,
-   250.38
+   342.72,
+   211.68,
+   302.4
   ],
-  "passo_mm": 3.21,
-  "raggio_mm": 3.21
+  "passo_mm": 5.04,
+  "raggio_mm": 5.04
  },
  "montante_ant_usato": {
   "file": "montante_ant_nuovo",
   "min_mm": [
-   -159.0619,
-   -119.0618,
-   -95.4678
+   -211.078,
+   -192.6389,
+   -99.5039
   ],
   "lati_mm": [
-   288.9,
-   134.82,
-   250.38
+   342.72,
+   211.68,
+   302.4
   ],
-  "passo_mm": 3.21,
-  "raggio_mm": 3.21
- },
- "cavalletto_freno_nuova": {
-  "file": "cavalletto_freno_nuova",
-  "min_mm": [
-   -440.91,
-   -400.41,
-   -286.4097
-  ],
-  "lati_mm": [
-   796.95,
-   496.65,
-   623.7
-  ],
-  "passo_mm": 11.55,
-  "raggio_mm": 11.55
+  "passo_mm": 5.04,
+  "raggio_mm": 5.04
  },
  "vite_pinza_ant_nuova": {
   "file": "vite_pinza_ant_nuova",
@@ -3391,5 +3376,367 @@
   ],
   "passo_mm": 1.1,
   "raggio_mm": 1.2
+ },
+ "ammortizzatore_ant_nuovo": {
+  "file": "ammortizzatore_ant_nuovo",
+  "min_mm": [
+   -100.648,
+   -10.648,
+   -100.648
+  ],
+  "lati_mm": [
+   203.28,
+   614.68,
+   232.32
+  ],
+  "passo_mm": 4.84,
+  "raggio_mm": 4.84
+ },
+ "ammortizzatore_ant_trasudante": {
+  "file": "ammortizzatore_ant_nuovo",
+  "min_mm": [
+   -100.648,
+   -10.648,
+   -100.648
+  ],
+  "lati_mm": [
+   203.28,
+   614.68,
+   232.32
+  ],
+  "passo_mm": 4.84,
+  "raggio_mm": 4.84
+ },
+ "molla_ant_nuova": {
+  "file": "molla_ant_nuova",
+  "min_mm": [
+   -82.6718,
+   -8.778,
+   -82.6745
+  ],
+  "lati_mm": [
+   167.58,
+   426.93,
+   175.56
+  ],
+  "passo_mm": 3.99,
+  "raggio_mm": 3.99
+ },
+ "molla_ant_spezzata": {
+  "file": "molla_ant_spezzata",
+  "min_mm": [
+   -82.6766,
+   0.5175,
+   -82.6766
+  ],
+  "lati_mm": [
+   167.58,
+   414.96,
+   175.56
+  ],
+  "passo_mm": 3.99,
+  "raggio_mm": 3.99
+ },
+ "supporto_ammortizzatore_ant_ceduto": {
+  "file": "supporto_ammortizzatore_ant_ceduto",
+  "min_mm": [
+   -97.2592,
+   -45.998,
+   -75.1528
+  ],
+  "lati_mm": [
+   173.31,
+   63.6,
+   152.64
+  ],
+  "passo_mm": 1.59,
+  "raggio_mm": 1.59
+ },
+ "supporto_ammortizzatore_ant_nuovo": {
+  "file": "supporto_ammortizzatore_ant_nuovo",
+  "min_mm": [
+   -97.2592,
+   -45.998,
+   -75.1528
+  ],
+  "lati_mm": [
+   173.31,
+   63.6,
+   152.64
+  ],
+  "passo_mm": 1.59,
+  "raggio_mm": 1.59
+ },
+ "cuscinetto_ammortizzatore_ant_consumato": {
+  "file": "cuscinetto_ammortizzatore_ant_consumato",
+  "min_mm": [
+   -61.994,
+   -37.294,
+   -61.994
+  ],
+  "lati_mm": [
+   124.44,
+   31.62,
+   128.52
+  ],
+  "passo_mm": 1.02,
+  "raggio_mm": 1.02
+ },
+ "cuscinetto_ammortizzatore_ant_nuovo": {
+  "file": "cuscinetto_ammortizzatore_ant_consumato",
+  "min_mm": [
+   -61.994,
+   -37.294,
+   -61.994
+  ],
+  "lati_mm": [
+   124.44,
+   31.62,
+   128.52
+  ],
+  "passo_mm": 1.02,
+  "raggio_mm": 1.02
+ },
+ "tampone_ant_nuovo": {
+  "file": "tampone_ant_nuovo",
+  "min_mm": [
+   -34.828,
+   -100.878,
+   -34.828
+  ],
+  "lati_mm": [
+   71.34,
+   93.96,
+   83.52
+  ],
+  "passo_mm": 1.74,
+  "raggio_mm": 1.74
+ },
+ "tampone_ant_sbriciolato": {
+  "file": "tampone_ant_sbriciolato",
+  "min_mm": [
+   -34.828,
+   -68.7524,
+   -34.828
+  ],
+  "lati_mm": [
+   71.34,
+   60.9,
+   73.08
+  ],
+  "passo_mm": 1.74,
+  "raggio_mm": 1.74
+ },
+ "cuffia_ammortizzatore_ant_nuova": {
+  "file": "cuffia_ammortizzatore_ant_nuova",
+  "min_mm": [
+   -57.5709,
+   -241.482,
+   -57.5709
+  ],
+  "lati_mm": [
+   115.21,
+   213.56,
+   126.45
+  ],
+  "passo_mm": 2.81,
+  "raggio_mm": 2.81
+ },
+ "cuffia_ammortizzatore_ant_strappata": {
+  "file": "cuffia_ammortizzatore_ant_strappata",
+  "min_mm": [
+   -57.5709,
+   -241.482,
+   -57.5709
+  ],
+  "lati_mm": [
+   115.21,
+   213.56,
+   126.45
+  ],
+  "passo_mm": 2.81,
+  "raggio_mm": 2.81
+ },
+ "dado_stelo_ant_nuovo": {
+  "file": "dado_stelo_ant_nuovo",
+  "min_mm": [
+   -14.534,
+   -1.034,
+   -14.534
+  ],
+  "lati_mm": [
+   29.14,
+   16.45,
+   31.02
+  ],
+  "passo_mm": 0.47,
+  "raggio_mm": 0.47
+ },
+ "dado_stelo_ant_usato": {
+  "file": "dado_stelo_ant_nuovo",
+  "min_mm": [
+   -14.534,
+   -1.034,
+   -14.534
+  ],
+  "lati_mm": [
+   29.14,
+   16.45,
+   31.02
+  ],
+  "passo_mm": 0.47,
+  "raggio_mm": 0.47
+ },
+ "vite_duomo_ant_nuova": {
+  "file": "vite_duomo_ant_nuova",
+  "min_mm": [
+   -11.386,
+   -23.386,
+   -11.386
+  ],
+  "lati_mm": [
+   23.31,
+   33.39,
+   25.2
+  ],
+  "passo_mm": 0.63,
+  "raggio_mm": 0.63
+ },
+ "vite_duomo_ant_usata": {
+  "file": "vite_duomo_ant_nuova",
+  "min_mm": [
+   -11.386,
+   -23.386,
+   -11.386
+  ],
+  "lati_mm": [
+   23.31,
+   33.39,
+   25.2
+  ],
+  "passo_mm": 0.63,
+  "raggio_mm": 0.63
+ },
+ "vite_morsetto_ant_nuova": {
+  "file": "vite_morsetto_ant_nuova",
+  "min_mm": [
+   -13.628,
+   -49.628,
+   -13.628
+  ],
+  "lati_mm": [
+   27.38,
+   60.68,
+   29.6
+  ],
+  "passo_mm": 0.74,
+  "raggio_mm": 0.74
+ },
+ "vite_morsetto_ant_usata": {
+  "file": "vite_morsetto_ant_nuova",
+  "min_mm": [
+   -13.628,
+   -49.628,
+   -13.628
+  ],
+  "lati_mm": [
+   27.38,
+   60.68,
+   29.6
+  ],
+  "passo_mm": 0.74,
+  "raggio_mm": 0.74
+ },
+ "duomo_ant_nuovo": {
+  "file": "duomo_ant_nuovo",
+  "min_mm": [
+   -692.6313,
+   -359.7207,
+   -213.977
+  ],
+  "lati_mm": [
+   572.0,
+   260.0,
+   364.0
+  ],
+  "passo_mm": 4.0,
+  "raggio_mm": 8.0,
+  "guscio": true
+ },
+ "duomo_ant_usato": {
+  "file": "duomo_ant_nuovo",
+  "min_mm": [
+   -692.6313,
+   -359.7207,
+   -213.977
+  ],
+  "lati_mm": [
+   572.0,
+   260.0,
+   364.0
+  ],
+  "passo_mm": 4.0,
+  "raggio_mm": 8.0,
+  "guscio": true
+ },
+ "staffa_tubo_ant_arrugginita": {
+  "file": "staffa_tubo_ant_arrugginita",
+  "min_mm": [
+   -179.1012,
+   -181.5575,
+   -88.1144
+  ],
+  "lati_mm": [
+   55.6,
+   82.01,
+   62.55
+  ],
+  "passo_mm": 1.39,
+  "raggio_mm": 1.39
+ },
+ "staffa_tubo_ant_nuova": {
+  "file": "staffa_tubo_ant_arrugginita",
+  "min_mm": [
+   -179.1012,
+   -181.5575,
+   -88.1144
+  ],
+  "lati_mm": [
+   55.6,
+   82.01,
+   62.55
+  ],
+  "passo_mm": 1.39,
+  "raggio_mm": 1.39
+ },
+ "gancio_pinza_nuovo": {
+  "file": "gancio_pinza_nuovo",
+  "min_mm": [
+   -426.8304,
+   -225.9426,
+   -266.6769
+  ],
+  "lati_mm": [
+   96.76,
+   195.88,
+   231.28
+  ],
+  "passo_mm": 2.36,
+  "raggio_mm": 2.36
+ },
+ "colonna_montante_nuova": {
+  "file": "colonna_montante_nuova",
+  "min_mm": [
+   80.316,
+   -388.684,
+   -269.684
+  ],
+  "lati_mm": [
+   261.24,
+   466.5,
+   566.02
+  ],
+  "passo_mm": 6.22,
+  "raggio_mm": 6.22
  }
 }

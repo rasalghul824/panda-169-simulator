@@ -1,0 +1,75 @@
+{
+ "id": "dado_stelo_ant",
+ "nome": "Dado dello stelo",
+ "gruppo": "sospensione_anteriore",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 2,
+ "nota": "Coppia della casa NON trovata. Il gioco usa un ordine di grandezza preso da altre Mercedes: 50-80 Nm. Cercarla sul manuale ufficiale.",
+ "codici": {
+  "oem": [],
+  "equivalenti": []
+ },
+ "materiale": {
+  "nome": "acciaio zincato",
+  "densita_kg_m3": 7850
+ },
+ "quote": {
+  "diametro_filetto": {
+   "valore": 14.0,
+   "unita": "mm",
+   "stato": "da_confermare"
+  },
+  "passo_filetto": {
+   "valore": 1.5,
+   "unita": "mm",
+   "stato": "da_confermare"
+  },
+  "chiave": {
+   "valore": 21.0,
+   "unita": "mm",
+   "stato": "da_confermare"
+  },
+  "altezza": {
+   "valore": 14.0,
+   "unita": "mm",
+   "stato": "stimato"
+  }
+ },
+ "varianti": {
+  "nuovo": {
+   "etichetta": "Nuovo",
+   "modello": "res://modelli/dado_stelo_ant_nuovo.glb"
+  },
+  "usato": {
+   "etichetta": "Usato",
+   "modello": "res://modelli/dado_stelo_ant_usato.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Guarda il filetto e l'esagono.",
+  "nuovo": {
+   "esito": 0,
+   "testo": "Autobloccante, nuovo. È lui che trattiene la molla."
+  },
+  "usato": {
+   "esito": 1,
+   "testo": "Già stretto una volta: il freno del filetto non tiene più. Si butta."
+  }
+ },
+ "mostra": [
+  [
+   "Filetto",
+   "diametro_filetto"
+  ],
+  [
+   "Chiave",
+   "chiave"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+X"
+ },
+ "fonti": {}
+}

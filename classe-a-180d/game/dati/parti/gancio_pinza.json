@@ -1,0 +1,47 @@
+{
+ "id": "gancio_pinza",
+ "nome": "Gancio di filo",
+ "gruppo": "attrezzatura",
+ "veicolo": "Attrezzatura, non dell'auto",
+ "quantita_per_auto": 0,
+ "codici": {
+  "oem": [],
+  "equivalenti": []
+ },
+ "materiale": {
+  "nome": "acciaio",
+  "densita_kg_m3": 7850
+ },
+ "quote": {
+  "diametro_filo": {
+   "valore": 5.2,
+   "unita": "mm",
+   "stato": "stimato"
+  }
+ },
+ "varianti": {
+  "nuovo": {
+   "etichetta": "Nuovo",
+   "modello": "res://modelli/gancio_pinza_nuovo.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Guardalo",
+  "invito": "Fil di ferro grosso, piegato a mano.",
+  "nuovo": {
+   "esito": 0,
+   "testo": "Non è un pezzo dell'auto. Appende la pinza alla molla: il tubo del freno non deve mai portare peso."
+  }
+ },
+ "mostra": [
+  [
+   "Filo",
+   "diametro_filo"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {}
+}

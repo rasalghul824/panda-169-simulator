@@ -1,0 +1,180 @@
+{
+ "id": "ammortizzatore_ant",
+ "nome": "Ammortizzatore anteriore",
+ "gruppo": "sospensione_anteriore",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 2,
+ "nota": "Lato destro. 'Va sulla 177.010' (Autodoc). Bitubo a gas, morsetto in basso, perno in alto. E' quello dell'assetto senza regolazione elettronica: con assetto ribassato o rialzato il codice cambia, si ordina col telaio.",
+ "codici": {
+  "oem": [
+   "A 177 323 02 00"
+  ],
+  "equivalenti": [
+   "Monroe G8668",
+   "Sachs 350 048"
+  ],
+  "altri_oem": [
+   "A 177 323 10 00",
+   "A 177 323 12 00",
+   "A 177 323 28 00"
+  ]
+ },
+ "materiale": {
+  "nome": "acciaio",
+  "densita_kg_m3": 7850
+ },
+ "massa_catalogo_kg": 4.26,
+ "massa_nota": "Monroe G8668.",
+ "quote": {
+  "lunghezza_estesa": {
+   "valore": 590.0,
+   "unita": "mm",
+   "stato": "da_foto",
+   "nota": "Foto Monroe, a scala sul morsetto da 55. Bilstein per la Classe B dice 548 / 382, senza la serie: non concorda."
+  },
+  "lunghezza_corpo": {
+   "valore": 355.0,
+   "unita": "mm",
+   "stato": "da_foto",
+   "nota": "Dal fondo al cappello."
+  },
+  "distanza_piattello": {
+   "valore": 298.0,
+   "unita": "mm",
+   "stato": "da_foto",
+   "nota": "Dal fondo al piano della molla."
+  },
+  "diametro_corpo": {
+   "valore": 58.0,
+   "unita": "mm",
+   "stato": "da_foto"
+  },
+  "diametro_morsetto": {
+   "valore": 55.0,
+   "unita": "mm",
+   "stato": "da_confermare",
+   "fonte": "motordoctor_ammo",
+   "nota": "Vedi il montante."
+  },
+  "quota_gradino": {
+   "valore": 77.0,
+   "unita": "mm",
+   "stato": "da_foto",
+   "nota": "Il gradino che appoggia sul morsetto."
+  },
+  "diametro_stelo": {
+   "valore": 22.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_ammortizzatori",
+   "nota": "Sachs 350 048 scrive 'ST36 / 22X162A': 36 di alesaggio, 22 di stelo. Lettura nostra della sigla."
+  },
+  "diametro_piattello": {
+   "valore": 180.0,
+   "unita": "mm",
+   "stato": "da_foto"
+  },
+  "diametro_centraggio": {
+   "valore": 120.0,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Il cono che tiene centrata la spira bassa."
+  },
+  "diametro_filetto": {
+   "valore": 14.0,
+   "unita": "mm",
+   "stato": "da_confermare",
+   "nota": "Dedotto dal foro del supporto: 15 di catalogo."
+  },
+  "passo_filetto": {
+   "valore": 1.5,
+   "unita": "mm",
+   "stato": "da_confermare"
+  },
+  "lunghezza_filetto": {
+   "valore": 36.0,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Dallo spallamento alla punta."
+  },
+  "chiave_esagonale": {
+   "valore": 7.0,
+   "unita": "mm",
+   "stato": "da_confermare",
+   "nota": "Per tenere fermo lo stelo. In foto la punta potrebbe avere un esagono esterno."
+  },
+  "quota_attacco_barra": {
+   "valore": 180.0,
+   "unita": "mm",
+   "stato": "da_foto",
+   "nota": "Altezza del foro della bielletta."
+  },
+  "distanza_attacco_barra": {
+   "valore": 48.0,
+   "unita": "mm",
+   "stato": "da_foto",
+   "nota": "Dall'asse al foro della bielletta."
+  },
+  "diametro_foro_barra": {
+   "valore": 12.2,
+   "unita": "mm",
+   "stato": "stimato"
+  }
+ },
+ "varianti": {
+  "nuovo": {
+   "etichetta": "Nuovo",
+   "modello": "res://modelli/ammortizzatore_ant_nuovo.glb"
+  },
+  "trasudante": {
+   "etichetta": "Che perde",
+   "modello": "res://modelli/ammortizzatore_ant_trasudante.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Guarda lo stelo e la parte sotto il cappello: olio?",
+  "nuovo": {
+   "esito": 0,
+   "testo": "Asciutto, stelo lucido. Spinto a mano rientra lento e regolare, e il gas lo fa tornare fuori."
+  },
+  "trasudante": {
+   "esito": 2,
+   "testo": "Olio che cola dal cappello: la tenuta è andata. Si cambia, sempre a coppie sullo stesso asse."
+  }
+ },
+ "mostra": [
+  [
+   "Tutto fuori",
+   "lunghezza_estesa"
+  ],
+  [
+   "Stelo",
+   "diametro_stelo"
+  ],
+  [
+   "Morsetto",
+   "diametro_morsetto"
+  ],
+  [
+   "Piattello",
+   "diametro_piattello"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+X"
+ },
+ "fonti": {
+  "foto_ammo": "https://www.autodoc.co.uk/monroe/21479709",
+  "autodoc_ammortizzatori": "https://www.autodoc.co.uk/car-parts/shock-absorber-10221/mercedes-benz/a-class/a-class-w177/142476-a-180-d-177-010",
+  "motordoctor_ammo": "https://www.motordoctor.de/stossdampfer/mercedes-benz/b-klasse/b-class-w247"
+ },
+ "codici_sinistro": {
+  "oem": [],
+  "equivalenti": [
+   "Monroe G8669",
+   "Sachs 350 047"
+  ]
+ }
+}

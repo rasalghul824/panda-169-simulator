@@ -33,7 +33,7 @@ static func viste(visore: Node) -> Array:
 	return visore.AUTO.keys()
 
 
-## {vista, passi (indici: prima si smonta, poi si rimonta), giro (quanti ne servono per averlo in mano), minuti, viti}. Vuoto se il pezzo non si smonta in nessuna vista.
+## {vista, passi (indici: prima si smonta, poi si rimonta), giro (quanti ne servono per averlo in mano), minuti, viti, prima (minuti per portarlo al banco, gia' contati)}. Vuoto se il pezzo non si smonta in nessuna vista.
 ## `sospetto` aiuta a scegliere il punto quando lo stesso pezzo sta in piu' posti: la lampada della targa, non quella della plafoniera.
 static func trova(id: String, sospetto := "", visore: Node = null) -> Dictionary:
 	var meglio := _cerca(id, sospetto)
@@ -65,7 +65,18 @@ static func _cerca(id: String, sospetto: String) -> Dictionary:
 		return qui + [0 if x[0] == casa else 1, x[1].ids.size(), x[1].minuti]
 	scelte.sort_custom(func(a: Array, b: Array) -> bool: return voto.call(a) < voto.call(b))
 	var s: Dictionary = scelte[0][1]
-	return {"vista": scelte[0][0], "passi": s.passi.map(func(x: Variant) -> int: return int(x)), "giro": int(s.giro), "minuti": int(s.minuti), "viti": int(s.viti)}
+	return {"vista": scelte[0][0], "passi": s.passi.map(func(x: Variant) -> int: return int(x)), "giro": int(s.giro), "minuti": int(s.minuti) + _prima(scelte[0][0]), "viti": int(s.viti), "prima": _prima(scelte[0][0])}
+
+
+## Minuti per portare al banco il gruppo di questa vista e poi rimetterlo sull'auto. 0 = si lavora gia' sull'auto.
+static func _prima(vista: String) -> int:
+	var p: Array = Serraggio.lavori().get("prima", {}).get(vista, [])
+	if p.is_empty() or not dati().viste.has(p[0]):
+		return 0
+	for s: Dictionary in dati().viste[p[0]].passi:
+		if s.passo == p[1]:
+			return int(s.minuti)
+	return 0
 
 
 ## Vero se il nome di un passo parla di una di queste parole: "sensori_staccati" e "sensore", "valvole_tolte" e "valvola".

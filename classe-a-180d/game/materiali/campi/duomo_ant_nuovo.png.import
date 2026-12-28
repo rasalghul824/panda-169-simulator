@@ -2,16 +2,16 @@
 
 importer="3d_texture"
 type="CompressedTexture3D"
-uid="uid://c40ss4esjuo5p"
-path="res://.godot/imported/cavalletto_freno_nuova.png-a3ee3c2342c1f5e68b2f9174de28a4b8.ctex3d"
+uid="uid://b87y2fxg2hw0p"
+path="res://.godot/imported/duomo_ant_nuovo.png-a1b9debb18935a81161acdbda51005d0.ctex3d"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://materiali/campi/cavalletto_freno_nuova.png"
-dest_files=["res://.godot/imported/cavalletto_freno_nuova.png-a3ee3c2342c1f5e68b2f9174de28a4b8.ctex3d"]
+source_file="res://materiali/campi/duomo_ant_nuovo.png"
+dest_files=["res://.godot/imported/duomo_ant_nuovo.png-a1b9debb18935a81161acdbda51005d0.ctex3d"]
 
 [params]
 
@@ -24,5 +24,5 @@ compress/hdr_compression=1
 compress/channel_pack=1
 mipmaps/generate=false
 mipmaps/limit=-1
-slices/horizontal=6
-slices/vertical=9
+slices/horizontal=7
+slices/vertical=13

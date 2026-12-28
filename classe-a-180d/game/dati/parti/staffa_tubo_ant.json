@@ -1,0 +1,65 @@
+{
+ "id": "staffa_tubo_ant",
+ "nome": "Staffa del tubo freno",
+ "gruppo": "freni_anteriori",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 2,
+ "nota": "Tiene il gommino a meta' del tubo. Forma inventata: che stia avvitata al montante si deduce da una bugna forata vista in foto. La sua vite e' saldata al modello, non si smonta.",
+ "codici": {
+  "oem": [],
+  "equivalenti": []
+ },
+ "materiale": {
+  "nome": "acciaio zincato",
+  "densita_kg_m3": 7850
+ },
+ "quote": {
+  "spessore": {
+   "valore": 2.5,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "larghezza": {
+   "valore": 24.0,
+   "unita": "mm",
+   "stato": "stimato"
+  }
+ },
+ "varianti": {
+  "nuova": {
+   "etichetta": "Nuova",
+   "modello": "res://modelli/staffa_tubo_ant_nuova.glb"
+  },
+  "arrugginita": {
+   "etichetta": "Arrugginita",
+   "modello": "res://modelli/staffa_tubo_ant_arrugginita.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Guarda la bocca che tiene il gommino.",
+  "nuova": {
+   "esito": 0,
+   "testo": "Dritta: il gommino entra a scatto e non gira."
+  },
+  "arrugginita": {
+   "esito": 0,
+   "testo": "Ruggine in superficie, bocca ancora buona."
+  }
+ },
+ "mostra": [
+  [
+   "Lamiera",
+   "spessore"
+  ],
+  [
+   "Larghezza",
+   "larghezza"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {}
+}

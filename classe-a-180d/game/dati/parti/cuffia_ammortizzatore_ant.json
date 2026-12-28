@@ -1,0 +1,105 @@
+{
+ "id": "cuffia_ammortizzatore_ant",
+ "nome": "Cuffia dell'ammortizzatore",
+ "gruppo": "sospensione_anteriore",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 2,
+ "codici": {
+  "oem": [],
+  "equivalenti": [
+   "febi 193286"
+  ]
+ },
+ "materiale": {
+  "nome": "plastica morbida",
+  "densita_kg_m3": 950
+ },
+ "massa_catalogo_kg": 0.077,
+ "massa_nota": "Original Imperium 360058.",
+ "quote": {
+  "lunghezza": {
+   "valore": 200.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_tamponi",
+   "nota": "Original Imperium 360058."
+  },
+  "diametro_interno_alto": {
+   "valore": 70.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_tamponi"
+  },
+  "diametro_interno_basso": {
+   "valore": 92.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_tamponi"
+  },
+  "spessore": {
+   "valore": 1.2,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "pieghe": {
+   "valore": 9,
+   "unita": "n",
+   "stato": "stimato"
+  },
+  "diametro_esterno_alto": {
+   "valore": 82.0,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Deve passare nella spira alta, 89 dentro."
+  },
+  "diametro_esterno": {
+   "valore": 104.0,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Deve passare nella molla, 124 dentro."
+  }
+ },
+ "varianti": {
+  "nuova": {
+   "etichetta": "Nuova",
+   "modello": "res://modelli/cuffia_ammortizzatore_ant_nuova.glb"
+  },
+  "strappata": {
+   "etichetta": "Strappata",
+   "modello": "res://modelli/cuffia_ammortizzatore_ant_strappata.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Cerca strappi tra le pieghe.",
+  "nuova": {
+   "esito": 0,
+   "testo": "Intera: tiene polvere e acqua lontane dallo stelo."
+  },
+  "strappata": {
+   "esito": 2,
+   "testo": "Strappata: la sabbia riga lo stelo e l'ammortizzatore comincia a perdere. Si cambia col tampone."
+  }
+ },
+ "mostra": [
+  [
+   "Lunghezza",
+   "lunghezza"
+  ],
+  [
+   "In alto",
+   "diametro_interno_alto"
+  ],
+  [
+   "In basso",
+   "diametro_interno_basso"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+X"
+ },
+ "fonti": {
+  "autodoc_tamponi": "https://www.autodoc.de/autoteile/stossdampfer-staubschutzsatz-und-anschlagpuffer-10472/mercedes-benz/a-klasse/a-class-w177/142476-a-180-d-177-010"
+ }
+}

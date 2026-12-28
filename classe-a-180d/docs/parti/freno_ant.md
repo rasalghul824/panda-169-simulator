@@ -24,7 +24,7 @@ Vista `freno_anteriore`, 40 passi con la ruota (`ruota_ant.md`), due lati. Posti
 
 Forma di pinza, supporto, perni, cuffie e ali delle pastiglie: nessun disegno quotato trovato. Teste delle viti (13, 18, T30): potrebbero essere Torx. Minimo dell'attrito, 3 mm: numero di gioco.
 
-Del passo 1c sono stimati: dove si attacca il tubo sulla pinza e che strada fa, le due staffe, dove sta il sensore sul montante e la sua aria (1 mm), misura e viti del parapolvere (la forma a C e i tre attacchi vengono da una foto), forma della spia e suo posto nella pastiglia, sfere del cuscinetto (due file da 16, 10 mm).
+Del passo 1c sono stimati: dove si attacca il tubo sulla pinza e che strada fa, le due staffe (rifatte al 2a), dove sta il sensore sul montante e la sua aria (1 mm), misura e viti del parapolvere (la forma a C e i tre attacchi vengono da una foto), forma della spia e suo posto nella pastiglia, sfere del cuscinetto (due file da 16, 10 mm).
 
 **Coppie non trovate**: vite forata, raccordo, viti di sensore e parapolvere. Il gioco usa un ordine di grandezza e lo dice.
 
@@ -42,9 +42,9 @@ Del passo 1c sono stimati: dove si attacca il tubo sulla pinza e che strada fa, 
 - Cavi e spine lato auto di sensore e spia: passo 18.
 - Tubo rigido: solo uno spezzone. Il resto al passo 6.
 - Lo spurgo si legge nella lezione, non si fa: passo 6.
-- Il tubo e' provato a ruote dritte, senza sterzo ne' molleggio: rifarlo al passo 2.
-- Lo spaccato del cuscinetto e' una variante del pezzo Mozzo. Il mozzo si smonta al passo 2.
-- `montante_ant` e' **provvisorio e inventato**, `cavalletto_freno` non e' dell'auto: via al passo 2. I pezzi "usurati" sono tutti vecchi insieme; nei clienti e' rotto solo quello giusto.
+- Il tubo ora e' provato anche con sterzo e molleggio: `sospensione_ant.md`. Il collo dell'occhiello va ricontrollato con la semiasse (2c).
+- Lo spaccato del cuscinetto e' una variante del pezzo Mozzo. Il mozzo si smonta al passo 2c.
+- `montante_ant` ha la forma presa da una foto; la bugna del sensore e' in un posto stimato. In foto c'e' una finestra in basso e avanti: forse il sensore sta li'. `colonna_montante` non e' dell'auto: via al 2b. I pezzi "usurati" sono tutti vecchi insieme; nei clienti e' rotto solo quello giusto.
 
 ## Guasti
 

@@ -19,12 +19,14 @@
  "valvola": [191.1, 11.7, 25.0],
  "valvola_nota": "Nel sistema del cerchio: distanza dall'asse, z, e gradi di cui e' coricata verso l'asse. Sta in linea col bullone in basso.",
  "gancio": [-348.5, 258.4, -62.0],
- "tubo_nota": "Tubo flessibile. attacco: centro dell'appoggio sulla pinza, nel sistema della pinza; verso: dove punta il collo dell'occhiello. gommino e capo nel sistema del disco, coi versi del tubo che va verso la scocca; fuori: da che parte sono aperte le due staffe. Tutto stimato: scelto perche' il tubo non tiri, non si pieghi stretto e non tocchi la ruota.",
- "tubo": {"attacco": [10.0, 12.0, -64.0], "verso": [-0.4752, -0.8799, 0.0], "gommino": [-168.2, 89.1, -189.4], "verso_gommino": [-0.1705, -0.0347, -0.9847], "capo": [-378.4, 105.9, -288.5], "verso_capo": [-0.7639, 0.5776, -0.2878], "fuori": [0.63, 0.765, -0.136]},
+ "tubo_nota": "Tubo flessibile. attacco: centro dell'appoggio sulla pinza, nel sistema della pinza; verso: dove punta il collo dell'occhiello. gommino e capo nel sistema del disco, coi versi del tubo che va verso la scocca; fuori: da che parte sono aperte le due staffe. Quella a meta' e' sul montante, quella in fondo sulla scocca. Tutto stimato: scelto perche' il tubo non tiri, non si pieghi stretto e non tocchi la ruota.",
+ "tubo_stacco": [0, 0, -16.0],
+ "tubo_stacco_nota": "Prima di sfilarsi dalle staffe l'occhiello si scosta dalla pinza di tanto: il tubo si piega.",
+ "tubo": {"attacco": [10.0, 12.0, -64.0], "verso": [-0.3467, -0.938, 0.0], "gommino": [-160.3, 67.7, -163.4], "verso_gommino": [-0.2296, -0.0769, -0.9702], "capo": [-183.0, 196.0, -329.7], "verso_capo": [0.2593, 0.963, 0.0736], "fuori": [-0.9488, 0.2398, 0.2055]},
  "sensore_nota": "Raggio della faccia d'appoggio, angolo da x verso y, z dell'asse. La punta guarda l'anello magnetico dal lato auto.",
  "sensore": [85.0, 232.0, -19.7],
- "viti_parapolvere_nota": "x, y; z = faccia d'appoggio della lamiera sul montante.",
- "viti_parapolvere": [[89.9, 43.8], [-89.9, 43.8], [27.0, -116.0]],
+ "viti_parapolvere_nota": "x, y; z = faccia d'appoggio della lamiera sul montante. I tre punti tornano con la foto del montante della casa: quello dietro sta poco sopra l'asse.",
+ "viti_parapolvere": [[89.9, 43.8], [-89.9, 43.8], [-26.0, -116.0]],
  "parapolvere_z": -11.0,
  "lato_pinza": "davanti all'asse: catalogo pkwteile.de, 'vor der Achse' (solo estratto). L'angolo preciso e' stimato.",
  "percorsi_nota": "Strade di uscita, spostamenti dalla sede. Provate in tests/test_freno_ant.py: nessuno passa attraverso i vicini.",
@@ -40,6 +42,6 @@
   "spia_finita": [[0, 0, 0], [0, 0, -1.8], [0, 45, -1.8], [0, 130, -30]],
   "parapolvere": [[0, 0, 0], [0, 0, 260]],
   "sensore": [[0, 0, 0], [-49.2, -63.0, 0], [-49.2, -63.0, -160]],
-  "tubo": [[0, 0, 0], [37.8, 45.9, -8.2], [37.8, 45.9, -220]]
+  "tubo": [[0, 0, 0], [-38.0, 9.6, 8.2], [-38.0, 269.6, 8.2]]
  }
 }

@@ -1,18 +1,22 @@
 {
  "id": "montante_ant",
- "nome": "Montante (provvisorio)",
+ "nome": "Montante",
  "gruppo": "freni_anteriori",
  "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
  "quantita_per_auto": 2,
- "nota": "PROVVISORIO e inventato nella forma: serve a reggere mozzo, pinza, sensore giri e parapolvere. Si rifa' al passo 2.",
+ "nota": "Forma rifatta guardando le foto del pezzo gemello A 247 332 02 00 (CLA, GLA, GLB con lo stesso motore): morsetto in alto, due orecchie della pinza davanti, braccio dello sterzo dietro, tre attacchi del parapolvere. Misure stimate. Per la W177 i venditori danno A 247 332 08 00, senza dire il motore: da confermare col telaio.",
  "codici": {
-  "oem": [],
+  "oem": [
+   "A 247 332 08 00"
+  ],
   "equivalenti": []
  },
  "materiale": {
-  "nome": "alluminio, da confermare",
+  "nome": "alluminio",
   "densita_kg_m3": 2700
  },
+ "massa_catalogo_kg": 2.0,
+ "massa_nota": "Negozio di ricambi usati della casa, codice gemello A 247 332 02 00: '2 kg', arrotondato.",
  "quote": {
   "diametro_sede": {
    "valore": 95.2,
@@ -41,10 +45,23 @@
    "stato": "stimato"
   },
   "diametro_morsetto": {
-   "valore": 52.0,
+   "valore": 55.0,
+   "unita": "mm",
+   "stato": "da_confermare",
+   "fonte": "motordoctor_ammo",
+   "nota": "Bilstein, 'diametro nella zona di serraggio', per la Classe B: l'elenco non dice quale serie. Torna con la foto dell'ammortizzatore di questa auto."
+  },
+  "raggio_morsetto": {
+   "valore": 35.0,
+   "unita": "mm",
+   "stato": "da_foto",
+   "nota": "Raggio esterno del collare attorno all'ammortizzatore."
+  },
+  "taglio_morsetto": {
+   "valore": 4.0,
    "unita": "mm",
    "stato": "stimato",
-   "nota": "Dove entra l'ammortizzatore."
+   "nota": "Quanto e' largo il taglio che la vite chiude."
   }
  },
  "varianti": {
@@ -59,14 +76,14 @@
  },
  "ispezione": {
   "azione": "Ispeziona",
-  "invito": "Guarda la sede del mozzo e i fori.",
+  "invito": "Guarda il morsetto in alto, la sede del mozzo e i fori.",
   "nuovo": {
    "esito": 0,
-   "testo": "Provvisorio: la forma vera arriva con la sospensione."
+   "testo": "Getto d'alluminio pulito. Il morsetto in alto stringe l'ammortizzatore, dietro c'è l'attacco dello sterzo, in basso quello della sfera."
   },
   "usato": {
    "esito": 0,
-   "testo": "Sporco e ossidato, senza crepe."
+   "testo": "Sporco e ossidato, senza crepe. Guarda sempre il taglio del morsetto: se è stato aperto troppo si crepa lì."
   }
  },
  "mostra": [
@@ -83,5 +100,8 @@
   "asse_rotazione_godot": "Y",
   "lato_ruota": "+Y"
  },
- "fonti": {}
+ "fonti": {
+  "montante_casa": "https://usedparts.mercedes-benz.com/a/right-front-steering-knuckle/a2473320200-aa/",
+  "motordoctor_ammo": "https://www.motordoctor.de/stossdampfer/mercedes-benz/b-klasse/b-class-w247"
+ }
 }

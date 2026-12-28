@@ -71,7 +71,7 @@ I cataloghi non concordano su quale allestimento abbia quale disco: **si misura 
 
 ## Sospensioni
 
-- **Davanti**: MacPherson (gebrauchtwagenberater, autodata).
+- **Davanti**: MacPherson (gebrauchtwagenberater, autodata). Stelo 22, morsetto 55, supporto A 247 323 00 20, ammortizzatori diversi a destra e a sinistra (autodoc_ammortizzatori, autodoc_duomo). La molla cambia con cambio e assetto: da confermare (`parti/sospensione_ant.md`).
 - **Dietro: quasi di sicuro ponte torcente, ma va guardato il codice sull'auto.**
 
 Perche' le fonti si contraddicono: la W177 esiste con tutti e due.

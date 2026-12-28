@@ -12,6 +12,7 @@ func _prove() -> void:
 	_disegni()
 	var v: Node = await visore()
 	_tubo_freno()
+	_gamba()
 	_catalogo(v)
 	await _viste(v)
 
@@ -144,6 +145,41 @@ func _tubo_freno() -> void:
 	sinistra.spia_tolta = 1.0
 	verifica(not sinistra.pezzi.has("spia") and sinistra.pezzi.has("sensore"), "a sinistra niente spia, e il passo non si rompe")
 	sinistra.free()
+
+
+## La molla spinge quanto deve, la scocca scende a terra, e il tubo regge anche col montante abbassato.
+func _gamba() -> void:
+	var g := GambaMolleggiata.new()
+	root.add_child(g)
+	g.monta(false)
+	var libera := g.spinta()
+	g.corsa = SospensioneAnteriore.posti_gamba().corsa_a_terra
+	verifica(libera > 2700.0 and libera < 3500.0 and g.spinta() > 4100.0 and g.spinta() < 4800.0, "molla: %.0f N a ruota alzata, %.0f a terra" % [libera, g.spinta()])
+	g.corsa = 0.0
+	g.compressa = 1.0
+	verifica(g.spinta() > libera, "stretta nel compressore spinge ancora di piu'")
+	g.rilasciata = 1.0
+	verifica(absf(g.spinta()) < 1.0, "libera non spinge")
+	g.free()
+	for sinistra: bool in [false, true]:
+		var s := SospensioneAnteriore.new()
+		root.add_child(s)
+		s.monta(false, sinistra)
+		var teso := 0.0
+		var stretto := INF
+		var alto: Array = []
+		for k in 11:
+			s.alzata = k / 10.0
+			teso = maxf(teso, s._tubo.tensione)
+			stretto = minf(stretto, s._tubo.raggio_minimo())
+			alto.append(s.pezzi["duomo"].global_position.x)
+		verifica(teso < 0.96 and stretto > 34.0 and absf(absf(alto[0] - alto[-1]) * 1000.0 - 75.0 * cos(deg_to_rad(12.0))) < 0.5, "alzata, %s: tubo teso %.2f, raggio %.0f mm" % ["sinistra" if sinistra else "destra", teso, stretto])
+		s.tubo_sganciato = 1.0
+		for k in 11:
+			s.montante_abbassato = k / 10.0
+			teso = maxf(teso, s._tubo.tensione)
+		verifica(teso < 0.98, "montante abbassato col tubo sganciato: teso %.2f" % teso)
+		s.free()
 
 
 func _catalogo(v: Node) -> void:

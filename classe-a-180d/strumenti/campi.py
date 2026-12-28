@@ -29,7 +29,7 @@ PEZZI = {
     "mozzo_ant": (1.1, 1.2, 4.5),
 }
 # Lamiere sottili e grandi: il volume pieno non le vede. Il campo tiene invece il verso in cui la lamiera si piega. id: (passo mm, raggio mm)
-GUSCI = {"parapolvere_ant": (2.5, 5.0)}
+GUSCI = {"parapolvere_ant": (2.5, 5.0), "duomo_ant": (4.0, 8.0)}
 CELLE = 0.45e6    # tetto per volume: oltre, il passo cresce
 
 

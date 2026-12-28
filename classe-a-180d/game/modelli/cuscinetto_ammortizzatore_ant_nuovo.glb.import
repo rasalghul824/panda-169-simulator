@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cw62um5wxrklm"
-path="res://.godot/imported/cavalletto_freno_nuova.glb-7f4704251ea5303df70e6d71592d43c5.scn"
+uid="uid://cw0i5yf08kpum"
+path="res://.godot/imported/cuscinetto_ammortizzatore_ant_nuovo.glb-0e2dc8901665623b43df5a78ba89e56c.scn"
 
 [deps]
 
-source_file="res://modelli/cavalletto_freno_nuova.glb"
-dest_files=["res://.godot/imported/cavalletto_freno_nuova.glb-7f4704251ea5303df70e6d71592d43c5.scn"]
+source_file="res://modelli/cuscinetto_ammortizzatore_ant_nuovo.glb"
+dest_files=["res://.godot/imported/cuscinetto_ammortizzatore_ant_nuovo.glb-0e2dc8901665623b43df5a78ba89e56c.scn"]
 
 [params]
 

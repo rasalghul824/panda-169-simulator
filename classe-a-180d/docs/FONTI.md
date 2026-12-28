@@ -70,6 +70,20 @@
 | foto_parapolvere | Parapolvere usato A 247 421 02 20, davanti destro, da una EQA: foto. La stessa casa lo vende anche come W177 | Aperta col browser | https://www.autoparts-24.com/item/D_0023_1218712/ |
 | mbparts_parapolvere | A 247 421 01 20, sinistro | Solo estratto | https://www.mbpartsstore.com/oem-parts/mercedes-benz-backing-plate-2474210120 |
 | coppie_altre_auto | Coppie del tubo freno e del sensore su ALTRE auto (W163: 18 e 8 Nm; Sprinter: 30; GM: 40). Usate solo come ordine di grandezza | Solo estratto | https://www.benzworld.org/threads/cheat-sheet-tightening-torques.3058781/ e https://mercedes-specs.com/sprinter/2018-present/torque-specs/ |
+| foto_ammo | Monroe G8668: foto, "This part fits 177.010", codici della casa A 177 323 02 00, 10 00, 12 00, 28 00 | Aperta col browser | https://www.autodoc.co.uk/monroe/21479709 |
+| motordoctor_ammo | Bilstein 22-230539 per la W247: morsetto 55, 548 e 382 mm | Aperta | https://www.motordoctor.de/stossdampfer/mercedes-benz/b-klasse/b-class-w247 |
+| pkwteile_molle | Molla Sachs 406 x 148 x 12, W177 a tre volumi | Solo estratto | https://www.pkwteile.de/ersatzteil/federn/mercedes-benz/a-class-stufenheck-w177 |
+| autoteileprofi_molle | Molle Ridex 410 x 147 x 12, altre da 341 e 331, W177 | Aperta | https://www.autoteileprofi.de/ersatzteile-online/schraubenfeder/mercedes-benz-a-klasse/a-class-w177 |
+| autodoc_molle | Molle per la 177.010: Lesjofors 4056961 (automatico), 4056960 (manuale), senza misure | Aperta | https://www.autodoc.de/autoteile/federung-10213/mercedes-benz/a-klasse/a-class-w177/142476-a-180-d-177-010 |
+| autodoc_duomo | Supporto A 247 323 00 20: misure di Goom, Birth, First Line, Herth+Buss | Aperta | https://www.autodoc.de/autoteile/oem/a2473230020 |
+| foto_duomo | Supporto febi: foto, "This part fits 177.010" | Aperta col browser | https://www.autodoc.co.uk/febi-bilstein/22793446 |
+| autodoc_cusc_duomo | Cuscinetti e supporti per la 177.010: misure e pesi | Aperta | https://www.autodoc.de/autoteile/domlager-und-walzlager-10471/mercedes-benz/a-klasse/a-class-w177/142476-a-180-d-177-010 |
+| autodoc_tamponi | Tamponi e cuffie per la 177.010: febi 177818, Original Imperium 360058 | Aperta | https://www.autodoc.de/autoteile/stossdampfer-staubschutzsatz-und-anschlagpuffer-10472/mercedes-benz/a-klasse/a-class-w177/142476-a-180-d-177-010 |
+| montante_casa | Negozio usato della casa: montante A 247 332 02 00, 2 kg, foto. Elenca CLA, GLA, GLB | Aperta col browser | https://usedparts.mercedes-benz.com/a/right-front-steering-knuckle/a2473320200-aa/ |
+| ebay_montante | Montante A 247 332 08 00 per la W177 | Solo estratto | https://www.ebay.co.uk/p/16035861163 |
+| coppie_altre_mercedes | Coppie della gamba su ALTRE Mercedes: W169 (50, 65, 95, 60 Nm). Non valgono per questa | Solo estratto | https://club.autodoc.co.uk/pdf-manuals/a-class/w169/front-shock-strut/EN-How-to-replace-a-front-shock-strut-on-Mercedes-Benz-W169.pdf |
+| coppie_glc | Come sopra, GLC 300: 70 dado, 25 duomo, 100 morsetto | Solo estratto | https://www.sp-performance.com/how-to/265/how-to-replace-the-front-strut-assembly-on-a-2016-mercedes-benz-glc300 |
+| coppie_forum | Come sopra, forum: 80, 20, 110 | Solo estratto | https://www.benzworld.org/threads/front-struts-torque-settings.2217002/ |
 
 Le pagine Autodoc si aprono con WebFetch e danno anche i pezzi di altri gruppi: cambia nome E numero del pezzo (pinze 10907, mozzi 10679, pastiglie 10130, dischi 10132, tubi 10135, sensori giri 10138, spie 10731, parapolvere 15099): col numero sbagliato si apre un altro pezzo.
 **Attenzione**: quando per la 177.010 non c'e' niente, Autodoc mostra lo stesso dei "Top 10" di altre auto (e' successo col parapolvere: A.B.S. 11265 e' di una W203). Aprire il pezzo e guardare se dice "This part fits".

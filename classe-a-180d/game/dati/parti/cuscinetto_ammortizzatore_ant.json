@@ -1,0 +1,99 @@
+{
+ "id": "cuscinetto_ammortizzatore_ant",
+ "nome": "Cuscinetto del supporto",
+ "gruppo": "sospensione_anteriore",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 2,
+ "nota": "Fast e FAG scrivono 'strisciante': niente sfere, due anelli di plastica. Monroe scrive 'con cuscinetto a rotolamento': non concordano. Il codice della casa non e' stato trovato con certezza.",
+ "codici": {
+  "oem": [],
+  "equivalenti": [
+   "FAG 713 0779 20",
+   "Sachs 801 065",
+   "Lemförder 44149 01"
+  ]
+ },
+ "materiale": {
+  "nome": "plastica",
+  "densita_kg_m3": 1300
+ },
+ "massa_catalogo_kg": 0.1,
+ "massa_nota": "Birth 6611, febi 176907.",
+ "quote": {
+  "diametro_esterno": {
+   "valore": 119.5,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_cusc_duomo",
+   "nota": "119,3-120 secondo la marca."
+  },
+  "diametro_interno": {
+   "valore": 71.5,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_cusc_duomo"
+  },
+  "altezza": {
+   "valore": 27.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_cusc_duomo",
+   "nota": "FAG dice 28."
+  },
+  "diametro_centraggio": {
+   "valore": 87.8,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_cusc_duomo",
+   "nota": "Swag 33 10 3794 da' '119,3 / 87,8': che sia il centraggio della molla e' una nostra lettura."
+  },
+  "altezza_centraggio": {
+   "valore": 14.0,
+   "unita": "mm",
+   "stato": "stimato"
+  }
+ },
+ "varianti": {
+  "nuovo": {
+   "etichetta": "Nuovo",
+   "modello": "res://modelli/cuscinetto_ammortizzatore_ant_nuovo.glb"
+  },
+  "consumato": {
+   "etichetta": "Consumato",
+   "modello": "res://modelli/cuscinetto_ammortizzatore_ant_consumato.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Gira un anello tenendo fermo l'altro.",
+  "nuovo": {
+   "esito": 0,
+   "testo": "Due anelli di plastica che strisciano uno sull'altro: gira morbido, senza scatti."
+  },
+  "consumato": {
+   "esito": 2,
+   "testo": "Sabbia tra gli anelli: gira a scatti. Sterzando la molla resta ferma e poi scatta. Si cambia sui due lati."
+  }
+ },
+ "mostra": [
+  [
+   "Esterno",
+   "diametro_esterno"
+  ],
+  [
+   "Interno",
+   "diametro_interno"
+  ],
+  [
+   "Altezza",
+   "altezza"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+X"
+ },
+ "fonti": {
+  "autodoc_cusc_duomo": "https://www.autodoc.de/autoteile/domlager-und-walzlager-10471/mercedes-benz/a-klasse/a-class-w177/142476-a-180-d-177-010"
+ }
+}
