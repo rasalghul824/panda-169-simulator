@@ -16,25 +16,132 @@
  "nota_non_serve": "Passo -> passi che si possono saltare per arrivarci.",
  "non_serve": {
   "freno_anteriore": {
-   "viti_supporto_tolte": ["perni_tolti"],
-   "supporto_tolto": ["perni_tolti"],
-   "vite_disco_tolta": ["perni_tolti"],
-   "disco_tolto": ["perni_tolti"]
+   "viti_supporto_tolte": [
+    "perni_tolti"
+   ],
+   "supporto_tolto": [
+    "perni_tolti"
+   ],
+   "vite_disco_tolta": [
+    "perni_tolti"
+   ],
+   "disco_tolto": [
+    "perni_tolti"
+   ]
   }
  },
  "nota_servono": "Passi che vengono prima, detti a mano. Senza questa voce li trova Smontaggi.",
  "servono": {
   "freno_anteriore": {
-   "pastiglie_tolte": ["alzata", "bulloni_ruota_tolti", "ruota_tolta", "viti_pinza_tolte", "pinza_tolta", "pistoncino_dentro"],
-   "disco_tolto": ["alzata", "bulloni_ruota_tolti", "ruota_tolta", "viti_pinza_tolte", "pinza_tolta", "pistoncino_dentro", "pastiglie_tolte", "viti_supporto_tolte", "supporto_tolto", "vite_disco_tolta"]
+   "pastiglie_tolte": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "spia_tolta",
+    "viti_pinza_tolte",
+    "pinza_tolta",
+    "pistoncino_dentro"
+   ],
+   "disco_tolto": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "spia_tolta",
+    "viti_pinza_tolte",
+    "pinza_tolta",
+    "pistoncino_dentro",
+    "pastiglie_tolte",
+    "viti_supporto_tolte",
+    "supporto_tolto",
+    "vite_disco_tolta"
+   ],
+   "parapolvere_tolto": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "spia_tolta",
+    "viti_pinza_tolte",
+    "pinza_tolta",
+    "pistoncino_dentro",
+    "pastiglie_tolte",
+    "viti_supporto_tolte",
+    "supporto_tolto",
+    "vite_disco_tolta",
+    "disco_tolto",
+    "viti_parapolvere_tolte"
+   ],
+   "viti_parapolvere_tolte": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "spia_tolta",
+    "viti_pinza_tolte",
+    "pinza_tolta",
+    "pistoncino_dentro",
+    "pastiglie_tolte",
+    "viti_supporto_tolte",
+    "supporto_tolto",
+    "vite_disco_tolta",
+    "disco_tolto"
+   ],
+   "vite_sensore_tolta": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta"
+   ],
+   "sensore_tolto": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "vite_sensore_tolta"
+   ],
+   "raccordo_tubo_svitato": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta"
+   ],
+   "vite_tubo_tolta": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "raccordo_tubo_svitato"
+   ],
+   "tubo_tolto": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "raccordo_tubo_svitato",
+    "vite_tubo_tolta"
+   ],
+   "spia_tolta": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta"
+   ]
   }
  },
  "nota_allenta": "Passo -> proprieta' di cui si allentano solo le viti, senza toglierle.",
- "allenta": {"freno_anteriore": {"alzata": ["bulloni_ruota_tolti"]}},
+ "allenta": {
+  "freno_anteriore": {
+   "alzata": [
+    "bulloni_ruota_tolti"
+   ]
+  }
+ },
  "nota_accosta": "Vista -> proprieta' le cui viti si accostano e basta: la coppia si da' dopo.",
- "accosta": {"freno_anteriore": ["bulloni_ruota_tolti"]},
+ "accosta": {
+  "freno_anteriore": [
+   "bulloni_ruota_tolti"
+  ]
+ },
  "nota_riprendi": "Passo -> proprieta' di cui si danno adesso le coppie rimaste in sospeso.",
- "riprendi": {"freno_anteriore": {"alzata": ["bulloni_ruota_tolti"]}},
+ "riprendi": {
+  "freno_anteriore": {
+   "alzata": [
+    "bulloni_ruota_tolti"
+   ]
+  }
+ },
  "escludi": {},
  "nota_contrasto": "Vite -> che cosa tiene fermo l'altro capo: [\"esagono\" o \"brugola\", mm].",
  "contrasto": {
@@ -45,17 +152,32 @@
  },
  "candele": [],
  "sonde": [],
- "raccordi": [],
- "ordine": {"bullone_ruota": "croce"},
+ "raccordi": [
+  "raccordo_tubo_ant"
+ ],
+ "ordine": {
+  "bullone_ruota": "croce"
+ },
  "nota_primo_giro": "Vite -> Nm del primo giro, quando la casa vuole la coppia in due volte. Bulloni ruota: manuale d'uso ufficiale (docs/FONTI.md, manuale_uso).",
- "primo_giro": {"bullone_ruota": 80},
+ "primo_giro": {
+  "bullone_ruota": 80
+ },
  "angoli": {},
- "no_avvitatore": [],
+ "no_avvitatore": [
+  "vite_tubo_ant",
+  "vite_sensore_ant",
+  "vite_parapolvere_ant"
+ ],
  "da_buttare": [
   "vite_pinza_ant"
  ],
  "serraggio": {},
- "usuali": {},
+ "usuali": {
+  "vite_tubo_ant": 30,
+  "raccordo_tubo_ant": 14,
+  "vite_sensore_ant": 8,
+  "vite_parapolvere_ant": 8
+ },
  "usuali_diametro": [
   [
    4.9,
@@ -102,5 +224,5 @@
    45
   ]
  ],
- "nota_usuali": "Coppie quando la scheda non ne ha: ordine di grandezza per viti di quel diametro, NON di quest'auto. Il gioco lo scrive ogni volta."
+ "nota_usuali": "Coppie quando la scheda non ne ha: ordine di grandezza per viti di quel diametro, NON di quest'auto. Il gioco lo scrive ogni volta. Vite forata: da 18 a 40 Nm su altre auto trovate in rete, quella della casa per questa non c'e'."
 }

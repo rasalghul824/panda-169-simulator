@@ -85,6 +85,60 @@
    "come": "Auto sui cavalletti. Tieni fermo un cacciavite vicino al bordo del cerchio, dentro e fuori, e gira la ruota a mano.",
    "buono": "Il bordo resta sempre alla stessa distanza",
    "sano": "Gira dritta"
+  },
+  {
+   "id": "pedale_freno",
+   "area": "Freni",
+   "nome": "Senti il pedale",
+   "minuti": 3,
+   "come": "Motore acceso, auto ferma. Premi forte e tieni mezzo minuto. Poi pompa tre volte veloci.",
+   "buono": "Alto e duro, non scende e non cambia pompando",
+   "sano": "Alto e duro, resta fermo"
+  },
+  {
+   "id": "tubi_freno",
+   "area": "Freni",
+   "nome": "Guarda e piega i tubi dei freni",
+   "minuti": 10,
+   "come": "Ruota smontata, pila. Piega il flessibile con le dita. Poi uno preme il pedale e tu guardi il tubo.",
+   "buono": "Gomma liscia e asciutta, sotto pressione non cambia forma",
+   "sano": "Lisci, asciutti, non si gonfiano"
+  },
+  {
+   "id": "velocita_ruote",
+   "area": "Freni",
+   "nome": "Leggi le quattro velocità",
+   "minuti": 10,
+   "come": "Strumento di diagnosi, dati dell'antibloccaggio. Auto sui cavalletti: gira una ruota alla volta, piano.",
+   "buono": "Ogni ruota segna qualcosa appena si muove",
+   "sano": "Tutte e quattro salgono insieme e senza salti"
+  },
+  {
+   "id": "sensore_giri_ant",
+   "area": "Freni",
+   "nome": "Smonta e guarda il sensore giri davanti",
+   "minuti": 20,
+   "come": "Ruota smontata. Stacca la spina, togli una vite, sfila il sensore girandolo. Guarda punta e contatti.",
+   "buono": "Punta pulita e intera, contatti lucidi",
+   "sano": "Pulito, asciutto, contatti buoni"
+  },
+  {
+   "id": "fili_spia",
+   "area": "Freni",
+   "nome": "Segui i fili della spia pastiglie",
+   "minuti": 10,
+   "come": "Ruota davanti destra smontata (da confermare che stia lì). Guarda la punta nella pastiglia, i fili e la spina.",
+   "buono": "Punta intera e fili sani",
+   "sano": "Tutto intero"
+  },
+  {
+   "id": "gira_disco",
+   "area": "Freni",
+   "nome": "Gira il disco a mano e ascolta",
+   "minuti": 10,
+   "come": "Auto sui cavalletti, cambio in folle, ruota smontata. Un giro intero, piano, con l'orecchio vicino.",
+   "buono": "Solo un fruscio leggero delle pastiglie, uguale in tutto il giro",
+   "sano": "Fruscio leggero, sempre uguale"
   }
  ],
  "sospetti": {
@@ -117,6 +171,26 @@
    "area": "Ruote",
    "pezzo": "valvola_ruota",
    "variante": "corrosa"
+  },
+  "tubo_freno_ant": {
+   "area": "Freni",
+   "pezzo": "tubo_freno_ant",
+   "variante": "gonfio"
+  },
+  "sensore_giri_ant": {
+   "area": "Freni",
+   "pezzo": "sensore_giri_ant",
+   "variante": "sporco"
+  },
+  "spia_pastiglie_ant": {
+   "area": "Freni",
+   "pezzo": "spia_pastiglie_ant",
+   "variante": "rotta"
+  },
+  "parapolvere_ant": {
+   "area": "Freni",
+   "pezzo": "parapolvere_ant",
+   "variante": "piegato"
   }
  },
  "guasti": [
@@ -214,6 +288,68 @@
    },
    "sintomo": "Ogni due settimane si accende la spia della pressione, sempre la stessa ruota. La gonfio e poi torna.",
    "spiegazione": "La valvola di alluminio è corrosa dal sale e perde alla base. Gonfiare non basta. Si cambia la valvola col suo sensore, a gomma sgonfia e smontata, e poi si riavvia il controllo della pressione."
+  },
+  {
+   "id": "tubo_gonfio",
+   "colpevole": "tubo_freno_ant",
+   "chiave": [
+    "tubi_freno"
+   ],
+   "esclude": [
+    "scorrimento_pinza"
+   ],
+   "esiti": {
+    "pedale_freno": "Molle: scende di un paio di centimetri, poi si ferma",
+    "tubi_freno": "Davanti un flessibile fa una bolla quando si preme il pedale"
+   },
+   "sintomo": "Il pedale del freno è diventato molle, sembra di premere una spugna. Il liquido però non cala.",
+   "spiegazione": "La tela dentro il tubo ha ceduto: la pressione gonfia la gomma invece di spingere il pistoncino. Può scoppiare: l'auto non si muove finché non è cambiato. Si cambiano tutti e due i lati, con rondelle nuove, poi si spurga."
+  },
+  {
+   "id": "sensore_giri_sporco",
+   "colpevole": "sensore_giri_ant",
+   "chiave": [
+    "sensore_giri_ant"
+   ],
+   "esclude": [
+    "giro_ruota"
+   ],
+   "esiti": {
+    "velocita_ruote": "Una davanti resta a zero, poi salta di colpo a 6 km/h",
+    "sensore_giri_ant": "Punta coperta di limatura e scheggiata"
+   },
+   "sintomo": "Si accende la spia dell'antibloccaggio, quasi sempre quando parto piano. Il freno normale funziona.",
+   "spiegazione": "Il sensore legge i poli dell'anello magnetico nel mozzo. Con la punta sporca e scheggiata il segnale è debole e ai giri bassi sparisce. Solo sporco: si pulisce. Scheggiato: si cambia. Pulisci anche il foro e guarda l'anello."
+  },
+  {
+   "id": "spia_filo_rotto",
+   "colpevole": "spia_pastiglie_ant",
+   "chiave": [
+    "fili_spia"
+   ],
+   "esclude": [
+    "spessore_pastiglie"
+   ],
+   "esiti": {
+    "fili_spia": "Uno dei due fili è spezzato vicino alla spina, la punta è intera"
+   },
+   "sintomo": "Il cruscotto dice di controllare le pastiglie, ma le ho cambiate da poco.",
+   "spiegazione": "Pastiglie buone e punta intera: l'avviso nasce dal filo rotto. Si cambia la spia. Il filo va fatto passare lontano dal cerchio, o si rompe di nuovo. Come reagisce di preciso il cruscotto di quest'auto a un filo rotto è da confermare."
+  },
+  {
+   "id": "parapolvere_tocca",
+   "colpevole": "parapolvere_ant",
+   "chiave": [
+    "gira_disco"
+   ],
+   "esclude": [
+    "pista_disco"
+   ],
+   "esiti": {
+    "gira_disco": "Un raschio di lamiera una volta per giro, sempre nello stesso punto"
+   },
+   "sintomo": "Da quando sono andato su uno sterrato sento un raschio di latta davanti, più veloce se accelero. Frenando non cambia.",
+   "spiegazione": "Un sasso ha piegato il parapolvere, che sfiora il disco. Di solito si raddrizza a mano in due minuti. Qui è anche crepato attorno a una vite, e si cambia."
   }
  ]
 }

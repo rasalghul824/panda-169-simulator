@@ -86,6 +86,12 @@
    "unita": "mm",
    "stato": "stimato",
    "nota": "Asse del pistoncino: origine del modello."
+  },
+  "larghezza_sede_spia": {
+   "valore": 8.4,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Cataloghi: pastiglie 'predisposte per la spia' (Brembo P 50 146, Ferodo FDB5180). Dove sta la sede non e' detto."
   }
  },
  "varianti": {

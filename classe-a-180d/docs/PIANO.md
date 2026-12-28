@@ -7,8 +7,8 @@ Un passo per chat, il primo non finito. Troppo grande: dividerlo in a, b, c. La 
 | 0 | Le basi | **Fatto** il 27 dicembre 2026 |
 | 1a | Freno anteriore: disco, pastiglie, pinza, supporto, mozzo | **Fatto** il 27 dicembre 2026 |
 | 1b | Ruota anteriore: cerchio, gomma, bulloni, valvola | **Fatto** il 27 dicembre 2026 |
-| 1c | Tubo del freno, sensore giri, parapolvere, spia pastiglie, spaccato del cuscinetto | **Prossimo** |
-| 2 | Sospensione anteriore e semiassi |  |
+| 1c | Tubo del freno, sensore giri, parapolvere, spia pastiglie, spaccato del cuscinetto | **Fatto** il 28 dicembre 2026 |
+| 2 | Sospensione anteriore e semiassi | **Prossimo** |
 | 3 | Ruota e freno posteriore, freno di stazionamento |  |
 | 4 | Sospensione posteriore |  |
 | 5 | Sterzo |  |
@@ -38,13 +38,15 @@ Un passo per chat, il primo non finito. Troppo grande: dividerlo in a, b, c. La 
 
 Cose lasciate indietro nel passo 0 ("gioco vicino" = quello nella cartella `game/` della repo).
 
-- **1c**: Il foro del tubo nella pinza e' chiuso da un tappo arancione: toglierlo. Tubo: 550 o 575 mm, da chiarire. Tubo, sensore e parapolvere devono stare dentro il cerchio (raggio 181 davanti, 188 dietro) e lasciar uscire la ruota: aggiungerli a `montato()` in `test_freno_ant.py`, cosi' li controlla anche `test_ruota_ant.py`.
 - **2**: L'ammortizzatore deve passare tra gomma e montante: la gomma arriva a z -102 nel sistema del disco. `alzata` oggi muove il pavimento: con l'auto intera va rifatta.
-  Rifare `montante_ant` (provvisorio) e togliere `cavalletto_freno`; il gancio della pinza va sulla molla. Il mozzo si smonta qui.
+  Rifare `montante_ant` (provvisorio) e togliere `cavalletto_freno`; il gancio della pinza va sulla molla. Il mozzo si smonta qui: lo spaccato c'e' gia' (variante `spaccato`), si puo' aggiungere il guasto del cuscinetto rumoroso.
+  Sul montante nuovo servono: bugna del sensore giri (`sensore` in `freno_ant.json`, terna in `freno_ant.py`) e tre attacchi del parapolvere. Il tubo freno va portato dalle staffe del cavalletto a quelle vere, su ammortizzatore e scocca (`tubo`), poi riprovato con sterzo e molleggio.
+  Il collo dell'occhiello punta verso l'asse ruota: controllare che non tocchi la semiasse.
   Portare `soffietto.gd` se serve per le cuffie. `tubo_flessibile.gd` c'e' gia'.
 - **3**: Cerchio, gomma, bulloni e valvola sono gia' pronti: riusarli.
 - **4**: Prima leggere "Sospensioni" in `AUTO.md`: ponte torcente, salvo codice U55.
-- **18**: Portare il banco dei cavi (`script/cavi/`) e `strumenti/percorsi_elettrici.py`.
+- **6**: Il tubo rigido davanti e' uno spezzone (`raccordo_tubo_ant`). Lo spurgo oggi si legge soltanto.
+- **18**: Mancano cavo e spina di sensore giri e spia pastiglie. Portare il banco dei cavi (`script/cavi/`) e `strumenti/percorsi_elettrici.py`.
 - **19**: Il banco da esercizio di `schema_elettrico.json` diventa lo schema vero.
 - **21**: Portare stazione di ricarica e fisica del gas: vanno rifatte per R-1234yf, se e' lui.
 - **22**: Portare `ascolto.gd`, `suoni_auto.gd`, `strumenti/suoni.py`. Scanner vero al posto di quello vuoto.

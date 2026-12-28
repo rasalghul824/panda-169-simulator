@@ -18,16 +18,28 @@
  "sede_bullone_nota": "Dalla faccia d'appoggio del cerchio al punto in cui comincia il gambo del bullone. Stimato: mette in fase i filetti e li fa prendere su tutta la flangia.",
  "valvola": [191.1, 11.7, 25.0],
  "valvola_nota": "Nel sistema del cerchio: distanza dall'asse, z, e gradi di cui e' coricata verso l'asse. Sta in linea col bullone in basso.",
- "gancio": [-195.0, 330.0, -62.0],
+ "gancio": [-348.5, 258.4, -62.0],
+ "tubo_nota": "Tubo flessibile. attacco: centro dell'appoggio sulla pinza, nel sistema della pinza; verso: dove punta il collo dell'occhiello. gommino e capo nel sistema del disco, coi versi del tubo che va verso la scocca; fuori: da che parte sono aperte le due staffe. Tutto stimato: scelto perche' il tubo non tiri, non si pieghi stretto e non tocchi la ruota.",
+ "tubo": {"attacco": [10.0, 12.0, -64.0], "verso": [-0.4752, -0.8799, 0.0], "gommino": [-168.2, 89.1, -189.4], "verso_gommino": [-0.1705, -0.0347, -0.9847], "capo": [-378.4, 105.9, -288.5], "verso_capo": [-0.7639, 0.5776, -0.2878], "fuori": [0.63, 0.765, -0.136]},
+ "sensore_nota": "Raggio della faccia d'appoggio, angolo da x verso y, z dell'asse. La punta guarda l'anello magnetico dal lato auto.",
+ "sensore": [85.0, 232.0, -19.7],
+ "viti_parapolvere_nota": "x, y; z = faccia d'appoggio della lamiera sul montante.",
+ "viti_parapolvere": [[89.9, 43.8], [-89.9, 43.8], [27.0, -116.0]],
+ "parapolvere_z": -11.0,
  "lato_pinza": "davanti all'asse: catalogo pkwteile.de, 'vor der Achse' (solo estratto). L'angolo preciso e' stimato.",
  "percorsi_nota": "Strade di uscita, spostamenti dalla sede. Provate in tests/test_freno_ant.py: nessuno passa attraverso i vicini.",
  "percorsi": {
   "ruota": [[0, 0, 0], [0, 0, 420]],
-  "pinza": [[0, 0, 0], [0, 125, 0], [0, 190.6, 42], [-91.5, 190.6, 42], [-91.5, 190.6, 2]],
+  "pinza": [[0, 0, 0], [0, 125, 0], [-110, 168, 24], [-245, 125, 42], [-245, 119, 42], [-245, 119, 2]],
   "perno": [[0, 0, 0], [0, 0, -75]],
   "interna": [[0, 0, 0], [0, 0, -34], [0, 110, -34]],
   "esterna": [[0, 0, 0], [0, 0, 40], [0, 110, 40]],
   "supporto": [[0, 0, 0], [0, 110, 0]],
-  "disco": [[0, 0, 0], [0, 0, 300]]
+  "disco": [[0, 0, 0], [0, 0, 300]],
+  "spia": [[0, 0, 0], [0, 45, 0], [0, 130, -30]],
+  "spia_finita": [[0, 0, 0], [0, 0, -1.8], [0, 45, -1.8], [0, 130, -30]],
+  "parapolvere": [[0, 0, 0], [0, 0, 260]],
+  "sensore": [[0, 0, 0], [-49.2, -63.0, 0], [-49.2, -63.0, -160]],
+  "tubo": [[0, 0, 0], [37.8, 45.9, -8.2], [37.8, 45.9, -220]]
  }
 }

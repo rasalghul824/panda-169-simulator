@@ -202,23 +202,32 @@ const PEZZI := {
 			{"tinta": Color(1.0, 0.975, 0.94), "tornitura": 0.35, "solchi": 0.42, "fasce": 0.60, "anisotropia": 0.75, "ruvido_min": 0.30, "ruvido_max": 0.42, "polvere": 0.06}]},
 	"pastiglia_int_ant": PASTIGLIA,
 	"pastiglia_est_ant": PASTIGLIA,
-	"pinza_freno_ant": {"fusione": ["ghisa_zincata", {}, V_FRENO], "lavorato": ["lavorato", {}, {"tinta": Color(0.62, 0.58, 0.54), "ruggine": 0.42, "ruggine_viva": 0.4, "polvere": 0.55, "sporco_angoli": 0.7}], "gomma": ["gomma", {}, V_GOMMA], "zinco": ["zincato", {}, V_ZINCO], "tappo": ["plastica", {"tinta": Color(0.80, 0.42, 0.02)}, {"tinta": Color(0.62, 0.36, 0.05), "polvere": 0.5}]},
+	"pinza_freno_ant": {"fusione": ["ghisa_zincata", {}, V_FRENO], "lavorato": ["lavorato", {}, {"tinta": Color(0.62, 0.58, 0.54), "ruggine": 0.42, "ruggine_viva": 0.4, "polvere": 0.55, "sporco_angoli": 0.7}], "gomma": ["gomma", {}, V_GOMMA], "zinco": ["zincato", {}, V_ZINCO]},
 	"pistoncino_freno_ant": {"cromo": ["cromo", {}, {"ruvido_min": 0.10, "ruvido_max": 0.5, "ruggine": 0.42, "ruggine_viva": 0.5, "polvere": 0.25, "sporco_angoli": 0.5}]},
 	"supporto_pinza_ant": {"fusione": ["ghisa", {}, V_FRENO], "lavorato": ["lavorato", {}, {"tinta": Color(0.62, 0.58, 0.54), "ruggine": 0.42, "ruggine_viva": 0.4, "polvere": 0.55, "sporco_angoli": 0.7}], "inox": ["acciaio", {}, {"ruggine": 0.24, "ruggine_viva": 0.35, "polvere": 0.6, "sporco_angoli": 0.7}]},
 	"perno_guida_ant": {"zinco": ["zincato", {}, {"ruggine": 0.72, "ruggine_viva": 0.5, "polvere": 0.4, "sporco_angoli": 0.7, "grasso": 0.3}]},
 	"cuffia_perno_ant": {"gomma": ["gomma", {}, V_GOMMA]},
-	"mozzo_ant": {"tornito": ["tornito", {}, {"ruggine": 0.46, "ruggine_viva": 0.35, "polvere": 0.45, "sporco_angoli": 0.6}], "lavorato": ["lavorato", {}, {"tinta": Color(0.62, 0.58, 0.54), "ruggine": 0.42, "ruggine_viva": 0.4, "polvere": 0.55, "sporco_angoli": 0.7}], "forgiato": ["forgiato", {}, {"ruggine": 0.48, "ruggine_viva": 0.3, "polvere": 0.6, "sporco_angoli": 0.8}], "gomma": ["gomma", {}, V_GOMMA]},
+	"mozzo_ant": {"tornito": ["tornito", {}, {"ruggine": 0.46, "ruggine_viva": 0.35, "polvere": 0.45, "sporco_angoli": 0.6}], "lavorato": ["lavorato", {}, {"tinta": Color(0.62, 0.58, 0.54), "ruggine": 0.42, "ruggine_viva": 0.4, "polvere": 0.55, "sporco_angoli": 0.7}], "forgiato": ["forgiato", {}, {"ruggine": 0.48, "ruggine_viva": 0.3, "polvere": 0.6, "sporco_angoli": 0.8}], "gomma": ["gomma", {}, V_GOMMA], "sfere": ["cromo", {}, {}], "gabbia": ["plastica", {"tinta": Color(0.34, 0.26, 0.12)}, {}], "taglio": ["vernice", {"tinta": Color(0.62, 0.035, 0.025), "ruvido_min": 0.35, "ruvido_max": 0.6}, {}]},
 	"montante_ant": {"fusione": ["alluminio", {}, V_GETTO], "lavorato": ["lavorato", {}, {"tinta": Color(0.70, 0.70, 0.69), "polvere": 0.5, "sporco_angoli": 0.7}]},
 	"cavalletto_freno": {"vernice": ["vernice", SATINATA_BLU, SATINATA_BLU], "base": ["vernice", SATINATA_BLU, SATINATA_BLU], "acciaio": ["zincato", {}, {}]},
 	"vite_pinza_ant": ZINCO,
 	"vite_supporto_ant": ZINCO,
 	"vite_mozzo_ant": ZINCO,
 	"vite_disco_ant": ZINCO,
+	"vite_tubo_ant": ZINCO,
+	"vite_sensore_ant": ZINCO,
+	"vite_parapolvere_ant": ZINCO,
+	"tubo_freno_ant": {"gomma": ["gomma", {}, V_GOMMA], "zinco": ["zincato", {}, V_ZINCO]},
+	"rondella_tubo_ant": {"rame": ["rame", {}, {"tinta": Color(0.50, 0.32, 0.24), "ruvido_max": 0.7, "polvere": 0.3, "sporco_angoli": 0.6}]},
+	"raccordo_tubo_ant": {"zinco": ["zincato", {}, V_ZINCO], "tubo_rigido": ["fosfatato", {}, V_ZINCO]},
+	"sensore_giri_ant": {"plastica": ["plastica", {}, V_PLASTICA], "zinco": ["zincato", {}, V_ZINCO], "contatti": ["ottone", {}, {"polvere": 0.2}], "tenuta": ["gomma", {"tinta": Color(0.10, 1.35, 0.72)}, {"tinta": Color(0.12, 0.95, 0.55), "polvere": 0.4}], "limatura": ["ghisa", {}, {"ruggine": 0.3}]},
+	"parapolvere_ant": {"vernice": ["vernice", SATINATA, {"ruvido_min": 0.36, "ruvido_max": 0.82, "ruggine": 0.42, "ruggine_angoli": 0.3, "ruggine_spigoli": 0.45, "ruggine_viva": 0.38, "polvere": 0.72, "sporco_angoli": 0.8}, {"piegato": {"ruggine": 0.30}}]},
+	"spia_pastiglie_ant": {"sonda": ["plastica", {"tinta": Color(0.55, 0.40, 0.17)}, {"tinta": Color(0.38, 0.29, 0.15), "polvere": 0.45}], "connettore": ["plastica", {}, V_PLASTICA], "filo": ["gomma", {"tinta": Color(0.75, 0.42, 0.20)}, {"tinta": Color(0.50, 0.33, 0.20), "polvere": 0.5}], "rame": ["rame", {}, {}]},
 }
 ## Chi ha uno di questi valori usa lo shader della carrozzeria: vernice metallizzata, mastice, antirombo, fango, targa.
 const CARROZZERIA := ["lacca", "antirombo", "sigillante", "schizzi", "uniforme", "ha_figura"]
 ## Inizio delle varianti che NON contano come pezzo vecchio. Il cerchio storto ha solo un difetto di forma.
-const FRESCHE := ["nuov", "pront", "buon", "san", "storto", "destro", "sinistro", "carica", "attrezzo", "tappo", "sensore"]
+const FRESCHE := ["nuov", "pront", "buon", "san", "storto", "destro", "sinistro", "carica", "attrezzo", "tappo", "sensore", "spaccato"]
 ## Viste con piu' pezzi rifatte per intero: usano l'officina. "usurati" li' invecchia tutto.
 const VISTE := ["freno_anteriore", "cassetta"]
 

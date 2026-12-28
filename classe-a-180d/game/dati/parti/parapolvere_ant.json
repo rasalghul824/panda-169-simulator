@@ -1,0 +1,122 @@
+{
+ "id": "parapolvere_ant",
+ "nome": "Parapolvere del disco anteriore",
+ "gruppo": "freni_anteriori",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 2,
+ "nota": "Codice destro letto su un ricambio usato di EQA (stessa famiglia), venduto anche come W177. Nessun catalogo trovato lo lega alla 177.010: da confermare col telaio.",
+ "codici": {
+  "oem": [
+   "A 247 421 02 20"
+  ],
+  "equivalenti": []
+ },
+ "materiale": {
+  "nome": "lamiera d'acciaio verniciata",
+  "densita_kg_m3": 7850
+ },
+ "lato": "destro (il sinistro e' speculare)",
+ "codici_sinistro": {
+  "oem": [
+   "A 247 421 01 20"
+  ],
+  "equivalenti": []
+ },
+ "quote": {
+  "raggio_interno": {
+   "valore": 84.0,
+   "unita": "mm",
+   "stato": "da_foto",
+   "nota": "Dalle proporzioni della foto: interno diviso esterno fa circa 0,53."
+  },
+  "raggio_esterno": {
+   "valore": 160.0,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Scelto per coprire il disco da 305. Con un disco da 330 il ricambio puo' essere un altro."
+  },
+  "spessore": {
+   "valore": 1.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "apertura": {
+   "valore": 108.0,
+   "unita": "gradi",
+   "stato": "da_foto",
+   "nota": "Verso la pinza."
+  },
+  "numero_viti": {
+   "valore": 3,
+   "unita": "n",
+   "stato": "da_foto",
+   "nota": "Due vicino alle punte, una dietro."
+  },
+  "distanza_disco": {
+   "valore": 5.5,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Dal piano della lamiera al disco nuovo."
+  },
+  "ribasso_viti": {
+   "valore": 3.0,
+   "unita": "mm",
+   "stato": "stimato"
+  }
+ },
+ "varianti": {
+  "nuovo": {
+   "etichetta": "Nuovo",
+   "modello": "res://modelli/parapolvere_ant_nuovo.glb"
+  },
+  "arrugginito": {
+   "etichetta": "Arrugginito",
+   "modello": "res://modelli/parapolvere_ant_arrugginito.glb"
+  },
+  "piegato": {
+   "etichetta": "Piegato",
+   "modello": "res://modelli/parapolvere_ant_piegato.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Fai girare il disco a mano e ascolta. Poi guarda bordo e viti.",
+  "nuovo": {
+   "esito": 0,
+   "testo": "Dritto, non tocca il disco."
+  },
+  "arrugginito": {
+   "esito": 1,
+   "testo": "Ruggine sul bordo e attorno alle viti: tiene ancora. Se si buca o balla, si cambia."
+  },
+  "piegato": {
+   "esito": 1,
+   "testo": "Sfiora il disco: un raschio a ogni giro. Spesso si raddrizza a mano, senza smontare niente."
+  }
+ },
+ "mostra": [
+  [
+   "Esterno",
+   "raggio_esterno"
+  ],
+  [
+   "Interno",
+   "raggio_interno"
+  ],
+  [
+   "Spessore",
+   "spessore"
+  ],
+  [
+   "Viti",
+   "numero_viti"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {
+  "foto_parapolvere": "https://www.autoparts-24.com/item/D_0023_1218712/"
+ }
+}

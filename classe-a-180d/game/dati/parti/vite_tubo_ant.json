@@ -1,0 +1,100 @@
+{
+ "id": "vite_tubo_ant",
+ "nome": "Vite forata del tubo freno",
+ "gruppo": "freni_anteriori",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 2,
+ "nota": "La coppia della casa non e' stata trovata: nel gioco c'e' un ordine di grandezza, e lo dice.",
+ "codici": {
+  "oem": [],
+  "equivalenti": []
+ },
+ "materiale": {
+  "nome": "acciaio zincato",
+  "densita_kg_m3": 7850
+ },
+ "quote": {
+  "diametro_filetto": {
+   "valore": 12.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_tubi",
+   "nota": "Borg & Beck BBH8864: vite M12x1 compresa."
+  },
+  "passo_filetto": {
+   "valore": 1.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_tubi"
+  },
+  "lunghezza": {
+   "valore": 22.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "chiave": {
+   "valore": 15.0,
+   "unita": "mm",
+   "stato": "da_confermare"
+  },
+  "altezza_testa": {
+   "valore": 8.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_flangia": {
+   "valore": 18.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_foro": {
+   "valore": 3.5,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Il liquido passa dentro la vite."
+  }
+ },
+ "varianti": {
+  "nuova": {
+   "etichetta": "Nuova",
+   "modello": "res://modelli/vite_tubo_ant_nuova.glb"
+  },
+  "usata": {
+   "etichetta": "Usata",
+   "modello": "res://modelli/vite_tubo_ant_usata.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Soffia nel foro: deve essere libero.",
+  "nuova": {
+   "esito": 0,
+   "testo": "Foro libero, filetto pulito."
+  },
+  "usata": {
+   "esito": 0,
+   "testo": "Foro libero. Ruggine solo sulla testa: si pulisce, le rondelle invece si buttano."
+  }
+ },
+ "mostra": [
+  [
+   "Filetto",
+   "diametro_filetto"
+  ],
+  [
+   "Chiave",
+   "chiave"
+  ],
+  [
+   "Foro dentro",
+   "diametro_foro"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {
+  "autodoc_tubi": "https://www.autodoc.co.uk/car-parts/brake-hoses-10135/mercedes-benz/a-class/a-class-w177/142476-a-180-d-177-010"
+ }
+}

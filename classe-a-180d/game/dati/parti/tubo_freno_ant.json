@@ -1,0 +1,156 @@
+{
+ "id": "tubo_freno_ant",
+ "nome": "Tubo flessibile del freno anteriore",
+ "gruppo": "freni_anteriori",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 2,
+ "nota": "Lato pinza c'e' un occhiello con vite forata, non un raccordo avvitato. Il 550 mm con due filetti M10x1 visto prima non e' in elenco per la 177.010.",
+ "codici": {
+  "oem": [
+   "A 247 420 00 48"
+  ],
+  "equivalenti": [
+   "TRW PHD2258",
+   "A.B.S. SL 1330",
+   "Delphi LH7929",
+   "Borg & Beck BBH8864"
+  ]
+ },
+ "materiale": {
+  "nome": "gomma e tela, raccordi d'acciaio",
+  "densita_kg_m3": 1600
+ },
+ "massa_catalogo_kg": 0.1,
+ "massa_catalogo_nota": "A.B.S. 0,1 e NK 0,17: troppo arrotondato per provare qualcosa.",
+ "massa_catalogo_fonte": [
+  "autodoc_tubi"
+ ],
+ "quote": {
+  "lunghezza_totale": {
+   "valore": 575.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_tubi",
+   "nota": "TRW PHD2258, asse davanti, per la 177.010. Gli altri, stesso codice della casa: Delphi 595, Cofle 610, A.B.S. 615. Che cosa misura ognuno non e' detto: qui dal centro dell'occhiello alla bocca della femmina."
+  },
+  "diametro_foro_occhiello": {
+   "valore": 12.2,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "A.B.S. dice 'BANJO 12.0 MM', per una vite M12."
+  },
+  "diametro_occhiello": {
+   "valore": 19.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "spessore_occhiello": {
+   "valore": 11.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_filetto": {
+   "valore": 10.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_tubi",
+   "nota": "Femmina M10x1 verso la scocca: TRW, A.B.S., Delphi, Borg & Beck."
+  },
+  "passo_filetto": {
+   "valore": 1.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_tubi"
+  },
+  "lunghezza_filetto_femmina": {
+   "valore": 12.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "chiave_femmina": {
+   "valore": 15.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_esterno": {
+   "valore": 10.4,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "fine_occhiello": {
+   "valore": 45.0,
+   "unita": "mm",
+   "stato": "da_foto",
+   "nota": "Fin qui il capo e' rigido: occhiello, collo sottile, bussola schiacciata."
+  },
+  "posizione_gommino": {
+   "valore": 292.0,
+   "unita": "mm",
+   "stato": "da_foto",
+   "nota": "La gola tra i primi due dischi di gomma, circa a meta' tubo nella foto A.B.S. SL 1330. Che sia lei a stare nella staffa e' una nostra scelta."
+  },
+  "diametro_gommino": {
+   "valore": 25.0,
+   "unita": "mm",
+   "stato": "da_foto"
+  },
+  "fine_guaina": {
+   "valore": 540.0,
+   "unita": "mm",
+   "stato": "da_foto",
+   "nota": "Da qui comincia il raccordo femmina."
+  }
+ },
+ "varianti": {
+  "nuovo": {
+   "etichetta": "Nuovo",
+   "modello": "res://modelli/tubo_freno_ant_nuovo.glb"
+  },
+  "screpolato": {
+   "etichetta": "Screpolato",
+   "modello": "res://modelli/tubo_freno_ant_screpolato.glb"
+  },
+  "gonfio": {
+   "etichetta": "Gonfio",
+   "modello": "res://modelli/tubo_freno_ant_gonfio.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Piegalo forte con le dita e guarda la gomma. Poi fatti premere il pedale e guarda se si gonfia.",
+  "nuovo": {
+   "esito": 0,
+   "testo": "Gomma liscia, raccordi puliti, asciutto."
+  },
+  "screpolato": {
+   "esito": 2,
+   "testo": "Crepe che si aprono piegandolo: è da cambiare prima che si veda la tela. Tutti e due i lati."
+  },
+  "gonfio": {
+   "esito": 2,
+   "testo": "Una bolla: la tela dentro ha ceduto. Il pedale è molle e può scoppiare. Auto ferma finché non è cambiato."
+  }
+ },
+ "mostra": [
+  [
+   "Lunghezza",
+   "lunghezza_totale"
+  ],
+  [
+   "Filetto lato scocca",
+   "diametro_filetto"
+  ],
+  [
+   "Diametro",
+   "diametro_esterno"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {
+  "autodoc_tubi": "https://www.autodoc.co.uk/car-parts/brake-hoses-10135/mercedes-benz/a-class/a-class-w177/142476-a-180-d-177-010",
+  "foto_tubo": "https://www.autodoc.co.uk/abs/19172594"
+ }
+}

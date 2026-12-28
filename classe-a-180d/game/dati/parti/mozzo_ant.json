@@ -4,7 +4,7 @@
  "gruppo": "freni_anteriori",
  "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
  "quantita_per_auto": 2,
- "nota": "Mozzo e cuscinetto sono un pezzo solo, avvitato al montante: si cambia intero. Dentro non si vedono le sfere: lo spaccato arriva con la ruota.",
+ "nota": "Mozzo e cuscinetto sono un pezzo solo, avvitato al montante: si cambia intero. La variante Spaccato mostra che cosa c'e' dentro. Si smonta col passo 2.",
  "codici": {
   "oem": [
    "A 247 334 00 00"
@@ -155,6 +155,22 @@
    "valore": 36.0,
    "unita": "gradi",
    "stato": "stimato"
+  },
+  "diametro_sfere": {
+   "valore": 10.0,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Disegno nostro: due file a contatto obliquo, come usa in questi mozzi. Nessuna fonte per sfere e gabbie."
+  },
+  "sfere_per_fila": {
+   "valore": 16,
+   "unita": "n",
+   "stato": "stimato"
+  },
+  "raggio_sfere": {
+   "valore": 32.2,
+   "unita": "mm",
+   "stato": "stimato"
   }
  },
  "varianti": {
@@ -165,6 +181,10 @@
   "arrugginito": {
    "etichetta": "Arrugginito",
    "modello": "res://modelli/mozzo_ant_arrugginito.glb"
+  },
+  "spaccato": {
+   "etichetta": "Spaccato",
+   "modello": "res://modelli/mozzo_ant_spaccato.glb"
   }
  },
  "ispezione": {
@@ -177,6 +197,10 @@
   "arrugginito": {
    "esito": 1,
    "testo": "Ruggine sulla faccia: il disco appoggia storto e il pedale vibra. Spazzola fino al metallo, senza scavare."
+  },
+  "spaccato": {
+   "esito": 0,
+   "testo": "Rosso = tagliato apposta per vedere. Due file di sfere tra l'anello che gira e quello fermo, gabbie, tenuta e, dietro, l'anello magnetico del sensore giri: dalla parte dell'anello va tenuto lontano da calamite e limatura."
   }
  },
  "mostra": [

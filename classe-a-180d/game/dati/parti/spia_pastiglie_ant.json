@@ -1,0 +1,106 @@
+{
+ "id": "spia_pastiglie_ant",
+ "nome": "Spia di usura delle pastiglie",
+ "gruppo": "freni_anteriori",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 1,
+ "nota": "Solo davanti a DESTRA, nella pastiglia INTERNA: da confermare. Destra: un forum della Classe A e un ricambio Febi per la 177.003; un articolo generico dice invece sinistra. Interna: articoli generici sulle auto della stessa casa. Forma e strada del filo stimate.",
+ "codici": {
+  "oem": [
+   "A 169 540 16 17"
+  ],
+  "equivalenti": [
+   "Brembo A 00 353",
+   "TRW GIC242",
+   "ATE 24.8190-0067.2",
+   "Textar 98048700"
+  ]
+ },
+ "materiale": {
+  "nome": "plastica e rame",
+  "densita_kg_m3": 1500
+ },
+ "quote": {
+  "lunghezza": {
+   "valore": 93.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_spia",
+   "nota": "Brembo A 00 353 e TRW GIC242: 93. Altri da 92,5 a 102."
+  },
+  "quante_per_asse": {
+   "valore": 1,
+   "unita": "n",
+   "stato": "catalogo",
+   "fonte": "autodoc_spia",
+   "nota": "Brembo, Quinton Hazell, NK. Ferodo ne da' due: e' un set per tutte le ruote."
+  },
+  "attrito_avviso": {
+   "valore": 3.5,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Attrito rimasto quando il disco arriva alla spia."
+  },
+  "larghezza_sonda": {
+   "valore": 8.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_filo": {
+   "valore": 2.2,
+   "unita": "mm",
+   "stato": "stimato"
+  }
+ },
+ "varianti": {
+  "nuova": {
+   "etichetta": "Nuova",
+   "modello": "res://modelli/spia_pastiglie_ant_nuova.glb"
+  },
+  "consumata": {
+   "etichetta": "Consumata",
+   "modello": "res://modelli/spia_pastiglie_ant_consumata.glb"
+  },
+  "rotta": {
+   "etichetta": "Filo rotto",
+   "modello": "res://modelli/spia_pastiglie_ant_rotta.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Guarda la punta: il disco l'ha toccata? Poi segui i due fili.",
+  "nuova": {
+   "esito": 0,
+   "testo": "Punta intera, fili sani."
+  },
+  "consumata": {
+   "esito": 2,
+   "testo": "Il disco ha mangiato la punta: ha fatto il suo lavoro. Non si riusa, si cambia con le pastiglie."
+  },
+  "rotta": {
+   "esito": 2,
+   "testo": "Filo spezzato vicino alla spina: il cruscotto avvisa anche con le pastiglie buone."
+  }
+ },
+ "mostra": [
+  [
+   "Lunghezza",
+   "lunghezza"
+  ],
+  [
+   "Quante per asse",
+   "quante_per_asse"
+  ],
+  [
+   "Avvisa a",
+   "attrito_avviso"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {
+  "autodoc_spia": "https://www.autodoc.co.uk/car-parts/wear-indicator-brake-pads-10731/mercedes-benz/a-class/a-class-w177/142476-a-180-d-177-010"
+ }
+}

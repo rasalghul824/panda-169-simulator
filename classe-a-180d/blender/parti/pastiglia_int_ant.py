@@ -42,6 +42,10 @@ def crea(variante, id_parte=ID):
         alto = zp + spessore
         for s in (-1, 1):
             sottrai(freno, prisma([(s * 41, alto + 0.01), (s * 60, alto - 4.2), (s * 60, alto + 5), (s * 41, alto + 5)], -60, 60))
+    if id_parte == ID:  # sede della spia di usura: si apre verso il disco solo quando l'attrito e' quasi finito
+        x, z0, z1 = q["larghezza_sede_spia"] / 2, 3.0, zp + F.quote("spia_pastiglie_ant")["attrito_avviso"] + 0.2
+        for o, largo in ((ferro, 0.0), (freno, 0.05)):  # non gli stessi vertici: i due solidi si toccano
+            sottrai(o, prisma(rettangolo(-x - largo, x + largo, z0, z1), 16.7 - largo, 60))
     dietro = lastra(piastra.intersection(attrito.buffer(1.0)).buffer(-2.0), 0, zl, 0.0)
     nuova = variante == "nuova"
     vesti(ferro, materiale("piastra", (0.02, 0.02, 0.022) if nuova else (0.05, 0.035, 0.028), 0.1, 0.5))

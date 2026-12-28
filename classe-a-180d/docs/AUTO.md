@@ -59,6 +59,10 @@ Blocco d'alluminio, pistoni d'acciaio, canne rivestite: detto dell'OM 654 in gen
 | Pastiglie davanti | WVA 22988/22989, 134 x 72 e 63 x 19 mm | catalogo | autodoc_pastiglie |
 | Pinza davanti | un pistoncino da 60 mm, flottante, ghisa | catalogo | autodoc_pinze |
 | Mozzo davanti | flangia 148, corpo 95, larghezza 74, cinque fori M14x1,5 su 112 | catalogo | autodoc_mozzi |
+| Tubo davanti | 575 mm (TRW), M10x1 e occhiello M12; altri 595-615 | catalogo | autodoc_tubi |
+| Sensore giri davanti | A 247 905 00 00, Hall, 75,5 mm, senza cavo | catalogo | autodoc_abs |
+| Spia pastiglie | una, davanti | catalogo | autodoc_spia |
+| Spia, lato | destra | da_confermare | aclassclub_spia, autodoc_spia_003 |
 | Dietro, di serie | disco pieno 276 x 11, minimo 9 mm | catalogo | autodoc_dischi |
 | Dietro, freno sportivo | 320 x 12, minimo 10 mm | catalogo | autodoc_dischi |
 | Attacco ruota | 5 fori su 112 mm, centraggio 67 mm | catalogo | autodoc_dischi, brembo |

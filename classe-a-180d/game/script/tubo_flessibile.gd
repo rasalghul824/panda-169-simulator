@@ -18,7 +18,7 @@ var _mesh := MeshInstance3D.new()
 
 func prepara(parte: Parte, variante: String, rigido := 40.0) -> void:
 	_s0 = rigido
-	_lunghezza = parte.dati.quote.get("lunghezza_totale", parte.dati.quote.lunghezza).valore
+	_lunghezza = parte.quota("lunghezza_totale" if parte.dati.quote.has("lunghezza_totale") else "lunghezza")
 	_g = parte.quota("posizione_gommino") if parte.dati.quote.has("posizione_gommino") else 0.0
 	_s1 = parte.quota("fine_guaina") if parte.dati.quote.has("fine_guaina") else _lunghezza - rigido
 	var n := int(_lunghezza / PASSO) + 1

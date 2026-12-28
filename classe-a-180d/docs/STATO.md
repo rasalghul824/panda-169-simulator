@@ -1,14 +1,15 @@
 # Stato
 
-Aggiornato: 27 dicembre 2026. **Fatti i passi 0, 1a e 1b. Prossimo: passo 1c, tubo del freno, sensore giri, parapolvere, spia pastiglie, spaccato del cuscinetto** (`PIANO.md`).
+Aggiornato: 28 dicembre 2026. **Fatti i passi 0, 1a, 1b e 1c: ruota e freno anteriore finiti. Prossimo: passo 2, sospensione anteriore e semiassi** (`PIANO.md`).
 
 ## Che cosa c'e'
 
 - Il gioco parte da solo da questa cartella: menu, officina coi clienti, officina libera, Impara, diagnosi, cassetta degli attrezzi.
 - **Ruota anteriore**: cerchio in lega da 16, gomma 205/60 R16, cinque bulloni, valvola col sensore (`parti/ruota_ant.md`). Si allenta a terra, si alza, si toglie; al ritorno 80 e poi 130 Nm, in diagonale.
-- **Freno anteriore completo**, 14 pezzi, da nuovo e da usato: con la ruota si smonta e si rimonta in 24 passi, a destra e a sinistra (`parti/freno_ant.md`). Sta su un cavalletto da officina, con un montante provvisorio.
-- Sei guasti: disco, pastiglie, perno della pinza, gomma consumata ai bordi, cerchio piegato, valvola che perde. Nove prove per trovarli.
-- Quattro lezioni pratiche (ruota, pastiglie, dischi, perni) e una di teoria (il fusibile).
+- **Freno anteriore completo**, 23 pezzi, da nuovo e da usato: con la ruota si smonta e si rimonta in 40 passi, a destra e a sinistra (`parti/freno_ant.md`). Sta su un cavalletto da officina, con un montante provvisorio.
+- **Tubo del freno** che si piega e segue la pinza fino al gancio, **sensore giri**, **parapolvere**, **spia delle pastiglie** (solo a destra), **cuscinetto spaccato** con le sfere (pezzo Mozzo, variante Spaccato).
+- Dieci guasti: disco, pastiglie, perno della pinza, tubo gonfio, sensore giri, filo della spia, parapolvere piegato, gomma consumata ai bordi, cerchio piegato, valvola che perde. Quindici prove per trovarli.
+- Sette lezioni pratiche (ruota, pastiglie, dischi, perni, tubo, sensore giri, parapolvere) e una di teoria (il fusibile).
 - Attrezzo nuovo: l'arretratore per pistoncini.
 - Un banco elettrico da esercizio. **Non e' lo schema dell'auto.**
 - Identita' dell'auto e fonti: `AUTO.md`, `FONTI.md`.
@@ -17,6 +18,9 @@ Aggiornato: 27 dicembre 2026. **Fatti i passi 0, 1a e 1b. Prossimo: passo 1c, tu
 ![Ruota usata](img/ruota_usata.jpg)
 ![Freno nuovo](img/freno_nuovo.jpg)
 ![Freno usato](img/freno_usato.jpg)
+![Pinza appesa col tubo](img/freno_pinza_appesa.jpg)
+![Tubo e spia](img/tubo_e_spia.jpg)
+![Cuscinetto aperto](img/cuscinetto_spaccato.jpg)
 ![Il menu](img/menu.jpg)
 
 ## Copiato dal gioco vicino
@@ -39,7 +43,9 @@ Banco dei cavi (18), scanner vero (19 e 22), stazione del clima (21), suoni (22)
 ## Stimato o mancante
 
 - Freno: forme di pinza, supporto, perni e pastiglie stimate; misure delle viti e **tutte le coppie da confermare** (forum). Del disco il minimo non concorda: 25,4 o 25 mm.
-- Freno, mancano: tubo, sensore giri, parapolvere, spia delle pastiglie (1c).
+- Tubo: 575 mm da catalogo (altri 595-615); strada e attacchi stimati, provato solo a ruote dritte. Sensore: ingombro da catalogo, posto stimato. Parapolvere: forma da foto, misure stimate. Spia: che ci sia e' da catalogo, **ruota e pastiglia da confermare**. Sfere del cuscinetto stimate.
+- **Coppie non trovate** per vite forata, raccordo del tubo, viti di sensore e parapolvere: il gioco usa un ordine di grandezza e lo dice.
+- Mancano i cavi di sensore e spia (18) e lo spurgo fatto con gli attrezzi (6).
 - Ruota: razze disegnate da noi, forme del canale, valvola e battistrada stimate. Pressione delle gomme: non raccolta. Mancano contrappesi, antifurto, smontagomme ed equilibratrice.
 - Coppia dei bulloni ruota: 130 Nm da manuale d'uso ufficiale, edizione aprile 2024. L'edizione 2025 non e' stata controllata.
 - Sospensione dietro: quasi di sicuro ponte torcente, da confermare (`AUTO.md`).
@@ -65,9 +71,15 @@ Banco dei cavi (18), scanner vero (19 e 22), stazione del clima (21), suoni (22)
 | Vite del disco: dove sta, che impronta | occhi, inserto Torx |
 | Quale pastiglia e' la piu' alta: interna o esterna | occhi |
 | Alette del disco: quante | conta |
+| Spia pastiglie: su quale ruota, e in quale pastiglia | occhi e pila, dalle razze: due fili sopra la pinza |
+| Tubo freno: dove si attacca alla pinza, dove passa, quante staffe | telefono, foto da dietro a ruota smontata |
+| Vite forata del tubo: esagono della testa | calibro, senza svitarla |
+| Tubo freno: lunghezza | metro da sarta, seguendo la curva |
+| Sensore giri: dove entra nel montante, che testa ha la vite | occhi, pila |
+| Parapolvere: diametro esterno, quante viti e che testa | metro, occhi |
 
 A ruota smontata: cavalletti, mai solo il cric.
 
 ## Prove
 
-83 in `tests/` (solidi chiusi, misure, pesi, contatti da nuovo e da consumato, ruota che gira, strade di uscita), 70 in `esegui_test`, 30 in `prova_lavoro`, 59 in `prova_gioco`, 8 in `prova_tocco`: tutte passate il 27 dicembre, in una copia della sola cartella.
+113 in `tests/` (solidi chiusi, misure, pesi, contatti da nuovo e da consumato, ruota che gira, strade di uscita, tubo che segue la pinza, sensore davanti all'anello, spia), 91 in `esegui_test`, 30 in `prova_lavoro`, 83 in `prova_gioco`, 8 in `prova_tocco`: tutte passate il 28 dicembre.

@@ -38,7 +38,13 @@
   "mozzo": 120,
   "supporto": 60,
   "pneumatico": 110,
-  "valvola": 45
+  "valvola": 45,
+  "tubo": 25,
+  "rondella": 1,
+  "raccordo": 3,
+  "sensore": 45,
+  "parapolvere": 25,
+  "spia": 10
  },
  "stime_gruppo": {},
  "altro": 60,

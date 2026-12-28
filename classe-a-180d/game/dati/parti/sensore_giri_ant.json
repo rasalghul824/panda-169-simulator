@@ -1,0 +1,128 @@
+{
+ "id": "sensore_giri_ant",
+ "nome": "Sensore giri ruota anteriore",
+ "gruppo": "freni_anteriori",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 2,
+ "nota": "Attivo, a effetto Hall, senza cavo: la spina dell'impianto si infila sul sensore. Legge i 96 poli dell'anello magnetico nel mozzo. La spina e il cavo lato auto arrivano al passo 18.",
+ "codici": {
+  "oem": [
+   "A 247 905 00 00"
+  ],
+  "equivalenti": [
+   "Hella 6PU 358 217-291",
+   "ATE 24.0710-2147.3",
+   "Bosch 0 265 004 406",
+   "Topran 410 780"
+  ]
+ },
+ "materiale": {
+  "nome": "plastica",
+  "densita_kg_m3": 1400
+ },
+ "quote": {
+  "lunghezza_totale": {
+   "valore": 75.5,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_abs",
+   "nota": "Hella 75,5; ATE 75,3; Topran, Delphi, Bogap 75. Metzger scrive 52."
+  },
+  "larghezza": {
+   "valore": 28.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_abs",
+   "nota": "Bogap C7117176."
+  },
+  "altezza": {
+   "valore": 14.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_abs",
+   "nota": "Bogap C7117176."
+  },
+  "sonda": {
+   "valore": 51.0,
+   "unita": "mm",
+   "stato": "da_foto",
+   "nota": "Dalla punta alla faccia della flangia."
+  },
+  "diametro_sonda": {
+   "valore": 10.2,
+   "unita": "mm",
+   "stato": "da_foto"
+  },
+  "spessore_flangia": {
+   "valore": 6.5,
+   "unita": "mm",
+   "stato": "da_foto"
+  },
+  "distanza_vite": {
+   "valore": 14.0,
+   "unita": "mm",
+   "stato": "da_foto"
+  },
+  "contatti": {
+   "valore": 2,
+   "unita": "n",
+   "stato": "catalogo",
+   "fonte": "autodoc_abs"
+  },
+  "aria": {
+   "valore": 1.0,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Tra punta e anello magnetico. Non si regola: la da' la flangia."
+  }
+ },
+ "varianti": {
+  "nuovo": {
+   "etichetta": "Nuovo",
+   "modello": "res://modelli/sensore_giri_ant_nuovo.glb"
+  },
+  "sporco": {
+   "etichetta": "Sporco",
+   "modello": "res://modelli/sensore_giri_ant_sporco.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Pulisci la punta e guarda se è rotta. Poi guarda i contatti nella spina.",
+  "nuovo": {
+   "esito": 0,
+   "testo": "Punta integra, anello di tenuta verde al suo posto, contatti lucidi."
+  },
+  "sporco": {
+   "esito": 1,
+   "testo": "Limatura e fango sulla punta: il segnale si indebolisce. Pulisci e riprova prima di cambiarlo."
+  }
+ },
+ "mostra": [
+  [
+   "Lunghezza",
+   "lunghezza_totale"
+  ],
+  [
+   "Sonda",
+   "diametro_sonda"
+  ],
+  [
+   "Contatti",
+   "contatti"
+  ],
+  [
+   "Aria",
+   "aria"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {
+  "autodoc_abs": "https://www.autodoc.co.uk/car-parts/abs-sensor-10138/mercedes-benz/a-class/a-class-w177/142476-a-180-d-177-010",
+  "autodoc_abs_oe": "https://www.autodoc.co.uk/car-parts/oem/2479050000",
+  "foto_abs": "https://omegaspareparts.com/product/a2479050000-mercedes-a-class-w177-pressure-transducer-rpm-sensor-front-or-rear/"
+ }
+}

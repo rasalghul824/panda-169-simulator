@@ -1,0 +1,96 @@
+{
+ "id": "raccordo_tubo_ant",
+ "nome": "Raccordo del tubo rigido",
+ "gruppo": "freni_anteriori",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 2,
+ "nota": "Qui ce n'e' solo uno spezzone, sul cavalletto. La staffa vera e' sulla scocca.",
+ "codici": {
+  "oem": [],
+  "equivalenti": []
+ },
+ "materiale": {
+  "nome": "acciaio zincato",
+  "densita_kg_m3": 7850
+ },
+ "quote": {
+  "diametro_filetto": {
+   "valore": 10.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_tubi",
+   "nota": "Entra nella femmina M10x1 del flessibile."
+  },
+  "passo_filetto": {
+   "valore": 1.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_tubi"
+  },
+  "lunghezza": {
+   "valore": 20.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "chiave": {
+   "valore": 11.0,
+   "unita": "mm",
+   "stato": "da_confermare"
+  },
+  "diametro_tubo_rigido": {
+   "valore": 4.75,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Misura comune dei tubi rigidi dei freni."
+  },
+  "spezzone": {
+   "valore": 60.0,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Il resto del tubo rigido arriva al passo 6."
+  }
+ },
+ "varianti": {
+  "nuovo": {
+   "etichetta": "Nuovo",
+   "modello": "res://modelli/raccordo_tubo_ant_nuovo.glb"
+  },
+  "corroso": {
+   "etichetta": "Corroso",
+   "modello": "res://modelli/raccordo_tubo_ant_corroso.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Guarda gli spigoli e il tubo dietro il dado.",
+  "nuovo": {
+   "esito": 0,
+   "testo": "Spigoli vivi, tubo pulito."
+  },
+  "corroso": {
+   "esito": 1,
+   "testo": "Ruggine tra dado e tubo: se il dado gira col tubo lo strappa. Sbloccante e chiave per raccordi."
+  }
+ },
+ "mostra": [
+  [
+   "Filetto",
+   "diametro_filetto"
+  ],
+  [
+   "Chiave",
+   "chiave"
+  ],
+  [
+   "Tubo",
+   "diametro_tubo_rigido"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {
+  "autodoc_tubi": "https://www.autodoc.co.uk/car-parts/brake-hoses-10135/mercedes-benz/a-class/a-class-w177/142476-a-180-d-177-010"
+ }
+}

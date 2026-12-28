@@ -18,7 +18,7 @@ from comune import (arco, chiudi, cilindro, come_fusione, estruso, fondi, inters
 from mathutils import Vector  # noqa: E402  (dopo bpy)
 
 ID = "pinza_freno_ant"
-TUBO = ((14.0, 10.0, -48.0), (32.0, 16.0, -66.0))      # attacco del tubo: base e bocca
+TUBO = F.POSTI["tubo"]["attacco"]                      # centro dell'appoggio dell'occhiello, dietro al cilindro
 SPURGO = ((-18.0, 8.0, -47.0), (-46.0, 20.0, -47.0))   # in alto: l'aria sale li'
 
 
@@ -45,8 +45,8 @@ def getto(q):
     for s in (-1, 1):
         area = unary_union([Point(s * x, y).buffer(10.6, 48), Polygon([(s * 24, -16), (s * 52, 0), (s * (x + 1), y - 10.6), (s * (x - 4), y + 9.8), (s * 48, 30), (s * 24, 32)])])
         fondi(corpo, F.solido(area, z0 - 0.7, z1 + 0.7, raccordo=2.0))
-    a, b = TUBO
-    fondi(corpo, cilindro(a, b, 9.5, 40))
+    x, y, z = TUBO
+    fondi(corpo, cilindro((x, y, z + 12), (x, y, z - 0.7), 11.0, 48, 1.0))
     a, b = SPURGO
     fondi(corpo, cilindro(a, b, 7.5, 40))
     come_fusione(corpo, 0.9, 14, 34000)
@@ -72,10 +72,12 @@ def lavora(corpo, q, lucido):
         taglia(cilindro((s * x, y, z1), (s * x, y, z1 + 6), 12, 48, 0.1))
         taglia(cilindro((s * x, y, z0 - 6), (s * x, y, z0), 12, 48, 0.1))
         taglia(cilindro((s * x, y, z0 - 3), (s * x, y, z1 + 3), 4.4, 32, 0.1))
-    a, b = TUBO
-    v = verso(a, b)
-    taglia(cilindro(b, tuple(Vector(b) + v * 8), 13, 40, 0.1))
-    taglia(cilindro(tuple(Vector(b) - v * 14), tuple(Vector(b) + v * 2), q["diametro_filetto_tubo"] / 2, 32, 0.1))
+    x, y, z = TUBO
+    taglia(cilindro((x, y, z), (x, y, z - 10), 14, 48, 0.1))
+    v = M.quote("vite_tubo_ant")
+    sotto = z - 2 * M.quote("rondella_tubo_ant")["spessore"] - M.quote("tubo_freno_ant")["spessore_occhiello"]
+    taglia(posa(M.femmina(q["diametro_filetto_tubo"] / 2 + 0.1, q["passo_filetto_tubo"], z - 3, z + 10, sotto + v["lunghezza"] - M.FASE), (x, y, 0)))
+    taglia(cilindro((x, y, z + 7), (x, y, -p + 3), 1.6, 24, 0.1))  # passaggio del liquido nel cilindro
     a, b = SPURGO
     v = verso(a, b)
     taglia(cilindro(b, tuple(Vector(b) + v * 8), 10, 40, 0.1))
@@ -107,12 +109,9 @@ def crea(variante="nuova"):
     vesti(posa(vite, b, gira), zinco)
     cappuccio = tornito("cappuccio", [(3.4, 7.3), (4.6, 7.3), (4.8, 15), (4.0, 19), (0, 19), (0, 16.4), (2.6, 16.4), (3.5, 13), (3.4, 11)], 24)
     vesti(posa(cappuccio, b, gira), gomma)
-    a, b = TUBO
-    tappo = tornito("tappo", [(0, -10), (4.6, -10), (4.8, -0.2), (4.8, 0.1), (8, 0.1), (8, 2), (5.5, 2.4), (5.5, 7), (0, 7)], 32)
-    vesti(posa(tappo, b, verso(a, b).to_track_quat("Z", "Y")), materiale("tappo", (0.75, 0.45, 0.02), 0.0, 0.5))
-    for o in (vite, cappuccio, tappo):
+    for o in (vite, cappuccio):
         chiudi(o)
-    ogg = unisci([*pezzi, vite, cappuccio, tappo], ID)
+    ogg = unisci([*pezzi, vite, cappuccio], ID)
     rifinisci(ogg, 40)
     return ogg
 

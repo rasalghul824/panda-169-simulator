@@ -75,6 +75,20 @@ def supporto(q):
     return out
 
 
+def terna_sensore():
+    """Assi del sensore giri nel sistema del disco: X = verso l'orecchia, Y, Z = verso fuori lungo la sonda. E l'origine, in mm."""
+    r, g, z = POSTI["sensore"]
+    c, s = math.cos(math.radians(g)), math.sin(math.radians(g))
+    return (s, -c, 0.0), (0.0, 0.0, -1.0), (c, s, 0.0), (r * c, r * s, z)
+
+
+def sensore_in_sede():
+    """La stessa cosa come matrice di Blender, in metri."""
+    from mathutils import Matrix
+    x, y, z, o = terna_sensore()
+    return Matrix([(x[i], y[i], z[i], o[i] * 0.001) for i in range(3)] + [(0, 0, 0, 1)])
+
+
 def solido(area, z0, z1, smusso=0.0, raccordo=2.5):
     """Estrude una sagoma shapely con gli angoli raccordati."""
     from comune import estruso

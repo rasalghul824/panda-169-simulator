@@ -54,9 +54,24 @@
 | trazano | Peso di una 205/60 R16 92V: 9,15 kg. Una marca sola | Solo estratto | https://www.amazon.es/TRAZANO-Neum%C3%A1ticos-205-R16-Sommerreifen/dp/B08FF33G8F |
 | rdks_shop | Sensori di pressione, Classe A 2018-2025: A0009054104 / A0009057205 | Solo estratto | https://www.rdks-shop.de/reifendrucksensor/mercedes-rdks-tpms-sensor/ |
 | kaguma | Dado della valvola 8 Nm (sensore aftermarket) | Solo estratto | https://www.kaguma.de/de/Mercedes-RDKS/l-MERCEDES-RDKS |
-| euspares_tubi | Tubo freno TRW PHD2258, 575 mm, codice A2474200048: non dice se davanti. Per il passo 1c | Solo estratto | https://www.euspares.co.uk/parts-catalog/pipes-and-hoses/mercedes-benz/a-class/a-class-w177 |
-| motordoctor_tubi | Tubo freno davanti, 550 mm, M10x1 (berlina). Per il passo 1c | Solo estratto | https://www.motor-doctor.co.uk/brake-hose/mercedes-benz/a-class/a-class-saloon-w177 |
+| euspares_tubi | Tubo freno TRW PHD2258, 575 mm, codice A2474200048: non dice se davanti. Superata da autodoc_tubi | Solo estratto | https://www.euspares.co.uk/parts-catalog/pipes-and-hoses/mercedes-benz/a-class/a-class-w177 |
+| motordoctor_tubi | Tubo freno davanti, 550 mm, M10x1 (berlina). NON e' in elenco per la 177.010: scartata | Solo estratto | https://www.motor-doctor.co.uk/brake-hose/mercedes-benz/a-class/a-class-saloon-w177 |
+| autodoc_tubi | Tubi freno per la 177.010. Davanti: TRW PHD2258 575 mm, Delphi 595, A.B.S. SL 1330 615; femmina M10x1 da un capo, occhiello dall'altro, vite forata M12x1 (Borg & Beck) | Aperta | https://www.autodoc.co.uk/car-parts/brake-hoses-10135/mercedes-benz/a-class/a-class-w177/142476-a-180-d-177-010 |
+| foto_tubo | A.B.S. SL 1330: 'va sulla 177.010', codice della casa 247 420 00 48, foto con gommini e fascetta | Aperta col browser | https://www.autodoc.co.uk/abs/19172594 |
+| cofle_tubo | Cofle 92.BH.ME114: stesso codice, 610 mm (pagina della GLA) | Solo estratto | https://www.autodoc.co.uk/car-parts/brake-hoses-10135/mercedes-benz/gla/gla-h247/139654-gla-250-4-matic-247-747 |
+| trw_tubi | TRW, foglio delle novita': PHD2258 per W177, codice 247 420 00 48 | Solo estratto | https://www.trwaftermarket.com/globalassets/news-images/trw-central-booster/trw_pc_j12191-5214_brake_accessories_a4_digital_leaflet_rgb_202210_en.pdf |
+| autodoc_abs | Sensori giri per la 177.010: davanti 75-75,5 mm, 28 x 14, due contatti, senza cavo, un foro | Aperta, 20 voci su 57 | https://www.autodoc.co.uk/car-parts/abs-sensor-10138/mercedes-benz/a-class/a-class-w177/142476-a-180-d-177-010 |
+| autodoc_abs_oe | Codice A 247 905 00 00: Hella, ATE, Bosch. Metzger scrive lungo 52 | Solo estratto | https://www.autodoc.co.uk/car-parts/oem/2479050000 |
+| foto_abs | Foto del sensore originale: sonda, anello verde, orecchia, spina | Aperta col browser | https://omegaspareparts.com/product/a2479050000-mercedes-a-class-w177-pressure-transducer-rpm-sensor-front-or-rear/ |
+| autodoc_spia | Spie di usura per la 177.010, solo davanti, 92,5-102 mm; una per asse per Brembo, Quinton Hazell e NK, set da due per Ferodo | Aperta, 20 voci su 54 | https://www.autodoc.co.uk/car-parts/wear-indicator-brake-pads-10731/mercedes-benz/a-class/a-class-w177/142476-a-180-d-177-010 |
+| aclassclub_spia | Forum della Classe A: un sensore solo, nella pinza destra. Non dice quale serie | Solo estratto (la pagina non si apre) | https://www.aclassclub.co.uk/threads/dont-wait-for-the-brake-pad-wear-warning.23347/ |
+| autodoc_spia_003 | Febi 39246 'asse davanti destra', per la 177.003 (il 1.5) | Solo estratto | https://www.autodoc.parts/car-parts/wear-indicator-brake-pads-10731/mercedes-benz/a-class/a-class-w177/130593-a-180-d-177-003 |
+| youcanic_spia | In genere sulle auto della casa: una per asse, pastiglia interna, spesso davanti a SINISTRA. Contraddice le due sopra | Solo estratto | https://www.youcanic.com/mercedes-benz-check-brake-pad-wear-message/ |
+| foto_parapolvere | Parapolvere usato A 247 421 02 20, davanti destro, da una EQA: foto. La stessa casa lo vende anche come W177 | Aperta col browser | https://www.autoparts-24.com/item/D_0023_1218712/ |
+| mbparts_parapolvere | A 247 421 01 20, sinistro | Solo estratto | https://www.mbpartsstore.com/oem-parts/mercedes-benz-backing-plate-2474210120 |
+| coppie_altre_auto | Coppie del tubo freno e del sensore su ALTRE auto (W163: 18 e 8 Nm; Sprinter: 30; GM: 40). Usate solo come ordine di grandezza | Solo estratto | https://www.benzworld.org/threads/cheat-sheet-tightening-torques.3058781/ e https://mercedes-specs.com/sprinter/2018-present/torque-specs/ |
 
-Le pagine Autodoc si aprono con WebFetch e danno anche i pezzi di altri gruppi: cambia nome E numero del pezzo (pinze 10907, mozzi 10679, pastiglie 10130, dischi 10132): col numero sbagliato si apre un altro pezzo.
+Le pagine Autodoc si aprono con WebFetch e danno anche i pezzi di altri gruppi: cambia nome E numero del pezzo (pinze 10907, mozzi 10679, pastiglie 10130, dischi 10132, tubi 10135, sensori giri 10138, spie 10731, parapolvere 15099): col numero sbagliato si apre un altro pezzo.
+**Attenzione**: quando per la 177.010 non c'e' niente, Autodoc mostra lo stesso dei "Top 10" di altre auto (e' successo col parapolvere: A.B.S. 11265 e' di una W203). Aprire il pezzo e guardare se dice "This part fits".
 Il manuale d'uso ufficiale (manuale_uso) si legge solo col browser. Utile anche per liquidi, fusibili e pressioni.
 Non provato: catalogo ricambi ufficiale (serve il numero di telaio).

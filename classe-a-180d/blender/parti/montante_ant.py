@@ -40,13 +40,26 @@ def crea(variante="nuovo"):
     # sfera del braccio, in basso
     xs, zs = SFERA
     fondi(corpo, cilindro((xs - 17, 0, zs), (xs + 14, 0, zs), 17, 48, 2))
-    fondi(corpo, M.fascia(Polygon([(44, z1 - 2), (44, z0 - 6), (xs - 12, zs - 13), (xs + 8, zs - 13), (xs + 8, zs + 14), (66, z1 - 2)]), "y", -15, 15, 2))
+    fondi(corpo, M.fascia(Polygon([(44, z1 - 2), (44, z0 - 6), (xs - 12, zs - 13), (xs + 8, zs - 13), (xs + 8, zs + 14), (76, -15), (60, z1 - 2)]), "y", -15, 15, 2))
     # braccio dello sterzo, dietro
     xt, yt, zt = TESTINA
     fondi(corpo, cilindro((xt - 11, yt, zt), (xt + 11, yt, zt), 14, 48, 1.5))
     fondi(corpo, estruso("sterzo", [(xt - 9, yt + 4), (xt + 9, yt + 4), (22, -48), (-22, -48)], zt - 9, zt + 9, 2))
     fondi(corpo, estruso("gomito", rettangolo(-24, 26, -62, -46), zt - 8, z0 + 8, 2))
-    come_fusione(corpo, 1.1, 14, 30000)
+    # tre colonnine per il parapolvere: due accanto alla pinza, una sul braccio dello sterzo
+    zp = F.POSTI["parapolvere_z"]
+    for (x, y), giu in zip(F.POSTI["viti_parapolvere"], (-34, -34, -50)):
+        fondi(corpo, cilindro((x, y, giu), (x, y, zp + 0.7), 7.5, 40, 1))
+        if giu == -34:
+            s = 1 if x > 0 else -1
+            fondi(corpo, F.solido(Polygon([(s * 56, 46), (s * 72, 72), (s * 97, 48), (s * 90, 36.5), (s * 60, 40)]), -36, -23, raccordo=2))
+    # bugna del sensore giri
+    r0, _, _ = F.POSTI["sensore"]
+    bugna = cilindro((0, 0, 46 - r0), (0, 0, 0.7), 10.0, 48, 0.8)
+    fondi(bugna, estruso("orecchia", list(unary_union([Point(0, 0).buffer(9.6, 24), Point(M.quote("sensore_giri_ant")["distanza_vite"], 0).buffer(7.5, 24)]).convex_hull.exterior.coords)[:-1], -17, 0.65, 0.6))
+    bugna.data.transform(F.sensore_in_sede())
+    fondi(corpo, bugna)
+    come_fusione(corpo, 1.1, 14, 34000)
     usato = variante != "nuovo"
     vesti(corpo, materiale("fusione", (0.35, 0.34, 0.32) if usato else (0.62, 0.62, 0.62), 0.8, 0.6, normale_grana("n_fusione", 0.12, 8)))
     lucido = materiale("lavorato", (0.45, 0.44, 0.42) if usato else (0.75, 0.75, 0.76), 1.0, 0.35)
@@ -72,6 +85,15 @@ def crea(variante="nuovo"):
         taglia(cilindro((xm + dx, -30, zm - rm - 14), (xm + dx, 30, zm - rm - 14), 5.2, 32, 0.1))
     taglia(cilindro((xs - 30, 0, zs), (xs + 30, 0, zs), 10.1, 40, 0.1))
     taglia(cilindro((xt - 30, yt, zt), (xt + 30, yt, zt), 6.2, 40, 0.1))
+    v = M.quote("vite_parapolvere_ant")
+    for x, y in F.POSTI["viti_parapolvere"]:
+        taglia(cilindro((x, y, zp), (x, y, zp + 9), 12, 40, 0.1))
+        taglia(posa(M.femmina(v["diametro_filetto"] / 2 + 0.1, v["passo_filetto"], zp - 16, zp + 3, zp + M.quote("parapolvere_ant")["spessore"] - v["lunghezza"] + M.FASE), (x, y, 0)))
+    s, v = M.quote("sensore_giri_ant"), M.quote("vite_sensore_ant")
+    for u in (cilindro((0, 0, 0), (0, 0, 12), 26, 48, 0.1), cilindro((0, 0, 42 - r0), (0, 0, 5), s["diametro_sonda"] / 2 + 0.35, 48, 0.1),
+              posa(M.femmina(v["diametro_filetto"] / 2 + 0.1, v["passo_filetto"], -14, 3, s["spessore_flangia"] - v["lunghezza"] + M.FASE), (s["distanza_vite"], 0, 0))):
+        u.data.transform(F.sensore_in_sede())
+        taglia(u)
     chiudi(corpo)
     uv_cubica(corpo)
     corpo.name = ID

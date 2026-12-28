@@ -1,0 +1,90 @@
+{
+ "id": "vite_parapolvere_ant",
+ "nome": "Vite del parapolvere",
+ "gruppo": "freni_anteriori",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 6,
+ "nota": "Misure stimate. La coppia della casa non e' stata trovata: quella del gioco e' un ordine di grandezza.",
+ "codici": {
+  "oem": [],
+  "equivalenti": []
+ },
+ "materiale": {
+  "nome": "acciaio zincato",
+  "densita_kg_m3": 7850
+ },
+ "quote": {
+  "diametro_filetto": {
+   "valore": 6.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "passo_filetto": {
+   "valore": 1.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "lunghezza": {
+   "valore": 12.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "chiave": {
+   "valore": 10.0,
+   "unita": "mm",
+   "stato": "da_confermare",
+   "nota": "Potrebbe essere Torx."
+  },
+  "altezza_testa": {
+   "valore": 4.5,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_flangia": {
+   "valore": 13.0,
+   "unita": "mm",
+   "stato": "stimato"
+  }
+ },
+ "varianti": {
+  "nuova": {
+   "etichetta": "Nuova",
+   "modello": "res://modelli/vite_parapolvere_ant_nuova.glb"
+  },
+  "usata": {
+   "etichetta": "Usata",
+   "modello": "res://modelli/vite_parapolvere_ant_usata.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Guarda filetto e testa.",
+  "nuova": {
+   "esito": 0,
+   "testo": "Buona. Filetto pulito."
+  },
+  "usata": {
+   "esito": 0,
+   "testo": "Testa arrugginita: pulisci e usa la bussola a sei punte."
+  }
+ },
+ "mostra": [
+  [
+   "Filetto",
+   "diametro_filetto"
+  ],
+  [
+   "Lunghezza",
+   "lunghezza"
+  ],
+  [
+   "Chiave",
+   "chiave"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {}
+}

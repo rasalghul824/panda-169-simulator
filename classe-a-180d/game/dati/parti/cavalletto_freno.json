@@ -4,7 +4,7 @@
  "gruppo": "attrezzatura",
  "veicolo": "Attrezzatura, non dell'auto",
  "quantita_per_auto": 0,
- "nota": "Sparisce al passo 2, quando arrivano sospensione e auto.",
+ "nota": "Sparisce al passo 2, quando arrivano sospensione e auto. Regge anche il tubo freno, al posto di ammortizzatore e scocca.",
  "codici": {
   "oem": [],
   "equivalenti": []

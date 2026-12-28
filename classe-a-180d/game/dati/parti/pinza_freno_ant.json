@@ -4,7 +4,7 @@
  "gruppo": "freni_anteriori",
  "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
  "quantita_per_auto": 2,
- "nota": "Forma stimata: nessun disegno quotato trovato. Marca dell'impianto: le fonti non concordano, vedi docs/parti/freno_ant.md. Il foro del tubo e' chiuso da un tappo finche' non arriva il tubo (passo 1c).",
+ "nota": "Forma stimata: nessun disegno quotato trovato. Marca dell'impianto: le fonti non concordano, vedi docs/parti/freno_ant.md. Il tubo si attacca dietro, con occhiello e vite forata; il posto esatto e' stimato.",
  "codici": {
   "oem": [],
   "equivalenti": [
@@ -117,15 +117,17 @@
    "stato": "stimato"
   },
   "diametro_filetto_tubo": {
-   "valore": 10.0,
+   "valore": 12.0,
    "unita": "mm",
-   "stato": "da_confermare",
-   "nota": "M10x1 come nei tubi venduti per la W177. Attacco del tubo: passo 1c."
+   "stato": "catalogo",
+   "fonte": "autodoc_tubi",
+   "nota": "M12x1, come la vite forata Borg & Beck per la 177.010."
   },
   "passo_filetto_tubo": {
    "valore": 1.0,
    "unita": "mm",
-   "stato": "da_confermare"
+   "stato": "catalogo",
+   "fonte": "autodoc_tubi"
   }
  },
  "varianti": {
@@ -174,6 +176,7 @@
   "lato_ruota": "+Y"
  },
  "fonti": {
-  "autodoc_pinze": "https://www.autodoc.de/autoteile/bremssattel-10907/mercedes-benz/a-klasse/a-class-w177/142476-a-180-d-177-010"
+  "autodoc_pinze": "https://www.autodoc.de/autoteile/bremssattel-10907/mercedes-benz/a-klasse/a-class-w177/142476-a-180-d-177-010",
+  "autodoc_tubi": "https://www.autodoc.co.uk/car-parts/brake-hoses-10135/mercedes-benz/a-class/a-class-w177/142476-a-180-d-177-010"
  }
 }

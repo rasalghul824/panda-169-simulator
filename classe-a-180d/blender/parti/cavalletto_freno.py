@@ -6,7 +6,10 @@ sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).
 import freno_ant as F  # noqa: E402
 import minuteria as M  # noqa: E402
 import montante_ant as MO  # noqa: E402
-from comune import chiudi, cilindro, estruso, fondi, materiale, rettangolo, rifinisci, sottrai, unisci, vesti  # noqa: E402
+from comune import chiudi, cilindro, estruso, fondi, materiale, posa, rettangolo, rifinisci, sottrai, unisci, vesti  # noqa: E402
+from mathutils import Matrix, Vector  # noqa: E402
+from shapely.geometry import Point, box  # noqa: E402
+from shapely.ops import unary_union  # noqa: E402
 
 ID = "cavalletto_freno"
 
@@ -18,7 +21,7 @@ def scatola(x0, x1, y0, y1, z0, z1, smusso=2.0):
 def crea(variante="nuova"):
     q = M.quote(ID)
     terra, zm, dietro = q["altezza_asse"], MO.MORSETTO[0], -175.0
-    alto = -262.0
+    alto = F.POSTI["gancio"][0] - 67.0
     # Il basamento resta a terra, la colonna scorre nel suo manicotto: cosi' la ruota si alza e si abbassa. Libero sotto la gomma.
     base = scatola(terra - 42, terra, -256, 256, dietro - 26, dietro + 26)
     for y in (-1, 1):
@@ -34,6 +37,7 @@ def crea(variante="nuova"):
     xs, zs = MO.SFERA  # spina sotto la sfera
     fondi(corpo, scatola(xs + 26, xs + 60, -18, 18, dietro, zs + 18))
     fondi(corpo, cilindro((xs - 12, 0, zs), (xs + 34, 0, zs), 9.9, 40, 1))
+    staffe_tubo(corpo, cima)
     vesti(corpo, materiale("vernice", (0.03, 0.16, 0.42), 0.0, 0.4))
     # tondino col gancio per la pinza
     gx, gy, gz = F.POSTI["gancio"]
@@ -46,6 +50,23 @@ def crea(variante="nuova"):
     ogg = unisci([corpo, base, gancio], ID)
     rifinisci(ogg, 35)
     return ogg
+
+
+def staffe_tubo(corpo, cima):
+    """Due staffe aperte dalla stessa parte: una stringe il gommino a meta' tubo, l'altra regge il capo dove comincia il tubo rigido."""
+    t, q = F.POSTI["tubo"], M.quote("tubo_freno_ant")
+    capo = Vector(t["capo"]) - Vector(t["verso_capo"]) * 4.85  # la gola della femmina
+    for centro, verso, bocca, mezzo, da in ((Vector(t["gommino"]), Vector(t["verso_gommino"]), 10.3, 1.7, Vector((cima + 12, 12, -168))),
+                                            (capo, Vector(t["verso_capo"]), 7.25, 0.95, Vector((t["capo"][0], 16, -190)))):
+        verso.normalize()
+        fuori = Vector(t["fuori"])
+        fuori = (fuori - verso * fuori.dot(verso)).normalized()
+        r = Matrix((fuori, verso.cross(fuori), verso)).transposed()
+        piatto = estruso("staffa", list(unary_union([Point(0, 0).buffer(bocca + 7, 32), box(-bocca - 16, -bocca - 2, 0, bocca + 2)]).exterior.coords)[:-1], -mezzo, mezzo, 0.3)
+        sottrai(piatto, estruso("bocca", list(Point(0, 0).buffer(bocca, 32).union(box(0, -bocca, 60, bocca)).exterior.coords)[:-1], -9, 9))
+        posa(piatto, centro, r.to_quaternion())
+        fondi(piatto, cilindro(centro - fuori * (bocca + 11), da, 6.0, 32, 0.5))
+        fondi(corpo, piatto)
 
 
 def curva_gancio(x, y, z):

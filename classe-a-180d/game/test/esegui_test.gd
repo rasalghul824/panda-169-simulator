@@ -11,6 +11,7 @@ func _prove() -> void:
 	_strumenti()
 	_disegni()
 	var v: Node = await visore()
+	_tubo_freno()
 	_catalogo(v)
 	await _viste(v)
 
@@ -119,6 +120,30 @@ func _disegni() -> void:
 	verifica(DisegnoTeoria.frena(true, 0.3).metri < DisegnoTeoria.frena(false, 0.3).metri, "sul bagnato con l'ABS ci si ferma prima")
 	for l: Dictionary in ScuolaTeoria.dati().lezioni:
 		verifica(DisegnoTeoria.new().has_method("_" + l.disegno), "teoria %s: il disegno c'e'" % l.id)
+
+
+## Il tubo segue la pinza fino al gancio senza tirare, e la spia sta da una parte sola.
+func _tubo_freno() -> void:
+	for usato: bool in [false, true]:
+		var f := FrenoAnteriore.new()
+		root.add_child(f)
+		f.monta(usato)
+		var teso := 0.0
+		var stretto := INF
+		var lungo := []
+		for k in 21:
+			f.pinza_tolta = k / 20.0
+			teso = maxf(teso, f._tubo.tensione)
+			stretto = minf(stretto, f._tubo.raggio_minimo())
+			lungo.append(f._tubo.lunghezza())
+		verifica(teso < 0.96 and stretto > 41.0 and lungo.min() > 565.0 and lungo.max() < 576.0, "tubo freno, %s: teso al massimo %.2f, raggio %.0f mm, lungo %.0f" % ["usato" if usato else "nuovo", teso, stretto, lungo.max()])
+		f.free()
+	var sinistra := FrenoAnteriore.new()
+	root.add_child(sinistra)
+	sinistra.monta(false, true)
+	sinistra.spia_tolta = 1.0
+	verifica(not sinistra.pezzi.has("spia") and sinistra.pezzi.has("sensore"), "a sinistra niente spia, e il passo non si rompe")
+	sinistra.free()
 
 
 func _catalogo(v: Node) -> void:

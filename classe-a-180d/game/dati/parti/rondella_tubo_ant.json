@@ -1,0 +1,74 @@
+{
+ "id": "rondella_tubo_ant",
+ "nome": "Rondella di tenuta del tubo",
+ "gruppo": "freni_anteriori",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 4,
+ "nota": "Due per vite: una sotto la testa, una tra occhiello e pinza.",
+ "codici": {
+  "oem": [],
+  "equivalenti": []
+ },
+ "materiale": {
+  "nome": "rame, da confermare",
+  "densita_kg_m3": 8900
+ },
+ "quote": {
+  "diametro_interno": {
+   "valore": 12.3,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_esterno": {
+   "valore": 17.6,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "spessore": {
+   "valore": 1.0,
+   "unita": "mm",
+   "stato": "stimato"
+  }
+ },
+ "varianti": {
+  "nuova": {
+   "etichetta": "Nuova",
+   "modello": "res://modelli/rondella_tubo_ant_nuova.glb"
+  },
+  "schiacciata": {
+   "etichetta": "Schiacciata",
+   "modello": "res://modelli/rondella_tubo_ant_schiacciata.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Guarda le due facce.",
+  "nuova": {
+   "esito": 0,
+   "testo": "Rame tenero e piatto: tiene."
+  },
+  "schiacciata": {
+   "esito": 2,
+   "testo": "Ha già preso la forma: rimontata perde. Si buttano sempre, tutte e due."
+  }
+ },
+ "mostra": [
+  [
+   "Foro",
+   "diametro_interno"
+  ],
+  [
+   "Esterno",
+   "diametro_esterno"
+  ],
+  [
+   "Spessore",
+   "spessore"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {}
+}

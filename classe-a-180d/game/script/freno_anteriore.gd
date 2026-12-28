@@ -2,12 +2,14 @@ class_name FrenoAnteriore
 extends Montaggio
 ## Ruota e freno anteriore: cerchio, gomma, valvola e bulloni, poi pinza flottante con un pistoncino, supporto, pastiglie, disco, mozzo.
 ## Origine: asse ruota, piano di mezzo della gomma. Posti e strade di uscita in dati/freno_ant.json, gli stessi delle prove in tests/.
+## Il tubo freno resta attaccato alla pinza e si piega con lei. La spia di usura c'e' solo a destra.
 ## La pinza segue la pastiglia esterna, il pistoncino quella interna: coi pezzi consumati si spostano da soli.
 
 const PASSI := [
 	["Allenta a terra", "alzata", 1.0, "Auto a terra, freno di stazionamento tirato. Mezzo giro per bullone, in diagonale. Poi si alza. Mai sotto l'auto col solo cric: servono i cavalletti."],
 	["Togli i bulloni", "bulloni_ruota_tolti", 1.0, "Cinque da 17. Lasciane per ultimo uno in alto: tiene la ruota mentre togli gli altri."],
 	["Togli la ruota", "ruota_tolta", 1.0, "Circa 17 chili: due mani, schiena dritta. Se è incollata, colpi di mazzuolo sulla gomma, mai sul cerchio."],
+	["Sfila la spia", "spia_tolta", 1.0, "Solo a DESTRA, nella pastiglia interna: a sinistra questo passo non c'è (da confermare sull'auto). Tira la spina, mai i fili."],
 	["Svita la pinza", "viti_pinza_tolte", 1.0, "Due viti dal lato interno: tieni fermo il perno con la chiave da 15."],
 	["Togli la pinza", "pinza_tolta", 1.0, "Sfilala in avanti e appendila al gancio: non deve mai pendere dal tubo. Da ora non premere il pedale."],
 	["Pistoncino indietro", "pistoncino_dentro", 1.0, "Sporge di %s mm. Rientra piano con l'arretratore. Il liquido torna su nella vaschetta: guarda che non trabocchi."],
@@ -17,6 +19,20 @@ const PASSI := [
 	["Togli il supporto", "supporto_tolto", 1.0, "Esce in avanti. Guarda le quattro mollette e la ruggine che c'è sotto."],
 	["Svita il disco", "vite_disco_tolta", 1.0, "Una vite Torx. Pulisci l'impronta prima di infilare l'inserto, o si rovina."],
 	["Togli il disco", "disco_tolto", 1.0, "Pesa otto chili: due mani. Se è incollato, mazzuolo di gomma sulla campana, girando."],
+	["Svita il parapolvere", "viti_parapolvere_tolte", 1.0, "Tre viti piccole, spesso arrugginite: sbloccante, poi piano. Se si spezzano restano nel montante."],
+	["Togli il parapolvere", "parapolvere_tolto", 1.0, "Una C di lamiera: esce verso di te. Occhio ai bordi, tagliano."],
+	["Svita il sensore giri", "vite_sensore_tolta", 1.0, "Prima stacca la spina (qui il cavo non c'è ancora). Una vite sola."],
+	["Sfila il sensore giri", "sensore_tolto", 1.0, "Giralo piano avanti e indietro mentre tiri. Mai leve: è plastica, e la punta resta dentro."],
+	["Svita il tubo rigido", "raccordo_tubo_svitato", 1.0, "Chiave per raccordi, tieni fermo il flessibile. Occhiali e guanti: il liquido rovina occhi, pelle e vernice. Tappo subito sul tubo rigido."],
+	["Togli la vite forata", "vite_tubo_tolta", 1.0, "Vaschetta sotto. Due rondelle di rame: si buttano."],
+	["Togli il tubo", "tubo_tolto", 1.0, "Si sfila dalle due staffe. Il sistema è aperto: chiudi tutti i fori, o entrano aria e sporco."],
+	["Rimetti il tubo", "tubo_tolto", 0.0, "Prima nelle staffe, senza girarlo su se stesso. La riga stampata deve restare dritta."],
+	["Stringi la vite forata", "vite_tubo_tolta", 0.0, "Due rondelle NUOVE: una sotto la testa, una contro la pinza. Coppia della casa non trovata: cercala prima di farlo su un'auto vera."],
+	["Avvita il tubo rigido", "raccordo_tubo_svitato", 0.0, "Imboccalo a mano per tre giri, poi chiave per raccordi. Da adesso va spurgato."],
+	["Rimetti il sensore giri", "sensore_tolto", 0.0, "Foro pulito, niente limatura sulla punta. Anello di tenuta al suo posto."],
+	["Avvita il sensore giri", "vite_sensore_tolta", 0.0, "Coppia piccola. La distanza dall'anello non si regola: la dà la flangia."],
+	["Rimetti il parapolvere", "parapolvere_tolto", 0.0, "Dritto e pulito. Apertura verso la pinza."],
+	["Avvita il parapolvere", "viti_parapolvere_tolte", 0.0, "Poi gira il disco a mano: non deve raschiare."],
 	["Rimetti il disco", "disco_tolto", 0.0, "Faccia del mozzo spazzolata fino al metallo. Disco nuovo: togli l'olio col pulitore freni."],
 	["Avvita il disco", "vite_disco_tolta", 0.0, "Poca coppia: serve solo a tenerlo fermo finché monti la ruota."],
 	["Rimetti il supporto", "supporto_tolto", 0.0, "Sedi pulite e mollette nuove se arrivano con le pastiglie."],
@@ -25,7 +41,8 @@ const PASSI := [
 	["Rimetti le pastiglie", "pastiglie_tolte", 0.0, "L'attrito verso il disco. Devono scorrere nelle guide spingendole col dito."],
 	["Rimetti la pinza", "pinza_tolta", 0.0, "Staccala dal gancio e infilala sulle pastiglie. Il tubo non deve essere girato."],
 	["Avvita la pinza", "viti_pinza_tolte", 0.0, "Viti nuove. Tieni fermo il perno, o la cuffia si attorciglia."],
-	["Premi il pedale", "pistoncino_dentro", 0.0, "Più volte, finché diventa duro: il pistoncino torna contro la pastiglia. Se lo dimentichi, alla prima frenata il pedale va a fondo."],
+	["Premi il pedale", "pistoncino_dentro", 0.0, "Più volte, finché diventa duro: il pistoncino torna contro la pastiglia. Se lo dimentichi, alla prima frenata il pedale va a fondo. Se hai aperto il tubo, prima spurga."],
+	["Rimetti la spia", "spia_tolta", 0.0, "Solo a destra. Consumata non si riusa. Il filo passa sopra il ponte, lontano dal cerchio."],
 	["Rimetti la ruota", "ruota_tolta", 0.0, "Facce di disco e cerchio pulite e asciutte. Il foro centrale la porta, i bulloni la centrano."],
 	["Accosta i bulloni", "bulloni_ruota_tolti", 0.0, "Tutti a mano, SENZA olio né grasso. Poi accostali in diagonale: la coppia si dà a terra."],
 	["Stringi a terra", "alzata", 0.0, "Abbassa l'auto. In diagonale, due giri: prima 80 Nm, poi 130. Alla fine controlla la pressione e riavvia il controllo gomme dal menu."],
@@ -34,9 +51,18 @@ const SGUARDI := {
 	"alzata": [Vector3(0.04, 0.02, 0.0), 1.55, Vector2(0.6, 0.12)],
 	"bulloni_ruota_tolti": [Vector3(0.0, 0.05, 0.0), 0.72, Vector2(0.4, 0.15)],
 	"ruota_tolta": [Vector3(0.0, 0.12, -0.02), 1.75, Vector2(0.85, 0.18)],
+	"spia_tolta": [Vector3(0.0, -0.04, -0.17), 0.38, Vector2(1.45, 0.65)],
+	"viti_parapolvere_tolte": [Vector3(0.0, -0.01, 0.0), 0.72, Vector2(0.45, 0.2)],
+	"parapolvere_tolto": [Vector3(0.0, 0.05, 0.0), 0.95, Vector2(0.6, 0.2)],
+	"vite_sensore_tolta": [Vector3(-0.055, -0.03, 0.06), 0.42, Vector2(-2.55, 0.35)],
+	"sensore_tolto": [Vector3(-0.06, -0.04, 0.07), 0.5, Vector2(-2.5, 0.35)],
+	"raccordo_tubo_svitato": [Vector3(-0.38, -0.29, -0.10), 0.5, Vector2(2.3, 0.15)],
+	"vite_tubo_tolta 1": [Vector3(-0.23, -0.10, -0.25), 0.42, Vector2(2.6, 0.1)],
+	"vite_tubo_tolta 0": [Vector3(-0.23, -0.10, -0.25), 0.42, Vector2(2.6, 0.1)],
+	"tubo_tolto": [Vector3(-0.25, -0.15, -0.15), 0.85, Vector2(2.2, 0.15)],
 	"viti_pinza_tolte": [Vector3(0.0, -0.05, -0.14), 0.62, Vector2(2.55, 0.25)],
-	"pinza_tolta": [Vector3(-0.05, -0.02, -0.17), 1.0, Vector2(0.75, 0.25)],
-	"pistoncino_dentro 1": [Vector3(-0.09, -0.04, -0.30), 0.55, Vector2(0.95, 0.1)],
+	"pinza_tolta": [Vector3(-0.12, -0.03, -0.16), 1.15, Vector2(0.75, 0.2)],
+	"pistoncino_dentro 1": [Vector3(-0.245, -0.04, -0.24), 0.55, Vector2(0.95, 0.1)],
 	"pistoncino_dentro 0": [Vector3(0.0, -0.02, -0.13), 0.5, Vector2(2.2, 0.55)],
 	"pastiglie_tolte": [Vector3(0.0, 0.01, -0.13), 0.6, Vector2(1.0, 0.3)],
 	"perni_tolti": [Vector3(0.0, -0.05, -0.14), 0.62, Vector2(2.4, 0.3)],
@@ -50,6 +76,9 @@ const ALZATA := 60.0  ## mm: di quanto sale il cavalletto, cioe' di quanto scend
 const DOVE := "res://dati/freno_ant.json"
 
 static var _posti := {}
+
+var _tubo: TuboFlessibile
+var _spia := "spia"     ## Quale strada fa la spia: col disco consumato c'e' l'orlo, prima si scosta.
 
 var centro := Vector3(-0.02, -0.02, -0.03)
 var sporgenza := 0.0    ## Quanto esce il pistoncino, mm.
@@ -70,6 +99,48 @@ var ruota_tolta := 0.0:
 		ruota_tolta = v
 		_via("ruota", v)
 		_nascondi("ruota", v)
+var spia_tolta := 0.0:
+	set(v):
+		spia_tolta = v
+		_via("spia", v, Vector3.ZERO, _spia)
+		_nascondi("spia", v)
+var viti_parapolvere_tolte := 0.0:
+	set(v):
+		viti_parapolvere_tolte = v
+		for i in posti().viti_parapolvere.size():
+			_svita("vite parapolvere %d" % i, 40.0 * v, 10.0, 1.0)
+			_nascondi("vite parapolvere %d" % i, v)
+var parapolvere_tolto := 0.0:
+	set(v):
+		parapolvere_tolto = v
+		_via("parapolvere", v)
+		_nascondi("parapolvere", v)
+var vite_sensore_tolta := 0.0:
+	set(v):
+		vite_sensore_tolta = v
+		_svita("vite sensore", 40.0 * v, 10.0, 1.0)
+		_nascondi("vite sensore", v)
+var sensore_tolto := 0.0:
+	set(v):
+		sensore_tolto = v
+		_via("sensore", v)
+		_nascondi("sensore", v)
+## Il tubo rigido si tira indietro ma resta li': e' della scocca.
+var raccordo_tubo_svitato := 0.0:
+	set(v):
+		raccordo_tubo_svitato = v
+		_svita("raccordo", 24.0 * v, 11.0, 1.0)
+var vite_tubo_tolta := 0.0:
+	set(v):
+		vite_tubo_tolta = v
+		_svita("vite tubo", 50.0 * v, 9.0, 1.0)
+		for n in ["vite tubo", "rondella 0", "rondella 1"]:
+			_nascondi(n, v)
+var tubo_tolto := 0.0:
+	set(v):
+		tubo_tolto = v
+		_via("tubo", v)
+		_nascondi("tubo", v)
 var viti_pinza_tolte := 0.0:
 	set(v):
 		viti_pinza_tolte = v
@@ -80,6 +151,7 @@ var pinza_tolta := 0.0:
 	set(v):
 		pinza_tolta = v
 		_via("pinza", v, Vector3(0, -scorre, 0) * clampf(v * 5.0 - 4.0, 0.0, 1.0))
+		_segui()
 var pistoncino_dentro := 0.0:
 	set(v):
 		pistoncino_dentro = v
@@ -183,6 +255,7 @@ func monta(usato: bool, sinistra := false) -> void:
 		_aggiungi("cuffia " + ("alta" if alto else "bassa"), "cuffia_perno_ant", usato, Transform3D(Basis.from_scale(Vector3(1, tira, 1)), qui(x, y, p.torre_z - 0.02)))
 		_aggiungi("vite pinza " + ("alta" if alto else "bassa"), "vite_pinza_ant", usato, Transform3D(girata, qui(x, y, z - pinza.quota("spessore_orecchie"))))
 		_aggiungi("vite supporto " + ("alta" if alto else "bassa"), "vite_supporto_ant", usato, Transform3D(girata, qui(s * p.viti_supporto[0], p.viti_supporto[1], p.vite_supporto_z)))
+	_impianti(usato, sinistra, interna)
 
 
 ## Cerchio, gomma e valvola escono insieme; i bulloni prima, da soli.
@@ -197,6 +270,61 @@ func _ruota(usato: bool) -> void:
 	for i in BULLONI:
 		var a := TAU * i / BULLONI
 		_aggiungi("bullone ruota %d" % i, "bullone_ruota", usato, Transform3D(Basis(), qui(r * cos(a), r * sin(a), p.ruota + p.sede_bullone)))
+
+
+func _impianti(usato: bool, sinistra: bool, interna: float) -> void:
+	var p := posti()
+	var t: Dictionary = p.tubo
+	var tubo := Parte.carica("tubo_freno_ant")
+	var ro := Parte.carica("rondella_tubo_ant").quota("spessore")
+	var so := tubo.quota("spessore_occhiello")
+	var girata := Basis(Vector3.RIGHT, PI)
+	var sulla_pinza := _g(t.attacco)
+	_aggiungi("rondella 0", "rondella_tubo_ant", usato, Transform3D(Basis(), sulla_pinza - Vector3(0, ro, 0)), pezzi["pinza"])
+	_aggiungi("rondella 1", "rondella_tubo_ant", usato, Transform3D(Basis(), sulla_pinza - Vector3(0, ro * 2.0 + so, 0)), pezzi["pinza"])
+	_aggiungi("vite tubo", "vite_tubo_ant", usato, Transform3D(girata, sulla_pinza - Vector3(0, ro * 2.0 + so, 0)), pezzi["pinza"])
+	_tubo = TuboFlessibile.new()
+	_tubo.prepara(tubo, _stato("tubo_freno_ant", usato), tubo.quota("fine_occhiello"))
+	_metti("tubo", _tubo, Transform3D())
+	var verso := _g(t.verso_capo).normalized()
+	_aggiungi("raccordo", "raccordo_tubo_ant", usato, Transform3D(_asse(verso), qui(t.capo[0], t.capo[1], t.capo[2]) - verso * tubo.quota("lunghezza_filetto_femmina")))
+	_segui()
+	# sensore giri: Y = lungo la sonda verso fuori, X = verso la sua vite
+	var a := deg_to_rad(p.sensore[1])
+	var lungo := _g([cos(a), sin(a), 0])
+	var orecchia := _g([sin(a), -cos(a), 0])
+	var sede := Transform3D(Basis(orecchia, lungo, orecchia.cross(lungo)), qui(p.sensore[0] * cos(a), p.sensore[0] * sin(a), p.sensore[2]))
+	var sensore := Parte.carica("sensore_giri_ant")
+	_aggiungi("sensore", "sensore_giri_ant", usato, sede)
+	_aggiungi("vite sensore", "vite_sensore_ant", usato, sede * Transform3D(Basis(), Vector3(sensore.quota("distanza_vite"), sensore.quota("spessore_flangia"), 0)))
+	_aggiungi("parapolvere", "parapolvere_ant", usato, Transform3D(Basis(), qui(0, 0, 0)))
+	for i in p.viti_parapolvere.size():
+		var q: Array = p.viti_parapolvere[i]
+		_aggiungi("vite parapolvere %d" % i, "vite_parapolvere_ant", usato, Transform3D(Basis(), qui(q[0], q[1], p.parapolvere_z + Parte.carica("parapolvere_ant").quota("spessore"))))
+	_spia = "spia_finita" if usato else "spia"
+	if not sinistra:
+		_aggiungi("spia", "spia_pastiglie_ant", usato, Transform3D(Basis(), qui(0, p.pistone[0], interna)))
+
+
+## Un verso dal sistema del disco a quello della vista.
+static func _g(v: Array) -> Vector3:
+	return Vector3(v[0], v[2], -v[1])
+
+
+## Base con Y lungo `verso`.
+static func _asse(verso: Vector3) -> Basis:
+	return Basis(Quaternion(Vector3.UP, verso))
+
+
+## Il tubo va dall'occhiello sulla pinza, dovunque sia, alle due staffe ferme.
+func _segui() -> void:
+	if _tubo == null:
+		return
+	var t: Dictionary = posti().tubo
+	var sotto := Parte.carica("rondella_tubo_ant").quota("spessore") + Parte.carica("tubo_freno_ant").quota("spessore_occhiello") / 2.0
+	var occhiello: Vector3 = pezzi["pinza"].position * 1000.0 + _g(t.attacco) - Vector3(0, sotto, 0)
+	_tubo.piega(occhiello, _g(t.verso).normalized(), qui(t.gommino[0], t.gommino[1], t.gommino[2]), _g(t.verso_gommino).normalized(),
+			qui(t.capo[0], t.capo[1], t.capo[2]), _g(t.verso_capo).normalized(), Vector3.UP)
 
 
 func _via(nome: String, v: float, in_piu := Vector3.ZERO, strada := "") -> void:

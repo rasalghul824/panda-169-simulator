@@ -60,6 +60,7 @@
     "alzata",
     "bulloni_ruota_tolti",
     "ruota_tolta",
+    "spia_tolta",
     "viti_pinza_tolte",
     "pinza_tolta",
     "pistoncino_dentro",
@@ -72,6 +73,7 @@
    ],
    "serve": [
     "Pastiglie per le DUE ruote davanti",
+    "Spia di usura nuova, se quella vecchia è toccata",
     "Viti nuove per la pinza",
     "Pulitore freni, spazzola, grasso per freni"
    ],
@@ -91,7 +93,8 @@
    ],
    "pezzi": [
     "pastiglia_int_ant",
-    "pastiglia_est_ant"
+    "pastiglia_est_ant",
+    "spia_pastiglie_ant"
    ],
    "nota": ""
   },
@@ -106,6 +109,7 @@
     "alzata",
     "bulloni_ruota_tolti",
     "ruota_tolta",
+    "spia_tolta",
     "viti_pinza_tolte",
     "pinza_tolta",
     "pistoncino_dentro",
@@ -155,6 +159,7 @@
     "alzata",
     "bulloni_ruota_tolti",
     "ruota_tolta",
+    "spia_tolta",
     "viti_pinza_tolte",
     "pinza_tolta",
     "pistoncino_dentro",
@@ -182,6 +187,144 @@
    "pezzi": [
     "perno_guida_ant",
     "cuffia_perno_ant"
+   ],
+   "nota": ""
+  },
+  {
+   "id": "tubo_freno_ant",
+   "titolo": "Cambiare il tubo del freno",
+   "gruppo": "Freni",
+   "livello": 3,
+   "tempo": "1 ora per ruota, più lo spurgo",
+   "vista": "freno_anteriore",
+   "passi": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "raccordo_tubo_svitato",
+    "vite_tubo_tolta",
+    "tubo_tolto"
+   ],
+   "quando": [
+    "Crepe che si aprono piegandolo",
+    "Una bolla, o il pedale molle",
+    "Tubo che ha toccato la ruota"
+   ],
+   "serve": [
+    "Tubi per le DUE ruote davanti",
+    "Quattro rondelle nuove",
+    "Liquido freni nuovo, del tipo scritto sul tappo della vaschetta",
+    "Chiave per raccordi, tappi, attrezzo per lo spurgo"
+   ],
+   "sicurezza": [
+    "Cavalletti sotto l'auto e ruote dietro ferme: il cric alza, non regge.",
+    "Il liquido dei freni rovina occhi, pelle e vernice: occhiali, guanti, acqua a portata di mano.",
+    "Dopo, l'auto non si muove finché il pedale non è alto e duro e non perde niente.",
+    "Le coppie qui sono ordini di grandezza, non quelle della casa: cercale sul manuale ufficiale."
+   ],
+   "extra": [
+    [
+     "tubo_tolto=1",
+     "guarda_tubo"
+    ],
+    [
+     "fine",
+     "spurgo"
+    ]
+   ],
+   "pezzi": [
+    "tubo_freno_ant",
+    "vite_tubo_ant",
+    "rondella_tubo_ant"
+   ],
+   "nota": "Su quest'auto lo spurgo del gruppo antibloccaggio può volere lo strumento di diagnosi: da confermare."
+  },
+  {
+   "id": "sensore_giri_ant",
+   "titolo": "Cambiare il sensore giri",
+   "gruppo": "Freni",
+   "livello": 1,
+   "tempo": "40 min per ruota",
+   "vista": "freno_anteriore",
+   "passi": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "vite_sensore_tolta",
+    "sensore_tolto"
+   ],
+   "quando": [
+    "Spia dell'antibloccaggio accesa",
+    "Una ruota segna zero con lo strumento di diagnosi"
+   ],
+   "serve": [
+    "Sensore con anello di tenuta nuovo",
+    "Bussola da 10, sbloccante",
+    "Straccio e spazzolino di nylon per il foro"
+   ],
+   "sicurezza": [
+    "Cavalletti sotto l'auto e ruote dietro ferme: il cric alza, non regge.",
+    "Quadro spento prima di staccare la spina."
+   ],
+   "extra": [
+    [
+     "sensore_tolto=1",
+     "guarda_anello"
+    ],
+    [
+     "fine",
+     "prova_sensore"
+    ]
+   ],
+   "pezzi": [
+    "sensore_giri_ant"
+   ],
+   "nota": "Il cavo e la spina lato auto non ci sono ancora: arrivano con l'impianto elettrico."
+  },
+  {
+   "id": "parapolvere_ant",
+   "titolo": "Cambiare il parapolvere",
+   "gruppo": "Freni",
+   "livello": 2,
+   "tempo": "2 ore per ruota",
+   "vista": "freno_anteriore",
+   "passi": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "spia_tolta",
+    "viti_pinza_tolte",
+    "pinza_tolta",
+    "pistoncino_dentro",
+    "pastiglie_tolte",
+    "viti_supporto_tolte",
+    "supporto_tolto",
+    "vite_disco_tolta",
+    "disco_tolto",
+    "viti_parapolvere_tolte",
+    "parapolvere_tolto"
+   ],
+   "quando": [
+    "Raschio di latta a ogni giro che non passa raddrizzandolo",
+    "Lamiera bucata dalla ruggine"
+   ],
+   "serve": [
+    "Parapolvere del lato giusto: destro e sinistro sono diversi",
+    "Tre viti nuove, sbloccante"
+   ],
+   "sicurezza": [
+    "Cavalletti sotto l'auto e ruote dietro ferme: il cric alza, non regge.",
+    "I freni sono sicurezza: le coppie qui sono da confermare sul manuale ufficiale prima di toccare un'auto vera.",
+    "Bordi taglienti: guanti."
+   ],
+   "extra": [
+    [
+     "parapolvere_tolto=1",
+     "prova_a_raddrizzare"
+    ]
+   ],
+   "pezzi": [
+    "parapolvere_ant"
    ],
    "nota": ""
   }
@@ -240,6 +383,49 @@
     "Ricontrolla la coppia dopo 50-100 km"
    ],
    "perche": "Cerchio e mozzo si assestano. Il ricontrollo è buona pratica d'officina: il manuale d'uso letto non lo nomina."
+  },
+  "guarda_tubo": {
+   "titolo": "Confronta vecchio e nuovo",
+   "fai": [
+    "Stessa lunghezza, stessi attacchi, gommini negli stessi punti",
+    "Le due facce della pinza e dell'occhiello pulite, senza segni"
+   ],
+   "perche": "Un tubo più corto si strappa a sterzo girato, uno più lungo tocca la ruota."
+  },
+  "spurgo": {
+   "titolo": "Spurga",
+   "fai": [
+    "Vaschetta sempre piena mentre lavori",
+    "Tubicino sullo spurgo, dentro un vaso con un po' di liquido",
+    "Uno preme e tiene, l'altro apre e chiude: finché non escono più bolle",
+    "Pedale duro, poi guarda ogni attacco sotto pressione"
+   ],
+   "perche": "L'aria si schiaccia, il liquido no: con una bolla dentro il pedale va giù e l'auto non frena."
+  },
+  "guarda_anello": {
+   "titolo": "Guarda l'anello nel mozzo",
+   "fai": [
+    "Pila nel foro: l'anello deve essere liscio e intero",
+    "Niente limatura: si toglie con lo straccio, mai con una calamita"
+   ],
+   "perche": "È lui che porta i poli magnetici: 96 per giro. Se è segnato, un sensore nuovo non basta."
+  },
+  "prova_sensore": {
+   "titolo": "Prova il sensore",
+   "fai": [
+    "Spina attaccata finché scatta",
+    "Strumento di diagnosi: gira la ruota a mano e leggi la velocità",
+    "Cancella gli errori e prova su strada"
+   ],
+   "perche": "La spia può spegnersi solo dopo che la centralina rivede il segnale."
+  },
+  "prova_a_raddrizzare": {
+   "titolo": "Prima prova a raddrizzarlo",
+   "fai": [
+    "Il più delle volte basta tirarlo con le dita a disco montato",
+    "Si smonta tutto solo se è crepato o bucato"
+   ],
+   "perche": "Due ore di lavoro contro due minuti: guarda sempre prima."
   }
  },
  "passi": {
@@ -437,6 +623,130 @@
     ],
     "perche": "Finché il pistoncino non tocca la pastiglia, il freno non c'è.",
     "attento": "Farlo PRIMA di muovere l'auto."
+   },
+   "spia_tolta=1": {
+    "fai": [
+     "A destra: stacca la spina",
+     "Sfila la punta dalla pastiglia, dalla finestra della pinza",
+     "Guardala: se il disco l'ha toccata si cambia"
+    ],
+    "perche": "Se resta attaccata, togliendo la pinza si strappano i fili.",
+    "attento": "A sinistra non c'è: vai avanti. Il lato è da confermare sull'auto."
+   },
+   "spia_tolta=0": {
+    "fai": [
+     "Punta nella sua sede, fino in fondo",
+     "Filo sopra il ponte della pinza, lontano dal cerchio",
+     "Spina: spingi finché scatta"
+    ],
+    "perche": "Un filo che tocca il cerchio dura un giorno."
+   },
+   "viti_parapolvere_tolte=1": {
+    "fai": [
+     "Spazzola le teste, poi sbloccante",
+     "Bussola da 10, piano, avanti e indietro"
+    ],
+    "perche": "Viti piccole in un montante di alluminio: si spezzano facilmente."
+   },
+   "parapolvere_tolto=1": {
+    "fai": [
+     "Tiralo dritto verso di te",
+     "Segna quale lato guarda la pinza"
+    ],
+    "perche": "Destro e sinistro sono speculari: scambiarli è facile."
+   },
+   "parapolvere_tolto=0": {
+    "fai": [
+     "Apertura verso la pinza",
+     "Appoggialo sulle tre colonnine e guarda che sia piano"
+    ],
+    "perche": "Se appoggia storto tocca il disco."
+   },
+   "viti_parapolvere_tolte=0": {
+    "fai": [
+     "Tutte e tre a mano",
+     "Poi strette poco"
+    ],
+    "perche": "Reggono solo una lamiera."
+   },
+   "vite_sensore_tolta=1": {
+    "fai": [
+     "Quadro spento, stacca la spina",
+     "Pulisci attorno, poi togli la vite"
+    ],
+    "perche": "Lo sporco attorno al foro cade dentro, sull'anello magnetico."
+   },
+   "sensore_tolto=1": {
+    "fai": [
+     "Un po' di sbloccante attorno alla flangia",
+     "Giralo a destra e a sinistra con le dita",
+     "Sfilalo dritto"
+    ],
+    "perche": "L'alluminio ossidato lo stringe: se fai leva si rompe a metà.",
+    "attento": "Se la punta resta dentro si spinge fuori, non si trapana: dietro c'è l'anello."
+   },
+   "sensore_tolto=0": {
+    "fai": [
+     "Foro pulito e asciutto",
+     "Anello di tenuta umido di grasso per freni",
+     "Spingi finché la flangia appoggia"
+    ],
+    "perche": "Se la flangia non appoggia, la punta sta troppo lontana dall'anello."
+   },
+   "vite_sensore_tolta=0": {
+    "fai": [
+     "Imboccala a mano",
+     "Dinamometrica piccola"
+    ],
+    "perche": "Troppo stretta schiaccia la plastica."
+   },
+   "raccordo_tubo_svitato=1": {
+    "fai": [
+     "Pulisci tutto prima di aprire",
+     "Chiave per raccordi sul dado, l'altra tiene fermo il flessibile",
+     "Tappo sul tubo rigido appena si stacca"
+    ],
+    "perche": "Se il dado trascina il tubo rigido, lo strappa: e allora si cambia anche quello.",
+    "attento": "Il liquido rovina occhi, pelle e vernice."
+   },
+   "vite_tubo_tolta=1": {
+    "fai": [
+     "Vaschetta sotto la pinza",
+     "Togli la vite e conta due rondelle"
+    ],
+    "perche": "Una rondella vecchia spesso resta incollata alla pinza: con tre, il tubo perde."
+   },
+   "tubo_tolto=1": {
+    "fai": [
+     "Sfilalo dalla staffa in alto e da quella in mezzo",
+     "Tappa il foro della pinza"
+    ],
+    "perche": "Il liquido dei freni beve l'acqua dell'aria."
+   },
+   "tubo_tolto=0": {
+    "fai": [
+     "Infila il gommino e il capo nelle loro staffe",
+     "Guarda che non sia girato su se stesso"
+    ],
+    "perche": "Un tubo attorcigliato si stacca da solo dalla sua sede e si consuma."
+   },
+   "vite_tubo_tolta=0": {
+    "fai": [
+     "Una rondella nuova sotto la testa, una sotto l'occhiello",
+     "Imboccala a mano",
+     "Dinamometrica, tenendo l'occhiello nel suo verso"
+    ],
+    "perche": "Il rame si schiaccia una volta sola: è così che tiene.",
+    "attento": "Coppia della casa non trovata: cercala prima di farlo davvero."
+   },
+   "raccordo_tubo_svitato=0": {
+    "fai": [
+     "Tre giri con le dita",
+     "Chiave per raccordi",
+     "Pulisci e asciuga: così vedi se perde"
+    ],
+    "perche": "Se parte storto rovini il filetto del tubo nuovo.",
+    "attento": "Adesso c'è aria dentro: va spurgato."
    }
   }
  }
