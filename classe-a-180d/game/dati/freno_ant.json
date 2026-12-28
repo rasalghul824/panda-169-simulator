@@ -1,5 +1,7 @@
 {
  "nota": "Dove stanno i pezzi del freno anteriore destro e come escono: li leggono Blender, prove e gioco. mm. x = basso, y = in avanti (verso la pinza), z = verso la ruota; z=0 = faccia interna del disco nuovo. Tutto stimato, salvo dove detto.",
+ "altezza_asse": 326.2,
+ "altezza_asse_nota": "Quanto sta sopra il pavimento il centro della ruota: raggio di una 205/60 R16 scarica, calcolato dalla sigla.",
  "asse_disco": -7.0,
  "asse_disco_nota": "Dove sta z=0 rispetto al piano di mezzo gomma: altezza del disco 51 (catalogo) meno ET 44 (cerchio da 16, catalogo).",
  "mozzo": 43.0,

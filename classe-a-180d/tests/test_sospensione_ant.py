@@ -249,4 +249,4 @@ def test_stessi_numeri_nel_gioco():
     assert float(re.search(r"LABBRO := (-[\d.]+)", t)[1]) == G.LABBRO
     assert float(re.search(r"FONDO_CUFFIA := ([\d.]+)", t)[1]) == G.FONDO_CUFFIA
     assert "sospensione_ant.json" in (M.GAME / "script/avantreno.gd").read_text(encoding="utf-8")
-    assert SF["colonna_montante"]["quote"]["altezza_asse"]["valore"] == 326.2
+    assert PF["altezza_asse"] == 326.2

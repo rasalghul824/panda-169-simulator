@@ -1,0 +1,90 @@
+{
+ "id": "telaietto_ant",
+ "nome": "Telaietto anteriore",
+ "gruppo": "sospensione_anteriore",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 1,
+ "nota": "Forma rifatta dalle foto del pezzo A 177 620 44 00 nel negozio dell'usato della casa. L'elenco dei modelli non è stato letto: per la 177.010 è da confermare. Le altezze non si vedono in foto: stimate. Nel modello è pieno, quello vero è di due lamiere saldate.",
+ "codici": {
+  "oem": [
+   "A 177 620 44 00"
+  ],
+  "equivalenti": []
+ },
+ "materiale": {
+  "nome": "acciaio stampato",
+  "densita_kg_m3": 7850
+ },
+ "massa_catalogo_kg": 16.0,
+ "massa_nota": "Negozio dell'usato della casa: 16 kg.",
+ "quote": {
+  "larghezza": {
+   "valore": 850.0,
+   "unita": "mm",
+   "stato": "da_foto",
+   "nota": "In scala coi due silent block."
+  },
+  "profondita": {
+   "valore": 630.0,
+   "unita": "mm",
+   "stato": "da_foto",
+   "nota": "In scala come sopra; la foto è di sbieco."
+  },
+  "spessore_lamiera": {
+   "valore": 2.0,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Scelto perché la pelle del modello pesi come il pezzo vero."
+  },
+  "altezza_dietro": {
+   "valore": 40.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_dado": {
+   "valore": 14.0,
+   "unita": "mm",
+   "stato": "da_confermare",
+   "nota": "Dado imprigionato per la vite del braccio."
+  }
+ },
+ "varianti": {
+  "nuovo": {
+   "etichetta": "Nuovo",
+   "modello": "res://modelli/telaietto_ant_nuovo.glb"
+  },
+  "usato": {
+   "etichetta": "Usato",
+   "modello": "res://modelli/telaietto_ant_usato.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Guarda gli attacchi dei bracci.",
+  "nuovo": {
+   "esito": 0,
+   "testo": "Vernice intera, fori tondi."
+  },
+  "usato": {
+   "esito": 0,
+   "testo": "Vernice scheggiata e un po' di ruggine in superficie. Guarda i punti dove si attaccano i bracci: lì non deve essere piegato."
+  }
+ },
+ "mostra": [
+  [
+   "Larghezza",
+   "larghezza"
+  ],
+  [
+   "Profondità",
+   "profondita"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {
+  "telaietto_casa": "https://usedparts.mercedes-benz.com/a/front-axle-carrier/a1776204400-aa/"
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "id": "vite_barra_ant",
+ "nome": "Vite della barra",
+ "gruppo": "sospensione_anteriore",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 4,
+ "nota": "Due per ogni staffa. Coppia della casa NON trovata: il gioco usa un ordine di grandezza preso da altre Mercedes. Cercarla sul manuale ufficiale.",
+ "codici": {
+  "oem": [],
+  "equivalenti": []
+ },
+ "materiale": {
+  "nome": "acciaio zincato",
+  "densita_kg_m3": 7850
+ },
+ "quote": {
+  "diametro_filetto": {
+   "valore": 10.0,
+   "unita": "mm",
+   "stato": "da_confermare"
+  },
+  "passo_filetto": {
+   "valore": 1.5,
+   "unita": "mm",
+   "stato": "da_confermare"
+  },
+  "lunghezza": {
+   "valore": 28.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "chiave": {
+   "valore": 16.0,
+   "unita": "mm",
+   "stato": "da_confermare"
+  },
+  "altezza_testa": {
+   "valore": 8.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_flangia": {
+   "valore": 20.0,
+   "unita": "mm",
+   "stato": "stimato"
+  }
+ },
+ "varianti": {
+  "nuova": {
+   "etichetta": "Nuova",
+   "modello": "res://modelli/vite_barra_ant_nuova.glb"
+  },
+  "usata": {
+   "etichetta": "Usata",
+   "modello": "res://modelli/vite_barra_ant_usata.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Guarda filetto e testa.",
+  "nuova": {
+   "esito": 0,
+   "testo": "Buona. Filetto pulito."
+  },
+  "usata": {
+   "esito": 1,
+   "testo": "Filetto arrugginito e tirato: su un pezzo di sicurezza si mette nuova."
+  }
+ },
+ "mostra": [
+  [
+   "Filetto",
+   "diametro_filetto"
+  ],
+  [
+   "Chiave",
+   "chiave"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {
+  "foto_barra": "https://rrr.lt/en/used-part/epg1227-a2473200511-mercedes-benz-a-w177-front-anti-roll-bar-sway-bar"
+ }
+}

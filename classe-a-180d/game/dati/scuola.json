@@ -341,6 +341,10 @@
     "bulloni_ruota_tolti",
     "ruota_tolta",
     "tubo_sganciato",
+    "dado_bielletta_alto_tolto",
+    "bielletta_scostata",
+    "dado_sfera_tolto",
+    "sfera_staccata",
     "vite_morsetto_tolta",
     "montante_abbassato",
     "viti_duomo_tolte",
@@ -352,10 +356,11 @@
     "Supporto o cuscinetto del duomo rumorosi"
    ],
    "serve": [
-    "Bussole da 17 per la ruota, chiavi per il morsetto e il duomo",
+    "Bussole da 17 per la ruota, chiavi per bielletta, sfera, morsetto e duomo",
+    "Estrattore per testine",
     "Cric, cavalletti, un secondo cric sotto il montante",
     "Un aiutante che regge la gamba",
-    "Vite del morsetto nuova"
+    "Nuovi: vite del morsetto, dadi di sfera e bielletta"
    ],
    "sicurezza": [
     "Cavalletti sotto la scocca e ruote dietro ferme: il cric alza, non regge.",
@@ -376,7 +381,7 @@
     "duomo_ant",
     "staffa_tubo_ant"
    ],
-   "nota": "Nel modello mancano ancora braccio, sfera, bielletta, semiasse e il cavo del sensore: sull'auto vera alcuni vanno staccati. Il montante è retto da una colonnina finta."
+   "nota": "Nel modello mancano la semiasse e il cavo del sensore: sull'auto vera la semiasse va sostenuta e il cavo staccato. Che la sfera vada staccata viene dai conti del modello, non dal manuale."
   },
   {
    "id": "aprire_gamba_ant",
@@ -429,6 +434,93 @@
     "dado_stelo_ant"
    ],
    "nota": "Il compressore qui non è disegnato: vedi solo la molla che si accorcia. La gamba arriva già tolta dall'auto."
+  },
+  {
+   "id": "bielletta_ant",
+   "titolo": "Cambiare le biellette della barra",
+   "gruppo": "Sospensioni",
+   "livello": 1,
+   "tempo": "40 min per lato",
+   "vista": "braccio_anteriore",
+   "passi": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "dadi_bielletta_tolti",
+    "bielletta_tolta"
+   ],
+   "quando": [
+    "Ticchettio secco sulle buche piccole",
+    "Cuffia rotta o sferetta che balla"
+   ],
+   "serve": [
+    "Biellette e dadi nuovi per i DUE lati",
+    "Chiave per il dado e brugola per il perno",
+    "Cric e cavalletti: due ruote in aria insieme"
+   ],
+   "sicurezza": [
+    "Cavalletti sotto la scocca e ruote dietro ferme: il cric alza, non regge.",
+    "Le coppie qui non sono quelle della casa: cercale sul manuale ufficiale."
+   ],
+   "extra": [
+    [
+     "bielletta_tolta=1",
+     "guarda_barra"
+    ]
+   ],
+   "pezzi": [
+    "bielletta_ant"
+   ],
+   "nota": ""
+  },
+  {
+   "id": "braccio_ant",
+   "titolo": "Cambiare il braccio con la sfera",
+   "gruppo": "Sospensioni",
+   "livello": 3,
+   "tempo": "2 ore per lato, più la geometria",
+   "vista": "braccio_anteriore",
+   "passi": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "dadi_bielletta_tolti",
+    "bielletta_tolta",
+    "dado_sfera_tolto",
+    "sfera_staccata",
+    "viti_braccio_tolte",
+    "braccio_tolto"
+   ],
+   "quando": [
+    "Sfera col gioco o cuffia strappata",
+    "Silent block crepato",
+    "Braccio piegato da una buca"
+   ],
+   "serve": [
+    "Bracci per i DUE lati, viti e dadi nuovi",
+    "Estrattore per testine, leva lunga, dinamometrica",
+    "Ponte o fossa per stringere a terra",
+    "Dopo: controllo della geometria"
+   ],
+   "sicurezza": [
+    "Cavalletti sotto la scocca e ruote dietro ferme: il cric alza, non regge.",
+    "Sfera e braccio tengono la ruota: le coppie qui NON sono quelle della casa. Senza quelle vere non si fa.",
+    "Il cono si sblocca di colpo: dado ancora avvitato e mani lontane."
+   ],
+   "extra": [
+    [
+     "braccio_tolto=1",
+     "guarda_braccio"
+    ],
+    [
+     "fine",
+     "dopo_il_braccio"
+    ]
+   ],
+   "pezzi": [
+    "braccio_ant"
+   ],
+   "nota": "I cataloghi che ho letto danno il braccio intero, con sfera e gomme. Il silent block si trova anche da solo, ma serve la pressa."
   }
  ],
  "extra": {
@@ -565,6 +657,33 @@
     "Dado dello stelo alla coppia"
    ],
    "perche": "Se la molla è fuori posto, sotto il peso dell'auto scatta e si sposta."
+  },
+  "guarda_barra": {
+   "titolo": "Guarda anche la barra",
+   "fai": [
+    "Muovi la barra a mano: deve girare dura nei gommini",
+    "Cerca vernice consumata accanto alle staffe",
+    "Foro della bielletta tondo, non ovale"
+   ],
+   "perche": "Un gommino lento fa lo stesso rumore di una bielletta."
+  },
+  "guarda_braccio": {
+   "titolo": "Confronta vecchio e nuovo",
+   "fai": [
+    "Stesso lato, stesso codice",
+    "Stessa distanza tra sfera e silent block: 386 millimetri circa",
+    "Bussola e dado nuovi nella scatola?"
+   ],
+   "perche": "Con l'assetto diverso cambia il codice: si ordina col telaio."
+  },
+  "dopo_il_braccio": {
+   "titolo": "Prima di riconsegnare",
+   "fai": [
+    "Prova corta: niente rumori, volante dritto",
+    "Geometria delle ruote sul banco",
+    "Ricontrolla le viti dopo pochi chilometri"
+   ],
+   "perche": "Un braccio nuovo sposta la ruota di poco, e basta per mangiare le gomme."
   }
  },
  "passi": {
@@ -1023,6 +1142,73 @@
      "Sterza tutto da una parte e dall'altra"
     ],
     "perche": "Un tubo storto tocca la ruota solo a sterzo girato: da dritto sembra a posto."
+   },
+   "dado_bielletta_alto_tolto=1": {
+    "fai": [
+     "Spazzola il filetto, poi sbloccante",
+     "Brugola in punta al perno, chiave sul dado",
+     "Alza anche l'altra ruota davanti: la barra non deve tirare"
+    ],
+    "perche": "Senza la brugola gira anche la sferetta e il dado non viene.",
+    "attento": "Niente pistola: scalda e rovina la sferetta."
+   },
+   "bielletta_scostata=1": {
+    "fai": [
+     "Spingi il perno fuori dal foro, verso l'auto",
+     "Gira la bielletta indietro",
+     "Muovi la sferetta con le dita"
+    ],
+    "perche": "Se resta attaccata, la barra tira su il montante mentre lo abbassi."
+   },
+   "dado_sfera_tolto=1": {
+    "fai": [
+     "Spazzola il filetto e segna la posizione",
+     "Allenta il dado ma lascialo su qualche giro",
+     "Se il perno gira, spingi il braccio in su con la leva"
+    ],
+    "perche": "Il dado lasciato su ferma il braccio quando il cono si sblocca di colpo."
+   },
+   "sfera_staccata=1": {
+    "fai": [
+     "Estrattore tra braccio e montante, tiralo piano",
+     "Aspetta lo scatto, poi togli il dado",
+     "Leva sul braccio: il perno scende dal montante"
+    ],
+    "perche": "Il cono è incastrato a forza: si sblocca tirando dritto, non battendo.",
+    "attento": "Mai colpi sull'alluminio o sulla cuffia. Tieni le mani fuori da sotto il montante."
+   },
+   "sfera_staccata=0": {
+    "fai": [
+     "Pulisci cono e bussola con uno straccio asciutto",
+     "Guida il perno nella bussola",
+     "Lascia salire il braccio piano"
+    ],
+    "perche": "Un cono unto o sporco non fa presa e il perno balla."
+   },
+   "dado_sfera_tolto=0": {
+    "fai": [
+     "Dado nuovo, avvitato a mano",
+     "Braccio spinto in su: il cono fa presa e il perno non gira",
+     "Dinamometrica"
+    ],
+    "perche": "È la sfera che tiene la ruota attaccata all'auto.",
+    "attento": "Coppia della casa non trovata: su un'auto vera non si fa senza."
+   },
+   "bielletta_scostata=0": {
+    "fai": [
+     "Riportala davanti al foro",
+     "Infila il perno fino alla battuta"
+    ],
+    "perche": "La battuta deve toccare la piastra: se resta storta il dado si allenta."
+   },
+   "dado_bielletta_alto_tolto=0": {
+    "fai": [
+     "Dado nuovo, avvitato a mano",
+     "Brugola in punta, poi dinamometrica",
+     "Controlla che la cuffia non sia girata"
+    ],
+    "perche": "Il dado autobloccante usato una volta non tiene più.",
+    "attento": "La coppia qui è un ordine di grandezza: cerca quella della casa."
    }
   },
   "gamba_ant": {
@@ -1137,6 +1323,160 @@
      "Togli il compressore quando è scarico"
     ],
     "perche": "Se la punta si sposta dal fermo, si ricomprime e si corregge adesso."
+   }
+  },
+  "braccio_anteriore": {
+   "alzata=1": {
+    "fai": [
+     "Freno di stazionamento e cunei alle ruote che restano a terra",
+     "Leva lunga: mezzo giro per bullone",
+     "Alza, metti il cavalletto, prova a scuotere l'auto"
+    ],
+    "perche": "A terra la gomma tiene ferma la ruota. In aria girerebbe con la chiave.",
+    "attento": "Il cric alza, il cavalletto regge."
+   },
+   "bulloni_ruota_tolti=1": {
+    "fai": [
+     "Togli i bulloni, per ultimo uno di quelli in alto",
+     "Tieni la ruota con una mano",
+     "Mettili su un panno pulito"
+    ],
+    "perche": "Con l'ultimo in alto la ruota resta appesa e non cade sui piedi."
+   },
+   "ruota_tolta=1": {
+    "fai": [
+     "Tira dritto, a due mani",
+     "Non toccare il disco con la ruota",
+     "Appoggiala sdraiata, faccia bella in alto"
+    ],
+    "perche": "Il cerchio in lega si riga e il disco non vuole colpi."
+   },
+   "ruota_tolta=0": {
+    "fai": [
+     "Spazzola la faccia del disco e quella del cerchio",
+     "Valvola in linea coi segni che avevi fatto",
+     "Un perno di centraggio in un foro alto aiuta a infilarla"
+    ],
+    "perche": "Un granello tra cerchio e disco fa allentare i bulloni."
+   },
+   "bulloni_ruota_tolti=0": {
+    "fai": [
+     "Tutti e cinque con le dita, filetti asciutti",
+     "Accostali in diagonale con la chiave",
+     "Non dare ancora la coppia"
+    ],
+    "perche": "La sfera centra la ruota: se ne stringi uno solo resta storta.",
+    "attento": "Niente olio, niente grasso, niente avvitatore per stringere."
+   },
+   "dadi_bielletta_tolti=1": {
+    "fai": [
+     "Spazzola il filetto, poi sbloccante",
+     "Brugola in punta al perno, chiave sul dado",
+     "Alza anche l'altra ruota davanti: la barra non deve tirare"
+    ],
+    "perche": "Senza la brugola gira anche la sferetta e il dado non viene.",
+    "attento": "Niente pistola: scalda e rovina la sferetta."
+   },
+   "bielletta_tolta=1": {
+    "fai": [
+     "Sfila prima il perno in alto, verso l'auto",
+     "Poi quello in basso, verso la ruota",
+     "Confrontala con la nuova: 339 millimetri tra i centri"
+    ],
+    "perche": "Se la barra tira, un lato è ancora carico: alza l'altra ruota."
+   },
+   "dado_sfera_tolto=1": {
+    "fai": [
+     "Spazzola il filetto e segna la posizione",
+     "Allenta il dado ma lascialo su qualche giro",
+     "Se il perno gira, spingi il braccio in su con la leva"
+    ],
+    "perche": "Il dado lasciato su ferma il braccio quando il cono si sblocca di colpo."
+   },
+   "sfera_staccata=1": {
+    "fai": [
+     "Estrattore tra braccio e montante, tiralo piano",
+     "Aspetta lo scatto, poi togli il dado",
+     "Leva sul braccio: il perno scende dal montante"
+    ],
+    "perche": "Il cono è incastrato a forza: si sblocca tirando dritto, non battendo.",
+    "attento": "Mai colpi sull'alluminio o sulla cuffia. Tieni le mani fuori da sotto il montante."
+   },
+   "viti_braccio_tolte=1": {
+    "fai": [
+     "Segna dov'è la staffa sul telaietto",
+     "Togli le tre viti dietro, da sotto",
+     "Sostieni il braccio e togli quella lunga davanti"
+    ],
+    "perche": "La staffa può spostarsi di poco: rimessa al suo posto, la geometria cambia meno.",
+    "attento": "Il braccio cade appena esce l'ultima vite."
+   },
+   "braccio_tolto=1": {
+    "fai": [
+     "Abbassalo e tiralo verso di te",
+     "Guarda le due gomme e la cuffia della sfera",
+     "Guarda gli attacchi del telaietto: dritti e senza crepe"
+    ],
+    "perche": "Se il telaietto è piegato, il braccio nuovo non basta."
+   },
+   "braccio_tolto=0": {
+    "fai": [
+     "Silent block davanti nella sua scatola",
+     "Staffa dietro contro il telaietto, sul segno",
+     "Controlla che sia il lato giusto: destra e sinistra sono diversi"
+    ],
+    "perche": "Montato al contrario non entra: non forzare."
+   },
+   "viti_braccio_tolte=0": {
+    "fai": [
+     "Viti nuove, tutte a mano",
+     "Accostale e basta",
+     "Scrivi un promemoria: vanno strette a terra"
+    ],
+    "perche": "La gomma è incollata al suo tubetto: se la blocchi con la ruota appesa, a terra resta sempre torta."
+   },
+   "sfera_staccata=0": {
+    "fai": [
+     "Pulisci cono e bussola con uno straccio asciutto",
+     "Guida il perno nella bussola",
+     "Lascia salire il braccio piano"
+    ],
+    "perche": "Un cono unto o sporco non fa presa e il perno balla."
+   },
+   "dado_sfera_tolto=0": {
+    "fai": [
+     "Dado nuovo, avvitato a mano",
+     "Braccio spinto in su: il cono fa presa e il perno non gira",
+     "Dinamometrica"
+    ],
+    "perche": "È la sfera che tiene la ruota attaccata all'auto.",
+    "attento": "Coppia della casa non trovata: su un'auto vera non si fa senza."
+   },
+   "bielletta_tolta=0": {
+    "fai": [
+     "Prima il perno basso nella barra",
+     "Poi quello alto nell'ammortizzatore",
+     "Tutte e due le battute appoggiate"
+    ],
+    "perche": "Le due ruote devono essere alla stessa altezza, o i fori non si trovano."
+   },
+   "dadi_bielletta_tolti=0": {
+    "fai": [
+     "Dado nuovo, avvitato a mano",
+     "Brugola in punta, poi dinamometrica",
+     "Controlla che la cuffia non sia girata"
+    ],
+    "perche": "Il dado autobloccante usato una volta non tiene più.",
+    "attento": "La coppia qui è un ordine di grandezza: cerca quella della casa."
+   },
+   "alzata=0": {
+    "fai": [
+     "Auto sulle sue ruote, spingi il muso giù due volte",
+     "Adesso le viti del braccio, davanti e dietro, con la dinamometrica",
+     "Bulloni della ruota: 80 e poi 130, in diagonale"
+    ],
+    "perche": "Solo a terra il braccio sta all'altezza di quando l'auto cammina.",
+    "attento": "Serve il ponte a quattro colonne o la fossa: mai sotto un'auto sul cric."
    }
   }
  }

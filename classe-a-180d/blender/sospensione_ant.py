@@ -34,3 +34,31 @@ def in_sede(ogg, lungo=0.0):
         r[3] *= 0.001
     ogg.data.transform(Matrix(m))
     return ogg
+
+
+# --- Braccio, barra e bielletta ---------------------------------------------------------------------------------------
+SFERA = (POSTI["sfera"][0], 0.0, POSTI["sfera"][1])
+_p = math.radians(POSTI["perno_sfera"])
+PERNO = (-math.cos(_p), 0.0, math.sin(_p))  # il perno della sfera: in alto e verso la ruota
+MEZZERIA = -776.5   # piano di mezzo dell'auto, z nel sistema del disco (impianto.json: -783,5 dal piano di mezzo della gomma)
+
+
+def sul_perno(t):
+    """Punto a t mm dal centro della sfera, lungo il perno."""
+    return tuple(SFERA[k] + PERNO[k] * t for k in range(3))
+
+
+def bielletta():
+    """Centri delle due sferette a ruota sollevata: basso, alto."""
+    s, b = POSTI["bielletta"]["sporge"], POSTI["barra"]
+    a = json.loads((QUI / "game/dati/parti/ammortizzatore_ant.json").read_text(encoding="utf-8"))["quote"]
+    x, y, z = b["fine"]
+    return (x, y, z + b["mezza_fine"] + s), punto(a["quota_attacco_barra"]["valore"], -2.0 - s, -a["distanza_attacco_barra"]["valore"])
+
+
+def lungo_verso(ogg, origine, verso):
+    """Porta un pezzo fatto lungo Z (metri, origine nel suo zero) su un punto e un verso. mm."""
+    from mathutils import Matrix, Vector
+    m = Matrix.Translation(Vector(origine) * 0.001) @ Vector(verso).to_track_quat("Z", "Y").to_matrix().to_4x4()
+    ogg.data.transform(m)
+    return ogg

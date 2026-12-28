@@ -27,6 +27,7 @@ PEZZI = {
     "pinza_freno_ant": (1.1, 1.2, 4.5),
     "supporto_pinza_ant": (1.1, 1.2, 4.5),
     "mozzo_ant": (1.1, 1.2, 4.5),
+    "braccio_ant": (2.2, 2.0, 6.5),
 }
 # Lamiere sottili e grandi: il volume pieno non le vede. Il campo tiene invece il verso in cui la lamiera si piega. id: (passo mm, raggio mm)
 GUSCI = {"parapolvere_ant": (2.5, 5.0), "duomo_ant": (4.0, 8.0)}

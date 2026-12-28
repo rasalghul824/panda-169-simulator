@@ -1,6 +1,6 @@
 # Sospensione anteriore: la gamba molleggiata
 
-Passo 2a. Due viste: `sospensione_anteriore` (16 passi, la gamba si toglie dall'auto) e `gamba_ant` (14 passi, si apre al banco). Posti: `game/dati/sospensione_ant.json`. Codice comune col freno: `game/script/avantreno.gd`.
+Passo 2a, completato al 2b: braccio, barra e bielletta stanno in `braccio_ant.md`. Due viste: `sospensione_anteriore` (24 passi, la gamba si toglie dall'auto) e `gamba_ant` (14 passi, si apre al banco). Posti: `game/dati/sospensione_ant.json`. Codice comune col freno: `game/script/avantreno.gd`.
 
 Schema MacPherson. L'ammortizzatore entra in un morsetto del montante, stretto da una vite sola. In alto ci sono molla, cuscinetto, supporto e tre viti nel duomo.
 
@@ -28,20 +28,19 @@ Inclinazione della gamba (12 gradi) e suo posto, distanza del piattello, spire, 
 
 - Nessun contatto a ruota alzata, a terra e a 100 mm di corsa, da nuovo e da usato. La gomma passa a 12 mm dalla gamba con 110 mm di corsa.
 - Ogni pezzo preme sul successivo: piattello, molla, cuscinetto, supporto, duomo. Il gradino appoggia sul morsetto.
-- La gamba esce in basso e in fuori senza toccare niente, col montante abbassato di 130 mm.
+- La gamba esce in basso e in fuori senza toccare niente, col montante abbassato di 130 mm, la bielletta girata via e la sfera staccata.
 - **Tubo del freno** su staffa vera: ruote sterzate di 36 gradi per parte (stimato) e corsa da 0 a 110 mm. Teso al massimo al 93 %, curva piu' stretta 30 mm, nessun contatto. Agganciato alla staffa si strapperebbe abbassando il montante (110 %): il passo "Sgancia il tubo" serve davvero.
 - Molla: le spire non si toccano nemmeno a terra.
 - `tests/gamba.py` rifa' i conti di `gamba_molleggiata.gd`: cambiarli insieme.
 
 ## Semplificato o mancante
 
-- **Braccio, sfera, barra e bielletta**: passo 2b. Sotto il montante c'e' una colonnina finta (`colonna_montante`). Forse per abbassare il montante sull'auto va staccata anche la sfera.
 - **Semiasse e smontaggio del mozzo**: passo 2c.
 - `duomo_ant` e' un tratto di scocca inventato: serve a reggere supporto e tubo.
 - `staffa_tubo_ant` e' inventata nella forma. Il suo fissaggio non si smonta.
 - Il compressore per molle non e' disegnato: si vede solo la molla che si accorcia.
 - `gancio_pinza` e' un gancio di filo da officina, appeso alla molla.
-- Quando la ruota sale, la scocca scende lungo lo stelo: la piccola variazione di campanatura non c'e'. L'incidenza non e' modellata.
+- Quando la ruota sale, il duomo scende lungo lo stelo e il telaietto si inclina attorno al duomo (`braccio_ant.md`). L'incidenza non e' modellata.
 - Mancano i gommini della molla e il cavo del sensore giri.
 - Nei lavori dei clienti il tempo per portare la gamba al banco si conta, ma i suoi passi non si rifanno (`prima` in `lavori.json`).
 

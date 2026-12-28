@@ -1,0 +1,127 @@
+{
+ "id": "bielletta_ant",
+ "nome": "Bielletta della barra",
+ "gruppo": "sospensione_anteriore",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 2,
+ "nota": "Uguale a destra e a sinistra. 'Va sulla 177.010' (A.B.S. 260920). Due sferette: una sull'ammortizzatore, una sulla barra. Da che parte guardano i perni è stimato.",
+ "codici": {
+  "oem": [
+   "A 247 320 42 00"
+  ],
+  "equivalenti": [
+   "A.B.S. 260920",
+   "TRW JTS1843",
+   "Lemförder 42244 01",
+   "Meyle 016 060 0114/HD"
+  ],
+  "altri_oem": [
+   "A 247 320 76 03",
+   "A 247 320 75 03"
+  ]
+ },
+ "materiale": {
+  "nome": "acciaio",
+  "densita_kg_m3": {
+   "vernice": 7850,
+   "perno_alto": 7850,
+   "perno_basso": 7850,
+   "cuffia_alta": 1200,
+   "cuffia_bassa": 1200
+  }
+ },
+ "massa_catalogo_kg": 0.503,
+ "massa_nota": "A.B.S. 260920. Original Imperium: 0,494.",
+ "quote": {
+  "lunghezza": {
+   "valore": 339.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "abs_bielletta",
+   "nota": "Altri scrivono 340 e 335. Presa da centro a centro."
+  },
+  "diametro_asta": {
+   "valore": 10.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "abs_bielletta"
+  },
+  "diametro_filetto": {
+   "valore": 12.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "abs_bielletta",
+   "nota": "M12x1,5 sopra e sotto."
+  },
+  "passo_filetto": {
+   "valore": 1.5,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "abs_bielletta"
+  },
+  "lunghezza_filetto": {
+   "valore": 28.0,
+   "unita": "mm",
+   "stato": "da_confermare",
+   "fonte": "autodoc_biellette",
+   "nota": "Delphi: 'M12x1.50x28'."
+  },
+  "diametro_testa": {
+   "valore": 27.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "chiave_esagonale": {
+   "valore": 6.0,
+   "unita": "mm",
+   "stato": "da_confermare",
+   "fonte": "goparts_barra",
+   "nota": "Incavo in punta per tenere fermo il perno. Un sito parla di Torx o brugola, senza misura."
+  }
+ },
+ "varianti": {
+  "nuova": {
+   "etichetta": "Nuova",
+   "modello": "res://modelli/bielletta_ant_nuova.glb"
+  },
+  "consumata": {
+   "etichetta": "Consumata",
+   "modello": "res://modelli/bielletta_ant_consumata.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Muovi le due sferette e guarda le cuffie.",
+  "nuova": {
+   "esito": 0,
+   "testo": "Le due sferette si muovono dure e senza scatti, cuffie chiuse."
+  },
+  "consumata": {
+   "esito": 2,
+   "testo": "Cuffia rotta, la sferetta balla: è lei che batte sulle buche piccole. Si cambiano tutte e due."
+  }
+ },
+ "mostra": [
+  [
+   "Lunghezza",
+   "lunghezza"
+  ],
+  [
+   "Asta",
+   "diametro_asta"
+  ],
+  [
+   "Filetto",
+   "diametro_filetto"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {
+  "abs_bielletta": "https://www.autodoc.de/abs/16192338",
+  "autodoc_biellette": "https://www.autodoc.de/autoteile/koppelstange-10677/mercedes-benz/a-klasse/a-class-w177/142476-a-180-d-177-010",
+  "goparts_barra": "https://www.go-parts.com/garage/suspension-stabilizer-bar-mercedes-benz-cla-class-mercedes-benz-gla-class-mercedes-benz-a-class-2019-2023"
+ }
+}

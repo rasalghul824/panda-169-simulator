@@ -12,7 +12,7 @@ import misure as M
 from tubo import Tubo
 
 P = json.loads((M.GAME / "dati/freno_ant.json").read_text(encoding="utf-8"))
-IDS = ["colonna_montante", "montante_ant", "mozzo_ant", "disco_freno_ant", "supporto_pinza_ant", "pastiglia_int_ant", "pastiglia_est_ant", "pinza_freno_ant",
+IDS = ["montante_ant", "mozzo_ant", "disco_freno_ant", "supporto_pinza_ant", "pastiglia_int_ant", "pastiglia_est_ant", "pinza_freno_ant",
        "pistoncino_freno_ant", "perno_guida_ant", "cuffia_perno_ant", "vite_pinza_ant", "vite_supporto_ant", "vite_mozzo_ant", "vite_disco_ant",
        "tubo_freno_ant", "vite_tubo_ant", "rondella_tubo_ant", "raccordo_tubo_ant", "sensore_giri_ant", "vite_sensore_ant", "parapolvere_ant", "vite_parapolvere_ant", "spia_pastiglie_ant"]
 PICCOLI = {"sensore_giri_ant": 0.5, "spia_pastiglie_ant": 0.2}  # contatti e rame: corpi veri sotto i 20 mm3
@@ -140,7 +140,7 @@ def montato(usato):
         m.apply_translation(dove)
         out[nome] = m
 
-    for i in ("colonna_montante", "montante_ant", "supporto_pinza_ant", "disco_freno_ant"):
+    for i in ("montante_ant", "supporto_pinza_ant", "disco_freno_ant"):
         metti(i, i, (0, 0, 0))
     metti("mozzo", "mozzo_ant", (0, 0, P["mozzo"]))
     metti("interna", "pastiglia_int_ant", (0, rp, dentro))
@@ -199,7 +199,7 @@ def test_il_disco_gira_libero(usato):
     giro = trimesh.creation.annulus(r_min=88, r_max=disco[1][0] + 0.8, height=26, sections=128)
     giro.apply_translation([0, 0, 14])
     for n in m:
-        if n.startswith(("supporto", "pinza", "montante", "colonna", "vite", "perno", "parapolvere", "sensore", "tubo", "gamba", "staffa", "duomo")) and not n.startswith("vite disco"):
+        if n.startswith(("supporto", "pinza", "montante", "vite", "perno", "parapolvere", "sensore", "tubo", "gamba", "staffa", "duomo")) and not n.startswith("vite disco"):
             assert M.compenetrazione(m[n], giro) < 0.5, n
 
 

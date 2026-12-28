@@ -53,7 +53,13 @@
   "supporto_ammortizzatore": 35,
   "staffa": 15,
   "gancio": 2,
-  "duomo": 400
+  "duomo": 400,
+  "braccio": 130,
+  "bussola": 8,
+  "barra": 120,
+  "bielletta": 22,
+  "telaietto": 400,
+  "longherone": 400
  },
  "stime_gruppo": {},
  "altro": 60,

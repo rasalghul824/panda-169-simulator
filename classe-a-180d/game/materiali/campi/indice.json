@@ -2718,11 +2718,11 @@
   "file": "montante_ant_nuovo",
   "min_mm": [
    -211.078,
-   -192.6389,
-   -99.5039
+   -192.6384,
+   -99.5045
   ],
   "lati_mm": [
-   342.72,
+   347.76,
    211.68,
    302.4
   ],
@@ -2733,11 +2733,11 @@
   "file": "montante_ant_nuovo",
   "min_mm": [
    -211.078,
-   -192.6389,
-   -99.5039
+   -192.6384,
+   -99.5045
   ],
   "lati_mm": [
-   342.72,
+   347.76,
    211.68,
    302.4
   ],
@@ -3738,5 +3738,350 @@
   ],
   "passo_mm": 6.22,
   "raggio_mm": 6.22
+ },
+ "braccio_ant_crepato": {
+  "file": "braccio_ant_crepato",
+  "min_mm": [
+   -128.82,
+   -454.84,
+   -48.81
+  ],
+  "lati_mm": [
+   158.4,
+   488.4,
+   440.0
+  ],
+  "passo_mm": 2.2,
+  "raggio_mm": 2.0
+ },
+ "braccio_ant_nuovo": {
+  "file": "braccio_ant_nuovo",
+  "min_mm": [
+   -128.82,
+   -454.84,
+   -48.81
+  ],
+  "lati_mm": [
+   158.4,
+   488.4,
+   440.0
+  ],
+  "passo_mm": 2.2,
+  "raggio_mm": 2.0
+ },
+ "braccio_ant_sfera_lenta": {
+  "file": "braccio_ant_sfera_lenta",
+  "min_mm": [
+   -128.82,
+   -454.84,
+   -48.81
+  ],
+  "lati_mm": [
+   158.4,
+   488.4,
+   440.0
+  ],
+  "passo_mm": 2.2,
+  "raggio_mm": 2.0
+ },
+ "bussola_sfera_ant_nuova": {
+  "file": "bussola_sfera_ant_nuova",
+  "min_mm": [
+   -20.326,
+   20.174,
+   -20.326
+  ],
+  "lati_mm": [
+   40.67,
+   31.54,
+   40.67
+  ],
+  "passo_mm": 0.83,
+  "raggio_mm": 0.83
+ },
+ "bussola_sfera_ant_usata": {
+  "file": "bussola_sfera_ant_nuova",
+  "min_mm": [
+   -20.326,
+   20.174,
+   -20.326
+  ],
+  "lati_mm": [
+   40.67,
+   31.54,
+   40.67
+  ],
+  "passo_mm": 0.83,
+  "raggio_mm": 0.83
+ },
+ "dado_sfera_ant_nuovo": {
+  "file": "dado_sfera_ant_nuovo",
+  "min_mm": [
+   -15.666,
+   -1.166,
+   -15.666
+  ],
+  "lati_mm": [
+   31.8,
+   18.55,
+   31.8
+  ],
+  "passo_mm": 0.53,
+  "raggio_mm": 0.53
+ },
+ "dado_sfera_ant_usato": {
+  "file": "dado_sfera_ant_nuovo",
+  "min_mm": [
+   -15.666,
+   -1.166,
+   -15.666
+  ],
+  "lati_mm": [
+   31.8,
+   18.55,
+   31.8
+  ],
+  "passo_mm": 0.53,
+  "raggio_mm": 0.53
+ },
+ "dado_bielletta_ant_nuovo": {
+  "file": "dado_bielletta_ant_nuovo",
+  "min_mm": [
+   -13.424,
+   -0.924,
+   -13.424
+  ],
+  "lati_mm": [
+   26.88,
+   13.86,
+   27.72
+  ],
+  "passo_mm": 0.42,
+  "raggio_mm": 0.42
+ },
+ "dado_bielletta_ant_usato": {
+  "file": "dado_bielletta_ant_nuovo",
+  "min_mm": [
+   -13.424,
+   -0.924,
+   -13.424
+  ],
+  "lati_mm": [
+   26.88,
+   13.86,
+   27.72
+  ],
+  "passo_mm": 0.42,
+  "raggio_mm": 0.42
+ },
+ "vite_braccio_ant_nuova": {
+  "file": "vite_braccio_ant_nuova",
+  "min_mm": [
+   -16.414,
+   -101.914,
+   -16.414
+  ],
+  "lati_mm": [
+   33.06,
+   113.97,
+   41.76
+  ],
+  "passo_mm": 0.87,
+  "raggio_mm": 0.87
+ },
+ "vite_braccio_ant_usata": {
+  "file": "vite_braccio_ant_nuova",
+  "min_mm": [
+   -16.414,
+   -101.914,
+   -16.414
+  ],
+  "lati_mm": [
+   33.06,
+   113.97,
+   41.76
+  ],
+  "passo_mm": 0.87,
+  "raggio_mm": 0.87
+ },
+ "vite_staffa_braccio_ant_nuova": {
+  "file": "vite_staffa_braccio_ant_nuova",
+  "min_mm": [
+   -13.628,
+   -33.628,
+   -13.628
+  ],
+  "lati_mm": [
+   27.38,
+   44.4,
+   29.6
+  ],
+  "passo_mm": 0.74,
+  "raggio_mm": 0.74
+ },
+ "vite_staffa_braccio_ant_usata": {
+  "file": "vite_staffa_braccio_ant_nuova",
+  "min_mm": [
+   -13.628,
+   -33.628,
+   -13.628
+  ],
+  "lati_mm": [
+   27.38,
+   44.4,
+   29.6
+  ],
+  "passo_mm": 0.74,
+  "raggio_mm": 0.74
+ },
+ "vite_barra_ant_nuova": {
+  "file": "vite_barra_ant_nuova",
+  "min_mm": [
+   -11.386,
+   -29.386,
+   -11.386
+  ],
+  "lati_mm": [
+   23.31,
+   39.06,
+   25.2
+  ],
+  "passo_mm": 0.63,
+  "raggio_mm": 0.63
+ },
+ "vite_barra_ant_usata": {
+  "file": "vite_barra_ant_nuova",
+  "min_mm": [
+   -11.386,
+   -29.386,
+   -11.386
+  ],
+  "lati_mm": [
+   23.31,
+   39.06,
+   25.2
+  ],
+  "passo_mm": 0.63,
+  "raggio_mm": 0.63
+ },
+ "telaietto_ant_nuovo": {
+  "file": "telaietto_ant_nuovo",
+  "min_mm": [
+   -164.96,
+   -1217.4595,
+   -186.9571
+  ],
+  "lati_mm": [
+   285.6,
+   884.0,
+   734.4
+  ],
+  "passo_mm": 6.8,
+  "raggio_mm": 6.8
+ },
+ "telaietto_ant_usato": {
+  "file": "telaietto_ant_nuovo",
+  "min_mm": [
+   -164.96,
+   -1217.4595,
+   -186.9571
+  ],
+  "lati_mm": [
+   285.6,
+   884.0,
+   734.4
+  ],
+  "passo_mm": 6.8,
+  "raggio_mm": 6.8
+ },
+ "longherone_ant_nuovo": {
+  "file": "longherone_ant_nuovo",
+  "min_mm": [
+   -582.04,
+   -435.04,
+   -207.04
+  ],
+  "lati_mm": [
+   441.6,
+   86.4,
+   480.0
+  ],
+  "passo_mm": 3.2,
+  "raggio_mm": 3.2
+ },
+ "longherone_ant_usato": {
+  "file": "longherone_ant_nuovo",
+  "min_mm": [
+   -582.04,
+   -435.04,
+   -207.04
+  ],
+  "lati_mm": [
+   441.6,
+   86.4,
+   480.0
+  ],
+  "passo_mm": 3.2,
+  "raggio_mm": 3.2
+ },
+ "barra_ant_nuova": {
+  "file": "barra_ant_nuova",
+  "min_mm": [
+   -71.5264,
+   -1327.0356,
+   39.4735
+  ],
+  "lati_mm": [
+   143.7,
+   1101.7,
+   479.0
+  ],
+  "passo_mm": 4.79,
+  "raggio_mm": 4.79
+ },
+ "barra_ant_usata": {
+  "file": "barra_ant_nuova",
+  "min_mm": [
+   -71.5264,
+   -1327.0356,
+   39.4735
+  ],
+  "lati_mm": [
+   143.7,
+   1101.7,
+   479.0
+  ],
+  "passo_mm": 4.79,
+  "raggio_mm": 4.79
+ },
+ "bielletta_ant_consumata": {
+  "file": "bielletta_ant_consumata",
+  "min_mm": [
+   -354.8487,
+   -52.004,
+   -35.604
+  ],
+  "lati_mm": [
+   374.92,
+   152.88,
+   58.24
+  ],
+  "passo_mm": 1.82,
+  "raggio_mm": 1.82
+ },
+ "bielletta_ant_nuova": {
+  "file": "bielletta_ant_nuova",
+  "min_mm": [
+   -354.8487,
+   -52.004,
+   -35.604
+  ],
+  "lati_mm": [
+   374.92,
+   152.88,
+   58.24
+  ],
+  "passo_mm": 1.82,
+  "raggio_mm": 1.82
  }
 }

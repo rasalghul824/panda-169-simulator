@@ -41,7 +41,17 @@ const PEZZI := {
 	"tampone_ant": ["Tampone", 0.24, Vector2(0.6, 0.35)],
 	"cuffia_ammortizzatore_ant": ["Cuffia", 0.45, Vector2(0.6, 0.35)],
 	"duomo_ant": ["Duomo", 1.0, Vector2(2.4, 0.3)],
-	"colonna_montante": ["Colonnina", 1.2, Vector2(0.75, 0.25)],
+	"braccio_ant": ["Braccio", 0.8, Vector2(0.9, 0.45)],
+	"barra_ant": ["Barra", 1.7, Vector2(1.2, 0.5)],
+	"bielletta_ant": ["Bielletta", 0.6, Vector2(0.9, 0.2)],
+	"telaietto_ant": ["Telaietto", 1.6, Vector2(1.2, 0.6)],
+	"longherone_ant": ["Longherone", 0.95, Vector2(0.75, 0.25)],
+	"bussola_sfera_ant": ["Bussola", 0.12, Vector2(0.6, 0.4)],
+	"dado_sfera_ant": ["Dado sfera", 0.1, Vector2(0.6, 0.45)],
+	"dado_bielletta_ant": ["Dado biell.", 0.09, Vector2(0.6, 0.45)],
+	"vite_braccio_ant": ["Vite braccio", 0.24, Vector2(0.6, 0.35)],
+	"vite_staffa_braccio_ant": ["Vite staffa", 0.12, Vector2(0.6, 0.35)],
+	"vite_barra_ant": ["Vite barra", 0.1, Vector2(0.6, 0.35)],
 	"gancio_pinza": ["Gancio", 0.6, Vector2(0.75, 0.25)],
 	"vite_pinza_ant": ["Vite pinza", 0.11, Vector2(0.6, 0.35)],
 	"vite_supporto_ant": ["Vite supp.", 0.13, Vector2(0.6, 0.35)],
@@ -55,22 +65,24 @@ const PEZZI := {
 	"cassetta": ["Attrezzi", 2.7, Vector2(0.3, 0.3)],
 	"freno_anteriore": ["Ruota e freno", 2.0, Vector2(0.75, 0.14)],
 	"sospensione_anteriore": ["Sospensione", 2.3, Vector2(0.95, 0.12)],
+	"braccio_anteriore": ["Braccio e barra", 2.1, Vector2(1.05, 0.1)],
 	"gamba_ant": ["Gamba al banco", 1.5, Vector2(0.35, 0.12)],
 }
 ## Pulsanti divisi per gruppo: se ne vede uno alla volta. Ogni voce di PEZZI sta in un gruppo.
 const GRUPPI := {
 	"Ruota": ["cerchio_ant", "pneumatico_ant", "valvola_ruota", "bullone_ruota"],
 	"Freno ant.": ["disco_freno_ant", "pastiglia_int_ant", "pastiglia_est_ant", "pinza_freno_ant", "pistoncino_freno_ant", "supporto_pinza_ant", "perno_guida_ant", "cuffia_perno_ant", "tubo_freno_ant", "raccordo_tubo_ant", "rondella_tubo_ant", "spia_pastiglie_ant", "parapolvere_ant", "staffa_tubo_ant"],
-	"Sospensione": ["montante_ant", "ammortizzatore_ant", "molla_ant", "supporto_ammortizzatore_ant", "cuscinetto_ammortizzatore_ant", "tampone_ant", "cuffia_ammortizzatore_ant"],
+	"Sospensione": ["montante_ant", "ammortizzatore_ant", "molla_ant", "supporto_ammortizzatore_ant", "cuscinetto_ammortizzatore_ant", "tampone_ant", "cuffia_ammortizzatore_ant", "braccio_ant", "bussola_sfera_ant", "barra_ant", "bielletta_ant"],
 	"Mozzo": ["mozzo_ant", "sensore_giri_ant"],
-	"Attorno": ["duomo_ant", "colonna_montante", "gancio_pinza"],
-	"Viti": ["vite_pinza_ant", "vite_supporto_ant", "vite_disco_ant", "vite_mozzo_ant", "vite_tubo_ant", "vite_sensore_ant", "vite_parapolvere_ant", "vite_morsetto_ant", "vite_duomo_ant", "dado_stelo_ant"],
-	"Insieme": ["freno_anteriore", "sospensione_anteriore", "gamba_ant", "schema_elettrico", "diagnosi", "cassetta"],
+	"Attorno": ["telaietto_ant", "longherone_ant", "duomo_ant", "gancio_pinza"],
+	"Viti": ["vite_pinza_ant", "vite_supporto_ant", "vite_disco_ant", "vite_mozzo_ant", "vite_tubo_ant", "vite_sensore_ant", "vite_parapolvere_ant", "vite_morsetto_ant", "vite_duomo_ant", "dado_stelo_ant", "dado_sfera_ant", "dado_bielletta_ant", "vite_braccio_ant", "vite_staffa_braccio_ant", "vite_barra_ant"],
+	"Insieme": ["freno_anteriore", "sospensione_anteriore", "braccio_anteriore", "gamba_ant", "schema_elettrico", "diagnosi", "cassetta"],
 }
 ## Viste coi passi: [titolo, spiegazione, com'e' allargata l'officina, si vede da destra e da sinistra, cursore (minimo, massimo) o null]
 const VISTE := {
 	"freno_anteriore": ["Ruota e freno anteriore", "Cerchio in lega 6,5J x 16 ET 44, gomma 205/60 R16, cinque bulloni M14 a sede sferica.\n\nPinza flottante con un pistoncino da 60, disco autoventilato 305 x 28.\n\nPremendo il pedale il pistoncino spinge la pastiglia interna; la pinza scivola sui perni e tira quella esterna.\n\nIl tubo del freno segue la pinza. Il sensore giri legge l'anello magnetico del mozzo. La spia di usura sta solo a destra (da confermare).\n\nLe forme di pinza, supporto e razze sono stimate, le coppie del freno da confermare. Per togliere la gamba molleggiata apri 'Sospensione'.", 1.0, true, null],
-	"sospensione_anteriore": ["Sospensione anteriore", "Schema MacPherson: un braccio in basso, e in alto l'ammortizzatore che fa anche da guida. Lo stelo e la molla girano con la ruota quando si sterza.\n\nIl montante in alluminio stringe l'ammortizzatore in un morsetto con una vite sola.\n\nDa catalogo: stelo 22, supporto con tre viti M10, cuscinetto 119,5 x 27. Inclinazioni, forma del montante e lunghezza dell'ammortizzatore sono stimate o da foto. La molla è da confermare: cambia con motore e assetto.\n\nBraccio, sfera, barra e semiasse non ci sono ancora: al loro posto c'è una colonnina.", 1.0, true, null],
+	"sospensione_anteriore": ["Sospensione anteriore", "Schema MacPherson: un braccio in basso, e in alto l'ammortizzatore che fa anche da guida. Lo stelo e la molla girano con la ruota quando si sterza.\n\nIl montante in alluminio stringe l'ammortizzatore in un morsetto con una vite sola.\n\nDa catalogo: stelo 22, supporto con tre viti M10, cuscinetto 119,5 x 27. Inclinazioni, forma del montante e lunghezza dell'ammortizzatore sono stimate o da foto. La molla è da confermare: cambia con motore e assetto.\n\nIn basso il braccio tiene il montante con la sua sfera. Per cambiarlo apri 'Braccio e barra'. La semiasse non c'è ancora.", 1.0, true, null],
+	"braccio_anteriore": ["Braccio e barra", "Il braccio in alluminio tiene in basso il montante: fuori con la sfera, dentro con due silent block di gomma avvitati al telaietto.\n\nLa barra è un tubo che collega le due ruote e frena il rollio. La bielletta la unisce all'ammortizzatore.\n\nDa catalogo: 386,4 mm di braccio, sfera M14x1,5, bielletta 339 mm con filetti M12x1,5, barra larga 1080. Altezze e posti sono stimati; la forma viene da foto. TUTTE le coppie sono da confermare.\n\nSi monta una ruota alla volta: l'altro lato è vuoto. Scatola dello sterzo, motore e semiasse non ci sono ancora.", 1.0, true, null],
 	"gamba_ant": ["Gamba al banco", "Ammortizzatore, molla e supporto fuori dall'auto.\n\nPERICOLO: la molla resta compressa anche qui. La trattiene solo il dado dello stelo. Senza compressore non si tocca.\n\nIl compressore non è disegnato sulla molla. La spinta è calcolata dalle misure della molla, che sono da confermare.", 1.0, true, null],
 	"schema_elettrico": ["Banco elettrico", "Un circuito da esercizio: batteria, interruttori, fusibili, relè, lampada, motorino.\n\nNON è lo schema dell'auto: quello arriva al passo 19.\n\nTocca un filo per misurarlo, un simbolo per sapere cos'è.", 1.0, false, null],
 	"diagnosi": ["Diagnosi", "Prove, multimetro, oscilloscopio e quaderno.\n\nPer ora ci sono i guasti di freni e ruote. Gli altri arrivano ai passi 22 e 23.", 1.0, false, null],
@@ -83,7 +95,7 @@ const VERNICIATE := []
 
 
 static func classe(vista: String) -> Script:
-	return {"freno_anteriore": FrenoAnteriore, "sospensione_anteriore": SospensioneAnteriore, "gamba_ant": GambaMolleggiata, "schema_elettrico": SchemaElettrico, "diagnosi": DiagnosiAuto, "cassetta": Cassetta}.get(vista)
+	return {"freno_anteriore": FrenoAnteriore, "sospensione_anteriore": SospensioneAnteriore, "braccio_anteriore": BraccioAnteriore, "gamba_ant": GambaMolleggiata, "schema_elettrico": SchemaElettrico, "diagnosi": DiagnosiAuto, "cassetta": Cassetta}.get(vista)
 
 
 ## I passi scritti nella classe, senza montare niente.

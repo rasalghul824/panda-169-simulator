@@ -433,6 +433,19 @@ def vesti(ogg, mat):
     ogg.data.polygons.foreach_set("material_index", [0] * len(ogg.data.polygons))
 
 
+def accorpa(ogg):
+    """Un posto solo per ogni materiale: MANIFOLD accoda doppioni, e l'esportatore ne farebbe superfici separate."""
+    posti = list(ogg.data.materials)
+    usati, unici = [posti[min(p.material_index, len(posti) - 1)] or posti[0] for p in ogg.data.polygons], []
+    for m in usati:
+        if m not in unici:
+            unici.append(m)
+    ogg.data.materials.clear()
+    for m in unici:
+        ogg.data.materials.append(m)
+    ogg.data.polygons.foreach_set("material_index", [unici.index(m) for m in usati])
+
+
 def chiudi(ogg):
     """Triangola senza creare spigoli doppi. Se il solido non resta chiuso ferma la generazione.
 

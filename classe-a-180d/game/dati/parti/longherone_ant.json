@@ -1,0 +1,66 @@
+{
+ "id": "longherone_ant",
+ "nome": "Tratto di longherone",
+ "gruppo": "scocca",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 2,
+ "nota": "Pezzo di scocca INVENTATO: serve a reggere il telaietto e a collegarlo al duomo. Si rifà col passo 15.",
+ "codici": {
+  "oem": [],
+  "equivalenti": []
+ },
+ "materiale": {
+  "nome": "acciaio stampato",
+  "densita_kg_m3": 7850
+ },
+ "quote": {
+  "spessore": {
+   "valore": 3.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "larghezza": {
+   "valore": 70.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "altezza": {
+   "valore": 62.0,
+   "unita": "mm",
+   "stato": "stimato"
+  }
+ },
+ "varianti": {
+  "nuovo": {
+   "etichetta": "Nuovo",
+   "modello": "res://modelli/longherone_ant_nuovo.glb"
+  },
+  "usato": {
+   "etichetta": "Usato",
+   "modello": "res://modelli/longherone_ant_usato.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Guarda le giunte.",
+  "nuovo": {
+   "esito": 0,
+   "testo": "Lamiera verniciata, giunte chiuse."
+  },
+  "usato": {
+   "esito": 0,
+   "testo": "Sporco di strada, nessuna ruggine passante."
+  }
+ },
+ "mostra": [
+  [
+   "Larghezza",
+   "larghezza"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {}
+}

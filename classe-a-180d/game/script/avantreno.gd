@@ -1,8 +1,9 @@
 class_name Avantreno
 extends Montaggio
-## Ruota, freno, montante, gamba molleggiata e tratto di scocca davanti, con tutti i loro movimenti. I passi li hanno le viste che ne nascono: FrenoAnteriore e SospensioneAnteriore.
+## Ruota, freno, montante, gamba molleggiata, braccio, barra, telaietto e tratto di scocca davanti, con tutti i loro movimenti. I passi li hanno le viste che ne nascono: FrenoAnteriore, SospensioneAnteriore, BraccioAnteriore.
 ## Origine: asse ruota, piano di mezzo della gomma. Posti e strade di uscita in dati/freno_ant.json e dati/sospensione_ant.json, gli stessi delle prove in tests/.
-## Il montante e la ruota stanno fermi davanti alla camera: si muovono pavimento e scocca.
+## Il montante e la ruota stanno fermi davanti alla camera: si muovono pavimento e scocca. La sfera e' un punto fermo: attorno le girano braccio e telaietto.
+## I conti di braccio, barra e bielletta sono gli stessi di tests/braccio.py: cambiarli insieme.
 ## Il tubo freno resta attaccato alla pinza e si piega con lei. La spia di usura c'e' solo a destra.
 ## La pinza segue la pastiglia esterna, il pistoncino quella interna: coi pezzi consumati si spostano da soli.
 
@@ -26,7 +27,6 @@ var scorre := 0.0       ## Quanto e' scivolata la pinza verso l'auto, mm.
 var alzata := 0.0:
 	set(v):
 		alzata = v
-		_sposta("colonna base", Vector3(_staccata() / 1000.0, 0, 0))
 		_sospendi()
 var tubo_sganciato := 0.0:
 	set(v):
@@ -37,6 +37,49 @@ var vite_morsetto_tolta := 0.0:
 		vite_morsetto_tolta = v
 		_svita("vite morsetto", 80.0 * v, 28.0, 1.5)
 		_nascondi("vite morsetto", v)
+var dado_bielletta_alto_tolto := 0.0:
+	set(v):
+		dado_bielletta_alto_tolto = v
+		_dadi_bielletta()
+var dadi_bielletta_tolti := 0.0:
+	set(v):
+		dadi_bielletta_tolti = v
+		_dadi_bielletta()
+## Staccata solo sopra: gira attorno alla sferetta bassa e resta appesa alla barra.
+var bielletta_scostata := 0.0:
+	set(v):
+		bielletta_scostata = v
+		_sospendi()
+var bielletta_tolta := 0.0:
+	set(v):
+		bielletta_tolta = v
+		_sospendi()
+		for n in ["bielletta", "bielletta perno_alto", "bielletta perno_basso"]:
+			_nascondi(n, v)
+var dado_sfera_tolto := 0.0:
+	set(v):
+		dado_sfera_tolto = v
+		_svita("dado sfera", 45.0 * v, 20.0, 1.5)
+		_nascondi("dado sfera", v)
+## Il perno esce dal montante: il braccio si spinge giu' con la leva.
+var sfera_staccata := 0.0:
+	set(v):
+		sfera_staccata = v
+		_sospendi()
+var viti_braccio_tolte := 0.0:
+	set(v):
+		viti_braccio_tolte = v
+		_svita("vite braccio", 130.0 * v, 27.0, 1.5)
+		_nascondi("vite braccio", v)
+		for i in posti_gamba().viti_staffa_braccio.size():
+			_svita("vite staffa %d" % i, 60.0 * v, 26.0, 1.5)
+			_nascondi("vite staffa %d" % i, v)
+var braccio_tolto := 0.0:
+	set(v):
+		braccio_tolto = v
+		_sospendi()
+		for n in ["braccio", "braccio staffa", "braccio perno", "braccio cuffia"]:
+			_nascondi(n, v)
 ## Il montante scende e l'ammortizzatore esce dal suo morsetto: qui sale la scocca, con la gamba appesa.
 var montante_abbassato := 0.0:
 	set(v):
@@ -199,8 +242,8 @@ func monta(usato: bool, sinistra := false) -> void:
 	sporgenza = interna - bocca
 	var fermo := Basis()
 	var girata := Basis(Vector3.RIGHT, PI)  ## Viti con la testa verso l'auto.
-	_parti("colonna", "colonna_montante", "nuova", self, Transform3D(fermo, qui(0, 0, 0)))
 	_sospensione(usato, sinistra)
+	_braccio(usato)
 	_ruota(usato)
 	_aggiungi("montante", "montante_ant", usato, Transform3D(fermo, qui(0, 0, 0)))
 	_aggiungi("mozzo", "mozzo_ant", usato, Transform3D(fermo, qui(0, 0, p.mozzo)))
@@ -296,7 +339,145 @@ func _sospendi() -> void:
 		resta -= tratto
 	var fuori := Vector3(_stelo().y, -_stelo().x, 0)
 	_sposta("gamba", (_stelo() * (g.abbassa * montante_abbassato + via.z) + fuori * via.x + Vector3(0, 0, -via.y)) / 1000.0)
+	_posa_braccio()
 	_segui()
+
+
+# --- Braccio, barra e bielletta ---------------------------------------------------------------------------------------
+## Ogni gruppo ha i suoi pezzi gia' al posto che hanno a ruota sollevata; il nodo del gruppo dice di quanto si sono spostati.
+var _sfera := Vector3.ZERO    ## Centro della sfera, mm.
+var _silent := Vector3.ZERO   ## Centro del silent block davanti.
+var _alto := Vector3.ZERO     ## Le due sferette della bielletta.
+var _basso := Vector3.ZERO
+var _duomo := Vector3.ZERO    ## Attorno a qui si inclina l'auto.
+
+
+func _braccio(usato: bool) -> void:
+	var g := posti_gamba()
+	var a := Parte.carica("ammortizzatore_ant")
+	var b := Parte.carica("braccio_ant")
+	var inclina := Basis(Vector3.BACK, deg_to_rad(g.gamba[2]))
+	var piede := qui(g.gamba[0], 0, g.gamba[1])
+	_sfera = qui(g.sfera[0], 0, g.sfera[1])
+	_silent = qui(g.braccio.anteriore[0], g.braccio.anteriore[1], g.braccio.anteriore[2])
+	_basso = qui(g.barra.fine[0], g.barra.fine[1], g.barra.fine[2] + g.barra.mezza_fine + g.bielletta.sporge)
+	_alto = piede + inclina * Vector3(-a.quota("quota_attacco_barra"), -2.0 - g.bielletta.sporge, a.quota("distanza_attacco_barra"))
+	_duomo = piede + inclina * Vector3(-_gamba.spallamento, 0, 0)
+	for n in ["braccio", "bielletta", "telaio", "barra"]:
+		_metti(n, Node3D.new(), Transform3D())
+	var qua := Transform3D(Basis(), _sfera)
+	var parti := Parte.separa(b.modello(_stato("braccio_ant", usato)))
+	for m: String in parti:
+		_metti("braccio " + m, parti[m], qua, self if m in ["staffa", "perno", "cuffia"] else pezzi["braccio"])
+	parti = Parte.separa(Parte.carica("bielletta_ant").modello(_stato("bielletta_ant", usato)))
+	for m: String in parti:
+		_metti("bielletta " + m, parti[m], Transform3D(Basis(), _basso), self if m.begins_with("perno") else pezzi["bielletta"])
+	parti = Parte.separa(Parte.carica("barra_ant").modello(_stato("barra_ant", usato)))
+	for m: String in parti:
+		_metti("barra " + m, parti[m], Transform3D(Basis(), qui(0, 0, 0)), pezzi["barra"] if m == "vernice" else pezzi["telaio"])
+	for i in ["telaietto_ant", "longherone_ant"]:
+		_aggiungi(i.trim_suffix("_ant"), i, usato, Transform3D(Basis(), qui(0, 0, 0)), pezzi["telaio"])
+	var p := deg_to_rad(g.perno_sfera)
+	var perno := _asse(Vector3(-cos(p), sin(p), 0))
+	_aggiungi("bussola sfera", "bussola_sfera_ant", usato, Transform3D(perno, _sfera))
+	_aggiungi("dado sfera", "dado_sfera_ant", usato, Transform3D(perno, _sfera + perno.y * float(g.cono_sfera[2])))
+	_aggiungi("vite braccio", "vite_braccio_ant", usato, Transform3D(_asse(Vector3.FORWARD), _silent + Vector3.FORWARD * (b.quota("lunghezza_silent_ant") / 2.0 + 5.0)), pezzi["telaio"])
+	for i in g.viti_staffa_braccio.size():
+		var v: Array = g.viti_staffa_braccio[i]
+		_aggiungi("vite staffa %d" % i, "vite_staffa_braccio_ant", usato, Transform3D(_asse(Vector3.RIGHT), qui(g.piano_telaietto[1] + 5.2, v[0], v[1])), pezzi["telaio"])
+	for i in 4:
+		var y: float = g.barra.asse[1] + (i % 2 - 0.5) * Parte.carica("barra_ant").quota("interasse_viti")
+		var z: float = Punti.numero("mezzeria") - posti().asse_disco + (1.0 if i < 2 else -1.0) * g.barra.gommini
+		_aggiungi("vite barra %d" % i, "vite_barra_ant", usato, Transform3D(_asse(Vector3.LEFT), qui(g.piano_telaietto[0] - 2.6, y, z)), pezzi["telaio"])
+	_aggiungi("dado bielletta alto", "dado_bielletta_ant", usato, Transform3D(_asse(inclina.y), _alto + inclina.y * (float(g.bielletta.sporge) + 4.0)))
+	_aggiungi("dado bielletta basso", "dado_bielletta_ant", usato, Transform3D(_asse(Vector3.DOWN), qui(g.barra.fine[0], g.barra.fine[1], g.barra.fine[2] - g.barra.mezza_fine)), pezzi["barra"])
+
+
+func _dadi_bielletta() -> void:
+	var su := maxf(dado_bielletta_alto_tolto, dadi_bielletta_tolti)
+	_svita("dado bielletta alto", 40.0 * su, 20.0, 1.5)
+	_nascondi("dado bielletta alto", su)
+	_svita("dado bielletta basso", 40.0 * dadi_bielletta_tolti, 20.0, 1.5)
+	_nascondi("dado bielletta basso", dadi_bielletta_tolti)
+
+
+## Rotazione attorno a un asse che passa per un punto, mm.
+static func _attorno(asse: Vector3, angolo: float, punto: Vector3) -> Transform3D:
+	var r := Basis(asse, angolo)
+	return Transform3D(r, punto - r * punto)
+
+
+## Di quanto girare `punto` attorno a `centro` perche' stia a `distanza` da `meta`: la soluzione piu' vicina a dov'e' adesso.
+static func _gira_a(centro: Vector2, punto: Vector2, meta: Vector2, distanza: float) -> float:
+	var v := punto - centro
+	var w := meta - centro
+	var ora := v.angle_to(w)
+	return ora - signf(ora) * acos(clampf((v.length_squared() + w.length_squared() - distanza * distanza) / (2.0 * v.length() * w.length()), -1.0, 1.0))
+
+
+static func _piano(p: Vector3) -> Vector2:
+	return Vector2(p.x, p.y)
+
+
+## Assi: BACK = da x verso la ruota (nel disco: da x verso z), UP = da x in avanti (da x verso y).
+func _posa_braccio() -> void:
+	if not pezzi.has("telaio"):
+		return
+	var g := posti_gamba()
+	var giu := Transform3D(Basis(), _stelo() * _scocca())
+	var t := giu * _duomo
+	var b := giu * _silent
+	var libera := sfera_staccata > 0.0
+	var inclina := 0.0 if libera else _gira_a(_piano(t), _piano(b), _piano(_sfera), _piano(_silent).distance_to(_piano(_sfera)))
+	var auto := _attorno(Vector3.BACK, inclina, t) * giu
+	b = auto * _silent
+	var braccio: Transform3D
+	var perno := Transform3D()
+	if libera:
+		braccio = _attorno(Vector3.BACK, -deg_to_rad(g.sfera_staccata * sfera_staccata + g.braccio_giu * montante_abbassato), b) * auto
+		perno.origin = braccio * _sfera - _sfera  # la sferetta e' libera: il perno resta parallelo a se stesso
+	else:
+		braccio = _attorno(Vector3.BACK, _piano(_silent - _sfera).angle_to(_piano(b - _sfera)), _sfera)
+	var via := Transform3D(Basis(), _strada("braccio", braccio_tolto))
+	_gruppo("telaio", auto)
+	_gruppo("braccio", via * braccio)
+	var qua := Transform3D(Basis(), _sfera)
+	_gruppo("braccio staffa", via * auto * qua)
+	_gruppo("braccio perno", via * perno * qua)
+	_gruppo("braccio cuffia", via * perno * _attorno(Vector3.BACK, braccio.basis.get_euler().z / 2.0, _sfera) * qua)
+	# Barra: gira nei gommini finche' la bielletta torna lunga uguale. Vale con le due ruote alla stessa altezza.
+	var sfila := minf(1.0, 4.0 * bielletta_tolta)
+	var fuori := sfila if sfila > 0.0 else minf(1.0, 2.0 * bielletta_scostata)
+	var verso := Vector3(_stelo().y, -_stelo().x, 0)  # il perno alto, verso la ruota
+	var su := auto.affine_inverse() * _alto if fuori == 0.0 else _alto - verso * float(g.bielletta_sfila[0]) * fuori
+	var piede := _basso + Vector3(0, g.bielletta_sfila[1] * sfila, 0)
+	var asse := qui(g.barra.asse[0], g.barra.asse[1], 0)
+	var lunga := sqrt(_alto.distance_squared_to(_basso) - pow(su.y - piede.y, 2))
+	var gira := _attorno(Vector3.UP, _gira_a(Vector2(asse.x, -asse.z), Vector2(piede.x, -piede.z), Vector2(su.x, -su.z), lunga), asse)
+	var barra := auto * gira
+	_gruppo("barra", barra)
+	b = gira * piede
+	var r := Basis(Quaternion((_alto - _basso).normalized(), (su - b).normalized()))
+	var asta := Transform3D(r, b - r * _basso)
+	if bielletta_tolta > 0.0:
+		asta = Transform3D(Basis(), _strada("bielletta", maxf(0.0, 4.0 * bielletta_tolta - 1.0) / 3.0)) * asta
+	elif bielletta_scostata > 0.0:
+		asta = _attorno(Vector3.UP, deg_to_rad(g.bielletta_indietro * maxf(0.0, 2.0 * bielletta_scostata - 1.0)), b) * asta
+	asta = auto * asta
+	_gruppo("bielletta", asta)
+	# I perni non girano con l'asta: ognuno resta dritto nel suo foro.
+	_gruppo("bielletta perno_alto", Transform3D(Basis(), asta * _alto - _alto + _basso))
+	_gruppo("bielletta perno_basso", Transform3D(Basis(), asta * _basso) if bielletta_tolta > 0.0 else barra * Transform3D(Basis(), _basso))
+
+
+## Trasformazione in mm su un nodo in metri.
+func _gruppo(nome: String, t: Transform3D) -> void:
+	pezzi[nome].transform = Transform3D(t.basis, t.origin / 1000.0)
+
+
+## Punto di una strada di sospensione_ant.json (x basso, y avanti, z ruota), a velocita' costante. mm, assi della vista.
+static func _strada(nome: String, v: float) -> Vector3:
+	return _punto_lungo(posti_gamba().percorsi[nome], v)
 
 
 static func _v3(a: Array) -> Vector3:
@@ -379,7 +560,11 @@ func _via(nome: String, v: float, in_piu := Vector3.ZERO, strada := "") -> void:
 
 ## Punto della strada di uscita, a velocita' costante. mm, assi della vista.
 static func _lungo(strada: String, v: float) -> Vector3:
-	var punti: Array = posti().percorsi[strada].map(func(q: Array) -> Vector3: return Vector3(q[0], q[2], -q[1]))
+	return _punto_lungo(posti().percorsi[strada], v)
+
+
+static func _punto_lungo(strada: Array, v: float) -> Vector3:
+	var punti: Array = strada.map(func(q: Array) -> Vector3: return Vector3(q[0], q[2], -q[1]))
 	var lungo := 0.0
 	for i in punti.size() - 1:
 		lungo += punti[i].distance_to(punti[i + 1])
@@ -398,7 +583,7 @@ func valori(proprieta: String) -> String:
 
 ## Altezza del pavimento: -X e' l'alto.
 func suolo() -> float:
-	return (Parte.carica("colonna_montante").quota("altezza_asse") + _staccata()) / 1000.0
+	return (posti().altezza_asse + _staccata()) / 1000.0
 
 
 ## Ombra sotto la gomma: c'e' solo quando poggia.

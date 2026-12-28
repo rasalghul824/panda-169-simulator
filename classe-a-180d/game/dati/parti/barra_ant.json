@@ -1,0 +1,106 @@
+{
+ "id": "barra_ant",
+ "nome": "Barra stabilizzatrice",
+ "gruppo": "sospensione_anteriore",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 1,
+ "nota": "Tubo d'acciaio: collega le due sospensioni e frena il rollio. Gommini e staffe sono già sulla barra e di solito non si vendono a parte. Provenienze viste: W177 di tutti i motori, anche una diesel da 85 kW.",
+ "codici": {
+  "oem": [
+   "A 247 320 05 11"
+  ],
+  "equivalenti": [],
+  "altri_oem": [
+   "A 247 320 06 11"
+  ]
+ },
+ "materiale": {
+  "nome": "acciaio",
+  "densita_kg_m3": {
+   "vernice": 7850,
+   "gomma": 1200,
+   "zinco": 7850
+  }
+ },
+ "massa_catalogo_kg": 3.398,
+ "massa_nota": "Negozio ufficiale dei ricambi della casa.",
+ "quote": {
+  "larghezza": {
+   "valore": 1080.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "casa_barra",
+   "nota": "Negozio ufficiale dei ricambi della casa: 108 x 32 x 6 cm (solo estratto)."
+  },
+  "profondita": {
+   "valore": 320.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "casa_barra"
+  },
+  "diametro": {
+   "valore": 22.0,
+   "unita": "mm",
+   "stato": "da_foto",
+   "nota": "In scala con la larghezza. Non trovato in catalogo."
+  },
+  "spessore_tubo": {
+   "valore": 5.2,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Calcolato dal peso."
+  },
+  "foro": {
+   "valore": 12.4,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "interasse_viti": {
+   "valore": 96.0,
+   "unita": "mm",
+   "stato": "da_foto",
+   "nota": "Le due viti di ogni staffa."
+  }
+ },
+ "varianti": {
+  "nuova": {
+   "etichetta": "Nuova",
+   "modello": "res://modelli/barra_ant_nuova.glb"
+  },
+  "usata": {
+   "etichetta": "Usata",
+   "modello": "res://modelli/barra_ant_usata.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Guarda gommini e fori delle biellette.",
+  "nuova": {
+   "esito": 0,
+   "testo": "Dritta, vernice intera, gommini stretti attorno al tubo."
+  },
+  "usata": {
+   "esito": 0,
+   "testo": "Vernice consumata vicino ai gommini. Il tubo non deve girare a vuoto né battere dentro la gomma."
+  }
+ },
+ "mostra": [
+  [
+   "Larghezza",
+   "larghezza"
+  ],
+  [
+   "Tubo",
+   "diametro"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {
+  "casa_barra": "https://originalteile.mercedes-benz.de/rohrdrehstab-stabilisator-vorn-und-weitere/a2473200511",
+  "foto_barra": "https://rrr.lt/en/used-part/epg1227-a2473200511-mercedes-benz-a-w177-front-anti-roll-bar-sway-bar",
+  "goparts_barra": "https://www.go-parts.com/garage/suspension-stabilizer-bar-mercedes-benz-cla-class-mercedes-benz-gla-class-mercedes-benz-a-class-2019-2023"
+ }
+}

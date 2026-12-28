@@ -1,6 +1,6 @@
 # Fonti
 
-"Aperta" = la pagina e' stata letta. "Solo estratto" = letto il brano mostrato dalla ricerca, la pagina intera no: riaprirla prima di fidarsi. Tutto del 27 dicembre 2026.
+"Aperta" = la pagina e' stata letta. "Solo estratto" = letto il brano mostrato dalla ricerca, la pagina intera no: riaprirla prima di fidarsi. Del 27 e 28 dicembre 2026.
 
 | Nome | Che cosa contiene | Si apre? | Indirizzo |
 |---|---|---|---|
@@ -84,8 +84,26 @@
 | coppie_altre_mercedes | Coppie della gamba su ALTRE Mercedes: W169 (50, 65, 95, 60 Nm). Non valgono per questa | Solo estratto | https://club.autodoc.co.uk/pdf-manuals/a-class/w169/front-shock-strut/EN-How-to-replace-a-front-shock-strut-on-Mercedes-Benz-W169.pdf |
 | coppie_glc | Come sopra, GLC 300: 70 dado, 25 duomo, 100 morsetto | Solo estratto | https://www.sp-performance.com/how-to/265/how-to-replace-the-front-strut-assembly-on-a-2016-mercedes-benz-glc300 |
 | coppie_forum | Come sopra, forum: 80, 20, 110 | Solo estratto | https://www.benzworld.org/threads/front-struts-torque-settings.2217002/ |
+| foto_braccio | Meyle 016 050 0186/HD, braccio destro: foto, 386,4 mm, M14x1,5, codici della casa. In elenco la 177.003 e altre; la 177.010 sta nell'elenco del tipo (autodoc_bracci) | Aperta col browser | https://www.autodoc.de/meyle/17877523 |
+| autodoc_bracci | Bracci per la 177.010: Ridex 386,4 x 366,6, Delphi 476 x 433 x 116, febi, Moog, Metzger | Aperta, prima pagina di risultati | https://www.autodoc.de/autoteile/lenker-quer-langs-schrag-10671/mercedes-benz/a-klasse/a-class-w177/142476-a-180-d-177-010 |
+| febi_braccio | febi 197245: cono 15,2 e 21,7, M14x1,5. La 177.010 compare tra le auto dei clienti, non nella tabella | Aperta | https://www.autodoc.de/febi-bilstein/23932788 |
+| casa_braccio | Negozio ufficiale dei ricambi: A 247 330 76 02, 49 x 43 x 10 cm, 3,625 kg, codici precedenti | Solo estratto (la pagina non si apre) | https://originalteile.mercedes-benz.de/querlenker-vorne-rechts-c-205-a-177-e-211-und-weitere/a2473307602 |
+| febi_silent_ant | febi 175660, silent block davanti: 57 x 68, foro 14, 0,437 kg | Aperta | https://www.autodoc.de/febi-bilstein/18111494 |
+| autodoc_silent | Silent block per la 177.010: dietro con staffa, foro 14, spessore 58-59; Meyle 0073 diametro 71,5 | Aperta, prima pagina di risultati | https://www.autodoc.de/autoteile/querlenkerlager-10672/mercedes-benz/a-klasse/a-class-w177/142476-a-180-d-177-010 |
+| autoteileprofi_sfere | Sfere e dadi 'per W177': dado M14x1,5, chiave 21, 16 x 29, 29 g. Non dice la versione | Solo estratto | https://www.autoteileprofi.de/ersatzteile-online/fuhrungsgelenk/mercedes-benz-a-klasse/a-class-w177 |
+| autodoc_sfere | Sfere per la 177.010: nessuna, solo cuffie universali | Aperta | https://www.autodoc.de/autoteile/trag-fuhrungsgelenk-10681/mercedes-benz/a-klasse/a-class-w177/142476-a-180-d-177-010 |
+| casa_barra | Negozio ufficiale dei ricambi: barra davanti A 247 320 05 11, 108 x 32 x 6 cm, 3,398 kg | Solo estratto (la pagina non si apre) | https://originalteile.mercedes-benz.de/rohrdrehstab-stabilisator-vorn-und-weitere/a2473200511 |
+| foto_barra | Barre usate A 247 320 05 11 (una da una W177 diesel 85 kW, 1500 cm3) e un'etichetta A 247 320 06 11: foto | Aperta; le foto col browser | https://rrr.lt/en/used-part/epg1227-a2473200511-mercedes-benz-a-w177-front-anti-roll-bar-sway-bar |
+| goparts_barra | Barra e biellette della piattaforma: gommini non venduti a parte, chiave 18, coppie non trovate nemmeno da loro | Aperta | https://www.go-parts.com/garage/suspension-stabilizer-bar-mercedes-benz-cla-class-mercedes-benz-gla-class-mercedes-benz-a-class-2019-2023 |
+| autodoc_biellette | Biellette per la 177.010: 339-340 mm, M12x1,5, asta 10. Original Imperium 335, Bosch 380 | Aperta, prima pagina di risultati | https://www.autodoc.de/autoteile/koppelstange-10677/mercedes-benz/a-klasse/a-class-w177/142476-a-180-d-177-010 |
+| abs_bielletta | A.B.S. 260920: 'va sulla 177.010', 339 mm, asta 10, M12x1,5, 0,503 kg | Aperta | https://www.autodoc.de/abs/16192338 |
+| autodoc_gommini | Gommini della barra per la 177.010: Delphi TD994W da 22 mm, ma il pezzo non elenca la W177. **Scartato** | Aperta | https://www.autodoc.de/delphi/7699431 |
+| telaietto_casa | Negozio usato della casa: telaietto A 177 620 44 00, 16 kg, due foto (sopra e sotto). Elenco dei modelli non letto | Aperta col browser | https://usedparts.mercedes-benz.com/a/front-axle-carrier/a1776204400-aa/ |
+| coppie_bracci_altre | Coppie del braccio su ALTRE Mercedes: W211 50+60 gradi e 80+120, W245 55 e 120+90, W168 30+120 e 105; CLA e GLA 2014-2019 (serie prima) 50+60 e 80+120. Non valgono per questa | Solo estratto | https://club.autodoc.co.uk/manuals/how-to-replace-the-lower-arm-of-the-front-independent-suspension-on-mercedes-benz-e-class-w211-4166 e https://www.go-parts.com/garage/front-lower-control-arm-mercedes-benz-cla45-amg-mercedes-benz-gla45-amg-mercedes-benz-cla250-2014-2019 |
+| coppie_bielletta_altre | Bielletta su ALTRE Mercedes, da un forum: M12 100 Nm, M10 55 Nm | Solo estratto | https://www.benzworld.org/threads/control-arms.2848810/page-2 |
 
-Le pagine Autodoc si aprono con WebFetch e danno anche i pezzi di altri gruppi: cambia nome E numero del pezzo (pinze 10907, mozzi 10679, pastiglie 10130, dischi 10132, tubi 10135, sensori giri 10138, spie 10731, parapolvere 15099): col numero sbagliato si apre un altro pezzo.
+Le pagine Autodoc si aprono con WebFetch e danno anche i pezzi di altri gruppi: cambia nome E numero del pezzo (pinze 10907, mozzi 10679, pastiglie 10130, dischi 10132, tubi 10135, sensori giri 10138, spie 10731, parapolvere 15099, bracci 10671, silent block 10672, biellette 10677, sfere 10681, gommini della barra 10696, telaietti 11604): col numero sbagliato si apre un altro pezzo.
 **Attenzione**: quando per la 177.010 non c'e' niente, Autodoc mostra lo stesso dei "Top 10" di altre auto (e' successo col parapolvere: A.B.S. 11265 e' di una W203). Aprire il pezzo e guardare se dice "This part fits".
 Il manuale d'uso ufficiale (manuale_uso) si legge solo col browser. Utile anche per liquidi, fusibili e pressioni.
+Il negozio dell'usato della casa si apre solo col browser; le foto grandi stanno in `/out/pictures/master/product/N/<codice>-AA.N.jpg`.
 Non provato: catalogo ricambi ufficiale (serve il numero di telaio).

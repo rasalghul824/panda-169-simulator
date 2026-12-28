@@ -44,7 +44,7 @@ Del passo 1c sono stimati: dove si attacca il tubo sulla pinza e che strada fa, 
 - Lo spurgo si legge nella lezione, non si fa: passo 6.
 - Il tubo ora e' provato anche con sterzo e molleggio: `sospensione_ant.md`. Il collo dell'occhiello va ricontrollato con la semiasse (2c).
 - Lo spaccato del cuscinetto e' una variante del pezzo Mozzo. Il mozzo si smonta al passo 2c.
-- `montante_ant` ha la forma presa da una foto; la bugna del sensore e' in un posto stimato. In foto c'e' una finestra in basso e avanti: forse il sensore sta li'. `colonna_montante` non e' dell'auto: via al 2b. I pezzi "usurati" sono tutti vecchi insieme; nei clienti e' rotto solo quello giusto.
+- `montante_ant` ha la forma presa da una foto; la bugna del sensore e' in un posto stimato. In foto c'e' una finestra in basso e avanti: forse il sensore sta li'. I pezzi "usurati" sono tutti vecchi insieme; nei clienti e' rotto solo quello giusto.
 
 ## Guasti
 

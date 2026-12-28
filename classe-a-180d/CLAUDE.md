@@ -41,7 +41,7 @@ La convergenza non interessa: non farla e non proporla.
 
 ## Una vista nuova
 
-Una classe in `game/script/` che eredita da `Montaggio` (o da `GruppoAuto` per tutta l'auto) e si registra in `Catalogo.VISTE` e `Catalogo.classe`. Esempio: `freno_anteriore.gd`, coi posti in `dati/freno_ant.json`. Tutto cio' che sta davanti (ruota, freno, gamba) si monta e si muove in `avantreno.gd`: le viste che ne ereditano hanno solo passi e sguardi. Conti della gamba: `gamba_molleggiata.gd` e `tests/gamba.py`, da cambiare insieme.
+Una classe in `game/script/` che eredita da `Montaggio` (o da `GruppoAuto` per tutta l'auto) e si registra in `Catalogo.VISTE` e `Catalogo.classe`. Esempio: `freno_anteriore.gd`, coi posti in `dati/freno_ant.json`. Tutto cio' che sta davanti (ruota, freno, gamba, braccio, barra) si monta e si muove in `avantreno.gd`: le viste che ne ereditano hanno solo passi e sguardi. Conti della gamba: `gamba_molleggiata.gd` e `tests/gamba.py`; di braccio, barra e bielletta: `avantreno.gd` e `tests/braccio.py`. Da cambiare insieme.
 
 - `const PASSI`: `[pulsante, proprieta', valore, spiegazione]`. Ogni proprieta' va da 0 a 1 e alla fine del giro torna a 0.
 - `const SGUARDI`: dove guarda la camera, `{proprieta': [punto, distanza, giro]}`.

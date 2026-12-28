@@ -216,4 +216,4 @@ def test_entra_la_bussola(cerchio, bussola):
 
 
 def test_la_ruota_poggia_a_terra(gomme):
-    assert np.hypot(*gomme["nuovo"].vertices[:, :2].T).max() == pytest.approx(QF["colonna_montante"]["altezza_asse"], abs=0.3)
+    assert np.hypot(*gomme["nuovo"].vertices[:, :2].T).max() == pytest.approx(P["altezza_asse"], abs=0.3)

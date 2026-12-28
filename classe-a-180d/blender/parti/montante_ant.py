@@ -18,7 +18,6 @@ from comune import (chiudi, cilindro, come_fusione, estruso, fondi, materiale, n
 from mathutils import Matrix  # noqa: E402
 
 ID = "montante_ant"
-SFERA = SO.POSTI["sfera"]      # x, z della sfera in basso
 TESTINA = SO.POSTI["testina"]  # x, y, z dell'attacco dello sterzo
 P = SO.punto
 
@@ -54,10 +53,11 @@ def crea(variante="nuovo"):
     # bugna della staffa del tubo freno, davanti
     a0, a1, ay = SO.POSTI["attacco_staffa"]
     fondi(corpo, cilindro(P(a0, a1, 20), P(a0, a1, ay + 0.6), 10, 40, 1))
-    # sfera del braccio, in basso
-    xs, zs = SFERA
-    fondi(corpo, cilindro((xs - 17, 0, zs), (xs + 14, 0, zs), 17, 48, 2))
-    fondi(corpo, M.fascia(Polygon([(44, z1 - 2), (44, z0 - 6), (xs - 12, zs - 13), (xs + 8, zs - 13), (xs + 8, zs + 14), (76, -15), (60, z1 - 2)]), "y", -15, 15, 2))
+    # sede della sfera del braccio, in basso: un mozzo inclinato come il perno
+    _, sotto, sopra = SO.POSTI["cono_sfera"]
+    fondi(corpo, cilindro(SO.sul_perno(sotto - 0.6), SO.sul_perno(sopra + 0.6), 19, 48, 2))
+    a, b = SO.sul_perno(sopra - 3), SO.sul_perno(sotto + 3)
+    fondi(corpo, M.fascia(Polygon([(42, z1 - 2), (42, z0 - 14), (a[0], a[2] - 16), (b[0], b[2] - 15), (b[0], b[2] + 15), (a[0] + 4, a[2] + 17), (66, -10), (58, z1 - 2)]), "y", -16, 16, 2))
     # braccio dello sterzo, dietro
     xt, yt, zt = TESTINA
     fondi(corpo, cilindro((xt - 12, yt, zt), (xt + 12, yt, zt), 15, 48, 1.5))
@@ -110,7 +110,9 @@ def crea(variante="nuovo"):
     taglia(posa(dado, P(vs, vf, vy)))
     taglia(cilindro(P(a0, a1, ay), P(a0, a1, ay + 12), 14, 48, 0.1))
     taglia(cilindro(P(a0, a1, ay - 14), P(a0, a1, ay + 5), 4.1, 32, 0.1))
-    taglia(cilindro((xs - 30, 0, zs), (xs + 30, 0, zs), 10.1, 40, 0.1))
+    taglia(cilindro(SO.sul_perno(sotto - 30), SO.sul_perno(sotto), 24, 64, 0.1))
+    taglia(cilindro(SO.sul_perno(sopra), SO.sul_perno(sopra + 26), 16.5, 64, 0.1))
+    taglia(cilindro(SO.sul_perno(sotto - 9), SO.sul_perno(sopra + 9), M.quote("bussola_sfera_ant")["diametro_esterno"] / 2 + 0.03, 64, 0.1))
     taglia(cilindro((xt - 30, yt, zt), (xt + 30, yt, zt), 6.2, 40, 0.1))
     v = M.quote("vite_parapolvere_ant")
     for x, y in F.POSTI["viti_parapolvere"]:

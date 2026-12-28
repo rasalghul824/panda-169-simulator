@@ -1,0 +1,76 @@
+{
+ "id": "bussola_sfera_ant",
+ "nome": "Bussola del perno",
+ "gruppo": "sospensione_anteriore",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 2,
+ "nota": "Anello d'acciaio con dentro il cono: sta tra il perno della sfera e l'alluminio del montante. Si vede nella foto del braccio Meyle, che la dà insieme al dado. Misure stimate.",
+ "codici": {
+  "oem": [],
+  "equivalenti": []
+ },
+ "materiale": {
+  "nome": "acciaio",
+  "densita_kg_m3": 7850
+ },
+ "quote": {
+  "altezza": {
+   "valore": 28.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_esterno": {
+   "valore": 26.4,
+   "unita": "mm",
+   "stato": "da_confermare",
+   "fonte": "autodoc_bracci",
+   "nota": "Ridex dà 26,4 come 'misura del cono': forse è questa."
+  },
+  "diametro_piede": {
+   "valore": 37.0,
+   "unita": "mm",
+   "stato": "da_foto"
+  },
+  "gioco": {
+   "valore": 0.05,
+   "unita": "mm",
+   "stato": "stimato"
+  }
+ },
+ "varianti": {
+  "nuova": {
+   "etichetta": "Nuova",
+   "modello": "res://modelli/bussola_sfera_ant_nuova.glb"
+  },
+  "usata": {
+   "etichetta": "Usata",
+   "modello": "res://modelli/bussola_sfera_ant_usata.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Guarda dentro il cono.",
+  "nuova": {
+   "esito": 0,
+   "testo": "Cono liscio e asciutto."
+  },
+  "usata": {
+   "esito": 0,
+   "testo": "Sporca ma intera. Si pulisce: il cono va montato asciutto, senza grasso."
+  }
+ },
+ "mostra": [
+  [
+   "Esterno",
+   "diametro_esterno"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {
+  "foto_braccio": "https://www.autodoc.de/meyle/17877523",
+  "autodoc_bracci": "https://www.autodoc.de/autoteile/lenker-quer-langs-schrag-10671/mercedes-benz/a-klasse/a-class-w177/142476-a-180-d-177-010"
+ }
+}

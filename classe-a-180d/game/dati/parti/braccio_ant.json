@@ -1,0 +1,219 @@
+{
+ "id": "braccio_ant",
+ "nome": "Braccio anteriore",
+ "gruppo": "sospensione_anteriore",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 2,
+ "nota": "Lato destro. Un getto d'alluminio con la sfera e due silent block: quello davanti dentro il braccio, quello dietro nella sua staffa. La sfera non si vende da sola: per la 177.010 non ne ho trovate, si cambia tutto il braccio.",
+ "codici": {
+  "oem": [
+   "A 247 330 76 02"
+  ],
+  "equivalenti": [
+   "Meyle 016 050 0186/HD",
+   "febi 197245",
+   "Delphi TC4587",
+   "Moog ME-TC-17208"
+  ],
+  "altri_oem": [
+   "A 247 330 74 02",
+   "A 247 330 54 00",
+   "A 247 330 06 00",
+   "A 177 330 04 02",
+   "A 177 330 06 02"
+  ]
+ },
+ "materiale": {
+  "nome": "alluminio",
+  "densita_kg_m3": {
+   "fusione": 2700,
+   "lavorato": 2700,
+   "gomma": 1200,
+   "acciaio": 7850,
+   "staffa": 2700,
+   "perno": 7850,
+   "cuffia": 1200
+  }
+ },
+ "massa_catalogo_kg": 3.625,
+ "massa_nota": "Negozio ufficiale dei ricambi della casa (solo estratto). Altri: 3,51-3,71.",
+ "quote": {
+  "lunghezza": {
+   "valore": 386.4,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_bracci",
+   "nota": "I cataloghi scrivono 'lunghezza 386,4'. Che sia la distanza tra sfera e silent block davanti è dedotto dalle foto e dall'ingombro: da confermare."
+  },
+  "passo_silent": {
+   "valore": 310.0,
+   "unita": "mm",
+   "stato": "da_foto",
+   "nota": "Distanza tra i due silent block. Dalle proporzioni delle foto di braccio e telaietto."
+  },
+  "ingombro_lungo": {
+   "valore": 476.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_bracci",
+   "nota": "Delphi. Il negozio della casa scrive 49 x 43 x 10 cm."
+  },
+  "ingombro_largo": {
+   "valore": 433.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_bracci",
+   "nota": "Delphi."
+  },
+  "spessore": {
+   "valore": 30.0,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Altezza dei bordi del getto."
+  },
+  "spessore_anima": {
+   "valore": 9.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_silent_ant": {
+   "valore": 57.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "febi_silent_ant",
+   "nota": "febi 175660, 'davanti'."
+  },
+  "lunghezza_silent_ant": {
+   "valore": 68.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "febi_silent_ant",
+   "nota": "febi 175660: 'spessore 68'. Preso come lunghezza del tubetto."
+  },
+  "foro_silent": {
+   "valore": 14.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "febi_silent_ant",
+   "nota": "febi 175660 e 175470: 14 (altri scrivono 14,3)."
+  },
+  "lunghezza_silent_post": {
+   "valore": 58.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autodoc_silent",
+   "nota": "febi 175470, 'dietro, con staffa'."
+  },
+  "diametro_silent_post": {
+   "valore": 71.5,
+   "unita": "mm",
+   "stato": "da_confermare",
+   "fonte": "autodoc_silent",
+   "nota": "Meyle 014 610 0073: il catalogo non dice se è quello con la staffa."
+  },
+  "cono_piccolo": {
+   "valore": 15.2,
+   "unita": "mm",
+   "stato": "da_confermare",
+   "fonte": "febi_braccio",
+   "nota": "febi scrive due misure del cono, 15,2 e 21,7. Che siano i due capi è dedotto."
+  },
+  "cono_grande": {
+   "valore": 21.7,
+   "unita": "mm",
+   "stato": "da_confermare",
+   "fonte": "febi_braccio",
+   "nota": "Vedi sopra. Ridex scrive 26,4: forse l'esterno della bussola."
+  },
+  "diametro_filetto": {
+   "valore": 14.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "febi_braccio",
+   "nota": "M14x1,5."
+  },
+  "passo_filetto": {
+   "valore": 1.5,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "febi_braccio"
+  },
+  "diametro_sfera": {
+   "valore": 27.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_scatola": {
+   "valore": 50.0,
+   "unita": "mm",
+   "stato": "da_foto",
+   "nota": "Dove sta chiusa la sfera."
+  }
+ },
+ "varianti": {
+  "nuovo": {
+   "etichetta": "Nuovo",
+   "modello": "res://modelli/braccio_ant_nuovo.glb"
+  },
+  "crepato": {
+   "etichetta": "Silent block crepato",
+   "modello": "res://modelli/braccio_ant_crepato.glb"
+  },
+  "sfera_lenta": {
+   "etichetta": "Sfera col gioco",
+   "modello": "res://modelli/braccio_ant_sfera_lenta.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Guarda le due gomme, la cuffia e muovi il perno.",
+  "nuovo": {
+   "esito": 0,
+   "testo": "Getto pulito. I silent block sono interi e la cuffia della sfera è chiusa. Il perno si muove duro e senza gioco."
+  },
+  "crepato": {
+   "esito": 2,
+   "testo": "La gomma dietro è strappata per mezzo giro: frenando il braccio si sposta. Si cambia il braccio, a coppie."
+  },
+  "sfera_lenta": {
+   "esito": 2,
+   "testo": "Cuffia strappata: è entrata acqua e il perno balla nella sua sede. Pericoloso: se esce, la ruota si apre."
+  }
+ },
+ "mostra": [
+  [
+   "Sfera - silent block",
+   "lunghezza"
+  ],
+  [
+   "Silent block davanti",
+   "diametro_silent_ant"
+  ],
+  [
+   "Filetto del perno",
+   "diametro_filetto"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "codici_sinistro": {
+  "oem": [
+   "A 247 330 75 02"
+  ],
+  "equivalenti": [
+   "Meyle 016 050 0185/HD",
+   "febi 197244",
+   "Delphi TC4586"
+  ]
+ },
+ "fonti": {
+  "autodoc_bracci": "https://www.autodoc.de/autoteile/lenker-quer-langs-schrag-10671/mercedes-benz/a-klasse/a-class-w177/142476-a-180-d-177-010",
+  "foto_braccio": "https://www.autodoc.de/meyle/17877523",
+  "febi_braccio": "https://www.autodoc.de/febi-bilstein/23932788",
+  "casa_braccio": "https://originalteile.mercedes-benz.de/querlenker-vorne-rechts-c-205-a-177-e-211-und-weitere/a2473307602",
+  "febi_silent_ant": "https://www.autodoc.de/febi-bilstein/18111494",
+  "autodoc_silent": "https://www.autodoc.de/autoteile/querlenkerlager-10672/mercedes-benz/a-klasse/a-class-w177/142476-a-180-d-177-010"
+ }
+}

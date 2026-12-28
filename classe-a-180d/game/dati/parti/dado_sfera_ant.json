@@ -1,0 +1,91 @@
+{
+ "id": "dado_sfera_ant",
+ "nome": "Dado della sfera",
+ "gruppo": "sospensione_anteriore",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 2,
+ "nota": "M14x1,5 con la flangia, autobloccante: sempre nuovo. Coppia della casa NON trovata: il gioco usa un ordine di grandezza preso da altre Mercedes. Cercarla sul manuale ufficiale.",
+ "codici": {
+  "oem": [],
+  "equivalenti": []
+ },
+ "materiale": {
+  "nome": "acciaio zincato",
+  "densita_kg_m3": 7850
+ },
+ "massa_catalogo_kg": 0.029,
+ "massa_nota": "Stesso dado.",
+ "quote": {
+  "diametro_filetto": {
+   "valore": 14.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "febi_braccio"
+  },
+  "passo_filetto": {
+   "valore": 1.5,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "febi_braccio"
+  },
+  "altezza": {
+   "valore": 16.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "autoteileprofi_sfere",
+   "nota": "Dado venduto tra i pezzi della sfera per la W177: 16 alto, 29 di flangia, chiave 21. La pagina non dice la versione."
+  },
+  "chiave": {
+   "valore": 21.0,
+   "unita": "mm",
+   "stato": "da_confermare",
+   "fonte": "autoteileprofi_sfere"
+  },
+  "diametro_flangia": {
+   "valore": 29.0,
+   "unita": "mm",
+   "stato": "da_confermare",
+   "fonte": "autoteileprofi_sfere"
+  }
+ },
+ "varianti": {
+  "nuovo": {
+   "etichetta": "Nuovo",
+   "modello": "res://modelli/dado_sfera_ant_nuovo.glb"
+  },
+  "usato": {
+   "etichetta": "Usato",
+   "modello": "res://modelli/dado_sfera_ant_usato.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Guarda filetto e facce.",
+  "nuovo": {
+   "esito": 0,
+   "testo": "Buono. Filetto pulito."
+  },
+  "usato": {
+   "esito": 1,
+   "testo": "Autobloccante già usato: non tiene più. Si butta."
+  }
+ },
+ "mostra": [
+  [
+   "Filetto",
+   "diametro_filetto"
+  ],
+  [
+   "Chiave",
+   "chiave"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {
+  "febi_braccio": "https://www.autodoc.de/febi-bilstein/23932788",
+  "autoteileprofi_sfere": "https://www.autoteileprofi.de/ersatzteile-online/fuhrungsgelenk/mercedes-benz-a-klasse/a-class-w177"
+ }
+}

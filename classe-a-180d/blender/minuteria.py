@@ -125,3 +125,16 @@ def genera(id_parte, crea):
         if "modello_sx" in v:
             scena_vuota()
             print("creato", esporta(crea(nome, sinistra=True), f"{id_parte}_{nome}_sx.glb"))
+
+
+def dado_flangia(nome, q, sporge, colore=ZINCO):
+    """Dado con flangia: z=0 = faccia d'appoggio, dado verso +Z. sporge = dalla faccia alla punta della vite."""
+    from mathutils import Matrix
+    r, p, h, rf = q["diametro_filetto"] / 2, q["passo_filetto"], q["altezza"], q["diametro_flangia"] / 2
+    ogg = tornito(nome, [(0, -4.6), (0.87 * rf, -3.4), (rf, -1.8), (rf, -0.4), (rf - 0.4, 0), (0, 0)], 48)
+    fondi(ogg, esagono(q["chiave"], -h, -1.2))
+    sottrai(ogg, femmina(r, p, -h - 3, 3, -sporge + FASE))
+    for z, v in ((0, 1), (-h, -1)):
+        sottrai(ogg, tornito("invito", [(0, z - 1.2 * v), (r - 0.9, z - 1.2 * v), (r + 1.3, z + 1 * v), (0, z + 1 * v)], 48))
+    ogg.data.transform(Matrix.Rotation(math.pi, 4, "X"))
+    return finisci(ogg, colore)

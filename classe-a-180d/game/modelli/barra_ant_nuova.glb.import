@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://boe7snouc2d2f"
-path="res://.godot/imported/colonna_montante_nuova.glb-469ebbb7325c337ee4ebd9dd9d1414c5.scn"
+uid="uid://dlm31pd1q834p"
+path="res://.godot/imported/barra_ant_nuova.glb-8d1ab6452e0f099cf8e18a01e9cf2eae.scn"
 
 [deps]
 
-source_file="res://modelli/colonna_montante_nuova.glb"
-dest_files=["res://.godot/imported/colonna_montante_nuova.glb-469ebbb7325c337ee4ebd9dd9d1414c5.scn"]
+source_file="res://modelli/barra_ant_nuova.glb"
+dest_files=["res://.godot/imported/barra_ant_nuova.glb-8d1ab6452e0f099cf8e18a01e9cf2eae.scn"]
 
 [params]
 

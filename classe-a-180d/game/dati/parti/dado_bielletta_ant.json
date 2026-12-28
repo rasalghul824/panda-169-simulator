@@ -1,0 +1,87 @@
+{
+ "id": "dado_bielletta_ant",
+ "nome": "Dado della bielletta",
+ "gruppo": "sospensione_anteriore",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 4,
+ "nota": "M12x1,5 autobloccante: sempre nuovo. Si tiene fermo il perno con l'altra chiave, o gira tutto. Coppia della casa NON trovata: il gioco usa un ordine di grandezza preso da altre Mercedes. Cercarla sul manuale ufficiale.",
+ "codici": {
+  "oem": [],
+  "equivalenti": []
+ },
+ "materiale": {
+  "nome": "acciaio zincato",
+  "densita_kg_m3": 7850
+ },
+ "quote": {
+  "diametro_filetto": {
+   "valore": 12.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "abs_bielletta"
+  },
+  "passo_filetto": {
+   "valore": 1.5,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "abs_bielletta"
+  },
+  "altezza": {
+   "valore": 12.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "chiave": {
+   "valore": 18.0,
+   "unita": "mm",
+   "stato": "da_confermare",
+   "fonte": "goparts_barra",
+   "nota": "Un sito di ricambi parla di chiave da 18."
+  },
+  "diametro_flangia": {
+   "valore": 25.0,
+   "unita": "mm",
+   "stato": "stimato"
+  }
+ },
+ "varianti": {
+  "nuovo": {
+   "etichetta": "Nuovo",
+   "modello": "res://modelli/dado_bielletta_ant_nuovo.glb"
+  },
+  "usato": {
+   "etichetta": "Usato",
+   "modello": "res://modelli/dado_bielletta_ant_usato.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Guarda filetto e facce.",
+  "nuovo": {
+   "esito": 0,
+   "testo": "Buono. Filetto pulito."
+  },
+  "usato": {
+   "esito": 1,
+   "testo": "Autobloccante già usato: non tiene più. Si butta."
+  }
+ },
+ "mostra": [
+  [
+   "Filetto",
+   "diametro_filetto"
+  ],
+  [
+   "Chiave",
+   "chiave"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+X"
+ },
+ "fonti": {
+  "abs_bielletta": "https://www.autodoc.de/abs/16192338",
+  "goparts_barra": "https://www.go-parts.com/garage/suspension-stabilizer-bar-mercedes-benz-cla-class-mercedes-benz-gla-class-mercedes-benz-a-class-2019-2023"
+ }
+}

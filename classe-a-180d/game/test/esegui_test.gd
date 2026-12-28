@@ -13,6 +13,7 @@ func _prove() -> void:
 	var v: Node = await visore()
 	_tubo_freno()
 	_gamba()
+	_braccio()
 	_catalogo(v)
 	await _viste(v)
 
@@ -227,3 +228,28 @@ func _viste(v: Node) -> void:
 					guai.append("%s non e' tornato al suo posto" % n.name)
 			verifica(guai.is_empty() and v.passo == 0, "vista %s, %s: %d passi %s" % [vista, stato, v._passi().size(), guai])
 	await process_frame
+
+
+## Braccio, barra e bielletta seguono la scocca senza allungarsi. Gli stessi numeri li controlla tests/test_braccio_ant.py.
+func _braccio() -> void:
+	for sinistra: bool in [false, true]:
+		var s := BraccioAnteriore.new()
+		root.add_child(s)
+		s.monta(false, sinistra)
+		s.alzata = 1.0
+		var sede: Transform3D = s.pezzi["telaio"].transform
+		verifica(sede.origin.length() < 1e-5 and s.pezzi["barra"].transform.is_equal_approx(Transform3D()), "a ruota appesa braccio e barra stanno come nel modello")
+		var peggio := 0.0
+		for k in 11:
+			s.alzata = k / 10.0
+			var asta: Transform3D = s.pezzi["bielletta"].transform
+			var silent: Vector3 = s._silent / 1000.0
+			peggio = maxf(peggio, (s.pezzi["telaio"].transform * silent).distance_to(s.pezzi["braccio"].transform * silent))
+			peggio = maxf(peggio, (asta * (s._alto / 1000.0)).distance_to(s._alto / 1000.0))
+			peggio = maxf(peggio, (asta * (s._basso / 1000.0)).distance_to(s.pezzi["barra"].transform * (s._basso / 1000.0)))
+		verifica(peggio < 1e-4, "braccio e bielletta restano attaccati ai due capi in tutta l'alzata (%.3f mm)" % (peggio * 1000.0))
+		s.alzata = 0.0
+		var t: Basis = s.pezzi["telaio"].transform.basis
+		var gradi := [rad_to_deg(atan2(t.x.y, t.x.x)), rad_to_deg(s.pezzi["braccio"].transform.basis.get_euler().z), rad_to_deg((t.inverse() * s.pezzi["barra"].transform.basis).get_euler().y)]
+		verifica(absf(gradi[0] + 1.93) < 0.03 and absf(gradi[1] - 9.93) < 0.03 and absf(gradi[2] - 14.43) < 0.03, "a terra: auto %.2f, braccio %.2f, barra %.2f gradi, come nelle prove" % gradi)
+		s.free()

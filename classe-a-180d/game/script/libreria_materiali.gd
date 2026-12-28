@@ -209,7 +209,12 @@ const PEZZI := {
 	"cuffia_perno_ant": {"gomma": ["gomma", {}, V_GOMMA]},
 	"mozzo_ant": {"tornito": ["tornito", {}, {"ruggine": 0.46, "ruggine_viva": 0.35, "polvere": 0.45, "sporco_angoli": 0.6}], "lavorato": ["lavorato", {}, {"tinta": Color(0.62, 0.58, 0.54), "ruggine": 0.42, "ruggine_viva": 0.4, "polvere": 0.55, "sporco_angoli": 0.7}], "forgiato": ["forgiato", {}, {"ruggine": 0.48, "ruggine_viva": 0.3, "polvere": 0.6, "sporco_angoli": 0.8}], "gomma": ["gomma", {}, V_GOMMA], "sfere": ["cromo", {}, {}], "gabbia": ["plastica", {"tinta": Color(0.34, 0.26, 0.12)}, {}], "taglio": ["vernice", {"tinta": Color(0.62, 0.035, 0.025), "ruvido_min": 0.35, "ruvido_max": 0.6}, {}]},
 	"montante_ant": {"fusione": ["alluminio", {}, V_GETTO], "lavorato": ["lavorato", {}, {"tinta": Color(0.70, 0.70, 0.69), "polvere": 0.5, "sporco_angoli": 0.7}]},
-	"colonna_montante": {"vernice": ["vernice", SATINATA_BLU, SATINATA_BLU], "base": ["vernice", SATINATA_BLU, SATINATA_BLU]},
+	"braccio_ant": {"fusione": ["alluminio", {}, V_GETTO], "lavorato": ["lavorato", {}, {"tinta": Color(0.70, 0.70, 0.69), "polvere": 0.5, "sporco_angoli": 0.7}], "gomma": ["gomma", {}, V_GOMMA], "acciaio": ["zincato", {}, V_ZINCO], "staffa": ["alluminio", {}, V_GETTO], "perno": ["acciaio", {}, V_ACCIAIO], "cuffia": ["gomma", {}, V_GOMMA, {"sfera_lenta": {"grasso": 0.6}}]},
+	"bussola_sfera_ant": ZINCO, "dado_sfera_ant": ZINCO, "dado_bielletta_ant": ZINCO, "vite_braccio_ant": ZINCO, "vite_staffa_braccio_ant": ZINCO, "vite_barra_ant": ZINCO,
+	"telaietto_ant": {"vernice": ["vernice", SATINATA, {"ruvido_min": 0.32, "ruvido_max": 0.80, "ruggine": 0.13, "ruggine_angoli": 0.20, "ruggine_spigoli": 0.10, "ruggine_viva": 0.30, "polvere": 0.70, "sporco_angoli": 0.80}], "zinco": ["zincato", {}, V_ZINCO]},
+	"longherone_ant": SCOCCA,
+	"barra_ant": {"vernice": ["vernice", SATINATA, V_VERNICE], "gomma": ["gomma", {}, V_GOMMA], "zinco": ["zincato", {}, V_ZINCO]},
+	"bielletta_ant": {"vernice": ["vernice", SATINATA, V_VERNICE], "perno_alto": ["zincato", {}, V_ZINCO], "perno_basso": ["zincato", {}, V_ZINCO], "cuffia_alta": ["gomma", {}, V_GOMMA, {"consumata": {"grasso": 0.6}}], "cuffia_bassa": ["gomma", {}, V_GOMMA]},
 	"gancio_pinza": {"acciaio": ["zincato", {}, {}]},
 	"ammortizzatore_ant": {"vernice": ["vernice", SATINATA, V_VERNICE, {"trasudante": {"olio": 0.55, "ruggine": 0.22}}], "cappello": ["vernice", SATINATA, V_VERNICE, {"trasudante": {"olio": 0.7, "ruvido_max": 0.4}}], "cromo": ["cromo", {}, {"ruvido_min": 0.08, "ruvido_max": 0.35, "tinta": Color(0.80, 0.74, 0.62), "polvere": 0.2, "olio": 0.5}]},
 	"molla_ant": {"vernice": ["vernice", SATINATA, V_VERNICE]},
@@ -241,7 +246,7 @@ const CARROZZERIA := ["lacca", "antirombo", "sigillante", "schizzi", "uniforme",
 ## Inizio delle varianti che NON contano come pezzo vecchio. Il cerchio storto ha solo un difetto di forma.
 const FRESCHE := ["nuov", "pront", "buon", "san", "storto", "destro", "sinistro", "carica", "attrezzo", "tappo", "sensore", "spaccato"]
 ## Viste con piu' pezzi rifatte per intero: usano l'officina. "usurati" li' invecchia tutto.
-const VISTE := ["freno_anteriore", "sospensione_anteriore", "gamba_ant", "cassetta"]
+const VISTE := ["freno_anteriore", "sospensione_anteriore", "braccio_anteriore", "gamba_ant", "cassetta"]
 
 ## Mesh che portano con se' punto e normale di partenza: vedi a_riposo.
 const FORMATO_RIPOSO := (Mesh.ARRAY_CUSTOM_RGB_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT) | (Mesh.ARRAY_CUSTOM_RGB_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM1_SHIFT)

@@ -193,6 +193,33 @@
    "come": "Cofano aperto. Guarda il centro del supporto quando l'auto passa da alzata a terra, e quando un altro spinge il muso.",
    "buono": "Il centro si muove appena, gomma senza crepe",
    "sano": "Si muove appena, gomma sana"
+  },
+  {
+   "id": "gioco_sfera",
+   "area": "Sospensioni",
+   "nome": "Leva sotto la sfera",
+   "minuti": 10,
+   "come": "Auto sui cavalletti, ruota appesa. Leva lunga tra braccio e montante: solleva piano e guarda la fessura. Poi scuoti la ruota in alto e in basso.",
+   "buono": "Nessun movimento, cuffia intera e asciutta",
+   "sano": "Non si muove, cuffie intere"
+  },
+  {
+   "id": "silent_braccio",
+   "area": "Sospensioni",
+   "nome": "Leva sui silent block del braccio",
+   "minuti": 10,
+   "come": "Auto alzata, pila. Guarda la gomma tutt'attorno, poi fai leva tra braccio e telaietto, davanti e dietro. Confronta i due lati.",
+   "buono": "La gomma cede un poco e torna, senza strappi",
+   "sano": "Gomme intere, cedono uguale a destra e a sinistra"
+  },
+  {
+   "id": "scuoti_bielletta",
+   "area": "Sospensioni",
+   "nome": "Scuoti la bielletta",
+   "minuti": 5,
+   "come": "Auto alzata con TUTTE E DUE le ruote davanti in aria: la barra è scarica. Prendi la bielletta e muovila veloce, vicino a ogni sferetta.",
+   "buono": "Dura, nessun ticchettio, cuffie chiuse",
+   "sano": "Ferme e silenziose tutte e due"
   }
  ],
  "sospetti": {
@@ -265,6 +292,21 @@
    "area": "Sospensioni",
    "pezzo": "supporto_ammortizzatore_ant",
    "variante": "ceduto"
+  },
+  "sfera_ant": {
+   "area": "Sospensioni",
+   "pezzo": "braccio_ant",
+   "variante": "sfera_lenta"
+  },
+  "silent_braccio_ant": {
+   "area": "Sospensioni",
+   "pezzo": "braccio_ant",
+   "variante": "crepato"
+  },
+  "bielletta_ant": {
+   "area": "Sospensioni",
+   "pezzo": "bielletta_ant",
+   "variante": "consumata"
   }
  },
  "guasti": [
@@ -487,6 +529,52 @@
    },
    "sintomo": "Sulle buche piccole sento un colpo sordo davanti, come un pugno sotto il parabrezza. Sterzando da fermo non fa niente.",
    "spiegazione": "La gomma del supporto si è staccata dal metallo: lo stelo batte dentro la sua sede. L'ammortizzatore è ancora buono, ma si guarda adesso che è fuori. Supporti a coppia, dado dello stelo nuovo."
+  },
+  {
+   "id": "sfera_col_gioco",
+   "colpevole": "sfera_ant",
+   "chiave": [
+    "gioco_sfera"
+   ],
+   "esclude": [
+    "scuoti_bielletta"
+   ],
+   "esiti": {
+    "gioco_sfera": "Una si alza di un paio di millimetri con uno scatto, cuffia strappata",
+    "battistrada": "Una gomma davanti è mangiata sul bordo interno"
+   },
+   "sintomo": "Quando giro in un parcheggio sento un cloc davanti, e in autostrada l'auto non va dritta: devo correggere sempre.",
+   "spiegazione": "La cuffia si è strappata, è entrata acqua e la sfera ha preso gioco. È pericoloso: se il perno esce la ruota si apre di colpo. L'auto non si muove. La sfera non si trova da sola: si cambia tutto il braccio, a coppie, e poi si controlla la geometria."
+  },
+  {
+   "id": "silent_block_crepato",
+   "colpevole": "silent_braccio_ant",
+   "chiave": [
+    "silent_braccio"
+   ],
+   "esclude": [
+    "gioco_sfera"
+   ],
+   "esiti": {
+    "silent_braccio": "Dietro a destra la gomma è strappata per mezzo giro: il braccio si sposta di molto più dell'altro"
+   },
+   "sintomo": "Quando freno sento un colpo sordo davanti, uno solo, e il volante tira un attimo da una parte.",
+   "spiegazione": "Frenando la ruota spinge indietro il braccio: la gomma strappata lo lascia andare a battere. Cambia anche la geometria, per questo tira. Il silent block si può pressare da solo, ma qui si cambia il braccio intero. Le viti si stringono con l'auto a terra, o la gomma nuova dura poco."
+  },
+  {
+   "id": "bielletta_batte",
+   "colpevole": "bielletta_ant",
+   "chiave": [
+    "scuoti_bielletta"
+   ],
+   "esclude": [
+    "gioco_sfera"
+   ],
+   "esiti": {
+    "scuoti_bielletta": "Una ticchetta in alto, la cuffia è rotta"
+   },
+   "sintomo": "Sul pavé e sulle buche piccole sento un tac tac secco davanti. Sulle buche grandi, prese dritte, molto meno.",
+   "spiegazione": "La sferetta della bielletta balla. Sulle buche piccole una ruota sale e l'altra no: la barra lavora e batte. Se le due ruote salgono insieme la barra gira libera e tace: è il segno che la distingue da un ammortizzatore. Si cambiano tutte e due, con dadi nuovi."
   }
  ]
 }
