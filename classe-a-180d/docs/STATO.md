@@ -1,21 +1,24 @@
 # Stato
 
-Aggiornato: 28 dicembre 2026. **Fatti i passi 0, 1a, 1b, 1c, 2a e 2b. Prossimo: passo 2c, semiassi, smontaggio del mozzo, cuscinetto rumoroso** (`PIANO.md`).
+Aggiornato: 28 dicembre 2026. **Fatti i passi 0, 1a, 1b, 1c, 2a, 2b e 2c. Prossimo: passo 3, ruota e freno posteriore, freno di stazionamento** (`PIANO.md`).
 
 ## Che cosa c'e'
 
 - Il gioco parte da solo da questa cartella: menu, officina coi clienti, officina libera, Impara, diagnosi, cassetta degli attrezzi.
 - **Ruota anteriore**: cerchio in lega da 16, gomma 205/60 R16, cinque bulloni, valvola col sensore (`parti/ruota_ant.md`). Si allenta a terra, si alza, si toglie; al ritorno 80 e poi 130 Nm, in diagonale.
 - **Freno anteriore completo**, 23 pezzi, da nuovo e da usato: con la ruota si smonta e si rimonta in 40 passi, a destra e a sinistra (`parti/freno_ant.md`). Il montante e' rifatto dalla foto di quello vero.
-- **Gamba molleggiata**: ammortizzatore, molla, supporto, cuscinetto, tampone, cuffia (`parti/sospensione_ant.md`). Si toglie dall'auto in 24 passi e si apre al banco in 14. Abbassando l'auto la molla si carica davvero.
+- **Gamba molleggiata**: ammortizzatore, molla, supporto, cuscinetto, tampone, cuffia (`parti/sospensione_ant.md`). Si toglie dall'auto in 28 passi e si apre al banco in 14. Abbassando l'auto la molla si carica davvero.
 - **Braccio e barra** (`parti/braccio_ant.md`): braccio con sfera e silent block, bielletta, barra stabilizzatrice, telaietto. Vista nuova da 18 passi, viti del braccio strette a terra. Scendendo e salendo, braccio, barra e bielletta seguono l'auto. La colonnina finta non c'e' piu'.
+- **Semiasse e mozzo** (`parti/mozzo_semiasse_ant.md`): semiasse coi due giunti che si piegano, quello interno che scorre, le cuffie che li seguono; destra e sinistra di lunghezza diversa. Due viste nuove: Semiasse (18 passi) e Mozzo (38 passi). Per togliere la gamba ora si sfila anche la semiasse.
 - **Tubo del freno** che si piega e segue la pinza fino al gancio, **sensore giri**, **parapolvere**, **spia delle pastiglie** (solo a destra), **cuscinetto spaccato** con le sfere (pezzo Mozzo, variante Spaccato).
-- Diciassette guasti: sfera col gioco, silent block crepato, bielletta che batte, ammortizzatore che perde, molla spezzata, cuscinetto del duomo, supporto ceduto, disco, pastiglie, perno della pinza, tubo gonfio, sensore giri, filo della spia, parapolvere piegato, gomma consumata ai bordi, cerchio piegato, valvola che perde. Ventiquattro prove per trovarli.
-- Undici lezioni pratiche (braccio, bielletta, togliere la gamba, aprirla al banco, ruota, pastiglie, dischi, perni, tubo, sensore giri, parapolvere) e una di teoria (il fusibile).
-- Attrezzo nuovo: l'arretratore per pistoncini.
+- Venti guasti: cuscinetto rumoroso, cuffia della semiasse strappata, giunto che scatta, sfera col gioco, silent block crepato, bielletta che batte, ammortizzatore che perde, molla spezzata, cuscinetto del duomo, supporto ceduto, disco, pastiglie, perno della pinza, tubo gonfio, sensore giri, filo della spia, parapolvere piegato, gomma consumata ai bordi, cerchio piegato, valvola che perde. Ventinove prove per trovarli.
+- Tredici lezioni pratiche (semiasse, mozzo, braccio, bielletta, togliere la gamba, aprirla al banco, ruota, pastiglie, dischi, perni, tubo, sensore giri, parapolvere) e una di teoria (il fusibile).
+- Attrezzi nuovi: l'arretratore per pistoncini, la chiave combinata da 21.
 - Un banco elettrico da esercizio. **Non e' lo schema dell'auto.**
 - Identita' dell'auto e fonti: `AUTO.md`, `FONTI.md`.
 
+![Semiasse](img/semiasse_nuova.jpg)
+![Mozzo tolto](img/mozzo_tolto.jpg)
 ![Braccio e barra](img/braccio_nuovo.jpg)
 ![Sfera staccata](img/sfera_staccata.jpg)
 ![Sospensione](img/sosp_nuova.jpg)
@@ -32,7 +35,7 @@ Aggiornato: 28 dicembre 2026. **Fatti i passi 0, 1a, 1b, 1c, 2a e 2b. Prossimo: 
 
 ## Copiato dal gioco vicino
 
-Visore, officina, banco, materiali e shader, cassetta con 145 attrezzi, viti e coppie, calcolo del circuito, multimetro, oscilloscopio, scuola pratica e teoria, carriera, salvataggi, script di prova e foto.
+Visore, officina, banco, materiali e shader, cassetta con 157 attrezzi, viti e coppie, calcolo del circuito, multimetro, oscilloscopio, scuola pratica e teoria, carriera, salvataggi, script di prova e foto.
 
 Cambiato copiando:
 
@@ -49,7 +52,8 @@ Banco dei cavi (18), scanner vero (19 e 22), stazione del clima (21), suoni (22)
 
 ## Stimato o mancante
 
-- Gamba: inclinazione, lunghezza dell'ammortizzatore, molla (cambia con l'assetto) e posto della staffa del tubo stimati o da confermare. **Coppie di dado dello stelo, duomo e morsetto non trovate**: il gioco usa un ordine di grandezza da altre Mercedes e lo dice. Compressore non disegnato, duomo inventato. Manca la semiasse (2c).
+- Gamba: inclinazione, lunghezza dell'ammortizzatore, molla (cambia con l'assetto) e posto della staffa del tubo stimati o da confermare. **Coppie di dado dello stelo, duomo e morsetto non trovate**: il gioco usa un ordine di grandezza da altre Mercedes e lo dice. Compressore non disegnato, duomo inventato.
+- Semiasse: codice destro, 505 mm, denti e filetto da catalogo; **sinistra (543 mm) e suo codice da confermare**. Dove finisce il giunto interno e' stimato: cambio e albero intermedio non ci sono. Forma da foto, dentro dei giunti semplificato. **Coppie della vite della semiasse e delle viti del mozzo non trovate.** Che si sfili per togliere la gamba viene dai conti del modello.
 - Braccio e barra: lunghezze, filetti e pesi da catalogo; altezze, posti e viti stimati. Telaietto da foto, codice da confermare col telaio. Longherone inventato. **Coppie di sfera, bielletta, braccio e barra non trovate.** Che la sfera vada staccata per togliere la gamba viene dai conti del modello.
 - Freno: forme di pinza, supporto, perni e pastiglie stimate; misure delle viti e **tutte le coppie da confermare** (forum). Del disco il minimo non concorda: 25,4 o 25 mm.
 - Tubo: 575 mm da catalogo (altri 595-615); strada e attacchi stimati, provato con sterzo e molleggio. Sensore: ingombro da catalogo, posto stimato. Parapolvere: forma da foto, misure stimate. Spia: che ci sia e' da catalogo, **ruota e pastiglia da confermare**. Sfere del cuscinetto stimate.
@@ -66,6 +70,14 @@ Banco dei cavi (18), scanner vero (19 e 22), stazione del clima (21), suoni (22)
 
 | Che cosa | Con che cosa |
 |---|---|
+| Vite al centro del mozzo: e' una vite? che testa ha (esagono da 21? Torx?) | occhi, pila, bussola in prova, dal foro del cerchio |
+| Semiassi: lunghezza dell'albero nudo tra le due cuffie, a destra e a sinistra | metro, da sotto, auto sui cavalletti |
+| Semiassi: diametro dell'albero nudo e del giunto verso la ruota | calibro |
+| A destra: c'e' un albero intermedio col suo supporto? | telefono, foto da sotto |
+| Giunto interno: piu' alto o piu' basso del centro ruota, auto a terra, e di quanto | metro, da terra |
+| Codice sull'etichetta della semiasse, se c'e' (A 177 330 25 00 a destra?) | pila, telefono |
+| Viti del mozzo: quante, che testa | specchietto, pila, da dietro la ruota |
+| Dado della sfera: quanto spazio c'e' sotto il giunto della semiasse | spessimetro o dita, telefono |
 | Braccio: distanza tra il centro della sfera e il silent block davanti (386?) | metro, auto sui cavalletti |
 | Braccio davanti: quante viti ha la staffa dietro, che teste | occhi, telefono, da sotto |
 | Barra: diametro del tubo (22?), davanti o dietro la scatola dello sterzo | calibro, telefono da sotto |
@@ -103,4 +115,4 @@ A ruota smontata: cavalletti, mai solo il cric.
 
 ## Prove
 
-204 in `tests/` (solidi chiusi, misure, pesi, contatti da nuovo e da usato, a ruota alzata e a terra, spinta della molla, banco, strade di uscita, tubo e ruota con sterzo e molleggio, braccio e barra che seguono l'auto), 157 in `esegui_test`, 36 in `prova_lavoro`, 120 in `prova_gioco`, 8 in `prova_tocco`: tutte passate il 28 dicembre.
+236 in `tests/` (solidi chiusi, misure, pesi, contatti da nuovo e da usato, a ruota alzata e a terra, spinta della molla, banco, strade di uscita, tubo e ruota con sterzo e molleggio, braccio, barra e semiasse che seguono l'auto), 197 in `esegui_test`, 40 in `prova_lavoro`, 137 in `prova_gioco`, 8 in `prova_tocco`: tutte passate il 28 dicembre.

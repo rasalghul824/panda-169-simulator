@@ -1,9 +1,9 @@
 class_name Avantreno
 extends Montaggio
-## Ruota, freno, montante, gamba molleggiata, braccio, barra, telaietto e tratto di scocca davanti, con tutti i loro movimenti. I passi li hanno le viste che ne nascono: FrenoAnteriore, SospensioneAnteriore, BraccioAnteriore.
+## Ruota, freno, montante, mozzo, semiasse, gamba molleggiata, braccio, barra, telaietto e tratto di scocca davanti, con tutti i loro movimenti. I passi li hanno le viste che ne nascono: FrenoAnteriore, SospensioneAnteriore, BraccioAnteriore, SemiasseAnteriore, MozzoAnteriore.
 ## Origine: asse ruota, piano di mezzo della gomma. Posti e strade di uscita in dati/freno_ant.json e dati/sospensione_ant.json, gli stessi delle prove in tests/.
 ## Il montante e la ruota stanno fermi davanti alla camera: si muovono pavimento e scocca. La sfera e' un punto fermo: attorno le girano braccio e telaietto.
-## I conti di braccio, barra e bielletta sono gli stessi di tests/braccio.py: cambiarli insieme.
+## I conti di braccio, barra e bielletta sono gli stessi di tests/braccio.py, quelli della semiasse di tests/semiasse.py: cambiarli insieme.
 ## Il tubo freno resta attaccato alla pinza e si piega con lei. La spia di usura c'e' solo a destra.
 ## La pinza segue la pastiglia esterna, il pistoncino quella interna: coi pezzi consumati si spostano da soli.
 
@@ -18,6 +18,7 @@ static var _gamba_posti := {}
 
 var _tubo: TuboFlessibile
 var _gamba: GambaMolleggiata
+var _semiasse: Semiasse
 var _spia := "spia"     ## Quale strada fa la spia: col disco consumato c'e' l'orlo, prima si scosta.
 
 var centro := Vector3(-0.02, -0.02, -0.03)
@@ -80,6 +81,33 @@ var braccio_tolto := 0.0:
 		_sospendi()
 		for n in ["braccio", "braccio staffa", "braccio perno", "braccio cuffia"]:
 			_nascondi(n, v)
+var vite_semiasse_tolta := 0.0:
+	set(v):
+		vite_semiasse_tolta = v
+		_svita("vite semiasse", 75.0 * v, 40.0, 1.5)
+		_nascondi("vite semiasse", v)
+## Il montante si tira in fuori attorno al duomo e il codolo esce dal mozzo: qui si sposta l'auto. Solo con la sfera staccata.
+var semiasse_sfilata := 0.0:
+	set(v):
+		semiasse_sfilata = v
+		_sospendi()
+var semiasse_tolta := 0.0:
+	set(v):
+		semiasse_tolta = v
+		_sospendi()
+		_nascondi("semiasse", v)
+var viti_mozzo_tolte := 0.0:
+	set(v):
+		viti_mozzo_tolte = v
+		for n: String in pezzi:
+			if n.begins_with("vite mozzo"):
+				_svita(n, 50.0 * v, 25.0, 1.5)
+				_nascondi(n, v)
+var mozzo_tolto := 0.0:
+	set(v):
+		mozzo_tolto = v
+		_via("mozzo", v)
+		_nascondi("mozzo", v)
 ## Il montante scende e l'ammortizzatore esce dal suo morsetto: qui sale la scocca, con la gamba appesa.
 var montante_abbassato := 0.0:
 	set(v):
@@ -245,6 +273,9 @@ func monta(usato: bool, sinistra := false) -> void:
 	_sospensione(usato, sinistra)
 	_braccio(usato)
 	_ruota(usato)
+	_semiasse = Semiasse.new()
+	_semiasse.monta(_stato("semiasse_ant", usato), sinistra)
+	_metti("semiasse", _semiasse, Transform3D())
 	_aggiungi("montante", "montante_ant", usato, Transform3D(fermo, qui(0, 0, 0)))
 	_aggiungi("mozzo", "mozzo_ant", usato, Transform3D(fermo, qui(0, 0, p.mozzo)))
 	_aggiungi("disco", "disco_freno_ant", usato, Transform3D(fermo, qui(0, 0, 0)))
@@ -258,6 +289,8 @@ func monta(usato: bool, sinistra := false) -> void:
 	var a := deg_to_rad(m.quota("angolo_vite_disco"))
 	var r := m.quota("interasse_fori") / 2.0
 	_aggiungi("vite disco", "vite_disco_ant", usato, Transform3D(fermo, qui(r * cos(a), r * sin(a), d.quota("altezza_totale") - p.incasso_vite_disco)))
+	var codolo: float = posti_gamba().semiasse.battuta + Parte.carica("semiasse_ant").quota("lunghezza_codolo")
+	_aggiungi("vite semiasse", "vite_semiasse_ant", usato, Transform3D(fermo, qui(0, 0, codolo + 2.0)))
 	var g := m.quota("angolo_viti")
 	for k: float in [g, 180.0 - g, 180.0 + g, -g]:
 		var q := deg_to_rad(k)
@@ -286,6 +319,7 @@ func _sospensione(usato: bool, sinistra: bool) -> void:
 	_gamba.monta(usato, sinistra)
 	_metti("gamba", _gamba, Transform3D(inclina, qui(g.gamba[0], 0, g.gamba[1])))
 	_metti("scocca", Node3D.new(), Transform3D(Basis(), qui(0, 0, 0)))
+	_metti("attacco tubo", Node3D.new(), Transform3D(), pezzi["scocca"])
 	_aggiungi("duomo", "duomo_ant", usato, Transform3D(), pezzi["scocca"])
 	var a: float = s.quota("interasse_fori_corto")
 	var b: float = s.quota("interasse_fori_lungo")
@@ -350,6 +384,7 @@ var _silent := Vector3.ZERO   ## Centro del silent block davanti.
 var _alto := Vector3.ZERO     ## Le due sferette della bielletta.
 var _basso := Vector3.ZERO
 var _duomo := Vector3.ZERO    ## Attorno a qui si inclina l'auto.
+var _gira_attacco := Transform3D()  ## Quanto si inclina con lei l'attacco del tubo freno, mm.
 
 
 func _braccio(usato: bool) -> void:
@@ -428,9 +463,17 @@ func _posa_braccio() -> void:
 	var t := giu * _duomo
 	var b := giu * _silent
 	var libera := sfera_staccata > 0.0
-	var inclina := 0.0 if libera else _gira_a(_piano(t), _piano(b), _piano(_sfera), _piano(_silent).distance_to(_piano(_sfera)))
+	var presto: float = g.semiasse.presto
+	var abbassato := montante_abbassato
+	var fuori_ := semiasse_sfilata * (1.0 - clampf((abbassato - presto) / (1.0 - presto), 0.0, 1.0))  # legata la semiasse, scendendo il montante torna diritto
+	var inclina := -deg_to_rad(g.montante_fuori) * fuori_ if libera else _gira_a(_piano(t), _piano(b), _piano(_sfera), _piano(_silent).distance_to(_piano(_sfera)))
 	var auto := _attorno(Vector3.BACK, inclina, t) * giu
 	b = auto * _silent
+	_gira_attacco = _attorno(Vector3.BACK, inclina, t) if libera else Transform3D()
+	var qua_ := qui(0, 0, 0) + _stelo() * _scocca()
+	_gruppo("attacco tubo", Transform3D(Basis(), -qua_) * _gira_attacco * Transform3D(Basis(), qua_))
+	var prima := _attorno(Vector3.BACK, -deg_to_rad(g.montante_fuori) * semiasse_sfilata, _duomo)
+	_posa_semiasse(auto, prima, clampf(abbassato / presto, 0.0, 1.0))
 	var braccio: Transform3D
 	var perno := Transform3D()
 	if libera:
@@ -468,6 +511,38 @@ func _posa_braccio() -> void:
 	# I perni non girano con l'asta: ognuno resta dritto nel suo foro.
 	_gruppo("bielletta perno_alto", Transform3D(Basis(), asta * _alto - _alto + _basso))
 	_gruppo("bielletta perno_basso", Transform3D(Basis(), asta * _basso) if bielletta_tolta > 0.0 else barra * Transform3D(Basis(), _basso))
+
+
+func _posa_semiasse(auto: Transform3D, prima: Transform3D, legata: float) -> void:
+	var g: Dictionary = posti_gamba().semiasse
+	var ruota := qui(0, 0, g.battuta - Parte.carica("semiasse_ant").quota("centro_giunto_ruota"))
+	var lato := _g([g.interno[0], g.interno[1], 0])
+	var dentro := ruota + lato - Vector3(0, sqrt(pow(_semiasse.corda, 2) - lato.length_squared()), 0)
+	var via := Transform3D()
+	if semiasse_tolta > 0.0:
+		_semiasse.piega(auto, ruota, dentro, semiasse_sfilata, prima, legata)
+		var mezzo: Vector3 = (_semiasse.pose["barra"] * _semiasse._c1 * 2.0 - _semiasse.pose["barra"].basis.y * _semiasse.corda) / 2.0
+		var s := _tappa(g.esce_sinistra if mano < 0.0 else g.esce, semiasse_tolta)
+		var r := Basis(Vector3.RIGHT, deg_to_rad(s[3])) * Basis(Vector3.BACK, -deg_to_rad(s[4]))
+		via = Transform3D(r, mezzo - r * mezzo + _g(s))
+	_semiasse.piega(auto, ruota, dentro, semiasse_sfilata, prima, legata, via)
+
+
+## Strada con due giri: [x basso, y avanti, z ruota, gradi attorno a x, gradi attorno a y]. Tre mm valgono un grado.
+static func _tappa(tappe: Array, v: float) -> Array:
+	var lunghi := []
+	for i in tappe.size() - 1:
+		var d := 0.0
+		for k in 5:
+			d += pow((tappe[i + 1][k] - tappe[i][k]) * (1.0 if k < 3 else 3.0), 2)
+		lunghi.append(sqrt(d))
+	var resta: float = lunghi.reduce(func(a: float, b: float) -> float: return a + b, 0.0) * v
+	for i in lunghi.size():
+		if resta <= lunghi[i] or i == lunghi.size() - 1:
+			var k := minf(1.0, resta / lunghi[i])
+			return range(5).map(func(j: int) -> float: return lerpf(tappe[i][j], tappe[i + 1][j], k))
+		resta -= lunghi[i]
+	return tappe[-1]
 
 
 ## Trasformazione in mm su un nodo in metri.
@@ -513,7 +588,7 @@ func _impianti(usato: bool, sinistra: bool, interna: float) -> void:
 	_tubo.prepara(tubo, _stato("tubo_freno_ant", usato), tubo.quota("fine_occhiello"))
 	_metti("tubo", _tubo, Transform3D())
 	var verso := _g(t.verso_capo).normalized()
-	_aggiungi("raccordo", "raccordo_tubo_ant", usato, Transform3D(_asse(verso), qui(t.capo[0], t.capo[1], t.capo[2]) - verso * tubo.quota("lunghezza_filetto_femmina") - qui(0, 0, 0)), pezzi["scocca"])
+	_aggiungi("raccordo", "raccordo_tubo_ant", usato, Transform3D(_asse(verso), qui(t.capo[0], t.capo[1], t.capo[2]) - verso * tubo.quota("lunghezza_filetto_femmina") - qui(0, 0, 0)), pezzi["attacco tubo"])
 	_segui()
 	# sensore giri: Y = lungo la sonda verso fuori, X = verso la sua vite
 	var a := deg_to_rad(p.sensore[1])
@@ -551,7 +626,7 @@ func _segui() -> void:
 	var occhiello: Vector3 = pezzi["pinza"].position * 1000.0 + _g(t.attacco) - Vector3(0, sotto, 0)
 	occhiello += _g(posti().tubo_stacco) * minf(1.0, tubo_tolto * 5.0)  # prima si scosta dalla pinza, poi si sfila dalle staffe
 	_tubo.piega(occhiello, _g(t.verso).normalized(), qui(t.gommino[0], t.gommino[1], t.gommino[2]), _g(t.verso_gommino).normalized(),
-			qui(t.capo[0], t.capo[1], t.capo[2]) + _stelo() * _scocca(), _g(t.verso_capo).normalized(), Vector3.UP, tubo_sganciato)
+			_gira_attacco * (qui(t.capo[0], t.capo[1], t.capo[2]) + _stelo() * _scocca()), _gira_attacco.basis * _g(t.verso_capo).normalized(), Vector3.UP, tubo_sganciato)
 
 
 func _via(nome: String, v: float, in_piu := Vector3.ZERO, strada := "") -> void:

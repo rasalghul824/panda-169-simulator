@@ -3682,14 +3682,14 @@
  "staffa_tubo_ant_arrugginita": {
   "file": "staffa_tubo_ant_arrugginita",
   "min_mm": [
-   -179.1012,
-   -181.5575,
-   -88.1144
+   -186.1213,
+   -181.1782,
+   -92.6082
   ],
   "lati_mm": [
    55.6,
    82.01,
-   62.55
+   75.06
   ],
   "passo_mm": 1.39,
   "raggio_mm": 1.39
@@ -3697,14 +3697,14 @@
  "staffa_tubo_ant_nuova": {
   "file": "staffa_tubo_ant_arrugginita",
   "min_mm": [
-   -179.1012,
-   -181.5575,
-   -88.1144
+   -186.1213,
+   -181.1782,
+   -92.6082
   ],
   "lati_mm": [
    55.6,
    82.01,
-   62.55
+   75.06
   ],
   "passo_mm": 1.39,
   "raggio_mm": 1.39
@@ -4083,5 +4083,155 @@
   ],
   "passo_mm": 1.82,
   "raggio_mm": 1.82
+ },
+ "semiasse_ant_nuova": {
+  "file": "semiasse_ant_nuova",
+  "min_mm": [
+   -55.08,
+   -460.52,
+   -55.08
+  ],
+  "lati_mm": [
+   113.6,
+   513.6,
+   115.2
+  ],
+  "passo_mm": 1.6,
+  "raggio_mm": 1.5
+ },
+ "semiasse_ant_nuova_sx": {
+  "file": "semiasse_ant_nuova_sx",
+  "min_mm": [
+   -55.08,
+   -498.52,
+   -55.08
+  ],
+  "lati_mm": [
+   113.6,
+   550.4,
+   121.6
+  ],
+  "passo_mm": 1.6,
+  "raggio_mm": 1.5
+ },
+ "semiasse_ant_scatta": {
+  "file": "semiasse_ant_scatta",
+  "min_mm": [
+   -55.08,
+   -460.52,
+   -55.08
+  ],
+  "lati_mm": [
+   113.6,
+   513.6,
+   115.2
+  ],
+  "passo_mm": 1.6,
+  "raggio_mm": 1.5
+ },
+ "semiasse_ant_scatta_sx": {
+  "file": "semiasse_ant_scatta_sx",
+  "min_mm": [
+   -55.08,
+   -498.52,
+   -55.08
+  ],
+  "lati_mm": [
+   113.6,
+   550.4,
+   121.6
+  ],
+  "passo_mm": 1.6,
+  "raggio_mm": 1.5
+ },
+ "semiasse_ant_strappata": {
+  "file": "semiasse_ant_strappata",
+  "min_mm": [
+   -55.08,
+   -460.52,
+   -55.08
+  ],
+  "lati_mm": [
+   113.6,
+   513.6,
+   115.2
+  ],
+  "passo_mm": 1.6,
+  "raggio_mm": 1.5
+ },
+ "semiasse_ant_strappata_sx": {
+  "file": "semiasse_ant_strappata_sx",
+  "min_mm": [
+   -55.08,
+   -498.52,
+   -55.08
+  ],
+  "lati_mm": [
+   113.6,
+   550.4,
+   121.6
+  ],
+  "passo_mm": 1.6,
+  "raggio_mm": 1.5
+ },
+ "vite_semiasse_ant_nuova": {
+  "file": "vite_semiasse_ant_nuova",
+  "min_mm": [
+   -19.2,
+   -47.2,
+   -19.2
+  ],
+  "lati_mm": [
+   39.0,
+   61.0,
+   40.0
+  ],
+  "passo_mm": 1.0,
+  "raggio_mm": 1.0
+ },
+ "vite_semiasse_ant_usata": {
+  "file": "vite_semiasse_ant_nuova",
+  "min_mm": [
+   -19.2,
+   -47.2,
+   -19.2
+  ],
+  "lati_mm": [
+   39.0,
+   61.0,
+   40.0
+  ],
+  "passo_mm": 1.0,
+  "raggio_mm": 1.0
+ },
+ "mozzo_ant_rumoroso": {
+  "file": "mozzo_ant_rumoroso",
+  "min_mm": [
+   -76.42,
+   -60.42,
+   -76.42
+  ],
+  "lati_mm": [
+   152.9,
+   79.2,
+   158.4
+  ],
+  "passo_mm": 1.1,
+  "raggio_mm": 1.2
+ },
+ "attrezzo_chiave_21": {
+  "file": "attrezzo_chiave_21",
+  "min_mm": [
+   -21.352,
+   -2.772,
+   -26.692
+  ],
+  "lati_mm": [
+   313.74,
+   16.38,
+   55.44
+  ],
+  "passo_mm": 1.26,
+  "raggio_mm": 1.26
  }
 }

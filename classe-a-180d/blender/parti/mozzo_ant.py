@@ -69,7 +69,7 @@ def crea(variante="nuovo"):
     q = M.quote(ID)
     s, h, rf, rc = q["spessore_flangia"], q["altezza_centraggio"], q["diametro_flangia"] / 2, q["diametro_centraggio"] / 2 - 0.05
     fondo, faccia = h - q["larghezza"], M.quote("montante_ant")["faccia_mozzo"] - F.POSTI["mozzo"]  # dove appoggia sul montante
-    vecchio = variante == "arrugginito"
+    vecchio = variante in ("arrugginito", "rumoroso")
     nor = normale_tornitura("n_mozzo", 0.07, 7)
     corpo = materiale("tornito", (0.35, 0.22, 0.15) if vecchio else (0.62, 0.62, 0.63), 0.3 if vecchio else 1.0, 0.8 if vecchio else 0.33, nor)
     lucido = materiale("lavorato", (0.32, 0.22, 0.17) if vecchio else (0.5, 0.5, 0.51), 0.8, 0.45)
@@ -112,6 +112,12 @@ def crea(variante="nuovo"):
     abs_ = tornito("abs", [(31.1, fondo + 0.6), (re - 4, fondo + 0.6), (re - 3, fondo + 1.6), (re - 3, fondo + 4.4), (31.1, fondo + 4.4)], 96)
     vesti(abs_, materiale("gomma", (0.02, 0.02, 0.02), 0.0, 0.5))
     pezzi = [gira, fermo, abs_]
+    if variante == "rumoroso":  # grasso e ruggine spinti fuori dalla tenuta
+        orlo = [giro(45.6 + 0.8 * math.sin(math.radians(3 * g + 20)) + 0.6 * math.sin(math.radians(7 * g)) + 0.3 * math.sin(math.radians(17 * g)), g) for g in range(0, 360, 3)]
+        cola = estruso("cola", orlo, -s - 8.6, -s - 3.4, 0.9)
+        sottrai(cola, cilindro((0, 0, -s - 12), (0, 0, -s), 43.6, 96, 0.1))
+        vesti(cola, materiale("colatura", (0.20, 0.08, 0.03), 0.0, 0.3))
+        pezzi.append(cola)
     if spaccato:
         pezzi += dentro(q, piste)
         rosso = materiale("taglio", (0.55, 0.03, 0.02), 0.0, 0.5)

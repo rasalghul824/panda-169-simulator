@@ -47,7 +47,8 @@ Per sfilare la gamba il montante scende di 130 mm lungo lo stelo. Col braccio at
 - Il telaietto nel modello e' pieno; quello vero e' di due lamiere. Mancano staffe del motore e scatola dello sterzo.
 - La staffa del silent block dietro ha, nelle foto, anche una linguetta con un'asola: non fatta.
 - L'altro lato dell'auto e' vuoto. Barra e telaietto non si smontano.
-- Semiasse e smontaggio del mozzo: passo 2c. Tirante dello sterzo: passo 5.
+- Semiasse e mozzo: `mozzo_semiasse_ant.md`. Tirante dello sterzo: passo 5.
+- Da quando c'e' la semiasse, al dado della sfera arriva solo la chiave combinata da 21, non la bussola.
 - La cuffia della sfera gira a meta' strada tra braccio e perno: non si deforma. `soffietto.gd` non e' servito.
 
 ## Guasti

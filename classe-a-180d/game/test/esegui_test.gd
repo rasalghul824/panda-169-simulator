@@ -14,6 +14,7 @@ func _prove() -> void:
 	_tubo_freno()
 	_gamba()
 	_braccio()
+	_semiasse()
 	_catalogo(v)
 	await _viste(v)
 
@@ -252,4 +253,44 @@ func _braccio() -> void:
 		var t: Basis = s.pezzi["telaio"].transform.basis
 		var gradi := [rad_to_deg(atan2(t.x.y, t.x.x)), rad_to_deg(s.pezzi["braccio"].transform.basis.get_euler().z), rad_to_deg((t.inverse() * s.pezzi["barra"].transform.basis).get_euler().y)]
 		verifica(absf(gradi[0] + 1.93) < 0.03 and absf(gradi[1] - 9.93) < 0.03 and absf(gradi[2] - 14.43) < 0.03, "a terra: auto %.2f, braccio %.2f, barra %.2f gradi, come nelle prove" % gradi)
+		s.free()
+
+
+## La semiasse segue l'auto senza allungarsi, esce dal mozzo e resta legata mentre il montante scende. Gli stessi numeri in tests/test_semiasse_ant.py.
+func _semiasse() -> void:
+	for sinistra: bool in [false, true]:
+		var s := SospensioneAnteriore.new()
+		root.add_child(s)
+		s.monta(false, sinistra)
+		var a: Semiasse = s._semiasse
+		var piu := 0.0
+		var peggio := 0.0
+		for k in 11:
+			s.alzata = k / 10.0
+			piu = maxf(piu, absf(a.scorre))
+			var fondo := a._c1 - Vector3(0, a.corda, 0)
+			peggio = maxf(peggio, absf((a.pose.barra * fondo).distance_to(a.pose.interno * fondo) - absf(a.scorre)))
+			verifica(a.pose.giunto.is_equal_approx(Transform3D(Basis(), Avantreno.qui(0, 0, -15))), "alzata %.1f: il codolo resta nel mozzo" % s.alzata)
+		verifica(piu < 6.0 and peggio < 0.01, "%s: il giunto interno scorre di %.1f mm al massimo" % ["sinistra" if sinistra else "destra", piu])
+		if not sinistra:
+			s.alzata = 0.0
+			verifica(absf(a.scorre + 3.56) < 0.03 and absf(a.piega_ruota - 0.39) < 0.03 and absf(a.piega_cambio - 1.55) < 0.03, "a terra: scorre %.2f, pieghe %.2f e %.2f, come nelle prove" % [a.scorre, a.piega_ruota, a.piega_cambio])
+			s.alzata = 1.0
+		s.tubo_sganciato = 1.0
+		s.bielletta_scostata = 1.0
+		s.sfera_staccata = 1.0
+		var teso := 0.0
+		for k in 11:
+			s.semiasse_sfilata = k / 10.0
+			teso = maxf(teso, s._tubo.tensione)
+		var punta: Vector3 = a.pose.giunto * Vector3(0, 48, 0)
+		verifica(punta.y < Avantreno.qui(0, 0, -15).y - 25.0, "sfilata: la punta sta %.0f mm dietro il mozzo" % (Avantreno.qui(0, 0, -15).y - punta.y))
+		for k in 11:
+			s.montante_abbassato = k / 10.0
+			teso = maxf(teso, s._tubo.tensione)
+			piu = maxf(piu, a.piega_cambio)
+		verifica(teso < 0.96 and piu < 23.0, "montante giu' con la semiasse legata: giunto interno a %.1f gradi, tubo teso %.2f" % [piu, teso])
+		if not sinistra:
+			var o: Vector3 = a.pose.giunto * a._c1
+			verifica(absf(a.piega_ruota - 30.2) < 0.05 and absf(a.piega_cambio - 20.75) < 0.05 and o.distance_to(Avantreno.qui(-228.41, -108.24, -122.85)) < 0.1, "legata: %.2f e %.2f gradi, centro %s, come nelle prove" % [a.piega_ruota, a.piega_cambio, o])
 		s.free()

@@ -4,7 +4,7 @@
  "gruppo": "freni_anteriori",
  "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
  "quantita_per_auto": 2,
- "nota": "Mozzo e cuscinetto sono un pezzo solo, avvitato al montante: si cambia intero. La variante Spaccato mostra che cosa c'e' dentro. Si smonta col passo 2.",
+ "nota": "Mozzo e cuscinetto sono un pezzo solo, avvitato al montante con quattro viti: si cambia intero. Si toglie nella vista 'Mozzo'. La variante Spaccato mostra che cosa c'e' dentro.",
  "codici": {
   "oem": [
    "A 247 334 00 00"
@@ -99,10 +99,11 @@
    "stato": "stimato"
   },
   "denti_scanalato": {
-   "valore": 33,
+   "valore": 30,
    "unita": "n",
-   "stato": "stimato",
-   "nota": "Da contare."
+   "stato": "catalogo",
+   "fonte": "autodoc_mozzi",
+   "nota": "GSP 9330093. Lo dicono anche tutte le semiassi in elenco per la 177.010. Prima erano 33 stimati: sbagliato."
   },
   "diametro_centraggio": {
    "valore": 67.0,
@@ -185,6 +186,10 @@
   "spaccato": {
    "etichetta": "Spaccato",
    "modello": "res://modelli/mozzo_ant_spaccato.glb"
+  },
+  "rumoroso": {
+   "etichetta": "Cuscinetto rumoroso",
+   "modello": "res://modelli/mozzo_ant_rumoroso.glb"
   }
  },
  "ispezione": {
@@ -201,6 +206,10 @@
   "spaccato": {
    "esito": 0,
    "testo": "Rosso = tagliato apposta per vedere. Due file di sfere tra l'anello che gira e quello fermo, gabbie, tenuta e, dietro, l'anello magnetico del sensore giri: dalla parte dell'anello va tenuto lontano da calamite e limatura."
+  },
+  "rumoroso": {
+   "esito": 2,
+   "testo": "Gira ruvido e balla: dietro la tenuta cola grasso rosso di ruggine. Il cuscinetto non si registra e non si ingrassa: si cambia tutto il mozzo."
   }
  },
  "mostra": [

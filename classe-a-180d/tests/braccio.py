@@ -56,13 +56,16 @@ def porta(t, p):
 
 
 class Posa:
-    """Dove sta ogni gruppo. corsa = stelo rientrato, giu = montante abbassato, staccata = perno della sfera sfilato (0-1), mm."""
+    """Dove sta ogni gruppo. corsa = stelo rientrato, giu = montante abbassato, staccata = perno della sfera sfilato (0-1), fuori = montante tirato in fuori (0-1), mm."""
 
-    def __init__(self, corsa=0.0, giu=0.0, staccata=0.0, scostata=0.0, sfilata=0.0):
+    def __init__(self, corsa=0.0, giu=0.0, staccata=0.0, scostata=0.0, sfilata=0.0, fuori=0.0):
         via = sposta(G.SU_ * (giu - corsa))
+        presto = P["semiasse"]["presto"]  # legata la semiasse, scendendo il montante torna diritto
+        fuori *= 1 - np.clip((giu / P["abbassa"] - presto) / (1 - presto), 0, 1)
         t, b = porta(via, DUOMO), porta(via, SILENT)
-        self.inclina = 0.0 if staccata else gira_a(t[[0, 2]], b[[0, 2]], SFERA[[0, 2]], RAGGIO)
+        self.inclina = -np.radians(P["montante_fuori"]) * fuori if staccata else gira_a(t[[0, 2]], b[[0, 2]], SFERA[[0, 2]], RAGGIO)
         self.auto = attorno("y", self.inclina, t) @ via
+        self.attacco = self.auto if staccata else via  # il tubo rigido del freno
         b = porta(self.auto, SILENT)
         if staccata:
             gradi = P["sfera_staccata"] * staccata + P["braccio_giu"] * giu / P["abbassa"]
@@ -145,10 +148,10 @@ def sedi(usato=False):
 _pronte = {}
 
 
-def montata(usato=False, corsa=0.0, giu=0.0, staccata=0.0, scostata=0.0, sfilata=0.0):
+def montata(usato=False, corsa=0.0, giu=0.0, staccata=0.0, scostata=0.0, sfilata=0.0, fuori=0.0):
     if usato not in _pronte:
         _pronte[usato] = sedi(usato)
-    p = Posa(corsa, giu, staccata, scostata, sfilata)
+    p = Posa(corsa, giu, staccata, scostata, sfilata, fuori)
     return {n: m.copy() if g == "fermo" else m.copy().apply_transform(getattr(p, g)) for n, (g, m) in _pronte[usato].items()}
 
 

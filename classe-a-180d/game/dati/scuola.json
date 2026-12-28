@@ -3,7 +3,8 @@
  "gruppi": [
   "Ruote",
   "Freni",
-  "Sospensioni"
+  "Sospensioni",
+  "Trasmissione"
  ],
  "corsi": [
   {
@@ -334,17 +335,19 @@
    "titolo": "Togliere la gamba dell'ammortizzatore",
    "gruppo": "Sospensioni",
    "livello": 2,
-   "tempo": "2 ore per lato",
+   "tempo": "2 ore e mezza per lato",
    "vista": "sospensione_anteriore",
    "passi": [
     "alzata",
     "bulloni_ruota_tolti",
     "ruota_tolta",
+    "vite_semiasse_tolta",
     "tubo_sganciato",
     "dado_bielletta_alto_tolto",
     "bielletta_scostata",
     "dado_sfera_tolto",
     "sfera_staccata",
+    "semiasse_sfilata",
     "vite_morsetto_tolta",
     "montante_abbassato",
     "viti_duomo_tolte",
@@ -360,10 +363,11 @@
     "Estrattore per testine",
     "Cric, cavalletti, un secondo cric sotto il montante",
     "Un aiutante che regge la gamba",
-    "Nuovi: vite del morsetto, dadi di sfera e bielletta"
+    "Nuovi: vite del morsetto, vite della semiasse, dadi di sfera e bielletta"
    ],
    "sicurezza": [
     "Cavalletti sotto la scocca e ruote dietro ferme: il cric alza, non regge.",
+    "Con la vite della semiasse tolta l'auto non si appoggia sulle ruote: il cuscinetto si apre e si rovina.",
     "Non toccare il dado al centro del duomo con la gamba sull'auto: trattiene la molla.",
     "Le coppie della sospensione qui non sono quelle della casa: cercale sul manuale ufficiale prima di toccare un'auto vera."
    ],
@@ -381,7 +385,7 @@
     "duomo_ant",
     "staffa_tubo_ant"
    ],
-   "nota": "Nel modello mancano la semiasse e il cavo del sensore: sull'auto vera la semiasse va sostenuta e il cavo staccato. Che la sfera vada staccata viene dai conti del modello, non dal manuale."
+   "nota": "Nel modello manca il cavo del sensore: sull'auto vera va staccato. Che si debbano staccare la sfera e sfilare la semiasse viene dai conti del modello, non dal manuale."
   },
   {
    "id": "aprire_gamba_ant",
@@ -521,6 +525,117 @@
     "braccio_ant"
    ],
    "nota": "I cataloghi che ho letto danno il braccio intero, con sfera e gomme. Il silent block si trova anche da solo, ma serve la pressa."
+  },
+  {
+   "id": "semiasse_ant",
+   "titolo": "Cambiare la semiasse",
+   "gruppo": "Trasmissione",
+   "livello": 3,
+   "tempo": "2 ore per lato",
+   "vista": "semiasse_anteriore",
+   "passi": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "vite_semiasse_tolta",
+    "tubo_sganciato",
+    "dado_sfera_tolto",
+    "sfera_staccata",
+    "semiasse_sfilata",
+    "semiasse_tolta"
+   ],
+   "quando": [
+    "Scatti a volante girato",
+    "Cuffia strappata con sabbia dentro",
+    "Giunto interno col gioco"
+   ],
+   "serve": [
+    "Semiasse del lato giusto: destra e sinistra sono diverse",
+    "Vite della semiasse e dado della sfera NUOVI",
+    "Estrattore per testine, leva, mazzuolo di plastica, dinamometrica grande",
+    "Un aiutante per il freno, una vaschetta per l'olio del cambio"
+   ],
+   "sicurezza": [
+    "Cavalletti sotto la scocca e ruote dietro ferme: il cric alza, non regge.",
+    "Con la vite della semiasse tolta l'auto non si appoggia sulle ruote: il cuscinetto si apre e si rovina.",
+    "Le coppie qui NON sono quelle della casa: vite della semiasse, viti del mozzo e sfera tengono la ruota. Senza quelle vere non si fa."
+   ],
+   "extra": [
+    [
+     "semiasse_tolta=1",
+     "guarda_semiasse"
+    ],
+    [
+     "fine",
+     "dopo_la_semiasse"
+    ]
+   ],
+   "pezzi": [
+    "semiasse_ant",
+    "vite_semiasse_ant"
+   ],
+   "nota": "Cambio e albero intermedio non ci sono ancora: nel modello la semiasse finisce nel vuoto. Se a sinistra esce olio, il livello del cambio si controlla dopo, come dice la casa."
+  },
+  {
+   "id": "mozzo_ant",
+   "titolo": "Cambiare il cuscinetto della ruota",
+   "gruppo": "Trasmissione",
+   "livello": 3,
+   "tempo": "2 ore e mezza per lato",
+   "vista": "mozzo_anteriore",
+   "passi": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "vite_semiasse_tolta",
+    "spia_tolta",
+    "viti_pinza_tolte",
+    "pinza_tolta",
+    "pistoncino_dentro",
+    "pastiglie_tolte",
+    "viti_supporto_tolte",
+    "supporto_tolto",
+    "vite_disco_tolta",
+    "disco_tolto",
+    "tubo_sganciato",
+    "dado_sfera_tolto",
+    "sfera_staccata",
+    "semiasse_sfilata",
+    "viti_mozzo_tolte",
+    "mozzo_tolto"
+   ],
+   "quando": [
+    "Ronzio che cresce con la velocità e cambia in curva",
+    "Ruota che gira ruvida",
+    "Gioco che sparisce col freno premuto"
+   ],
+   "serve": [
+    "Mozzo nuovo con le sue quattro viti",
+    "Vite della semiasse, dado della sfera e viti della pinza NUOVI",
+    "Estrattore per testine, leva lunga, mazzuolo, dinamometrica grande",
+    "Un aiutante per il freno"
+   ],
+   "sicurezza": [
+    "Cavalletti sotto la scocca e ruote dietro ferme: il cric alza, non regge.",
+    "Con la vite della semiasse tolta l'auto non si appoggia sulle ruote: il cuscinetto si apre e si rovina.",
+    "Le coppie qui NON sono quelle della casa: vite della semiasse, viti del mozzo e sfera tengono la ruota. Senza quelle vere non si fa.",
+    "L'anello del sensore giri è una calamita sottile: via limatura e utensili magnetici."
+   ],
+   "extra": [
+    [
+     "mozzo_tolto=1",
+     "guarda_mozzo"
+    ],
+    [
+     "fine",
+     "dopo_il_mozzo"
+    ]
+   ],
+   "pezzi": [
+    "mozzo_ant",
+    "vite_mozzo_ant"
+   ],
+   "nota": "Il cuscinetto non si pressa: su quest'auto arriva già dentro il mozzo."
   }
  ],
  "extra": {
@@ -684,6 +799,43 @@
     "Ricontrolla le viti dopo pochi chilometri"
    ],
    "perche": "Un braccio nuovo sposta la ruota di poco, e basta per mangiare le gomme."
+  },
+  "guarda_semiasse": {
+   "titolo": "Confronta vecchia e nuova",
+   "fai": [
+    "Stessa lunghezza, da distese: 505 millimetri la destra",
+    "Conta i denti: 30 alla ruota, 27 al cambio",
+    "Piega i giunti: devono essere duri e lisci",
+    "L'anello di fermo in fondo è quello nuovo"
+   ],
+   "perche": "Per la stessa auto i cataloghi ne danno di diverse, col cambio manuale e automatico: si ordina col telaio."
+  },
+  "dopo_la_semiasse": {
+   "titolo": "Prima di riconsegnare",
+   "fai": [
+    "Volante tutto a destra e tutto a sinistra: le cuffie non toccano",
+    "Giri stretti piano: silenzio",
+    "Guarda sotto dopo dieci minuti: niente olio"
+   ],
+   "perche": "Una semiasse non infilata fino in fondo esce alla prima buca."
+  },
+  "guarda_mozzo": {
+   "titolo": "Guarda la sede",
+   "fai": [
+    "Pulisci la sede nel montante, senza scavare l'alluminio",
+    "Guarda la punta del sensore giri: intera e pulita",
+    "Gira il mozzo nuovo a mano: liscio e senza gioco"
+   ],
+   "perche": "Un granello sotto la flangia mette la ruota storta e rovina il cuscinetto nuovo."
+  },
+  "dopo_il_mozzo": {
+   "titolo": "Prima di riconsegnare",
+   "fai": [
+    "Gira la ruota: silenzio",
+    "Prova in strada, dritto e in curva",
+    "La spia dell'antibloccaggio deve restare spenta"
+   ],
+   "perche": "Se si accende, l'anello magnetico è sporco, rovinato o girato dalla parte sbagliata."
   }
  },
  "passi": {
@@ -1209,6 +1361,41 @@
     ],
     "perche": "Il dado autobloccante usato una volta non tiene più.",
     "attento": "La coppia qui è un ordine di grandezza: cerca quella della casa."
+   },
+   "semiasse_sfilata=1": {
+    "fai": [
+     "Tira in fuori il montante",
+     "Spingi il codolo: colpi leggeri di mazzuolo di plastica",
+     "Lega la semiasse con un filo"
+    ],
+    "perche": "Se penzola, il giunto interno si apre e la cuffia si pizzica.",
+    "attento": "Mai il martello sul codolo: rovini il filetto."
+   },
+   "semiasse_sfilata=0": {
+    "fai": [
+     "Pulisci i denti, dentro e fuori",
+     "Tira in fuori il montante e punta il codolo",
+     "Gira piano finché i denti entrano"
+    ],
+    "perche": "Forzando si rovinano i denti, e tornano a fare rumore."
+   },
+   "vite_semiasse_tolta=1": {
+    "fai": [
+     "Togli il tappo al centro, se c'è",
+     "Un aiutante preme il freno",
+     "Leva lunga, tiro costante"
+    ],
+    "perche": "Finché c'è il freno il mozzo sta fermo: dopo non c'è più niente che lo tenga.",
+    "attento": "Auto ben ferma sui cavalletti: qui si tira forte. Da ora le ruote non toccano terra."
+   },
+   "vite_semiasse_tolta=0": {
+    "fai": [
+     "Vite nuova, filetto pulito, imboccata a mano",
+     "Un aiutante preme il freno",
+     "Dinamometrica, senza strappi"
+    ],
+    "perche": "Questa vite schiaccia insieme i due anelli del cuscinetto: lenta lo rovina in pochi chilometri.",
+    "attento": "Coppia della casa non trovata. Quasi sempre è coppia più angolo: cercala prima di farlo davvero."
    }
   },
   "gamba_ant": {
@@ -1477,6 +1664,479 @@
     ],
     "perche": "Solo a terra il braccio sta all'altezza di quando l'auto cammina.",
     "attento": "Serve il ponte a quattro colonne o la fossa: mai sotto un'auto sul cric."
+   }
+  },
+  "semiasse_anteriore": {
+   "alzata=1": {
+    "fai": [
+     "Freno di stazionamento e cunei alle ruote che restano a terra",
+     "Leva lunga: mezzo giro per bullone",
+     "Alza, metti il cavalletto, prova a scuotere l'auto"
+    ],
+    "perche": "A terra la gomma tiene ferma la ruota. In aria girerebbe con la chiave.",
+    "attento": "Il cric alza, il cavalletto regge."
+   },
+   "bulloni_ruota_tolti=1": {
+    "fai": [
+     "Togli i bulloni, per ultimo uno di quelli in alto",
+     "Tieni la ruota con una mano",
+     "Mettili su un panno pulito"
+    ],
+    "perche": "Con l'ultimo in alto la ruota resta appesa e non cade sui piedi."
+   },
+   "ruota_tolta=1": {
+    "fai": [
+     "Tira dritto, a due mani",
+     "Non toccare il disco con la ruota",
+     "Appoggiala sdraiata, faccia bella in alto"
+    ],
+    "perche": "Il cerchio in lega si riga e il disco non vuole colpi."
+   },
+   "ruota_tolta=0": {
+    "fai": [
+     "Spazzola la faccia del disco e quella del cerchio",
+     "Valvola in linea coi segni che avevi fatto",
+     "Un perno di centraggio in un foro alto aiuta a infilarla"
+    ],
+    "perche": "Un granello tra cerchio e disco fa allentare i bulloni."
+   },
+   "bulloni_ruota_tolti=0": {
+    "fai": [
+     "Tutti e cinque con le dita, filetti asciutti",
+     "Accostali in diagonale con la chiave",
+     "Non dare ancora la coppia"
+    ],
+    "perche": "La sfera centra la ruota: se ne stringi uno solo resta storta.",
+    "attento": "Niente olio, niente grasso, niente avvitatore per stringere."
+   },
+   "alzata=0": {
+    "fai": [
+     "Abbassa finché la gomma tocca e non gira",
+     "Dinamometrica a 80, in diagonale",
+     "Poi a 130, stesso ordine"
+    ],
+    "perche": "In due giri e in diagonale il cerchio appoggia piano su tutta la faccia.",
+    "attento": "Se la coppia non è sicura, l'auto non si muove."
+   },
+   "tubo_sganciato=1": {
+    "fai": [
+     "Pulisci attorno al gommino",
+     "Spingilo di lato fuori dalla staffa, con le dita",
+     "Lascialo libero, senza piegarlo stretto"
+    ],
+    "perche": "Il montante sta per scendere: il tubo agganciato si strapperebbe."
+   },
+   "tubo_sganciato=0": {
+    "fai": [
+     "Gommino a fondo nella staffa",
+     "Guarda che il tubo non sia girato su se stesso",
+     "Sterza tutto da una parte e dall'altra"
+    ],
+    "perche": "Un tubo storto tocca la ruota solo a sterzo girato: da dritto sembra a posto."
+   },
+   "dado_sfera_tolto=1": {
+    "fai": [
+     "Spazzola il filetto e segna la posizione",
+     "Allenta il dado ma lascialo su qualche giro",
+     "Se il perno gira, spingi il braccio in su con la leva"
+    ],
+    "perche": "Il dado lasciato su ferma il braccio quando il cono si sblocca di colpo."
+   },
+   "dado_sfera_tolto=0": {
+    "fai": [
+     "Dado nuovo, avvitato a mano",
+     "Braccio spinto in su: il cono fa presa e il perno non gira",
+     "Dinamometrica"
+    ],
+    "perche": "È la sfera che tiene la ruota attaccata all'auto.",
+    "attento": "Coppia della casa non trovata: su un'auto vera non si fa senza."
+   },
+   "sfera_staccata=1": {
+    "fai": [
+     "Estrattore tra braccio e montante, tiralo piano",
+     "Aspetta lo scatto, poi togli il dado",
+     "Leva sul braccio: il perno scende dal montante"
+    ],
+    "perche": "Il cono è incastrato a forza: si sblocca tirando dritto, non battendo.",
+    "attento": "Mai colpi sull'alluminio o sulla cuffia. Tieni le mani fuori da sotto il montante."
+   },
+   "sfera_staccata=0": {
+    "fai": [
+     "Pulisci cono e bussola con uno straccio asciutto",
+     "Guida il perno nella bussola",
+     "Lascia salire il braccio piano"
+    ],
+    "perche": "Un cono unto o sporco non fa presa e il perno balla."
+   },
+   "vite_semiasse_tolta=1": {
+    "fai": [
+     "Togli il tappo al centro, se c'è",
+     "Un aiutante preme il freno",
+     "Leva lunga, tiro costante"
+    ],
+    "perche": "Finché c'è il freno il mozzo sta fermo: dopo non c'è più niente che lo tenga.",
+    "attento": "Auto ben ferma sui cavalletti: qui si tira forte. Da ora le ruote non toccano terra."
+   },
+   "vite_semiasse_tolta=0": {
+    "fai": [
+     "Vite nuova, filetto pulito, imboccata a mano",
+     "Un aiutante preme il freno",
+     "Dinamometrica, senza strappi"
+    ],
+    "perche": "Questa vite schiaccia insieme i due anelli del cuscinetto: lenta lo rovina in pochi chilometri.",
+    "attento": "Coppia della casa non trovata. Quasi sempre è coppia più angolo: cercala prima di farlo davvero."
+   },
+   "semiasse_sfilata=1": {
+    "fai": [
+     "Tira in fuori il montante",
+     "Spingi il codolo: colpi leggeri di mazzuolo di plastica",
+     "Lega la semiasse con un filo"
+    ],
+    "perche": "Se penzola, il giunto interno si apre e la cuffia si pizzica.",
+    "attento": "Mai il martello sul codolo: rovini il filetto."
+   },
+   "semiasse_sfilata=0": {
+    "fai": [
+     "Pulisci i denti, dentro e fuori",
+     "Tira in fuori il montante e punta il codolo",
+     "Gira piano finché i denti entrano"
+    ],
+    "perche": "Forzando si rovinano i denti, e tornano a fare rumore."
+   },
+   "semiasse_tolta=1": {
+    "fai": [
+     "Vaschetta sotto",
+     "Leva tra il giunto interno e il suo appoggio, un colpo secco",
+     "Tienila orizzontale mentre esce, dai due giunti"
+    ],
+    "perche": "Un anello elastico la trattiene: serve uno strappo dritto, non una tirata lunga.",
+    "attento": "Mai tirare per l'albero: il giunto interno si sfila."
+   },
+   "semiasse_tolta=0": {
+    "fai": [
+     "Anello di fermo nuovo e guarnizione pulita",
+     "Infilala dritta, poi un colpo deciso",
+     "Prova a tirarla dal giunto: non deve uscire"
+    ],
+    "perche": "Se non scatta, esce da sola quando la ruota scende in una buca."
+   }
+  },
+  "mozzo_anteriore": {
+   "alzata=1": {
+    "fai": [
+     "Freno di stazionamento e cunei alle ruote che restano a terra",
+     "Leva lunga: mezzo giro per bullone",
+     "Alza, metti il cavalletto, prova a scuotere l'auto"
+    ],
+    "perche": "A terra la gomma tiene ferma la ruota. In aria girerebbe con la chiave.",
+    "attento": "Il cric alza, il cavalletto regge."
+   },
+   "bulloni_ruota_tolti=1": {
+    "fai": [
+     "Togli i bulloni, per ultimo uno di quelli in alto",
+     "Tieni la ruota con una mano",
+     "Mettili su un panno pulito"
+    ],
+    "perche": "Con l'ultimo in alto la ruota resta appesa e non cade sui piedi."
+   },
+   "ruota_tolta=1": {
+    "fai": [
+     "Tira dritto, a due mani",
+     "Non toccare il disco con la ruota",
+     "Appoggiala sdraiata, faccia bella in alto"
+    ],
+    "perche": "Il cerchio in lega si riga e il disco non vuole colpi."
+   },
+   "ruota_tolta=0": {
+    "fai": [
+     "Spazzola la faccia del disco e quella del cerchio",
+     "Valvola in linea coi segni che avevi fatto",
+     "Un perno di centraggio in un foro alto aiuta a infilarla"
+    ],
+    "perche": "Un granello tra cerchio e disco fa allentare i bulloni."
+   },
+   "bulloni_ruota_tolti=0": {
+    "fai": [
+     "Tutti e cinque con le dita, filetti asciutti",
+     "Accostali in diagonale con la chiave",
+     "Non dare ancora la coppia"
+    ],
+    "perche": "La sfera centra la ruota: se ne stringi uno solo resta storta.",
+    "attento": "Niente olio, niente grasso, niente avvitatore per stringere."
+   },
+   "alzata=0": {
+    "fai": [
+     "Abbassa finché la gomma tocca e non gira",
+     "Dinamometrica a 80, in diagonale",
+     "Poi a 130, stesso ordine"
+    ],
+    "perche": "In due giri e in diagonale il cerchio appoggia piano su tutta la faccia.",
+    "attento": "Se la coppia non è sicura, l'auto non si muove."
+   },
+   "tubo_sganciato=1": {
+    "fai": [
+     "Pulisci attorno al gommino",
+     "Spingilo di lato fuori dalla staffa, con le dita",
+     "Lascialo libero, senza piegarlo stretto"
+    ],
+    "perche": "Il montante sta per scendere: il tubo agganciato si strapperebbe."
+   },
+   "tubo_sganciato=0": {
+    "fai": [
+     "Gommino a fondo nella staffa",
+     "Guarda che il tubo non sia girato su se stesso",
+     "Sterza tutto da una parte e dall'altra"
+    ],
+    "perche": "Un tubo storto tocca la ruota solo a sterzo girato: da dritto sembra a posto."
+   },
+   "dado_sfera_tolto=1": {
+    "fai": [
+     "Spazzola il filetto e segna la posizione",
+     "Allenta il dado ma lascialo su qualche giro",
+     "Se il perno gira, spingi il braccio in su con la leva"
+    ],
+    "perche": "Il dado lasciato su ferma il braccio quando il cono si sblocca di colpo."
+   },
+   "dado_sfera_tolto=0": {
+    "fai": [
+     "Dado nuovo, avvitato a mano",
+     "Braccio spinto in su: il cono fa presa e il perno non gira",
+     "Dinamometrica"
+    ],
+    "perche": "È la sfera che tiene la ruota attaccata all'auto.",
+    "attento": "Coppia della casa non trovata: su un'auto vera non si fa senza."
+   },
+   "sfera_staccata=1": {
+    "fai": [
+     "Estrattore tra braccio e montante, tiralo piano",
+     "Aspetta lo scatto, poi togli il dado",
+     "Leva sul braccio: il perno scende dal montante"
+    ],
+    "perche": "Il cono è incastrato a forza: si sblocca tirando dritto, non battendo.",
+    "attento": "Mai colpi sull'alluminio o sulla cuffia. Tieni le mani fuori da sotto il montante."
+   },
+   "sfera_staccata=0": {
+    "fai": [
+     "Pulisci cono e bussola con uno straccio asciutto",
+     "Guida il perno nella bussola",
+     "Lascia salire il braccio piano"
+    ],
+    "perche": "Un cono unto o sporco non fa presa e il perno balla."
+   },
+   "spia_tolta=1": {
+    "fai": [
+     "A destra: stacca la spina",
+     "Sfila la punta dalla pastiglia, dalla finestra della pinza",
+     "Guardala: se il disco l'ha toccata si cambia"
+    ],
+    "perche": "Se resta attaccata, togliendo la pinza si strappano i fili.",
+    "attento": "A sinistra non c'è: vai avanti. Il lato è da confermare sull'auto."
+   },
+   "spia_tolta=0": {
+    "fai": [
+     "Punta nella sua sede, fino in fondo",
+     "Filo sopra il ponte della pinza, lontano dal cerchio",
+     "Spina: spingi finché scatta"
+    ],
+    "perche": "Un filo che tocca il cerchio dura un giorno."
+   },
+   "viti_pinza_tolte=1": {
+    "fai": [
+     "Chiave sull'esagono del perno, per tenerlo fermo",
+     "Svita la vite dietro, prima una poi l'altra"
+    ],
+    "perche": "Se il perno gira con la vite, la cuffia si attorciglia e si strappa."
+   },
+   "viti_pinza_tolte=0": {
+    "fai": [
+     "Viti nuove, imboccate a mano",
+     "Tieni fermo il perno",
+     "Dinamometrica"
+    ],
+    "perche": "Con le pastiglie arrivano viti nuove: quelle vecchie si buttano.",
+    "attento": "La coppia viene da un forum: controllala sul manuale ufficiale."
+   },
+   "pinza_tolta=1": {
+    "fai": [
+     "Muovi la pinza avanti e indietro per scostare le pastiglie",
+     "Sfilala in avanti",
+     "Appendila al gancio"
+    ],
+    "perche": "Il tubo di gomma porta il liquido, non il peso.",
+    "attento": "Non premere più il pedale: il pistoncino può uscire."
+   },
+   "pinza_tolta=0": {
+    "fai": [
+     "Togli la pinza dal gancio",
+     "Controlla che il tubo non sia girato",
+     "Infilala sulle pastiglie"
+    ],
+    "perche": "Se non entra, il pistoncino non è tutto indietro."
+   },
+   "pistoncino_dentro=1": {
+    "fai": [
+     "Guarda la vaschetta: se è al MAX togli un po' di liquido",
+     "Arretratore appoggiato alle dita e al pistoncino",
+     "Gira piano, fino in fondo"
+    ],
+    "perche": "Le pastiglie nuove sono più spesse: serve posto.",
+    "attento": "Se è duro o perde, la pinza va revisionata."
+   },
+   "pistoncino_dentro=0": {
+    "fai": [
+     "Premi il pedale piano, più volte",
+     "Fermati quando è duro",
+     "Ricontrolla il livello"
+    ],
+    "perche": "Finché il pistoncino non tocca la pastiglia, il freno non c'è.",
+    "attento": "Farlo PRIMA di muovere l'auto."
+   },
+   "pastiglie_tolte=1": {
+    "fai": [
+     "Spingi l'interna verso l'auto e sfilala",
+     "Tira l'esterna verso di te",
+     "Segna quale stava dove"
+    ],
+    "perche": "Come si sono consumate racconta come lavora la pinza."
+   },
+   "pastiglie_tolte=0": {
+    "fai": [
+     "Attrito verso il disco: sembra ovvio, succede",
+     "Ali dentro le mollette",
+     "Provale col dito: scorrono"
+    ],
+    "perche": "Una pastiglia che forza resta appoggiata e scalda."
+   },
+   "viti_supporto_tolte=1": {
+    "fai": [
+     "Spazzola il filetto che sporge",
+     "Leva lunga, due viti dal lato interno",
+     "Tieni il supporto prima di togliere l'ultima"
+    ],
+    "perche": "Sono le viti che reggono tutta la frenata: sono strette forte."
+   },
+   "viti_supporto_tolte=0": {
+    "fai": [
+     "Filetti puliti",
+     "Tutte e due a mano",
+     "Poi dinamometrica"
+    ],
+    "perche": "Se si allentano si perde il freno.",
+    "attento": "La coppia viene da un forum: controllala sul manuale ufficiale."
+   },
+   "supporto_tolto=1": {
+    "fai": [
+     "Sfilalo in avanti",
+     "Togli le mollette e guarda sotto"
+    ],
+    "perche": "La ruggine sotto le mollette stringe le pastiglie e le blocca."
+   },
+   "supporto_tolto=0": {
+    "fai": [
+     "Sedi spazzolate, mollette a posto",
+     "Infilalo attorno al disco"
+    ],
+    "perche": "Le pastiglie devono scorrere libere."
+   },
+   "vite_disco_tolta=1": {
+    "fai": [
+     "Pulisci l'impronta",
+     "Inserto Torx ben a fondo",
+     "Un colpo secco, poi svita"
+    ],
+    "perche": "Un'impronta sporca si arrotonda subito, e poi serve il trapano."
+   },
+   "vite_disco_tolta=0": {
+    "fai": [
+     "Imboccala con le dita",
+     "Dinamometrica, coppia piccola"
+    ],
+    "perche": "Tiene fermo il disco solo finché monti la ruota."
+   },
+   "disco_tolto=1": {
+    "fai": [
+     "Due mani, tira dritto",
+     "Se non viene: sbloccante attorno al centraggio e mazzuolo di gomma sulla campana, girando"
+    ],
+    "perche": "La ruggine lo incolla al mozzo.",
+    "attento": "Mai il martello sulla pista, se il disco si riusa."
+   },
+   "disco_tolto=0": {
+    "fai": [
+     "Spazzola la faccia del mozzo fino al metallo",
+     "Disco nuovo sgrassato col pulitore freni",
+     "Allinea il foro della vite"
+    ],
+    "perche": "Un granello lì sotto e il disco gira storto: il pedale vibra."
+   },
+   "vite_semiasse_tolta=1": {
+    "fai": [
+     "Togli il tappo al centro, se c'è",
+     "Un aiutante preme il freno",
+     "Leva lunga, tiro costante"
+    ],
+    "perche": "Finché c'è il freno il mozzo sta fermo: dopo non c'è più niente che lo tenga.",
+    "attento": "Auto ben ferma sui cavalletti: qui si tira forte. Da ora le ruote non toccano terra."
+   },
+   "vite_semiasse_tolta=0": {
+    "fai": [
+     "Vite nuova, filetto pulito, imboccata a mano",
+     "Un aiutante preme il freno",
+     "Dinamometrica, senza strappi"
+    ],
+    "perche": "Questa vite schiaccia insieme i due anelli del cuscinetto: lenta lo rovina in pochi chilometri.",
+    "attento": "Coppia della casa non trovata. Quasi sempre è coppia più angolo: cercala prima di farlo davvero."
+   },
+   "semiasse_sfilata=1": {
+    "fai": [
+     "Tira in fuori il montante",
+     "Spingi il codolo: colpi leggeri di mazzuolo di plastica",
+     "Lega la semiasse con un filo"
+    ],
+    "perche": "Se penzola, il giunto interno si apre e la cuffia si pizzica.",
+    "attento": "Mai il martello sul codolo: rovini il filetto."
+   },
+   "semiasse_sfilata=0": {
+    "fai": [
+     "Pulisci i denti, dentro e fuori",
+     "Tira in fuori il montante e punta il codolo",
+     "Gira piano finché i denti entrano"
+    ],
+    "perche": "Forzando si rovinano i denti, e tornano a fare rumore."
+   },
+   "viti_mozzo_tolte=1": {
+    "fai": [
+     "Sbloccante, dieci minuti",
+     "Bussola e leva lunga da dietro il montante",
+     "Un quarto di giro per una, in croce"
+    ],
+    "perche": "Stanno sotto l'acqua della strada: arrugginiscono nell'alluminio.",
+    "attento": "Se una si spezza resta nel montante."
+   },
+   "mozzo_tolto=1": {
+    "fai": [
+     "Colpi leggeri di mazzuolo sulla flangia, girando",
+     "Tiralo dritto, a due mani",
+     "Copri la punta del sensore giri"
+    ],
+    "perche": "Acciaio e alluminio si incollano con l'ossido: girando si stacca, facendo leva si crepa il montante."
+   },
+   "mozzo_tolto=0": {
+    "fai": [
+     "Sede pulita e asciutta",
+     "Anello magnetico verso l'auto",
+     "Spingilo dritto finché la flangia appoggia"
+    ],
+    "perche": "Se entra storto le viti lo tirano, e il cuscinetto lavora male."
+   },
+   "viti_mozzo_tolte=0": {
+    "fai": [
+     "Viti nuove, tutte e quattro a mano",
+     "Accostale in croce",
+     "Dinamometrica, sempre in croce"
+    ],
+    "perche": "In croce la flangia appoggia piatta.",
+    "attento": "Coppia della casa non trovata: cercala prima di farlo davvero."
    }
   }
  }

@@ -89,6 +89,7 @@ def crea(variante="nuovo"):
         sottrai(corpo, u)
 
     taglia(cilindro((0, 0, -90), (0, 0, 40), rs - 2.4, 96, 0.1))
+    taglia(cilindro((0, 0, -90), (0, 0, z0 - 14), M.quote("semiasse_ant")["diametro_giunto_ruota"] / 2 + 3, 96, 0.1))  # posto per il giunto della semiasse
     taglia(tornito("sede", [(0, z0 + 0.8), (rs - 0.6, z0 + 0.8), (rs, z0 + 1.6), (rs, z1 - 1), (rs + 1.5, z1 + 0.6), (rs + 1.5, z1 + 20), (0, z1 + 20)], 128))
     taglia(estruso("faccia", list(lobi.buffer(6).exterior.coords)[:-1], z1, z1 + 15))
     for x, y in viti:

@@ -1,0 +1,98 @@
+{
+ "id": "vite_semiasse_ant",
+ "nome": "Vite della semiasse",
+ "gruppo": "trasmissione_anteriore",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 2,
+ "nota": "Entra dalla ruota nel codolo della semiasse e la tira contro il mozzo. SKF ne fornisce una col mozzo nuovo: si cambia ogni volta. È una vite, non un dado: i cataloghi danno alla semiasse un filetto M14x1,5 e un cuscinetto con 1 + 4 viti. Coppia della casa NON trovata.",
+ "codici": {
+  "oem": [],
+  "equivalenti": [
+   "SKF SKF00300 (nel kit VKBA 7201)"
+  ]
+ },
+ "materiale": {
+  "nome": "acciaio zincato",
+  "densita_kg_m3": 7850
+ },
+ "quote": {
+  "diametro_filetto": {
+   "valore": 14.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "gsp_semiasse"
+  },
+  "passo_filetto": {
+   "valore": 1.5,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "gsp_semiasse"
+  },
+  "lunghezza": {
+   "valore": 45.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "chiave": {
+   "valore": 21.0,
+   "unita": "mm",
+   "stato": "da_confermare",
+   "nota": "Potrebbe essere un Torx esterno."
+  },
+  "altezza_testa": {
+   "valore": 11.0,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "diametro_flangia": {
+   "valore": 34.0,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Deve coprire il foro scanalato, 32."
+  }
+ },
+ "varianti": {
+  "nuova": {
+   "etichetta": "Nuova",
+   "modello": "res://modelli/vite_semiasse_ant_nuova.glb"
+  },
+  "usata": {
+   "etichetta": "Usata",
+   "modello": "res://modelli/vite_semiasse_ant_usata.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Guarda filetto e testa.",
+  "nuova": {
+   "esito": 0,
+   "testo": "Buona. Filetto pulito."
+  },
+  "usata": {
+   "esito": 1,
+   "testo": "È stata tirata una volta: si butta. Tiene insieme semiasse, mozzo e cuscinetto."
+  }
+ },
+ "mostra": [
+  [
+   "Filetto",
+   "diametro_filetto"
+  ],
+  [
+   "Lunghezza",
+   "lunghezza"
+  ],
+  [
+   "Chiave",
+   "chiave"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {
+  "gsp_semiasse": "https://www.autodoc.de/gsp/17437693",
+  "autodoc_mozzi": "https://www.autodoc.de/autoteile/radlager-10679/mercedes-benz/a-klasse/a-class-w177/142476-a-180-d-177-010"
+ }
+}

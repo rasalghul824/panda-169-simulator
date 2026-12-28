@@ -2,7 +2,7 @@
 
 importer="3d_texture"
 type="CompressedTexture3D"
-uid="uid://bh5yrohe8bdjj"
+uid="uid://c45corq1qmn6o"
 path="res://.godot/imported/staffa_tubo_ant_arrugginita.png-30182b82a2da755d1d66748e826ef8f3.ctex3d"
 metadata={
 "vram_texture": false
@@ -25,4 +25,4 @@ compress/channel_pack=1
 mipmaps/generate=false
 mipmaps/limit=-1
 slices/horizontal=9
-slices/vertical=5
+slices/vertical=6

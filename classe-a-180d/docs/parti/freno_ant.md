@@ -6,7 +6,7 @@ Vista `freno_anteriore`, 40 passi con la ruota (`ruota_ant.md`), due lati. Posti
 
 - **Pastiglie** WVA 22988/22989: 134 x 72 e 134 x 63, spesse 19. Il modello del set pesa 2,10 kg, Ferodo dice 2,1.
 - **Pinza**: un pistoncino da 60, ghisa, disco 305 x 28, davanti all'asse.
-- **Mozzo**: flangia 148, corpo 95, larghezza 74, fori M14x1,5 su 112, scanalato 32, quattro viti. Modello 3,76 kg, ContiTech 3,53.
+- **Mozzo**: flangia 148, corpo 95, larghezza 74, fori M14x1,5 su 112, scanalato 32 con 30 denti, quattro viti. Modello 3,76 kg, ContiTech 3,53.
 - **Tubo** A 247 420 00 48: TRW 575 mm, femmina M10x1 verso la scocca, **occhiello con vite forata M12x1** sulla pinza.
 - **Sensore giri** A 247 905 00 00: 75,5 x 28 x 14, due contatti, senza cavo, legge i 96 poli del mozzo.
 - **Spia pastiglie**: c'e', solo davanti, 93 mm, una per asse.
@@ -42,8 +42,8 @@ Del passo 1c sono stimati: dove si attacca il tubo sulla pinza e che strada fa, 
 - Cavi e spine lato auto di sensore e spia: passo 18.
 - Tubo rigido: solo uno spezzone. Il resto al passo 6.
 - Lo spurgo si legge nella lezione, non si fa: passo 6.
-- Il tubo ora e' provato anche con sterzo e molleggio: `sospensione_ant.md`. Il collo dell'occhiello va ricontrollato con la semiasse (2c).
-- Lo spaccato del cuscinetto e' una variante del pezzo Mozzo. Il mozzo si smonta al passo 2c.
+- Il tubo ora e' provato anche con sterzo e molleggio: `sospensione_ant.md`. Il collo dell'occhiello non tocca la semiasse: provato.
+- Lo spaccato del cuscinetto e' una variante del pezzo Mozzo. Il mozzo si smonta nella vista Mozzo (`mozzo_semiasse_ant.md`).
 - `montante_ant` ha la forma presa da una foto; la bugna del sensore e' in un posto stimato. In foto c'e' una finestra in basso e avanti: forse il sensore sta li'. I pezzi "usurati" sono tutti vecchi insieme; nei clienti e' rotto solo quello giusto.
 
 ## Guasti

@@ -21,6 +21,8 @@ func _init(radice: Node3D, punto: Vector3, esclusi: Array) -> void:
 	for m: MeshInstance3D in radice.find_children("*", "MeshInstance3D", true, false):
 		if m.mesh == null or m.layers == 0 or not m.is_visible_in_tree() or m is SoftBody3D or esclusi.any(func(e: Node) -> bool: return e == m or e.is_ancestor_of(m)):
 			continue
+		if m.get_parent() is Skeleton3D and m.get_parent().get_parent() is Semiasse:
+			continue  # le cuffie si piegano: la mesh ferma sta altrove
 		var scatola := m.global_transform * m.get_aabb()
 		if not scatola.grow(RAGGIO).has_point(punto):
 			continue

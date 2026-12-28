@@ -1,0 +1,232 @@
+{
+ "id": "semiasse_ant",
+ "nome": "Semiasse anteriore",
+ "gruppo": "trasmissione_anteriore",
+ "veicolo": "Mercedes-Benz A 180 d (177.010), 2025",
+ "quantita_per_auto": 2,
+ "lato": "destro, il sinistro e' piu' lungo",
+ "nota": "Porta il moto dal cambio alla ruota. Due giunti: quello alla ruota si piega e basta, quello dalla parte del cambio si piega e scorre. A destra si infila su un albero intermedio, che qui non c'e' ancora. Il codice destro e' del negozio della casa, che elenca proprio la 177.010 col cambio a otto marce; quello sinistro non l'ho trovato.",
+ "codici": {
+  "oem": [
+   "A 177 330 25 00"
+  ],
+  "equivalenti": [
+   "EAI T78862",
+   "GSP 203685 (501 mm)",
+   "DA SILVA 8419T (501 mm)"
+  ]
+ },
+ "codici_sinistro": {
+  "oem": [
+   "da confermare"
+  ],
+  "equivalenti": [
+   "NK 503321 (cambio non detto)",
+   "KAMOKA 5010078 (cambio non detto)"
+  ]
+ },
+ "materiale": {
+  "nome": "acciaio",
+  "densita_kg_m3": {
+   "giunto": 7850,
+   "albero": 7850,
+   "interno": 7850,
+   "cuffia_ruota": 1150,
+   "cuffia_cambio": 1150,
+   "fascetta_giunto": 7850,
+   "fascetta_albero": 7850,
+   "fascetta_interno": 7850
+  }
+ },
+ "massa_catalogo_kg": 7.0,
+ "massa_nota": "Negozio dell'usato della casa, arrotondato. NK: 7,31 la destra da 509, 7,84 la sinistra da 543.",
+ "massa_catalogo_fonte": [
+  "casa_semiasse",
+  "autodoc_semiassi"
+ ],
+ "quote": {
+  "lunghezza": {
+   "valore": 505.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "eai_semiasse",
+   "nota": "EAI T78862, che corrisponde ad A 177 330 25 00. Le altre destre in elenco per la 177.010: 492 (l'unica che dice 'automatico'), 500, 501, 509, 511, 512. Il catalogo non dice da dove a dove si misura: qui e' tutta la semiasse distesa."
+  },
+  "lunghezza_sinistra": {
+   "valore": 543.0,
+   "unita": "mm",
+   "stato": "da_confermare",
+   "fonte": "autodoc_semiassi",
+   "nota": "Tutte le sinistre in elenco per la 177.010: 540-545. Dove il cambio e' scritto e' il manuale. Quella dell'automatico non l'ho trovata."
+  },
+  "denti_ruota": {
+   "valore": 30,
+   "unita": "n",
+   "stato": "catalogo",
+   "fonte": "autodoc_semiassi",
+   "nota": "Venti articoli su venti. Li conferma il mozzo GSP."
+  },
+  "denti_cambio": {
+   "valore": 27,
+   "unita": "n",
+   "stato": "catalogo",
+   "fonte": "autodoc_semiassi",
+   "nota": "A destra due marche scrivono denti INTERNI: si infila sull'albero intermedio."
+  },
+  "diametro_filetto": {
+   "valore": 14.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "gsp_semiasse",
+   "nota": "M14x1,5, femmina: la tiene una vite, non un dado."
+  },
+  "passo_filetto": {
+   "valore": 1.5,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "gsp_semiasse"
+  },
+  "diametro_giunto_ruota": {
+   "valore": 99.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "eai_semiasse",
+   "nota": "'Diametro 1'. TrakMotive 98, Spidan 100."
+  },
+  "diametro_giunto_cambio": {
+   "valore": 93.0,
+   "unita": "mm",
+   "stato": "catalogo",
+   "fonte": "eai_semiasse",
+   "nota": "'Diametro 2'. TrakMotive e Spidan 94, ZETA-ERRE 86."
+  },
+  "diametro_scanalato": {
+   "valore": 34.26,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Un decimo meno del mozzo."
+  },
+  "diametro_scanalato_min": {
+   "valore": 31.8,
+   "unita": "mm",
+   "stato": "stimato"
+  },
+  "lunghezza_codolo": {
+   "valore": 48.0,
+   "unita": "mm",
+   "stato": "da_foto",
+   "nota": "In scala dalla foto GSP: circa 51."
+  },
+  "centro_giunto_ruota": {
+   "valore": 53.0,
+   "unita": "mm",
+   "stato": "da_foto",
+   "nota": "Dalla battuta sul mozzo al centro del giunto."
+  },
+  "tra_i_giunti": {
+   "valore": 318.0,
+   "unita": "mm",
+   "stato": "da_foto",
+   "nota": "Tra i centri dei due giunti, a destra. In scala dalla foto GSP."
+  },
+  "diametro_albero": {
+   "valore": 26.0,
+   "unita": "mm",
+   "stato": "da_foto"
+  },
+  "lunghezza_giunto_cambio": {
+   "valore": 87.0,
+   "unita": "mm",
+   "stato": "da_foto"
+  },
+  "diametro_collo": {
+   "valore": 38.0,
+   "unita": "mm",
+   "stato": "da_foto",
+   "nota": "Il manicotto in fondo. I cataloghi dei giunti danno un anello di tenuta da 38 e uno da 42."
+  },
+  "lunghezza_collo": {
+   "valore": 38.0,
+   "unita": "mm",
+   "stato": "da_foto"
+  },
+  "corsa_scorrimento": {
+   "valore": 20.0,
+   "unita": "mm",
+   "stato": "stimato",
+   "nota": "Quanto puo' scorrere il giunto interno per parte."
+  },
+  "angolo_massimo_cambio": {
+   "valore": 23.0,
+   "unita": "gradi",
+   "stato": "stimato",
+   "nota": "Valore tipico di un giunto a tre rulli, non di questo."
+  }
+ },
+ "varianti": {
+  "nuova": {
+   "etichetta": "Nuova",
+   "modello": "res://modelli/semiasse_ant_nuova.glb",
+   "modello_sx": "res://modelli/semiasse_ant_nuova_sx.glb"
+  },
+  "strappata": {
+   "etichetta": "Cuffia strappata",
+   "modello": "res://modelli/semiasse_ant_strappata.glb",
+   "modello_sx": "res://modelli/semiasse_ant_strappata_sx.glb"
+  },
+  "scatta": {
+   "etichetta": "Giunto rovinato",
+   "modello": "res://modelli/semiasse_ant_scatta.glb",
+   "modello_sx": "res://modelli/semiasse_ant_scatta_sx.glb"
+  }
+ },
+ "ispezione": {
+  "azione": "Ispeziona",
+  "invito": "Guarda le due cuffie, poi piega i giunti con le mani.",
+  "nuova": {
+   "esito": 0,
+   "testo": "Cuffie intere e strette dalle fascette. I giunti si piegano duri e lisci, senza gioco."
+  },
+  "strappata": {
+   "esito": 1,
+   "testo": "La cuffia verso la ruota è aperta: il grasso esce, entrano acqua e sabbia. Se il giunto non scatta ancora si pulisce, grasso e cuffia nuovi. Subito: dura poche settimane."
+  },
+  "scatta": {
+   "esito": 2,
+   "testo": "Cuffia aperta da tempo, grasso sparito, ruggine. Le sfere hanno scavato le loro piste: a ruote sterzate scatta. Si cambia il giunto o tutta la semiasse."
+  }
+ },
+ "mostra": [
+  [
+   "Lunghezza",
+   "lunghezza"
+  ],
+  [
+   "Lunghezza sinistra",
+   "lunghezza_sinistra"
+  ],
+  [
+   "Denti ruota",
+   "denti_ruota"
+  ],
+  [
+   "Denti cambio",
+   "denti_cambio"
+  ],
+  [
+   "Filetto",
+   "diametro_filetto"
+  ]
+ ],
+ "montaggio": {
+  "asse_rotazione_godot": "Y",
+  "lato_ruota": "+Y"
+ },
+ "fonti": {
+  "autodoc_semiassi": "https://www.autodoc.de/autoteile/antriebswelle-10162/mercedes-benz/a-klasse/a-class-w177/142476-a-180-d-177-010",
+  "casa_semiasse": "https://usedparts.mercedes-benz.com/a/drive-shaft/a1773302500-aa/",
+  "eai_semiasse": "https://www.autodoc.co.uk/car-parts/oem/a1773302500",
+  "gsp_semiasse": "https://www.autodoc.de/gsp/17437693",
+  "autodoc_giunti": "https://www.autoteileprofi.de/ersatzteile-online/antriebswellengelenk/mercedes-benz-a-klasse/a-class-w177"
+ }
+}

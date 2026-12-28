@@ -2,7 +2,7 @@
  "nota": "Diagnosi su tutta l'auto. Una prova ha `sano`; un guasto dice in `esiti` che cosa si legge di diverso. Conti in game/script/paziente.gd.",
  "attendibilita": {
   "catalogo": "Spessori del disco: Brembo. Spessore delle pastiglie nuove: cataloghi.",
-  "stimato": "Minuti delle prove, valori letti, sintomi. Minimo dell'attrito: da confermare. Limite di 1,6 mm del battistrada: da confermare. Sospensioni: tutti gli esiti e i sintomi sono casi tipici, non misure su quest'auto."
+  "stimato": "Minuti delle prove, valori letti, sintomi. Minimo dell'attrito: da confermare. Limite di 1,6 mm del battistrada: da confermare. Sospensioni e trasmissione: tutti gli esiti e i sintomi sono casi tipici, non misure su quest'auto."
  },
  "prove": [
   {
@@ -220,6 +220,51 @@
    "come": "Auto alzata con TUTTE E DUE le ruote davanti in aria: la barra è scarica. Prendi la bielletta e muovila veloce, vicino a ogni sferetta.",
    "buono": "Dura, nessun ticchettio, cuffie chiuse",
    "sano": "Ferme e silenziose tutte e due"
+  },
+  {
+   "id": "rumore_in_strada",
+   "area": "Trasmissione",
+   "nome": "Ascolta in strada: dritto e in curva",
+   "minuti": 15,
+   "come": "Strada liscia, 60-80 all'ora, radio spenta. Senti se il rumore cresce con la velocità. Poi piccole curve larghe: a destra si carica la ruota sinistra, a sinistra la destra.",
+   "buono": "Solo rotolamento di gomme, uguale nelle due curve",
+   "sano": "Rotolamento normale, uguale nelle due curve"
+  },
+  {
+   "id": "mano_mozzo",
+   "area": "Trasmissione",
+   "nome": "Gira la ruota con la mano sulla molla",
+   "minuti": 10,
+   "come": "Auto sui cavalletti, cambio in folle. Una mano appoggiata di lato sulla molla, mai le dita tra le spire; con l'altra fai girare la ruota. La molla porta la vibrazione alla mano. Confronta i due lati.",
+   "buono": "Gira liscia, la molla non trema",
+   "sano": "Lisce tutte e due"
+  },
+  {
+   "id": "gioco_mozzo",
+   "area": "Trasmissione",
+   "nome": "Scuoti la ruota, poi col freno premuto",
+   "minuti": 10,
+   "come": "Ruota appesa: mani in alto e in basso, tira e spingi. Se balla, un aiutante preme il freno: se il gioco sparisce è il cuscinetto, se resta è sfera o sterzo.",
+   "buono": "Nessun gioco",
+   "sano": "Nessun gioco, col freno e senza"
+  },
+  {
+   "id": "cuffie_semiasse",
+   "area": "Trasmissione",
+   "nome": "Guarda le cuffie delle semiassi",
+   "minuti": 10,
+   "come": "Auto alzata, pila. Sterza tutto da una parte e dall'altra, gira la ruota piano e apri le pieghe con le dita. Cerca tagli, e grasso schizzato attorno.",
+   "buono": "Quattro cuffie intere e asciutte, fascette strette",
+   "sano": "Tutte intere e asciutte"
+  },
+  {
+   "id": "giri_stretti",
+   "area": "Trasmissione",
+   "nome": "Giri stretti, volante a fondo",
+   "minuti": 10,
+   "come": "Piazzale vuoto, passo d'uomo. Volante tutto a destra, accelera piano; poi tutto a sinistra, avanti e indietro.",
+   "buono": "Silenzio, solo le gomme che strisciano",
+   "sano": "Nessuno scatto"
   }
  ],
  "sospetti": {
@@ -307,6 +352,21 @@
    "area": "Sospensioni",
    "pezzo": "bielletta_ant",
    "variante": "consumata"
+  },
+  "mozzo_ant": {
+   "area": "Trasmissione",
+   "pezzo": "mozzo_ant",
+   "variante": "rumoroso"
+  },
+  "cuffia_semiasse_ant": {
+   "area": "Trasmissione",
+   "pezzo": "semiasse_ant",
+   "variante": "strappata"
+  },
+  "giunto_semiasse_ant": {
+   "area": "Trasmissione",
+   "pezzo": "semiasse_ant",
+   "variante": "scatta"
   }
  },
  "guasti": [
@@ -575,6 +635,55 @@
    },
    "sintomo": "Sul pavé e sulle buche piccole sento un tac tac secco davanti. Sulle buche grandi, prese dritte, molto meno.",
    "spiegazione": "La sferetta della bielletta balla. Sulle buche piccole una ruota sale e l'altra no: la barra lavora e batte. Se le due ruote salgono insieme la barra gira libera e tace: è il segno che la distingue da un ammortizzatore. Si cambiano tutte e due, con dadi nuovi."
+  },
+  {
+   "id": "cuscinetto_rumoroso",
+   "colpevole": "mozzo_ant",
+   "chiave": [
+    "mano_mozzo"
+   ],
+   "esclude": [
+    "battistrada"
+   ],
+   "esiti": {
+    "rumore_in_strada": "Un ronzio che sale con la velocità. Girando a sinistra aumenta, a destra quasi sparisce",
+    "mano_mozzo": "A destra la molla trema e la ruota gira ruvida",
+    "gioco_mozzo": "A destra balla appena, e col freno premuto il gioco sparisce",
+    "gira_disco": "Fruscio delle pastiglie, e sotto un rullio ruvido e continuo"
+   },
+   "sintomo": "Sopra i 50 sento un ronzio, come un aereo. Più vado forte e più è forte, e in curva cambia.",
+   "spiegazione": "In curva l'auto pesa sulla ruota esterna: girando a sinistra si carica la destra, ed è lì il cuscinetto rovinato. Le gomme fanno un rumore simile, ma non cambiano così tra le due curve. Si cambia il mozzo intero, con quattro viti nuove e la vite della semiasse nuova. Dopo si guarda che la spia dell'antibloccaggio resti spenta: l'anello del sensore sta nel cuscinetto."
+  },
+  {
+   "id": "cuffia_semiasse_strappata",
+   "colpevole": "cuffia_semiasse_ant",
+   "chiave": [
+    "cuffie_semiasse"
+   ],
+   "esclude": [
+    "giri_stretti"
+   ],
+   "esiti": {
+    "cuffie_semiasse": "A destra, verso la ruota: una piega è tagliata e c'è grasso nero tutto attorno"
+   },
+   "sintomo": "Cambiando le gomme mi hanno detto che dietro la ruota davanti è tutto sporco di grasso. L'auto va bene.",
+   "spiegazione": "La cuffia è tagliata ma il giunto non scatta ancora: è il momento buono. Si smonta la semiasse, si lava il giunto, grasso e cuffia nuovi con le loro fascette. Se dentro c'è già sabbia o si sentono scatti, si cambia tutto. Nel gioco si monta la semiasse intera."
+  },
+  {
+   "id": "giunto_scatta",
+   "colpevole": "giunto_semiasse_ant",
+   "chiave": [
+    "giri_stretti"
+   ],
+   "esclude": [
+    "gioco_sfera"
+   ],
+   "esiti": {
+    "giri_stretti": "Tac tac tac veloce davanti a destra, più forte col volante tutto a sinistra e accelerando",
+    "cuffie_semiasse": "A destra, verso la ruota: cuffia aperta da tempo, dentro è secco e arrugginito"
+   },
+   "sintomo": "Quando esco dal parcheggio col volante girato sento tac tac tac davanti. Andando dritto niente.",
+   "spiegazione": "Senza grasso le sfere hanno scavato le loro piste: quando il giunto si piega molto, saltano. Il ritmo segue la ruota e cresce accelerando. Grasso nuovo non basta più: si cambia la semiasse, o il giunto. Una cuffia da pochi euro l'avrebbe evitato."
   }
  ]
 }

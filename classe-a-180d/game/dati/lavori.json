@@ -20,6 +20,10 @@
    "montante_abbassato": [
     "leva",
     "cric"
+   ],
+   "semiasse_sfilata": [
+    "mazzuolo",
+    ""
    ]
   },
   "gamba_ant": {
@@ -36,6 +40,42 @@
    "sfera_staccata": [
     "estrattore_testine",
     "leva"
+   ]
+  },
+  "semiasse_anteriore": {
+   "sfera_staccata": [
+    "estrattore_testine",
+    "leva"
+   ],
+   "semiasse_sfilata": [
+    "mazzuolo",
+    ""
+   ],
+   "semiasse_tolta": [
+    "leva",
+    ""
+   ]
+  },
+  "mozzo_anteriore": {
+   "pistoncino_dentro": [
+    "arretratore",
+    ""
+   ],
+   "disco_tolto": [
+    "mazzuolo",
+    ""
+   ],
+   "sfera_staccata": [
+    "estrattore_testine",
+    "leva"
+   ],
+   "semiasse_sfilata": [
+    "mazzuolo",
+    ""
+   ],
+   "mozzo_tolto": [
+    "mazzuolo",
+    ""
    ]
   }
  },
@@ -155,32 +195,38 @@
     "alzata",
     "bulloni_ruota_tolti",
     "ruota_tolta",
-    "tubo_sganciato",
-    "dado_bielletta_alto_tolto",
-    "bielletta_scostata",
-    "dado_sfera_tolto",
-    "sfera_staccata"
-   ],
-   "montante_abbassato": [
-    "alzata",
-    "bulloni_ruota_tolti",
-    "ruota_tolta",
+    "vite_semiasse_tolta",
     "tubo_sganciato",
     "dado_bielletta_alto_tolto",
     "bielletta_scostata",
     "dado_sfera_tolto",
     "sfera_staccata",
+    "semiasse_sfilata"
+   ],
+   "montante_abbassato": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "vite_semiasse_tolta",
+    "tubo_sganciato",
+    "dado_bielletta_alto_tolto",
+    "bielletta_scostata",
+    "dado_sfera_tolto",
+    "sfera_staccata",
+    "semiasse_sfilata",
     "vite_morsetto_tolta"
    ],
    "viti_duomo_tolte": [
     "alzata",
     "bulloni_ruota_tolti",
     "ruota_tolta",
+    "vite_semiasse_tolta",
     "tubo_sganciato",
     "dado_bielletta_alto_tolto",
     "bielletta_scostata",
     "dado_sfera_tolto",
     "sfera_staccata",
+    "semiasse_sfilata",
     "vite_morsetto_tolta",
     "montante_abbassato"
    ],
@@ -188,11 +234,13 @@
     "alzata",
     "bulloni_ruota_tolti",
     "ruota_tolta",
+    "vite_semiasse_tolta",
     "tubo_sganciato",
     "dado_bielletta_alto_tolto",
     "bielletta_scostata",
     "dado_sfera_tolto",
     "sfera_staccata",
+    "semiasse_sfilata",
     "vite_morsetto_tolta",
     "montante_abbassato",
     "viti_duomo_tolte"
@@ -220,6 +268,22 @@
     "dado_bielletta_alto_tolto",
     "bielletta_scostata",
     "dado_sfera_tolto"
+   ],
+   "vite_semiasse_tolta": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta"
+   ],
+   "semiasse_sfilata": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "vite_semiasse_tolta",
+    "tubo_sganciato",
+    "dado_bielletta_alto_tolto",
+    "bielletta_scostata",
+    "dado_sfera_tolto",
+    "sfera_staccata"
    ]
   },
   "gamba_ant": {
@@ -301,6 +365,103 @@
     "sfera_staccata",
     "viti_braccio_tolte"
    ]
+  },
+  "semiasse_anteriore": {
+   "vite_semiasse_tolta": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta"
+   ],
+   "tubo_sganciato": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta"
+   ],
+   "dado_sfera_tolto": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta"
+   ],
+   "sfera_staccata": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "dado_sfera_tolto"
+   ],
+   "semiasse_sfilata": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "vite_semiasse_tolta",
+    "tubo_sganciato",
+    "dado_sfera_tolto",
+    "sfera_staccata"
+   ],
+   "semiasse_tolta": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "vite_semiasse_tolta",
+    "tubo_sganciato",
+    "dado_sfera_tolto",
+    "sfera_staccata",
+    "semiasse_sfilata"
+   ]
+  },
+  "mozzo_anteriore": {
+   "vite_semiasse_tolta": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta"
+   ],
+   "semiasse_sfilata": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "vite_semiasse_tolta",
+    "tubo_sganciato",
+    "dado_sfera_tolto",
+    "sfera_staccata"
+   ],
+   "viti_mozzo_tolte": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "vite_semiasse_tolta",
+    "spia_tolta",
+    "viti_pinza_tolte",
+    "pinza_tolta",
+    "pistoncino_dentro",
+    "pastiglie_tolte",
+    "viti_supporto_tolte",
+    "supporto_tolto",
+    "vite_disco_tolta",
+    "disco_tolto",
+    "tubo_sganciato",
+    "dado_sfera_tolto",
+    "sfera_staccata",
+    "semiasse_sfilata"
+   ],
+   "mozzo_tolto": [
+    "alzata",
+    "bulloni_ruota_tolti",
+    "ruota_tolta",
+    "vite_semiasse_tolta",
+    "spia_tolta",
+    "viti_pinza_tolte",
+    "pinza_tolta",
+    "pistoncino_dentro",
+    "pastiglie_tolte",
+    "viti_supporto_tolte",
+    "supporto_tolto",
+    "vite_disco_tolta",
+    "disco_tolto",
+    "tubo_sganciato",
+    "dado_sfera_tolto",
+    "sfera_staccata",
+    "semiasse_sfilata",
+    "viti_mozzo_tolte"
+   ]
   }
  },
  "nota_allenta": "Passo -> proprieta' di cui si allentano solo le viti, senza toglierle.",
@@ -319,6 +480,16 @@
    "alzata": [
     "bulloni_ruota_tolti"
    ]
+  },
+  "semiasse_anteriore": {
+   "alzata": [
+    "bulloni_ruota_tolti"
+   ]
+  },
+  "mozzo_anteriore": {
+   "alzata": [
+    "bulloni_ruota_tolti"
+   ]
   }
  },
  "nota_accosta": "Vista -> proprieta' le cui viti si accostano e basta: la coppia si da' dopo.",
@@ -332,6 +503,12 @@
   "braccio_anteriore": [
    "bulloni_ruota_tolti",
    "viti_braccio_tolte"
+  ],
+  "semiasse_anteriore": [
+   "bulloni_ruota_tolti"
+  ],
+  "mozzo_anteriore": [
+   "bulloni_ruota_tolti"
   ]
  },
  "nota_riprendi": "Passo -> proprieta' di cui si danno adesso le coppie rimaste in sospeso.",
@@ -349,6 +526,16 @@
   "braccio_anteriore": {
    "alzata": [
     "viti_braccio_tolte",
+    "bulloni_ruota_tolti"
+   ]
+  },
+  "semiasse_anteriore": {
+   "alzata": [
+    "bulloni_ruota_tolti"
+   ]
+  },
+  "mozzo_anteriore": {
+   "alzata": [
     "bulloni_ruota_tolti"
    ]
   }
@@ -379,7 +566,8 @@
   "raccordo_tubo_ant"
  ],
  "ordine": {
-  "bullone_ruota": "croce"
+  "bullone_ruota": "croce",
+  "vite_mozzo_ant": "croce"
  },
  "nota_primo_giro": "Vite -> Nm del primo giro, quando la casa vuole la coppia in due volte. Bulloni ruota: manuale d'uso ufficiale (docs/FONTI.md, manuale_uso).",
  "primo_giro": {
@@ -395,7 +583,9 @@
   "dado_sfera_ant",
   "dado_bielletta_ant",
   "vite_braccio_ant",
-  "vite_staffa_braccio_ant"
+  "vite_staffa_braccio_ant",
+  "vite_semiasse_ant",
+  "vite_mozzo_ant"
  ],
  "da_buttare": [
   "vite_pinza_ant",
@@ -404,7 +594,9 @@
   "dado_sfera_ant",
   "dado_bielletta_ant",
   "vite_braccio_ant",
-  "vite_staffa_braccio_ant"
+  "vite_staffa_braccio_ant",
+  "vite_semiasse_ant",
+  "vite_mozzo_ant"
  ],
  "serraggio": {},
  "usuali": {
@@ -419,7 +611,9 @@
   "dado_bielletta_ant": 60,
   "vite_braccio_ant": 120,
   "vite_staffa_braccio_ant": 80,
-  "vite_barra_ant": 40
+  "vite_barra_ant": 40,
+  "vite_semiasse_ant": 115,
+  "vite_mozzo_ant": 80
  },
  "usuali_diametro": [
   [
@@ -467,7 +661,7 @@
    45
   ]
  ],
- "nota_usuali": "Coppie quando la scheda non ne ha: ordine di grandezza per viti di quel diametro, NON di quest'auto. Il gioco lo scrive ogni volta. Vite forata: da 18 a 40 Nm su altre auto trovate in rete, quella della casa per questa non c'e'. Dado dello stelo, viti del duomo e del morsetto: 50-80, 20-30 e 95-110 Nm su altre Mercedes (docs/FONTI.md, coppie_altre_mercedes). Sfera: 50 + 60 gradi, 55, 50 Nm. Viti del braccio: 80 + 120 gradi, 120, 105 Nm. Bielletta: 55-100 Nm. Tutte su altre Mercedes (docs/FONTI.md, coppie_bracci_altre). La casa di solito stringe queste viti a coppia piu' angolo: qui l'angolo non c'e'.",
+ "nota_usuali": "Coppie quando la scheda non ne ha: ordine di grandezza per viti di quel diametro, NON di quest'auto. Il gioco lo scrive ogni volta. Vite forata: da 18 a 40 Nm su altre auto trovate in rete, quella della casa per questa non c'e'. Dado dello stelo, viti del duomo e del morsetto: 50-80, 20-30 e 95-110 Nm su altre Mercedes (docs/FONTI.md, coppie_altre_mercedes). Sfera: 50 + 60 gradi, 55, 50 Nm. Viti del braccio: 80 + 120 gradi, 120, 105 Nm. Bielletta: 55-100 Nm. Tutte su altre Mercedes (docs/FONTI.md, coppie_bracci_altre). La casa di solito stringe queste viti a coppia piu' angolo: qui l'angolo non c'e'. Vite della semiasse: per una M14 la guida SKF dice 115 Nm piu' 180 gradi, su altre marche (docs/FONTI.md, skf_coppie). Viti del mozzo: valore comune per una M12.",
  "nota_prima": "Viste al banco: [vista, passo] che portano li' il gruppo. Nei lavori dei clienti il loro tempo si conta, i passi non si rifanno.",
  "prima": {
   "gamba_ant": [

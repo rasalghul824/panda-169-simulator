@@ -10,8 +10,8 @@ Un passo per chat, il primo non finito. Troppo grande: dividerlo in a, b, c. La 
 | 1c | Tubo del freno, sensore giri, parapolvere, spia pastiglie, spaccato del cuscinetto | **Fatto** il 28 dicembre 2026 |
 | 2a | Montante vero, ammortizzatore, molla, supporto; gamba tolta e aperta al banco | **Fatto** il 28 dicembre 2026 |
 | 2b | Braccio, sfera, barra stabilizzatrice, biellette, telaietto davanti quanto basta | **Fatto** il 28 dicembre 2026 |
-| 2c | Semiassi, smontaggio del mozzo, cuscinetto rumoroso | **Prossimo** |
-| 3 | Ruota e freno posteriore, freno di stazionamento |  |
+| 2c | Semiassi, smontaggio del mozzo, cuscinetto rumoroso | **Fatto** il 28 dicembre 2026 |
+| 3 | Ruota e freno posteriore, freno di stazionamento | **Prossimo** |
 | 4 | Sospensione posteriore |  |
 | 5 | Sterzo |  |
 | 6 | Impianto freni, servofreno, ABS/ESP |  |
@@ -40,13 +40,12 @@ Un passo per chat, il primo non finito. Troppo grande: dividerlo in a, b, c. La 
 
 Cose lasciate indietro nel passo 0 ("gioco vicino" = quello nella cartella `game/` della repo).
 
-- **2c**: Lo spaccato del mozzo c'e' gia' (variante `spaccato`): aggiungere il guasto del cuscinetto rumoroso. Scanalato 32 mm da catalogo, 33 denti stimati: cercare la semiasse della 177.010. Il collo dell'occhiello del tubo non deve toccarla. Forse il sensore giri entra dalla finestra in basso del montante: guardare.
-  La semiasse va da (0, 0) verso l'auto, sopra il braccio e davanti al corno del telaietto (`corno_telaietto`). Quando il montante scende di 130 mm deve seguirlo o uscire dal mozzo: aggiungere il passo se serve. A terra l'auto e' piu' bassa di 66 mm e inclinata di 1,9 gradi: usare `Posa` in `tests/braccio.py`.
-  Il fondo del giunto non deve toccare braccio, bielletta e barra. Per togliere il mozzo riusare i passi di `braccio_anteriore`.
-- **3**: Cerchio, gomma, bulloni e valvola sono gia' pronti: riusarli.
+- **3**: Cerchio, gomma, bulloni e valvola sono gia' pronti: riusarli. Misura del disco dietro: `autodoc_dischi` in `FONTI.md`. Il codice freno puo' dipendere dall'asse (`AUTO.md`, "Sospensioni"): controllare. Freno di stazionamento elettrico: pinza col motorino, da confermare per questa versione; per arretrare il pistoncino serve lo strumento di diagnosi, che non c'e' ancora (22): dirlo.
+  Se il passo e' troppo grande: 3a freno e ruota, 3b freno di stazionamento e mozzo dietro. L'asse vero arriva al 4: per ora un attacco provvisorio, dichiarato.
 - **4**: Prima leggere "Sospensioni" in `AUTO.md`: ponte torcente, salvo codice U55.
-- **5**: Il montante ha un braccio per la testina (`testina` in `sospensione_ant.json`, stimato). La scatola va sul telaietto (forma da foto, altezze stimate); con lo sterzo la bielletta deve seguire l'ammortizzatore. Sterzata massima: 36 gradi stimati.
+- **5**: Il montante ha un braccio per la testina (`testina` in `sospensione_ant.json`, stimato). La scatola va sul telaietto (forma da foto, altezze stimate); con lo sterzo la bielletta deve seguire l'ammortizzatore. Sterzata massima: 36 gradi stimati. La semiasse e' provata solo a ruote dritte: con lo sterzo il giunto della ruota si piega fino a circa 40 gradi e le cuffie vanno riprovate. La testina va staccata anche nelle viste Semiasse, Mozzo e Sospensione: aggiungere il passo.
 - **6**: Il tubo rigido davanti e' uno spezzone (`raccordo_tubo_ant`). Lo spurgo oggi si legge soltanto.
+- **14**: Il giunto interno finisce nel vuoto: `semiasse.interno` in `sospensione_ant.json` e' stimato. Rifarlo con l'uscita vera del cambio, l'albero intermedio a destra, paraolio e anelli di fermo. La sinistra (543 mm) e' `da_confermare`.
 - **15**: `duomo_ant` e `longherone_ant` sono tratti di scocca inventati: rifarli col passaruota vero, e con lui l'attacco del tubo freno.
 - **18**: Mancano cavo e spina di sensore giri e spia pastiglie. Portare il banco dei cavi (`script/cavi/`) e `strumenti/percorsi_elettrici.py`.
 - **19**: Il banco da esercizio di `schema_elettrico.json` diventa lo schema vero.
